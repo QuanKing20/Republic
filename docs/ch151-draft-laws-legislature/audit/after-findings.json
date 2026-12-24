@@ -1,6 +1,6 @@
 {
  "schema": "republic.visual.findings/1",
- "revision": "42ede31cd1a03b77df30e80907084bad6850fcc8",
+ "revision": "355a4392b1128090613605e6d50357616630fe10",
  "tool": {
   "name": "republic-visual-audit",
   "version": 1,
@@ -88,12 +88,12 @@
    "scenario": "draft",
    "view": "text150",
    "screenshot": "screens/draft-text150.png",
-   "texts": 81,
+   "texts": 82,
    "controls": 50,
    "textBehindOtherContent": 4,
    "contrastBasis": {
     "halo": 0,
-    "glyph": 77,
+    "glyph": 78,
     "box": 0
    }
   },
@@ -104,10 +104,10 @@
    "texts": 171,
    "controls": 100,
    "scrolls": 2,
-   "pageRoom": 440,
+   "pageRoom": 413,
    "contrastBasis": {
     "halo": 0,
-    "glyph": 157,
+    "glyph": 158,
     "box": 0
    },
    "panes": []

@@ -221,6 +221,65 @@
       if (!drawerAfter) drawerOpener = null;
       if (before && SCREENS[before.screen] && screen() === before.screen) schedule(before, false);
     }
+    fitSoon();
     return r;
   };
+
+  /* CH153 settings-aware layout markers (presentation only). Settings writes
+     the interface scale as body zoom and the text size as --ts on the root.
+     Media queries cannot see that zoom, so the short-height and narrow-width
+     layouts read these markers instead. Only window size and the zoom scale
+     are read: no game state, save data, RNG or content. */
+  var fitRaf = 0;
+  function fitFlag(name, on) {
+    var r = document.documentElement;
+    if (!r || typeof r.setAttribute !== "function" || typeof r.removeAttribute !== "function") return;
+    if (on) { if (typeof r.getAttribute !== "function" || r.getAttribute(name) !== "1") r.setAttribute(name, "1"); }
+    else if (typeof r.getAttribute === "function" && r.getAttribute(name) != null) r.removeAttribute(name);
+  }
+  function fit() {
+    fitRaf = 0;
+    try { fitNow(); } catch (e) {}
+  }
+  function fitNow() {
+    var r = document.documentElement, b = document.body;
+    if (!r || !b || !b.style || typeof getComputedStyle !== "function" || typeof document.getElementById !== "function") return;
+    var z = 1;
+    try {
+      var cz = parseFloat(b.style.zoom);
+      if (!(cz > 0.1) || !isFinite(cz)) cz = parseFloat(getComputedStyle(b).zoom);
+      if (cz > 0.1 && isFinite(cz)) z = cz;
+    } catch (e) {}
+    var w = window.innerWidth || r.clientWidth || 0, h = window.innerHeight || r.clientHeight || 0;
+    if (!w || !h) return;
+    var ew = w / z, eh = h / z;
+    var ts = 1;
+    try { ts = parseFloat(getComputedStyle(r).getPropertyValue("--ts")) || 1; } catch (e2) {}
+    var wide = w >= 1000, grown = z > 1.05 || ts > 1.28;
+    var compact = wide && (eh <= 820 || (eh <= 900 && grown));
+    var short = wide && (eh <= 900 || (eh <= 1010 && grown));
+    var narrow = wide && ew <= 1400;
+    var mainEl = document.getElementById("main-content");
+    var mw = mainEl ? mainEl.clientWidth : 0;
+    var tight = wide && mw > 0 && mw < 1120 && grown;
+    var stack = wide && mw > 0 && mw < 900 && grown;
+    var snug = wide && mw >= 900 && mw < 1060 && grown;
+    fitFlag("data-ch151-compact", compact);
+    fitFlag("data-ch151-short", short);
+    fitFlag("data-ch151-narrow", narrow);
+    fitFlag("data-ch151-tight", tight);
+    fitFlag("data-ch151-stack", stack);
+    fitFlag("data-ch151-snug", snug);
+    fitFlag("data-ch151-tiny", wide && eh <= 640);
+  }
+  function fitSoon() { if (!fitRaf && typeof requestAnimationFrame === "function") fitRaf = requestAnimationFrame(function () { fit(); }); }
+  fit();
+  fitSoon();
+  window.addEventListener("resize", fitSoon);
+  window.addEventListener("load", fitSoon);
+  if (typeof MutationObserver === "function") {
+    var moFit = new MutationObserver(fitSoon);
+    moFit.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class"] });
+    if (document.body) moFit.observe(document.body, { attributes: true, attributeFilter: ["style", "class"], childList: true, subtree: true });
+  }
 })();

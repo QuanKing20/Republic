@@ -130,4 +130,30 @@ assert.equal(receipt.results["1280x720-ts125"].before.savedRows.find(r => r.open
 assert(receipt.results["1280x720-ts125"].before.savedRows.find(r => r.openNow).metaLines >= 2, "base 1280x720 125% saved-draft meta split proven");
 for (const k of receipt.configs) assert(receipt.results[k].before.reviewBottomGeom && receipt.results[k].before.reviewBottomGeom.btnsInVp === false, k + " base final check buttons below screen after Review");
 assert(receipt.results["1280x720-ts125"].before.reviewReady && receipt.results["1280x720-ts125"].before.reviewReady.btn[1] > receipt.results["1280x720-ts125"].before.reviewReady.main[1], "base 1280x720 125% Review button cut by the command bar");
-console.log(`Verified all 2089 runtime files, launcher pin, CH151 links, and ${receipt.checkCount} checks / ${receipt.screenshots.length} screenshots in the receipt.`);
+// App Settings (interface scale and text size): separate matrix, same fixture.
+const ss = receipt.settingsScale;
+assert(ss && Array.isArray(ss.configs), "settings scale matrix recorded");
+assert.deepEqual(ss.configs, ["1280x720-ts100-sc125", "1280x720-ts125-sc125", "1440x900-ts125-sc125", "1920x1080-ts125-sc125", "1280x720-ts140"], "settings scale configs");
+for (const k of ss.configs) {
+  const { before, after } = ss.results[k];
+  assert.equal(before.errors.length, 0, k + " before errors");
+  assert.equal(after.errors.length, 0, k + " after errors");
+  const EG = after.editorGeom;
+  assert(EG && EG.ttl.top >= EG.main.top - 1 && EG.ttl.bottom <= EG.main.bottom - 2, k + " title in first screen");
+  assert(EG.tx.top >= EG.main.top - 1 && EG.tx.bottom <= EG.main.bottom - 2 && EG.tx.h >= 90, k + " legislative text box in first screen");
+  assert(EG.actions.bottom <= EG.main.bottom - 2 && EG.dst.bottom <= EG.main.bottom - 2 && EG.btns.length === 4 && EG.btns.every(b => b.inVp && b.h >= 28), k + " action bar and status in first screen");
+  assert(EG.bannerTitle && EG.bannerTitle.visible && EG.bannerTitle.t === "Write the law" && EG.banner.h >= 30 && EG.banner.h <= 145, k + " banner title visible");
+  assert(after.tplGeom && after.tplGeom.chips === 10 && after.tplGeom.allInVp === true && after.tplGeom.minH >= 24, k + " Draft suggestion chips above the bottom bar");
+  if (k.startsWith("1280x720")) assert(before.editorGeom.tx.bottom > before.editorGeom.main.bottom + 20 || (before.tplGeom && before.tplGeom.allInVp === false), k + " base Draft editor or chips cut by the bottom bar");
+  assert(before.focus.draftAnalyze.tag === "BODY" && before.focus.draftReview.tag === "BODY", k + " base Analyze and Review lose focus");
+  assert(after.analysisGeom && after.analysisGeom.inVp === true && after.analysisGeom.focused === true && after.analysisGeom.activeTag === "DIV", k + " Analyze lands on the analysis heading");
+  assert(after.focus.draftReview && after.focus.draftReview.tag === "BUTTON" && after.focus.draftReview.txt === "File this bill" && after.focus.draftReview.inMain && after.focus.draftReview.fv && after.focus.draftReview.ring && after.focus.draftReview.inVp, k + " Review focuses File this bill");
+  assert(Array.isArray(after.lawsRows) && after.lawsRows.length >= 6 && after.lawsRows.every(r => r.linesR === 1 && r.qlines === 1 && r.cellOver === 0) && after.lawsHeadOver === 0, k + " Laws register titles and dates stay on one line");
+  if (k === "1280x720-ts100-sc125" || k === "1280x720-ts125-sc125") assert(Array.isArray(before.lawsRows) && before.lawsRows.some(r => r.linesR >= 2 || r.qlines >= 2 || r.cellOver > 0), k + " base Laws register wraps titles or dates");
+  assert(after.lawsGeom && !after.lawsGeom.top.innerScroll && after.lawsGeom.top.clippedInWrap.length === 0 && after.lawsGeom.top.clippedInDet.length === 0 && after.lawsGeom.bottom.clippedInWrap.length === 0 && after.lawsGeom.bottom.clippedInDet.length === 0 && after.lawsGeom.visibleAtBottom, k + " Laws buttons visible");
+  assert(after.votes && after.votes.cells.length === 4 && after.votes.cells.map(c => c.label).join(",") === "Yea,Nay,Present,Not voting" && after.votes.cells.every(c => c.inside && c.sw <= c.cw + 1 && c.lines === 1 && c.csSW <= c.csCW + 1) && after.votes.collide === 0, k + " Recorded division count labels fit their cells");
+  assert(after.figures && after.figures.cards === 4 && after.figures.balanced && after.figures.inside && after.figures.aligned === true, k + " Chamber figures balanced, inside and aligned");
+  for (const n of ["draftEditor", "draftAnalysis", "draftReview", "laws", "draftLongSaved"]) assert(after.clips[n] && after.clips[n].mainOver <= 1 && after.clips[n].viewOver <= 1 && after.clips[n].own.length === 0 && after.clips[n].anc.length === 0, k + " clips " + n);
+  assert(before.sig.length === after.sig.length && before.sig.every((s, i) => s.saveHash === after.sig[i].saveHash && s.saveLen === after.sig[i].saveLen && s.rng === after.sig[i].rng && s.viewHash === after.sig[i].viewHash), k + " save and view parity");
+}
+console.log(`Verified all 2089 runtime files, launcher pin, CH151 links, and ${receipt.checkCount} checks / ${receipt.screenshots.length} screenshots in the receipt (including ${ss.configs.length} App Settings scale/text configs).`);

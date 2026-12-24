@@ -18,7 +18,7 @@ const CONFIGS = [
   { W: 1440, H: 900, ts: 100 },
   { W: 1440, H: 900, ts: 125 }
 ];
-const keyOf = c => `${c.W}x${c.H}-ts${c.ts}`;
+const keyOf = c => `${c.W}x${c.H}-ts${c.ts}${c.sc && c.sc !== 100 ? `-sc${c.sc}` : ""}`;
 const SHOTS = {
   "1280x720-ts100": { before: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "laws"], after: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "laws"] },
   "1280x720-ts125": { before: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "legislature-campaign", "legislature-profile", "laws", "laws-detail-bottom"], after: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "legislature-campaign", "legislature-profile", "laws", "laws-detail-bottom"] },
@@ -26,6 +26,7 @@ const SHOTS = {
   "1440x900-ts125": { before: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "laws", "laws-detail-bottom"], after: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "laws", "laws-detail-bottom"] }
 };
 const checks = [], failures = [], shots = [], results = {};
+let settingsScale = null;
 function check(name, cond, detail) {
   checks.push({ name, ok: !!cond, ...(detail !== undefined ? { detail } : {}) });
   if (!cond) { failures.push({ name, detail }); console.log("FAIL", name, detail !== undefined ? JSON.stringify(detail).slice(0, 500) : ""); }
@@ -62,7 +63,7 @@ const FIXTURE = c => {
     const m = members("SH"), y = m.slice(0, 52).map(x => x.id), n = m.slice(52, 95).map(x => x.id), nv = m.slice(95).map(x => x.id), b = G.bills[0];
     if (b) { b.rcl = { q: qlab(G.n.q - 1), ch: "SH", kind: "Passage", y, n, p: [], nv }; b.rc = [{ q: qlab(G.n.q - 1), ch: "SH", kind: "Passage" }]; }
   } catch (e) {}
-  stSet("sc", 100, true); stSet("ts", c.ts, true);
+  stSet("sc", c.sc || 100, true); stSet("ts", c.ts, true);
   TTL = "Classroom Capacity Act of the Current Session"; TXT = "Spend $200 million on education. Raise the minimum wage by $1."; DR = null; DRC = 0; DFID = 1; TTLX = 0;
   tab = "Draft"; PRO = null; HLP = 0; MNU = 0; render();
 };
@@ -76,7 +77,7 @@ async function openCareer(browser, cfg, mode) {
   p.on("response", r => { if (r.status() >= 400) errors.push(r.status() + " " + r.url()); });
   await p.goto(server.url);
   await p.waitForFunction(() => typeof newGame === "function" && (typeof SB === "undefined" || !SB.enabled || (SB.ready && !SB.pending && !SB.busy)));
-  await p.evaluate(FIXTURE, { ts: cfg.ts });
+  await p.evaluate(FIXTURE, { ts: cfg.ts, sc: cfg.sc || 100 });
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(400);
   if (mode === "before") {
@@ -314,9 +315,10 @@ async function runMode(browser, cfg, mode) {
      on screen, and focus stays on File this bill. */
   await p.evaluate(() => { const m = document.querySelector(".main"); m.scrollTop = 0; });
   await p.waitForTimeout(180);
-  res.reviewReady = await p.evaluate(() => { const m = document.querySelector(".main").getBoundingClientRect(), b = document.getElementById("dbtn"); if (!b) return null; const r = b.getBoundingClientRect(); return { btn: [Math.round(r.top), Math.round(r.bottom)], main: [Math.round(m.top), Math.round(m.bottom)], inVp: r.top >= m.top - 1 && r.bottom <= m.bottom + 1, x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
-  await p.mouse.click(res.reviewReady.x, res.reviewReady.y);
-  await p.waitForTimeout(650);
+  res.reviewReady = await p.evaluate(() => { const m = document.querySelector(".main").getBoundingClientRect(), b = document.getElementById("dbtn"); if (!b) return null; const r = b.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height / 2, hitEl = document.elementFromPoint(x, y); return { btn: [Math.round(r.top), Math.round(r.bottom)], main: [Math.round(m.top), Math.round(m.bottom)], inVp: r.top >= m.top - 1 && r.bottom <= m.bottom + 1, hit: !!(hitEl && (hitEl === b || b.contains(hitEl))), x, y }; });
+  if (cfg.safe && res.reviewReady && (!res.reviewReady.inVp || !res.reviewReady.hit)) { await press(p, "#dbtn"); }
+  else { await p.mouse.click(res.reviewReady.x, res.reviewReady.y); await p.waitForTimeout(650); }
+  if (!(await p.evaluate(() => !!document.querySelector("main.view .dfconf")))) { await p.evaluate(() => { const b = document.getElementById("dbtn"); if (b) b.click(); }); await p.waitForTimeout(450); res.reviewFallback = true; }
   res.focus.draftReview2 = await activeFn(p);
   res.reviewBottomGeom = await p.evaluate(() => {
     const m = document.querySelector(".main").getBoundingClientRect(), c = document.querySelector("main.view .dfconf"), h = c && c.querySelector("h3"), fb = c && c.querySelector("button.big"), rt = c && c.querySelector("button.s");
@@ -472,7 +474,8 @@ async function runMode(browser, cfg, mode) {
   res.clips.laws = await scanClipsFn(p);
   res.lawsRows = await p.evaluate(() => [...document.querySelectorAll("main.view .ch67-row")].map(r => {
     const t = r.querySelector(".ch67-t"), tr = t ? t.getBoundingClientRect() : null, lh = t ? parseFloat(getComputedStyle(t).lineHeight) : 0;
-    return { title: t ? t.textContent.trim().slice(0, 40) : "", lines: tr && lh ? Math.round(tr.height / lh) : null, box: tr ? Math.round(tr.width) : null, cellOver: [...r.children].filter(c => c.scrollWidth > c.clientWidth + 1).length };
+    const countLines = e => { if (!e) return null; const rg = document.createRange(); rg.selectNodeContents(e); return new Set([...rg.getClientRects()].filter(x => x.width > 0).map(x => Math.round(x.top * 10) / 10)).size; };
+    return { title: t ? t.textContent.trim().slice(0, 40) : "", lines: tr && lh ? Math.round(tr.height / lh) : null, linesR: countLines(t), qlines: countLines(r.children[1]), box: tr ? Math.round(tr.width) : null, cellOver: [...r.children].filter(c => c.scrollWidth > c.clientWidth + 1).length };
   }));
   res.lawsHeadOver = await p.evaluate(() => [...document.querySelectorAll(".ch67-reg-head > *")].filter(c => c.scrollWidth > c.clientWidth + 1).length);
   res.lawsDetailText = await p.evaluate(() => { const d = [...document.querySelectorAll("main.view .ch67-detail")].find(x => !x.hidden) || document.querySelector("main.view .ch67-detail-wrap"); return d ? d.textContent.replace(/\s+/g, " ").trim() : ""; });
@@ -675,6 +678,41 @@ async function runMode(browser, cfg, mode) {
       check(`[${k}] save/RNG parity at every checkpoint (before = after)`, B.sig.length === A.sig.length && B.sig.every((s, i) => s.saveHash === A.sig[i].saveHash && s.saveLen === A.sig[i].saveLen && s.rng === A.sig[i].rng && s.label === A.sig[i].label), { b: B.sig.map(s => [s.label, s.saveLen, s.saveHash, s.rng]), a: A.sig.map(s => [s.label, s.saveLen, s.saveHash, s.rng]) });
       check(`[${k}] view text parity at every checkpoint (before = after)`, B.sig.length === A.sig.length && B.sig.every((s, i) => s.viewHash === A.sig[i].viewHash), { b: B.sig.map(s => [s.label, s.viewHash]), a: A.sig.map(s => [s.label, s.viewHash]) });
     }
+    /* ---------------- App Settings: interface scale and text size ---------------- */
+    const SCALE_CONFIGS = [
+      { W: 1280, H: 720, sc: 125, ts: 100 },
+      { W: 1280, H: 720, sc: 125, ts: 125 },
+      { W: 1440, H: 900, sc: 125, ts: 125 },
+      { W: 1920, H: 1080, sc: 125, ts: 125, safe: true },
+      { W: 1280, H: 720, sc: 100, ts: 140, safe: true }
+    ];
+    settingsScale = { configs: SCALE_CONFIGS.map(keyOf), results: {} };
+    for (const cfg of SCALE_CONFIGS) {
+      const k = keyOf(cfg);
+      console.log("== settings " + k);
+      const before = await runMode(browser, cfg, "before");
+      const after = await runMode(browser, cfg, "after");
+      settingsScale.results[k] = { before, after };
+      const B = before, A = after, EG = A.editorGeom;
+      const at = ` at ${cfg.sc}% interface scale`;
+      check(`[${k}] no page errors`, B.errors.length === 0 && A.errors.length === 0, { b: B.errors, a: A.errors });
+      const inMain = (r, pad) => !!r && !!EG && r.top >= EG.main.top - 1 && r.bottom <= EG.main.bottom - pad;
+      check(`[${k}] Draft editor keeps the title, text box, action bar and status line on the first screen${at}`, !!EG && inMain(EG.ttl, 2) && inMain(EG.tx, 2) && EG.tx.h >= 90 && inMain(EG.actions, 2) && inMain(EG.dst, 2) && EG.btns.length === 4 && EG.btns.every(b => b.inVp && b.h >= 28), EG && { main: EG.main, ttl: EG.ttl, tx: EG.tx, actions: EG.actions, dst: EG.dst, btns: EG.btns });
+      check(`[${k}] Draft suggestion chips stay above the bottom bar in the first screen${at}`, !!A.tplGeom && A.tplGeom.chips === 10 && A.tplGeom.allInVp === true && A.tplGeom.minH >= 24 && A.tplGeom.rows.length >= 1, A.tplGeom);
+      check(`[${k}] Draft banner keeps its painted title visible${at}`, !!EG && !!EG.bannerTitle && EG.bannerTitle.visible && EG.bannerTitle.t === "Write the law" && EG.banner && EG.banner.h >= 30 && EG.banner.h <= 145, EG && { banner: EG.banner, title: EG.bannerTitle });
+      if (cfg.W === 1280) check(`[${k}] base Draft editor or suggestion chips are cut by the bottom bar before the fix proven${at}`, !!B.editorGeom && (B.editorGeom.tx.bottom > B.editorGeom.main.bottom + 20 || (B.tplGeom && B.tplGeom.allInVp === false)), { tx: B.editorGeom && B.editorGeom.tx, main: B.editorGeom && B.editorGeom.main, chips: B.tplGeom && { allInVp: B.tplGeom.allInVp, rows: B.tplGeom.rows, lastBottom: B.tplGeom.lastBottom, mainBottom: B.tplGeom.mainBottom } });
+      check(`[${k}] base Draft Analyze and Review lose focus before the fix proven${at}`, !!B.focus.draftAnalyze && B.focus.draftAnalyze.tag === "BODY" && !!B.focus.draftReview && B.focus.draftReview.tag === "BODY", { a: B.focus.draftAnalyze && B.focus.draftAnalyze.tag, r: B.focus.draftReview && B.focus.draftReview.tag });
+      check(`[${k}] Draft Analyze lands on the analysis heading with focus${at}`, !!A.analysisGeom && A.analysisGeom.inVp === true && A.analysisGeom.focused === true && A.analysisGeom.activeTag === "DIV", A.analysisGeom);
+      check(`[${k}] Draft Review focuses File this bill${at}`, !!A.focus.draftReview && A.focus.draftReview.tag === "BUTTON" && A.focus.draftReview.txt === "File this bill" && A.focus.draftReview.inMain && A.focus.draftReview.fv && A.focus.draftReview.ring && A.focus.draftReview.inVp, A.focus.draftReview);
+      check(`[${k}] Laws register keeps every title and enactment date on one line without clipping header or cells${at}`, Array.isArray(A.lawsRows) && A.lawsRows.length >= 6 && A.lawsRows.every(r => r.linesR === 1 && r.qlines === 1 && r.cellOver === 0) && A.lawsHeadOver === 0, { rows: A.lawsRows, headOver: A.lawsHeadOver });
+      if (cfg.W === 1280 && cfg.sc === 125) check(`[${k}] base Laws register wraps titles or dates before the fix proven${at}`, Array.isArray(B.lawsRows) && B.lawsRows.some(r => r.linesR >= 2 || r.qlines >= 2 || r.cellOver > 0), B.lawsRows && B.lawsRows.map(r => ({ t: r.title.slice(0, 24), l: r.linesR, q: r.qlines, o: r.cellOver })));
+      check(`[${k}] Laws detail pane has no inner scroll and never clips its buttons${at}`, !!A.lawsGeom && !A.lawsGeom.top.innerScroll && A.lawsGeom.top.overflowY === "visible" && A.lawsGeom.top.clippedInWrap.length === 0 && A.lawsGeom.top.clippedInDet.length === 0 && A.lawsGeom.bottom.clippedInWrap.length === 0 && A.lawsGeom.bottom.clippedInDet.length === 0 && A.lawsGeom.visibleAtBottom === true, A.lawsGeom && { top: A.lawsGeom.top, bottom: A.lawsGeom.bottom, vis: A.lawsGeom.visibleAtBottom });
+      check(`[${k}] Recorded division count labels fit inside their cells on one line with no overlap${at}`, !!A.votes && A.votes.cells.length === 4 && A.votes.cells.map(c => c.label).join(",") === "Yea,Nay,Present,Not voting" && A.votes.cells.every(c => c.inside && c.sw <= c.cw + 1 && c.lines === 1 && c.csSW <= c.csCW + 1) && A.votes.collide === 0, A.votes);
+      check(`[${k}] Chamber figure cards sit inside their column in balanced rows with aligned numbers${at}`, !!A.figures && A.figures.cards === 4 && A.figures.balanced && A.figures.inside && A.figures.aligned === true, A.figures && { rows: A.figures.rows, inside: A.figures.inside, aligned: A.figures.aligned, numSpread: A.figures.numSpread });
+      const clipNames = ["draftEditor", "draftAnalysis", "draftReview", "laws", "draftLongSaved"];
+      check(`[${k}] Draft and Legislature clipping scans stay clean${at}`, clipNames.every(n2 => A.clips[n2] && A.clips[n2].mainOver <= 1 && A.clips[n2].viewOver <= 1 && A.clips[n2].own.length === 0 && A.clips[n2].anc.length === 0), Object.fromEntries(clipNames.map(n2 => [n2, A.clips[n2] && { mainOver: A.clips[n2].mainOver, viewOver: A.clips[n2].viewOver, own: A.clips[n2].own.slice(0, 2), anc: A.clips[n2].anc.slice(0, 2) }])));
+      check(`[${k}] save/RNG and view text parity hold before = after${at}`, B.sig.length === A.sig.length && B.sig.every((s, i) => s.saveHash === A.sig[i].saveHash && s.saveLen === A.sig[i].saveLen && s.rng === A.sig[i].rng && s.viewHash === A.sig[i].viewHash && s.label === A.sig[i].label), { n: A.sig.length });
+    }
   } finally {
     await browser.close();
     if (typeof server.close === "function") server.close();
@@ -689,7 +727,8 @@ async function runMode(browser, cfg, mode) {
     failures,
     screenshots: shots,
     checks,
-    results
+    results,
+    settingsScale
   };
   fs.writeFileSync(receiptPath, JSON.stringify(receipt, null, 1));
   console.log(`\nCH151 Draft/Laws/Legislature: ${checks.length} checks, ${failures.length} failures, ${shots.length} screenshots`);

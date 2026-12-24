@@ -9,13 +9,13 @@
 
 CH152 changed the Laws workspace to mount only the selected detail pane (`chamber-ch67.js`) and added `src/ch152-desktop-density.css`. The same CH151 stylesheet and focus script are loaded after `ch152-desktop-density.css` and after `ch149-interface-refinement.js`; no CH152 or CH150 code was changed. The runtime inventory now has **2089** entries (CH152's 2087 plus the two CH151 files).
 
-The carry-forward commit `718e8222d` re-ran the full harness on the CH152 build: **282 checks, 0 failures, 40 screenshots**, including the carried-forward Laws selection check against the lazy detail pane. The later desktop polish batches (sections 5 to 20 below) raised the harness to **418 checks, 0 failures, 60 screenshots** on the same base. The official visual audit (`tools/qa/visual-audit.js`) was also run on the built preview; see "Official visual audit" below.
+The carry-forward commit `718e8222d` re-ran the full harness on the CH152 build: **282 checks, 0 failures, 40 screenshots**, including the carried-forward Laws selection check against the lazy detail pane. The later desktop polish batches (sections 5 to 21 below) raised the harness to **488 checks, 0 failures, 60 screenshots** on the same base (418 for the four main configs plus 70 for the App Settings matrix added in section 22). The official visual audit (`tools/qa/visual-audit.js`) was also run on the built preview; see "Official visual audit" below.
 
 ## What was done
 
 1. Audited the **Draft**, **Laws** and **Legislature** tabs at 1280x720 and 1440x900 with 100% and 125% text, using a populated fixture (six state laws in force/scheduled/expired/enjoined/repealed, saved drafts, an analyzed and filed player bill, a recorded division, routine business).
-2. Proved and fixed twenty visual and text defects with one last-loaded stylesheet (`desktop-preview/src/ch151-focus.css`) and one presentation-only focus script (`desktop-preview/src/ch151-focus.js`), plus three player-facing text fixes in rendering code: the projected bill title in the Chamber figures (`desktop-preview/src/legislature.js`), the income-tax provision wording (`desktop-preview/src/policy.js`) and the singular bill-history count (`desktop-preview/src/screens.js`, "1 event" instead of "1 events"). None of the text fixes changes rules, state, ids or RNG; no gameplay mechanic was edited.
-3. Added `candidate-qa/ch151-draft-laws-legislature.cjs`: each config opens the same fixture twice — "before" (CH151 stylesheet disabled, CH151 script skipped) and "after" (the build) — and compares geometry, keyboard behavior, parity and screenshots. **418 checks, 0 failures, 60 screenshots.**
+2. Proved and fixed twenty-one visual and text defects with one last-loaded stylesheet (`desktop-preview/src/ch151-focus.css`) and one presentation-only focus script (`desktop-preview/src/ch151-focus.js`), plus three player-facing text fixes in rendering code: the projected bill title in the Chamber figures (`desktop-preview/src/legislature.js`), the income-tax provision wording (`desktop-preview/src/policy.js`) and the singular bill-history count (`desktop-preview/src/screens.js`, "1 event" instead of "1 events"). None of the text fixes changes rules, state, ids or RNG; no gameplay mechanic was edited.
+3. Added `candidate-qa/ch151-draft-laws-legislature.cjs`: each config opens the same fixture twice — "before" (CH151 stylesheet disabled, CH151 script skipped) and "after" (the build) — and compares geometry, keyboard behavior, parity and screenshots. **488 checks, 0 failures, 60 screenshots** (including five App Settings interface-scale/text-size configs, section 22).
 4. Focused regressions pass: `tests/drafting.test.js`, `tests/chamber-ch67-workspaces.test.js`, `tests/chamber-ch70-desktop.test.js`, `tests/realism-ch149.test.js`, `tests/desktop-successor.test.js`, `tests/tech-desktop.test.js`, plus `tests/m5.test.js`, `tests/m8.test.js`, `tests/m9.test.js` and `tests/m15.test.js` after the provision wording fix (129 tests, 0 failures). The existing desktop interface gate `candidate-qa/ch149-interface-refinement.cjs` also passes on this build: **1238 checks, 0 failures, 35 screenshots**. Its "before" mode now also disables the CH151 stylesheet and focus script where present, because CH151 fixes the same Draft textarea clipping that CH149 proved; without that, the CH149 base-defect proof no longer reproduced (the 1 failing check was the old clipping proof, and all "after" checks still passed). No CH149 assertion was removed or loosened.
 
 ## Defects found and corrected
@@ -261,6 +261,43 @@ The bill-history summary in `screens.js` printed the count with a fixed plural: 
 
 **Fix:** the word now follows the count ("1 event", "2 events"). This is a text-only rendering change; the same fix applies in the bill card, the resolved list and the full record.
 
+### 21. App Settings: interface scale and text size broke the compact layouts
+The repository audit only tests text size at 100% interface scale. The app's own Settings also apply **interface scale** (75–150%) as `body.style.zoom`, on top of the **text size** (85–140%) through `--ts`. CSS media queries cannot see that zoom, so the CH151 compact rules keyed on `@media` stopped matching when the player zoomed the interface. With interface scale 125% at 1280x720, 1366x768, 1440x900 and 1920x1080 (and 150% at 1920x1080), or text size 140% at 1280x720:
+- **Draft:** the legislative text box, the action bar and the ten suggestion chips fell under the bottom bar (base: text box 798–1023px vs bottom bar top 659px at 1280x720 / 125% interface scale; chips 1043–1183px); at 150% the action bar also wrapped to two rows.
+- **Laws:** law titles wrapped to 2–3 lines and status cells overflowed at 1280x720 / 125% (base: 3 of 6 rows with an overflowing cell); the compact Enacted column was a fixed width, so "Q1 2031" wrapped onto two lines at 100% text.
+- **Legislature:** the four Chamber figures left a 3+1 orphan at the effective width.
+
+**Fix (presentation only):** `ch151-focus.js` now computes the effective width and height from the window size and the body zoom (and reads `--ts`) and marks the root with `data-ch151-compact / short / narrow / tight / stack / snug / tiny`. It updates on load, resize, Settings changes (style observer) and after each render. `ch151-focus.css` replaces the old media queries with these markers:
+- the Draft compact spacing and text box height are kept, with a `tiny` floor (80px, still shaped by the text size) that keeps the editor and chips above the bottom bar;
+- when the Draft main column is under 900px effective, the editor and the side cards stack; between 900 and 1060px the side cards narrow to 240px so the action bar stays on one row;
+- when the Laws register column is under 1120px effective it stacks above the detail pane;
+- suggestion chips use compact 5px padding and 1px gaps (10 chips fit one row at 1440x900 and 1920x1080 / 125%; two rows at 1280x720);
+- the compact register columns follow the text size: Law / Enacted `calc(62px + 54px × (ts − 1))` / Level `calc(37px + 23px × (ts − 1))` / Status `minmax(116px, 1.1fr)` with 6px gaps, so the title, "Q1 2031" and the "Expired or ended" chip each stay on one line from 100% to 140% text.
+The 1440x900 / 100% banner stays 128px and all text sizes still follow Settings unchanged.
+
+After values at the App Settings matrix (receipt `settingsScale`):
+
+| Viewport | Settings | Text box (px) | Chips rows / last bottom vs bar | Banner (px) | Laws rows (title/date/overflow) |
+|---|---|---|---|---|---|
+| 1280x720 | scale 125%, text 100% | 130 | 2 rows, 647 vs 659 | 46 | 6 × 1/1/0 |
+| 1280x720 | scale 125%, text 125% | 100 | 2 rows, 652 vs 657 | 54 | 6 × 1/1/0 |
+| 1440x900 | scale 125%, text 125% | 175 | 2 rows, 788 vs 837 | 54 | 6 × 1/1/0 |
+| 1920x1080 | scale 125%, text 125% | 191 | 1 row, 758 vs 1017 | 54 | 6 × 1/1/0 |
+| 1280x720 | scale 100%, text 140% | 150 | 2 rows, 657 vs 666 | 47 | 6 × 1/1/0 |
+
+Before the fix the same five configs all had the text box ending below the bottom bar (1023 > 659, 1079 > 657, 1135 > 837, 1154 > 1017, 840 > 666) and every suggestion row cut (`allInVp: false`). Before/after Laws values are in the receipt: at 1280x720 / 125% three rows of six wrapped a title onto two lines and three cells overflowed; after the fix every row is 1 line with 0 overflow.
+
+**Limits:** 1280x720 at 150% interface scale leaves an effective 853x480 window; the editor scrolls normally there (controls stay reachable and nothing overlaps), but the first-screen fit rule is not claimed for that extreme combination. 1920x1080 at 150% (effective 1280x720) fits (chips [7,3], last bottom 997 vs bar 1000 at 140% text).
+
+### 22. Tests for the App Settings matrix
+`candidate-qa/ch151-draft-laws-legislature.cjs` now runs five extra App Settings configs (1280x720 scale 125% text 100%; 1280x720 scale 125% text 125%; 1440x900 scale 125% text 125%; 1920x1080 scale 125% text 125%; 1280x720 scale 100% text 140%), each in before and after mode, and records them under `settingsScale` in the receipt:
+- Draft editor, action bar, status line and all ten suggestion chips stay on the first screen; the banner title stays visible; clipping scans stay clean.
+- Analyze and Review keep focus and land on the right control (Review focuses File this bill) in the zoomed/stacked layout.
+- Laws titles, "Q1 2031" dates and status chips stay on one line with no cell or header overflow; the detail pane never clips its buttons.
+- Recorded division count labels stay inside their cells on one line; Chamber figures stay balanced (2x2 at 1280/1440, 4 in a row at 1920) inside the column with aligned numbers.
+- Save/RNG/view parity holds before = after at every checkpoint.
+The harness is now **488 checks, 0 failures, 60 screenshots**; `verify-ch151.cjs` asserts the five settings configs and their results. The runtime pins were refreshed (2089 entries), `ch149-interface-refinement.cjs` still passes (**1238 checks, 0 failures, 35 screenshots**), and the focused node suites pass (including `tests/realism-ch149.test.js`, 8 tests). The focus script now also guards its marker code so the minimal node-VM test DOM (which has no `hasAttribute`) loads it without error.
+
 ## Official visual audit
 
 The repository's objective audit (`tools/qa/visual-audit.js`) was extended with `draft` and `laws` scenarios in `tools/qa/visual/scenarios.js` (Draft with two saved drafts, Laws with three enacted state laws) so the same system checks all three owned screens. Command:
@@ -308,8 +345,8 @@ node tests/chamber-ch70-desktop.test.js
 
 ## Evidence
 
-- `receipt.json` — 418 checks, 0 failures, full before/after measurements for all four configs.
-- `audit/` — official visual-audit before/after findings (JSON) and screenshots for Draft, Laws and Legislature.
+- `receipt.json` — 488 checks, 0 failures, full before/after measurements for all four configs plus the five App Settings configs (`settingsScale`).
+- `audit/` — official visual-audit before/after findings (JSON) and screenshots for Draft, Laws and Legislature. The after run was refreshed after section 21: same 18 views, same 18 shared-shell findings (0 for review on the three owned screens).
 - `shots/before/` and `shots/after/` — 60 screenshots (Draft editor/saved drafts/analysis at all four configs/final check, Legislature after filing / recorded division / campaign open / profile drawer, Laws top and detail bottom).
 - `SHA256SUMS.txt` — checksums of the evidence files.
 
@@ -320,7 +357,7 @@ node tests/chamber-ch70-desktop.test.js
 - The Draft banner subtitle ("Draft, analyze and introduce bills. Every provision is explained, costed and counted.") is hidden only at short desktop heights (up to 820 px), the same treatment the Stories banner already uses; it returns at 1440x900. The banner title, kicker and painting stay visible.
 - Observed but not edited (shared shell, owned by another lane): the floating "Open your desk" button from `shellDecH` overlaps the bottom-left of the Laws list and other screens at 1280x720 with 125% text. It belongs to the shared command bar, so it was left for its owner.
 - Three text-only rendering changes are included beyond the stylesheet and focus script: `src/legislature.js` (projected bill title ellipsis), `src/policy.js` ("point" / "points" in the income-tax provision description) and `src/screens.js` ("1 event" / "N events"). Their runtime inventory hashes and the launcher pin were refreshed with `src/ch151-focus.css` (still 2089 entries); the gameplay suites listed above pass. The small dot after each provision's status chip is the intended support-level badge (● fully supported) from `badge()`, not an artifact.
-- Draft editor at heights up to 900px (sections 5 and 17): the banner stays compact only up to 820px; at 1440x900 the full banner is kept. Section 17 shortens the text box (209px at 1440x900/100%, 169px at 1440x900/125%, 164px at 1280x720/100%, 150px at 1280x720/125%), makes the ten suggestion chips two compact rows and hides the helper sentence under the chips so every suggestion stays above the bottom bar. The text box never falls below its 150px floor, and font sizes follow the text-size setting unchanged.
+- Draft editor at heights up to 900px (sections 5, 17 and 21): the banner stays compact only up to 820px; at 1440x900 the full banner is kept. Section 17 shortens the text box and hides the helper sentence under the chips; section 21 makes the same rules respond to the app's interface scale and text size (effective width/height markers). At 100% interface scale the text box is 209px at 1440x900/100%, 162px at 1440x900/125%, 164px at 1280x720/100%, 150px at 1280x720/125%; at 125% interface scale it is 130px (text 100%) and 100px (text 125%) at 1280x720, and 175px at 1440x900/125%. Font sizes follow the text-size setting unchanged. At 1440x900 and 1920x1080 the ten chips fit one row; at 1280x720 they use two rows, all above the bottom bar.
 - The harness accepts `CH151_PORT` (default 48051) so it can run beside another lane's copy of the same harness; all evidence in this report was produced on port 48059 with the default behaviour otherwise unchanged.
 - Official visual audit (section "Official visual audit"): the only findings left after the fixes are shared-shell artifacts outside this lane — the rail footer's visually-hidden screen-reader labels (buttons already have `aria-label` and `title`) and a 2.2px clip on the command bar's next-election line at 2560px. They are recorded here and left for the shared-shell owner. `tools/qa/visual/scenarios.js` is QA tooling, not a runtime file, so it is outside the runtime inventory.
 - Not merged; draft PR only. Owner review and merge decision remain with the owner.
