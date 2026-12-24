@@ -16,9 +16,11 @@ test("a new game has a Vice President of the President's party, and a new Presid
   const run = setup(42);
   const a = JSON.parse(run("JSON.stringify({vp:vpOf().id,p:vpOf().p,pp:G.prs.p,pres:G.prs.id,age:ageOf(vpOf()),name:vpName()})"));
   assert.equal(a.p, a.pp); assert.ok(a.age >= 35, "constitutional minimum age: " + a.age); assert.match(a.name, /^Vice President /);
-  run("for(let q=0;q<40;q++)tick(1)");
+  // The change of President is made directly, by the same call an election uses, so the check does not depend on seed luck.
+  run('setExec("pres",mkExec("President",G.prs.p=="D"?"R":"D",h0().lean),"test")');
+  run("for(let q=0;q<4;q++)tick(1)");
   const b = JSON.parse(run("JSON.stringify({vp:vpOf().id,p:vpOf().p,pp:G.prs.p,pres:G.prs.id})"));
-  assert.notEqual(b.pres, a.pres, "the sample must include a change of President"); assert.notEqual(b.vp, a.vp); assert.equal(b.p, b.pp);
+  assert.notEqual(b.pres, a.pres, "the President changed"); assert.notEqual(b.pp, a.pp, "to the other party"); assert.notEqual(b.vp, a.vp); assert.equal(b.p, b.pp);
 });
 test("when the President dies the Vice President is the one who takes the oath, and a new Vice President is chosen", () => {
   const run = setup(9);
