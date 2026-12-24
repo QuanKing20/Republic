@@ -1,0 +1,2237 @@
+{
+ "schema": "republic.visual.findings/1",
+ "revision": "a0f40468f88f9e7ab74c9f8f63bdfaa46ed5c7a1",
+ "tool": {
+  "name": "republic-visual-audit",
+  "version": 1,
+  "thresholds": {
+   "textContrast": 4.5,
+   "largeTextContrast": 3,
+   "comfortContrast": 7,
+   "nonTextContrast": 3,
+   "largePx": 24,
+   "largeBoldPx": 18.66,
+   "bgPercentile": 0.05,
+   "controlVisibleMin": 0.98,
+   "hitMin": 0.8,
+   "tinyTarget": 24,
+   "stateBgContrast": 1.3,
+   "stateInkContrast": 1.5,
+   "stateBgDeltaE": 10,
+   "stateInkDeltaE": 15,
+   "focusChangedPx": 8,
+   "focusMinRatio": 3,
+   "clipTolerancePx": 1.5,
+   "headingNearPx": 900
+  }
+ },
+ "environment": {
+  "node": "v26.14.0",
+  "platform": "win32",
+  "browser": "chromium (Playwright)",
+  "deviceScaleFactor": 1
+ },
+ "scenarios": [
+  {
+   "scenario": "legislature",
+   "view": "initial",
+   "screenshot": "screens/legislature-initial.png",
+   "texts": 118,
+   "controls": 63,
+   "textBehindOtherContent": 4,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 114,
+    "box": 0
+   }
+  },
+  {
+   "scenario": "legislature",
+   "view": "end-of-page",
+   "screenshot": "screens/legislature-end-of-page.png",
+   "texts": 98,
+   "controls": 63,
+   "textBehindOtherContent": 41,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 57,
+    "box": 0
+   }
+  },
+  {
+   "scenario": "legislature",
+   "view": "zoom200",
+   "screenshot": "screens/legislature-zoom200.png",
+   "texts": 30,
+   "controls": 63,
+   "textBehindOtherContent": 0,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 30,
+    "box": 0
+   }
+  },
+  {
+   "scenario": "legislature",
+   "view": "text200",
+   "screenshot": "screens/legislature-text200.png",
+   "texts": 117,
+   "controls": 63,
+   "textBehindOtherContent": 4,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 113,
+    "box": 0
+   }
+  }
+ ],
+ "coverage": {
+  "views": 4,
+  "expected": 4,
+  "complete": true,
+  "errors": []
+ },
+ "findings": [
+  {
+   "id": "clip.text:2a2ecd21dd",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "legislature",
+   "state": {
+    "label": "initial",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv.looks:nth-of-type(1) > span",
+   "text": "Designs",
+   "rect": {
+    "x": 26,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 52.7,
+    "unit": "px",
+    "overX": 52.7,
+    "overY": 17,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv.looks:nth-of-type(1) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"Designs\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv.looks:nth-of-type(1) > span by 52.7 px",
+   "evidence": {
+    "screenshot": "screens/legislature-initial.png",
+    "crop": {
+     "x": 18,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_2a2ecd21dd.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/preview.css",
+      "line": 5,
+      "selector": ".rail .looks",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/preview.css",
+      "line": 10,
+      "selector": ".rail .looks:focus-visible",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/preview.css",
+      "line": 23,
+      "selector": "html.proto-b .rail .looks",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".looks"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv",
+     ".looks"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "initial",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv.looks:nth-of-type(1) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "end-of-page",
+    "text200"
+   ]
+  },
+  {
+   "id": "clip.text:5e8b7aece1",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "legislature",
+   "state": {
+    "label": "initial",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(4) > span",
+   "text": "Settings",
+   "rect": {
+    "x": 137,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 49.7,
+    "unit": "px",
+    "overX": 49.7,
+    "overY": 17,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(4) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"Settings\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(4) > span by 49.7 px",
+   "evidence": {
+    "screenshot": "screens/legislature-initial.png",
+    "crop": {
+     "x": 129,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_5e8b7aece1.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     },
+     {
+      "file": "src/preview.css",
+      "line": 26,
+      "selector": "html.proto-b .rail nav .nv",
+      "media": null,
+      "declares": [
+       "width: auto!important"
+      ]
+     },
+     {
+      "file": "src/proto.css",
+      "line": 74,
+      "selector": "html.proto-b .nv",
+      "media": null,
+      "declares": [
+       "height: var(--nav)",
+       "white-space: nowrap"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 318,
+      "selector": "body[data-shell=\"a\"] .nv .ic",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "height: 17px",
+       "width: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "initial",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(4) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "end-of-page",
+    "text200"
+   ]
+  },
+  {
+   "id": "clip.text:93b7f12d6e",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "legislature",
+   "state": {
+    "label": "initial",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(2) > span",
+   "text": "How to Play",
+   "rect": {
+    "x": 63,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 53.4,
+    "unit": "px",
+    "overX": 27.6,
+    "overY": 53.4,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(2) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"How to Play\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(2) > span by 53.4 px",
+   "evidence": {
+    "screenshot": "screens/legislature-initial.png",
+    "crop": {
+     "x": 55,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_93b7f12d6e.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     },
+     {
+      "file": "src/preview.css",
+      "line": 26,
+      "selector": "html.proto-b .rail nav .nv",
+      "media": null,
+      "declares": [
+       "width: auto!important"
+      ]
+     },
+     {
+      "file": "src/proto.css",
+      "line": 74,
+      "selector": "html.proto-b .nv",
+      "media": null,
+      "declares": [
+       "height: var(--nav)",
+       "white-space: nowrap"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 318,
+      "selector": "body[data-shell=\"a\"] .nv .ic",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "height: 17px",
+       "width: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "initial",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(2) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "end-of-page",
+    "text200"
+   ]
+  },
+  {
+   "id": "clip.text:c68d3097a9",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "legislature",
+   "state": {
+    "label": "initial",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(3) > span",
+   "text": "Save and Load",
+   "rect": {
+    "x": 100,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 53.4,
+    "unit": "px",
+    "overX": 29.2,
+    "overY": 53.4,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(3) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"Save and Load\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(3) > span by 53.4 px",
+   "evidence": {
+    "screenshot": "screens/legislature-initial.png",
+    "crop": {
+     "x": 92,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_c68d3097a9.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     },
+     {
+      "file": "src/preview.css",
+      "line": 26,
+      "selector": "html.proto-b .rail nav .nv",
+      "media": null,
+      "declares": [
+       "width: auto!important"
+      ]
+     },
+     {
+      "file": "src/proto.css",
+      "line": 74,
+      "selector": "html.proto-b .nv",
+      "media": null,
+      "declares": [
+       "height: var(--nav)",
+       "white-space: nowrap"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 318,
+      "selector": "body[data-shell=\"a\"] .nv .ic",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "height: 17px",
+       "width: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "initial",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(3) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "end-of-page",
+    "text200"
+   ]
+  },
+  {
+   "id": "clip.text:f0ca1dff68",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "legislature",
+   "state": {
+    "label": "initial",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(5) > span",
+   "text": "Main Menu",
+   "rect": {
+    "x": 174,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 35.2,
+    "unit": "px",
+    "overX": 35,
+    "overY": 35.2,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(5) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"Main Menu\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(5) > span by 35.2 px",
+   "evidence": {
+    "screenshot": "screens/legislature-initial.png",
+    "crop": {
+     "x": 166,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_f0ca1dff68.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     },
+     {
+      "file": "src/preview.css",
+      "line": 26,
+      "selector": "html.proto-b .rail nav .nv",
+      "media": null,
+      "declares": [
+       "width: auto!important"
+      ]
+     },
+     {
+      "file": "src/proto.css",
+      "line": 74,
+      "selector": "html.proto-b .nv",
+      "media": null,
+      "declares": [
+       "height: var(--nav)",
+       "white-space: nowrap"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 318,
+      "selector": "body[data-shell=\"a\"] .nv .ic",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "height: 17px",
+       "width: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "initial",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(5) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "end-of-page",
+    "text200"
+   ]
+  },
+  {
+   "id": "section.empty:6bab2d12da",
+   "check": "section.empty",
+   "severity": "medium",
+   "scenario": "legislature",
+   "state": {
+    "label": "initial",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#main-content > div.lgx.lgx-a > div.lgx-a-grid:nth-of-type(3) > section.lgx-panel.lgx-caucus > h2",
+   "text": "Caucuses",
+   "rect": {
+    "x": 224,
+    "y": 2043.2,
+    "w": 681.9,
+    "h": 25.3
+   },
+   "measurement": {
+    "metric": "content-after-heading",
+    "value": 0,
+    "sectionTextChars": 0
+   },
+   "threshold": {
+    "op": ">=",
+    "value": 1
+   },
+   "standard": "WCAG 2.2 2.4.6 / editorial",
+   "message": "the heading \"Caucuses\" has nothing under it (no text, control, image or explanation)",
+   "evidence": {
+    "screenshot": null,
+    "crop": {
+     "x": 216,
+     "y": 2035,
+     "w": 698,
+     "h": 1
+    }
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/ch131-refinement.css",
+      "line": 328,
+      "selector": "html[data-graphics-sprint=\"1\"] #main-content[data-screen=\"Stories\"] > header.scene .cap",
+      "media": null,
+      "declares": [
+       "display: flex !important"
+      ]
+     },
+     {
+      "file": "src/ch131-refinement.css",
+      "line": 337,
+      "selector": "html[data-graphics-sprint=\"1\"] #main-content[data-screen=\"Stories\"] > header.scene .scene-heading",
+      "media": null,
+      "declares": [
+       "display: flex !important"
+      ]
+     },
+     {
+      "file": "src/ch112-graphics.css",
+      "line": 35,
+      "selector": "html[data-graphics-sprint=\"1\"] .shell main.view[data-screen=\"Legislature\"] .lgx .cir-mast .lgx-chambers button.lgx-chamber",
+      "media": null,
+      "declares": [
+       "display: inline-flex !important"
+      ]
+     },
+     {
+      "file": "src/ch112-graphics.css",
+      "line": 89,
+      "selector": "html[data-graphics-sprint=\"1\"] .shell main.view[data-screen=\"Legislature\"] .lgx button.lgx-link",
+      "media": null,
+      "declares": [
+       "display: inline-flex !important"
+      ]
+     },
+     {
+      "file": "src/chamber-ch70.css",
+      "line": 6,
+      "selector": "html[data-ch70on] .lgx:has(> .ch70-board) .cir-mast-copy",
+      "media": null,
+      "declares": [
+       "display: grid"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/legislature.js",
+      "line": 308,
+      "fn": "caucusPanel",
+      "token": ".lgx-caucus"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 200,
+      "fn": "seatingPanel",
+      "token": ".lgx-panel"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 219,
+      "fn": "leadershipPanel",
+      "token": ".lgx-panel"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 252,
+      "fn": "divisionPanel",
+      "token": ".lgx-panel"
+     }
+    ],
+    "tokens": [
+     "#main-content",
+     ".lgx",
+     ".lgx-a",
+     ".lgx-a-grid",
+     ".lgx-panel",
+     ".lgx-caucus"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "initial",
+    "check": "section.empty",
+    "selector": "#main-content > div.lgx.lgx-a > div.lgx-a-grid:nth-of-type(3) > section.lgx-panel.lgx-caucus > h2",
+    "metric": "content-after-heading",
+    "op": ">=",
+    "value": 1
+   },
+   "alsoIn": [
+    "text200"
+   ]
+  },
+  {
+   "id": "state.colour-only:a1e23a6ae4",
+   "check": "state.colour-only",
+   "severity": "low",
+   "scenario": "legislature",
+   "state": {
+    "label": "initial",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#lgx-tab-SH",
+   "text": "State House · your chamber",
+   "rect": {
+    "x": 1043.9,
+    "y": 153.2,
+    "w": 102.1,
+    "h": 34
+   },
+   "measurement": {
+    "metric": "state-difference",
+    "value": 1.17,
+    "differs": [
+     "text colour"
+    ],
+    "unit": ":1"
+   },
+   "threshold": {
+    "op": ">=",
+    "value": 1.3
+   },
+   "standard": "WCAG 2.2 1.4.1",
+   "message": "\"State House · your chamber\" is marked as selected by colour alone (text colour)",
+   "evidence": {
+    "screenshot": "screens/legislature-initial.png",
+    "crop": {
+     "x": 1035,
+     "y": 145,
+     "w": 119,
+     "h": 50
+    },
+    "cropFile": "crops/state.colour-only_a1e23a6ae4.png"
+   },
+   "source": {
+    "css": [],
+    "js": [],
+    "tokens": [
+     "#lgx-tab-SH"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "initial",
+    "check": "state.colour-only",
+    "selector": "#lgx-tab-SH",
+    "metric": "state-difference",
+    "op": ">=",
+    "value": 1.3
+   },
+   "alsoIn": [
+    "end-of-page",
+    "zoom200",
+    "text200"
+   ]
+  },
+  {
+   "id": "target.small:18fac103fa",
+   "check": "target.small",
+   "severity": "low",
+   "scenario": "legislature",
+   "state": {
+    "label": "end-of-page",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#main-content > div.lgx.lgx-a > div.lgx-a-grid:nth-of-type(3) > details.lgx-panel.lgx-record-all > summary",
+   "text": "Recently resolved and the legislative record (2 bills)",
+   "rect": {
+    "x": 921.9,
+    "y": 588.2,
+    "w": 494.1,
+    "h": 16
+   },
+   "measurement": {
+    "metric": "min-side",
+    "value": 16,
+    "unit": "px"
+   },
+   "threshold": {
+    "op": ">=",
+    "value": 24
+   },
+   "standard": "WCAG 2.2 2.5.8",
+   "message": "\"Recently resolved and the legislative record (2 bills)\" is 494x16 px, below the 24 px target size",
+   "evidence": {
+    "screenshot": "screens/legislature-end-of-page.png",
+    "crop": {
+     "x": 913,
+     "y": 580,
+     "w": 511,
+     "h": 32
+    },
+    "cropFile": "crops/target.small_18fac103fa.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/chamber-institutional.css",
+      "line": 284,
+      "selector": ".lgx.cir-refined .lgx-record-all",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 88,
+      "selector": ".lgx .lgx-record-all",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 89,
+      "selector": ".lgx .lgx-record-all>summary",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/chamber-institutional.css",
+      "line": 127,
+      "selector": ".lgx.cir-refined .lgx-panel",
+      "media": null,
+      "declares": [
+       "padding: 14px 0 16px"
+      ]
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 24,
+      "selector": ".lgx .lgx-panel",
+      "media": null,
+      "declares": [
+       "min-width: 0",
+       "padding: 15px 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/legislature.js",
+      "line": 354,
+      "fn": "resolvedPanel",
+      "token": ".lgx-record-all"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 200,
+      "fn": "seatingPanel",
+      "token": ".lgx-panel"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 219,
+      "fn": "leadershipPanel",
+      "token": ".lgx-panel"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 252,
+      "fn": "divisionPanel",
+      "token": ".lgx-panel"
+     }
+    ],
+    "tokens": [
+     "#main-content",
+     ".lgx",
+     ".lgx-a",
+     ".lgx-a-grid",
+     ".lgx-panel",
+     ".lgx-record-all"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "end-of-page",
+    "check": "target.small",
+    "selector": "#main-content > div.lgx.lgx-a > div.lgx-a-grid:nth-of-type(3) > details.lgx-panel.lgx-record-all > summary",
+    "metric": "min-side",
+    "op": ">=",
+    "value": 24
+   },
+   "alsoIn": []
+  },
+  {
+   "id": "target.small:2d798517e8",
+   "check": "target.small",
+   "severity": "low",
+   "scenario": "legislature",
+   "state": {
+    "label": "end-of-page",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "div.lgx.lgx-a > section.lgx-panel.lgx-committees:nth-of-type(2) > div.lgx-comm-grid:nth-of-type(1) > article.lgx-committee:nth-of-type(6) > details.lgx-member-list > summary",
+   "text": "Members (33)",
+   "rect": {
+    "x": 527,
+    "y": 457.8,
+    "w": 283,
+    "h": 16.7
+   },
+   "measurement": {
+    "metric": "min-side",
+    "value": 16.7,
+    "unit": "px"
+   },
+   "threshold": {
+    "op": ">=",
+    "value": 24
+   },
+   "standard": "WCAG 2.2 2.5.8",
+   "message": "\"Members (33)\" is 283x17 px, below the 24 px target size",
+   "evidence": {
+    "screenshot": "screens/legislature-end-of-page.png",
+    "crop": {
+     "x": 519,
+     "y": 449,
+     "w": 299,
+     "h": 33
+    },
+    "cropFile": "crops/target.small_2d798517e8.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/ch151-focus.css",
+      "line": 90,
+      "selector": "html[data-graphics-sprint=\"1\"] main.view[data-screen=\"Legislature\"] .lgx .lgx-committee > .lgx-member-list",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 144,
+      "selector": ".lgx .lgx-member-list",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 145,
+      "selector": ".lgx .lgx-member-list summary",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 146,
+      "selector": ".lgx .lgx-member-list p",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/chamber-institutional.css",
+      "line": 127,
+      "selector": ".lgx.cir-refined .lgx-panel",
+      "media": null,
+      "declares": [
+       "padding: 14px 0 16px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/legislature.js",
+      "line": 293,
+      "fn": "committeePanel",
+      "token": ".lgx-member-list"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 200,
+      "fn": "seatingPanel",
+      "token": ".lgx-panel"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 219,
+      "fn": "leadershipPanel",
+      "token": ".lgx-panel"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 252,
+      "fn": "divisionPanel",
+      "token": ".lgx-panel"
+     }
+    ],
+    "tokens": [
+     ".lgx",
+     ".lgx-a",
+     ".lgx-panel",
+     ".lgx-committees",
+     ".lgx-comm-grid",
+     ".lgx-committee",
+     ".lgx-member-list"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "end-of-page",
+    "check": "target.small",
+    "selector": "div.lgx.lgx-a > section.lgx-panel.lgx-committees:nth-of-type(2) > div.lgx-comm-grid:nth-of-type(1) > article.lgx-committee:nth-of-type(6) > details.lgx-member-list > summary",
+    "metric": "min-side",
+    "op": ">=",
+    "value": 24
+   },
+   "alsoIn": []
+  },
+  {
+   "id": "target.small:392fc6da1d",
+   "check": "target.small",
+   "severity": "low",
+   "scenario": "legislature",
+   "state": {
+    "label": "end-of-page",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "div.lgx.lgx-a > section.lgx-panel.lgx-committees:nth-of-type(2) > div.lgx-comm-grid:nth-of-type(1) > article.lgx-committee:nth-of-type(1) > details.lgx-member-list > summary",
+   "text": "Members (33)",
+   "rect": {
+    "x": 224,
+    "y": 259.7,
+    "w": 283,
+    "h": 16.7
+   },
+   "measurement": {
+    "metric": "min-side",
+    "value": 16.7,
+    "unit": "px"
+   },
+   "threshold": {
+    "op": ">=",
+    "value": 24
+   },
+   "standard": "WCAG 2.2 2.5.8",
+   "message": "\"Members (33)\" is 283x17 px, below the 24 px target size",
+   "evidence": {
+    "screenshot": "screens/legislature-end-of-page.png",
+    "crop": {
+     "x": 216,
+     "y": 251,
+     "w": 299,
+     "h": 33
+    },
+    "cropFile": "crops/target.small_392fc6da1d.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/ch151-focus.css",
+      "line": 90,
+      "selector": "html[data-graphics-sprint=\"1\"] main.view[data-screen=\"Legislature\"] .lgx .lgx-committee > .lgx-member-list",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 144,
+      "selector": ".lgx .lgx-member-list",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 145,
+      "selector": ".lgx .lgx-member-list summary",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 146,
+      "selector": ".lgx .lgx-member-list p",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/chamber-institutional.css",
+      "line": 127,
+      "selector": ".lgx.cir-refined .lgx-panel",
+      "media": null,
+      "declares": [
+       "padding: 14px 0 16px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/legislature.js",
+      "line": 293,
+      "fn": "committeePanel",
+      "token": ".lgx-member-list"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 200,
+      "fn": "seatingPanel",
+      "token": ".lgx-panel"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 219,
+      "fn": "leadershipPanel",
+      "token": ".lgx-panel"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 252,
+      "fn": "divisionPanel",
+      "token": ".lgx-panel"
+     }
+    ],
+    "tokens": [
+     ".lgx",
+     ".lgx-a",
+     ".lgx-panel",
+     ".lgx-committees",
+     ".lgx-comm-grid",
+     ".lgx-committee",
+     ".lgx-member-list"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "end-of-page",
+    "check": "target.small",
+    "selector": "div.lgx.lgx-a > section.lgx-panel.lgx-committees:nth-of-type(2) > div.lgx-comm-grid:nth-of-type(1) > article.lgx-committee:nth-of-type(1) > details.lgx-member-list > summary",
+    "metric": "min-side",
+    "op": ">=",
+    "value": 24
+   },
+   "alsoIn": []
+  },
+  {
+   "id": "target.small:5494be8ea1",
+   "check": "target.small",
+   "severity": "low",
+   "scenario": "legislature",
+   "state": {
+    "label": "end-of-page",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "div.lgx.lgx-a > section.lgx-panel.lgx-committees:nth-of-type(2) > div.lgx-comm-grid:nth-of-type(1) > article.lgx-committee:nth-of-type(5) > details.lgx-member-list > summary",
+   "text": "Members (33)",
+   "rect": {
+    "x": 224,
+    "y": 457.8,
+    "w": 283,
+    "h": 16.7
+   },
+   "measurement": {
+    "metric": "min-side",
+    "value": 16.7,
+    "unit": "px"
+   },
+   "threshold": {
+    "op": ">=",
+    "value": 24
+   },
+   "standard": "WCAG 2.2 2.5.8",
+   "message": "\"Members (33)\" is 283x17 px, below the 24 px target size",
+   "evidence": {
+    "screenshot": "screens/legislature-end-of-page.png",
+    "crop": {
+     "x": 216,
+     "y": 449,
+     "w": 299,
+     "h": 33
+    },
+    "cropFile": "crops/target.small_5494be8ea1.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/ch151-focus.css",
+      "line": 90,
+      "selector": "html[data-graphics-sprint=\"1\"] main.view[data-screen=\"Legislature\"] .lgx .lgx-committee > .lgx-member-list",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 144,
+      "selector": ".lgx .lgx-member-list",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 145,
+      "selector": ".lgx .lgx-member-list summary",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 146,
+      "selector": ".lgx .lgx-member-list p",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/chamber-institutional.css",
+      "line": 127,
+      "selector": ".lgx.cir-refined .lgx-panel",
+      "media": null,
+      "declares": [
+       "padding: 14px 0 16px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/legislature.js",
+      "line": 293,
+      "fn": "committeePanel",
+      "token": ".lgx-member-list"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 200,
+      "fn": "seatingPanel",
+      "token": ".lgx-panel"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 219,
+      "fn": "leadershipPanel",
+      "token": ".lgx-panel"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 252,
+      "fn": "divisionPanel",
+      "token": ".lgx-panel"
+     }
+    ],
+    "tokens": [
+     ".lgx",
+     ".lgx-a",
+     ".lgx-panel",
+     ".lgx-committees",
+     ".lgx-comm-grid",
+     ".lgx-committee",
+     ".lgx-member-list"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "end-of-page",
+    "check": "target.small",
+    "selector": "div.lgx.lgx-a > section.lgx-panel.lgx-committees:nth-of-type(2) > div.lgx-comm-grid:nth-of-type(1) > article.lgx-committee:nth-of-type(5) > details.lgx-member-list > summary",
+    "metric": "min-side",
+    "op": ">=",
+    "value": 24
+   },
+   "alsoIn": []
+  },
+  {
+   "id": "target.small:a1829034c8",
+   "check": "target.small",
+   "severity": "low",
+   "scenario": "legislature",
+   "state": {
+    "label": "end-of-page",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "div.lgx.lgx-a > section.lgx-panel.lgx-committees:nth-of-type(2) > div.lgx-comm-grid:nth-of-type(1) > article.lgx-committee:nth-of-type(2) > details.lgx-member-list > summary",
+   "text": "Members (33)",
+   "rect": {
+    "x": 527,
+    "y": 259.7,
+    "w": 283,
+    "h": 16.7
+   },
+   "measurement": {
+    "metric": "min-side",
+    "value": 16.7,
+    "unit": "px"
+   },
+   "threshold": {
+    "op": ">=",
+    "value": 24
+   },
+   "standard": "WCAG 2.2 2.5.8",
+   "message": "\"Members (33)\" is 283x17 px, below the 24 px target size",
+   "evidence": {
+    "screenshot": "screens/legislature-end-of-page.png",
+    "crop": {
+     "x": 519,
+     "y": 251,
+     "w": 299,
+     "h": 33
+    },
+    "cropFile": "crops/target.small_a1829034c8.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/ch151-focus.css",
+      "line": 90,
+      "selector": "html[data-graphics-sprint=\"1\"] main.view[data-screen=\"Legislature\"] .lgx .lgx-committee > .lgx-member-list",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 144,
+      "selector": ".lgx .lgx-member-list",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 145,
+      "selector": ".lgx .lgx-member-list summary",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 146,
+      "selector": ".lgx .lgx-member-list p",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/chamber-institutional.css",
+      "line": 127,
+      "selector": ".lgx.cir-refined .lgx-panel",
+      "media": null,
+      "declares": [
+       "padding: 14px 0 16px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/legislature.js",
+      "line": 293,
+      "fn": "committeePanel",
+      "token": ".lgx-member-list"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 200,
+      "fn": "seatingPanel",
+      "token": ".lgx-panel"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 219,
+      "fn": "leadershipPanel",
+      "token": ".lgx-panel"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 252,
+      "fn": "divisionPanel",
+      "token": ".lgx-panel"
+     }
+    ],
+    "tokens": [
+     ".lgx",
+     ".lgx-a",
+     ".lgx-panel",
+     ".lgx-committees",
+     ".lgx-comm-grid",
+     ".lgx-committee",
+     ".lgx-member-list"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "end-of-page",
+    "check": "target.small",
+    "selector": "div.lgx.lgx-a > section.lgx-panel.lgx-committees:nth-of-type(2) > div.lgx-comm-grid:nth-of-type(1) > article.lgx-committee:nth-of-type(2) > details.lgx-member-list > summary",
+    "metric": "min-side",
+    "op": ">=",
+    "value": 24
+   },
+   "alsoIn": []
+  },
+  {
+   "id": "target.small:c565de2c46",
+   "check": "target.small",
+   "severity": "low",
+   "scenario": "legislature",
+   "state": {
+    "label": "end-of-page",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#main-content > div.lgx.lgx-a > details.lgx-routine > summary",
+   "text": "Routine business in the State House 6 bills handled by the c",
+   "rect": {
+    "x": 224,
+    "y": 675.1,
+    "w": 1192,
+    "h": 16
+   },
+   "measurement": {
+    "metric": "min-side",
+    "value": 16,
+    "unit": "px"
+   },
+   "threshold": {
+    "op": ">=",
+    "value": 24
+   },
+   "standard": "WCAG 2.2 2.5.8",
+   "message": "\"Routine business in the State House 6 bills handled by the c\" is 1192x16 px, below the 24 px target size",
+   "evidence": {
+    "screenshot": "screens/legislature-end-of-page.png",
+    "crop": {
+     "x": 216,
+     "y": 667,
+     "w": 1208,
+     "h": 32
+    },
+    "cropFile": "crops/target.small_c565de2c46.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/chamber-institutional.css",
+      "line": 285,
+      "selector": ".lgx.cir-refined .lgx-routine",
+      "media": null,
+      "declares": [
+       "padding: 10px 0"
+      ]
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 85,
+      "selector": ".lgx .lgx-routine",
+      "media": null,
+      "declares": [
+       "padding: 12px 15px"
+      ]
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 86,
+      "selector": ".lgx .lgx-routine>summary",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 87,
+      "selector": ".lgx .lgx-routine>summary small",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/ch131-refinement.css",
+      "line": 317,
+      "selector": "html[data-graphics-sprint=\"1\"] #main-content[data-screen=\"Stories\"] > header.scene",
+      "media": null,
+      "declares": [
+       "min-height: 0 !important",
+       "height: auto !important",
+       "padding: 13px 20px !important"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/legislature.js",
+      "line": 346,
+      "fn": "routinePanel",
+      "token": ".lgx-routine"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 470,
+      "fn": "floorPanelB",
+      "token": ".lgx-a"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": "#main-content"
+     }
+    ],
+    "tokens": [
+     "#main-content",
+     ".lgx",
+     ".lgx-a",
+     ".lgx-routine"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "end-of-page",
+    "check": "target.small",
+    "selector": "#main-content > div.lgx.lgx-a > details.lgx-routine > summary",
+    "metric": "min-side",
+    "op": ">=",
+    "value": 24
+   },
+   "alsoIn": []
+  },
+  {
+   "id": "target.small:cca3ea13da",
+   "check": "target.small",
+   "severity": "low",
+   "scenario": "legislature",
+   "state": {
+    "label": "end-of-page",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "div.lgx.lgx-a > section.lgx-panel.lgx-committees:nth-of-type(2) > div.lgx-comm-grid:nth-of-type(1) > article.lgx-committee:nth-of-type(4) > details.lgx-member-list > summary",
+   "text": "Members (33)",
+   "rect": {
+    "x": 1133,
+    "y": 259.7,
+    "w": 283,
+    "h": 16.7
+   },
+   "measurement": {
+    "metric": "min-side",
+    "value": 16.7,
+    "unit": "px"
+   },
+   "threshold": {
+    "op": ">=",
+    "value": 24
+   },
+   "standard": "WCAG 2.2 2.5.8",
+   "message": "\"Members (33)\" is 283x17 px, below the 24 px target size",
+   "evidence": {
+    "screenshot": "screens/legislature-end-of-page.png",
+    "crop": {
+     "x": 1125,
+     "y": 251,
+     "w": 299,
+     "h": 33
+    },
+    "cropFile": "crops/target.small_cca3ea13da.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/ch151-focus.css",
+      "line": 90,
+      "selector": "html[data-graphics-sprint=\"1\"] main.view[data-screen=\"Legislature\"] .lgx .lgx-committee > .lgx-member-list",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 144,
+      "selector": ".lgx .lgx-member-list",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 145,
+      "selector": ".lgx .lgx-member-list summary",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 146,
+      "selector": ".lgx .lgx-member-list p",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/chamber-institutional.css",
+      "line": 127,
+      "selector": ".lgx.cir-refined .lgx-panel",
+      "media": null,
+      "declares": [
+       "padding: 14px 0 16px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/legislature.js",
+      "line": 293,
+      "fn": "committeePanel",
+      "token": ".lgx-member-list"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 200,
+      "fn": "seatingPanel",
+      "token": ".lgx-panel"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 219,
+      "fn": "leadershipPanel",
+      "token": ".lgx-panel"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 252,
+      "fn": "divisionPanel",
+      "token": ".lgx-panel"
+     }
+    ],
+    "tokens": [
+     ".lgx",
+     ".lgx-a",
+     ".lgx-panel",
+     ".lgx-committees",
+     ".lgx-comm-grid",
+     ".lgx-committee",
+     ".lgx-member-list"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "end-of-page",
+    "check": "target.small",
+    "selector": "div.lgx.lgx-a > section.lgx-panel.lgx-committees:nth-of-type(2) > div.lgx-comm-grid:nth-of-type(1) > article.lgx-committee:nth-of-type(4) > details.lgx-member-list > summary",
+    "metric": "min-side",
+    "op": ">=",
+    "value": 24
+   },
+   "alsoIn": []
+  },
+  {
+   "id": "target.small:ee0ce58d59",
+   "check": "target.small",
+   "severity": "low",
+   "scenario": "legislature",
+   "state": {
+    "label": "initial",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "div.lgx.lgx-a > div.cir-floor:nth-of-type(1) > div.cir-floor-main:nth-of-type(1) > section.lgx-panel.lgx-division:nth-of-type(1) > details.lgx-breakdown > summary",
+   "text": "Names by recorded vote",
+   "rect": {
+    "x": 224,
+    "y": 437.6,
+    "w": 613.2,
+    "h": 17.4
+   },
+   "measurement": {
+    "metric": "min-side",
+    "value": 17.4,
+    "unit": "px"
+   },
+   "threshold": {
+    "op": ">=",
+    "value": 24
+   },
+   "standard": "WCAG 2.2 2.5.8",
+   "message": "\"Names by recorded vote\" is 613x17 px, below the 24 px target size",
+   "evidence": {
+    "screenshot": "screens/legislature-initial.png",
+    "crop": {
+     "x": 216,
+     "y": 429,
+     "w": 630,
+     "h": 34
+    },
+    "cropFile": "crops/target.small_ee0ce58d59.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/chamber-institutional.css",
+      "line": 257,
+      "selector": ".lgx.cir-refined .lgx-breakdown",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/chamber-institutional.css",
+      "line": 258,
+      "selector": ".lgx.cir-refined .lgx-breakdown summary",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 167,
+      "selector": ".lgx .lgx-breakdown",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 168,
+      "selector": ".lgx .lgx-breakdown summary",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/chamber-institutional.css",
+      "line": 127,
+      "selector": ".lgx.cir-refined .lgx-panel",
+      "media": null,
+      "declares": [
+       "padding: 14px 0 16px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/legislature.js",
+      "line": 152,
+      "fn": "voteDetails",
+      "token": ".lgx-breakdown"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 252,
+      "fn": "divisionPanel",
+      "token": ".lgx-division"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 200,
+      "fn": "seatingPanel",
+      "token": ".lgx-panel"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 219,
+      "fn": "leadershipPanel",
+      "token": ".lgx-panel"
+     }
+    ],
+    "tokens": [
+     ".lgx",
+     ".lgx-a",
+     ".cir-floor",
+     ".cir-floor-main",
+     ".lgx-panel",
+     ".lgx-division",
+     ".lgx-breakdown"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "initial",
+    "check": "target.small",
+    "selector": "div.lgx.lgx-a > div.cir-floor:nth-of-type(1) > div.cir-floor-main:nth-of-type(1) > section.lgx-panel.lgx-division:nth-of-type(1) > details.lgx-breakdown > summary",
+    "metric": "min-side",
+    "op": ">=",
+    "value": 24
+   },
+   "alsoIn": [
+    "text200"
+   ]
+  },
+  {
+   "id": "target.small:fed59d71fe",
+   "check": "target.small",
+   "severity": "low",
+   "scenario": "legislature",
+   "state": {
+    "label": "end-of-page",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "div.lgx.lgx-a > section.lgx-panel.lgx-committees:nth-of-type(2) > div.lgx-comm-grid:nth-of-type(1) > article.lgx-committee:nth-of-type(3) > details.lgx-member-list > summary",
+   "text": "Members (33)",
+   "rect": {
+    "x": 830,
+    "y": 259.7,
+    "w": 283,
+    "h": 16.7
+   },
+   "measurement": {
+    "metric": "min-side",
+    "value": 16.7,
+    "unit": "px"
+   },
+   "threshold": {
+    "op": ">=",
+    "value": 24
+   },
+   "standard": "WCAG 2.2 2.5.8",
+   "message": "\"Members (33)\" is 283x17 px, below the 24 px target size",
+   "evidence": {
+    "screenshot": "screens/legislature-end-of-page.png",
+    "crop": {
+     "x": 822,
+     "y": 251,
+     "w": 299,
+     "h": 33
+    },
+    "cropFile": "crops/target.small_fed59d71fe.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/ch151-focus.css",
+      "line": 90,
+      "selector": "html[data-graphics-sprint=\"1\"] main.view[data-screen=\"Legislature\"] .lgx .lgx-committee > .lgx-member-list",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 144,
+      "selector": ".lgx .lgx-member-list",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 145,
+      "selector": ".lgx .lgx-member-list summary",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/legislature.css",
+      "line": 146,
+      "selector": ".lgx .lgx-member-list p",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/chamber-institutional.css",
+      "line": 127,
+      "selector": ".lgx.cir-refined .lgx-panel",
+      "media": null,
+      "declares": [
+       "padding: 14px 0 16px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/legislature.js",
+      "line": 293,
+      "fn": "committeePanel",
+      "token": ".lgx-member-list"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 200,
+      "fn": "seatingPanel",
+      "token": ".lgx-panel"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 219,
+      "fn": "leadershipPanel",
+      "token": ".lgx-panel"
+     },
+     {
+      "file": "src/legislature.js",
+      "line": 252,
+      "fn": "divisionPanel",
+      "token": ".lgx-panel"
+     }
+    ],
+    "tokens": [
+     ".lgx",
+     ".lgx-a",
+     ".lgx-panel",
+     ".lgx-committees",
+     ".lgx-comm-grid",
+     ".lgx-committee",
+     ".lgx-member-list"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "end-of-page",
+    "check": "target.small",
+    "selector": "div.lgx.lgx-a > section.lgx-panel.lgx-committees:nth-of-type(2) > div.lgx-comm-grid:nth-of-type(1) > article.lgx-committee:nth-of-type(3) > details.lgx-member-list > summary",
+    "metric": "min-side",
+    "op": ">=",
+    "value": 24
+   },
+   "alsoIn": []
+  }
+ ],
+ "review": [],
+ "summary": {
+  "total": 16,
+  "bySeverity": {
+   "blocker": 0,
+   "high": 5,
+   "medium": 1,
+   "low": 10,
+   "review": 0
+  },
+  "byCheck": {
+   "clip.text": 5,
+   "section.empty": 1,
+   "state.colour-only": 1,
+   "target.small": 9
+  }
+ }
+}

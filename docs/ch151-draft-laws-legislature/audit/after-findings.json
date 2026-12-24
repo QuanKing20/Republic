@@ -1,0 +1,2857 @@
+{
+ "schema": "republic.visual.findings/1",
+ "revision": "f65388093b4b8db018866440ed0a9f5688846fa4",
+ "tool": {
+  "name": "republic-visual-audit",
+  "version": 1,
+  "thresholds": {
+   "textContrast": 4.5,
+   "largeTextContrast": 3,
+   "comfortContrast": 7,
+   "nonTextContrast": 3,
+   "largePx": 24,
+   "largeBoldPx": 18.66,
+   "bgPercentile": 0.05,
+   "controlVisibleMin": 0.98,
+   "hitMin": 0.8,
+   "tinyTarget": 24,
+   "stateBgContrast": 1.3,
+   "stateInkContrast": 1.5,
+   "stateBgDeltaE": 10,
+   "stateInkDeltaE": 15,
+   "focusChangedPx": 8,
+   "focusMinRatio": 3,
+   "clipTolerancePx": 1.5,
+   "headingNearPx": 900
+  }
+ },
+ "environment": {
+  "node": "v26.14.0",
+  "platform": "win32",
+  "browser": "chromium (Playwright)",
+  "deviceScaleFactor": 1
+ },
+ "scenarios": [
+  {
+   "scenario": "draft",
+   "view": "w1440",
+   "screenshot": "screens/draft-w1440.png",
+   "texts": 82,
+   "controls": 50,
+   "textBehindOtherContent": 4,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 78,
+    "box": 0
+   }
+  },
+  {
+   "scenario": "draft",
+   "view": "w1920",
+   "screenshot": "screens/draft-w1920.png",
+   "texts": 84,
+   "controls": 50,
+   "textBehindOtherContent": 4,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 80,
+    "box": 0
+   }
+  },
+  {
+   "scenario": "draft",
+   "view": "w2560",
+   "screenshot": "screens/draft-w2560.png",
+   "texts": 63,
+   "controls": 50,
+   "textBehindOtherContent": 2,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 61,
+    "box": 0
+   }
+  },
+  {
+   "scenario": "draft",
+   "view": "text125",
+   "screenshot": "screens/draft-text125.png",
+   "texts": 82,
+   "controls": 50,
+   "textBehindOtherContent": 4,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 78,
+    "box": 0
+   }
+  },
+  {
+   "scenario": "draft",
+   "view": "text150",
+   "screenshot": "screens/draft-text150.png",
+   "texts": 82,
+   "controls": 50,
+   "textBehindOtherContent": 4,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 78,
+    "box": 0
+   }
+  },
+  {
+   "scenario": "draft",
+   "view": "panes",
+   "screenshot": "screens/draft-panes.png",
+   "texts": 171,
+   "controls": 100,
+   "scrolls": 2,
+   "pageRoom": 413,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 158,
+    "box": 0
+   },
+   "panes": []
+  },
+  {
+   "scenario": "laws",
+   "view": "w1440",
+   "screenshot": "screens/laws-w1440.png",
+   "texts": 69,
+   "controls": 32,
+   "textBehindOtherContent": 4,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 65,
+    "box": 0
+   }
+  },
+  {
+   "scenario": "laws",
+   "view": "w1920",
+   "screenshot": "screens/laws-w1920.png",
+   "texts": 75,
+   "controls": 32,
+   "textBehindOtherContent": 4,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 71,
+    "box": 0
+   }
+  },
+  {
+   "scenario": "laws",
+   "view": "w2560",
+   "screenshot": "screens/laws-w2560.png",
+   "texts": 68,
+   "controls": 32,
+   "textBehindOtherContent": 2,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 66,
+    "box": 0
+   }
+  },
+  {
+   "scenario": "laws",
+   "view": "text125",
+   "screenshot": "screens/laws-text125.png",
+   "texts": 69,
+   "controls": 32,
+   "textBehindOtherContent": 4,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 65,
+    "box": 0
+   }
+  },
+  {
+   "scenario": "laws",
+   "view": "text150",
+   "screenshot": "screens/laws-text150.png",
+   "texts": 69,
+   "controls": 32,
+   "textBehindOtherContent": 4,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 65,
+    "box": 0
+   }
+  },
+  {
+   "scenario": "laws",
+   "view": "panes",
+   "screenshot": "screens/laws-panes.png",
+   "texts": 133,
+   "controls": 64,
+   "scrolls": 2,
+   "pageRoom": 1181,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 124,
+    "box": 0
+   },
+   "panes": []
+  },
+  {
+   "scenario": "legislature",
+   "view": "w1440",
+   "screenshot": "screens/legislature-w1440.png",
+   "texts": 117,
+   "controls": 63,
+   "textBehindOtherContent": 4,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 113,
+    "box": 0
+   }
+  },
+  {
+   "scenario": "legislature",
+   "view": "w1920",
+   "screenshot": "screens/legislature-w1920.png",
+   "texts": 124,
+   "controls": 63,
+   "textBehindOtherContent": 4,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 120,
+    "box": 0
+   }
+  },
+  {
+   "scenario": "legislature",
+   "view": "w2560",
+   "screenshot": "screens/legislature-w2560.png",
+   "texts": 108,
+   "controls": 63,
+   "textBehindOtherContent": 2,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 106,
+    "box": 0
+   }
+  },
+  {
+   "scenario": "legislature",
+   "view": "text125",
+   "screenshot": "screens/legislature-text125.png",
+   "texts": 117,
+   "controls": 63,
+   "textBehindOtherContent": 4,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 113,
+    "box": 0
+   }
+  },
+  {
+   "scenario": "legislature",
+   "view": "text150",
+   "screenshot": "screens/legislature-text150.png",
+   "texts": 116,
+   "controls": 63,
+   "textBehindOtherContent": 4,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 112,
+    "box": 0
+   }
+  },
+  {
+   "scenario": "legislature",
+   "view": "panes",
+   "screenshot": "screens/legislature-panes.png",
+   "texts": 171,
+   "controls": 126,
+   "scrolls": 2,
+   "pageRoom": 1512,
+   "contrastBasis": {
+    "halo": 0,
+    "glyph": 157,
+    "box": 0
+   },
+   "panes": []
+  }
+ ],
+ "coverage": {
+  "views": 18,
+  "expected": 18,
+  "complete": true,
+  "errors": []
+ },
+ "findings": [
+  {
+   "id": "clip.text:1b6bf2b239",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "legislature",
+   "state": {
+    "label": "w1440",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv.looks:nth-of-type(1) > span",
+   "text": "Designs",
+   "rect": {
+    "x": 26,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 52.7,
+    "unit": "px",
+    "overX": 52.7,
+    "overY": 17,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv.looks:nth-of-type(1) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"Designs\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv.looks:nth-of-type(1) > span by 52.7 px",
+   "evidence": {
+    "screenshot": "screens/legislature-w1440.png",
+    "crop": {
+     "x": 18,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_1b6bf2b239.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/preview.css",
+      "line": 5,
+      "selector": ".rail .looks",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/preview.css",
+      "line": 10,
+      "selector": ".rail .looks:focus-visible",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/preview.css",
+      "line": 23,
+      "selector": "html.proto-b .rail .looks",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".looks"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv",
+     ".looks"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "w1440",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv.looks:nth-of-type(1) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "w1920",
+    "w2560",
+    "text125",
+    "text150",
+    "scrolled"
+   ]
+  },
+  {
+   "id": "clip.text:25126ee58e",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "laws",
+   "state": {
+    "label": "w1440",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(2) > span",
+   "text": "How to Play",
+   "rect": {
+    "x": 63,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 53.4,
+    "unit": "px",
+    "overX": 27.6,
+    "overY": 53.4,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(2) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"How to Play\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(2) > span by 53.4 px",
+   "evidence": {
+    "screenshot": "screens/laws-w1440.png",
+    "crop": {
+     "x": 55,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_25126ee58e.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     },
+     {
+      "file": "src/preview.css",
+      "line": 26,
+      "selector": "html.proto-b .rail nav .nv",
+      "media": null,
+      "declares": [
+       "width: auto!important"
+      ]
+     },
+     {
+      "file": "src/proto.css",
+      "line": 74,
+      "selector": "html.proto-b .nv",
+      "media": null,
+      "declares": [
+       "height: var(--nav)",
+       "white-space: nowrap"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 318,
+      "selector": "body[data-shell=\"a\"] .nv .ic",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "height: 17px",
+       "width: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv"
+    ]
+   },
+   "assertion": {
+    "scenario": "laws",
+    "state": "w1440",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(2) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "w1920",
+    "w2560",
+    "text125",
+    "text150",
+    "scrolled"
+   ]
+  },
+  {
+   "id": "clip.text:26a668141e",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "legislature",
+   "state": {
+    "label": "w1440",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(4) > span",
+   "text": "Settings",
+   "rect": {
+    "x": 137,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 49.7,
+    "unit": "px",
+    "overX": 49.7,
+    "overY": 17,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(4) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"Settings\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(4) > span by 49.7 px",
+   "evidence": {
+    "screenshot": "screens/legislature-w1440.png",
+    "crop": {
+     "x": 129,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_26a668141e.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     },
+     {
+      "file": "src/preview.css",
+      "line": 26,
+      "selector": "html.proto-b .rail nav .nv",
+      "media": null,
+      "declares": [
+       "width: auto!important"
+      ]
+     },
+     {
+      "file": "src/proto.css",
+      "line": 74,
+      "selector": "html.proto-b .nv",
+      "media": null,
+      "declares": [
+       "height: var(--nav)",
+       "white-space: nowrap"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 318,
+      "selector": "body[data-shell=\"a\"] .nv .ic",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "height: 17px",
+       "width: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "w1440",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(4) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "w1920",
+    "w2560",
+    "text125",
+    "text150",
+    "scrolled"
+   ]
+  },
+  {
+   "id": "clip.text:3cc4523de9",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "laws",
+   "state": {
+    "label": "w1440",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(5) > span",
+   "text": "Main Menu",
+   "rect": {
+    "x": 174,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 35.2,
+    "unit": "px",
+    "overX": 35,
+    "overY": 35.2,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(5) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"Main Menu\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(5) > span by 35.2 px",
+   "evidence": {
+    "screenshot": "screens/laws-w1440.png",
+    "crop": {
+     "x": 166,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_3cc4523de9.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     },
+     {
+      "file": "src/preview.css",
+      "line": 26,
+      "selector": "html.proto-b .rail nav .nv",
+      "media": null,
+      "declares": [
+       "width: auto!important"
+      ]
+     },
+     {
+      "file": "src/proto.css",
+      "line": 74,
+      "selector": "html.proto-b .nv",
+      "media": null,
+      "declares": [
+       "height: var(--nav)",
+       "white-space: nowrap"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 318,
+      "selector": "body[data-shell=\"a\"] .nv .ic",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "height: 17px",
+       "width: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv"
+    ]
+   },
+   "assertion": {
+    "scenario": "laws",
+    "state": "w1440",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(5) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "w1920",
+    "w2560",
+    "text125",
+    "text150",
+    "scrolled"
+   ]
+  },
+  {
+   "id": "clip.text:56b84f53a1",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "laws",
+   "state": {
+    "label": "w1440",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv.looks:nth-of-type(1) > span",
+   "text": "Designs",
+   "rect": {
+    "x": 26,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 52.7,
+    "unit": "px",
+    "overX": 52.7,
+    "overY": 17,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv.looks:nth-of-type(1) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"Designs\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv.looks:nth-of-type(1) > span by 52.7 px",
+   "evidence": {
+    "screenshot": "screens/laws-w1440.png",
+    "crop": {
+     "x": 18,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_56b84f53a1.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/preview.css",
+      "line": 5,
+      "selector": ".rail .looks",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/preview.css",
+      "line": 10,
+      "selector": ".rail .looks:focus-visible",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/preview.css",
+      "line": 23,
+      "selector": "html.proto-b .rail .looks",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".looks"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv",
+     ".looks"
+    ]
+   },
+   "assertion": {
+    "scenario": "laws",
+    "state": "w1440",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv.looks:nth-of-type(1) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "w1920",
+    "w2560",
+    "text125",
+    "text150",
+    "scrolled"
+   ]
+  },
+  {
+   "id": "clip.text:632be6e980",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "draft",
+   "state": {
+    "label": "w1440",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(2) > span",
+   "text": "How to Play",
+   "rect": {
+    "x": 63,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 53.4,
+    "unit": "px",
+    "overX": 27.6,
+    "overY": 53.4,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(2) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"How to Play\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(2) > span by 53.4 px",
+   "evidence": {
+    "screenshot": "screens/draft-w1440.png",
+    "crop": {
+     "x": 55,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_632be6e980.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     },
+     {
+      "file": "src/preview.css",
+      "line": 26,
+      "selector": "html.proto-b .rail nav .nv",
+      "media": null,
+      "declares": [
+       "width: auto!important"
+      ]
+     },
+     {
+      "file": "src/proto.css",
+      "line": 74,
+      "selector": "html.proto-b .nv",
+      "media": null,
+      "declares": [
+       "height: var(--nav)",
+       "white-space: nowrap"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 318,
+      "selector": "body[data-shell=\"a\"] .nv .ic",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "height: 17px",
+       "width: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv"
+    ]
+   },
+   "assertion": {
+    "scenario": "draft",
+    "state": "w1440",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(2) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "w1920",
+    "w2560",
+    "text125",
+    "text150",
+    "scrolled"
+   ]
+  },
+  {
+   "id": "clip.text:6bc1b393fe",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "laws",
+   "state": {
+    "label": "w1440",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(3) > span",
+   "text": "Save and Load",
+   "rect": {
+    "x": 100,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 53.4,
+    "unit": "px",
+    "overX": 29.2,
+    "overY": 53.4,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(3) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"Save and Load\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(3) > span by 53.4 px",
+   "evidence": {
+    "screenshot": "screens/laws-w1440.png",
+    "crop": {
+     "x": 92,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_6bc1b393fe.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     },
+     {
+      "file": "src/preview.css",
+      "line": 26,
+      "selector": "html.proto-b .rail nav .nv",
+      "media": null,
+      "declares": [
+       "width: auto!important"
+      ]
+     },
+     {
+      "file": "src/proto.css",
+      "line": 74,
+      "selector": "html.proto-b .nv",
+      "media": null,
+      "declares": [
+       "height: var(--nav)",
+       "white-space: nowrap"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 318,
+      "selector": "body[data-shell=\"a\"] .nv .ic",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "height: 17px",
+       "width: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv"
+    ]
+   },
+   "assertion": {
+    "scenario": "laws",
+    "state": "w1440",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(3) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "w1920",
+    "w2560",
+    "text125",
+    "text150",
+    "scrolled"
+   ]
+  },
+  {
+   "id": "clip.text:78dcab9d1c",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "legislature",
+   "state": {
+    "label": "w1440",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(2) > span",
+   "text": "How to Play",
+   "rect": {
+    "x": 63,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 53.4,
+    "unit": "px",
+    "overX": 27.6,
+    "overY": 53.4,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(2) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"How to Play\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(2) > span by 53.4 px",
+   "evidence": {
+    "screenshot": "screens/legislature-w1440.png",
+    "crop": {
+     "x": 55,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_78dcab9d1c.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     },
+     {
+      "file": "src/preview.css",
+      "line": 26,
+      "selector": "html.proto-b .rail nav .nv",
+      "media": null,
+      "declares": [
+       "width: auto!important"
+      ]
+     },
+     {
+      "file": "src/proto.css",
+      "line": 74,
+      "selector": "html.proto-b .nv",
+      "media": null,
+      "declares": [
+       "height: var(--nav)",
+       "white-space: nowrap"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 318,
+      "selector": "body[data-shell=\"a\"] .nv .ic",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "height: 17px",
+       "width: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "w1440",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(2) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "w1920",
+    "w2560",
+    "text125",
+    "text150",
+    "scrolled"
+   ]
+  },
+  {
+   "id": "clip.text:8b5d64fb83",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "draft",
+   "state": {
+    "label": "w1440",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv.looks:nth-of-type(1) > span",
+   "text": "Designs",
+   "rect": {
+    "x": 26,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 52.7,
+    "unit": "px",
+    "overX": 52.7,
+    "overY": 17,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv.looks:nth-of-type(1) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"Designs\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv.looks:nth-of-type(1) > span by 52.7 px",
+   "evidence": {
+    "screenshot": "screens/draft-w1440.png",
+    "crop": {
+     "x": 18,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_8b5d64fb83.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/preview.css",
+      "line": 5,
+      "selector": ".rail .looks",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/preview.css",
+      "line": 10,
+      "selector": ".rail .looks:focus-visible",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/preview.css",
+      "line": 23,
+      "selector": "html.proto-b .rail .looks",
+      "media": null,
+      "declares": []
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".looks"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv",
+     ".looks"
+    ]
+   },
+   "assertion": {
+    "scenario": "draft",
+    "state": "w1440",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv.looks:nth-of-type(1) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "w1920",
+    "w2560",
+    "text125",
+    "text150",
+    "scrolled"
+   ]
+  },
+  {
+   "id": "clip.text:9f688a077e",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "legislature",
+   "state": {
+    "label": "w1440",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(3) > span",
+   "text": "Save and Load",
+   "rect": {
+    "x": 100,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 53.4,
+    "unit": "px",
+    "overX": 29.2,
+    "overY": 53.4,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(3) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"Save and Load\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(3) > span by 53.4 px",
+   "evidence": {
+    "screenshot": "screens/legislature-w1440.png",
+    "crop": {
+     "x": 92,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_9f688a077e.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     },
+     {
+      "file": "src/preview.css",
+      "line": 26,
+      "selector": "html.proto-b .rail nav .nv",
+      "media": null,
+      "declares": [
+       "width: auto!important"
+      ]
+     },
+     {
+      "file": "src/proto.css",
+      "line": 74,
+      "selector": "html.proto-b .nv",
+      "media": null,
+      "declares": [
+       "height: var(--nav)",
+       "white-space: nowrap"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 318,
+      "selector": "body[data-shell=\"a\"] .nv .ic",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "height: 17px",
+       "width: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "w1440",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(3) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "w1920",
+    "w2560",
+    "text125",
+    "text150",
+    "scrolled"
+   ]
+  },
+  {
+   "id": "clip.text:d48c17a1ba",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "laws",
+   "state": {
+    "label": "w1440",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(4) > span",
+   "text": "Settings",
+   "rect": {
+    "x": 137,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 49.7,
+    "unit": "px",
+    "overX": 49.7,
+    "overY": 17,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(4) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"Settings\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(4) > span by 49.7 px",
+   "evidence": {
+    "screenshot": "screens/laws-w1440.png",
+    "crop": {
+     "x": 129,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_d48c17a1ba.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     },
+     {
+      "file": "src/preview.css",
+      "line": 26,
+      "selector": "html.proto-b .rail nav .nv",
+      "media": null,
+      "declares": [
+       "width: auto!important"
+      ]
+     },
+     {
+      "file": "src/proto.css",
+      "line": 74,
+      "selector": "html.proto-b .nv",
+      "media": null,
+      "declares": [
+       "height: var(--nav)",
+       "white-space: nowrap"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 318,
+      "selector": "body[data-shell=\"a\"] .nv .ic",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "height: 17px",
+       "width: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv"
+    ]
+   },
+   "assertion": {
+    "scenario": "laws",
+    "state": "w1440",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(4) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "w1920",
+    "w2560",
+    "text125",
+    "text150",
+    "scrolled"
+   ]
+  },
+  {
+   "id": "clip.text:d4e973d50b",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "legislature",
+   "state": {
+    "label": "w1440",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(5) > span",
+   "text": "Main Menu",
+   "rect": {
+    "x": 174,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 35.2,
+    "unit": "px",
+    "overX": 35,
+    "overY": 35.2,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(5) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"Main Menu\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(5) > span by 35.2 px",
+   "evidence": {
+    "screenshot": "screens/legislature-w1440.png",
+    "crop": {
+     "x": 166,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_d4e973d50b.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     },
+     {
+      "file": "src/preview.css",
+      "line": 26,
+      "selector": "html.proto-b .rail nav .nv",
+      "media": null,
+      "declares": [
+       "width: auto!important"
+      ]
+     },
+     {
+      "file": "src/proto.css",
+      "line": 74,
+      "selector": "html.proto-b .nv",
+      "media": null,
+      "declares": [
+       "height: var(--nav)",
+       "white-space: nowrap"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 318,
+      "selector": "body[data-shell=\"a\"] .nv .ic",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "height: 17px",
+       "width: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "w1440",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(5) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "w1920",
+    "w2560",
+    "text125",
+    "text150",
+    "scrolled"
+   ]
+  },
+  {
+   "id": "clip.text:d53312ce18",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "draft",
+   "state": {
+    "label": "w1440",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(5) > span",
+   "text": "Main Menu",
+   "rect": {
+    "x": 174,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 35.2,
+    "unit": "px",
+    "overX": 35,
+    "overY": 35.2,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(5) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"Main Menu\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(5) > span by 35.2 px",
+   "evidence": {
+    "screenshot": "screens/draft-w1440.png",
+    "crop": {
+     "x": 166,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_d53312ce18.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     },
+     {
+      "file": "src/preview.css",
+      "line": 26,
+      "selector": "html.proto-b .rail nav .nv",
+      "media": null,
+      "declares": [
+       "width: auto!important"
+      ]
+     },
+     {
+      "file": "src/proto.css",
+      "line": 74,
+      "selector": "html.proto-b .nv",
+      "media": null,
+      "declares": [
+       "height: var(--nav)",
+       "white-space: nowrap"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 318,
+      "selector": "body[data-shell=\"a\"] .nv .ic",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "height: 17px",
+       "width: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv"
+    ]
+   },
+   "assertion": {
+    "scenario": "draft",
+    "state": "w1440",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(5) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "w1920",
+    "w2560",
+    "text125",
+    "text150",
+    "scrolled"
+   ]
+  },
+  {
+   "id": "clip.text:fe342d57cd",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "draft",
+   "state": {
+    "label": "w1440",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(3) > span",
+   "text": "Save and Load",
+   "rect": {
+    "x": 100,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 53.4,
+    "unit": "px",
+    "overX": 29.2,
+    "overY": 53.4,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(3) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"Save and Load\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(3) > span by 53.4 px",
+   "evidence": {
+    "screenshot": "screens/draft-w1440.png",
+    "crop": {
+     "x": 92,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_fe342d57cd.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     },
+     {
+      "file": "src/preview.css",
+      "line": 26,
+      "selector": "html.proto-b .rail nav .nv",
+      "media": null,
+      "declares": [
+       "width: auto!important"
+      ]
+     },
+     {
+      "file": "src/proto.css",
+      "line": 74,
+      "selector": "html.proto-b .nv",
+      "media": null,
+      "declares": [
+       "height: var(--nav)",
+       "white-space: nowrap"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 318,
+      "selector": "body[data-shell=\"a\"] .nv .ic",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "height: 17px",
+       "width: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv"
+    ]
+   },
+   "assertion": {
+    "scenario": "draft",
+    "state": "w1440",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(3) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "w1920",
+    "w2560",
+    "text125",
+    "text150",
+    "scrolled"
+   ]
+  },
+  {
+   "id": "clip.text:ff247ca004",
+   "check": "clip.text",
+   "severity": "high",
+   "scenario": "draft",
+   "state": {
+    "label": "w1440",
+    "viewport": [
+     1440,
+     900
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(4) > span",
+   "text": "Settings",
+   "rect": {
+    "x": 137,
+    "y": 874.5,
+    "w": 1,
+    "h": 1
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 49.7,
+    "unit": "px",
+    "overX": 49.7,
+    "overY": 17,
+    "by": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(4) > span"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"Settings\" is cut off by #app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(4) > span by 49.7 px",
+   "evidence": {
+    "screenshot": "screens/draft-w1440.png",
+    "crop": {
+     "x": 129,
+     "y": 866,
+     "w": 17,
+     "h": 17
+    },
+    "cropFile": "crops/clip.text_ff247ca004.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/lg-paper.css",
+      "line": 327,
+      "selector": "body[data-shell=\"a\"] .rail .foot .nv span",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden"
+      ]
+     },
+     {
+      "file": "src/comparison-v8.css",
+      "line": 75,
+      "selector": "body[data-shell=\"b\"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb",
+      "media": "@supports selector(:has(*))",
+      "declares": [
+       "height: 17px"
+      ]
+     },
+     {
+      "file": "src/preview.css",
+      "line": 26,
+      "selector": "html.proto-b .rail nav .nv",
+      "media": null,
+      "declares": [
+       "width: auto!important"
+      ]
+     },
+     {
+      "file": "src/proto.css",
+      "line": 74,
+      "selector": "html.proto-b .nv",
+      "media": null,
+      "declares": [
+       "height: var(--nav)",
+       "white-space: nowrap"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 318,
+      "selector": "body[data-shell=\"a\"] .nv .ic",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "height: 17px",
+       "width: 17px"
+      ]
+     }
+    ],
+    "js": [
+     {
+      "file": "src/ui.js",
+      "line": 207,
+      "fn": "shellPinH",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 264,
+      "fn": "render0",
+      "token": ".nv"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 235,
+      "fn": "tfShell",
+      "token": ".shell"
+     }
+    ],
+    "tokens": [
+     "#app",
+     ".shell",
+     ".rail",
+     ".foot",
+     ".nv"
+    ]
+   },
+   "assertion": {
+    "scenario": "draft",
+    "state": "w1440",
+    "check": "clip.text",
+    "selector": "#app > div.shell:nth-of-type(1) > aside.rail > div.foot:nth-of-type(2) > button.nv:nth-of-type(4) > span",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": [
+    "w1920",
+    "w2560",
+    "text125",
+    "text150",
+    "scrolled"
+   ]
+  },
+  {
+   "id": "clip.text:8fa8ab1a59",
+   "check": "clip.text",
+   "severity": "medium",
+   "scenario": "laws",
+   "state": {
+    "label": "w2560",
+    "viewport": [
+     2560,
+     1440
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#bar > span.nx:nth-of-type(2)",
+   "text": "Next: General election · Q4 2028",
+   "rect": {
+    "x": 617.7,
+    "y": 1397.6,
+    "w": 1453.9,
+    "h": 20.8
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 2.2,
+    "unit": "px",
+    "overX": 0,
+    "overY": 2.2,
+    "by": "#bar > span.nx:nth-of-type(2)"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"Next: General election · Q4 2028\" is cut off by #bar > span.nx:nth-of-type(2) by 2.2 px",
+   "evidence": {
+    "screenshot": "screens/laws-w2560.png",
+    "crop": {
+     "x": 609,
+     "y": 1389,
+     "w": 1470,
+     "h": 37
+    },
+    "cropFile": "crops/clip.text_8fa8ab1a59.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/ch146-desktop-polish.css",
+      "line": 29,
+      "selector": "body[data-shell=\"a\"] #bar.cmd .nx",
+      "media": "@media (max-width: 1360px)",
+      "declares": [
+       "overflow: visible",
+       "white-space: normal"
+      ]
+     },
+     {
+      "file": "src/ch146-desktop-polish.css",
+      "line": 47,
+      "selector": "body[data-shell=\"a\"] #bar.cmd .nx",
+      "media": null,
+      "declares": [
+       "white-space: normal"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 399,
+      "selector": "body[data-shell=\"b\"] #bar.cmd .nx",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden",
+       "white-space: normal"
+      ]
+     },
+     {
+      "file": "src/style.css",
+      "line": 30,
+      "selector": ".cmd .nx",
+      "media": null,
+      "declares": [
+       "overflow: hidden",
+       "white-space: nowrap"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 407,
+      "selector": "body[data-shell=\"b\"] #bar.cmd .nx",
+      "media": "@media (min-width: 620px)",
+      "declares": []
+     }
+    ],
+    "js": [
+     {
+      "file": "src/govui.js",
+      "line": 54,
+      "fn": "progH",
+      "token": ".nx"
+     },
+     {
+      "file": "src/screens.js",
+      "line": 59,
+      "fn": "pathH",
+      "token": ".nx"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 268,
+      "fn": "render0",
+      "token": ".nx"
+     }
+    ],
+    "tokens": [
+     "#bar",
+     ".nx"
+    ]
+   },
+   "assertion": {
+    "scenario": "laws",
+    "state": "w2560",
+    "check": "clip.text",
+    "selector": "#bar > span.nx:nth-of-type(2)",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": []
+  },
+  {
+   "id": "clip.text:9f56ab2d3f",
+   "check": "clip.text",
+   "severity": "medium",
+   "scenario": "legislature",
+   "state": {
+    "label": "w2560",
+    "viewport": [
+     2560,
+     1440
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#bar > span.nx:nth-of-type(2)",
+   "text": "Next: General election · Q4 2028",
+   "rect": {
+    "x": 617.7,
+    "y": 1397.6,
+    "w": 1453.9,
+    "h": 20.8
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 2.2,
+    "unit": "px",
+    "overX": 0,
+    "overY": 2.2,
+    "by": "#bar > span.nx:nth-of-type(2)"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"Next: General election · Q4 2028\" is cut off by #bar > span.nx:nth-of-type(2) by 2.2 px",
+   "evidence": {
+    "screenshot": "screens/legislature-w2560.png",
+    "crop": {
+     "x": 609,
+     "y": 1389,
+     "w": 1470,
+     "h": 37
+    },
+    "cropFile": "crops/clip.text_9f56ab2d3f.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/ch146-desktop-polish.css",
+      "line": 29,
+      "selector": "body[data-shell=\"a\"] #bar.cmd .nx",
+      "media": "@media (max-width: 1360px)",
+      "declares": [
+       "overflow: visible",
+       "white-space: normal"
+      ]
+     },
+     {
+      "file": "src/ch146-desktop-polish.css",
+      "line": 47,
+      "selector": "body[data-shell=\"a\"] #bar.cmd .nx",
+      "media": null,
+      "declares": [
+       "white-space: normal"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 399,
+      "selector": "body[data-shell=\"b\"] #bar.cmd .nx",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden",
+       "white-space: normal"
+      ]
+     },
+     {
+      "file": "src/style.css",
+      "line": 30,
+      "selector": ".cmd .nx",
+      "media": null,
+      "declares": [
+       "overflow: hidden",
+       "white-space: nowrap"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 407,
+      "selector": "body[data-shell=\"b\"] #bar.cmd .nx",
+      "media": "@media (min-width: 620px)",
+      "declares": []
+     }
+    ],
+    "js": [
+     {
+      "file": "src/govui.js",
+      "line": 54,
+      "fn": "progH",
+      "token": ".nx"
+     },
+     {
+      "file": "src/screens.js",
+      "line": 59,
+      "fn": "pathH",
+      "token": ".nx"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 268,
+      "fn": "render0",
+      "token": ".nx"
+     }
+    ],
+    "tokens": [
+     "#bar",
+     ".nx"
+    ]
+   },
+   "assertion": {
+    "scenario": "legislature",
+    "state": "w2560",
+    "check": "clip.text",
+    "selector": "#bar > span.nx:nth-of-type(2)",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": []
+  },
+  {
+   "id": "clip.text:f37a6a13d5",
+   "check": "clip.text",
+   "severity": "medium",
+   "scenario": "draft",
+   "state": {
+    "label": "w2560",
+    "viewport": [
+     2560,
+     1440
+    ],
+    "scale": 1,
+    "scaleKind": null,
+    "scroll": [
+     0,
+     0
+    ]
+   },
+   "selector": "#bar > span.nx:nth-of-type(2)",
+   "text": "Next: General election · Q4 2028",
+   "rect": {
+    "x": 617.7,
+    "y": 1397.6,
+    "w": 1453.9,
+    "h": 20.8
+   },
+   "measurement": {
+    "metric": "clipped-px",
+    "value": 2.2,
+    "unit": "px",
+    "overX": 0,
+    "overY": 2.2,
+    "by": "#bar > span.nx:nth-of-type(2)"
+   },
+   "threshold": {
+    "op": "<=",
+    "value": 1.5
+   },
+   "standard": "WCAG 2.2 1.4.4 / 1.4.10",
+   "message": "\"Next: General election · Q4 2028\" is cut off by #bar > span.nx:nth-of-type(2) by 2.2 px",
+   "evidence": {
+    "screenshot": "screens/draft-w2560.png",
+    "crop": {
+     "x": 609,
+     "y": 1389,
+     "w": 1470,
+     "h": 37
+    },
+    "cropFile": "crops/clip.text_f37a6a13d5.png"
+   },
+   "source": {
+    "css": [
+     {
+      "file": "src/ch146-desktop-polish.css",
+      "line": 29,
+      "selector": "body[data-shell=\"a\"] #bar.cmd .nx",
+      "media": "@media (max-width: 1360px)",
+      "declares": [
+       "overflow: visible",
+       "white-space: normal"
+      ]
+     },
+     {
+      "file": "src/ch146-desktop-polish.css",
+      "line": 47,
+      "selector": "body[data-shell=\"a\"] #bar.cmd .nx",
+      "media": null,
+      "declares": [
+       "white-space: normal"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 399,
+      "selector": "body[data-shell=\"b\"] #bar.cmd .nx",
+      "media": "@media (min-width: 620px)",
+      "declares": [
+       "overflow: hidden",
+       "white-space: normal"
+      ]
+     },
+     {
+      "file": "src/style.css",
+      "line": 30,
+      "selector": ".cmd .nx",
+      "media": null,
+      "declares": [
+       "overflow: hidden",
+       "white-space: nowrap"
+      ]
+     },
+     {
+      "file": "src/lg-paper.css",
+      "line": 407,
+      "selector": "body[data-shell=\"b\"] #bar.cmd .nx",
+      "media": "@media (min-width: 620px)",
+      "declares": []
+     }
+    ],
+    "js": [
+     {
+      "file": "src/govui.js",
+      "line": 54,
+      "fn": "progH",
+      "token": ".nx"
+     },
+     {
+      "file": "src/screens.js",
+      "line": 59,
+      "fn": "pathH",
+      "token": ".nx"
+     },
+     {
+      "file": "src/ui.js",
+      "line": 268,
+      "fn": "render0",
+      "token": ".nx"
+     }
+    ],
+    "tokens": [
+     "#bar",
+     ".nx"
+    ]
+   },
+   "assertion": {
+    "scenario": "draft",
+    "state": "w2560",
+    "check": "clip.text",
+    "selector": "#bar > span.nx:nth-of-type(2)",
+    "metric": "clipped-px",
+    "op": "<=",
+    "value": 1.5
+   },
+   "alsoIn": []
+  }
+ ],
+ "review": [],
+ "summary": {
+  "total": 18,
+  "bySeverity": {
+   "blocker": 0,
+   "high": 15,
+   "medium": 3,
+   "low": 0,
+   "review": 0
+  },
+  "byCheck": {
+   "clip.text": 18
+  }
+ }
+}
