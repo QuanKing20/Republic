@@ -796,3 +796,8 @@
 .case .story-case-meta{position:relative;z-index:3}
 .case-art~h3{margin-top:0}
 .chart .viz-area{opacity:1}.chart .viz-line{stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}.chart .viz-end{filter:drop-shadow(0 0 3px #f3dca066)}
+
+/* Story files in the shipped layout (flex column with explicit order): the art sits under the tag row, above the title, at the case's own width. */
+body .view[data-screen="Stories"] .case>.case-art.case-art{order:0;position:relative;height:132px;margin:0 0 var(--ch-s3,14px);border-radius:4px;overflow:hidden}
+.view[data-screen="Stories"] .case>.case-art:after{background:linear-gradient(0deg,#0c141cd9 0%,#0c141c00 60%),linear-gradient(90deg,#0c141c55,#0c141c00 50%)}
+.view[data-screen="Stories"] .case .story-case-meta{margin-bottom:10px}
