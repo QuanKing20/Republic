@@ -25,7 +25,7 @@ function dkIdentity(){
 function dkPips(){const m=slotMax();return`<span class="dk-pips" role="img" aria-label="${G.cap} of ${m} schedule slots left">${Array.from({length:m},(_,i)=>`<i class="${i<G.cap?"on":""}"></i>`).join("")}</span>`}
 function dkMeters(){
  const inc=OFFB[G.off]||0;
- return`<div class="dk-meters"><div><small>Schedule slots</small>${dkPips()}<b>${G.cap} of ${slotMax()}</b></div><div><small>Office budget</small><b>$${Math.round(G.bud||0)}k</b><span>${inc?"+"+inc+"k a quarter":"no payroll"}</span></div><div><small>Staff</small><b>${G.stf||0} of ${STAFFMAX}</b><span>${G.stf?"briefing and casework covered":"you answer it all yourself"}</span></div><div><small>Campaign funds</small><b>${esc(hqMoney(G.cash))}</b><span>${G.cash>=8?"enough for a rally":"under $8k"}</span></div></div>`}
+ return`<div class="dk-meters"><div><small>Schedule slots</small>${dkPips()}<b>${G.cap} of ${slotMax()}</b></div><div><small>${budLabel()}</small><b>$${Math.round(G.bud||0)}k</b><span>${inc?"+"+inc+"k a quarter":"no payroll"}</span></div><div><small>${execOff()?"Senior aides":"Staff"}</small><b>${G.stf||0} of ${STAFFMAX}</b><span>${G.stf?"briefing and casework covered":"you answer it all yourself"}</span></div><div><small>Campaign funds</small><b>${esc(hqMoney(G.cash))}</b><span>${G.cash>=8?"enough for a rally":"under $8k"}</span></div></div>`}
 // One normalized list of everything that waits on a decision: the same sources and the same order as the shipped desk.
 function dkQueue(W){
  const q=[],cab=(G.off===1||G.off===2)?W.inbox.filter(i=>i.sub==="cab"):[];

@@ -1020,6 +1020,66 @@
    "source": "https://en.wikipedia.org/wiki/2024_United_States_presidential_election",
    "asOf": "2024-11-05",
    "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "emergency.limit.AK",
+   "what": "AK governor's emergency lasts 30 days without the legislature; the game rounds to quarters (1 = up to one quarter)",
+   "check": "emDur('AK')",
+   "value": 1,
+   "tol": 0,
+   "source": "https://wyoleg.gov/InterimCommittee/2024/07-2024042215-03LimitsonExecutiveAuthorityinOtherStatesFactSheet.pdf",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "emergency.limit.MI",
+   "what": "MI governor's emergency lasts 28 days without the legislature; the game rounds to quarters (1 = up to one quarter)",
+   "check": "emDur('MI')",
+   "value": 1,
+   "tol": 0,
+   "source": "https://wyoleg.gov/InterimCommittee/2024/07-2024042215-03LimitsonExecutiveAuthorityinOtherStatesFactSheet.pdf",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "emergency.limit.WI",
+   "what": "WI governor's emergency lasts 60 days without the legislature; the game rounds to quarters (1 = up to one quarter)",
+   "check": "emDur('WI')",
+   "value": 1,
+   "tol": 0,
+   "source": "https://wyoleg.gov/InterimCommittee/2024/07-2024042215-03LimitsonExecutiveAuthorityinOtherStatesFactSheet.pdf",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "emergency.limit.KS",
+   "what": "KS governor's emergency lasts 15 days (extendable by the Legislative Coordinating Council) without the legislature; the game rounds to quarters (1 = up to one quarter)",
+   "check": "emDur('KS')",
+   "value": 1,
+   "tol": 0,
+   "source": "https://wyoleg.gov/InterimCommittee/2024/07-2024042215-03LimitsonExecutiveAuthorityinOtherStatesFactSheet.pdf",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "emergency.limit.SC",
+   "what": "SC governor's emergency lasts 15 days without the legislature; the game rounds to quarters (1 = up to one quarter)",
+   "check": "emDur('SC')",
+   "value": 1,
+   "tol": 0,
+   "source": "https://wyoleg.gov/InterimCommittee/2024/07-2024042215-03LimitsonExecutiveAuthorityinOtherStatesFactSheet.pdf",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "emergency.limit.UT",
+   "what": "UT governor's emergency lasts 30 days without the legislature; the game rounds to quarters (1 = up to one quarter)",
+   "check": "emDur('UT')",
+   "value": 1,
+   "tol": 0,
+   "source": "https://wyoleg.gov/InterimCommittee/2024/07-2024042215-03LimitsonExecutiveAuthorityinOtherStatesFactSheet.pdf",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
   }
  ],
  "simplifications": [
