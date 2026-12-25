@@ -349,7 +349,7 @@ function banner(ni){if(!G||!G.me)return"";if(typeof natOn==="function"&&natOn(ta
   case"State":return sceneH("nation","The Nation","The fifty states",ch103On()&&!(+ST.nat)?"Inspect state conditions and compare them with your home state.":"Click a state to see who governs it and what it has done.","",4);
   case"News":return sceneH("press","The press","Newspapers and polls","What the papers say, and what the numbers show.","",15)}
  return""}
-function momentScene(m){const k=(m.kicker||"")+" "+(m.title||"");const kd=/^(law|veto|office)\d/.test(String(m.k||""))?"ceremony":/^lose\d/.test(String(m.k||""))?"hq":/scandal|setback|crisis|lost|fail|veto|strike|default/i.test(k)?"crisis":/elect|won|comeback|campaign|mandate/i.test(k)?"hq":"ceremony";return sceneH(kd,"","","","",String(m.k||"").length+3)}
+function momentScene(m){const k=(m.kicker||"")+" "+(m.title||"");const kd=/^(law|veto|office|removed)\d/.test(String(m.k||""))?"ceremony":/^lose\d/.test(String(m.k||""))?"hq":/scandal|setback|crisis|lost|fail|veto|strike|default/i.test(k)?"crisis":/elect|won|comeback|campaign|mandate/i.test(k)?"hq":"ceremony";return sceneH(kd,"","","","",String(m.k||"").length+3)}
 
 // People banner: the chamber's leaders and committee chairs, read from the real organisation (pure: creates nothing, draws no random numbers).
 function peopleStripH(h){try{const ch=(typeof chOf==="function"&&G.me&&chOf(G.me))||"SH",ld=G.ld&&G.ld[ch],ids=[ld&&ld.lead,ld&&ld.min,...((G.cm&&G.cm[ch])||[]).map(c=>c&&c.chair)].filter((id,i,a)=>id!=null&&id!==0&&a.indexOf(id)===i);

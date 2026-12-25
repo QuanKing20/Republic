@@ -1039,3 +1039,29 @@ html body .pf-filters .pf-fl{font-size:11px;letter-spacing:.12em;text-transform:
 html body .pf-filters .sp{flex:1}
 html body .pf-filters .pf-pick{border-color:#d9b765;color:#ffe9b0}
 html body .pf-none{padding:28px 4px}
+
+/* Laws: a long lawbook is a list of one-line records; provisions open on demand (the two newest start open). */
+html body .law-record .law-fold>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;cursor:pointer;padding:6px 0;list-style:none;color:#cdd6df}
+html body .law-record .law-fold>summary::-webkit-details-marker{display:none}
+html body .law-record .law-fold>summary::before{content:"\25B8";color:#d9b765;font-size:13px}
+html body .law-record .law-fold[open]>summary::before{content:"\25BE"}
+html body .law-record .law-fold-n{font-weight:600;color:#e8dfc8}
+html body .law-record .law-fold>summary .law-record-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;margin:0}
+html body .law-record{padding-top:10px;padding-bottom:8px}
+html body .law-record>h3{margin-bottom:2px}
+
+/* Stories in a long career: titles that fit, art that does not dominate, closed files folded. */
+html body main.view[data-screen="Stories"] article.case>h3,html body main.view[data-screen="Stories"] .ch67-card h2,html body main.view[data-screen="Stories"] .ch67-card h3.ch67-title{font-size:28px!important;line-height:1.2!important}
+html body main.view[data-screen="Stories"] article.case .case-art{max-height:110px;overflow:hidden;border-radius:6px}
+html body main.view[data-screen="Stories"] article.case.closed .case-art{display:none}
+html body main.view[data-screen="Stories"] article.case.closed{padding-top:12px;padding-bottom:12px}
+html body .law-record{padding:12px 20px 8px!important}
+html body .xg-nom-more{margin:6px 0 0}
+html body .xg-nom-more>summary{cursor:pointer;font-size:12px;color:#8a6d2f;padding:4px 0;list-style:revert}
+html body .xg-q .xg-nom{border-top:0;padding-top:0}
+html body .xg-q .xg-nom .cand{padding:6px 0}
+html body .xg-succ-b{display:flex;gap:14px;align-items:center;padding:10px 0}
+html body .xg-succ-b p{margin:6px 0 0;max-width:62ch}
+html body .mm[data-mood="removed"] .mmc{border-top:5px solid #9b4a4a;box-shadow:0 0 0 1px #9b4a4a66,0 24px 70px #000a}
+html body .mm[data-mood="removed"] .mmc h2{color:#f0dede}
+html body .mm[data-mood="removed"] .mmc .kick{color:#d9a0a0}

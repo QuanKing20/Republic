@@ -40,8 +40,8 @@ function sxCaseH(s,full){const c=SXC[s.k]||SXC.gen,st=sxStatus(s),a=st.a,last=s.
  ${last.t?`<div class="story-now"><small class="command-kicker">What happened</small><p><small class="m">${esc(last.d||qlab(G.n.q))}</small> ${esc(last.t)}</p></div>`:""}
  ${sxCastH(s)?`<div class="story-cast-row"><span class="story-label">People and institutions</span><div class="cast cast-strip">${sxCastH(s)}</div></div>`:""}
  ${a?`<div class="case-stakes"><small class="command-kicker">What is at stake</small><p>${esc(a.why)}</p></div>`:s.stakes?`<div class="case-stakes"><small class="command-kicker">Why it matters</small><p>${esc(s.stakes)}</p></div>`:""}
- ${full?sxDecH(s):""}${full?sxHomeH(s):""}${full&&s.open?storySceneH(s):""}
- <details class="case-record"${full?"":" open"}><summary>The record</summary>${sxPartH(s)}
+ ${full?sxDecH(s):""}${full?sxHomeH(s):""}${full&&s.open&&!storyArtH(s)?storySceneH(s):""}
+ <details class="case-record"${!full&&s.open?" open":""}><summary>The record</summary>${sxPartH(s)}
  <div class="story-label">How this started</div><p class="cause">${esc(s.why)}</p>
  ${s.prior?`<aside class="case-history"><small class="command-kicker">Earlier case involving the same participants</small><b>${esc(s.prior.t)}</b><small class="m">${esc(qlab(s.prior.end))} · ${esc(s.prior.out)}</small><p class="m">Related history, not necessarily the cause of this new development.</p></aside>`:""}
  <div class="story-label">Developments</div><ol class="tl">${s.log.map(e=>`<li class="${e.y?"you":""}"><small class="m">${esc(e.d)}</small> ${esc(e.t)}</li>`).join("")}</ol>
