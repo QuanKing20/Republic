@@ -59,8 +59,8 @@ function seatIn(M,i,w,s,ch){const o=w.w,sc=calSeatClass(M[i],ch);let vacated=nul
  if(pool()[o.id])reinstate(o);o.mv=Y0();M[i]=noUndef(Object.assign(o,s));if(sc!==undefined)o.calClass=sc;else delete o.calClass;IX=null;chron(o,w.back?`Comeback: won the ${CHN[ch]} seat`:`Elected to the ${CHN[ch]}`);if(vacated&&vacated!==ch)organize(vacated)}
 function chamberRace(ch,mood,ps,filt){const M=members(ch),t={D:0,R:0},ev=[];let ret=0,def=0,back=0,up=0;
  for(let i=0;i<M.length;i++){const m=M[i];if(m.P||(filt&&!filt(m)))continue;const d=m.p=="D",s={st:m.st,dist:m.dist,cls:m.cls,dl:m.dl},mo=mood(m),pr=retirePr(m),dead=diesIn(m),lead=G.ld[ch]&&(G.ld[ch].lead==m.id||G.ld[ch].min==m.id);
-  if(rnd()<pr||dead){const a=nominee(ch,"D",s,m),b=nominee(ch,"R",s,m),x=vs({dl:s.dl,ci:a.w.ideo,oi:b.w.ideo,mood:mo,ps,sD:a.w.cash||30,sR:b.w.cash||30,ex:[]}),w=x.sh>50?a:b;
-   retire(m,dead?"died":"retired",dead?`Died in office (${CHN[ch]})`:`Retired from the ${CHN[ch]}`);ret++;seatIn(M,i,w,s,ch);if(w.w.p!=m.p)t[w.w.p]++;if(w.from)up++;if(w.back)back++;
+  const tlo=!dead&&tlOut(m,ch);if(rnd()<pr||dead||tlo){const a=nominee(ch,"D",s,m),b=nominee(ch,"R",s,m),x=vs({dl:s.dl,ci:a.w.ideo,oi:b.w.ideo,mood:mo,ps,sD:a.w.cash||30,sR:b.w.cash||30,ex:[]}),w=x.sh>50?a:b;
+   retire(m,dead?"died":"retired",dead?`Died in office (${CHN[ch]})`:tlo?`Term-limited out of the ${CHN[ch]}`:`Retired from the ${CHN[ch]}`);ret++;seatIn(M,i,w,s,ch);if(w.w.p!=m.p)t[w.w.p]++;if(w.from)up++;if(w.back)back++;
    if(dead)ev.push([`${m.nm} dies in office`,`${m.nm} (${m.p}), ${m.yrs} year${m.yrs==1?"":"s"} in the ${CHN[ch]}${lead?" and a party leader":""}, dies at ${ageOf(m)}. ${w.w.nm} (${w.w.p}) wins the vacant seat${w.from?`, moving up from the ${CHN[w.from.ch]}`:w.back?" in a comeback":""}.`]);else if(m.yrs>=(ch=="USH"&&m.st!==G.home?16:8)||lead)ev.push([lead?`${m.nm}, ${CHN[ch]} leader, steps aside`:m.yrs>=20?`${m.nm} ends a ${m.yrs}-year career in the ${CHN[ch]}`:[`${m.nm} retires`,`${m.nm} will not seek re-election`,`${m.nm} retires from the ${CHN[ch]}`,`${m.nm} calls it a career after ${m.yrs} year${m.yrs==1?"":"s"}`][Math.floor(hn(m.id,G.n.q)*4)],`${m.nm} (${m.p}), ${m.yrs} year${m.yrs==1?"":"s"} in the ${CHN[ch]}${lead?" and a party leader":""}, does not seek re-election. ${w.w.nm} (${w.w.p}) wins the open seat${w.from?`, moving up from the ${CHN[w.from.ch]}`:w.back?" in a comeback":""}.`]);continue}
   const c=challenger(m,ch,s.dl),x=vs({dl:s.dl,ci:d?m.ideo:c.w.ideo,oi:d?c.w.ideo:m.ideo,mood:mo,ps,iD:d,iR:!d,sD:d?m.cash:c.w.cash||30,sR:d?c.w.cash||30:m.cash,ex:[...(m.sc?[["Scandal",d?-3:3]]:[]),["Challenger quality",(d?-1:1)*((c.w.q||.5)-.5)*4]]});
   const lost=d?x.sh<=50:x.sh>=50;m.sc=0;m.cash=20+rnd()*30;
@@ -114,6 +114,14 @@ function setExec(k,w,why){const old=k=="gov"?G.gov:G.prs,now=k=="gov"?"Governor"
 // eligibility: constitutional age, executive term limits (two terms as governor in a row; two elected presidential terms for life), one executive office at a time
 // Minimum age for governor by state (Wikipedia, "Age of candidacy laws in the United States", wikitext read 2026-12-25; to verify against each constitution). Vermont has none (18 used, the age of majority). Default 30.
 const GOVAGE={AZ:25,CA:18,IL:25,KS:25,MA:25,MN:25,MT:25,NV:25,OH:18,OK:31,RI:18,SD:21,VT:18,WI:18};
+// State legislative term limits in force (years in a chamber: [lower, upper]); Wikipedia "Term limits in the United States" (read 2026-12-25) citing NCSL: limits repealed or struck
+// down in ID, UT, MA, WA, WY, OR; Illinois limits only Senate leaders; Nebraska is unicameral (game: lower chamber). Montana's 8 years run within any 16-year period and
+// California, Michigan, Oklahoma, Nevada, Arkansas and Louisiana count the years across chambers: the game counts years in the current chamber (documented simplification).
+const TLIM={AZ:[8,8],AR:[12,12],CA:[12,12],CO:[8,8],FL:[8,8],LA:[12,12],ME:[8,8],MI:[12,12],MO:[8,8],MT:[8,8],NE:[8,8],NV:[12,12],ND:[8,8],OH:[8,8],OK:[12,12],SD:[8,8]};
+const tlimOf=(st,ch)=>(TLIM[st]||[])[ch=="SH"?0:ch=="SS"?1:2]||0;
+// years completed in the chamber at an election: from the year the member took the seat when known, else the years they have served
+const tlYears=m=>m.mv!=null?Y0()-m.mv:(m.yrs||0);
+const tlOut=(m,ch)=>{const lim=tlimOf(G.home,ch);return !!lim&&!m.P&&tlYears(m)>=lim};
 const MINAGE={seat:21,ss:25,ush:25,uss:30,get gov(){return GOVAGE[typeof G!=="undefined"&&G&&G.home]||30},pres:35},plAge=()=>ageOf({...G.me,yrs:G.yrs});
 // Governors' terms (Ballotpedia, "States with gubernatorial term limits", read 2026-12-04): thirteen states set no limit; the others limit consecutive terms, which the game
 // simplifies to two in a row everywhere (docs/research/candidacy.md). The same rule applies to the player and to every NPC governor.
@@ -133,6 +141,9 @@ function eligible(m,k,hd){if(!m)return false;if(m.P||m===G.me)return !eligP(k);i
  if(k=="gov"){if(m===G.prs)return false;if(m===G.gov&&(m.tm||1)>=govCap(G.home))return false;if(m.now=="Governor"&&m!==G.gov)return false;if(/^Governor of /.test(m.now||""))return false;/* the sitting governor of another state cannot also run for this one */if(govLife(G.home)&&(m.gn||0)>=2)return false;if(govGapLeft(m,G.home))return false}
  return true}
 function eligP(k){const me=G.me;if(plAge()<MINAGE[k])return`you must be ${MINAGE[k]} to run for ${kn(k)}`;
+ {const own=k=="seat"&&G.off==0?"SH":k=="ss"&&G.off==3?"SS":"",lim=own?tlimOf(G.home,own):0;
+  // years served at the election, not today: the election comes before the end of the current term
+  if(lim&&((me.hy||{})[G.off]||0)+Math.max(0,NEXTY()+.85-(2027+G.n.q/4))>=lim-.01)return`${G.home} limits state ${own=="SH"?"representatives":"senators"} to ${lim} years in office, and you will have served that long by the election`}
  if(k=="pres"&&(me.pt||0)>=2)return"the Twenty-Second Amendment bars a third presidential term";
  if(k=="pres"&&G.off==2&&(me.tm||1)>=2)return"you have served two terms as President";
  if(k=="gov"&&G.off==1&&(me.tm||1)>=govCap(G.home))return govCap(G.home)==1?"Virginia does not let a governor succeed themself":`your state limits governors to ${govLife(G.home)?"two terms":"two consecutive terms"}`;
