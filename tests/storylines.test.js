@@ -180,3 +180,9 @@ test("the main-industry story needs a sector that BLS state employment confirms 
   const none = JSON.parse(load().run('JSON.stringify(["IN","NV","NH","NC","RI","VT","MD","OH"].map(s=>[s,hasIV(s)]))'));
   assert.deepEqual(none.filter(x => !x[1]).map(x => x[0]), ["IN", "NV", "NH", "NC", "RI", "VT"], "Maryland has an item veto over items the legislature adds since the fiscal 2024 budget");
 });
+
+test("candid-interview quote never states a wrong number of laws",()=>{
+  const fs=require("fs"),src=fs.readFileSync(__dirname+"/../desktop-preview/src/storylines.js","utf8");
+  assert.ok(!/"Three laws is a start/.test(src),"fixed three-law wording must not remain");
+  assert.ok(/acc==3\?"Three laws are":acc\+" laws are"/.test(src),"quote must follow the real count");
+});
