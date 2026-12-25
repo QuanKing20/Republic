@@ -92,7 +92,7 @@ const PLLG=()=>[0,3,4,5].includes(G.off),
   job:{nm:"jobs and wages",pol:"reg",g:s=>s.u,law:["mw","cmw","tax","reg","credit","exempt"],txt:()=>(posOf(G.me)[POLX.reg]||0)>0?"Loosen business regulation by 2 points":"Raise the minimum wage by $1",lo:1}},
  sigLaws=k=>(G.done||[]).filter(b=>b.sp&&b.sp.id===0&&b.st==="law"&&(b.p||[]).some(p=>SIGK[k].law.includes(p.t))).length,
  sigVal=k=>{const v=SIGK[k].g(G.S[G.home]);return v==null?null:+v};
-function slTick(){if(!G.sx||!G.me||G.off<0)return;const q=G.n.q;insMarket();budTick();indTick();
+function slTick(){if(!G.sx||!G.me||G.off<0)return;const q=G.n.q;insMarket();
  // signature issue: a legislator one year in whose beliefs point at an area the game can measure
  if(PLLG()&&(G.yrs||0)>=1&&!sxOpen().some(s=>s.k==="sig")&&q-((G.me.sig&&G.me.sig.q)||-99)>=16&&hn(G.me.id||1,q+313)<.35){
   const rk=signature(G.me,POLN).map(i=>POL[i][0]),ks=Object.keys(SIGK).filter(k=>rk.indexOf(SIGK[k].pol)>=0).sort((a,b)=>rk.indexOf(SIGK[a].pol)-rk.indexOf(SIGK[b].pol)).slice(0,3);
@@ -171,82 +171,8 @@ STY.vpa={gap:99,title:s=>{const v=who(s.cast.v.id);return`Vice President ${v?v.n
 function intRole(){return G.off===2?"president":G.off===1?"governor":"legislator"}
 function intQuote(acc){const b=G.rep?G.rep.b:0,k=G.rep?G.rep.k:0,h=hn(G.home.charCodeAt(0)*31+G.home.charCodeAt(1)+(G.me.id||0),G.n.q+11),pick=a=>a[Math.floor(h*a.length)],sn_=sn(G.home);
  if(b>k)return pick(["I owe voters a better record than this","I promised "+sn_+" more than I delivered","I know what I said, and I know what I did"]);
- if(acc>=3)return pick(["I am proud of the record, and there is more to do",(acc==3?"Three laws are":acc+" laws are")+" a start, not an answer for "+sn_,"We have done a lot in "+sn_+", and I am not finished"]);
+ if(acc>=3)return pick(["I am proud of the record, and there is more to do",acc+" laws are a start, not an answer for "+sn_,"We have done a lot in "+sn_+", and I am not finished"]);
  if(acc>=1)return pick(["I have started something, and I mean to finish it","One law will not change "+sn_+", but it is a start","I have a first law behind me and a lot left to do"]);
  return pick(["I have more to prove","I have not passed a law yet, and I know it","Ask me again when "+sn_+" has seen what I can do"])}
 // housing is on the agenda when the player's platform names it or they have sponsored a housing bill or law
 function housingOnMyAgenda(){return(G.plat||[]).includes("hou")||[...(G.bills||[]),...(G.done||[])].some(b=>b.sp&&b.sp.id===0&&!b.req&&bx(b).iss.has("hou"))}
-
-// ---- governor stories that come from the state itself (docs/research/storylines-1225.md, "Governor stories from the state")
-// 1) The budget standoff: thin reserves and a legislature the governor's party does not run. Branches, and returns three quarters later at the deadline.
-// 2) The main industry under strain: the state's most concentrated sector (location quotient from the model's own employment shares) hits a bad stretch.
-// Governors without a line-item veto: Indiana, Nevada, New Hampshire, North Carolina, Rhode Island and Vermont (Ballotpedia; NGA via the Rhode Island Senate Finance file). Maryland has one for the budgets it can now add to:
-// the 2020 amendment (Question 1, 74.67% yes) lets the General Assembly add or increase items from the fiscal 2024 budget and lets the governor veto the items it adds (Department of Legislative Services fiscal note, SB 1028 of 2020).
-// One list for the game: when the item-veto branch (hasILV in congress.js) is present it decides; otherwise the same six states are used here.
-const hasIV=st=>typeof hasILV==="function"?hasILV(st):["IN","NV","NH","NC","RI","VT"].indexOf(st)<0;
-const lgOpp=()=>{const me=G.me.p,h=members("SH"),s=members("SS");return h.length&&h.filter(m=>m.p===me).length*2<h.length||(s.length&&s.filter(m=>m.p===me).length*2<s.length)};
-const budR=st=>{const z=G.S[st];return{rev:rev(z)*z.pop,res:sxRes(st)}};
-function budTick(){if(G.off!==1||G.n.q<6||sxOpen().some(s=>s.k==="bud")||G.n.q-((G.me.budq)||-99)<16)return;
- const{rev:R,res}=budR(G.home);if(res>=.04*R||!lgOpp()||hn(G.me.id||1,G.n.q+211)>=.4)return;G.me.budq=G.n.q;
- const gap=Math.max(Math.round(.08*R-res),Math.round(.02*R)),s=sxMake("bud",G.home,{},{gap,opp:1,ch:""},`The state’s reserves are ${sxM(Math.max(0,res))}, well under what the treasurer says it needs, and the legislature is not run by your party. ${hasIV(G.home)?"You have a line-item veto, and the legislature knows it.":"You have no line-item veto here: you can sign the budget or send it back, and nothing in between."}`,{her:`${sn(G.home)}’s budget is short of its reserve target.`,dis:"Critics say the governor and the legislature are playing for position."});s.t=STY.bud.title(s)}
-STY.bud={gap:99,title:s=>`${sn(s.sc)}’s budget standoff`,scan:()=>[],urgent:()=>false,
- step(s){const d=s.d,age=G.n.q-s.t0;if(G.off!==1||s.sc!==G.home){sxEnd(s,"You left the governor’s office; the budget passed to your successor.");return}
-  if(s.stg===0&&d.way&&age>=3){sxStage(s,1);const bad=d.way==="hold"||d.way==="tax"&&d.taxFail;sxLog(s,bad?"The deadline is close and the two sides have not agreed.":"The new budget is in place.");if(!bad){sxEnd(s,d.out||"The budget was settled.");return}
-   sxCover(s,`${sn(s.sc)} budget talks reach the deadline`,`Both sides say they want a deal. Agencies are preparing for what happens if there is none.`,"","")}
-  else if(s.stg===1&&age>=4)sxEnd(s,"The standoff ended without your decision; a stopgap kept the state open.")},
- ask(s){const d=s.d;if(s.sc!==G.home||G.off!==1)return null;const L=Math.round(d.gap*.7);
-  if(s.stg===0&&!d.way)return{t:`${sn(s.sc)}’s reserves are thin and the legislature is not yours`,body:s.why,why:`The gap is about ${sxM(d.gap)}. Cuts hurt services and the groups behind them. A tax rise needs votes from the other party and costs you with taxpayers. Reserves are the cheap answer today and the thin answer tomorrow.${hasIV(s.sc)?"":" With no line-item veto, you cannot trim their version. You can only sign or send it back."}`,opts:[
-   {id:"cut",l:`Cut agency budgets (about ${sxM(L)})`},{id:"tax",l:"Ask for a tax increase"},{id:"res",l:`Draw down reserves (${sxM(d.gap)})`,lock:sxLock(sxRes(s.sc)>=d.gap,"reserves are too thin to cover it")},
-   {id:"hold",l:hasIV(s.sc)?"Take their budget and strike items with your line-item veto":"Send their budget back and hold out",lock:null}]};
-  if(s.stg===1)return{t:`The ${sn(s.sc)} budget deadline`,body:`${d.way==="hold"?(hasIV(s.sc)?"You signed the legislature’s budget after striking items. They are threatening to override.":"You sent their budget back. The deadline is close."):"The tax bill is stuck in committee. The deadline is close."} Agencies are preparing for a shutdown.`,why:"A deal now costs something from each side. A shutdown costs everyone, and voters usually blame the governor first.",opts:[
-   {id:"split",l:`Split it: cuts of ${sxM(L)} and a smaller tax change`},{id:"sign",l:"Sign their version as it stands"},{id:"stand",l:"Stand firm and risk a shutdown"}]};
-  return null},
- act(s,oid){const d=s.d,L=Math.round(d.gap*.7),sv=G.S[s.sc];
-  if(s.stg===0){d.way=oid;
-   if(oid==="cut"){sxPay(s.sc,-L);G.grp.tea.rel=cl(G.grp.tea.rel-4,-100,100);G.grp.hos.rel=cl(G.grp.hos.rel-3,-100,100);G.grp.tpa.rel=cl(G.grp.tpa.rel+2,-100,100);pub("service",-.5,"You cut agency budgets to close the gap");d.out=`You cut ${sxM(L)} from agencies and the legislature went along. Teachers and hospitals protested.`;return`Agencies lose ${sxM(L)}; the legislature agrees.`}
-   if(oid==="tax"){d.taxFail=hn(s.id,G.n.q)<.55;if(!d.taxFail){sxPay(s.sc,-d.gap);G.grp.tpa.rel=cl(G.grp.tpa.rel-5,-100,100);pub("service",-.6,"You asked for and won a tax increase");d.out=`The legislature passed a tax increase worth ${sxM(d.gap)}. Taxpayer groups called it a broken promise.`;return"Enough legislators of the other party agreed to pass it."}
-    pub("service",-.2,"Your tax request stalled in the legislature");return"The other party’s leaders say they will not vote for it."}
-   if(oid==="res"){sxPay(s.sc,d.gap);G.grp.cha.rel=cl(G.grp.cha.rel-1,-100,100);pub("service",.1,"You covered the gap from reserves");d.out=`You used ${sxM(d.gap)} of reserves and the budget passed. The state has less cushion for the next downturn.`;return"The budget passes. The state has less cushion left."}
-   const sav=hasIV(s.sc)?Math.round(d.gap*.35):0;if(sav)sxPay(s.sc,-sav);G.grp.cha.rel=cl(G.grp.cha.rel+(hasIV(s.sc)?1:-1),-100,100);pub("service",hasIV(s.sc)?.2:-.4,hasIV(s.sc)?"You vetoed items from the legislature’s budget":"You sent the legislature’s budget back");
-   return hasIV(s.sc)?`Your line-item vetoes save ${sxM(sav)}. Legislators of the other party call it overreach.`:"They have until the deadline to send you something you can sign."}
-  if(oid==="split"){sxPay(s.sc,-Math.round(d.gap*.8));G.grp.tea.rel=cl(G.grp.tea.rel-2,-100,100);G.grp.tpa.rel=cl(G.grp.tpa.rel-2,-100,100);pub("service",.6,"You brokered a budget deal");sxEnd(s,`You brokered a deal: cuts and a smaller tax change closed most of the ${sxM(d.gap)} gap.`);return"Both sides claim a win."}
-  if(oid==="sign"){sxPay(s.sc,Math.round(d.gap*.5));pub("service",-.3,"You signed the legislature’s version");sxEnd(s,"You signed their version. It drew down reserves and gave your opponents the win.");return"The budget is signed as written."}
-  if(hn(s.id,G.n.q+5)<.5){pub("service",1.0,"You held firm and won");sxEnd(s,"You held firm; the legislature blinked and sent you a budget you could sign.");return"The other side gave way."}
-  G.grp.cha.rel=cl(G.grp.cha.rel-4,-100,100);pub("service",-1.5,"The state shut down over your budget fight");sxPay(s.sc,Math.round(d.gap*.3));sxEnd(s,"Agencies shut for days. The legislature passed a stopgap, and most voters blamed you.");return"A shutdown began before a stopgap passed."},
- auto:s=>{if(s.stg===0){s.d.way="res";sxPay(s.sc,s.d.gap);s.d.out="Reserves covered the gap while you were away from it.";return"Reserves covered the gap."}return"A stopgap kept the state open."}};
-
-const INDS={agr:{n:"energy and farming",why:"Oil, gas and farm prices have slid and producers are laying off.",tag:"extractive and farm employers"},
- mfg:{n:"manufacturing",why:"Plants are cutting shifts as orders fall.",tag:"factory employers"},fin:{n:"finance",why:"Banks and insurers are cutting back.",tag:"finance employers"},
- hos:{n:"tourism and hospitality",why:"Bookings have fallen and hotels and restaurants are cutting hours.",tag:"hotels and restaurants"},pro:{n:"professional and technology services",why:"Layoffs are spreading through firms that sell services.",tag:"service firms"}};
-// Only states whose concentrated sector is confirmed by BLS state employment (November 2026, docs/research/data/bls-state-industry-2026-11.csv; location quotient of at least 1.2 against the U.S.) get this story.
-// Mining and logging stands for the model's "agriculture and energy". A state not listed here, or one whose model sector disagrees, is held back.
-const INDOK={WY:"agr",ND:"agr",AK:"agr",TX:"agr",NV:"hos",HI:"hos",FL:"hos",NY:"fin",DE:"fin",OH:"mfg",MI:"mfg"};
-function indLQ(){if(!G||!INDOK[G.home])return null;const r=indLQ0();return r&&r.k===INDOK[G.home]?r:null}
-function indLQ0(){const N={};let T=0;for(const st in G.S){const z=G.S[st];z.ec.ind.forEach((q,i)=>{N[i]=(N[i]||0)+q.sh*z.pop});T+=z.pop}
- const z=G.S[G.home];let best=null;z.ec.ind.forEach((q,i)=>{const k=IND[i][0];if(!INDS[k])return;const lq=q.sh/(N[i]/T);if(lq>=1.3&&(!best||lq>best.lq))best={k,i,lq,sh:q.sh}});return best}
-function indTick(){if(G.off!==1||G.n.q<6||sxOpen().some(s=>s.k==="sec")||G.n.q-((G.me.indq)||-99)<20)return;
- const b=indLQ();if(!b||hn(G.me.id||1,G.n.q+409)>=.1*(b.lq-1))return;G.me.indq=G.n.q;const z=G.S[G.home],jobs=Math.round(z.pop*1e6*z.ls*(1-z.u/100)*b.sh*.06),I=INDS[b.k];
- const s=sxMake("sec",G.home,{},{k:b.k,i:b.i,jobs,lq:+b.lq.toFixed(2),f0:G.S[G.home].ec.ind[b.i].f,aid:0},`${I.why} ${sn(G.home)} depends on ${I.n} more than most states do (${b.lq.toFixed(1)} times the national share of jobs), so a bad stretch here is a state problem and not just an industry’s.`,{her:`${I.n} is struggling in ${sn(G.home)}.`,dis:`Critics say the governor was slow to help ${I.tag}.`});s.t=STY.sec.title(s);
- sxJobs(G.home,b.i,-jobs);sxLog(s,`About ${jobs.toLocaleString()} jobs are at risk in ${I.n}.`)}
-STY.sec={gap:99,title:s=>`${sn(s.sc)}’s ${INDS[s.d.k].n} under strain`,scan:()=>[],urgent:()=>false,
- step(s){const d=s.d,age=G.n.q-s.t0;if(G.off!==1||s.sc!==G.home){sxEnd(s,"You left the governor’s office; the problem passed to your successor.");return}
-  if(s.stg===0&&d.aid&&age>=4){sxStage(s,1)}else if(s.stg===1&&age>=6)sxEnd(s,`The industry has found its footing. ${d.aid===2?"Retrained workers filled new jobs, but the relief you wrote ran out.":d.aid===1?"The tax relief stopped as promised.":"It recovered on its own."}`);else if(s.stg===0&&age>=7)sxEnd(s,"The slump ran its course without a decision from you.")},
- ask(s){const d=s.d,I=INDS[d.k],M=Math.max(20,Math.round(d.jobs*.05));if(s.sc!==G.home||G.off!==1)return null;
-  if(s.stg===0&&!d.aid)return{t:`${sn(s.sc)}’s ${I.n} under strain`,body:s.why,why:`Tax relief is quick and benefits employers whether or not they keep staff. Retraining is slower and reaches workers directly. Doing nothing saves money and leaves a slump to run.`,opts:[
-   {id:"tax",l:`Offer tax relief to ${I.tag} (${sxM(M)})`,lock:sxLock(sxRes(s.sc)>=M,"reserves are too thin")},{id:"train",l:`Fund retraining (${sxM(Math.round(M*.6))})`,lock:sxLock(sxRes(s.sc)>=M*.6,"reserves are too thin")},{id:"none",l:"Let it run its course"}]};
-  if(s.stg===1)return{t:`${I.n}: extend your help?`,body:`${d.aid===1?"The tax relief is about to end.":"The retraining program has placed some workers."} Employers and unions want it renewed.`,why:"Extending costs the same again. Ending it on schedule keeps your word.",opts:[{id:"ext",l:`Extend it (${sxM(M)})`,lock:sxLock(sxRes(s.sc)>=M,"reserves are too thin")},{id:"end",l:"End it on schedule"}]};
-  return null},
- act(s,oid){const d=s.d,I=INDS[d.k],M=Math.max(20,Math.round(d.jobs*.05));
-  if(s.stg===0){if(oid==="tax"){d.aid=1;sxPay(s.sc,M);sxJobs(s.sc,d.i,Math.round(d.jobs*.5));G.grp.cha.rel=cl(G.grp.cha.rel+3,-100,100);pub("service",.5,`You gave tax relief to ${I.tag}`);return`Relief of ${sxM(M)} keeps about half the jobs at risk.`}
-   if(oid==="train"){d.aid=2;sxPay(s.sc,Math.round(M*.6));sxJobs(s.sc,d.i,Math.round(d.jobs*.2));pub("service",.6,"You funded retraining for laid-off workers");return"Retraining begins. It will take a few quarters to show."}
-   d.aid=-1;pub("service",-.5,`You left ${I.n} to the market`);return"No help is coming from the state."}
-  if(oid==="ext"){sxPay(s.sc,M);sxJobs(s.sc,d.i,Math.round(d.jobs*(d.aid===2?.3:.15)));sxEnd(s,"You extended the help. The industry stabilized, at a price.");return"Extended."}
-  sxEnd(s,"You ended the help on schedule.");pub("service",-.2,"You ended help for a struggling industry");return"The help ends as promised."},
- auto:s=>s.stg===0?(s.d.aid=-1,"The slump continued without a decision from you."):"The help lapsed."};
-
-// A governor is shown a plant search only when the state is a plausible site for it: the plant's industry is at least about as common in the state as nationally (location quotient 0.95 or more).
-// Other governors' states still compete for it off screen; the player is just not shown a contest they could not win.
-function lqOf(st,i){let n=0,T=0;for(const k in G.S){const z=G.S[k];n+=z.ec.ind[i].sh*z.pop;T+=z.pop}const z=G.S[st].ec.ind[i];return z.sh/(n/T)}
-(function(){const old=STY.site.scan;STY.site.scan=function(){const o=old.call(STY.site);if(G.off!==1)return o;return o.filter(c=>{const b=G.sx.biz.find(x=>"site"+x.id===c.key);return b&&lqOf(G.home,b.ind)>=.95})}})();
-// A governor's story list is about their own state: housing and plant-closing stories for other states are not shown to them.
-for(const k of["hou","clo"]){const old=STY[k].scan;STY[k].scan=function(){const o=old.call(STY[k]);return G.off===1?o.filter(c=>c.sc===G.home):o}}
