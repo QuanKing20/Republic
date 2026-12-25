@@ -37,7 +37,8 @@ test("the federal budget panel says so when nothing is requested", () => {
 
 test("a cabinet vacancy shows one candidate and folds the rest", () => {
   const src = fs.readFileSync(path.join(ROOT, "src/exgov.js"), "utf8");
-  assert.match(src, /xg-nom-more/);
+  assert.match(src, /xg-cands/);
+  assert.match(src, /xg-more/);
   assert.match(src, /xgNomH\(r\.n, X\.l, true\)/);
 });
 
@@ -81,4 +82,12 @@ test("the baseline gives the regulation scale and the empty cabinet portrait is 
   assert.doesNotMatch(html, /index \d/);
   const css = fs.readFileSync(path.join(ROOT, "src/ui4.css"), "utf8");
   assert.match(css, /\.xg-empty[^}]*radial-gradient/);
+});
+
+test("at 1600 px and wider the candidates sit side by side and the story pairs what happened with what is at stake", () => {
+  const css = fs.readFileSync(path.join(ROOT, "src/ui4.css"), "utf8");
+  assert.match(css, /@media \(min-width:1600px\)\{\s*html body \.xg-cands\{display:grid;grid-template-columns:repeat\(3/);
+  assert.match(css, /\.case-pair\{display:grid/);
+  const src = fs.readFileSync(path.join(ROOT, "src/storyui.js"), "utf8");
+  assert.match(src, /case-pair[^]*story-now[^]*case-stakes/);
 });
