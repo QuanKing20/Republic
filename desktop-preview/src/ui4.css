@@ -1058,6 +1058,7 @@ html body main.view[data-screen="Stories"] article.case.closed{padding-top:12px;
 html body .law-record{padding:12px 20px 8px!important}
 html body .xg-q .xg-nom{border-top:0;padding-top:0}
 html body .xg-q .xg-nom .cand{padding:6px 0}
+html body .xg-q .xg-nom .xg-cands .cand{padding:6px 0}
 html body .xg-succ-b{display:flex;gap:14px;align-items:center;padding:10px 0}
 html body .xg-succ-b p{margin:6px 0 0;max-width:62ch}
 html body .mm[data-mood="removed"] .mmc{border-top:5px solid #9b4a4a;box-shadow:0 0 0 1px #9b4a4a66,0 24px 70px #000a}
@@ -1086,4 +1087,15 @@ html body .case-pair{display:block}
 @media (min-width:1600px){
  html body details.law-fold[open]::details-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;align-items:start}
  html body details.law-fold[open]>.law-record-distribution{grid-column:1/-1}
+}
+/* The reporting period sits in the title block instead of floating over the picture's subject. */
+html body .report-hero .report-hero-heading .report-issue{position:static!important;display:inline-flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:baseline;gap:4px 10px!important;margin:8px 0 0!important;padding:0!important;border:0!important;background:none!important;max-width:none!important;width:auto!important;transform:none!important}
+html body .report-hero .report-hero-heading .report-issue small{font-size:11px!important;letter-spacing:.1em;text-transform:uppercase;color:#d9c48f!important}
+html body .report-hero .report-hero-heading .report-issue time{font:600 15px/1.2 var(--serif)!important;color:#eee0c6!important}
+html body .report-hero .report-hero-heading .report-issue span{display:none!important}
+/* Nation: the union count sits under the title instead of covering the globe. */
+html body .shell .editorial-hero[data-k="nation"] .hero-folio{flex-direction:row!important;flex-wrap:wrap;align-items:baseline!important;justify-self:start!important;width:fit-content!important;gap:3px 12px!important;min-width:0!important;max-width:none!important;border-left:0!important;border-top:2px solid #b79c69!important;padding:5px 12px!important;background:rgba(9,15,23,.86)!important;border-radius:0 0 3px 3px!important;position:static!important;margin-top:4px;grid-column:1!important;grid-row:2!important}
+html body .shell .editorial-hero[data-k="nation"] .hero-folio strong{font-size:clamp(18px,1.7vw,22px)}
+@media (min-width:1600px){
+ html body .xg-q .xg-nom .xg-cands .cand,html body .xg-q .xg-nom .xg-cands .cand:nth-child(n+2){padding:14px 16px!important}
 }

@@ -179,7 +179,10 @@ function framed(x,o,kind=nkind(x)){const k=kind,l=OUT[o].lean,pt=(x.b.match(/\((
  return{h:T[0]+x.h,d:T[1]}}
 function pressOf(o){const seen=new Set(),arr=G.news.filter(x=>{const k=JSON.stringify([x.h,x.b]);if(seen.has(k))return false;seen.add(k);return true}).map(x=>({...x,k:nkind(x)})),pri={law:5,scandal:5,politics:4,fail:4,econ:3,disaster:4,misc:1};
  const sc=x=>(pri[x.k]||1)+(x.h.includes(G.home)||x.b.includes(G.home)?3:0)+(x.h.includes(G.me.nm)||x.b.includes(G.me.nm)?4:0)-(/ adopts:/.test(x.h)&&!x.h.startsWith(G.home)?3:0),lead=arr.slice(0,14).sort((a,b)=>sc(b)-sc(a))[0];return{lead,rest:arr.filter(x=>x!==lead).slice(0,9)}}
-function actorOf(x){const s=x.h+" "+x.b,names=[];for(const c of CHALL)for(const m of members(c))if(m.nm.length>5&&s.includes(m.nm)){names.push(m);if(names.length>1)break}if(names.length)return names[0];return null}
+// The person a story is about: a name in the headline wins, then "You …" means the player, then whoever is named first in the text.
+// (It used to take the first member in chamber order, so "You win the Governor race" carried the defeated rival's face.)
+function actorOf(x){const h=String(x.h||""),b=String(x.b||""),pick=(txt)=>{let best=null,bi=1e9;for(const c of CHALL)for(const m of members(c)){if(!m||!m.nm||m.nm.length<=5)continue;const i=txt.indexOf(m.nm);if(i>=0&&i<bi){best=m;bi=i}}return best};
+ const fromH=pick(h)||(()=>{let best=null,bi=1e9;const pl=(typeof G!=="undefined"&&G&&G.pool)||{};for(const id in pl){const m=pl[id];if(!m||!m.nm||m.nm.length<=5)continue;const i=h.indexOf(m.nm);if(i>=0&&i<bi){best=m;bi=i}}for(const m of [G.gov,G.prs]){if(m&&m.nm&&m.nm.length>5){const i=h.indexOf(m.nm);if(i>=0&&i<bi){best=m;bi=i}}}return best})();if(fromH)return fromH;if(/^You\b/.test(h)&&typeof G!=="undefined"&&G&&G.me)return G.me;return pick(b)}
 function opinion(o,lead,kindOverride){const a=appr(),h0_=h0(),mood=G.n.mood,l=OUT[o].lean;const t=G.off<0?"the political field open to challengers":a>58?"approval high":a<42?"approval falling":"opinion divided";
  const e=h0_.u>6?"unemployment is a worry":h0_.u<4.2?"jobs are plentiful":"the economy is steady";
  if(lead){const kind=kindOverride||nkind(lead),takes={
