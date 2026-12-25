@@ -31,7 +31,7 @@ function mfac(k,st){const h=G.S[st||G.home],P=h.pop*1e6,z=SIZES[h.id]||[100,40];
  const game=k=="uss"||k=="gov"?MNYG[k]*h.pop:MNYG[k];return real/game}
 function moneyK(){if(G.camp)return contestOffice(G.camp);return MNYG[G.run]!=null?G.run:"seat"}
 // One money format for the whole game: usdM (util.js, takes millions) when it exists; the older local spelling is only the fallback for a build without it.
-function mnyF(d){if(typeof usdM==="function"&&Math.abs(d)>=1000)return usdM(d/1e6);const a=Math.abs(d),t=(v,n)=>String(+v.toFixed(n));return a>=1e9?"$"+t(d/1e9,2)+" billion":a>=1e6?"$"+t(d/1e6,a>=1e7?1:2)+" million":a>=1e3?"$"+Math.round(d/1e3)+"k":"$"+Math.round(d)}
+function mnyF(d){if(typeof usdM==="function"&&Math.abs(d)>=1e6)return usdM(d/1e6);const a=Math.abs(d),t=(v,n)=>String(+v.toFixed(n));return a>=1e9?"$"+t(d/1e9,2)+" billion":a>=1e6?"$"+t(d/1e6,a>=1e7?1:2)+" million":a>=1e3?"$"+Math.round(d/1e3)+"k":"$"+Math.round(d)}
 // Office funds, salaries and the staff budget are shown in dollars too. The game's quarterly figures are "funds you direct", the part of a real office allowance a member
 // controls beyond the standing staff, so they sit at the scale of a congressional staff salary: one staffer-quarter (SAL = 5 game thousands) is about $19k, a staffer paid about $75k a year (ESTIMATE; a congressional staff pay source is still to verify).
 const OFS=3.8;
