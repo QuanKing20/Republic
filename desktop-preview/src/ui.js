@@ -168,7 +168,7 @@ const PIC={tax:"coin",bracket:"coin",credit:"coin",exempt:"coin",program:"coin",
 // ---- elections
 // ---- press
 // "Why you won": the model terms behind an election result, drawn as a small diverging bar chart beside the front-page story.
-function pressWhyH(x){const R=typeof G!=="undefined"&&G&&G.rwl&&G.rwl[x.h];if(!R||!R.terms||!R.terms.length||!String(x.q||"").includes(String(R.yr)))return"";
+function pressWhyH(x){const R=typeof G!=="undefined"&&G&&G.rwl&&x.rk&&G.rwl[x.rk];if(!R||!R.terms||!R.terms.length||!String(x.q||"").includes(String(R.yr)))return"";
  const T=R.who?`Why ${R.who} won`:R.won?"Why you won":"Why you lost",
  mx=Math.max(1,...R.terms.map(t=>Math.abs(t[1]))),lev=typeof CAMP_TERMS!=="undefined"?CAMP_TERMS:[],grp=(name,list)=>list.length?`<div role="group" aria-label="${name}"><h5>${name}</h5>`+list.map(t=>`<div class="pw-row" role="listitem"><span>${esc(t[0])}</span><div class="pw-bar" aria-hidden="true"><i class="${t[1]>=0?"up":"dn"}" style="width:${Math.round(Math.abs(t[1])/mx*50)}%"></i></div><b class="${t[1]>=0?"up":"dn"}">${t[1]>0?"+":"−"}${Math.abs(t[1]).toFixed(1)}</b></div>`).join("")+"</div>":"";
  return `<aside class="press-why" aria-label="${esc(T)}"><h4>${esc(T)}</h4><div role="list">${grp(R.who?"Campaign":"Your campaign",R.terms.filter(t=>lev.includes(t[0])))}${grp(R.who?"Conditions":"Circumstances",R.terms.filter(t=>!lev.includes(t[0])))}</div><small>${R.who?"Points added to or taken from the winner’s vote, as the model counted them.":"Points added to or taken from your vote, as the model counted them. Circumstances were outside your control."}</small></aside>`}

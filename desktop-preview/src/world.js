@@ -192,7 +192,7 @@ function opinion(o,lead,kindOverride){const a=appr(),h0_=h0(),mood=G.n.mood,l=OU
  politics:["Look beyond the personalities to what their choices mean for public services and voters.","The campaign should be judged on its record and the commitments it can afford to keep.","Watch which coalitions form and what their participants ask for in return."],
  disaster:["The first concern is whether households can recover and basic services are restored.","Emergency resources should reach those affected without losing fiscal oversight.","Recovery and the effectiveness of public decisions will be the next developments to track."],
  econ:["The household impact matters as much as national aggregates.","Revenue, borrowing costs and the durability of growth matter alongside the headline.","Compare the latest figures with prior quarters and separate observed changes from policy claims."]};
- const R=G.rwl&&G.rwl[lead.h];
+ const R=G.rwl&&lead.rk&&G.rwl[lead.rk];
  if(R&&R.p&&(R.who||R.won)){const win=R.who||"You",d=R.p=="D",r=R.p=="R",off=R.k=="pres"?"the presidency":R.k=="gov"?"the governorship":R.k=="seat"?"the seat":"the office",own=l<0?d:l>0?r:null;
   if(own===true)return `${R.who?R.who+" wins":"You win"} ${off}, and this paper’s readers will say it was earned. A mandate is only a promise to deliver: the first budget and the first appointments will show whether it is kept.`;
   if(own===false)return `This paper did not back ${R.who||"the winner"}, and says so plainly. The result is the voters’ to give. ${R.who?"The winner":"You"} will now be judged on the budget and the appointments, not the campaign.`;
