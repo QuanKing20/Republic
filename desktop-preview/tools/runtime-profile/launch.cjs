@@ -21,7 +21,11 @@ function readSafe(root,relative){
  const rel=path.relative(root,fs.realpathSync(p));if(!rel||rel.startsWith(".."+path.sep)||path.isAbsolute(rel)||!fs.statSync(p).isFile())throw Error("Unsafe profile file: "+relative);
  return fs.readFileSync(p)
 }
+<<<<<<< HEAD
 const INVENTORY_SHA="873d8d739e24fc6bd5fae26b1813a3b47d2081ed02f3819c6e3f3795fc580c81";
+=======
+const INVENTORY_SHA="3ad5d1b25fd734f9bc85a885f2626a6a99d3e3452c2840ced8788e71fec1a789";
+>>>>>>> origin/claude/primary-types-1225
 // Included in the portable launcher at build time. All runtime bytes are
 // allowlisted at build time, then rechecked before binding the loopback port.
 function snapshot(root, profileDir) {
