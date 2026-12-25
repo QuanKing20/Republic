@@ -141,6 +141,12 @@ function exMessageLevel(it){
  if(it.mid!=null)return who(it.mid)?.lv;
  return null;
 }
+// What you do with a proposal is remembered: the official who wrote it (a dated memory that moves their votes and decisions through `V()`), and the groups that lobbied on each side (their standing with you).
+// Shelving costs the gaining groups what finalizing would have given them and pays the losing groups a fraction of what it would have cost them; an unanswered proposal counts for half.
+function exRuleMemory(R,h,a,oid){const f=oid=="fin"?1:oid=="soft"?.5:oid=="shelve"?1:.5;
+ if(h&&!h.P){const like=Math.sign(h.ideo)==Math.sign(R[1]||0)?1:.5;
+  if(oid=="fin")remember(h,"help",3*like,`you approved their rule “${R[0]}”`,0);else if(oid=="soft")remember(h,"help",1,`you approved a softer version of their rule “${R[0]}”`,0);else remember(h,"slight",-3*like*f,`you ${oid=="shelve"?"shelved":"left unanswered"} their rule “${R[0]}”`,0)}
+ if(oid=="shelve"||oid=="auto")for(const g of R[2]){const k=g[0];if(!G.grp||!G.grp[k])continue;const d=g[1]>0?-Math.round(g[1]*.5*f):Math.round(-g[1]*.25*f);G.grp[k].rel=cl(G.grp[k].rel+d,-100,100)}}
 function exAct(it,oid,exp){if(it.sub==="cvote"){const n=G.ex.nom.find(x=>x.id===it.nid),pending=n&&n.st==="vote",eligible=pending&&canConfirmationVote(n.l);if(pending)resolveVote(it,eligible?oid:"auto");it.st=exp||!eligible?"expired":"done";it.end=G.n.q;it.res=!pending?"The nomination has already been resolved.":!eligible?"You no longer hold the confirming seat; the ordinary roll call resolved the nomination.":oid==="auto"?"The roll call followed your judgment.":"You cast your vote.";return}if(it.sub==="ctarg")return ctAct(it,oid,exp);if(!exLv()||exMessageLevel(it)&&exMessageLevel(it)!==exLv()){it.st="expired";it.res="You no longer hold that office; the matter passed to your successor.";it.end=G.n.q;if(!exp&&oid!="auto"){msg=it.res;render()}return}const E=G.ex,l=exLv()||it.l||"S",a=it.ag?agOf(l,it.ag):null,h=a&&headOf(a),q=G.n.q,done=t=>{it.st=exp?"expired":"done";it.res=t;it.end=q},s0=h0(),amt=Math.round(rev(s0)*.003),slot=()=>{if(G.cap<1){msg="Your schedule is full this quarter.";it.st="open";return false}G.cap--;return true};
  const sub=it.sub;
  if(["rule","enf","stf","eth","fail","res"].includes(sub)&&!a)return done("That department is no longer available.");
@@ -153,7 +159,7 @@ function exAct(it,oid,exp){if(it.sub==="cvote"){const n=G.ex.nom.find(x=>x.id===
    news(`${chN(l)} ${chief(l).nm} makes ${CATS[k]} the priority of the year`,`In the annual address, ${chief(l).nm} (${chief(l).p}) asked ${l=="F"?"Congress":"the legislature"} to act on ${CATS[k]} and said the administration would be judged on it.`);digest(`You named ${CATS[k]} the year’s priority.`);
    return done(`You named ${CATS[k]} the year’s priority. Members will hear from voters, and the press will check what you do about it.`)}
   return done("You gave a general report and set no priority.")}
- if(sub=="rule"){const R=it.rule;if(oid=="shelve"||oid=="auto"){if(h&&Math.sign(h.ideo)==Math.sign(R[1]||0)-0)a.mor=Math.max(0,a.mor-4);return done(`You shelved “${R[0]}”.`)}
+ if(sub=="rule"){const R=it.rule;exRuleMemory(R,h,a,oid);if(oid=="shelve"||oid=="auto"){if(h&&Math.sign(h.ideo)==Math.sign(R[1]||0)-0)a.mor=Math.max(0,a.mor-4);return done(`You shelved “${R[0]}”.`+(oid=="shelve"?" The groups that lobbied for it will remember.":""))}
   const f=oid=="soft"?.5:1,gr=R[2].map(x=>[x[0],Math.round(x[1]*f)]);if(Math.abs(R[1])*f>.15){const r=mkOrder(l,{nm:(f<1?"Revised rule: ":"Rule: ")+R[0],doc:"ultra",key:"reg",P:()=>[{t:"reg",d:+(R[1]*f).toFixed(2),len:16,o:1}],proc:1,ag:a.id,dir:R[1]>0?-.5:.5,kind:"rule",g:gr});news(`${agNm(l,a.id)} finalizes: ${R[0]}`,`${AGT[l][a.id]} ${h.nm} announced the rule after notice and comment. ${GNAME(R[2][0][0])} and ${GNAME(R[2][1][0])} reacted sharply.`);return done(`Rule finalized: legal authority ${Math.round(r.au*100)}%.`)}
   for(const g of gr)G.grp[g[0]].rel=cl(G.grp[g[0]].rel+g[1],-100,100);return done(`${agNm(l,a.id)} finalized the rule.`)}
  if(sub=="enf"){const o=it.off,ev=it.ev+(agOf(l,"jus").perf-62)/250;
@@ -409,7 +415,7 @@ function exStale(){const l=exLv();for(const it of G.inbox||[]){if(it.k!="exec"||
 function exTick(){if(!G.ex)exInit();const E=G.ex,q=G.n.q;exTransition();exExpire();exStale();
  for(const l of["F","S"])for(const a of E.ag[l]){agStep(l,a);const h=headOf(a);
      if(!h&&!E.nom.some(n=>n.l==l&&n.ag==a.id&&(n.st=="pick"||n.st=="vote"))&&q-(a.lq==null?-99:a.lq)>=2){if(chief(l).P)openNom(l,a);else npcAppoint(l,a)}
-  else if(h&&a.mor<25&&rnd()<.3)exLeave(l,a,"has lost its sense of purpose")}
+  else if(h&&(a.mor<25||relOf(h)<=-6&&a.mor<45)&&rnd()<.3)exLeave(l,a,a.mor<25?"has lost its sense of purpose":"no longer feels heard by the "+chN(l).toLowerCase())}
  E.nom=E.nom.filter(n=>n.st=="pick"||n.st=="vote"||q-n.q<8);exFx();exImpeachTick();exClemency();
  if(q%4==0){E.aid.y=0;E.aid.sp=0;E.aid.sup=0;}
  exNatReview();
