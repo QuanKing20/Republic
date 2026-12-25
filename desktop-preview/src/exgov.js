@@ -109,8 +109,10 @@ function xgTog(key, el) {
   if (el.open && b && b.getAttribute("data-xg-lazy") === key && XGLAZY[key]) { b.innerHTML = xgSafe(key, XGLAZY[key]); b.setAttribute("data-xg-lazy", ""); }
 }
 function xgNomH(n, l) {
-  return `<div class="xg-nom"><b>${xgE(AGT[l][n.ag])}</b>${n.cands.map((m, i) => { const r = n.proj[i];
-    return `<div class="cand">${portrait(m, 44)}<div><b>${xgE(m.nm)}</b> ${PB(m.p)} <small class="m">${xgE(m.job)}</small><br><small class="m">${m.cmp > 0.68 ? "highly capable" : m.cmp < 0.45 ? "thin résumé" : "capable"} · ${m.int > 0.65 ? "clean record" : m.int < 0.4 ? "ethics questions" : "ordinary record"} · ${xgIdeoW(m.ideo)}${i === 2 ? " · bipartisan pick" : ""}</small><br><small class="${r.ok ? "xg-ok" : "xg-no"}">Chamber outlook ${r.y}–${r.n}: ${r.ok ? "likely confirmed" : "likely rejected"}</small></div><button class="${i ? "s" : ""}" onclick="xNom(${n.id},${i})">Nominate</button></div>`; }).join("")}</div>`;
+  const row = (m, i) => { const r = n.proj[i];
+    return `<div class="cand">${portrait(m, 44)}<div><b>${xgE(m.nm)}</b> ${PB(m.p)} <small class="m">${xgE(m.job)}</small><br><small class="m">${m.cmp > 0.68 ? "highly capable" : m.cmp < 0.45 ? "thin résumé" : "capable"} · ${m.int > 0.65 ? "clean record" : m.int < 0.4 ? "ethics questions" : "ordinary record"} · ${xgIdeoW(m.ideo)}${i === 2 ? " · bipartisan pick" : ""}</small><br><small class="${r.ok ? "xg-ok" : "xg-no"}">Chamber outlook ${r.y}–${r.n}: ${r.ok ? "likely confirmed" : "likely rejected"}</small></div><button class="${i ? "s" : ""}" onclick="xNom(${n.id},${i})">Nominate</button></div>`; };
+  const rows = n.cands.map(row), rest = rows.slice(1);
+  return `<div class="xg-nom"><b>${xgE(AGT[l][n.ag])}</b>${rows[0] || ""}${rest.length ? `<details class="xg-nom-more"><summary>${rest.length} other candidate${rest.length > 1 ? "s" : ""}</summary>${rest.join("")}</details>` : ""}</div>`;
 }
 const xgOpts = it => `<div class="xg-act">${it.opts.map((o, i) => `<button class="${i ? "s" : ""}" onclick="${it.sub === "bud" && o.id === "go" ? `xgBudgetGo(${it.id})` : `inboxAct(${it.id},'${o.id}')`}">${xgE(o.l)}</button>`).join("")}</div>`;
 // "Open the budget desk": resolve the decision, open the Budget section and bring it into view.

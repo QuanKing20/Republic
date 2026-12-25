@@ -1056,3 +1056,5 @@ html body main.view[data-screen="Stories"] article.case .case-art{max-height:110
 html body main.view[data-screen="Stories"] article.case.closed .case-art{display:none}
 html body main.view[data-screen="Stories"] article.case.closed{padding-top:12px;padding-bottom:12px}
 html body .law-record{padding:12px 20px 8px!important}
+html body .xg-nom-more{margin:6px 0 0}
+html body .xg-nom-more>summary{cursor:pointer;font-size:12px;color:#8a6d2f;padding:4px 0;list-style:revert}
