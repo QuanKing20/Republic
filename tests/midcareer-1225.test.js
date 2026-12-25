@@ -245,3 +245,18 @@ test("economy, executive and courts centerpieces draw real state and sit after t
   assert.match(run(`cpInsert("Economy",'<section><header>H</header></section><p>x</p>')`), /<\/header><section class="cp cp-econ"/);
   assert.match(run(`cpInsert("Executive",'<div class="xhero"></div><div class="xg-wrap"></div>')`), /xhero"><\/div><section class="cp cp-exec"[\s\S]*<div class="xg-wrap"/);
 });
+
+test("people circle and approval record draw from stored relationships and approval history", () => {
+  const run = career("OH", 5, 12);
+  run(`(()=>{const L=G.leg.filter(m=>m.id).slice(0,6);L[0].rel=9;L[1].rel=7;L[2].rel=6;L[3].rel=5;L[4].rel=-6;L[5].rel=-4})()`);
+  const before = run("JSON.stringify([G.n.q,G.apH.length,Object.keys(G.pool).length])");
+  const c = run("cpCircleH()"), r = run("cpRecordH()");
+  assert.equal(run("JSON.stringify([G.n.q,G.apH.length,Object.keys(G.pool).length])"), before);
+  assert.match(c, /\d+ close ties and \d+ strained/);
+  assert.ok((c.match(/class="cp-n w"/g) || []).length >= 4 && (c.match(/class="cp-n c"/g) || []).length >= 2, "close and strained people are both drawn");
+  assert.match(c, /onclick="openPro\(\d+\)"/);
+  assert.match(r, /Job approval is \d+%/);
+  assert.match(r, /<polyline points="[\d., ]+" class="cp-line"/);
+  assert.match(run(`cpInsert("People",'<header>H</header><div>x</div>')`), /<\/header><section class="cp cp-circle"/);
+  assert.equal(run(`(()=>{const k=G.apH;G.apH=[50];const h=cpRecordH();G.apH=k;return h})()`), "", "no chart without a history");
+});

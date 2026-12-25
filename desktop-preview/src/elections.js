@@ -454,12 +454,38 @@ function cpCourtsH() {
   const closed = cs.filter(c => c.st == "closed").length;
   return `<section class="cp cp-courts" aria-labelledby="cp-courts-t"><header><span class="cp-kick">The judiciary</span><h2 id="cp-courts-t">${lv == "F" ? "The Supreme Court" : "The state’s high court"}: ${m.n} of ${seats} seats filled</h2></header><div class="cp-court-grid"><div><h3>The bench</h3><div class="cp-bench" role="img" aria-label="${m.lib} liberal, ${m.mid} moderate, ${m.con} conservative, ${vac} vacant">${seg(m.lib, "lib", "liberal")}${seg(m.mid, "mid", "moderate")}${seg(m.con, "con", "conservative")}${vac ? `<span class="cp-seg cp-vac2" style="flex:${vac}" title="Vacant: ${vac}"><b>${vac}</b> vacant</span>` : ""}</div><small class="cp-foot">Alignment of sitting justices, not predicted votes.</small></div><div><h3>The docket</h3><ol class="cp-stages">${stages}</ol><small class="cp-foot">${cs.filter(c => c.st != "closed").length} case${cs.filter(c => c.st != "closed").length == 1 ? "" : "s"} pending${closed ? `, ${closed} decided` : ""}. Each case moves left to right.</small></div></div></section>`;
 }
+// People: a constellation. You are the centre; the closer someone sits, the stronger the tie. Warm ties are teal, cold ones red.
+function cpCircleH() {
+  const all = []; for (const c of CHALL) for (const m of members(c)) if (m && m.id && !m.P && Number.isFinite(m.rel)) all.push(m);
+  const close = all.filter(m => m.rel >= 5).sort((a, b) => b.rel - a.rel || a.id - b.id), strained = all.filter(m => m.rel <= -3).sort((a, b) => a.rel - b.rel || a.id - b.id);
+  if (close.length + strained.length < 3) return "";
+  const step = Math.max(1, Math.floor(close.length / 8)), pick = [...strained.slice(0, 6), ...close.filter((_, i) => i % step === 0).slice(0, 8)].sort((a, b) => b.rel - a.rel || a.id - b.id);
+  const W = 760, H = 300, cx = W / 2, cy = H / 2;
+  const dots = pick.map((m, i) => {
+    const wi = pick.filter(z => z.rel > 0), k = wi.indexOf(m), r = m.rel > 0 ? 58 + (wi.length > 1 ? k / (wi.length - 1) : 0) * 62 : 150 + Math.min(10, -m.rel) * 1.2, ang = i * 2.399963 + 0.4, x = cx + Math.cos(ang) * r * 2.1, y = cy + Math.sin(ang) * r * .98, warm = m.rel > 0;
+    const last = String(m.nm || "").split(" ").pop();
+    return `<g class="cp-n ${warm ? "w" : "c"}" tabindex="0" role="button" aria-label="${esc(m.nm)}, ${warm ? "close" : "strained"} tie ${m.rel > 0 ? "+" : "−"}${Math.abs(Math.round(m.rel))}" onclick="openPro(${m.id})" onkeydown="if(event.key==='Enter')openPro(${m.id})"><line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/><text x="${x.toFixed(1)}" y="${(y + 23).toFixed(1)}" text-anchor="middle">${esc(last)}</text><title>${esc(m.nm)} (${m.p}): ${warm ? "close" : "strained"} tie, ${Math.abs(Math.round(m.rel))} of 10</title></g>`;
+  }).join("");
+  return `<section class="cp cp-circle" aria-labelledby="cp-circle-t"><header><span class="cp-kick">Your circle</span><h2 id="cp-circle-t">${close.length} close ties and ${strained.length} strained. The warmer the tie, the nearer to you.</h2></header><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Relationship map"><ellipse cx="${cx}" cy="${cy}" rx="340" ry="138" class="cp-ring"/><ellipse cx="${cx}" cy="${cy}" rx="250" ry="102" class="cp-ring"/><ellipse cx="${cx}" cy="${cy}" rx="140" ry="58" class="cp-ring"/>${dots}<circle cx="${cx}" cy="${cy}" r="14" class="cp-me"/><text x="${cx}" y="${cy + 32}" text-anchor="middle" class="cp-me-t">You</text></svg><small class="cp-foot">The ${pick.length} people who stand out among legislators: the closest and the most strained. Select a name to open their profile. Teal is close; red is strained.</small></section>`;
+}
+// History: how you have been rated, with your milestones planted on the line.
+function cpRecordH() {
+  const A = (G.apH || []).slice(-28); if (A.length < 3) return "";
+  const W = 760, H = 190, L = 34, R = 12, T = 14, B = 26, q0 = G.n.q - (A.length - 1), X = i => L + i / (A.length - 1) * (W - L - R), LO = Math.max(0, Math.floor((Math.min(...A) - 5) / 5) * 5), HI = Math.min(100, Math.max(LO + 20, Math.ceil((Math.max(...A) + 5) / 5) * 5)), Y = v => T + (1 - (v - LO) / (HI - LO)) * (H - T - B);
+  const qOf = s => { const m = /^Q(\d) (\d{4})$/.exec(String(s)); return m ? (+m[2] - 2027) * 4 + (+m[1] - 1) : null; };
+  const pts = A.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" "), area = `${L},${H - B} ${pts} ${X(A.length - 1).toFixed(1)},${H - B}`;
+  const marks = (G.ms || []).map(m => ({ i: qOf(m.q) - q0, t: m.t, q: m.q })).filter(m => m.i >= 0 && m.i < A.length);
+  const mk = marks.map(m => { const x = X(m.i).toFixed(1), y = Y(A[m.i]).toFixed(1); return `<g class="cp-m"><line x1="${x}" y1="${y}" x2="${x}" y2="${H - B}"/><path d="M${x} ${(+y - 7).toFixed(1)} l6 7 l-6 7 l-6 -7z"/><title>${esc(m.q)}: ${esc(m.t)}</title></g>`; }).join("");
+  const grid = [0, 1, 2, 3, 4].map(k => LO + (HI - LO) * k / 4).map(v => `<line class="cp-g" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${Math.round(v)}</text>`).join("");
+  const now = A[A.length - 1], lo = Math.min(...A), hi = Math.max(...A);
+  return `<section class="cp cp-record" aria-labelledby="cp-rec-t"><header><span class="cp-kick">Your record</span><h2 id="cp-rec-t">Job approval is ${Math.round(now)}%, between ${Math.round(lo)}% and ${Math.round(hi)}% over these ${A.length} quarters</h2></header><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Job approval over ${A.length} quarters, from ${Math.round(A[0])} to ${Math.round(now)} percent, with ${marks.length} milestones marked">${grid}<polygon points="${area}" class="cp-area"/><polyline points="${pts}" class="cp-line"/>${mk}</svg><small class="cp-foot">Diamonds are milestones in your career; hover one to read it.${marks.length ? "" : " None fall in this window."}</small></section>`;
+}
 function cpAfterFirst(html, add, tag) { tag = tag || "</section>"; const i = html.indexOf(tag); return i < 0 ? add + html : html.slice(0, i + tag.length) + add + html.slice(i + tag.length); }
 function cpInsert(tab, html) {
   let add = "";
-  try { add = tab == "Elections" ? cpRoadH() : tab == "Office" ? cpCareerH() : tab == "Economy" ? cpEconH() : tab == "Executive" ? cpExecH() : tab == "Courts" ? cpCourtsH() : ""; } catch (e) { add = ""; }
+  try { add = tab == "Elections" ? cpRoadH() : tab == "Office" ? cpCareerH() : tab == "Economy" ? cpEconH() : tab == "Executive" ? cpExecH() : tab == "Courts" ? cpCourtsH() : tab == "People" ? cpCircleH() : tab == "History" ? cpRecordH() : ""; } catch (e) { add = ""; }
   if (!add) return html;
-  if (tab == "Economy") return cpAfterFirst(html, add, "</header>");
+  if (tab == "Economy" || tab == "People" || tab == "History") return cpAfterFirst(html, add, "</header>");
   if (tab == "Executive") { const j = html.indexOf('<div class="xg-wrap'); if (j >= 0) return html.slice(0, j) + add + html.slice(j); }
   if (tab == "Courts" || tab == "Executive") return cpAfterFirst(html, add);
   const m = tab == "Office" ? html.match(/<div class="office-front"/) : html.match(/<div class="(?:el-[abc]-grid)"|<section class="el-/);
