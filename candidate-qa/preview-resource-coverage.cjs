@@ -34,7 +34,15 @@ async function check() {
     console.log(app.receipt, refs.size, "local references", failures);
     assert.deepEqual(failures, []);
     if (process.argv.includes("--browser")) {
-      const browser = await require("playwright").chromium.launch();
+      const fs = require("node:fs");
+      const {chromium} = require("playwright-core");
+      const executablePath = process.env.REPUBLIC_BROWSER || [
+        chromium.executablePath(), "/usr/bin/google-chrome", "/usr/lib/chromium/chromium",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        ...[process.env.PROGRAMFILES, process.env["PROGRAMFILES(X86)"], process.env.LOCALAPPDATA]
+          .filter(Boolean).map(dir => path.join(dir, "Google/Chrome/Application/chrome.exe"))
+      ].find(p => fs.existsSync(p));
+      const browser = await chromium.launch(executablePath ? {executablePath} : {});
       try {
         const page = await browser.newPage();
         const errors = [];
@@ -44,7 +52,9 @@ async function check() {
           typeof window.slTick, window.__ch151Focus,
           [...document.styleSheets].some(s => s.href?.endsWith("/src/ch151-focus.css"))
         ]), ["function", true, true]);
+        await page.getByRole("button", {name:/New career/i}).first().waitFor({state:"visible", timeout:10000});
         assert.deepEqual(errors, []);
+        console.log("PASS", browser.version(), "New career visible, storyline script, focus helper and stylesheet loaded");
       } finally { await browser.close(); }
     }
   } finally {

@@ -47,6 +47,14 @@ jobs:
       # Diagnostic regression files also run in the independent tests workflow.
       - name: Quick inspection (static checks, 8 scripted careers, determinism, save migrations)
         run: node tools/qa/qa.js quick --prop-seed=20261204 --no-gpu-check --out=qa-report
+      - name: Check packaged preview in preinstalled Chrome
+        if: github.base_ref == 'claude/integration-preview-1224'
+        timeout-minutes: 3
+        run: |
+          export REPUBLIC_BROWSER="$(command -v google-chrome)"
+          "$REPUBLIC_BROWSER" --version
+          npm install --prefix "$RUNNER_TEMP/republic-browser" --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+          NODE_PATH="$RUNNER_TEMP/republic-browser/node_modules" node candidate-qa/preview-resource-coverage.cjs --browser
       - name: Add summary
         if: always()
         run: test -f qa-report/REPORT.md && head -c 60000 qa-report/REPORT.md >> "$GITHUB_STEP_SUMMARY" || true
