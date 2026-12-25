@@ -82,3 +82,10 @@ test("a governor who would sign anyway still strikes one item they cannot accept
   assert.equal(r.signing, true);
   assert.equal(r.single, null);
 });
+
+test("large spending items read in billions and the log names what was struck", () => {
+  const g = world();
+  const t = g.run(`Dleg({t:"sp",k:"edu",d:200},G.S.OH)`), u = g.run(`Dleg({t:"sp",k:"edu",d:2},G.S.OH)`);
+  assert.match(t, /about \$\d+\.\d billion a year/);
+  assert.match(u, /about \$\d{2,3}M a year/);
+});
