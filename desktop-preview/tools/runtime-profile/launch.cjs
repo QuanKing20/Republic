@@ -21,7 +21,7 @@ function readSafe(root,relative){
  const rel=path.relative(root,fs.realpathSync(p));if(!rel||rel.startsWith(".."+path.sep)||path.isAbsolute(rel)||!fs.statSync(p).isFile())throw Error("Unsafe profile file: "+relative);
  return fs.readFileSync(p)
 }
-const INVENTORY_SHA="6dcc9fb93d2d1a49805e860518e424c34c8158d5c2ee829897966feb12c37724";
+const INVENTORY_SHA="b534060d4ad40fc36f01102025e52ff440e00d68e1eed0832fd36c7659b6f20a";
 // Included in the portable launcher at build time. All runtime bytes are
 // allowlisted at build time, then rechecked before binding the loopback port.
 function snapshot(root, profileDir) {
@@ -32,6 +32,14 @@ function snapshot(root, profileDir) {
   const bytes = readSafe(root, name);
   assert.equal(sha(bytes), digest, "Missing or changed package file: " + name);
   files.set("/" + name, {bytes, type: types[path.extname(name)]});
+ }
+ // A valid inventory hash alone cannot detect omitted entry-page dependencies.
+ const page = files.get("/index.html").bytes.toString("utf8").replace(/<!--[\s\S]*?-->/g, "");
+ for (const [tag] of page.matchAll(/<(?:script|link)\b[^>]*>/gi)) {
+  const ref = tag.match(/\s(?:src|href)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/i);
+  if (!ref) continue;
+  const url = new URL(ref[1] || ref[2] || ref[3], "http://localhost/index.html");
+  if (url.origin === "http://localhost") assert.ok(files.has(url.pathname), "Unlisted index.html dependency: " + url.pathname);
  }
  return {m:{port:47725}, files, receipt:{files:files.size, hash:INVENTORY_SHA}};
 }
