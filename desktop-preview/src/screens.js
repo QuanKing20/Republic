@@ -274,12 +274,14 @@ function firstDay(){if(G.off===1||G.off===2)return firstDayExec();const h=h0(),m
 function officeElectionH(){const E=electionPrep();if(!E)return"";
  // Where the real-scale money layer exists (mny: office and state), the card prints real dollars for this state; otherwise the game's own units.
  const M=x=>typeof mny=="function"?mny(x,E.key,G.home):balMon(x);
+ // The cost is what winners really spent (mreal, in $k, per office and state), not the game's own "well funded" line, which is the same flat figure in every state.
+ const avg=typeof mreal=="function"&&typeof usdM=="function"?usdM(mreal(E.key,G.home)/1000):"";
  const near=E.qs<=2?"last":E.qs<=4?"soon":"plan",
   head=near==="last"?"The election is almost here":near==="soon"?"Start raising money now":"Plan your campaign money",
   when=E.qs<=0?"This is the election quarter.":`${E.qs} quarter${E.qs==1?"":"s"} away`,
   need=E.slots<=E.qs*E.perQ?`At about ${M(E.per)} a fundraising slot, closing the gap takes about ${E.slots} slot${E.slots==1?"":"s"}; you have ${E.perQ} a quarter, shared with your bills and constituents.`:`At about ${M(E.per)} a fundraising slot, closing the gap takes about ${E.slots} slots, more than the ${E.qs*E.perQ} left before election day. Expect to run on less.`;
  return`<section class="c office-election office-election-${near}" aria-label="Election forecast"><header class="office-sec-head"><div><small class="command-kicker">Election day ${esc(E.day)} · ${esc(when)}</small><h2>${esc(head)}</h2></div></header>
-  <p>A well-funded race for ${esc(E.name)} takes about <b>${M(E.well)}</b>. You have <b>${M(Math.max(0,E.have))}</b>. ${esc(need)} Money buys advertising and field work; it does not win the race by itself.</p>
+  <p>${avg?`The average winning campaign for ${esc(E.name)} costs about <b>${avg}</b>.`:`A well-funded race for ${esc(E.name)} takes about <b>${M(E.well)}</b>.`} You have <b>${M(Math.max(0,E.have))}</b>. ${esc(need)} Money buys advertising and field work; it does not win the race by itself.</p>
   ${E.fil?`<p class="m">${E.fil.open?`Filing closes ${esc(E.fil.txt)}${E.fil.left==null?"":E.fil.left<=0?", this quarter":`, ${E.fil.left} quarter${E.fil.left==1?"":"s"} from now`}.`:"The filing deadline for this election has passed."}</p>`:""}
   ${E.bar?`<p class="m">Before you can file: ${esc(E.bar)}.</p>`:""}
   <div class="office-act-row"><button onclick="fund()" ${G.cap<1?'disabled title="Your schedule is full this quarter."':""}>Raise money (1 slot)</button> <button class="s" onclick="tab='Elections';render()">Open the Elections tab</button></div></section>`}
