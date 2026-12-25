@@ -1020,3 +1020,9 @@ html body header.scene[data-k="people"] .people-strip .ps :is(svg,img,.pt){width
 html body .law-register-empty .law-register-summary{display:flex!important;gap:18px;flex-wrap:wrap}
 html body .law-register-empty .law-register-summary>div{display:flex;align-items:baseline;gap:8px;border:0!important;background:none!important;padding:2px 0!important;min-height:0!important}
 html body .law-register-empty .law-register-summary>div b{font-size:15px!important}
+
+/* New-career review: the file is plain text on the page, not a shifted outline box. */
+html body #stp .dossier{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;outline:0!important}
+html body #stp .dossier .stamp{display:none!important}
+html body #stp .dossier .kk{margin-top:14px}
+html body #stp .dossier::before,html body #stp .dossier::after{display:none!important}
