@@ -61,7 +61,7 @@ function vEnergy(s0){let s=G.S[G.home],E=s.en,base="";
  const T=[["st","Your grid"],["map","The nation"],["law","Policy"]];
  return `<section class="economic-report institutional-report" aria-label="Energy report">${reportMastH("Grid operations",sn(G.home)+" · "+(ENSUB==="map"?"national comparison":ENSUB==="law"?"policy agenda":"electricity system"))}`+base+`<div class="subnav">${T.map(t=>`<button class="${t[0]==ENSUB?"on":""}" aria-pressed="${t[0]===ENSUB}" onclick="ENSUB='${t[0]}';render()">${t[1]}</button>`).join("")}</div>`+(ENSUB=="map"?(base?`<div class="c"><p class="m">The national comparison fills in after the first quarter, when every state’s grid has been measured. Until then only your own state’s inherited grid is shown (see Your grid).</p></div>`:enMapH()):ENSUB=="law"?enLawH(s):enMine(s,E))+"</section>"}
 function enMine(s,E){const g=E.g||{},H=(E.h||[]).slice(-60),qs=H.map((x,i)=>qlab(G.n.q-H.length+1+i)),cap=ENS.map(k=>[k,E.c[k]]).filter(x=>x[1]>.005),pj=E.pj.filter(j=>j.st!="dead");
- const kp=[kpi("Electricity price",f1(E.p)+"¢","per kWh · bill $"+Math.round(E.bill).toLocaleString("en-US")+"/yr",E.p>E.p0*1.12?"bad":""),
+ const kp=[kpi("Electricity price",f1(E.p)+"¢","per kWh · bill $"+Math.round(E.bill).toLocaleString("en-US")+" a year",E.p>E.p0*1.12?"bad":""),
   kpi("Spare capacity",Math.round(E.rm*100)+"%","at the summer peak",E.rm<.08?"bad":""),
   kpi("Clean power",enPct(g,["win","sol","hyd","nuc"])+"%","of generation"),
   kpi("Emissions",f1(E.co2)+" Mt","CO₂ a year",E.co2>(E.co20||0)*1.1?"bad":""),
@@ -92,10 +92,10 @@ const en107Rows=[
  ["rm","Reserve margin","%",e=>e.rm*100,1],
  ["clean","Clean generation","%",e=>enPct(e.g,["win","sol","hyd","nuc"]),0],
  ["coal","Coal generation","%",e=>enPct(e.g,["coal"]),0],
- ["co2","Emissions per person","t/person/yr",(e,s)=>e.co2/s.pop,1],
- ["outages","Outages","min/customer/yr",e=>e.H,0]
+ ["co2","Emissions per person","tons/person/year",(e,s)=>e.co2/s.pop,1],
+ ["outages","Outages","min/customer/year",e=>e.H,0]
 ];
-const en107Num=(n,d)=>Number.isFinite(n)?n.toFixed(d):"—";
+const en107Num=(n,d)=>Number.isFinite(n)?n.toFixed(d).replace(/^-/,"−"):"—";
 const en107Delta=(n,d)=>Number.isFinite(n)?(Math.abs(n)<.5*10**-d?en107Num(0,d):(n>0?"+":"")+en107Num(n,d)):"—";
 const en107Dur=q=>q===1?"1 quarter":q+" quarters";
 function en107Metric(k){if(!Object.hasOwn(ENM,k))return;ENMET=k;render();document.querySelector('[data-en107-metric="'+k+'"]')?.focus()}

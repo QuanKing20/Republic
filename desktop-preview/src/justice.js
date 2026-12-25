@@ -147,12 +147,12 @@ PARSERS.unshift(function justice(c,ctx){const{cur}=ctx,pol=/\b(police|policing|o
   return{P:[{t:"decrim",sub:mj&&!hard?"m":hard&&!mj&&!/\b(all|any) (?:illegal )?drugs?\b/.test(c)?"h":"all"}],W:[]}}
  if(sen){const cats=jusCats(c),mm=/mandatory minimum/.test(c);if(!cats.length)return{why:`name the offense category for the ${mm?"mandatory minimum":"sentencing change"} (violent, property or drug offenses)`};
   if(mm)return{P:cats.map(cat=>({t:"mand",cat,rm:dn?1:0})),W:[]};
-  const pc=pctOf(c);if(!pc||!pc.v)return{why:"give the sentencing change as a percentage, e.g. “reduce sentences for drug offenses by 30%”"};return{P:cats.map(cat=>({t:"sent",cat,m:+(dn?1-pc.v/100:1+pc.v/100).toFixed(3)})),W:[]}}
+  const pc=pctOf(c);if(!pc||!pc.v)return{why:"give the sentencing change as a percentage, e.g., “reduce sentences for drug offenses by 30%”"};return{P:cats.map(cat=>({t:"sent",cat,m:+(dn?1-pc.v/100:1+pc.v/100).toFixed(3)})),W:[]}}
  if(dvt){const cats=jusCats(c);return{P:[{t:"divert",cats:cats.length?cats:["p","d"]}],W:[]}}
- if(pri){if(cnt==null)return{why:"say how many prison beds to build or close (e.g. “build 3,000 prison beds”)"};if(!(cnt>0))return{why:"the number of prison beds must be above zero"};const close=/\b(close|closure|shut|downsize|reduce)\b/.test(c)||dn;return{P:[{t:"prison",beds:Math.round(close?-cnt:cnt),len:close?undefined:8}],W:[]}}
+ if(pri){if(cnt==null)return{why:"say how many prison beds to build or close (e.g., “build 3,000 prison beds”)"};if(!(cnt>0))return{why:"the number of prison beds must be above zero"};const close=/\b(close|closure|shut|downsize|reduce)\b/.test(c)||dn;return{P:[{t:"prison",beds:Math.round(close?-cnt:cnt),len:close?undefined:8}],W:[]}}
  if(cnt!=null&&!(cnt>0))return{why:"the number of officers, judges or beds must be above zero"};
  const k=reh?"rehab":prv?"prev":pol&&!crt?"police":crt&&!pol?"courts":pol?"police":null;if(!k)return null;if(!(ctx.hv||/\b(hire|recruit|train|staff)\b/.test(c)))return{why:"say whether to increase or cut funding"};
  const per=period(c);if(per.bad)return{why:per.bad};let d,nn;
  if(k=="police"&&cnt!=null&&/officers?/.test(n[3])){d=cnt*jxOfficer(cur)/pp;nn=Math.round(cnt)}else if(k=="courts"&&cnt!=null&&/judges?/.test(n[3])){d=cnt*8*jxOfficer(cur)/pp}
- else if(a!=null)d=a*per.m/pp;else return{why:`give an amount for ${jusN[k]} (e.g. “$80 million a year” ${k=="police"?"or “hire 2,000 officers”":""})`};
+ else if(a!=null)d=a*per.m/pp;else return{why:`give an amount for ${jusN[k]} (e.g., “$80 million a year” ${k=="police"?"or “hire 2,000 officers”":""})`};
  d=+(dn?-d:d).toFixed(3);if(!d)return{why:"amount is too small to matter"};const p={t:"jus",k,d};if(nn)p.n=dn?-nn:nn;return{P:[p],W:[]}});

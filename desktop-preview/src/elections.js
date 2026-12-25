@@ -162,7 +162,7 @@ function elPrimaryBlock(C) {
 function elPollH(v, C, d = elPollData(C)) {
   if (!d) return "";
   const me = G.me, pr = C.ph === "prim", pe = C.ind === me;
-  const mv = (C.mv || []).map(m => `${esc(m[0])} ${m[1] > 0 ? "+" : ""}${f1(m[1])}`).join(" · ");
+  const mv = (C.mv || []).map(m => `${esc(m[0])} ${sg(m[1])}`).join(" · ");
   let big, unit, sub, meter, label;
   if (d.pres) { big = d.gp.ev; unit = "EV"; label = C.ind ? "Three-way model: your electoral votes" : pr ? "If nominated: projected electoral votes for your party" : "Projected: your party’s electoral votes"; sub = `${d.gp.tossups} in toss-up states · ${d.gp.majority} to win · ${f1(d.gp.nat)}% of decided voters nationwide`; meter = cl(d.gp.ev / d.gp.total * 100, 0, 100); }
   else { big = f1(d.sh) + "%"; unit = ""; label = C.ind ? "Three-way decided-voter model estimate" : pr ? "If you win the nomination: polling against the likely opponent" : "Polling estimate"; sub = C.ind ? "Three-way model · not a published poll" : `±${f1(d.moe)} points · two-party vote`; meter = cl(d.sh, 0, 100); }
@@ -212,8 +212,8 @@ function elMsgH(C) {
   let o; try { o = msgOpts(C); } catch (x) { return ""; }
   if (!o.length) return "";
   const lab = x => (x.sal >= .8 ? "high" : x.sal >= .5 ? "moderate" : "low") + " salience";
-  const tip = x => `${ISSN[x.k]}: ${lab(x)} in this race. ${x.own > .1 ? "Your party owns the issue." : x.own < -.1 ? "The other party owns the issue." : "Neither party owns the issue."} Your record: ${x.n ? x.n + " law" + (x.n > 1 ? "s" : "") : x.e ? "effort only" : "nothing yet"}. Opponent's record: ${x.rec > .2 ? "established" : "none"}. Worth ${x.pts >= 0 ? "+" : ""}${f1(x.pts)} points of vote share${C.msg && !x.on ? "; switching costs 0.4 points of credibility, net " + (x.gain >= 0 ? "+" : "") + f1(x.gain) : ""}.`;
-  return `<div class="el-note el-msg" role="group" aria-label="Campaign message" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><b>Run on</b>${o.map(x => `<button type="button" class="s${x.on ? " on" : ""}" aria-pressed="${x.on}" data-t="${esc(tip(x))}" onclick="setMessage('${x.k}')">${esc(x.l)} · ${x.pts >= 0 ? "+" : ""}${f1(x.pts)}</button>`).join("")}${C.msg ? "" : "<small>Choose the issue you want voters to hear about. It is worth more where your party owns it and you have a record.</small>"}</div>`;
+  const tip = x => `${ISSN[x.k]}: ${lab(x)} in this race. ${x.own > .1 ? "Your party owns the issue." : x.own < -.1 ? "The other party owns the issue." : "Neither party owns the issue."} Your record: ${x.n ? x.n + " law" + (x.n > 1 ? "s" : "") : x.e ? "effort only" : "nothing yet"}. Opponent's record: ${x.rec > .2 ? "established" : "none"}. Worth ${sg(x.pts)} points of vote share${C.msg && !x.on ? "; switching costs 0.4 points of credibility, net " + sg(x.gain) : ""}.`;
+  return `<div class="el-note el-msg" role="group" aria-label="Campaign message" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><b>Run on</b>${o.map(x => `<button type="button" class="s${x.on ? " on" : ""}" aria-pressed="${x.on}" data-t="${esc(tip(x))}" onclick="setMessage('${x.k}')">${esc(x.l)} · ${sg(x.pts)}</button>`).join("")}${C.msg ? "" : "<small>Choose the issue you want voters to hear about. It is worth more where your party owns it and you have a record.</small>"}</div>`;
 }
 function elActionsH(v, C) {
   const tr = theme(), blocks = elActionBlocks(C);
@@ -485,7 +485,7 @@ function cpEnergyH() {
   const gauge = `<div class="cpe-gauge" role="img" aria-label="Spare capacity ${rm} percent of the summer peak; planners want 15 to 20 percent"><div class="cpe-band" style="left:50%;width:16.7%"></div><div class="cpe-mark cpe-${tone}" style="left:${pos}%"><b>${rm}%</b></div></div><div class="cpe-ticks"><span>0</span><span>15–20% wanted</span><span>30%</span></div>`;
   const mx = Math.max(4, ...pj.map(j => (j.st == "permit" ? j.tp + (j.tb || 0) : j.tb) / 4));
   const rows = pj.slice(0, 6).map(j => { const q = (j.st == "permit" ? j.tp + (j.tb || 0) : j.tb), y = Math.max(.5, Math.round(q / 4 * 10) / 10), pp = j.st == "permit" ? Math.round(j.tp / Math.max(1, q) * 100) : 0;
-    return `<li><span class="cpe-nm"><i style="background:${ENC[j.src]}"></i>${esc(j.nm)}</span><span class="cpe-track"><b style="width:${Math.round(y / mx * 100)}%"><u style="width:${pp}%"></u></b></span><span class="cpe-y">${y} yr${y == 1 ? "" : "s"}</span><small>${f1(j.gw)} GW · ${j.st == "permit" ? (j.lit > 0 ? "in court" : "permitting") : "building"}</small></li>`; }).join("");
+    return `<li><span class="cpe-nm"><i style="background:${ENC[j.src]}"></i>${esc(j.nm)}</span><span class="cpe-track"><b style="width:${Math.round(y / mx * 100)}%"><u style="width:${pp}%"></u></b></span><span class="cpe-y">${nn(y,"year")}</span><small>${f1(j.gw)} GW · ${j.st == "permit" ? (j.lit > 0 ? "in court" : "permitting") : "building"}</small></li>`; }).join("");
   return `<section class="cp cp-energy" aria-label="The grid at a glance"><div><h3>Capacity by source · ${f1(tot)} GW with what is coming</h3><div class="cpe-cap" role="img" aria-label="${esc(have.map(([k, v]) => ENN[k] + " " + f1(v) + " GW").join(", "))}">${seg}</div><div class="cpe-leg">${leg}</div></div>
   <div><h3>Spare capacity at the summer peak</h3>${gauge}</div>
   ${cpValMapH(k => G.S[k].en && G.S[k].en.p, v => f1(v) + "¢", "Retail electricity price by state", "Retail electricity price per kWh.")}
@@ -589,7 +589,7 @@ function cpLawsH() {
   const by = {}; for (const l of L) { const y = yr(l.q), k = l.ord ? "o" : l.fed ? "f" : "s"; (by[y] = by[y] || { s: 0, f: 0, o: 0 })[k]++; }
   const ys = Object.keys(by).map(Number).sort((a, b) => a - b).slice(-10), mx = Math.max(...ys.map(y => by[y].s + by[y].f + by[y].o));
   const cols = ys.map(y => { const r = by[y], n = r.s + r.f + r.o;
-    return `<div class="cpl-col" role="listitem" aria-label="${y}: ${r.s} state, ${r.f} federal, ${r.o} executive orders"><span class="cpl-n">${n}</span><div class="cpl-stack" style="height:${Math.round(n / mx * 100)}%">${["o", "f", "s"].map(k => r[k] ? `<i class="cpl-${k}" style="flex:${r[k]}"></i>` : "").join("")}</div><span class="cpl-y">${String(y).slice(2) == "" ? y : "’" + String(y).slice(2)}</span></div>`; }).join("");
+    return `<div class="cpl-col" role="listitem" aria-label="${y}: state laws ${r.s}, federal laws ${r.f}, executive orders ${r.o}"><span class="cpl-n">${n}</span><div class="cpl-stack" style="height:${Math.round(n / mx * 100)}%">${["o", "f", "s"].map(k => r[k] ? `<i class="cpl-${k}" style="flex:${r[k]}"></i>` : "").join("")}</div><span class="cpl-y">${String(y).slice(2) == "" ? y : "’" + String(y).slice(2)}</span></div>`; }).join("");
   const cnt = {}; for (const l of L) for (const [k, n] of Object.entries(lawRecordCounts(l))) cnt[k] = (cnt[k] || 0) + n;
   const tot = Object.values(cnt).reduce((a, b) => a + b, 0) || 1, order = ["inforce", "sched", "susp", "struck", "repealed", "ended", "carried", "unres"].filter(k => cnt[k]);
   const bar = order.map(k => `<i class="cpl-st-${k}" style="flex:${cnt[k]}" data-t="${esc(LR_LABEL[k] + ": " + cnt[k])}"></i>`).join("");
@@ -630,7 +630,7 @@ function cpJusticeH() {
 // ---- Nation: the home state against the other forty-nine on six measures (rank and spread), pure reading of G.S.
 function cpNationH() {
   const ids = Object.keys(G.S).filter(k => G.S[k] && Number.isFinite(G.S[k].u)); if (ids.length < 10 || !G.S[G.home]) return "";
-  const M = [["Unemployment", "u", v => f1(v) + "%", -1], ["Average pay", "w", v => "$" + f1(v) + "k", 1], ["Poverty", "pov", v => f1(v) + "%", -1], ["Housing costs", "h", v => f2(v), -1], ["Voter mood", "mood", v => f1(v), 1], ["Net migration", "mig", v => sg(+v.toFixed(2)) + "%", 1]];
+  const M = [["Unemployment", "u", v => f1(v) + "%", -1], ["Average pay", "w", v => "$" + f1(v) + "k", 1], ["Poverty", "pov", v => f1(v) + "%", -1], ["Housing costs", "h", v => f2(v), -1], ["Voter mood", "mood", v => { const r = +v.toFixed(1); return (r < 0 ? "−" : "") + Math.abs(r).toFixed(1) }, 1], ["Net migration", "mig", v => sg(+v.toFixed(2)) + "%", 1]];
   const rows = M.map(([l, k, fm, good]) => { const v = ids.map(i => G.S[i][k]).filter(Number.isFinite), lo = Math.min(...v), hi = Math.max(...v), sp = hi - lo || 1, me = G.S[G.home][k], avg = v.reduce((a, b) => a + b, 0) / v.length;
     const rank = v.filter(x => x > me).length + 1, pos = x => ((x - lo) / sp * 100).toFixed(1), better = (me - avg) * good > 0, near = Math.abs(me - avg) < sp * .06;
     return `<li><span class="cpn-l">${l}</span><span class="cpn-track" role="img" aria-label="${esc(l + ": " + sn(G.home) + " " + fm(me) + ", ranked " + rank + " of " + v.length + " from the top; fifty-state average " + fm(avg))}"><i class="cpn-avg" style="left:${pos(avg)}%"></i><i class="cpn-me ${near ? "n" : better ? "g" : "b"}" style="left:${pos(me)}%"></i></span><b>${fm(me)}</b><small>${rank}${rank % 10 == 1 && rank != 11 ? "st" : rank % 10 == 2 && rank != 12 ? "nd" : rank % 10 == 3 && rank != 13 ? "rd" : "th"} of ${v.length} · avg ${fm(avg)}</small></li>`; }).join("");

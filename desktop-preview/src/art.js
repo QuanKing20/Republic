@@ -104,7 +104,7 @@ function vizRuns(values){const runs=[];let run=[];values.forEach((v,i)=>{if(vizF
 function lineChart(ser,o={}){
  const all=ser.flatMap(s=>s.d).filter(vizFinite);if(!all.length)return '<p class="m viz-empty">The chart fills in as quarters pass.</p>';
  const w=o.w||560,h=o.h||170,B=26,T=12,R=14,n=Math.max(...ser.map(s=>s.d.length));
- const fm=o.fmt||(v=>Math.abs(v)>=1e4?Math.round(v/100)/10+"k":Math.abs(v)>=100?Math.round(v):Math.round(v*10)/10),fmt=v=>esc(String(fm(v)));
+ const fm=o.fmt||(v=>Math.abs(v)>=1e4?Math.round(v/100)/10+"k":Math.abs(v)>=100?Math.round(v):Math.round(v*10)/10),fmt=v=>esc(String(fm(v)).replace(/^-/,"−"));
  let mn=Math.min(o.min??Infinity,...all),mx=Math.max(o.max??-Infinity,...all);if(mx-mn<1e-6){mx+=1;mn-=1}const pad=(mx-mn)*.08;if(o.min==null)mn-=pad;if(o.max==null)mx+=pad;
  if(!ser.some(s=>vizRuns(s.d).some(run=>run.length>=2))){
   const note=n<2?"A second quarter draws the line.":"No consecutive quarterly readings to draw a line.";

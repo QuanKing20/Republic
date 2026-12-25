@@ -53,7 +53,7 @@
       const change = plot.querySelector(".ch76-reading > span");
       if (change) {
         const value = text(change);
-        if (value.endsWith(" QoQ")) change.textContent = value.replace(" pp QoQ", " pp from previous quarter").replace(" QoQ", " from previous quarter");
+        if (value.endsWith(" QoQ")) change.textContent = value.replace(" points QoQ", " points from previous quarter").replace(" QoQ", " from previous quarter");
         else if (value === "Single model reading") change.textContent = "One recorded value · no trend yet";
         else if (value === "No adjacent reading") change.textContent = "No previous-quarter reading";
       }
