@@ -549,7 +549,46 @@ function cpStoriesH() {
   const need = ST.filter(s => sxStatus(s).k == "decide").length;
   return `<section class="cp cp-stories" aria-label="Open files"><h3>${need ? `${need} file${need == 1 ? "" : "s"} need${need == 1 ? "s" : ""} you` : "Nothing is waiting on you"}<small>${ST.length} open</small></h3><ul class="cps-list">${cards}</ul></section>`;
 }
+
+// ---- Justice: one violent offence's path through the system, stage by stage, from the model's own rates.
+function cpJusticeH() {
+  if (typeof JSUB != "undefined" && JSUB !== "st") return "";
+  const st = G.S[G.home], J = st && st.jx; if (!J || !J.clr) return "";
+  const cf = J.cf != null ? J.cf : J.cr, inm = jsum(J.inm), occ = J.oc, clr = J.clr.v;
+  const H = (J.h || []).slice(-40), sp = (i, mul, col) => typeof jSpark == "function" ? jSpark(H.map(x => x[i] != null ? x[i] * mul : null), col) : "";
+  const stg = [
+    ["Offenses", f1(J.O.v), "violent, per 100,000 residents", Math.min(100, J.O.v / Math.max(1, J.V0) * 50), J.O.v > J.V0 * 1.1 ? "bad" : "ok", `${J.O.v > J.V0 ? "Up" : "Down"} ${Math.abs(Math.round((J.O.v / J.V0 - 1) * 100))}% since the start · property crime ${Math.round(J.O.p)}`, sp(0, 1, "#e0796f")],
+    ["Cleared by police", Math.round(clr * 100) + "%", "of violent offenses", clr * 100, clr < .4 ? "bad" : "ok", f1(J.po) + " officers per 1,000 residents"],
+    ["Convicted", Math.round(cf * 100) + "%", "of cases filed", cf * 100, J.bl > .25 ? "bad" : "ok", J.bl > .25 ? "Courts are backlogged" : "Courts are keeping up", sp(9, 100, "#c9a24e")],
+    ["In prison", Math.round(occ * 100) + "% full", Math.round(inm).toLocaleString("en-US") + " of " + Math.round(J.cap).toLocaleString("en-US") + " beds", Math.min(100, occ * 100), occ > 1.05 ? "bad" : occ > .92 ? "warn" : "ok", occ > 1 ? "Over capacity" : "Room to spare: " + Math.round((1 - occ) * 100) + "%", sp(4, 100, "#7fc79b")],
+    ["Back within 3 years", Math.round(J.rr * 100) + "%", "of those released are re-arrested", J.rr * 100, J.rr > .5 ? "bad" : "ok", "Rehabilitation spending drives this", sp(5, 100, "#e0796f")]];
+  const cells = stg.map((x, i) => `<li class="cpj-s cpj-${x[4]}"><small>${esc(x[0])}</small><b>${esc(x[1])}</b><span>${esc(x[2])}</span><div class="cpj-bar" aria-hidden="true"><i style="width:${Math.max(3, Math.min(100, x[3]))}%"></i></div><em>${esc(x[5])}</em>${x[6] || ""}</li>${i < stg.length - 1 ? '<li class="cpj-arr" aria-hidden="true">›</li>' : ""}`).join("");
+  return `<section class="cp cp-justice" aria-label="How the justice system is working"><h3>Where the system holds and where it strains</h3><ol class="cpj-row">${cells}</ol></section>`;
+}
+// ---- Nation: the home state against the other forty-nine on six measures (rank and spread), pure reading of G.S.
+function cpNationH() {
+  const ids = Object.keys(G.S).filter(k => G.S[k] && Number.isFinite(G.S[k].u)); if (ids.length < 10 || !G.S[G.home]) return "";
+  const M = [["Unemployment", "u", v => f1(v) + "%", -1], ["Average pay", "w", v => "$" + f1(v) + "k", 1], ["Poverty", "pov", v => f1(v) + "%", -1], ["Housing costs", "h", v => f2(v), -1], ["Voter mood", "mood", v => f1(v), 1], ["Net migration", "mig", v => sg(+v.toFixed(2)) + "%", 1]];
+  const rows = M.map(([l, k, fm, good]) => { const v = ids.map(i => G.S[i][k]).filter(Number.isFinite), lo = Math.min(...v), hi = Math.max(...v), sp = hi - lo || 1, me = G.S[G.home][k], avg = v.reduce((a, b) => a + b, 0) / v.length;
+    const rank = v.filter(x => x > me).length + 1, pos = x => ((x - lo) / sp * 100).toFixed(1), better = (me - avg) * good > 0, near = Math.abs(me - avg) < sp * .06;
+    return `<li><span class="cpn-l">${l}</span><span class="cpn-track" role="img" aria-label="${esc(l + ": " + sn(G.home) + " " + fm(me) + ", ranked " + rank + " of " + v.length + " from the top; fifty-state average " + fm(avg))}"><i class="cpn-avg" style="left:${pos(avg)}%"></i><i class="cpn-me ${near ? "n" : better ? "g" : "b"}" style="left:${pos(me)}%"></i></span><b>${fm(me)}</b><small>${rank}${rank % 10 == 1 && rank != 11 ? "st" : rank % 10 == 2 && rank != 12 ? "nd" : rank % 10 == 3 && rank != 13 ? "rd" : "th"} of ${v.length} · avg ${fm(avg)}</small></li>`; }).join("");
+  return `<section class="cp cp-nation" aria-label="${esc(sn(G.home))} against the nation"><h3>${esc(sn(G.home))} against the other states</h3><ul>${rows}</ul><p class="cpn-key"><i class="cpn-avg"></i> fifty-state average <i class="cpn-me g"></i> better than average <i class="cpn-me b"></i> worse <i class="cpn-me n"></i> about average · rank 1 is the highest value</p></section>`;
+}
+// ---- Press: what the papers have been covering, by kind and quarter (G.news only; reading creates nothing).
+function cpPressH() {
+  const N = (G.news || []).filter(x => x && x.q && x.h); if (N.length < 6) return "";
+  const K = [["law", "Laws"], ["fail", "Bills that failed"], ["politics", "Elections and parties"], ["econ", "Economy and budget"], ["scandal", "Scandals"], ["disaster", "Disasters"]];
+  const qs = [...new Set(N.map(x => x.q))].slice(0, 8).reverse(); if (qs.length < 2) return "";
+  const cnt = {}; for (const x of N) { const k = nkind(x), key = k + "|" + x.q; cnt[key] = (cnt[key] || 0) + 1; }
+  const mx = Math.max(1, ...Object.values(cnt)), tot = k => qs.reduce((a, q) => a + (cnt[k + "|" + q] || 0), 0);
+  const rows = K.filter(([k]) => tot(k)).map(([k, l]) => `<li><span class="cpp-l">${l}</span><span class="cpp-cells">${qs.map(q => { const n = cnt[k + "|" + q] || 0; return `<i class="cpp-c" style="--a:${(n / mx).toFixed(2)}" data-t="${esc(l + ", " + q + ": " + n)}">${n || ""}</i>`; }).join("")}</span><b>${tot(k)}</b></li>`).join("");
+  if (!rows) return "";
+  return `<section class="cp cp-press" aria-label="What the papers covered"><h3>What the papers have covered</h3><div class="cpp-grid"><span></span><span class="cpp-qs">${qs.map(q => `<small>${esc(q.replace(/ 20(\d\d)$/, " ’$1"))}</small>`).join("")}</span><span></span></div><ul>${rows}</ul></section>`;
+}
 function cpInsert(tab, html) {
+  if (tab == "Justice") { let e = ""; try { e = cpJusticeH(); } catch (x) { e = ""; } const j = html.indexOf('<div class="kpis justice-kpis">'); return e && j >= 0 ? html.slice(0, j) + e + html.slice(j) : html; }
+  if (tab == "State") { let e = ""; try { e = cpNationH(); } catch (x) { e = ""; } const j = html.indexOf('<div class="nv-metrics"'); return !e ? html : j >= 0 ? html.slice(0, j) + e + html.slice(j) : e + html; }
+  if (tab == "News") { let e = ""; try { e = cpPressH(); } catch (x) { e = ""; } const j = html.indexOf('<div class="mp-spread"'); return e && j >= 0 ? html.slice(0, j) + e + html.slice(j) : html; }
   if (tab == "Energy") { let e = ""; try { e = cpEnergyH(); } catch (x) { e = ""; } const j = html.indexOf('<div class="kpis">'); return e && j >= 0 ? html.slice(0, j) + e + html.slice(j) : html; }
   let add = "";
   try { add = tab == "Elections" ? cpRoadH() : tab == "Office" ? cpCareerH() : tab == "Economy" ? cpEconH() : tab == "Executive" ? cpExecH() : tab == "Courts" ? cpCourtsH() : tab == "People" ? cpCircleH() : tab == "History" ? cpRecordH() : tab == "Laws" ? cpLawsH() : tab == "Stories" ? cpStoriesH() : ""; } catch (e) { add = ""; }
