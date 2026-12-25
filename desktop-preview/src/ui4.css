@@ -803,3 +803,25 @@ body .view[data-screen="Stories"] .case>.case-art.case-art{order:0;position:rela
 .view[data-screen="Stories"] .case .story-case-meta{margin-bottom:10px}
 /* On a short desktop window the first choice of a waiting story must stay above the quarter bar, so the art moves below the choices (1280x720: first choice 739 -> within the window). */
 @media(max-height:760px){body .view[data-screen="Stories"] .case>.case-art.case-art{order:9;margin:var(--ch-s3,14px) 0 0}}
+
+/* Infographics (Economy, History) */
+.gv-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px}.gv-row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gv-card{margin:0!important;display:flex;flex-direction:column;gap:8px;min-width:0}
+.gv-card h3{margin:0 0 4px}
+.gv-stack{display:flex;height:34px;border-radius:5px;overflow:hidden;border:1px solid #0008;box-shadow:inset 0 1px 0 #fff2}
+.gv-stack span{display:flex;align-items:center;justify-content:center;min-width:3px;overflow:hidden}
+.gv-stack em{font:600 11px/1 var(--sans,sans-serif);font-style:normal;color:#0f1720;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gv-bars{width:100%;max-height:200px;display:block}
+.gv-val{font:600 11px var(--sans,sans-serif);fill:#eee3ca}.gv-cat{font:600 11px var(--sans,sans-serif);fill:#d7e0e9}.gv-sub2{font:11px var(--sans,sans-serif)}
+.gv-donut{display:flex;align-items:center;gap:14px}.gv-donut svg{width:130px;height:130px;flex:none}
+.gv-big{font:600 26px var(--serif,serif);fill:#f3e7d2}.gv-sub{font:600 9px var(--sans,sans-serif);fill:#aebbc6;letter-spacing:.1em;text-transform:uppercase}
+.gv-legend{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:13px;flex:1;min-width:0}
+.gv-legend li{display:flex;align-items:center;gap:7px}.gv-legend i{width:10px;height:10px;border-radius:2px;flex:none}.gv-legend span{flex:1}.gv-legend b{font-variant-numeric:tabular-nums}
+html .shell .view[data-screen="Economy"] .economic-breakdown .hb{display:block;width:100%;min-width:50px}
+html .shell .view[data-screen="Economy"] .economic-breakdown>span:has(.hb){flex:1 1 90px!important;min-width:60px!important}
+@media(max-width:1180px){.gv-row3{grid-template-columns:1fr 1fr}}
+.gv-rank{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px}
+.gv-rank li{display:grid;grid-template-columns:10px minmax(0,1fr) 52px 66px;gap:8px;align-items:center;padding:3px 0;border-bottom:1px solid #ffffff12}
+.gv-rank i{width:10px;height:10px;border-radius:2px}.gv-rank span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gv-rank b{text-align:right;font-variant-numeric:tabular-nums}
+.gv-rank em{font-style:normal;text-align:right;color:#aebbc6;font-variant-numeric:tabular-nums}.gv-rank em.up{color:#86bba0}.gv-rank em.dn{color:#e09a91}
+

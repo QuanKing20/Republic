@@ -125,6 +125,17 @@ function lineChart(ser,o={}){
 function gauge(v,max,label,c){const p=Number.isFinite(v)&&max>0?cl(v/max,0,1):0;return '<div class="viz-gauge" role="img" aria-label="'+esc(label)+': '+esc(String(Math.round(v)))+' out of '+esc(String(max))+'"><div class="viz-gauge-track"><i style="width:'+(p*100)+'%;background:'+esc(c||"var(--br)")+'"></i><span style="left:'+(p*100)+'%"></span></div><small><span>0</span><span>'+esc(String(max))+'</span></small></div>'}
 const hbar=(v,mx,c)=>'<span class="hb"><i style="width:'+(mx>0?cl(v/mx,0,1)*100:0)+'%;background:'+esc(c||"var(--br)")+'"></i></span>';
 
+
+// ---- Infographic parts shared by Economy and History (pure SVG/HTML, no assets). parts: [value,color,label]
+function donutH(parts,o={}){const tot=parts.reduce((s,p)=>s+Math.max(0,p[0]),0),R=44,C=2*Math.PI*R;let acc=0;
+ const arcs=tot>0?parts.filter(p=>p[0]>0).map(p=>{const len=p[0]/tot*C,seg='<circle class="gv-arc" cx="60" cy="60" r="'+R+'" fill="none" stroke="'+esc(p[1])+'" stroke-width="15" stroke-dasharray="'+len.toFixed(2)+' '+(C-len).toFixed(2)+'" stroke-dashoffset="'+(-acc).toFixed(2)+'" transform="rotate(-90 60 60)"><title>'+esc(p[2])+': '+p[0]+'</title></circle>';acc+=len;return seg}).join(""):'<circle cx="60" cy="60" r="'+R+'" fill="none" stroke="#33414d" stroke-width="15"/>';
+ const lg=parts.map(p=>'<li><i style="background:'+esc(p[1])+'"></i><span>'+esc(p[2])+'</span><b>'+p[0]+'</b></li>').join("");
+ return '<div class="gv-donut"><svg viewBox="0 0 120 120" role="img" aria-label="'+esc(o.title||"Breakdown")+'"><circle cx="60" cy="60" r="'+R+'" fill="none" stroke="#1d2833" stroke-width="15"/>'+arcs+'<text x="60" y="58" text-anchor="middle" class="gv-big">'+esc(String(o.center==null?tot:o.center))+'</text><text x="60" y="74" text-anchor="middle" class="gv-sub">'+esc(o.sub||"")+'</text></svg><ul class="gv-legend">'+lg+'</ul></div>'}
+function stackBarH(parts,o={}){const tot=parts.reduce((s,p)=>s+Math.max(0,p[0]),0)||1;
+ return '<div class="gv-stack" role="img" aria-label="'+esc(o.title||"Shares")+'">'+parts.map(p=>'<span style="flex:'+Math.max(.0001,p[0]/tot).toFixed(4)+';background:'+esc(p[1])+'" title="'+esc(p[2]+': '+(o.fmt?o.fmt(p[0]):Math.round(p[0]/tot*100)+'%'))+'">'+(p[0]/tot>.09?'<em>'+esc(p[2])+'</em>':"")+'</span>').join("")+'</div>'}
+function barsH(items,o={}){const mx=Math.max(...items.map(i=>i.v),1e-9),W=60*items.length+20,H=130;
+ return '<svg class="gv-bars" viewBox="0 0 '+W+' '+(H+34)+'" role="img" aria-label="'+esc(o.title||"Bars")+'">'+items.map((it,i)=>{const h=Math.max(2,it.v/mx*H),x=14+i*60;return '<rect x="'+x+'" y="'+(H-h)+'" width="40" height="'+h+'" rx="3" fill="'+esc(it.c||"#d9bb81")+'"><title>'+esc(it.l+': '+it.t)+'</title></rect><text x="'+(x+20)+'" y="'+(H-h-5)+'" text-anchor="middle" class="gv-val">'+esc(it.t)+'</text><text x="'+(x+20)+'" y="'+(H+14)+'" text-anchor="middle" class="gv-cat">'+esc(it.l)+'</text>'+(it.s?'<text x="'+(x+20)+'" y="'+(H+28)+'" text-anchor="middle" class="gv-sub2" fill="'+esc(it.sc||"#c4d1db")+'">'+esc(it.s)+'</text>':"")}).join("")+'</svg>'}
+
 // ---- Chamber hemicycle: every seat is a politician, selectable. mode: party | vote | trust
 // Drawn legislative room (no assets): carpet, wainscot wall with pilasters and a cornice, tiered wooden desks, a stepped dais with rostrum, flags and a seal.
 function hemiDeco(cx,cy,RO,radii,gap,W,H){
