@@ -366,13 +366,8 @@ function exTick(){if(!G.ex)exInit();const E=G.ex,q=G.n.q;exTransition();exExpire
  for(const l of["F","S"])for(const a of E.ag[l]){agStep(l,a);const h=headOf(a);
      if(!h&&!E.nom.some(n=>n.l==l&&n.ag==a.id&&(n.st=="pick"||n.st=="vote"))&&q-(a.lq==null?-99:a.lq)>=2){if(chief(l).P)openNom(l,a);else npcAppoint(l,a)}
   else if(h&&a.mor<25&&rnd()<.3)exLeave(l,a,"has lost its sense of purpose")}
-<<<<<<< HEAD
  E.nom=E.nom.filter(n=>n.st=="pick"||n.st=="vote"||q-n.q<8);exFx();exClemency();
- if(q%4==0){E.aid.y=0;}
-=======
- E.nom=E.nom.filter(n=>n.st=="pick"||n.st=="vote"||q-n.q<8);exFx();
  if(q%4==0){E.aid.y=0;E.aid.sp=0;E.aid.sup=0;}
->>>>>>> origin/claude/integration-preview-1224
  for(const l of["F","S"]){const e=E.em[l];if(e&&q>=e.q1&&!e.done){e.done=1;if(chief(l).P)post("exec",{key:"em"+l+q,sub:"emx",l,emQ:e.q0,emEnd:e.q1,t:"Your emergency powers expire",body:`The ${e.k.toLowerCase()} emergency declaration runs out. Orders issued under it end with it unless the legislature agrees to extend it.`,why:"Extending needs the legislature; if the other party runs it, expect a refusal and a public fight.",opts:[{id:"ext",l:"Ask the legislature to extend"},{id:"lapse",l:"Let it lapse"}],dl:1,pri:4});else exEmAct({l},((G.ld[lowerOf(l)]||{}).maj==chief(l).p)?"ext":"lapse",()=>0)}}
  exCr();for(const l of["F","S"])if(!chief(l).P&&rnd()<.07)npcOrder(l);
  exProbes();exOutbreak();if(exLv())exBrief();if(exLv())exAddress();
