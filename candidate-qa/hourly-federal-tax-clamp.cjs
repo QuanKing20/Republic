@@ -9,7 +9,7 @@ function run(read){
   const other=home==="OH"?"TX":"OH";
   function setup(){
    R=seed;G={home,off:4,me:{id:0,p:party,P:1},n:{q:0},S:{},lid:1};
-   for(const st of [home,other])G.S[st]=mk(RAW.split(",").find(a=>a.startsWith(st+":")));
+   for(const st of [home,other]){G.S[st]=mk(RAW.split(",").find(a=>a.startsWith(st+":")));G.S[st].tx={inc:4.5,sal:5.5,corp:6,prop:1.1}}
   }
   const states=()=>Object.values(G.S),rate=(k="exc")=>states().map(s=>s.ftx[k]),same=(a,b)=>a.every((v,i)=>eq(v,b[i]));
   function law(t,title,fed=true){const p=parse(t,G.S[home],fed);if(p.bad.length||p.P.length!==1)throw Error(JSON.stringify({t,bad:p.bad,P:p.P}));

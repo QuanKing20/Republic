@@ -8,7 +8,7 @@ function run(read){
  for(const [home,party,seed] of [["OH","D",42],["TX","R",43]]){
   function setup(){
    R=seed;G={home,off:0,me:{id:0,p:party,P:1},n:{q:0},S:{},lid:1};
-   const s=mk(RAW.split(",").find(a=>a.startsWith(home+":")));G.S[home]=s;return s;
+   const s=mk(RAW.split(",").find(a=>a.startsWith(home+":")));s.tx={inc:4.5,sal:5.5,corp:6,prop:1.1};G.S[home]=s;return s;
   }
   function law(s,t,title){const p=parse(t,s);if(p.bad.length||p.P.length!==1)throw Error(JSON.stringify(p.bad));return enact(s,{t:title,p:p.P,dl:p.dl},title,G.n.q)}
   function advance(s,q){G.n.q=q;sched(s,q)}
