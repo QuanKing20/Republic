@@ -12,8 +12,14 @@ function night(start, sd) {
   run("enSkip()");
   return { html: run("__NIGHT_VARIANT__=\"A\";nightH()"), en: JSON.parse(run("JSON.stringify(G.en)")), me: run("G.me.nm") };
 }
+// The case needs a win, a loss and a race without the player, not particular seeds: every change that consumes the random stream
+// differently (a new story, another draft of the calendar) reshuffles which seed wins. So scan seeds in order until all three kinds
+// exist, and fail only if a generous scan cannot find them. (The old fixed seeds [1,4,6,9] stopped giving a loss on the preview base
+// after exactly such a shift; the cause was reshuffled outcomes, not a defect in election night.)
 const cases = [];
-for (const [start, seeds] of [["office", [1, 5, 7, 8]], ["citizen", [1, 2]]]) for (const sd of seeds) { const n = night(start, sd); if (n) cases.push({ start, sd, ...n }); }
+const kinds = () => ({ win: cases.some(c => c.en.mine && c.en.w === c.me), loss: cases.some(c => c.en.mine && c.en.w !== c.me && c.en.myShare != null), other: cases.some(c => !c.en.mine) });
+for (let sd = 1; sd <= 16 && !Object.values(kinds()).every(Boolean); sd++) { const n = night("office", sd); if (n) cases.push({ start: "office", sd, ...n }); }
+for (const sd of [1, 2]) { const n = night("citizen", sd); if (n) cases.push({ start: "citizen", sd, ...n }); }
 test("real games produced a win, a loss and a race the player is not in", () => {
   assert.ok(cases.some(c => c.en.mine && c.en.w === c.me), "a win");
   assert.ok(cases.some(c => c.en.mine && c.en.w !== c.me && c.en.myShare != null), "a loss");

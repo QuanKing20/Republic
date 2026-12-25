@@ -90,4 +90,7 @@ test("at 1600 px and wider the candidates sit side by side and the story pairs w
   assert.match(css, /\.case-pair\{display:grid/);
   const src = fs.readFileSync(path.join(ROOT, "src/storyui.js"), "utf8");
   assert.match(src, /case-pair[^]*story-now[^]*case-stakes/);
+test("an office that is not on the ballot says why before 'Nothing to declare'", () => {
+  const src = fs.readFileSync(path.join(ROOT, "src/elections.js"), "utf8");
+  assert.match(src, /\$\{esc\(a\.why\)\} Nothing to declare for this office this cycle\./);
 });
