@@ -1032,3 +1032,10 @@ html body .memo .fd-more{margin:2px 0 10px}
 html body .memo .fd-more>summary{cursor:pointer;color:#e8c56d;font-weight:600;font-size:14px;padding:4px 0}
 html body .memo .fd-more[open]>summary{margin-bottom:6px}
 html body .memo p>.hp{display:inline-grid!important;vertical-align:middle!important;margin:0 8px 0 4px!important;position:static!important;transform:none!important}
+
+/* Portrait step: simple filters and "Pick for me". */
+html body .pf-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 12px}
+html body .pf-filters .pf-fl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#bfa56a;margin-right:2px}
+html body .pf-filters .sp{flex:1}
+html body .pf-filters .pf-pick{border-color:#d9b765;color:#ffe9b0}
+html body .pf-none{padding:28px 4px}
