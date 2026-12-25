@@ -332,7 +332,7 @@ function banner(ni){if(!G||!G.me)return"";if(typeof natOn==="function"&&natOn(ta
   // The Executive hero right below this banner paints the officeholder's own room, so a governor's or president's banner keeps a text masthead instead of a second copy of the same plate.
   case"Executive":return sceneH(G.off==1||G.off==2?"executive":"office",lv?(lv=="federal"?"The White House":"The Governor’s office"):"Executive branch",lv?esc(G.off==2?"President "+me.nm:"Governor "+me.nm):"The executive branch",lv?"Your orders, appointments, budget and crises.":"Who runs the agencies, and how well.","",5);
   case"Elections":return typeof electionsBannerH==="function"?electionsBannerH():sceneH("hq","Elections",esc(me.nm)+" · "+sn(G.home),"Candidacy, campaign, polling and the count.",portrait(me,104,"priority"),11);
-  case"Stories":return sceneH(ni>3?"crisis":"people","Situation room","Developing situations","","",13);
+  case"Stories":return sceneH("crisis","Situation room","Developing situations","","",13);
   case"People":return sceneH("people","Who’s who","People","Everyone who matters to your career.","",17);
   case"Draft":return sceneH("draft","Drafting desk","Write the law","Draft, analyze and introduce bills. Every provision is explained, costed and counted.","",5);
   case"Laws":return sceneH("laws","The lawbook","Laws in force","Every enacted law, its provisions, its effects and its challenges.","",9);
