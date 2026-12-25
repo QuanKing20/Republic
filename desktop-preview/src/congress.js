@@ -44,7 +44,7 @@ function reapp2030(){G.rb=1;if(!G.ap||!G.USH||!G.USH.length)return;const have={}
  for(const id in G.ap){if(have[id]==G.ap[id])continue;ch.push(`${id} ${G.ap[id]>have[id]?"+":"\u2212"}${Math.abs(G.ap[id]-have[id])}`);G.USH.filter(m=>m.st==id).sort((a,b)=>a.dist-b.dist).forEach((m,i)=>{m.dist=i+1})}
  const pm=G.USH.find(m=>m.P);
  if(pm&&have[pm.st]!==G.ap[pm.st]){const nm=typeof sn=="function"?sn(pm.st):pm.st,dn=G.ap[pm.st]-have[pm.st],d1=pm.dist,old=d0;
-  if(pm.dst)pm.dst.no=d1;const body=`${nm} ${dn>0?"gains":"loses"} ${Math.abs(dn)} House seat${Math.abs(dn)==1?"":"s"} and now has ${G.ap[pm.st]}. Your district is kept${d1!==old?`; the new map numbers it District ${d1} (it was District ${old})`:` as District ${d1}`}. ${dn<0?"Members whose districts were eliminated leave the House at the 2032 election, and some of their voters are redrawn into yours.":"The new districts go to the other members of the delegation."}`;
+  if(pm.dst)pm.dst.no=d1;const body=`${nm} ${dn>0?"gains":"loses"} ${Math.abs(dn)} House seat${Math.abs(dn)==1?"":"s"} and now has ${G.ap[pm.st]}. Your district is kept${d1!==old?`; the new map numbers it District ${d1} (it was District ${old})`:` as District ${d1}`}. ${dn<0?"Members whose districts were eliminated leave the House at the 2032 election, and the map is redrawn around them. The game keeps your own district’s makeup as it was.":"The new districts go to the other members of the delegation."}`;
   if(typeof post=="function")post("camp",{key:"census2030",sub:"info",t:"The new congressional map takes effect",body});
   if(typeof news=="function")news(`${nm} redraws its House districts`,body)}
  IX=null;if(typeof organize=="function")organize("USH");
