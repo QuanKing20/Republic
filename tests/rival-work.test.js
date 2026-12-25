@@ -50,3 +50,16 @@ test("end to end: with an open rivalry the quarterly story step lines up opponen
   assert.ok(out.rw >= 1, "at least one bill drew an organised opposition");
   assert.ok(out.notice >= 1, "the player was told");
 });
+
+test("a colleague whose standing has soured to -10 becomes a rivalry candidate; -9 does not, a campaign opponent at -5 does", () => {
+  const g = world();
+  const out = J(g, `(()=>{const ch=pch();const M=members(ch).filter(x=>!x.P);M.forEach(m=>{m.rel=0;m.mem=[];m.rv=0});
+    const set=(m,v)=>{m.mem=[{q:G.n.q,k:"slight",w:v,t:"test",b:0}];m.yrs=5;m.rel=v;relOf(m)};
+    const a=M[0],b=M[1],c=M[2];
+    const ids=()=>STY.rvl.scan().map(x=>x.key);
+    set(a,-9);const nine=ids().includes("rvl"+a.id);
+    set(a,-10);const ten=ids().includes("rvl"+a.id);
+    set(a,0);a.mem=[];a.rel=0;set(c,-5);const plain=ids().includes("rvl"+c.id);c.rv=1;const camp=ids().includes("rvl"+c.id);
+    return {nine,ten,plain,camp}})()`);
+  assert.deepEqual(out, { nine: false, ten: true, plain: false, camp: true });
+});

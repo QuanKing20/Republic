@@ -256,6 +256,9 @@ STY.chr={title:s=>`The ${s.d.cm} chair`,
 // Born from the relationship memories the player has actually earned (relOf <= -20 with a seasoned member of their chamber). While it lasts the rival is in a
 // marked rival (m.rv: the vote model's "their rivalry with you" term applies to every bill you sponsor and they refuse meetings while hostile) and spreads doubts to
 // colleagues; it replaces the old two-button rival notice in office.js; the player can mend it, answer it, work the colleagues, or let it harden. Nothing here is a flat bonus: it all goes through remember()/V().
+// A colleague becomes a rival when the relationship has soured for good: -10 or worse, or -5 for someone you fought in a campaign. (The old bar of -20 was never reached
+// in 24 scripted careers: the lowest standing anyone fell to was about -11, because every memory fades.)
+const rivalReady=m=>{const r=m.rel||0;return r<=-10||(!!m.rv&&r<=-5)};
 const rvlFd=(r,on)=>{r.rv=on?1:0};
 // A rival does more than gossip: when one of your bills reaches a stage where votes matter in their chamber and they oppose it, they line up a few
 // swing colleagues of their own party against it (a recorded "promise to oppose", the same term a negotiated commitment uses in reverse).
@@ -269,7 +272,7 @@ function rivalWork(r,d){for(const b of G.bills){if(b.sp.id!=0||b.req||b.rw||b.ch
 function rivalRelease(id){for(const b of G.bills)if(b.rw===id){for(const k of b.rwl||[])if(b.cmt&&b.cmt[k]==-1)delete b.cmt[k];b.rwl=[]}}
 STY.rvl={gap:8,title:s=>`${sxWho(s,"r").nm} has made opposing you personal`,
  scan(){if(!PLLEG()||!G.me||!G.me.P)return[];const ch=pch();if(!ch||sxOpen().some(s=>s.k=="rvl"))return[];const X=G.sx;X.rv=X.rv||{};
-  return members(ch).filter(m=>!m.P&&(m.rel||0)<=-20&&(m.yrs>=2||m.bt||G.ld[ch].lead==m.id)&&G.n.q-(X.rv[m.id]==null?-99:X.rv[m.id])>=24).sort((a,b)=>a.rel-b.rel).slice(0,2).map(m=>({key:"rvl"+m.id,sc:G.home,w:.6+Math.min(1.6,-m.rel/30),cool:16,go:()=>STY.rvl.mk(m)}))},
+  return members(ch).filter(m=>!m.P&&rivalReady(m)&&(m.yrs>=2||m.bt||G.ld[ch].lead==m.id)&&G.n.q-(X.rv[m.id]==null?-99:X.rv[m.id])>=24).sort((a,b)=>a.rel-b.rel).slice(0,2).map(m=>({key:"rvl"+m.id,sc:G.home,w:.6+Math.min(1.6,-m.rel/30),cool:16,go:()=>STY.rvl.mk(m)}))},
  mk(m){const X=G.sx,ch=pch(),me=G.me,e=(m.mem||[]).filter(x=>wt(x)<0).sort((a,b)=>wt(a)-wt(b))[0];X.rv=X.rv||{};X.rv[m.id]=G.n.q;
   const t=sxMake("rvl",G.home,{r:{k:"p",id:m.id}},{ch,rs:e&&e.t?e.t:"",esc:0,tr:0,cov:0,pb:0,hit:0},
    `${m.nm} (${PN(m.p)}, ${CHN[ch]}) stopped working with you. ${e&&e.t?`The sharpest entry in their memory of you: “${e.t}”.`:"It began with a string of disagreements."} Colleagues now say it is personal.`,
