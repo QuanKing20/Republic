@@ -1944,3 +1944,10 @@ body[data-shell="a"] .rail:hover .nv[data-key]:not([data-key=""])::after,body[da
 .el-msg .s.on{border-color:#d9b36a;background:#2a2112;color:#f0d7a0}
 .el-msg .s.on:hover{border-color:#e6c27f}
 html body details.how{margin-top:8px}html body details.how summary{cursor:pointer;opacity:.7;font-size:.9em}html body details.how[open] summary{opacity:1}
+
+/* line-item veto on the governor's bill desk */
+.xg-ilv{margin:10px 0 6px;padding:8px 10px;border:1px solid rgba(214,177,92,.28);border-radius:6px;background:rgba(255,255,255,.02)}
+.xg-ilv .xg-tag{display:block;margin-bottom:6px}
+.xg-ilv-i{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer}
+.xg-ilv-i input{flex:none}
+.xg-ilv .m{display:block;margin-top:6px}
