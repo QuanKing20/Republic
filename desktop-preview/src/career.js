@@ -217,8 +217,9 @@ function fieldOffer(C,s,t){
  const reason=!Number.isFinite(cost)||!Number.isFinite(gain)||cost<=0?"Invalid field purchase.":gain<=0?"Ground game already at capacity.":G.cash<cost?"Need "+balMon(cost-G.cash)+" more.":"";
  return {cost,gain,after,reason}
 }
-const fieldOfferLabel=p=>`$${p.cost}k · +${f1(p.gain)}`;
-function fieldOfferButton(C,s,t){const p=fieldOffer(C,s,t);return `<button type="button" class="s" onclick="fieldBuy(${t})" ${p.reason?"disabled":""} title="${esc((p.reason||"Ground game after purchase: "+f1(p.after)+" / 100")+(p.reason?"":outlookTip(fieldOutlook(C,t))))}">${fieldOfferLabel(p)}${p.reason?"":" · "+outlookShort(fieldOutlook(C,t))+" pts"}</button>`}
+// The label gives the price and the forecast in poll points, the unit the player cares about; the ground-game score (out of 100) is in the tooltip.
+const fieldOfferLabel=(p,o)=>`$${p.cost}k`+(o&&!p.reason?" · "+outlookShort(o)+" pts":"");
+function fieldOfferButton(C,s,t){const p=fieldOffer(C,s,t);return `<button type="button" class="s" onclick="fieldBuy(${t})" ${p.reason?"disabled":""} title="${esc((p.reason||"Organization score +"+f1(p.gain)+", to "+f1(p.after)+" / 100")+(p.reason?"":outlookTip(fieldOutlook(C,t))))}">${fieldOfferLabel(p,fieldOutlook(C,t))}</button>`}
 function fieldBuy(t){const C=inC();if(!C)return;const s=cs(C,G.me),p=fieldOffer(C,s,t);if(p.reason){msg=p.reason;return render()}G.cash-=p.cost;buyField(C,G.me,p.cost,HQ().fld?.4:0);msg=`Paid organizers ($${p.cost}k): +${f1(p.gain)} ground, now ${f1(s.gnd)} / 100. Organization decays each quarter.`;render()}
 // A field shift trades exposure for reliable organizing. No extra save fields.
 function trailForecast(s,b){
