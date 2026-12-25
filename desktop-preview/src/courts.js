@@ -49,7 +49,7 @@ function ctOpen(x,ord){const C=CT(),lv=x.lv=="F"?"F":"S",c={id:C.cid++,lv,src:x.
  const f=x.src=="order"&&ord?G.grp:null,gnm=pickGroup(x,ord);c.pl=x.pl=="state"?"State of "+G.home:x.pl=="fed"?"United States":gnm;c.df=x.src=="order"?(x.pl=="fed"?`State of ${x.pk||G.home}`:`${lv=="F"?"United States":"State of "+G.home}`):`${lv=="F"?"United States":"State of "+G.home}`;
  c.nm=`${c.pl} v. ${c.df}`;c.sub=x.t;c.judge=mkJudge(lv,0);const s=storyOpen({id:G.iid++,k:"case",cid:c.id,q:G.n.q,st:"open",lines:[{q:dt(),t:`${c.pl} sues over “${x.t}”, arguing ${CLAIM[c.claim][1]}.`}]});c.sid=s.id;C.cs.push(c);
  // Three ways to report the same filing: a court docket that says "lawsuit challenges" every time reads like a template.
- const lh=[`Lawsuit challenges ${x.t}`,`Suit filed over ${x.t}`,`Court test for ${x.t}`,`${c.pl} takes ${x.t} to court`,`${x.t} draws a ${ctCl(c)} challenge`][c.id%5];
+ const lh=[`Lawsuit challenges ${x.t}`,`Suit filed over ${x.t}`,`Court test for ${x.t}`,`${c.pl} takes ${x.t} to court`,`${x.t} draws ${aAn(ctCl(c))} ${ctCl(c)} challenge`][c.id%5];
  if(ctTell(c))news(lh,`${c.nm}: the plaintiff argues it involves ${CLAIM[c.claim][1]}. A preliminary hearing is set for next quarter.`);ctDefence(c);return c}
 const PGRP={tax:["tpa","cha"],mw:["cha","rea"],reg:["rea","cha","tpa"],rentcap:["rea"],sp:["tpa"],housing:["tpa","rea"],grant:["tpa"],program:["tpa","sen"]};
 function pickGroup(x,ord){const g=ord&&ord.g&&ord.g.filter(a=>a[1]<0)[0];if(g)return GNAME(g[0]);const P=x.P||[],o=[];for(const p of P)(PGRP[p.t]||[]).forEach(k=>o.push(k));const k=o.length?pick(o):pick(GROUPS)[0];return GNAME(k)}

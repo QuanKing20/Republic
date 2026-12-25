@@ -23,6 +23,7 @@ function readSafe(root,relative){
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 const INVENTORY_SHA="464423c48cea9a53655608a0439af64376ef678a8bdf9f0c5899069e8512fc96";
 =======
 const INVENTORY_SHA="8eeec89e6c2c10c23708587ac8be4f3efad20e30e207d67309c343b5970ee00d";
@@ -30,6 +31,9 @@ const INVENTORY_SHA="8eeec89e6c2c10c23708587ac8be4f3efad20e30e207d67309c343b5970
 =======
 const INVENTORY_SHA="636b5a44dc4d46cbf097c20b8ffb5f13919818046780ac01e0fb989cfa59023b";
 >>>>>>> origin/claude/ch153-governor-stories
+=======
+const INVENTORY_SHA="d0c40a7b58af8dd346a3ca294d74cf1f22376c08dbad24ff5861d20c64af789a";
+>>>>>>> origin/claude/project-thread-8r6576
 // Included in the portable launcher at build time. All runtime bytes are
 // allowlisted at build time, then rechecked before binding the loopback port.
 function snapshot(root, profileDir) {

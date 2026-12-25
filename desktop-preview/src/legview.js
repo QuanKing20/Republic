@@ -249,7 +249,7 @@ const legView = (() => {
         <small class="lg1-kick">Visitors’ gallery · ${E(place())}</small>
         <h2>The public gallery</h2>
         <p>You hold no office. The chamber is open to you as a member of the public: its seating, its papers and its recorded divisions.</p>
-        <p class="lg1-sub">${E(CHN[ch])} · ${st.M.length} seats · ${maj} majority ${Math.max(st.d, st.M.length - st.d)}–${Math.min(st.d, st.M.length - st.d)} · ${billsIn(ch).length} bills before the chamber</p>
+        <p class="lg1-sub">${E(CHN[ch])} · ${st.M.length} seats · ${maj} majority ${Math.max(st.d, st.M.length - st.d)}–${Math.min(st.d, st.M.length - st.d)} · ${nn(billsIn(ch).length,"bill")} before the chamber</p>
         <nav class="lg1-chambers" aria-label="Chambers">${chamberTabs(ch, "lg1-ch")}</nav>
       </header>
       ${meetingBlock("floor")}

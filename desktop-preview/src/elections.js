@@ -77,7 +77,7 @@ function elOfficeCard(v, k, nx) {
   const over = !!(G.camp && !G.camp.dead && G.camp.k === k && !inRace(G.camp));
   const run = G.run === k && a.ok && !!(G.camp && !G.camp.dead && G.camp.k === k && inRace(G.camp));
   const bar = eligP(balKey(k)), ballot = lg.ok || bar ? null : balRoute(k);
-  const reason = over ? `You lost the ${PN(G.me.p)} primary${G.camp.nom[G.me.p] ? `; ${G.camp.nom[G.me.p].nm} is the nominee` : ""}.` : ballot && ballot.b.sig && !ballot.b.fee ? `${ballot.have} of ${ballot.b.sig} signatures. Open this office to collect them.` : lg.bar;
+  const reason = over ? `You lost the ${PN(G.me.p)} primary${G.camp.nom[G.me.p] ? `; ${G.camp.nom[G.me.p].nm} is the nominee` : ""}.` : ballot && ballot.b.sig && !ballot.b.fee ? `${ballot.have} of ${nn(ballot.b.sig,"signature")}. Open this office to collect them.` : lg.bar;
   const tag = over ? ["Not on the ballot", "off"] : !a.ok ? ["Not on the ballot", "off"] : ballot ? [ballot.b.sig ? (ballot.b.fee ? "Ballot access needed" : "Signatures needed") : "Filing fee needed", "sig"] : bar ? ["Barred by law", "bar"] : run ? ["Running", "run"] : [vv.lbl, vv.s >= .65 ? "run" : "off"];
   return `<button type="button" class="el-office-card${sel ? " on" : ""}" onclick="cdSel('${k}')" aria-pressed="${sel}" data-availability="${!a.ok || over ? "off-cycle" : !lg.ok ? "ineligible" : run ? "running" : "eligible"}"><span class="el-oc-top"><b>${esc(o.t)}</b><span class="el-tag st-${tag[1]}">${esc(tag[0])}</span></span><small>${esc(calTerm(G.home, k) || o.term)} · ${esc(o.el)}</small>${!a.ok || !lg.ok || over ? `<small class="el-oc-reason">${esc(!a.ok && !over ? a.why : reason)}</small>` : `<small class="el-oc-reason">${esc(vv.lbl)}${k !== "seat" ? ` · ${esc(esc(viab(k).items.length ? "build your profile before you file" : "eligible to file"))}` : " · you hold this seat"}</small>`}</button>`;
 }
@@ -141,7 +141,7 @@ function elHeadA(C, poll) {
 }
 function elHeadB(C, poll) {
   const me = G.me, nx = NEXTY(), st = elStatus(C, nx), live = elLive(C);
-  return `<header class="el-head el-head-b"><div class="el-b-titleblock"><div class="el-overline">The ballot · Elections</div><h1>${live ? esc(elOfficeName(C.k)) : `The ${nx} election`}</h1><p class="el-sub">${esc(me.nm)} · ${live ? elPartyName() : esc(OFF())} · ${esc(sn(G.home))}</p></div><div class="el-b-folio"><div><span>Cycle</span><b>${nx}</b></div><div><span>Status</span><b>${esc(st.label)}</b></div><div><span>Filing</span><b>${filingOpen() ? "Open" : "Closed"}</b></div><div><span>Schedule</span><b>${G.cap} of ${slotMax()} slots</b></div></div></header>`;
+  return `<header class="el-head el-head-b"><div class="el-b-titleblock"><div class="el-overline">The ballot · Elections</div><h1>${live ? esc(elOfficeName(C.k)) : `The ${nx} election`}</h1><p class="el-sub">${esc(me.nm)} · ${live ? elPartyName() : esc(OFF())} · ${esc(sn(G.home))}</p></div><div class="el-b-folio"><div><span>Cycle</span><b>${nx}</b></div><div><span>Status</span><b>${esc(st.label)}</b></div><div><span>Filing</span><b>${filingOpen() ? "Open" : "Closed"}</b></div><div><span>Schedule</span><b>${G.cap} of ${nn(slotMax(),"slot")}</b></div></div></header>`;
 }
 function elHeadC(C, poll) {
   const me = G.me, nx = NEXTY(), st = elStatus(C, nx), live = elLive(C), payroll = C && !C.dead ? hqPayroll(C) : 0;
@@ -393,7 +393,7 @@ function cpRoadH() {
     // years in office at each election (the same rule eligP uses): past the limit, the seat can no longer be run for
     const capped = ys.map(y => !!tl && (((G.me.hy || {})[G.off] || 0) + Math.max(0, y + .85 - yNow())) >= tl - .01);
     const lim = st == "held" && (lg.perm || capped[0]);
-    rows.push({ k, t: o.t, ups, st, lim, capped, tl, why: st == "held" ? (lim ? "You hold this office; the law bars another term" : tl && capped.some(Boolean) ? `You hold this office; ${sn(G.home)} limits members to ${tl} years` : "You hold this office") : st == "open" ? "Open to you" : st == "barred" ? "Barred by law" : st == "fix" ? esc("Open once you have it: " + lg.bar.split(" (")[0]) : lg.bar ? esc("Cannot run yet: " + lg.bar.split(" (")[0]) : "Cannot run yet", full: lg.bar ? esc((st == "fix" ? "Open once you have it: " : "Cannot run yet: ") + lg.bar) : "" });
+    rows.push({ k, t: o.t, ups, st, lim, capped, tl, why: st == "held" ? (lim ? "You hold this office; the law bars another term" : tl && capped.some(Boolean) ? `You hold this office; ${sn(G.home)} limits members to ${nn(tl,"year")}` : "You hold this office") : st == "open" ? "Open to you" : st == "barred" ? "Barred by law" : st == "fix" ? esc("Open once you have it: " + lg.bar.split(" (")[0]) : lg.bar ? esc("Cannot run yet: " + lg.bar.split(" (")[0]) : "Cannot run yet", full: lg.bar ? esc((st == "fix" ? "Open once you have it: " : "Cannot run yet: ") + lg.bar) : "" });
   }
   if (!rows.length) return "";
   const first = rows.filter(r => r.st == "open" || r.st == "fix" || (r.st == "held" && !r.lim)).map(r => ({ r, y: ys[r.ups.findIndex((u, i) => u && !(r.capped && r.capped[i]))] })).filter(x => x.y).sort((a, b) => a.y - b.y || ({ held: 0, open: 1, fix: 2 }[a.r.st] - { held: 0, open: 1, fix: 2 }[b.r.st]))[0];
