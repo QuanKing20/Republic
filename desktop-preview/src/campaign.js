@@ -84,10 +84,10 @@ function vpEnsure(){if(G.prs&&!vpOf())vpMake(G.prs,true)}
 function presExit(){const p=G.prs;if(!p||p.P||!p.id||Y0()%4===0||contested(p)||(G.camp&&!G.camp.dead&&G.camp.k==="pres"))return;const a=ageOf(p);if(a<50)return;const an=Math.min(.5,.0014*Math.exp(.088*(a-50))),q4=1-Math.pow(1-an,.25);if(!(hn(p.id,G.n.q+31)<q4))return;
  const v=vpOf(),w=v&&v.p===p.p&&v.id!=null?v:mkExec("President",p.p,h0().lean);w.hi=3;news(`President ${p.nm} dies`,`President ${p.nm} (${p.p}) died in office at ${a}. ${w.nm} (${w.p}), the Vice President, took the oath of office and will serve out the term.`);alog("exec",`President ${p.nm} dies in office at ${a}; ${w.nm} succeeds.`,{w:3,ids:[p.id,w.id],lv:"F"});setExec("pres",w,"died")}
 
-// ---- The Lieutenant Governor: the home state's first in line. 45 states have one; Arizona, Oregon and Wyoming pass the office to the Secretary of State and Maine and New Hampshire to the President of the Senate
+// ---- The Lieutenant Governor: the home state's first in line. 45 states have one (Arizona's first, created by Proposition 131 in 2022, takes office in January 2027); Oregon and Wyoming pass the office to the Secretary of State and Maine and New Hampshire to the President of the Senate
 // (NCSL/NLGA summaries, to verify). One computer-run person is chosen with each governor, from the governor's party (in about half the states the two are elected separately; that is a documented simplification).
 // G.lt holds the id (optional: older saves lack it until the first quarter after loading, because loading never creates people). Made on the story stream; the death roll uses hn, never rnd().
-const LTNONE={AZ:"Secretary of State",OR:"Secretary of State",WY:"Secretary of State",ME:"President of the Senate",NH:"President of the Senate"};
+const LTNONE={OR:"Secretary of State",WY:"Secretary of State",ME:"President of the Senate",NH:"President of the Senate"};
 const ltTitle=st=>LTNONE[st||G.home]||"Lieutenant Governor", ltOf=()=>{const id=G.lt;return id!=null&&G.pool?G.pool[id]||null:null};
 function ltMake(g,quiet){if(!g||!G.sx||!G.sx.pid)return null;const old=ltOf(),T=ltTitle();
  const m=sxRng(()=>{const x=Object.assign(sxPerson(0,g.p),{now:T,hi:2,yrs:2+Math.floor(hs(G.sx.pid,11)*8),amb:.4,cmp:.5,lt:1,gv:g.id||0});bornAt(x,42+Math.floor(hs(x.id,5)*20));x.ideo=cl(((g.ideo||0)+x.ideo)/2,-1,1);return x});

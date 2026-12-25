@@ -5,7 +5,7 @@ const load = previewLoader();
 const mk = (st, seed) => { const g = load(); g.run(`newGame({st:"${st}",pt:"D",sd:${seed},nm:"QA",start:"office",age:50});G.intro=0;MN.on=0`); g.run("lbills=function(){};scandal=function(){};G.bills=[];render=function(){}"); return g; };
 test("the state gets a first in line made from the governor's party, titled for the state", () => {
   const g = mk("OH", 24); g.run("ltEnsure()"); assert.ok(g.run("!!ltOf()")); assert.equal(g.run("ltOf().now"), "Lieutenant Governor"); assert.equal(g.run("ltOf().p"), g.run("G.gov.p")); assert.equal(g.run("ltOf().gv"), g.run("G.gov.id"));
-  for (const [st, t] of [["AZ", "Secretary of State"], ["WY", "Secretary of State"], ["ME", "President of the Senate"], ["NH", "President of the Senate"], ["TX", "Lieutenant Governor"]]) assert.equal(mk(st, 24).run("ltTitle()"), t, st);
+  for (const [st, t] of [["AZ", "Lieutenant Governor"], ["OR", "Secretary of State"], ["WY", "Secretary of State"], ["ME", "President of the Senate"], ["NH", "President of the Senate"], ["TX", "Lieutenant Governor"]]) assert.equal(mk(st, 24).run("ltTitle()"), t, st);
 });
 test("ensuring twice keeps the same person; a new governor gets a new one", () => {
   const g = mk("OH", 24); g.run("ltEnsure()"); const a = g.run("G.lt"); g.run("ltEnsure()"); assert.equal(g.run("G.lt"), a);
