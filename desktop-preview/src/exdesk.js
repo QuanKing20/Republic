@@ -95,7 +95,7 @@
     return `<div class="xp xp-A">
       <header class="xp-A-head">
         <div><small>THE WHITE HOUSE · ${esc(qlab(G.n.q))}</small><h2>${esc(d.me ? d.me.nm : "This administration")}</h2>
-          <p>${d.acting} department${d.acting === 1 ? "" : "s"} without confirmed leadership · ${d.orders.length} orders in force · government performance ${Math.round(d.perf)}</p></div>
+          <p>${d.acting} department${d.acting === 1 ? "" : "s"} without confirmed leadership · ${nn(d.orders.length,"order")} in force · government performance ${Math.round(d.perf)}</p></div>
         <div class="xp-A-slots"><b>${G.cap}<span>/${slotMax()}</span></b><small>slots this quarter</small></div>
       </header>
       <div class="xp-A-grid">
@@ -267,7 +267,7 @@
       <header class="xp-D-mast">
         <div class="xp-D-top"><span>Vol. ${G.n.y || "—"} · No. ${G.n.q + 1}</span><span>Washington · Federal edition</span><span>${esc(dt())}</span></div>
         <h2 class="xp-D-name">The Republic</h2>
-        <div class="xp-D-sub"><span>${esc(qlab(G.n.q))}</span><span>${esc(d.me ? d.me.nm : "The administration")} holds the office</span><span>${d.A.length - d.acting} of ${d.A.length} departments confirmed</span></div>
+        <div class="xp-D-sub"><span>${esc(qlab(G.n.q))}</span><span>${esc(d.me ? d.me.nm : "The administration")} holds the office</span><span>${d.A.length - d.acting} of ${nn(d.A.length,"department")} confirmed</span></div>
       </header>
       <div class="xp-D-body">
         <div class="xp-D-main">${story}${also}
@@ -350,7 +350,7 @@
           <a href="#xp-F-oval"><b>The Oval Office</b><small>${d.decisions.length} waiting</small></a>
           <a href="#xp-F-cabinet"><b>The Cabinet Room</b><small>${d.A.length - d.acting} of ${d.A.length}</small></a>
           <a href="#xp-F-budget"><b>The Budget Office</b><small>${d.B ? "FY" + d.B.fy : "closed"}</small></a>
-          <a href="#xp-F-counsel"><b>The Counsel’s Office</b><small>${d.orders.length + d.docket.length} matters</small></a>
+          <a href="#xp-F-counsel"><b>The Counsel’s Office</b><small>${nn(d.orders.length + d.docket.length,"matter")}</small></a>
           <a href="#xp-F-roosevelt"><b>The Roosevelt Room</b><small>${d.bills.length} signature${d.bills.length === 1 ? "" : "s"}</small></a>
         </nav>
         <div class="xp-F-rooms">
@@ -389,7 +389,7 @@
           ${ledger(sigRows)}
           <h3 class="xp-G-h">Standing facts</h3>
           <table class="xp-G-ledger"><tbody>
-            <tr><td class="xp-G-d">Q${G.n.q % 4 + 1}</td><td><b>Schedule</b><small>${G.cap} of ${slotMax()} slots left this quarter</small></td><td class="r"><b>${G.cap}/${slotMax()}</b></td></tr>
+            <tr><td class="xp-G-d">Q${G.n.q % 4 + 1}</td><td><b>Schedule</b><small>${G.cap} of ${nn(slotMax(),"slot")} left this quarter</small></td><td class="r"><b>${G.cap}/${slotMax()}</b></td></tr>
             <tr><td class="xp-G-d">ADM</td><td><b>Government performance</b><small>${perfWord(d.perf)}</small></td><td class="r"><b>${Math.round(d.perf)}</b></td></tr>
             <tr><td class="xp-G-d">CAB</td><td><b>Departments confirmed</b><small>${d.acting ? d.acting + " run by acting heads" : "every head confirmed"}</small></td><td class="r"><b>${d.A.length - d.acting}/${d.A.length}</b></td></tr>
             <tr><td class="xp-G-d">FY</td><td><b>Appropriations</b><small>${d.B ? (bTally().ok ? "the chamber would pass these numbers" : "the chamber would reject these numbers") : "settled for the year"}</small></td><td class="r"><b>${d.B ? "open" : "done"}</b></td></tr>
@@ -427,7 +427,7 @@
     const bars = d.orders.map((o, i) => { const a = at2(o.q), b = at2(o.end || to); return `<div class="xp-H-bar" style="left:${a}%;width:${Math.max(b - a, 2)}%;top:${14 + (i % 5) * 26}px" title="${esc(o.nm)}"><b>${esc(o.nm)}</b></div>`; }).join("");
     const dots = d.docket.map(c => `<div class="xp-H-dot" style="left:${at2(c.q)}%" title="${esc(c.nm)}"><i></i></div>`).join("");
     return `<div class="xp xp-H">
-      <header class="xp-H-head"><div><small>THE PRESIDENT’S CALENDAR</small><h2>${esc(d.me ? d.me.nm : "The administration")}</h2></div><div class="xp-H-stats"><span><b>${d.decisions.length}</b> to decide</span><span><b>${d.orders.length}</b> in force</span><span><b>${d.docket.length}</b> in court</span><span><b>${G.cap}</b>/${slotMax()} slots</span></div></header>
+      <header class="xp-H-head"><div><small>THE PRESIDENT’S CALENDAR</small><h2>${esc(d.me ? d.me.nm : "The administration")}</h2></div><div class="xp-H-stats"><span><b>${d.decisions.length}</b> to decide</span><span><b>${d.orders.length}</b> in force</span><span><b>${d.docket.length}</b> in court</span><span><b>${G.cap}</b>/${nn(slotMax(),"slot")}</span></div></header>
       <div class="xp-H-band">
         <div class="xp-H-axis">${ticks.join("")}<div class="xp-H-now" style="left:${at2(now)}%" aria-hidden="true"></div></div>
         <div class="xp-H-lane xp-H-decisions"><h4>Decisions</h4><div class="xp-H-track pins">${pins}</div></div>
@@ -515,7 +515,7 @@
         <span class="xp-J-portrait">${d.me ? portrait(d.me, 96) : ""}</span>
         <div class="xp-J-titles"><small>THE PRESIDENT’S MORNING BRIEF · ${esc(qlab(G.n.q))}</small>
           <h2>State of the administration</h2>
-          <p>${esc(d.me ? d.me.nm : "This administration")} · ${d.A.length - d.acting} of ${d.A.length} departments confirmed · government performance ${Math.round(d.perf)} (${perfWord(d.perf)})</p></div>
+          <p>${esc(d.me ? d.me.nm : "This administration")} · ${d.A.length - d.acting} of ${nn(d.A.length,"department")} confirmed · government performance ${Math.round(d.perf)} (${perfWord(d.perf)})</p></div>
         <dl class="xp-J-figures">
           <div><dt>Decisions</dt><dd>${d.decisions.length}</dd></div>
           <div><dt>Orders</dt><dd>${d.orders.length}</dd></div>
@@ -726,7 +726,7 @@
         <article class="xp-L-board" aria-label="The president's morning brief">
           <div class="xp-L-band${band ? " has-photo" : ""}">${band}
             <div class="xp-L-plate-t"><small>THE PRESIDENT’S MORNING BRIEF</small><span>${esc(dt())}</span></div>
-            <div class="xp-L-slots"><b>${G.cap}</b><small>of ${slotMax()} slots</small></div>
+            <div class="xp-L-slots"><b>${G.cap}</b><small>of ${nn(slotMax(),"slot")}</small></div>
           </div>
           <header class="xp-L-mast">
             <div class="xp-L-titles"><p class="xp-L-kicker">Office of the President · ${esc(qlab(G.n.q))}</p>
@@ -939,7 +939,7 @@
               <div class="xp-L2-plate-t"><small>${gov ? `THE GOVERNOR’S WORKING PAPERS · ${esc(sn(G.home))}` : "THE PRESIDENT’S MORNING BRIEF"}</small>
                 <h2>${gov ? `State of ${esc(sn(G.home))}` : "State of the administration"}</h2>
                 <span>${esc(d.me ? d.me.nm : "This administration")} · ${gov ? "Governor" : "President of the United States"} · ${esc(dt())}</span></div>
-              <div class="xp-L2-slots"><b>${G.cap}</b><small>of ${slotMax()} slots</small></div>
+              <div class="xp-L2-slots"><b>${G.cap}</b><small>of ${nn(slotMax(),"slot")}</small></div>
             </div>
             <div class="xp-L2-mast">
               <div class="xp-L2-titles"><p class="xp-L2-kicker">${gov ? "Office of the Governor" : "Office of the President"} · ${esc(qlab(G.n.q))}</p>
@@ -1014,7 +1014,7 @@
           <div class="xp-LO-ident">${c && c.id ? `<span class="xp-LO-portrait">${portrait(c, 92)}</span>` : ""}
             <div><small class="xp-LO-kicker">THE ${esc(chN(l).toUpperCase())}</small>
               <h2>${esc(c ? c.nm : "The state administration")}</h2>
-              <p>${esc(c && c.p ? (c.p === "D" ? "Democratic" : "Republican") : "")} administration · ${A.length - acting} of ${A.length} departments confirmed</p></div></div>
+              <p>${esc(c && c.p ? (c.p === "D" ? "Democratic" : "Republican") : "")} administration · ${A.length - acting} of ${nn(A.length,"department")} confirmed</p></div></div>
           <p class="xp-LO-standing">You are not in the executive branch. This page reports what the administration is doing; the decisions on it belong to the ${esc(chN(l).toLowerCase())}.</p>
         </header>
         <dl class="xp-LO-figures">
