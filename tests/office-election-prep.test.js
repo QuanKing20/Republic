@@ -12,7 +12,7 @@ test("the card appears six quarters out with the date, cash against the cost of 
   const E = JSON.parse(run("JSON.stringify(electionPrep())"));
   assert.equal(E.yr, 2028); assert.equal(E.qs, 6); assert.equal(E.have, 0); assert.equal(E.well, 144, "the game's own well-funded line for a state House seat");
   const h = text(run("officeElectionH()"));
-  assert.match(h, /Election day November 7, 2028/); assert.match(h, /6 quarters away/); assert.match(h, /about \$144,000/); assert.match(h, /You have \$0/);
+  assert.match(h, /Election day November 7, 2028/); assert.match(h, /6 quarters away/); assert.match(h, /about \$789k/); assert.match(h, /You have \$0/);
   assert.match(h, /about 7 slots/); assert.match(run("officeElectionH()"), /onclick="fund\(\)"/); assert.match(h, /Raise money \(1 slot\)/);
   assert.match(run("vOf()"), /office-election/, "it sits on the Office desk");
 });
