@@ -832,3 +832,14 @@ body .night>.nbox{margin:auto;max-height:calc(100vh - 40px);box-shadow:0 24px 80
 body .night.nv-a,body .night.nv-b{align-items:center}
 body .night.nv-a,body .night.nv-b{background:radial-gradient(ellipse at 50% 42%,#0b111980 0%,#05080cf0 85%),url(../assets/scenes/legislative-chamber.webp) center/cover no-repeat,#05080c!important}
 .gv-card .viz-chart,html body .shell .view .gv-card .viz-chart{background:transparent!important;border:0!important;padding:0!important;margin:0!important}
+
+/* Round 7: Laws as dossier cards */
+html body .shell .view[data-screen="Laws"] .doc.law-record{background:linear-gradient(180deg,#131f2a,#0f1922)!important;border:1px solid #2b3d4b!important;border-top:3px solid #c9a566!important;border-radius:8px!important;padding:16px 20px 12px!important;margin:0 0 16px!important;box-shadow:0 6px 18px #0006}
+html body .shell .view[data-screen="Laws"] .doc.law-record>h3{font:600 22px/1.25 var(--serif,Georgia,serif)!important;color:#f3ecd6!important;margin:0 0 8px!important;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;border:0!important}
+html body .shell .view[data-screen="Laws"] .doc.law-record>h3 small{font:700 11px/1.4 var(--sans,sans-serif)!important;letter-spacing:.12em;text-transform:uppercase;color:#d9bb81!important}
+html body .shell .view[data-screen="Laws"] .law-record-provision{background:#0b141c!important;border:1px solid #223240!important;border-left:4px solid #6d7f8c!important;border-radius:6px!important;padding:10px 14px 10px 48px!important;margin:8px 0!important}
+html body .shell .view[data-screen="Laws"] .law-record-provision[data-law-cat="inforce"]{border-left-color:#6fb58f!important}
+html body .shell .view[data-screen="Laws"] .law-record-provision[data-law-cat="sched"]{border-left-color:#d9bb81!important}
+html body .shell .view[data-screen="Laws"] .law-record-provision[data-law-cat="susp"],html body .shell .view[data-screen="Laws"] .law-record-provision[data-law-cat="struck"]{border-left-color:#d9776b!important}
+html body .shell .view[data-screen="Laws"] .law-record-provision>p{font:500 16px/1.45 var(--sans,sans-serif)!important;color:#eef0f2!important;margin:4px 0!important}
+html body .shell .view[data-screen="Laws"] .law-record-provision small{color:#a6bac6!important}
