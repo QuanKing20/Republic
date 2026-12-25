@@ -171,7 +171,7 @@ function endMarket(C){endLedger(C);if(C.depth!==1||C.ph!=="prim")return;
 function endSettle(C,w){if(!C.player||C.endSettled)return;endLedger(C);C.endSettled=1;
  for(const id of Object.keys(C.en)){const m=who(+id),cid=C.en[id];if(!m||m.P)continue;
   if(String(cid)===String(G.me.id))remember(m,w===G.me?"help":"note",w===G.me?2:-1.5,w===G.me?"your win vindicated their endorsement":"they spent their endorsement on you and you lost",0);
-  else if(w===G.me)remember(m,"rival",-1.5,"you beat the candidate they endorsed",0)}}
+  else if(w===G.me)remember(m,"rival",-3,"you beat the candidate they endorsed",0)}}
 // ---- opposing campaigns act on their own
 function buyAds(C,c,amt,scope,att){const s=cs(C,c),side=c===C.ind?"I":c.p,u0=C.k=="pres"?amt/(2.5*totPop()):amt/UNT(contestOffice(C),C.st);s.sp+=amt;s.cash-=c.P?0:amt;
  let u=u0;if(C.k=="pres"&&scope&&scope!="nat"){u=amt/UNT("pres",scope);const a=C.sa[scope]||(C.sa[scope]={D:0,R:0,I:0});a[side]=(a[side]||0)+u}else s.ad+=u0;
