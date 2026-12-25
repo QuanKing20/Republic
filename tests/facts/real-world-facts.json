@@ -1210,6 +1210,2606 @@
    "source": "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States",
    "asOf": "2026-12-25",
    "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "unemp.AL",
+   "what": "AL unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.AL.u",
+   "value": 3.6,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.AL",
+   "what": "AL minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.AL.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.AK",
+   "what": "AK unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.AK.u",
+   "value": 4.3,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.AK",
+   "what": "AK minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.AK.mw",
+   "value": 14,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.AZ",
+   "what": "AZ unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.AZ.u",
+   "value": 4.9,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.AZ",
+   "what": "AZ minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.AZ.mw",
+   "value": 15.15,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.AR",
+   "what": "AR unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.AR.u",
+   "value": 3.8,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.AR",
+   "what": "AR minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.AR.mw",
+   "value": 11,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.CA",
+   "what": "CA unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.CA.u",
+   "value": 5,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.CA",
+   "what": "CA minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.CA.mw",
+   "value": 16.9,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.CO",
+   "what": "CO unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.CO.u",
+   "value": 4.4,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.CO",
+   "what": "CO minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.CO.mw",
+   "value": 15.16,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.CT",
+   "what": "CT unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.CT.u",
+   "value": 5.1,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.CT",
+   "what": "CT minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.CT.mw",
+   "value": 16.94,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.DE",
+   "what": "DE unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.DE.u",
+   "value": 4.6,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.DE",
+   "what": "DE minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.DE.mw",
+   "value": 15,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.FL",
+   "what": "FL unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.FL.u",
+   "value": 4.1,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.FL",
+   "what": "FL minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.FL.mw",
+   "value": 15,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.GA",
+   "what": "GA unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.GA.u",
+   "value": 3.4,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.GA",
+   "what": "GA minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.GA.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.HI",
+   "what": "HI unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.HI.u",
+   "value": 2.7,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.HI",
+   "what": "HI minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.HI.mw",
+   "value": 16,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.ID",
+   "what": "ID unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.ID.u",
+   "value": 3.7,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.ID",
+   "what": "ID minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.ID.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.IL",
+   "what": "IL unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.IL.u",
+   "value": 4.3,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.IL",
+   "what": "IL minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.IL.mw",
+   "value": 15,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.IN",
+   "what": "IN unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.IN.u",
+   "value": 3.5,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.IN",
+   "what": "IN minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.IN.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.IA",
+   "what": "IA unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.IA.u",
+   "value": 3.3,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.IA",
+   "what": "IA minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.IA.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.KS",
+   "what": "KS unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.KS.u",
+   "value": 3.9,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.KS",
+   "what": "KS minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.KS.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.KY",
+   "what": "KY unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.KY.u",
+   "value": 4.3,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.KY",
+   "what": "KY minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.KY.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.LA",
+   "what": "LA unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.LA.u",
+   "value": 3.8,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.LA",
+   "what": "LA minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.LA.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.ME",
+   "what": "ME unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.ME.u",
+   "value": 3.3,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.ME",
+   "what": "ME minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.ME.mw",
+   "value": 15.1,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.MD",
+   "what": "MD unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.MD.u",
+   "value": 3.7,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.MD",
+   "what": "MD minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.MD.mw",
+   "value": 15,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.MA",
+   "what": "MA unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.MA.u",
+   "value": 4.1,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.MA",
+   "what": "MA minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.MA.mw",
+   "value": 15,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.MI",
+   "what": "MI unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.MI.u",
+   "value": 4.9,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.MI",
+   "what": "MI minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.MI.mw",
+   "value": 13.73,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.MN",
+   "what": "MN unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.MN.u",
+   "value": 4.7,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.MN",
+   "what": "MN minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.MN.mw",
+   "value": 11.41,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.MS",
+   "what": "MS unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.MS.u",
+   "value": 3.5,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.MS",
+   "what": "MS minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.MS.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.MO",
+   "what": "MO unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.MO.u",
+   "value": 3.6,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.MO",
+   "what": "MO minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.MO.mw",
+   "value": 15,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.MT",
+   "what": "MT unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.MT.u",
+   "value": 3,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.MT",
+   "what": "MT minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.MT.mw",
+   "value": 10.85,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.NE",
+   "what": "NE unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.NE.u",
+   "value": 2.8,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.NE",
+   "what": "NE minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.NE.mw",
+   "value": 15,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.NV",
+   "what": "NV unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.NV.u",
+   "value": 4.6,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.NV",
+   "what": "NV minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.NV.mw",
+   "value": 12,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.NH",
+   "what": "NH unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.NH.u",
+   "value": 2.3,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.NH",
+   "what": "NH minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.NH.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.NJ",
+   "what": "NJ unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.NJ.u",
+   "value": 4.1,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.NJ",
+   "what": "NJ minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.NJ.mw",
+   "value": 15.92,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.NM",
+   "what": "NM unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.NM.u",
+   "value": 4.7,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.NM",
+   "what": "NM minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.NM.mw",
+   "value": 12,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.NY",
+   "what": "NY unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.NY.u",
+   "value": 4.1,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.NY",
+   "what": "NY minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.NY.mw",
+   "value": 17,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.NC",
+   "what": "NC unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.NC.u",
+   "value": 3.4,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.NC",
+   "what": "NC minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.NC.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.ND",
+   "what": "ND unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.ND.u",
+   "value": 2.3,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.ND",
+   "what": "ND minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.ND.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.OH",
+   "what": "OH unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.OH.u",
+   "value": 3.4,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.OH",
+   "what": "OH minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.OH.mw",
+   "value": 11,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.OK",
+   "what": "OK unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.OK.u",
+   "value": 4,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.OK",
+   "what": "OK minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.OK.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.OR",
+   "what": "OR unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.OR.u",
+   "value": 4.7,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.OR",
+   "what": "OR minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.OR.mw",
+   "value": 16.3,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.PA",
+   "what": "PA unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.PA.u",
+   "value": 3.4,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.PA",
+   "what": "PA minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.PA.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.RI",
+   "what": "RI unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.RI.u",
+   "value": 3.4,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.RI",
+   "what": "RI minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.RI.mw",
+   "value": 16,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.SC",
+   "what": "SC unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.SC.u",
+   "value": 3.9,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.SC",
+   "what": "SC minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.SC.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.SD",
+   "what": "SD unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.SD.u",
+   "value": 2,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.SD",
+   "what": "SD minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.SD.mw",
+   "value": 11.85,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.TN",
+   "what": "TN unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.TN.u",
+   "value": 3.5,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.TN",
+   "what": "TN minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.TN.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.TX",
+   "what": "TX unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.TX.u",
+   "value": 4.3,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.TX",
+   "what": "TX minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.TX.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.UT",
+   "what": "UT unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.UT.u",
+   "value": 3.4,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.UT",
+   "what": "UT minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.UT.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.VT",
+   "what": "VT unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.VT.u",
+   "value": 2.6,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.VT",
+   "what": "VT minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.VT.mw",
+   "value": 14.42,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.VA",
+   "what": "VA unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.VA.u",
+   "value": 3.6,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.VA",
+   "what": "VA minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.VA.mw",
+   "value": 12.77,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.WA",
+   "what": "WA unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.WA.u",
+   "value": 4.6,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.WA",
+   "what": "WA minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.WA.mw",
+   "value": 17.13,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.WV",
+   "what": "WV unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.WV.u",
+   "value": 3.9,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.WV",
+   "what": "WV minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.WV.mw",
+   "value": 8.75,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.WI",
+   "what": "WI unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.WI.u",
+   "value": 3.3,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.WI",
+   "what": "WI minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.WI.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.WY",
+   "what": "WY unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.WY.u",
+   "value": 3.2,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.WY",
+   "what": "WY minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.WY.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.AL",
+   "what": "Share of the vote that avoids a primary runoff in AL",
+   "check": "RUNOFF.AL",
+   "value": 50,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.AR",
+   "what": "Share of the vote that avoids a primary runoff in AR",
+   "check": "RUNOFF.AR",
+   "value": 50,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.GA",
+   "what": "Share of the vote that avoids a primary runoff in GA",
+   "check": "RUNOFF.GA",
+   "value": 50,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.MS",
+   "what": "Share of the vote that avoids a primary runoff in MS",
+   "check": "RUNOFF.MS",
+   "value": 50,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.NC",
+   "what": "Share of the vote that avoids a primary runoff in NC",
+   "check": "RUNOFF.NC",
+   "value": 30,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.OK",
+   "what": "Share of the vote that avoids a primary runoff in OK",
+   "check": "RUNOFF.OK",
+   "value": 50,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.SC",
+   "what": "Share of the vote that avoids a primary runoff in SC",
+   "check": "RUNOFF.SC",
+   "value": 50,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.SD",
+   "what": "Share of the vote that avoids a primary runoff in SD",
+   "check": "RUNOFF.SD",
+   "value": 35,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.TX",
+   "what": "Share of the vote that avoids a primary runoff in TX",
+   "check": "RUNOFF.TX",
+   "value": 50,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.none-elsewhere",
+   "what": "Number of states with a primary runoff in the game",
+   "check": "Object.keys(RUNOFF).length",
+   "value": 9,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.AL",
+   "what": "AL top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.AL.tx.inc",
+   "value": 5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.AL",
+   "what": "AL state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.AL.tx.sal",
+   "value": 4,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.AL",
+   "what": "AL top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.AL.tx.corp",
+   "value": 6.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.AK",
+   "what": "AK top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.AK.tx.inc",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.AK",
+   "what": "AK state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.AK.tx.sal",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.AK",
+   "what": "AK top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.AK.tx.corp",
+   "value": 9.4,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.AZ",
+   "what": "AZ top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.AZ.tx.inc",
+   "value": 2.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.AZ",
+   "what": "AZ state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.AZ.tx.sal",
+   "value": 5.6,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.AZ",
+   "what": "AZ top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.AZ.tx.corp",
+   "value": 4.9,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.AR",
+   "what": "AR top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.AR.tx.inc",
+   "value": 3.9,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.AR",
+   "what": "AR state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.AR.tx.sal",
+   "value": 6.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.AR",
+   "what": "AR top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.AR.tx.corp",
+   "value": 4.3,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.CA",
+   "what": "CA top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.CA.tx.inc",
+   "value": 13.3,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.CA",
+   "what": "CA state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.CA.tx.sal",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.CA",
+   "what": "CA top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.CA.tx.corp",
+   "value": 8.84,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.CO",
+   "what": "CO top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.CO.tx.inc",
+   "value": 4.4,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.CO",
+   "what": "CO state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.CO.tx.sal",
+   "value": 2.9,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.CO",
+   "what": "CO top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.CO.tx.corp",
+   "value": 4.4,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.CT",
+   "what": "CT top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.CT.tx.inc",
+   "value": 6.99,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.CT",
+   "what": "CT state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.CT.tx.sal",
+   "value": 6.35,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.CT",
+   "what": "CT top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.CT.tx.corp",
+   "value": 8.25,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.DE",
+   "what": "DE top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.DE.tx.inc",
+   "value": 6.6,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.DE",
+   "what": "DE state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.DE.tx.sal",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.DE",
+   "what": "DE top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.DE.tx.corp",
+   "value": 8.7,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.FL",
+   "what": "FL top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.FL.tx.inc",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.FL",
+   "what": "FL state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.FL.tx.sal",
+   "value": 6,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.FL",
+   "what": "FL top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.FL.tx.corp",
+   "value": 5.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.GA",
+   "what": "GA top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.GA.tx.inc",
+   "value": 5.19,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.GA",
+   "what": "GA state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.GA.tx.sal",
+   "value": 4,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.GA",
+   "what": "GA top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.GA.tx.corp",
+   "value": 5.19,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.HI",
+   "what": "HI top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.HI.tx.inc",
+   "value": 11,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.HI",
+   "what": "HI state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.HI.tx.sal",
+   "value": 4,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.HI",
+   "what": "HI top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.HI.tx.corp",
+   "value": 6.4,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.ID",
+   "what": "ID top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.ID.tx.inc",
+   "value": 5.3,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.ID",
+   "what": "ID state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.ID.tx.sal",
+   "value": 6,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.ID",
+   "what": "ID top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.ID.tx.corp",
+   "value": 5.3,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.IL",
+   "what": "IL top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.IL.tx.inc",
+   "value": 4.95,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.IL",
+   "what": "IL state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.IL.tx.sal",
+   "value": 6.25,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.IL",
+   "what": "IL top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.IL.tx.corp",
+   "value": 9.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.IN",
+   "what": "IN top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.IN.tx.inc",
+   "value": 2.95,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.IN",
+   "what": "IN state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.IN.tx.sal",
+   "value": 7,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.IN",
+   "what": "IN top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.IN.tx.corp",
+   "value": 4.9,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.IA",
+   "what": "IA top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.IA.tx.inc",
+   "value": 3.8,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.IA",
+   "what": "IA state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.IA.tx.sal",
+   "value": 6,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.IA",
+   "what": "IA top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.IA.tx.corp",
+   "value": 7.1,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.KS",
+   "what": "KS top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.KS.tx.inc",
+   "value": 5.58,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.KS",
+   "what": "KS state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.KS.tx.sal",
+   "value": 6.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.KS",
+   "what": "KS top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.KS.tx.corp",
+   "value": 7,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.KY",
+   "what": "KY top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.KY.tx.inc",
+   "value": 3.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.KY",
+   "what": "KY state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.KY.tx.sal",
+   "value": 6,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.KY",
+   "what": "KY top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.KY.tx.corp",
+   "value": 5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.LA",
+   "what": "LA top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.LA.tx.inc",
+   "value": 3,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.LA",
+   "what": "LA state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.LA.tx.sal",
+   "value": 5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.LA",
+   "what": "LA top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.LA.tx.corp",
+   "value": 5.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.ME",
+   "what": "ME top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.ME.tx.inc",
+   "value": 7.15,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.ME",
+   "what": "ME state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.ME.tx.sal",
+   "value": 5.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.ME",
+   "what": "ME top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.ME.tx.corp",
+   "value": 8.93,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.MD",
+   "what": "MD top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.MD.tx.inc",
+   "value": 6.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.MD",
+   "what": "MD state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.MD.tx.sal",
+   "value": 6,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.MD",
+   "what": "MD top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.MD.tx.corp",
+   "value": 8.25,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.MA",
+   "what": "MA top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.MA.tx.inc",
+   "value": 9,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.MA",
+   "what": "MA state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.MA.tx.sal",
+   "value": 6.25,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.MA",
+   "what": "MA top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.MA.tx.corp",
+   "value": 8,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.MI",
+   "what": "MI top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.MI.tx.inc",
+   "value": 4.25,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.MI",
+   "what": "MI state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.MI.tx.sal",
+   "value": 6,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.MI",
+   "what": "MI top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.MI.tx.corp",
+   "value": 6,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.MN",
+   "what": "MN top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.MN.tx.inc",
+   "value": 9.85,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.MN",
+   "what": "MN state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.MN.tx.sal",
+   "value": 6.88,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.MN",
+   "what": "MN top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.MN.tx.corp",
+   "value": 9.8,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.MS",
+   "what": "MS top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.MS.tx.inc",
+   "value": 4,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.MS",
+   "what": "MS state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.MS.tx.sal",
+   "value": 7,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.MS",
+   "what": "MS top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.MS.tx.corp",
+   "value": 5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.MO",
+   "what": "MO top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.MO.tx.inc",
+   "value": 4.7,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.MO",
+   "what": "MO state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.MO.tx.sal",
+   "value": 4.23,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.MO",
+   "what": "MO top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.MO.tx.corp",
+   "value": 4,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.MT",
+   "what": "MT top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.MT.tx.inc",
+   "value": 5.65,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.MT",
+   "what": "MT state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.MT.tx.sal",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.MT",
+   "what": "MT top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.MT.tx.corp",
+   "value": 6.75,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.NE",
+   "what": "NE top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.NE.tx.inc",
+   "value": 4.55,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.NE",
+   "what": "NE state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.NE.tx.sal",
+   "value": 5.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.NE",
+   "what": "NE top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.NE.tx.corp",
+   "value": 4.55,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.NV",
+   "what": "NV top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.NV.tx.inc",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.NV",
+   "what": "NV state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.NV.tx.sal",
+   "value": 6.85,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.NV",
+   "what": "NV top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.NV.tx.corp",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.NH",
+   "what": "NH top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.NH.tx.inc",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.NH",
+   "what": "NH state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.NH.tx.sal",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.NH",
+   "what": "NH top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.NH.tx.corp",
+   "value": 7.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.NJ",
+   "what": "NJ top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.NJ.tx.inc",
+   "value": 10.75,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.NJ",
+   "what": "NJ state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.NJ.tx.sal",
+   "value": 6.63,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.NJ",
+   "what": "NJ top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.NJ.tx.corp",
+   "value": 11.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.NM",
+   "what": "NM top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.NM.tx.inc",
+   "value": 5.9,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.NM",
+   "what": "NM state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.NM.tx.sal",
+   "value": 4.88,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.NM",
+   "what": "NM top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.NM.tx.corp",
+   "value": 5.9,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.NY",
+   "what": "NY top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.NY.tx.inc",
+   "value": 10.9,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.NY",
+   "what": "NY state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.NY.tx.sal",
+   "value": 4,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.NY",
+   "what": "NY top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.NY.tx.corp",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.NC",
+   "what": "NC top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.NC.tx.inc",
+   "value": 3.99,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.NC",
+   "what": "NC state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.NC.tx.sal",
+   "value": 4.75,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.NC",
+   "what": "NC top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.NC.tx.corp",
+   "value": 2,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.ND",
+   "what": "ND top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.ND.tx.inc",
+   "value": 2.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.ND",
+   "what": "ND state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.ND.tx.sal",
+   "value": 5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.ND",
+   "what": "ND top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.ND.tx.corp",
+   "value": 4.31,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.OH",
+   "what": "OH top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.OH.tx.inc",
+   "value": 2.75,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.OH",
+   "what": "OH state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.OH.tx.sal",
+   "value": 5.75,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.OH",
+   "what": "OH top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.OH.tx.corp",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.OK",
+   "what": "OK top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.OK.tx.inc",
+   "value": 4.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.OK",
+   "what": "OK state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.OK.tx.sal",
+   "value": 4.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.OK",
+   "what": "OK top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.OK.tx.corp",
+   "value": 4,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.OR",
+   "what": "OR top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.OR.tx.inc",
+   "value": 9.9,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.OR",
+   "what": "OR state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.OR.tx.sal",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.OR",
+   "what": "OR top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.OR.tx.corp",
+   "value": 7.6,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.PA",
+   "what": "PA top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.PA.tx.inc",
+   "value": 3.07,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.PA",
+   "what": "PA state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.PA.tx.sal",
+   "value": 6,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.PA",
+   "what": "PA top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.PA.tx.corp",
+   "value": 7.49,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.RI",
+   "what": "RI top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.RI.tx.inc",
+   "value": 5.99,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.RI",
+   "what": "RI state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.RI.tx.sal",
+   "value": 7,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.RI",
+   "what": "RI top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.RI.tx.corp",
+   "value": 7,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.SC",
+   "what": "SC top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.SC.tx.inc",
+   "value": 6,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.SC",
+   "what": "SC state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.SC.tx.sal",
+   "value": 6,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.SC",
+   "what": "SC top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.SC.tx.corp",
+   "value": 5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.SD",
+   "what": "SD top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.SD.tx.inc",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.SD",
+   "what": "SD state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.SD.tx.sal",
+   "value": 4.2,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.SD",
+   "what": "SD top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.SD.tx.corp",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.TN",
+   "what": "TN top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.TN.tx.inc",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.TN",
+   "what": "TN state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.TN.tx.sal",
+   "value": 7,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.TN",
+   "what": "TN top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.TN.tx.corp",
+   "value": 6.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.TX",
+   "what": "TX top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.TX.tx.inc",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.TX",
+   "what": "TX state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.TX.tx.sal",
+   "value": 6.25,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.TX",
+   "what": "TX top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.TX.tx.corp",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.UT",
+   "what": "UT top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.UT.tx.inc",
+   "value": 4.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.UT",
+   "what": "UT state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.UT.tx.sal",
+   "value": 6.1,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.UT",
+   "what": "UT top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.UT.tx.corp",
+   "value": 4.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.VT",
+   "what": "VT top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.VT.tx.inc",
+   "value": 8.75,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.VT",
+   "what": "VT state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.VT.tx.sal",
+   "value": 6,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.VT",
+   "what": "VT top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.VT.tx.corp",
+   "value": 8.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.VA",
+   "what": "VA top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.VA.tx.inc",
+   "value": 5.75,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.VA",
+   "what": "VA state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.VA.tx.sal",
+   "value": 5.3,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.VA",
+   "what": "VA top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.VA.tx.corp",
+   "value": 6,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.WA",
+   "what": "WA top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.WA.tx.inc",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.WA",
+   "what": "WA state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.WA.tx.sal",
+   "value": 6.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.WA",
+   "what": "WA top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.WA.tx.corp",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.WV",
+   "what": "WV top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.WV.tx.inc",
+   "value": 4.82,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.WV",
+   "what": "WV state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.WV.tx.sal",
+   "value": 6,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.WV",
+   "what": "WV top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.WV.tx.corp",
+   "value": 6.5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.WI",
+   "what": "WI top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.WI.tx.inc",
+   "value": 7.65,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.WI",
+   "what": "WI state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.WI.tx.sal",
+   "value": 5,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.WI",
+   "what": "WI top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.WI.tx.corp",
+   "value": 7.9,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxinc.WY",
+   "what": "WY top individual income tax rate, 2026 (0 where none)",
+   "check": "G.S.WY.tx.inc",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxsales.WY",
+   "what": "WY state sales tax rate, 2026 (0 where none)",
+   "check": "G.S.WY.tx.sal",
+   "value": 4,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "taxcorp.WY",
+   "what": "WY top corporate income tax rate, 2026 (0 where none)",
+   "check": "G.S.WY.tx.corp",
+   "value": 0,
+   "tol": 0,
+   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "asOf": "2026-01-01",
+   "reviewBy": "2028-01-01"
   }
  ],
  "simplifications": [
@@ -1247,6 +3847,21 @@
    "id": "succession.lieutenant-governor",
    "what": "Governor and lieutenant governor share a party and die only of age",
    "reason": "About half the states elect them separately; resignation, impeachment and removal are not modeled."
+  },
+  {
+   "id": "economy.minwage-single-rate",
+   "what": "One minimum wage per state",
+   "reason": "Real states have exemptions by employer size (Ohio, Montana, West Virginia), tipped rates and city or county rates; the game models one statewide rate."
+  },
+  {
+   "id": "primary.runoff-same-quarter",
+   "what": "A primary runoff is decided in the same quarter as the first ballot",
+   "reason": "The game's clock is a quarter; real runoffs follow four to six weeks later."
+  },
+  {
+   "id": "tax.headline-rates",
+   "what": "Each state's income tax is its top marginal (or flat) rate; sales and corporate taxes are the state-level rates",
+   "reason": "The model has one rate per tax and no bracket schedule at the start; graduated states therefore raise more than their averages suggest. Washington's capital-gains-only tax, gross-receipts taxes (NV, OH, TX, WA) and local sales taxes are not modeled; property tax stays at the generic rate until a source is read."
   }
  ],
  "knownGaps": []
