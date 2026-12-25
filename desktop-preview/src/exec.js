@@ -171,6 +171,7 @@ function exAct(it,oid,exp){if(it.sub==="cvote"){const n=G.ex.nom.find(x=>x.id===
  if(sub=="res"){if(oid=="talk"){if(!slot())return;const ok=hn(h.id,q)<.45+.004*h.rel;if(ok){a.mor=Math.min(100,a.mor+14);remember(h,"help",4,"you listened when they wanted to quit",0);return done(`${h.nm} agreed to stay.`)}exLeave(l,a,"could not be saved");return done(`${h.nm} resigned anyway.`)}exLeave(l,a,"was lost");return done("You accepted the resignation.")}
  if(sub=="dis")return exDisAct(it,oid,done);
  if(sub=="rec")return exRecAct(it,oid,done);
+ if(sub=="pdn")return exClemAct(it,oid,done);
  if(sub=="fra")return exAidAct(it,oid,done);
  if(sub=="frd")return exFiredAct(it,oid,done);
  if(sub=="ord2")return exOrdAct(it,oid,done);
@@ -239,6 +240,20 @@ function exFiredReport(c){const h=who(c.hid);if(!h||exLv()!==c.l||!chief(c.l).P)
 function exFiredAct(it,oid,done){const h=who(it.hid);if(!h)return done("That matter is no longer available.");
  if(oid=="rebut"){if(G.cap<1){msg="Your schedule is full this quarter.";it.st="open";return}G.cap--;const ok=hn(it.hid*7,G.n.q)<.5+(h.int==null?0:.25*(.5-h.int));pub("ethics",ok?.8:-.8,ok?`Your answer on the dismissal of ${h.nm} held up`:`${h.nm}’s account of the dismissal stuck`);return done(ok?"You answered; reporters accepted your account.":"You answered, but the former official’s account stuck.")}
  pub("ethics",-.7,`You did not answer ${h.nm} after dismissing them`);return done("You said nothing; the story ran on.")}
+// ---- clemency: petitions for a pardon or a commuted sentence reach the governor and the President (Constitution, Art. II, sec. 2 for federal offenses; governors' powers differ by state and some
+// need a board, a documented simplification). Petitioners are plain data on the item, never pool people; every roll uses hn so the world's random streams stay untouched.
+const PDN={S:[["armed robbery",1,12],["drug trafficking",0,10],["manslaughter",1,15],["burglary",0,8],["check fraud",0,6],["arson",1,14]],F:[["wire fraud",0,10],["drug conspiracy",0,15],["bank fraud",0,9],["tax evasion",0,5],["embezzlement",0,8]]};
+function exClemency(){const l=exLv();if(!l||!chief(l).P)return;const q=G.n.q;if((G.inbox||[]).some(i=>i.sub==="pdn"&&i.st==="open")||hn(q*17+(l=="F"?3:5),77)>.2)return;
+ const T=PDN[l],o=T[Math.floor(hn(q+1,91)*T.length)],yrs=o[2]+Math.floor(hn(q+2,92)*6),srv=Math.max(2,Math.round(yrs*(.45+hn(q+3,93)*.35))),good=hn(q+4,94)<.6,vic=hn(q+5,95)<(o[1]?.55:.25),
+  nm=FN[Math.floor(hn(q+6,96)*FN.length)]+" "+LN[Math.floor(hn(q+7,97)*LN.length)];
+ post("exec",{key:"pd"+q+l,sub:"pdn",l,pn:{nm,off:o[0],vio:o[1],yrs,srv,good,vic},t:`Clemency petition: ${nm}, serving ${yrs} years for ${o[0]}`,body:`${nm} has served ${srv} of ${yrs} years for ${o[0]}. ${good?"The prison reports a clean record and completed training and education programs.":"The prison reports a mixed record, with two disciplinary findings."} ${vic?"The victims’ family has written to oppose any release.":"No victim has objected."} Supporters say the sentence was harsher than the crime deserved; prosecutors say it was fair.`,why:"A full pardon restores rights and is hard to defend if the person offends again. A commutation to time served ends the sentence and leaves the conviction. Denying costs nothing now but offers no second chance. Voters remember the cases that go wrong more than the ones that go right.",opts:[{id:"pardon",l:"Grant a full pardon"},{id:"commute",l:"Commute the sentence to time served"},{id:"deny",l:"Deny the petition"}],dl:3})}
+function exClemAct(it,oid,done){const l=it.l,pn=it.pn;if(!pn||exLv()!==l||!chief(l).P)return done("You no longer hold the office that decides this petition.");
+ if(oid=="deny"){pub("ethics",pn.vic?.3:-.2,pn.vic?`You denied ${pn.nm}’s petition, as the victims’ family asked`:`You denied ${pn.nm}’s petition`);news(`${chN(l)} ${chief(l).nm} denies clemency to ${pn.nm}`,`${pn.nm}, convicted of ${pn.off}, will serve the rest of the sentence.`);return done("You denied the petition; the sentence stands.")}
+ const full=oid=="pardon";pub("ethics",(pn.vic?-1.2:-.2)-(pn.vio?.6:0)-(full?.3:0)+(pn.good?.3:0),`You ${full?"pardoned":"commuted the sentence of"} ${pn.nm}`);G.ex.cr.push({k:"pdn",due:G.n.q+3,l,pn,full});
+ news(`${chN(l)} ${chief(l).nm} ${full?"pardons":"commutes the sentence of"} ${pn.nm}`,`${pn.nm}, convicted of ${pn.off}, ${full?"was pardoned":"will be released after "+pn.srv+" years"}.${pn.vic?" The victims’ family called the decision a betrayal.":""}`);return done(full?"You pardoned the petitioner; the story will be judged in time.":"You commuted the sentence; the person will be released.")}
+function exClemReport(c){if(exLv()!==c.l||!chief(c.l).P)return;const pn=c.pn,q=G.n.q,pr=(pn.vio?.2:.1)*(pn.good?.6:1.4)*(c.full?1:1.15),bad=hn(q*13+pn.srv,98)<pr;
+ if(bad){pub("ethics",-3,`${pn.nm}, whom you freed, was arrested again`);news(`Man freed by ${chN(c.l).toLowerCase()} is arrested again`,`${pn.nm}, ${c.full?"pardoned":"released early"} three quarters ago, faces new charges. ${chN(c.l)} ${chief(c.l).nm} is under pressure to explain the decision.`)}
+ else if(pn.good){pub("ethics",.7,`${pn.nm}, whom you freed, is working and staying out of trouble`);news(`${pn.nm}, freed by ${chN(c.l).toLowerCase()}, rebuilds a life`,`Three quarters after release, ${pn.nm} holds a job and has had no trouble with the law.`)}}
 // ---- an executive order is reviewed two quarters after signing
 function exOrdReport(c){const r=G.ex.ord.find(x=>x.id==c.oid);if(!r||r.st!=="active"||exLv()!==r.l||r.by!==0)return;const a=r.ag?agOf(r.l,r.ag):null,perf=a?a.perf:60,sc=(perf-55)/100+(r.au-.5)*.5+(hn(r.id*29,G.n.q)-.5)*.4;
  if(sc>=0){news(`Order is taking hold: ${r.nm}`,`Two quarters in, officials say the order is being carried out${a?` by the ${agNm(r.l,a.id)}`:""}.`);pub("order",.3,`Your order is being carried out: ${r.nm}`);return}
@@ -273,6 +288,7 @@ function exCr(){const E=G.ex,q=G.n.q,keep=[];for(const c of E.cr){if(c.due>q){ke
   if(c.k=="leak2"){if(chief(c.l).P){pub("ethics",-3,"You stood by an official who was guilty");news("Official’s ethics violations confirmed",`The ${agNm(c.l,c.ag)} head’s conflicts were confirmed. Critics say the ${chN(c.l).toLowerCase()} ignored warnings.`)}const a=agOf(c.l,c.ag),hid=ethicsSubject(c);if(a&&hid!=null&&headOf(a)?.id===hid)exLeave(c.l,a,"was embarrassed by an ethics scandal");continue}
   if(c.k=="ig"){const a=agOf(c.l,c.ag),hid=ethicsSubject(c),h=hid!=null?who(hid):null,same=!!(a&&hid!=null&&headOf(a)?.id===hid);if(c.bad){news("Inspector general finds misconduct",`The review found ${h?h.nm:"the official under investigation"} had accepted gifts.${same?" They resigned.":" The current department head was not implicated."}`);pub("ethics",1,"Your review caught misconduct");if(same)exLeave(c.l,a,"was found to have violated ethics rules")}else{if(h)remember(h,"help",4,"you ordered a fair review",0);if(same)a.mor=Math.min(100,a.mor+6);news("Inspector general clears official","The review found no wrongdoing.")}continue}
   if(c.k=="rec")exRecReport(c);
+  if(c.k=="pdn")exClemReport(c);
   if(c.k=="fra")exAidReport(c);
   if(c.k=="fired")exFiredReport(c);
   if(c.k=="ordr")exOrdReport(c);
@@ -350,7 +366,7 @@ function exTick(){if(!G.ex)exInit();const E=G.ex,q=G.n.q;exTransition();exExpire
  for(const l of["F","S"])for(const a of E.ag[l]){agStep(l,a);const h=headOf(a);
      if(!h&&!E.nom.some(n=>n.l==l&&n.ag==a.id&&(n.st=="pick"||n.st=="vote"))&&q-(a.lq==null?-99:a.lq)>=2){if(chief(l).P)openNom(l,a);else npcAppoint(l,a)}
   else if(h&&a.mor<25&&rnd()<.3)exLeave(l,a,"has lost its sense of purpose")}
- E.nom=E.nom.filter(n=>n.st=="pick"||n.st=="vote"||q-n.q<8);exFx();
+ E.nom=E.nom.filter(n=>n.st=="pick"||n.st=="vote"||q-n.q<8);exFx();exClemency();
  if(q%4==0){E.aid.y=0;E.aid.sp=0;E.aid.sup=0;}
  for(const l of["F","S"]){const e=E.em[l];if(e&&q>=e.q1&&!e.done){e.done=1;if(chief(l).P)post("exec",{key:"em"+l+q,sub:"emx",l,emQ:e.q0,emEnd:e.q1,t:"Your emergency powers expire",body:`The ${e.k.toLowerCase()} emergency declaration runs out. Orders issued under it end with it unless the legislature agrees to extend it.`,why:"Extending needs the legislature; if the other party runs it, expect a refusal and a public fight.",opts:[{id:"ext",l:"Ask the legislature to extend"},{id:"lapse",l:"Let it lapse"}],dl:1,pri:4});else exEmAct({l},((G.ld[lowerOf(l)]||{}).maj==chief(l).p)?"ext":"lapse",()=>0)}}
  exCr();for(const l of["F","S"])if(!chief(l).P&&rnd()<.07)npcOrder(l);
