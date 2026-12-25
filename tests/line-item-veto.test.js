@@ -37,10 +37,48 @@ test("end to end: the governor's desk signs the bill with the struck items remov
     for(const z of G.bills)z.st="dead";
     const b=mkB("Budget Act",JSON.parse(JSON.stringify(src.p)),{id:members(ch).find(m=>!m.P&&m.id).id,p:"D"},h0(),G.bid++);fileBill(b,ch,false);
     G.home="OH";G.gov=Object.assign(G.gov,{P:0,ideo:x.ideo,p:"R"});b.p=[f,f2,o];b.fin=[f,f2,o];b.ver={};b.ver[ch]=[f,f2,o];b.st="exec";b.pass={};b.pass[ch]=1;b.rc=[];
-    execStep(b);return {st:b.st,fin:(b.fin||[]).map(p=>p.t),ilv:b.ilv||0,ot:o.t,log:(b.hist||[]).map(e=>e.t).join(" ").slice(0,200)}})()`);
+    execStep(b);return {st:b.st,fin:(b.fin||[]).map(p=>p.t),ilv:b.ilv||0,restored:!!b.ilvo,ft:f.t,ft2:f2.t,ot:o.t,log:(b.hist||[]).map(e=>e.t).join(" ").slice(0,200)}})()`);
   assert.equal(r.none, undefined);
-  assert.deepEqual(r.fin, [r.ot], "only the acceptable item remains in the law");
   assert.equal(r.ilv, 2);
   assert.equal(r.st, "law");
+  assert.deepEqual(r.fin, r.restored ? [r.ft, r.ft2, r.ot] : [r.ot], "the struck items are gone unless the legislature voted them back");
   assert.match(r.log, /line-item veto/);
+});
+
+const DESK = (picks, extra = "") => `(()=>{const hit=${FIND};if(!hit)return {none:1};const {f,f2,o,x}=hit,ch=pch(),src=G.bills.find(z=>z.p&&z.p.length&&z.lvl=="S");
+  for(const z of G.bills)z.st="dead";
+  const b=mkB("Budget Act",JSON.parse(JSON.stringify(src.p)),{id:members(ch).find(m=>!m.P&&m.id).id,p:"D"},h0(),G.bid++);fileBill(b,ch,false);
+  G.home="OH";G.off=1;${extra}b.p=[f,f2,o];b.fin=[f,f2,o];b.ver={};b.ver[ch]=[f,f2,o];b.st="exec";b.pass={};b.pass[ch]=1;b.rc=[];
+  const items=ilvItems(b);G.act["x"+b.id]=1;${picks?`G.act["i"+b.id]=${picks};`:""}execStep(b);
+  return {items,st:b.st,fin:(b.fin||[]).map(p=>p.t),ilv:b.ilv||0,restored:!!b.ilvo,ft:f.t,ft2:f2.t,ot:o.t}})()`;
+test("a player governor sees the spending items as strikable and signing with none marked changes nothing", () => {
+  const g = world();
+  const r = J(g, DESK(""));
+  assert.equal(r.none, undefined);
+  assert.deepEqual(r.items, [0, 1], "the two spending items, not the other one");
+  assert.equal(r.st, "law");
+  assert.equal(r.ilv, 0);
+  assert.equal(r.fin.length, 3);
+});
+test("a player governor who marks spending items signs the rest, and the legislature votes on putting them back", () => {
+  const g = world();
+  const r = J(g, DESK("[0,1]"));
+  assert.equal(r.ilv, 2);
+  assert.equal(r.st, "law");
+  assert.equal(r.fin.length, r.restored ? 3 : 1);
+});
+test("a player governor cannot strike the non-spending item, and a state without the veto offers nothing", () => {
+  const g = world();
+  const r = J(g, DESK("[2]"));
+  assert.equal(r.ilv, 0, "index 2 is not a spending item");
+  const none = J(world(), `(()=>{const b={lvl:"S",fin:[{t:"tax"},{t:"sp"}]};G.home="NC";const a=ilvItems(b);G.home="OH";const c=ilvItems(b);return {a,c}})()`);
+  assert.deepEqual(none, { a: [], c: [0, 1] });
+});
+test("a governor who would sign anyway still strikes one item they cannot accept (computer governors use the veto now and then)", () => {
+  const g = world();
+  const r = J(g, `(()=>{const hit=${FIND};if(!hit)return {none:1};const {f,f2,o,x}=hit,src=G.bills.find(z=>z.p&&z.p.length);const b={...src,id:99002,sp:{id:1,p:"D"},lvl:"S"};
+    G.home="OH";const x2={ideo:x.ideo,p:"R",nm:"Gov"};return {signing:!!itemVeto(b,x2,[f,f2,o],true),notSigning:!!itemVeto(b,x2,[f,f2,o],false),single:itemVeto(b,x2,[f],true)}})()`);
+  assert.equal(r.none, undefined);
+  assert.equal(r.signing, true);
+  assert.equal(r.single, null);
 });

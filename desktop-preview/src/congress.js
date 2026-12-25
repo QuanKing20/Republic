@@ -296,13 +296,22 @@ function deskMoment(b,kind,f,x,ovr,rs,cs){const ex=f?"President":"Governor",who=
 // has none (Clinton v. City of New York, 1998). Sources: Ballotpedia, "Line item veto authority"; NPR on the 1998 ruling (read 2026-12-25). Simplification: only fiscal items
 // (FISC provisions) can be struck, and a struck item is not put to an override vote.
 const NOILV=new Set(["IN","NV","NH","NC","RI","VT"]),hasILV=st=>!NOILV.has(st);
-function itemVeto(b,x,P){if(b.lvl=="F"||!hasILV(G.home)||P.length<2)return null;
+function itemVeto(b,x,P,signing){if(b.lvl=="F"||!hasILV(G.home)||P.length<2)return null;
  const struck=P.filter(p=>FISC.includes(p.t)&&vetoes(x,b,bv(b,[p]))),R=P.filter(p=>!struck.includes(p));
- return struck.length&&R.length&&!vetoes(x,b,bv(b,R))?{struck,R}:null}
+ return struck.length&&R.length&&(signing||!vetoes(x,b,bv(b,R)))?{struck,R}:null}
+// Strike the items, sign the rest, then let the legislature vote on putting the struck items back (the same override rule as a whole-bill veto: ovRule of each chamber).
+function ilvApply(b,x,struck,R,P,mine){const cs=chs(false).filter(c=>members(c).length),rs=cs.map(c=>chamberVote(b,c,struck,"override")),ovr=rs.every((r,i)=>overrides(cs[i],r));
+ b.ilv=struck.length;const who1=mine?"you":x.nm,list=struck.map(p=>D(p,h0())).join("; ");
+ if(ovr){b.fin=P;b.ilvo=1;log(b,b.ch,"override",`Governor ${who1} struck ${list}; the legislature overrode the line-item veto (${rs.map((r,i)=>CHN[cs[i]]+", Yeas "+r.y+", Nays "+r.n).join("; ")}; ${ovLab(cs[0])} needed in each chamber), so the items stand.`);news(`Legislature restores items vetoed by ${mine?G.me.nm:x.nm}`,`${struck.length} line-item veto${struck.length==1?"":"es"} overridden in ${b.t}.`)}
+ else{b.fin=R;log(b,b.ch,"veto",`Governor ${who1} signed the bill after a line-item veto: struck ${list}. The override failed (${rs.map((r,i)=>CHN[cs[i]]+", Yeas "+r.y+", Nays "+r.n).join("; ")}; ${ovLab(cs[0])} needed in each chamber).`);news(`${mine?G.me.nm:x.nm} line-item vetoes ${b.t}`,`${struck.length} item${struck.length==1?"":"s"} struck from the bill.`)}
+ return !ovr}
+// the spending items in a bill awaiting the player governor's signature that a line-item veto could strike (indices into the bill's provisions)
+const ilvItems=b=>b.lvl=="F"||!hasILV(G.home)||(b.fin||[]).length<2?[]:b.fin.map((p,i)=>FISC.includes(p.t)?i:-1).filter(i=>i>=0);
 function execStep(b){const f=b.lvl=="F",x=exOf(b),P=b.fin,bb=bv(b,P),mine=G.off==(f?2:1),a=G.act["x"+b.id];let sign;
  if(mine){if(a===undefined&&!b.wait){b.wait=1;log(b,b.ch,"exec",`Awaiting your decision as ${f?"President":"Governor"}.`);return}sign=a!==undefined?a==1:vote(G.me,bb)>0;deskTell(b,sign)}
  else{const prom=G.dl.find(d=>d.st=="open"&&d.k=="sign"&&d.bill==b.id&&d.by=="them");sign=prom?true:!(vetoes(x,b,bb)&&!ovSafe(b));if(prom)closeDeal(prom,true,"signed as the executive promised");
-  if(!sign){const iv=itemVeto(b,x,P);if(iv){sign=true;b.fin=iv.R;b.ilv=iv.struck.length;log(b,b.ch,"veto",`Governor ${x.nm} (${x.p}) signed the bill after a line-item veto: struck ${iv.struck.map(p=>D(p,h0())).join("; ")}.`);news(`${x.nm} line-item vetoes ${b.t}`,`${iv.struck.length} item${iv.struck.length==1?"":"s"} struck from the bill.`)}}}
+  const iv=itemVeto(b,x,P,sign);if(iv){sign=true;ilvApply(b,x,iv.struck,iv.R,P,false)}}
+ if(sign&&mine&&!f){const pick=(G.act["i"+b.id]||[]).filter(i=>ilvItems(b).includes(i)),struck=pick.map(i=>P[i]);if(struck.length&&struck.length<P.length)ilvApply(b,x,struck,P.filter((p,i)=>!pick.includes(i)),P,true)}
  if(sign){const own=b.sp.id==0&&!b.req||b.req;lawOf(b,false);if(mine&&!own)deskMoment(b,"sign",f,x);return}
  log(b,b.ch,"veto",`${f?"President":"Governor"} ${mine?"you":x.nm} (${mine?G.me.p:x.p}) vetoed the bill (ideology gap ${f2(xgap(x,bb))}).`);
  const cs=chs(f).filter(c=>members(c).length),rs=cs.map(c=>chamberVote(b,c,P,"override"));
