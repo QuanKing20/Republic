@@ -145,7 +145,7 @@ function recordH(){const me=G.me,acc=me.acc||[],pm=promises(),eff=Object.keys(me
  <small class="m">Name recognition ${Math.round(pwNid())}%${pwJob()?` · job approval ${appr()}%`:""}</small>${(G.snap||[]).length?`<div class="n"><b>Results of your latest law</b>${policyOutcomeH(G.snap.at(-1),true)}<button class="s" onclick="tab='Laws';render()">Review your laws in practice</button></div>`:""}</div>`}
 function chamberLadder(){const ch=pch();if(!ch||G.off<0||!G.ld[ch])return"";const M=members(ch),p=G.me.p,ld=G.ld[ch],sc=leadSc(M,p),cau=M.filter(m=>m.p==p).sort((a,b)=>sc(b)-sc(a)||a.id-b.id),me=M.find(m=>m.P),rk=cau.indexOf(me)+1,maj=ld.maj==p,lead=who(maj?ld.lead:ld.min);
  return`<h3 class="ch" style="margin:12px 0 4px">Inside the ${CHN[ch]}</h3><p class="m" style="margin:0">${ld.lead==0||ld.min==0?`<b>You lead your caucus.</b> `:`You rank <b>#${rk}</b> of ${cau.length} in your caucus for ${maj?LEADN[ch]:"minority leader"} (now ${esc(lead.nm)}). Rank rises with years served, ambition, being close to your caucus’s center and the goodwill of its members.`}</p>${leadStandH(ch)}${G.cm[ch].filter(c=>c.chair==0||c.rank==0).map(c=>`<div class="n"><small class="up">YOU</small> ${c.chair==0?"Chair":"Ranking member"}, ${esc(c.nm)}</div>`).join("")||"<small class='m'>No committee leadership yet; seniority and goodwill earn it.</small>"}`}
-function leadStandH(ch){const st=typeof mdLeadStanding=="function"?mdLeadStanding(ch):null;if(!st)return"";const w=st.T.slice().sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(1,3).map(t=>`${esc(t[0].toLowerCase())} (${t[1]>0?"+":""}${t[1]})`).join("; ");return`<p class="m" style="margin:4px 0 0"><b>${esc(LEADN[ch])} ${esc(st.L.nm)}:</b> ${st.s>.35?"secure":st.s>0?"under some pressure":"vulnerable to a challenge"}${w?` — ${w}.`:"."}</p>`}
+function leadStandH(ch){const st=typeof mdLeadStanding=="function"?mdLeadStanding(ch):null;if(!st)return"";const w=st.T.slice().sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(1,3).map(t=>`${esc(t[0].toLowerCase())} (${msign(t[1])}${Math.abs(t[1])})`).join("; ");return`<p class="m" style="margin:4px 0 0"><b>${esc(LEADN[ch])} ${esc(st.L.nm)}:</b> ${st.s>.35?"secure":st.s>0?"under some pressure":"vulnerable to a challenge"}${w?` — ${w}.`:"."}</p>`}
 // A player without a chamber has no standing to show; an empty bordered card is not an answer.
 function ladderH(){const x=chamberLadder();return x?`<div class="c">${x}</div>`:""}
 function lastH(){return`${(G.E||[]).map(e=>`<div class="c"><h3>${esc(e[0])}</h3><p class="m">${esc(e[1])}</p></div>`).join("")}
@@ -193,7 +193,7 @@ calendar=function(){const e=[],q=G.n.q;
  for(const d of G.dl)if(d.st=="open"&&d.due)e.push([d.due,`Promise due: ${d.t}`,"deal"]);
  const ey=NEXTY(),out=G.camp&&!G.camp.dead&&!inRace(G.camp);
  if(out){const k=contestOffice(G.camp),ny=enterYr(k)||ey+2;e.push([(ny-2027)*4+3,`Next election you can enter: ${OFC[k]?OFC[k].t:"State legislative seat"}, November ${ny}`,"elect"])}
- else if(!G.camp&&G.run==="none"&&G.off<0&&(G.n.q%4>=1||(calOn()&&!seatUpC(G.home,"SH",ey,calSeatM("seat",ey))))){
+ else if(!G.camp&&G.run==="none"&&G.off<0&&(G.n.q%4>=1||!filingOpen()||(calOn()&&!seatUpC(G.home,"SH",ey,calSeatM("seat",ey))))){
   // The first election the seat is on the ballot and filing is still open: the coming one, else the next cycle (never a date that flips with the quarter).
   const ny=enterYr("seat")||ey+2;
   e.push([(ny-2027)*4+3,ny===ey?`General election, November ${ey}`:`Next election you can enter: State legislative seat, November ${ny}`,"elect"])}

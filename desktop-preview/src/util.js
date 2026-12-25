@@ -6,6 +6,10 @@ const STATE_TAX_POLICY_RANGE=Object.freeze({inc:Object.freeze([0,20]),sal:Object
 const nn=(n,w,pw)=>`${n} ${Math.abs(n)==1?w:(pw||w+"s")}`;
 /* "a" or "an" by sound: vowels, and the numbers spoken with a vowel (8, 11, 18, 80-89, 800-899) */
 const aAn=w=>{w=String(w);const n=/^\d+/.exec(w);if(n){const v=+n[0];return v==8||v==11||v==18||(v>=80&&v<90)||(v>=800&&v<900)?"an":"a"}return/^[aeiou]/i.test(w)?"an":"a"};
+/* party member nouns: [singular with article, plural] */
+const PTYN={D:["a Democrat","Democrats"],R:["a Republican","Republicans"],I:["an independent","independents"]};
+/* sign prefix with a true minus: `${msign(n)}${Math.abs(n)}` */
+const msign=n=>n>0?"+":n<0?"−":"";
 const capFirst=s=>{s=String(s);return s.charAt(0).toUpperCase()+s.slice(1)};
 const esc=s=>String(s).replace(/&(?!(?:amp|lt|gt|quot|#39);)|[<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]),$=i=>document.getElementById(i),cl=(x,a,b)=>Math.max(a,Math.min(b,x)),f1=x=>x.toFixed(1),f2=x=>x.toFixed(2),sg=x=>(x>=0?"+":"−")+Math.abs(x).toFixed(1);
 const cnt=(n,w,m)=>`${n} ${n==1?w:m||w+"s"}`;

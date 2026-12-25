@@ -15,6 +15,19 @@ const CAL_LOW4={AL:"m",MD:"m",LA:"o3",MS:"o3",ND:"s"},               // lower ho
  CAL_GOV2=["NH","VT"],                                                 // two-year governors
  CAL_ODD=["KY","LA","MS","NJ","VA"];                                   // states that hold some state elections in odd-numbered years
 const calOn=()=>!!(G&&G.cal);
+// Candidate filing and primary calendar (docs/research/filing-calendar.md). Source: FEC, "2026 Congressional Primary Dates and Candidate Filing Deadlines for Ballot Access" (data as of 18 May 2026;
+// raw table in docs/research/data/). Each state: filing deadline for the primary, primary date; "*" means the deadline falls in the year before the election. The 2026 pattern is applied to every cycle and
+// every office (state offices can differ: a listed simplification). Elections in odd-numbered years (state offices only: KY, LA, MS, NJ, VA) keep the plain calendar: filing closes with the first quarter and the primary falls in the second. Alabama, Louisiana and Virginia use one date of a split or office-specific schedule (see the note). New games only (G.cal): older saves keep March and June.
+const FILEC=Object.fromEntries("AL:1/23,5/19 AK:6/1,8/18 AZ:3/23,7/21 AR:11/11*,3/3 CA:3/6,6/2 CO:3/18,6/30 CT:6/9,8/11 DE:7/14,9/15 FL:4/24,8/18 GA:3/6,5/19 HI:6/2,8/8 ID:2/27,5/19 IL:11/3*,3/17 IN:2/6,5/5 IA:3/13,6/2 KS:6/1,8/4 KY:1/9,5/19 LA:1/14,5/16 ME:3/16,6/9 MD:2/24,6/23 MA:6/2,9/1 MI:4/21,8/4 MN:6/2,8/11 MS:12/26*,3/10 MO:3/31,8/4 MT:3/4,6/2 NE:2/17,5/12 NV:3/13,6/9 NH:6/12,9/8 NJ:3/23,6/2 NM:2/3,6/2 NY:4/6,6/23 NC:12/19*,3/3 ND:4/6,6/9 OH:2/4,5/5 OK:4/3,6/16 OR:3/3,5/19 PA:3/10,5/19 RI:6/24,9/9 SC:3/30,6/9 SD:3/31,6/2 TN:3/10,8/6 TX:12/8*,3/3 UT:3/13,6/23 VT:5/28,8/11 VA:5/26,8/4 WA:5/8,8/4 WV:1/31,5/12 WI:6/1,8/11 WY:5/29,8/18".split(" ").map(x=>{const[a,b]=x.split(":");return[a,b.split(",")]}));
+const MONN=["January","February","March","April","May","June","July","August","September","October","November","December"],qOfM=m=>m<=3?0:m<=6?1:2;
+function filRaw(st){const e=FILEC[st];if(!e)return null;const pr=e[0].endsWith("*"),f=e[0].replace("*","").split("/").map(Number),p=e[1].split("/").map(Number);return{fm:f[0],fd:f[1],prior:pr,pm:p[0],pd:p[1]}}
+// The primary is decided when the game enters its quarter (0 = first quarter of the election year). March primaries fall in the first quarter, July to September in the third.
+function priQ(st,yr){if(!calOn()||yr%2!==0&&yr!=null)return 1;const r=filRaw(st);return r?qOfM(r.pm):1}
+// The last quarter, relative to the election year (-1 = the fourth quarter of the year before), in which a candidate can still file. The game works in quarters, so a deadline that falls in the primary's own quarter closes with the quarter before it.
+function filQ(st,yr){if(!calOn()||yr!=null&&yr%2!==0)return 0;const r=filRaw(st);if(!r)return 0;return Math.min(r.prior?-1:qOfM(r.fm),priQ(st,yr)-1)}
+function filTxt(st,yr){const r=filRaw(st);if(!calOn()||!r||yr%2!==0)return"the end of March "+yr;const q=filQ(st,yr);if(q===(r.prior?-1:qOfM(r.fm)))return MONN[r.fm-1]+" "+r.fd+", "+(yr-(r.prior?1:0));return"the end of "+["March","June","September"][q]+" "+yr}
+function priTxt(st,yr){const r=filRaw(st);return calOn()&&r&&yr%2===0?MONN[r.pm-1]+" "+r.pd+", "+yr:"Q2 "+yr}
+
 // G.cal 1 was written by games created before the South Carolina and South Dakota correction; changing their schedule mid-career would move an election a player already planned around, so they keep it.
 const calLegacy=()=>!!(G&&G.cal===1);
 function calOf(st){const lo=CAL_LOW4[st]?[4,CAL_LOW4[st]]:CAL_LOWODD.includes(st)?[2,"o"]:[2,"e"],up=calLegacy()&&CAL_LEG[st]?CAL_LEG[st]:CAL_UP2.includes(st)?[2,"e"]:CAL_UPALL[st]?[4,CAL_UPALL[st]]:[4,"s"],gv=CAL_GOV2.includes(st)?[2,"e"]:[4,CAL_GODD[st]||(CAL_GP.includes(st)?"p":"m")];return{lo,up,gv,odd:CAL_ODD.includes(st)}}

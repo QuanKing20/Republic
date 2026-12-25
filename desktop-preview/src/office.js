@@ -341,8 +341,8 @@ const visibleOpenItem=i=>i.st=="open"&&!(G.off<0&&OFFK.includes(i.k));
 // What the player should see first: a decision that closes this quarter and costs something to miss (a signature, a vote, a Senate appointment) comes before a request, a story or a constituent letter.
 // Pure; no random numbers. The same ranks order the Office decision queue (deskview.js dkQueue).
 const DKRANK={exec:70,vote:65,floor:65,hear:55,obj:55,chair:50,camp:45,ask:40,run:40,sto:35,grp:30,ecn:30,carry:30,fail:25,con:10},
- deskRank=it=>(it.sub=="senapp"?78:(DKRANK[it.k]??20))+5*(it.pri||0)+((it.due-G.n.q)<=1?25:0),
- inboxOrder=(a,b)=>deskRank(b)-deskRank(a)||(b.fu||0)-(a.fu||0)||a.due-b.due;
+ deskRank=it=>(it.sub=="senapp"?78:(DKRANK[it.k]??20))+5*(it.pri||0)+((it.due-G.n.q)<=1?25:0)+(it.fu?30:0),
+ inboxOrder=(a,b)=>deskRank(b)-deskRank(a)||a.due-b.due;
 // A whip story about a bill nobody can vote on yet is noise: once the chair has declined a hearing, or the bill has left the floor stages, there is nothing left to whip.
 const whipDead=i=>{if(!(i.k=="sto"&&/^wh/.test(i.key||"")))return false;const b=G.bills.find(x=>x.id==i.bill);return!b||!["committee","calendar"].includes(b.st)||(b.st=="committee"&&!b.hn&&!!b.hs)};
 const officeInboxItem=i=>visibleOpenItem(i)&&i.k!="sx"&&!whipDead(i)&&!(i.k=="vote"&&!pch())&&!(i.ch&&i.ch!==pch()&&i.k!=="carry")&&!(i.k=="run"&&G.off>=0)&&!(i.off!=null&&i.off!==G.off);
@@ -350,6 +350,10 @@ const openI=()=>G.inbox.filter(visibleOpenItem).sort(inboxOrder);
 function expiredInvitation(it,m){
  return it.k==="ask"&&["mentee","stump","endorse"].includes(it.sub)&&(!m||m.P||m.out?.how==="died");
 }
+// The price of a response in schedule slots, printed on the button. "Meet the chair" is free once the chair already trusts you (talk() charges below 30).
+function optL(it,o){const l=String(o.l);if(/slot\)/i.test(l))return l;
+ if(o.id==="talk"&&it.k!=="exec"&&it.mid&&it.bill){const m=who(it.mid);if(m&&!m.P&&m.rel<30&&(G.met||{})[m.id]!==G.n.q)return l+" (1 slot)"}
+ return l}
 function slotInvitation(it){
  return it.k==="ask"&&["mentee","stump","summit","deleg"].includes(it.sub);
 }
@@ -790,6 +794,11 @@ function objTick(){if(G.n.q%4)return;for(const c of CHALL)for(const m of members
   else if(m.obj.k=="higher"&&m.yrs>=12){m.obj={k:"safe",t:"has made peace with staying where they are"}}
   else if(m.obj.k=="safe"&&m.amb>.6&&m.yrs>=6&&hn(m.id,G.n.q)<.2)m.obj={k:"chair",com:CAT2COM[m.cat]||"fin",t:`has started angling to chair the ${cmName(CAT2COM[m.cat]||"fin")} Committee`}}}
 const OFFB={0:8,3:10,4:18,5:28,1:40,2:60},SAL=5,STAFFMAX=4;
+// What the office pays its holder (docs/research/office-pay.md). Members of Congress: $174,000 (House Clerk, 21 January 2026); President: $400,000 plus a $50,000 expense allowance (3 U.S.C. 102);
+// governors: each state's salary (Wikipedia, "Governor (United States)", table "Gubernatorial salaries as of 2023"). State legislators' pay runs from a few hundred dollars to six figures and was not sourced, so no figure is shown for them (to verify).
+const GOVPAY=Object.fromEntries("AL:131800 AK:145000 AZ:95000 AR:158739 CA:224020 CO:90000 CT:226711 DE:171000 FL:141400 GA:180000 HI:184860 ID:151400 IL:205700 IN:134051 IA:130000 KS:110707 KY:164355 LA:125185 ME:70000 MD:184000 MA:222185 MI:159300 MN:127629 MS:122160 MO:140596 MT:118397 NE:105000 NV:170062 NH:146172 NJ:175000 NM:110000 NY:250000 NC:165750 ND:143646 OH:171059 OK:147000 OR:98600 PA:229642 RI:163295 SC:106078 SD:139100 TN:204336 TX:153750 UT:182900 VT:201136 VA:175000 WA:198257 WV:150000 WI:165568 WY:140000".split(" ").map(x=>{const[a,b]=x.split(":");return[a,+b]}));
+function offPay(o,st){if(o===4||o===5)return{amt:174000,who:"Members of Congress"};if(o===2)return{amt:400000,who:"the President",extra:"plus a $50,000 expense allowance"};if(o===1&&GOVPAY[st||G.home])return{amt:GOVPAY[st||G.home],who:"the governor of "+(typeof sn=="function"?sn(st||G.home):st||G.home)};return null}
+const payTxt=o=>{const p=offPay(o);return p?`Pay of the office: $${p.amt.toLocaleString("en-US")} a year (${p.who}${p.extra?", "+p.extra:""}).`:""}
 // A governor or President inherits a standing office (the White House Office is roughly 400 people; a governor's office is a standing staff too), so a newly sworn executive starts with part of the staff already on the payroll. Legislators build their offices themselves.
 const OFFSTF={1:2,2:3};
 // What the top-bar figures are called. For a governor or President the money is the pot they direct themselves and the staff are their closest aides; the standing office of the White House or a governor's mansion is far larger and runs on its own budget.
@@ -879,7 +888,7 @@ function vetoNote(b,ch){if(G.off<0||b.sp.id!=0||b.req)return null;const f=b.lvl=
  const P=b.ver[ch]||b.p,bb=bv(b,P);if(!vetoes(x,b,bb))return null;const gap=xgap(x,bb),ex=f?"President":"Governor";
  return post("vetow",{key:"vw"+b.id,bill:b.id,t:`${ex} ${x.nm} is likely to veto “${b.t}”`,
   body:`${x.nm} (${x.p}) would not sign “${b.t}” as it stands: it sits ${f2(gap)} ${bb.iz<0?"to the left":"to the right"} of where the ${ex.toLowerCase()} is willing to go. A veto can be overridden only by ${ovLab(chs(f)[0])} in each chamber. ${ovHint(b,b.org,ex)}`,
-  why:"A signature is paid for in policy before the final vote. Asking costs one schedule slot and names an amendment that would earn it, or says that none would.",dl:3,opts:[{id:"signask",l:"Ask what it would take"},{id:"ok",l:"Noted"}]})}
+  why:"A signature is paid for in policy before the final vote. Asking costs one schedule slot and names an amendment that would earn it, or says that none would.",dl:3,opts:[{id:"signask",l:"Ask what it would take (1 slot)"},{id:"ok",l:"Noted"}]})}
 function signAsk(bid){const b=myBill(bid);if(!b||b.req)return;
  const f=b.lvl=="F",x=f?G.prs:G.gov;if(!x){msg="There is no executive to ask.";return render()}
  if(G.off==(f?2:1)){msg="It is your own signature to give or refuse.";return render()}

@@ -5142,6 +5142,26 @@
    "reviewBy": "2028-06-01"
   },
   {
+   "id": "carryover.DE",
+   "what": "DE: all bills carry over from the first to the second year of the General Assembly and die at its end",
+   "check": "CARRY.has('DE')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.legis.delaware.gov/resources/faq",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-06-01"
+  },
+  {
+   "id": "carryover.PA",
+   "what": "PA: the second year is a continuation of the first; bills die at the end of the two-year session (secondary sources; PA's own rules were not reachable)",
+   "check": "CARRY.has('PA')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.cga.ct.gov/PS97/rpt/olr/htm/97-R-0818.htm",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-06-01"
+  },
+  {
    "id": "carryover.CA",
    "what": "CA: bills carry over between years of the legislative biennium",
    "check": "CARRY.has('CA')?1:0",
@@ -10140,6 +10160,1726 @@
    "source": "https://en.wikipedia.org/wiki/2024_United_States_presidential_election_in_Nebraska",
    "asOf": "2024-11-05",
    "reviewBy": "2028-06-01"
+  },
+  {
+   "id": "primary.NE.legislature",
+   "what": "Nebraska Legislature uses one nonpartisan primary, top two advance",
+   "check": "psys({st:\"NE\",k:\"seat\",ch:\"SH\"})==\"t2\"?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://ballotpedia.org/Primary_elections_in_Nebraska",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "primary.LA.congress-UNCONFIRMED",
+   "what": "Louisiana U.S. Congress primaries are modelled as ordinary party primaries (closed for U.S. Senate under Act 1 of 2024). Act 7 of 2026 (HB 842, signed 14 May 2026, reported by Louisiana TV news and a federal court filing) cancelled the 2026 U.S. House party primaries for an open primary on 3 Nov and runoff on 12 Dec 2026 after Louisiana v. Callais; whether this lasts beyond 2026 was not shown and the act text was not read",
+   "check": "psys({st:\"LA\",k:\"ush\",ch:\"USH\"})?1:0",
+   "value": 0,
+   "tol": 0,
+   "source": "https://www.fox8live.com/2026/05/14/date-set-louisianas-2026-us-house-races/",
+   "asOf": "2026-05-14",
+   "reviewBy": "2027-02-01"
+  },
+  {
+   "id": "primary.AK.rcv-UNCONFIRMED",
+   "what": "Alaska keeps top-four primaries and ranked-choice November counting after the 2026 repeal vote (election night: failing at 51-52% No); certified result not read",
+   "check": "rcvOn({st:\"AK\",k:\"gov\"},\"AK\")?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://alaskapublic.org/news/politics/elections/2026-11-03/early-results-show-alaskans-rejecting-ranked-choice-voting-repeal",
+   "asOf": "2026-11-03",
+   "reviewBy": "2027-02-01"
+  },
+  {
+   "id": "filing.AL.deadline",
+   "what": "AL filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"AL\").fm*100+filRaw(\"AL\").fd",
+   "value": 123,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.AL.primary",
+   "what": "AL 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"AL\").pm*100+filRaw(\"AL\").pd",
+   "value": 519,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.AK.deadline",
+   "what": "AK filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"AK\").fm*100+filRaw(\"AK\").fd",
+   "value": 601,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.AK.primary",
+   "what": "AK 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"AK\").pm*100+filRaw(\"AK\").pd",
+   "value": 818,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.AZ.deadline",
+   "what": "AZ filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"AZ\").fm*100+filRaw(\"AZ\").fd",
+   "value": 323,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.AZ.primary",
+   "what": "AZ 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"AZ\").pm*100+filRaw(\"AZ\").pd",
+   "value": 721,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.AR.deadline",
+   "what": "AR filing deadline for the 2026 congressional primary (month*100+day, in the year before the election)",
+   "check": "filRaw(\"AR\").fm*100+filRaw(\"AR\").fd",
+   "value": 1111,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.AR.primary",
+   "what": "AR 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"AR\").pm*100+filRaw(\"AR\").pd",
+   "value": 303,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.CA.deadline",
+   "what": "CA filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"CA\").fm*100+filRaw(\"CA\").fd",
+   "value": 306,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.CA.primary",
+   "what": "CA 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"CA\").pm*100+filRaw(\"CA\").pd",
+   "value": 602,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.CO.deadline",
+   "what": "CO filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"CO\").fm*100+filRaw(\"CO\").fd",
+   "value": 318,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.CO.primary",
+   "what": "CO 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"CO\").pm*100+filRaw(\"CO\").pd",
+   "value": 630,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.CT.deadline",
+   "what": "CT filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"CT\").fm*100+filRaw(\"CT\").fd",
+   "value": 609,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.CT.primary",
+   "what": "CT 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"CT\").pm*100+filRaw(\"CT\").pd",
+   "value": 811,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.DE.deadline",
+   "what": "DE filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"DE\").fm*100+filRaw(\"DE\").fd",
+   "value": 714,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.DE.primary",
+   "what": "DE 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"DE\").pm*100+filRaw(\"DE\").pd",
+   "value": 915,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.FL.deadline",
+   "what": "FL filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"FL\").fm*100+filRaw(\"FL\").fd",
+   "value": 424,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.FL.primary",
+   "what": "FL 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"FL\").pm*100+filRaw(\"FL\").pd",
+   "value": 818,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.GA.deadline",
+   "what": "GA filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"GA\").fm*100+filRaw(\"GA\").fd",
+   "value": 306,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.GA.primary",
+   "what": "GA 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"GA\").pm*100+filRaw(\"GA\").pd",
+   "value": 519,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.HI.deadline",
+   "what": "HI filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"HI\").fm*100+filRaw(\"HI\").fd",
+   "value": 602,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.HI.primary",
+   "what": "HI 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"HI\").pm*100+filRaw(\"HI\").pd",
+   "value": 808,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.ID.deadline",
+   "what": "ID filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"ID\").fm*100+filRaw(\"ID\").fd",
+   "value": 227,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.ID.primary",
+   "what": "ID 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"ID\").pm*100+filRaw(\"ID\").pd",
+   "value": 519,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.IL.deadline",
+   "what": "IL filing deadline for the 2026 congressional primary (month*100+day, in the year before the election)",
+   "check": "filRaw(\"IL\").fm*100+filRaw(\"IL\").fd",
+   "value": 1103,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.IL.primary",
+   "what": "IL 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"IL\").pm*100+filRaw(\"IL\").pd",
+   "value": 317,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.IN.deadline",
+   "what": "IN filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"IN\").fm*100+filRaw(\"IN\").fd",
+   "value": 206,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.IN.primary",
+   "what": "IN 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"IN\").pm*100+filRaw(\"IN\").pd",
+   "value": 505,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.IA.deadline",
+   "what": "IA filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"IA\").fm*100+filRaw(\"IA\").fd",
+   "value": 313,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.IA.primary",
+   "what": "IA 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"IA\").pm*100+filRaw(\"IA\").pd",
+   "value": 602,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.KS.deadline",
+   "what": "KS filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"KS\").fm*100+filRaw(\"KS\").fd",
+   "value": 601,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.KS.primary",
+   "what": "KS 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"KS\").pm*100+filRaw(\"KS\").pd",
+   "value": 804,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.KY.deadline",
+   "what": "KY filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"KY\").fm*100+filRaw(\"KY\").fd",
+   "value": 109,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.KY.primary",
+   "what": "KY 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"KY\").pm*100+filRaw(\"KY\").pd",
+   "value": 519,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.LA.deadline",
+   "what": "LA filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"LA\").fm*100+filRaw(\"LA\").fd",
+   "value": 114,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.LA.primary",
+   "what": "LA 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"LA\").pm*100+filRaw(\"LA\").pd",
+   "value": 516,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.ME.deadline",
+   "what": "ME filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"ME\").fm*100+filRaw(\"ME\").fd",
+   "value": 316,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.ME.primary",
+   "what": "ME 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"ME\").pm*100+filRaw(\"ME\").pd",
+   "value": 609,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MD.deadline",
+   "what": "MD filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"MD\").fm*100+filRaw(\"MD\").fd",
+   "value": 224,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MD.primary",
+   "what": "MD 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"MD\").pm*100+filRaw(\"MD\").pd",
+   "value": 623,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MA.deadline",
+   "what": "MA filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"MA\").fm*100+filRaw(\"MA\").fd",
+   "value": 602,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MA.primary",
+   "what": "MA 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"MA\").pm*100+filRaw(\"MA\").pd",
+   "value": 901,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MI.deadline",
+   "what": "MI filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"MI\").fm*100+filRaw(\"MI\").fd",
+   "value": 421,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MI.primary",
+   "what": "MI 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"MI\").pm*100+filRaw(\"MI\").pd",
+   "value": 804,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MN.deadline",
+   "what": "MN filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"MN\").fm*100+filRaw(\"MN\").fd",
+   "value": 602,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MN.primary",
+   "what": "MN 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"MN\").pm*100+filRaw(\"MN\").pd",
+   "value": 811,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MS.deadline",
+   "what": "MS filing deadline for the 2026 congressional primary (month*100+day, in the year before the election)",
+   "check": "filRaw(\"MS\").fm*100+filRaw(\"MS\").fd",
+   "value": 1226,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MS.primary",
+   "what": "MS 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"MS\").pm*100+filRaw(\"MS\").pd",
+   "value": 310,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MO.deadline",
+   "what": "MO filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"MO\").fm*100+filRaw(\"MO\").fd",
+   "value": 331,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MO.primary",
+   "what": "MO 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"MO\").pm*100+filRaw(\"MO\").pd",
+   "value": 804,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MT.deadline",
+   "what": "MT filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"MT\").fm*100+filRaw(\"MT\").fd",
+   "value": 304,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MT.primary",
+   "what": "MT 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"MT\").pm*100+filRaw(\"MT\").pd",
+   "value": 602,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NE.deadline",
+   "what": "NE filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"NE\").fm*100+filRaw(\"NE\").fd",
+   "value": 217,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NE.primary",
+   "what": "NE 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"NE\").pm*100+filRaw(\"NE\").pd",
+   "value": 512,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NV.deadline",
+   "what": "NV filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"NV\").fm*100+filRaw(\"NV\").fd",
+   "value": 313,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NV.primary",
+   "what": "NV 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"NV\").pm*100+filRaw(\"NV\").pd",
+   "value": 609,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NH.deadline",
+   "what": "NH filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"NH\").fm*100+filRaw(\"NH\").fd",
+   "value": 612,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NH.primary",
+   "what": "NH 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"NH\").pm*100+filRaw(\"NH\").pd",
+   "value": 908,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NJ.deadline",
+   "what": "NJ filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"NJ\").fm*100+filRaw(\"NJ\").fd",
+   "value": 323,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NJ.primary",
+   "what": "NJ 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"NJ\").pm*100+filRaw(\"NJ\").pd",
+   "value": 602,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NM.deadline",
+   "what": "NM filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"NM\").fm*100+filRaw(\"NM\").fd",
+   "value": 203,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NM.primary",
+   "what": "NM 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"NM\").pm*100+filRaw(\"NM\").pd",
+   "value": 602,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NY.deadline",
+   "what": "NY filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"NY\").fm*100+filRaw(\"NY\").fd",
+   "value": 406,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NY.primary",
+   "what": "NY 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"NY\").pm*100+filRaw(\"NY\").pd",
+   "value": 623,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NC.deadline",
+   "what": "NC filing deadline for the 2026 congressional primary (month*100+day, in the year before the election)",
+   "check": "filRaw(\"NC\").fm*100+filRaw(\"NC\").fd",
+   "value": 1219,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NC.primary",
+   "what": "NC 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"NC\").pm*100+filRaw(\"NC\").pd",
+   "value": 303,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.ND.deadline",
+   "what": "ND filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"ND\").fm*100+filRaw(\"ND\").fd",
+   "value": 406,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.ND.primary",
+   "what": "ND 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"ND\").pm*100+filRaw(\"ND\").pd",
+   "value": 609,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.OH.deadline",
+   "what": "OH filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"OH\").fm*100+filRaw(\"OH\").fd",
+   "value": 204,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.OH.primary",
+   "what": "OH 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"OH\").pm*100+filRaw(\"OH\").pd",
+   "value": 505,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.OK.deadline",
+   "what": "OK filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"OK\").fm*100+filRaw(\"OK\").fd",
+   "value": 403,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.OK.primary",
+   "what": "OK 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"OK\").pm*100+filRaw(\"OK\").pd",
+   "value": 616,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.OR.deadline",
+   "what": "OR filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"OR\").fm*100+filRaw(\"OR\").fd",
+   "value": 303,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.OR.primary",
+   "what": "OR 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"OR\").pm*100+filRaw(\"OR\").pd",
+   "value": 519,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.PA.deadline",
+   "what": "PA filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"PA\").fm*100+filRaw(\"PA\").fd",
+   "value": 310,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.PA.primary",
+   "what": "PA 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"PA\").pm*100+filRaw(\"PA\").pd",
+   "value": 519,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.RI.deadline",
+   "what": "RI filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"RI\").fm*100+filRaw(\"RI\").fd",
+   "value": 624,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.RI.primary",
+   "what": "RI 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"RI\").pm*100+filRaw(\"RI\").pd",
+   "value": 909,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.SC.deadline",
+   "what": "SC filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"SC\").fm*100+filRaw(\"SC\").fd",
+   "value": 330,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.SC.primary",
+   "what": "SC 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"SC\").pm*100+filRaw(\"SC\").pd",
+   "value": 609,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.SD.deadline",
+   "what": "SD filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"SD\").fm*100+filRaw(\"SD\").fd",
+   "value": 331,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.SD.primary",
+   "what": "SD 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"SD\").pm*100+filRaw(\"SD\").pd",
+   "value": 602,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.TN.deadline",
+   "what": "TN filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"TN\").fm*100+filRaw(\"TN\").fd",
+   "value": 310,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.TN.primary",
+   "what": "TN 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"TN\").pm*100+filRaw(\"TN\").pd",
+   "value": 806,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.TX.deadline",
+   "what": "TX filing deadline for the 2026 congressional primary (month*100+day, in the year before the election)",
+   "check": "filRaw(\"TX\").fm*100+filRaw(\"TX\").fd",
+   "value": 1208,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.TX.primary",
+   "what": "TX 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"TX\").pm*100+filRaw(\"TX\").pd",
+   "value": 303,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.UT.deadline",
+   "what": "UT filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"UT\").fm*100+filRaw(\"UT\").fd",
+   "value": 313,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.UT.primary",
+   "what": "UT 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"UT\").pm*100+filRaw(\"UT\").pd",
+   "value": 623,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.VT.deadline",
+   "what": "VT filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"VT\").fm*100+filRaw(\"VT\").fd",
+   "value": 528,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.VT.primary",
+   "what": "VT 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"VT\").pm*100+filRaw(\"VT\").pd",
+   "value": 811,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.VA.deadline",
+   "what": "VA filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"VA\").fm*100+filRaw(\"VA\").fd",
+   "value": 526,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.VA.primary",
+   "what": "VA 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"VA\").pm*100+filRaw(\"VA\").pd",
+   "value": 804,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.WA.deadline",
+   "what": "WA filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"WA\").fm*100+filRaw(\"WA\").fd",
+   "value": 508,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.WA.primary",
+   "what": "WA 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"WA\").pm*100+filRaw(\"WA\").pd",
+   "value": 804,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.WV.deadline",
+   "what": "WV filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"WV\").fm*100+filRaw(\"WV\").fd",
+   "value": 131,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.WV.primary",
+   "what": "WV 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"WV\").pm*100+filRaw(\"WV\").pd",
+   "value": 512,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.WI.deadline",
+   "what": "WI filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"WI\").fm*100+filRaw(\"WI\").fd",
+   "value": 601,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.WI.primary",
+   "what": "WI 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"WI\").pm*100+filRaw(\"WI\").pd",
+   "value": 811,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.WY.deadline",
+   "what": "WY filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"WY\").fm*100+filRaw(\"WY\").fd",
+   "value": 529,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.WY.primary",
+   "what": "WY 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"WY\").pm*100+filRaw(\"WY\").pd",
+   "value": 818,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.AL",
+   "what": "AL governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"AL\"]",
+   "value": 131800,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.AK",
+   "what": "AK governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"AK\"]",
+   "value": 145000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.AZ",
+   "what": "AZ governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"AZ\"]",
+   "value": 95000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.AR",
+   "what": "AR governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"AR\"]",
+   "value": 158739,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.CA",
+   "what": "CA governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"CA\"]",
+   "value": 224020,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.CO",
+   "what": "CO governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"CO\"]",
+   "value": 90000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.CT",
+   "what": "CT governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"CT\"]",
+   "value": 226711,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.DE",
+   "what": "DE governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"DE\"]",
+   "value": 171000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.FL",
+   "what": "FL governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"FL\"]",
+   "value": 141400,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.GA",
+   "what": "GA governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"GA\"]",
+   "value": 180000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.HI",
+   "what": "HI governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"HI\"]",
+   "value": 184860,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.ID",
+   "what": "ID governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"ID\"]",
+   "value": 151400,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.IL",
+   "what": "IL governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"IL\"]",
+   "value": 205700,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.IN",
+   "what": "IN governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"IN\"]",
+   "value": 134051,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.IA",
+   "what": "IA governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"IA\"]",
+   "value": 130000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.KS",
+   "what": "KS governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"KS\"]",
+   "value": 110707,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.KY",
+   "what": "KY governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"KY\"]",
+   "value": 164355,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.LA",
+   "what": "LA governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"LA\"]",
+   "value": 125185,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.ME",
+   "what": "ME governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"ME\"]",
+   "value": 70000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.MD",
+   "what": "MD governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"MD\"]",
+   "value": 184000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.MA",
+   "what": "MA governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"MA\"]",
+   "value": 222185,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.MI",
+   "what": "MI governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"MI\"]",
+   "value": 159300,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.MN",
+   "what": "MN governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"MN\"]",
+   "value": 127629,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.MS",
+   "what": "MS governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"MS\"]",
+   "value": 122160,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.MO",
+   "what": "MO governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"MO\"]",
+   "value": 140596,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.MT",
+   "what": "MT governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"MT\"]",
+   "value": 118397,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.NE",
+   "what": "NE governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"NE\"]",
+   "value": 105000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.NV",
+   "what": "NV governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"NV\"]",
+   "value": 170062,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.NH",
+   "what": "NH governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"NH\"]",
+   "value": 146172,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.NJ",
+   "what": "NJ governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"NJ\"]",
+   "value": 175000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.NM",
+   "what": "NM governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"NM\"]",
+   "value": 110000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.NY",
+   "what": "NY governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"NY\"]",
+   "value": 250000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.NC",
+   "what": "NC governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"NC\"]",
+   "value": 165750,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.ND",
+   "what": "ND governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"ND\"]",
+   "value": 143646,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.OH",
+   "what": "OH governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"OH\"]",
+   "value": 171059,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.OK",
+   "what": "OK governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"OK\"]",
+   "value": 147000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.OR",
+   "what": "OR governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"OR\"]",
+   "value": 98600,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.PA",
+   "what": "PA governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"PA\"]",
+   "value": 229642,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.RI",
+   "what": "RI governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"RI\"]",
+   "value": 163295,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.SC",
+   "what": "SC governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"SC\"]",
+   "value": 106078,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.SD",
+   "what": "SD governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"SD\"]",
+   "value": 139100,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.TN",
+   "what": "TN governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"TN\"]",
+   "value": 204336,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.TX",
+   "what": "TX governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"TX\"]",
+   "value": 153750,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.UT",
+   "what": "UT governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"UT\"]",
+   "value": 182900,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.VT",
+   "what": "VT governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"VT\"]",
+   "value": 201136,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.VA",
+   "what": "VA governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"VA\"]",
+   "value": 175000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.WA",
+   "what": "WA governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"WA\"]",
+   "value": 198257,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.WV",
+   "what": "WV governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"WV\"]",
+   "value": 150000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.WI",
+   "what": "WI governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"WI\"]",
+   "value": 165568,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.WY",
+   "what": "WY governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"WY\"]",
+   "value": 140000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.congress",
+   "what": "Annual base salary of a member of Congress, dollars",
+   "check": "offPay(4).amt",
+   "value": 174000,
+   "tol": 0,
+   "source": "https://clerk.house.gov/documents/Salary.pdf",
+   "asOf": "2026-01-21",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.president",
+   "what": "Annual salary of the President, dollars (3 U.S.C. 102; plus a $50,000 expense allowance)",
+   "check": "offPay(2).amt",
+   "value": 400000,
+   "tol": 0,
+   "source": "https://law.justia.com/codes/us/2019/title-3/chapter-2/sec-102/",
+   "asOf": "2026-03-30",
+   "reviewBy": "2028-12-01"
+  },
+  {
+   "id": "money.leg.WY.house",
+   "what": "Average Wyoming House candidate spending 2022, thousands of dollars ($12,791); the model is calibrated near it, FollowTheMoney medians for other states still to verify",
+   "check": "Math.round(mfac('seat','WY')*MNYG.seat*10)/10",
+   "value": 12.8,
+   "tol": 4,
+   "source": "https://www.aol.com/pay-play-wyoming-statehouse-campaigns-171253051.html",
+   "asOf": "2022-11-08",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "money.gov.FL.interim-UNCONFIRMED",
+   "what": "Florida governor race 2022: $106.8 million raised by all candidates through 31 March 2022, an interim Ballotpedia total, not final; the model's average winner is lower. Final governors' totals (FollowTheMoney or state filings) still to verify",
+   "check": "Math.round(mfac('gov','FL')*MNYG.gov*G.S.FL.pop/100)/10",
+   "value": 106.8,
+   "tol": 0,
+   "source": "https://news.ballotpedia.org/2022/06/23/24-4-million-raised-in-the-race-for-arizona-governor/",
+   "asOf": "2022-03-31",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "apportion2030.TX",
+   "what": "TX House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.TX",
+   "value": 4,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.FL",
+   "what": "FL House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.FL",
+   "value": 2,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.AZ",
+   "what": "AZ House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.AZ",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.GA",
+   "what": "GA House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.GA",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.ID",
+   "what": "ID House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.ID",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.NC",
+   "what": "NC House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.NC",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.UT",
+   "what": "UT House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.UT",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.CA",
+   "what": "CA House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.CA",
+   "value": -4,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.NY",
+   "what": "NY House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.NY",
+   "value": -1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.IL",
+   "what": "IL House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.IL",
+   "value": -1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.MN",
+   "what": "MN House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.MN",
+   "value": -1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.PA",
+   "what": "PA House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.PA",
+   "value": -1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.WI",
+   "what": "WI House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.WI",
+   "value": -1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.OR",
+   "what": "OR House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.OR",
+   "value": -1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.RI",
+   "what": "RI House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.RI",
+   "value": -1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
   }
  ],
  "simplifications": [
@@ -10204,11 +11944,6 @@
    "reason": "Real procedures differ (e.g. Nebraska's single chamber; some states try the case before the supreme court or require different thresholds). Nebraska: the one chamber both impeaches and tries, at two thirds. Per-state rules to verify."
   },
   {
-   "id": "carryover.DE-PA",
-   "what": "Delaware and Pennsylvania are treated as bill carry-over states",
-   "reason": "The Book of the States 2023 table marks them as not carrying over (Pennsylvania's row is flagged as carried forward from an earlier survey), but both run two-year General Assemblies and a 2025 FiscalNote list names them as carry-over; kept as carry-over until read from the state rules."
-  },
-  {
    "id": "override.AK-3-4",
    "what": "Alaska and Arizona override thresholds use two thirds of members elected only",
    "reason": "Alaska needs three quarters for budget bills and Arizona for certain bills (Wikipedia, Veto power in the United States); the game has one threshold per state."
@@ -10237,8 +11972,35 @@
    "id": "energy.hawaii-oil",
    "what": "Hawaii's generation is about 84% oil; the game has no oil plants, so Hawaii's oil share sits in the gas slot (gas 0.84, wind 0.072, solar 0.077, hydro 0.011)",
    "reason": "The nearest dispatchable thermal fuel in a six-fuel model; Hawaii's real wind, solar and hydro shares of its total generation are kept (663, 705 and 100 thousand MWh of 9,161)."
+  },
+  {
+   "id": "calendar.filing-2026-pattern",
+   "what": "Every cycle and every office uses each state's 2026 congressional filing deadline and primary date (month and day), by quarter; elections in odd-numbered years (state offices only) keep the plain calendar, filing closing with the first quarter and the primary in the second",
+   "reason": "The FEC table covers 2026 congressional races only. State and local offices, other years and later calendar changes are not in it. A deadline in the same quarter as the primary closes with the quarter before, because the game moves in quarters."
+  },
+  {
+   "id": "calendar.filing-split-states",
+   "what": "Alabama uses 19 May (not the 11 August date for four districts), Louisiana its Senate dates (14 January, 16 May), Virginia its House deadline (26 May), and Nebraska and Oregon the incumbents' deadline (17 February, 3 March) rather than the later date for other candidates",
+   "reason": "These are 2026 one-offs after redistricting or office-specific dates. They are not turned into permanent rules."
+  },
+  {
+   "id": "carryover.DE-PA",
+   "what": "Delaware and Pennsylvania are treated as bill carry-over states",
+   "reason": "The Book of the States 2023 table marks them as not carrying over (Pennsylvania's row is flagged as carried forward from an earlier survey), but both run two-year General Assemblies and a 2025 FiscalNote list names them as carry-over; kept as carry-over until read from the state rules."
+  },
+  {
+   "id": "office.pay-unsourced-legislators",
+   "what": "State legislators' pay is not shown",
+   "reason": "It runs from a few hundred dollars to six figures by state and the NCSL table was not readable; the Office screen shows pay only for Congress, governors and the President."
+  },
+  {
+   "id": "congress.apportion2030",
+   "what": "The 2030 reapportionment applies a published projection (Texas +4, Florida +2, Arizona, Georgia, Idaho, North Carolina and Utah +1; California -4, New York, Illinois, Minnesota, Pennsylvania, Wisconsin, Oregon and Rhode Island -1), taking the lower end of the Florida, New York and Illinois ranges so the House stays at 435",
+   "reason": "No official count exists before the census of 1 April 2030; the game does not run its own count because its state populations are not the Census Bureau's. Slots of eliminated districts are reassigned to the gaining states before the 2032 elections."
   }
  ],
- "knownGaps": [],
+ "knownGaps": [
+  "money.gov.FL.interim-UNCONFIRMED"
+ ],
  "knownGapsWhy": "unemp./minwage.: opening a state on its real unemployment or minimum wage makes the 'Your laws in practice' review less accurate (the sign was wrong in 4 of 6 Florida seeds with Florida's $15 minimum wage) because the economy starts away from its own equilibrium; it needs a calibrated starting equilibrium. Data table ECOSTART in economy.js holds the values; see docs/research/state-economy-2026.md."
 }

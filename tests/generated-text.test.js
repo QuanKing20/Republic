@@ -12,6 +12,7 @@ const RULES = [
   ["abbreviated points in a sentence", /\bby \d+(?:\.\d+)? pts\b/],
   ["hyphen as a minus sign", /\bnet -\d/],
   ["money as raw millions or yrs", /\$\d[\d,.]*M\b|\d yrs\b/],
+  ["office title used as an adjective", /\b(?:the|The) (?:Governor|President) race\b/],
   ["double space", /\S {2,}\S/],
   ["raw value", /\b(undefined|NaN|\[object|\$\{)/],
   ["possessive without a noun", /(?:Speaker|Gov\.|Governor) [^|.]*’s the /],

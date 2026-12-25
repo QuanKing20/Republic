@@ -92,7 +92,7 @@ const PLLG=()=>[0,3,4,5].includes(G.off),
   job:{nm:"jobs and wages",pol:"reg",g:s=>s.u,law:["mw","cmw","tax","reg","credit","exempt"],txt:()=>(posOf(G.me)[POLX.reg]||0)>0?"Loosen business regulation by 2 points":"Raise the minimum wage by $1",lo:1}},
  sigLaws=k=>(G.done||[]).filter(b=>b.sp&&b.sp.id===0&&b.st==="law"&&(b.p||[]).some(p=>SIGK[k].law.includes(p.t))).length,
  sigVal=k=>{const v=SIGK[k].g(G.S[G.home]);return v==null?null:+v};
-function slTick(){if(!G.sx||!G.me||G.off<0)return;const q=G.n.q;insMarket();
+function slTick(){if(!G.sx||!G.me||G.off<0)return;const q=G.n.q;insMarket();budTick();indTick();
  // signature issue: a legislator one year in whose beliefs point at an area the game can measure
  if(PLLG()&&(G.yrs||0)>=1&&!sxOpen().some(s=>s.k==="sig")&&q-((G.me.sig&&G.me.sig.q)||-99)>=16&&hn(G.me.id||1,q+313)<.35){
   const rk=signature(G.me,POLN).map(i=>POL[i][0]),ks=Object.keys(SIGK).filter(k=>rk.indexOf(SIGK[k].pol)>=0).sort((a,b)=>rk.indexOf(SIGK[a].pol)-rk.indexOf(SIGK[b].pol)).slice(0,3);
@@ -187,7 +187,7 @@ const hasIV=st=>typeof hasILV==="function"?hasILV(st):["IN","NV","NH","NC","RI",
 const lgOpp=()=>{const me=G.me.p,h=members("SH"),s=members("SS");return h.length&&h.filter(m=>m.p===me).length*2<h.length||(s.length&&s.filter(m=>m.p===me).length*2<s.length)};
 const budR=st=>{const z=G.S[st];return{rev:rev(z)*z.pop,res:sxRes(st)}};
 function budTick(){if(G.off!==1||G.n.q<6||sxOpen().some(s=>s.k==="bud")||G.n.q-((G.me.budq)||-99)<16)return;
- const{rev:R,res}=budR(G.home);if(res>=.04*R||!lgOpp()||hn(G.me.id||1,G.n.q+211)>=.4)return;G.me.budq=G.n.q;
+ const{rev:R,res}=budR(G.home);if(res>=.06*R||!lgOpp()||hn(G.me.id||1,G.n.q+211)>=.4)return;G.me.budq=G.n.q;
  const gap=Math.max(Math.round(.08*R-res),Math.round(.02*R)),s=sxMake("bud",G.home,{},{gap,opp:1,ch:""},`The state’s reserves are ${sxM(Math.max(0,res))}, well under what the treasurer says it needs, and the legislature is not run by your party. ${hasIV(G.home)?"You have a line-item veto, and the legislature knows it.":"You have no line-item veto here: you can sign the budget or send it back, and nothing in between."}`,{her:`${sn(G.home)}’s budget is short of its reserve target.`,dis:"Critics say the governor and the legislature are playing for position."});s.t=STY.bud.title(s)}
 STY.bud={gap:99,title:s=>`${sn(s.sc)}’s budget standoff`,scan:()=>[],urgent:()=>false,
  step(s){const d=s.d,age=G.n.q-s.t0;if(G.off!==1||s.sc!==G.home){sxEnd(s,"You left the governor’s office; the budget passed to your successor.");return}
