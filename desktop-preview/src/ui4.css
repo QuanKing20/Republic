@@ -887,3 +887,17 @@ html body .shell .view .el-head-c .el-c-metrics>div{padding:10px 14px 8px;border
 html body .shell .view .el-head-c .el-c-metrics>div:first-child{border-left:0;padding-left:0}
 html body .shell .view .el-head-c .el-c-metrics dt{font:700 11px/1.3 var(--sans,sans-serif)!important;letter-spacing:.1em;color:#b9c8d2!important}
 html body .shell .view .el-head-c .el-c-metrics dd{font:600 24px/1.2 var(--serif,Georgia,serif)!important;color:#f3ecd6!important;margin:2px 0 0}
+
+/* Round 8b: Elections header shows more painting; metrics sit on their own dark panel */
+.el-head-c>.el-head-art{width:min(62%,760px)!important;height:100%!important;inset:0 0 0 auto!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 55%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 55%)!important;-webkit-mask-composite:source-over!important;mask-composite:add!important}
+html body .shell .view .el-head-c .el-c-metrics{background:rgba(9,16,23,.82);border:1px solid #2b3d4b;border-radius:6px;margin-top:10px;backdrop-filter:blur(3px)}
+html body .shell .view .el-head-c .el-c-metrics>div:first-child{padding-left:14px}
+/* Campaign operations and neighbouring panels: readable sizes */
+html body .shell .view .el-c-main .el-kicker{font-size:11px!important}
+html body .shell .view .el-c-main :is(small,.el-op-meta,.el-note,.el-ph-meta){font-size:13px!important;line-height:1.5}
+html body .shell .view .el-c-main button{font-size:13px!important;padding:6px 12px!important}
+html body .shell .view .el-c-main .el-actions :is(b,strong){font-size:15px}
+/* Drafting desk: paper-like text area, larger example chips */
+html body .shell .view[data-screen="Draft"] #tx{min-height:150px!important;height:190px;font-size:18px!important;line-height:1.7!important;padding:14px 18px!important;border-left:3px solid #c9a566!important;box-shadow:inset 0 0 0 1px #223240,0 8px 20px #0005}
+html body .shell .view[data-screen="Draft"] button[data-tpl]{padding:7px 14px!important;font-size:13px!important;margin:4px 6px 4px 0!important;border-radius:999px!important;background:#14202b!important;border:1px solid #3a4c5b!important;color:#e8d9b0!important;box-shadow:none!important;padding:6px 12px!important}
+html body .shell .view[data-screen="Draft"] button[data-tpl]:hover{background:#1d2e3d!important;border-color:#c9a566!important}
