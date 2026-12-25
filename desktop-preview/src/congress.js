@@ -91,7 +91,9 @@ function relUpdate(M,b,yes){settle(M,b,yes);recVote(M,b,yes);favSettle(M,b);cauV
   if(b.cmt&&b.cmt[m.id]>0&&!y){remember(m,"betray",0,"",b.id);brokeBy(m,b)}
   else remember(m,"vote",y?3:pr?(close?-1:-.3):(close?-2:-.5),`${y?"voted for":pr?"voted Present on":"voted against"} your ${b.t}`,b.id)}}
  else{const me=M.find(m=>m.P);if(!me)return;const sp=who(b.sp.id),pv=me.v,w=pv===1?"for":pv===2?"Present on":"against";if(b.fv)pub("vote",pv===1?.3:pv===2?0:-.2,`You voted ${w} ${b.t}`);
-  if(sp&&!sp.P){const close=Math.abs(G.me.ideo-b.i)<.6;remember(sp,"vote",pv===1?2:pv===2?(close?-.6:-.2):(close?-1.5:-.5),`you voted ${w} their ${b.t}`,b.id)}}}
+  if(sp&&!sp.P){const close=Math.abs(G.me.ideo-b.i)<.6;remember(sp,"vote",pv===1?2:pv===2?(close?-.6:-.2):(close?-1.5:-.5),`you voted ${w} their ${b.t}`,b.id);
+  // a Nay that decided the roll call is remembered far longer than one more vote on the losing side
+  if(pv===0){const c=v=>M.filter(m=>m.v===v).length,r0={M,y:c(1),n:c(0),p:c(2),nv:c(3)},r1={...r0,y:r0.y+1,n:r0.n-1};if(!carried(b.ch,r0)&&carried(b.ch,r1))remember(sp,"slight",-6,`your Nay decided the vote and killed their ${b.t}`,b.id)}}}}
 // ---- committee
 // A press buys a session of urgency, not permanent immunity: work the bill, its chair, or the public in the last two quarters
 // and the leader and committee chair treat it as live. Older saves that only carry the old flag keep it until they are worked.

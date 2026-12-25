@@ -26,3 +26,6 @@ Status: design note for `src/mind.js` (grudge ledger `m.gr`, `mdLeadStanding`, `
 
 ## Verification
 Measured with `/tmp` scripts then `tests/npc-politics.test.js` (5 tests): over 160 idle quarters on three seeds, 2-8 challenges per world outside the player's chamber (before: 0 between elections). No `rnd()` consumption (test compares the stream). Save/load identical.
+
+## Rivalries form faster (1225)
+Measured over 24 scripted careers (40 quarters each): half had a member ready to become a rival, but only 4 of 24 careers started a rivalry story, because routine stories out-competed it for about six quarters. A ready rival now surfaces by priority (deterministic per person and quarter, no random draw), and deeper marks come from real acts: defeating someone for office (-7, was -4), losing to them (-2), beating the candidate a member endorsed (-3, was -1.5), and a Nay that decided a roll call and killed the sponsor's bill (-6). After the change 11 of 24 careers started a rivalry (the 13 others never had anyone near the threshold: those scripted players rarely run for office or decide close votes).
