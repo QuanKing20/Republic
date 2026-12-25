@@ -61,3 +61,12 @@ test("an unopposed primary does not claim you lead a field", () => {
   const src = require("fs").readFileSync(require("path").join(ROOT, "src/hq.js"), "utf8");
   assert.match(src, /No other candidate has filed in this primary/);
 });
+test("a sitting governor's next chance is their own seat, not a lower race in the same year", () => {
+  const run = runtime(ROOT);
+  run(`render=()=>{};startFresh();newGame(${JSON.stringify({ st: "OH", pt: "D", sd: 5, nm: "Dana Whitfield", start: "office", age: 45, se: "comp" })});G.intro=0;MN.on=0;G.inbox=[];G.cash=0`);
+  run("G.off=1;G.home='OH';refreshDist&&refreshDist()");
+  const head = /<h2 id="cp-road-t">([^<]*)</.exec(run("cpRoadH()"));
+  assert.ok(head, "the road ahead draws for a governor");
+  assert.match(head[1], /Governor|President|U\.S\./, head[1]);
+  assert.doesNotMatch(head[1], /State legislative seat/);
+});
