@@ -11999,6 +11999,8 @@
    "reason": "No official count exists before the census of 1 April 2030; the game does not run its own count because its state populations are not the Census Bureau's. Slots of eliminated districts are reassigned to the gaining states before the 2032 elections."
   }
  ],
- "knownGaps": [],
+ "knownGaps": [
+  "money.gov.FL.interim-UNCONFIRMED"
+ ],
  "knownGapsWhy": "unemp./minwage.: opening a state on its real unemployment or minimum wage makes the 'Your laws in practice' review less accurate (the sign was wrong in 4 of 6 Florida seeds with Florida's $15 minimum wage) because the economy starts away from its own equilibrium; it needs a calibrated starting equilibrium. Data table ECOSTART in economy.js holds the values; see docs/research/state-economy-2026.md."
 }

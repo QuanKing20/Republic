@@ -68,8 +68,8 @@ test("disaster, start and campaign-money topics quote the numbers the code uses"
   const ex = read("exec.js"), fs0 = read("fiscal.js"), co = read("contest.js");
   assert.match(ex, /DRF_BASE=20261,FEDSHARE=\.75/); assert.ok(textOf(topic("gov-disaster")).includes("$20.3 billion") && textOf(topic("gov-disaster")).includes("75%"));
   assert.match(fs0, /def0:5\.8,debt0:1\.01/); const st = textOf(topic("eco-start")); assert.ok(st.includes("5.8% of GDP") && st.includes("101%"));
-  assert.match(co, /k=="seat"\?1\.7\*P/); assert.match(co, /k=="ss"\?1\.4\*P/); assert.match(co, /k=="ush"\?2790/); assert.match(co, /k=="uss"\?3\.96\*/); assert.match(co, /k=="gov"\?4\*h\.pop/); assert.match(co, /:1074000/);
-  const m = textOf(topic("poll-scale")); for (const s of ["$2.8 million", "$26.5 million", "$1.07 billion", "$4 per resident", "$1.70", "$1.40"]) assert.ok(m.includes(s), s);
+  assert.match(co, /k=="seat"\?1\.7\*P/); assert.match(co, /k=="ss"\?1\.4\*P/); assert.match(co, /k=="ush"\?2790/); assert.match(co, /k=="uss"\?26530\*sq/); assert.match(co, /k=="gov"\?26800\*sq/); assert.match(co, /sq=Math\.pow\(h\.pop\/6\.7,\.47\)/); assert.match(co, /:1074000/);
+  const m = textOf(topic("poll-scale")); for (const s of ["$2.8 million", "$26.5 million", "$1.07 billion", "$26.8 million", "power 0.47", "$1.70", "$1.40"]) assert.ok(m.includes(s), s);
 });
 
 test("confirmation topic matches the vote rule", () => {

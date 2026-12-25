@@ -60,8 +60,9 @@ test("closed file: reopening, stonewalling and blaming the head end differently 
 test("closed file: privilege costs more than cooperating when nothing was denied", () => {
   const a = bur(861, "blame", "coop"), b = bur(861, "blame", "priv"); const sum = g => g.run("(G.pub||[]).filter(x=>x.k=='ethics').reduce((a,x)=>a+x.w,0)"); assert.ok(sum(b) < sum(a));
 });
+// The governor must hold the legislature for the department head to be confirmed (Ohio's real 2024 chambers are Republican), so this fixture is a Republican governor.
 test("closing an investigation as governor opens the closed-file story; as anyone else it does not", () => {
-  const g = gov("OH", "D", 862); g.run("const a=agOf('S','jus'),h=headOf(a);post('exec',{key:'enT',sub:'enf',ag:'jus',mid:h.id,ev:.5,off:OFFS[0],t:'x',body:'x',opts:[{id:'drop',l:'x'}],dl:2,l:'S'})");
+  const g = gov("OH", "R", 862); g.run("const a=agOf('S','jus'),h=headOf(a);post('exec',{key:'enT',sub:'enf',ag:'jus',mid:h.id,ev:.5,off:OFFS[0],t:'x',body:'x',opts:[{id:'drop',l:'x'}],dl:2,l:'S'})");
   const it = json(g, "G.inbox.find(i=>i.sub=='enf')"); g.run(`inboxAct(${it.id},'drop')`); assert.ok(g.run("sxOpen().some(s=>s.k=='bur')"));
 });
 test("storylines survive a save and load", () => {

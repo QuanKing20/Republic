@@ -39,7 +39,7 @@ test("the map frames the home state and says what it shows", () => {
   assert.equal(run("JSON.stringify(G)"), before);
 });
 test("roll-out: the bench shows every seat, the circle puts a face on every node, a story card shows the person in its cast", () => {
-  const run = game(5, 20);
+  const run = game(5, 24);
   run(`(()=>{const M=members(pch()).filter(m=>!m.P);M.slice(0,6).forEach((m,i)=>m.rel=6+i);M[7].rel=-5})()`);
   const before = run("JSON.stringify(G)");
   const lv = run("(typeof CTV!=='undefined'&&CTV)||(G.off==0||G.off==1?'S':'F')"), seats = run(`G.ct.sc[${JSON.stringify(lv)}].length`);
@@ -63,10 +63,11 @@ test("another member's bill on the Chamber list offers whatever co-sign control 
   run(`(()=>{const sp=members(pch()).find(m=>!m.P&&m.p!=G.me.p);const b=mkB("Rival Act",[{t:"sp",k:"inf",d:20,o:1}],sp,h0(),G.bid++);fileBill(b,pch(),false);G.bills.push(b)})()`);
   const has = () => run(`(()=>{const h=LGX.render("A");LGX.reset();return /<i id="cosign-probe"/.test(h)})()`);
   assert.match(run(`(()=>{const h=LGX.render("A");LGX.reset();return h})()`), /Project vote/, "another member bill is listed");
-  assert.equal(run("typeof coSignBtn"), "undefined", "no co-sign control is defined on this build");
-  assert.equal(has(), false);
+  assert.equal(run("typeof coSignBtn"), "function", "the game defines a co-sign control (co-sponsor credit)");
+  const own = run(`(()=>{const h=LGX.render("A");LGX.reset();return /cosAsk|co-sponsor|Co-sign|Cosign/i.test(h)})()`);
+  assert.equal(own, true, "the game's own co-sign button appears beside Project vote");
   run(`coSignBtn=b=>'<i id="cosign-probe"></i>'`);
-  assert.equal(has(), true, "the button the game provides appears beside Project vote");
+  assert.equal(has(), true, "a replacement control is shown in the same place");
 });
 
 test("a story card that shows a person's face also names them, so the face is never unexplained", () => {

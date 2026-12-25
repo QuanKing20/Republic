@@ -1394,3 +1394,15 @@ html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-inde
 html body .cps-who{display:block;font-size:.72rem;opacity:.75;margin-top:2px}
 html body .office-face{display:flex;flex-direction:column;align-items:center;gap:2px;max-width:72px;text-align:center}
 html body .office-face .cps-who{font-size:.64rem;line-height:1.2;margin:0}
+/* Stories: the file strip stays compact so the first waiting choice is on screen on a short desktop window (1280x720). */
+html body .cp-stories{margin:8px 0}
+html body .cp-stories h3{margin-bottom:6px}
+html body .cps-card{display:grid;grid-template-columns:auto 1fr;column-gap:8px;row-gap:2px;padding:8px 10px;align-items:center}
+html body .cps-card .cps-ic{grid-row:1/3;grid-column:1}
+html body .cps-card .cps-kind{grid-column:2}
+html body .cps-card b{grid-column:2}
+html body .cps-card .cps-who,html body .cps-card .cps-clock{grid-column:1/-1}
+html body .cps-card .cps-clock{margin-top:2px}
+@media(max-height:800px){html body .cps-card .cps-who{display:none}}
+@media(max-height:800px){html body .cps-list{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);overflow-x:auto;padding-bottom:4px}}
+@media(max-height:800px){html body .cp-stories{margin:6px 0 4px}html body .cps-card{padding:6px 10px}}

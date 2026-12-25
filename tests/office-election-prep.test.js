@@ -44,7 +44,8 @@ test("every elected office is covered: governor and President get the card too, 
 });
 test("when the state has its own filing calendar the card says when filing closes, and says so once it has", () => {
   const run = fresh(); run("G.n.q=1");
-  assert.equal(run("electionPrep().fil"), null, "without a state calendar the card says nothing about filing");
+  const real = JSON.parse(run("JSON.stringify(electionPrep().fil)"));
+  assert.ok(real && real.open === true && typeof real.left === "number" && /^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(real.txt), "with the state's own filing calendar (FEC table) the card states the deadline: " + JSON.stringify(real));
   run(`globalThis.filTxt=(st,y)=>"December 8, "+(y-1);globalThis.filingOpen=()=>true;globalThis.filingLeft=()=>2`);
   assert.match(text(run("officeElectionH()")), /Filing closes December 8, 2027, 2 quarters from now\./);
   run("globalThis.filingLeft=()=>0"); assert.match(text(run("officeElectionH()")), /Filing closes December 8, 2027, this quarter\./);
