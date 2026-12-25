@@ -70,3 +70,9 @@ test("the energy briefing and the justice brief state the live numbers in short 
   assert.ok(/^Violent crime is \d+ per 100,000 residents/.test(out.j) && out.j.includes(String(out.v)), "justice leads with the live violent-crime rate");
   assert.ok(!/released are back within three years/.test(out.j), "figures already on the page are not repeated");
 });
+test("the energy briefing starts every sentence with a capital in all fifty states", () => {
+  const run = game(5, 4);
+  const bad = JSON.parse(run(`JSON.stringify(Object.keys(G.S).map(id=>{const s=G.S[id];if(!s.en)return id+": no grid";const b=enBrief(s);const mix=b.split("\\n")[0];const m=mix.split(". ").filter(x=>x&&!/^[A-Z]/.test(x));return m.length?id+": "+m.join("|"):null}).filter(Boolean))`));
+  assert.deepEqual(bad, []);
+  assert.ok(run("Object.keys(G.S).length") === 50);
+});
