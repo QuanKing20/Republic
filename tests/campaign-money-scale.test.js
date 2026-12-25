@@ -11,7 +11,7 @@ test("a winning campaign costs about what real ones did: US House millions, Sena
   const run = game("OH", 5);
   const typical = k => run(`mny(${{ seat: 37, ss: 92, ush: 63, uss: 180, gov: 193, pres: 560 }[k]},"${k}")`);
   assert.match(typical("ush"), /^\$2\.[78]\d? million$/);
-  assert.match(typical("uss"), /^\$4[0-9](\.\d)? million$/, "Ohio Senate: 3.96 dollars a resident");
+  assert.match(typical("uss"), /^\$3[0-9](\.\d)? million$/, "Ohio Senate: $26.5 million at the average state, scaled to the power 0.47 of population");
   assert.match(typical("pres"), /^\$1\.0\d? billion$|^\$1\.1 billion$/);
   assert.match(typical("seat"), /^\$\d{3}k$/, "a state house race costs a few hundred thousand dollars in Ohio");
 });
@@ -65,4 +65,28 @@ test("office funds, salaries and campaign money print as dollars on one scale (a
     const s = fs.readFileSync(path.join(ROOT, "src", f), "utf8");
     assert.ok(!/\$\$\{Math\.round\(G\.bud\|\|0\)\}k|\$\$\{SAL\}k|\$\$\{fee\}k|"\$"\+Math\.round\(G\.bud/.test(s), f + " prints the office budget in raw game units");
   }
+});
+
+// FEC candidate disbursements of Senate winners, api.open.fec.gov candidates/totals, election years 2022 and 2024 (read 2026-12-25), with state populations in millions.
+const FEC_WINNERS = {
+  2024: { TX: [30.5, 105.5], OH: [11.8, 26.4], AZ: [7.4, 65.7], PA: [13.0, 35.4], MD: [6.2, 31.0], CA: [39.0, 62.8], WI: [5.9, 59.7], MI: [10.0, 51.7], NV: [3.2, 50.6], FL: [22.6, 47.2], VT: [.65, 33.9], MA: [7.0, 28.7], MT: [1.1, 28.6], MO: [6.2, 27.6], NY: [19.6, 25.3], MN: [5.7, 24.0], VA: [8.7, 21.6], NE: [2.0, 9.2], CT: [3.6, 14.6], TN: [7.1, 14.2], NM: [2.1, 13.5], WA: [7.8, 13.0], NJ: [9.3, 12.0], DE: [1.0, 9.8], MS: [2.9, 8.7], WY: [.58, 6.9], RI: [1.1, 6.3], IN: [6.8, 6.1], ME: [1.4, 6.0], UT: [3.4, 5.3], HI: [1.4, 4.6] },
+  2022: { GA: [10.9, 223.5], AZ: [7.3, 92.7], PA: [13.0, 75.7], NV: [3.1, 64.4], OH: [11.8, 15.6], FL: [22.2, 50.6], NY: [19.7, 42.7], NH: [1.4, 42.2], WI: [5.9, 35.8], NC: [10.7, 15.7], SC: [5.2, 36.1], LA: [4.6, 33.0], WA: [7.7, 23.6], CO: [5.8, 23.2], KY: [4.5, 23.1], IL: [12.6, 18.5], MO: [6.2, 6.4], OR: [4.2, 14.1], UT: [3.3, 12.1], IA: [3.2, 11.7], IN: [6.8, 11.5], AK: [.73, 10.7], AL: [5.0, 9.7], ID: [1.9, 8.1], AR: [3.0, 7.3], MD: [6.2, 7.2], SD: [.9, 6.9], OK: [4.0, 6.1] },
+};
+test("the Senate cost curve follows what winners actually spent: the median state matches and the extremes are not off by the old population multiple", () => {
+  const run = game("OH", 5);
+  const model = pop => Number(run(`(()=>{const h=G.S.OH,o=h.pop;h.pop=${pop};const v=mreal("uss","OH");h.pop=o;return v})()`)) / 1000;
+  const rows = []; for (const y in FEC_WINNERS) for (const st in FEC_WINNERS[y]) rows.push([st, y, ...FEC_WINNERS[y][st]]);
+  assert.equal(rows.length, 59);
+  const ratios = rows.map(([, , pop, real]) => model(pop) / real).sort((a, b) => a - b);
+  const median = ratios[Math.floor(ratios.length / 2)];
+  assert.ok(median > .8 && median < 1.3, `the median ratio of model to FEC winner is ${median.toFixed(2)}`);
+  const oldLinear = pop => 3.96 * pop;
+  const err = f => Math.sqrt(rows.reduce((a, [, , pop, real]) => a + Math.pow(Math.log(f(pop) / real), 2), 0) / rows.length);
+  assert.ok(err(model) < err(oldLinear) * .9, `the curve fits better than a straight line per resident (${err(model).toFixed(2)} against ${err(oldLinear).toFixed(2)} in log error)`);
+  const med = a => a.sort((x, y) => x - y)[Math.floor(a.length / 2)], big = rows.filter(r => r[2] > 15);
+  assert.ok(big.length >= 6);
+  const bigM = med(big.map(([, , pop, real]) => model(pop) / real)), bigL = med(big.map(([, , pop, real]) => oldLinear(pop) / real));
+  assert.ok(bigM > .7 && bigM < 1.5 && bigL > 1.6, `in the large states the old line overshot by ${bigL.toFixed(1)} times; the curve is within ${bigM.toFixed(2)} of the winners`);
+  assert.ok(model(39) < 80 && model(39) > 45, `California is near Schiff's $62.8 million, not $154 million: ${model(39).toFixed(1)}`);
+  assert.ok(model(.58) > 5 && model(.58) < 12, `Wyoming is near Barrasso's $6.9 million: ${model(.58).toFixed(1)}`);
 });
