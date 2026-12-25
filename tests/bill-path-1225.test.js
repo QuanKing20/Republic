@@ -39,3 +39,20 @@ test("a bill that is law or dead has no path, and the markup is escaped", () => 
   assert.doesNotMatch(html, /<img/);
   assert.match(html, /lgx-path/);
 });
+test("a Senate bill projected at 51 to 59 Yeas is a risk and says 60 are needed, unless it can go through reconciliation", () => {
+  const run = game(5);
+  const g = (b, y) => JSON.parse(run(`JSON.stringify(LGX.senateGate(Object.assign({}, __b, ${b}), "USS", {y:${y},need:51,tot:100}))`));
+  const plain = g(`{p:[{t:"sp",k:"inf",d:44,o:1}],clo:0}`, 55);
+  assert.equal(plain.state, "risk");
+  assert.match(plain.line, /60 are needed to end a filibuster/);
+  assert.match(plain.line, /51 would pass it/);
+  assert.equal(g(`{p:[{t:"sp",k:"inf",d:44,o:1}],clo:0}`, 51).state, "risk");
+  assert.equal(g(`{p:[{t:"sp",k:"inf",d:44,o:1}],clo:0}`, 60).state, "next");
+  assert.equal(g(`{p:[{t:"sp",k:"inf",d:44,o:1}],clo:1}`, 55).state, "next");
+  const rec = g(`{p:[{t:"tax",k:"inc",d:-1,o:1}],clo:0,sp:{id:9,p:G.ld.USS.maj}}`, 55);
+  assert.equal(rec.state, "next");
+  assert.match(rec.line, /reconciliation/);
+  const minority = g(`{p:[{t:"tax",k:"inc",d:-1,o:1}],clo:0,sp:{id:9,p:G.ld.USS.maj=="D"?"R":"D"}}`, 55);
+  assert.equal(minority.state, "risk", "the minority party cannot use reconciliation");
+  assert.equal(run(`LGX.senateGate(__b,"SS",{y:55,need:50})`), null, "state senates have no filibuster rule here");
+});

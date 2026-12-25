@@ -323,6 +323,19 @@ const LGX = (() => {
    * not happened yet is a likelihood and is worded as one. The chair step reuses chairOutlook() from the drafting desk, so the
    * two screens can never disagree. Pure: reads state, creates nothing, consumes no random numbers.
    */
+  /**
+   * The U.S. Senate needs 60 Yeas to end a filibuster (congress.js floor()); 51 only passes a bill that is a budget vehicle
+   * the majority party can take through reconciliation, or one where cloture has already been invoked. Returns null elsewhere.
+   */
+  function senateGate(b, ch, p) {
+    if (ch !== "USS") return null;
+    if (b.clo) return { state: p.y >= p.need ? "next" : "risk", line: "Cloture has already been invoked, so a simple majority decides it." };
+    const ld = G.ld && G.ld[ch], recon = !!ld && b.sp && b.sp.p === ld.maj && (b.p || []).some(x => typeof FISC !== "undefined" && FISC.includes(x.t));
+    if (p.y >= 60) return { state: "next", line: `Likely, not counted: ${p.y} are projected Yea, and 60 are needed to end a filibuster.` };
+    if (recon) return { state: p.y >= p.need ? "next" : "risk", line: `Likely, not counted: 51 would pass it, and 60 are needed to end a filibuster. As a budget bill from the majority party it could go through reconciliation, which needs only 51.` };
+    return { state: "risk", line: `Likely, not counted: 51 would pass it, but 60 are needed to end a filibuster. ${p.y} are projected Yea.` };
+  }
+
   function billPath(b) {
     if (!b || !["committee", "calendar", "conference"].includes(b.st)) return null;
     const ch = b.ch, steps = [];
@@ -343,13 +356,14 @@ const LGX = (() => {
       steps.push({ who: "Committee vote", state: cp.y >= cp.need ? "next" : "risk", head: yeaWord(cp), line: `Likely, not counted: the ${E(C.nm)} Committee needs ${cp.need} of ${cp.tot}. Members can still change their minds.` });
     }
     if (b.st !== "conference") {
-      const fp = projected(Object.assign({}, b, { st: "calendar" }), ch);
-      steps.push({ who: `${CHN[ch]} floor`, state: fp.y >= fp.need ? "next" : "risk", head: yeaWord(fp), line: `Likely, not counted: needs ${fp.need} of ${fp.tot}${fp.u ? `; ${fp.u} are undecided` : ""}.` });
+      const fp = projected(Object.assign({}, b, { st: "calendar" }), ch), sv = senateGate(b, ch, fp);
+      steps.push({ who: `${CHN[ch]} floor`, state: sv ? sv.state : fp.y >= fp.need ? "next" : "risk", head: yeaWord(fp), line: sv ? sv.line : `Likely, not counted: needs ${fp.need} of ${fp.tot}${fp.u ? `; ${fp.u} are undecided` : ""}.` });
     }
     const o = typeof oth === "function" ? oth(ch) : null;
     if (o && !(b.pass && b.pass[o]) && (b.org === ch || b.st === "conference")) {
       const op = projected(Object.assign({}, b, { st: "calendar", ch: o, ver: Object.assign({}, b.ver, { [o]: b.ver[o] || b.ver[ch] || b.p }) }), o);
-      steps.push({ who: `${CHN[o]}`, state: op.y >= op.need ? "later" : "risk", head: yeaWord(op), line: "Only matters if this chamber passes it first." });
+      const ov = senateGate(b, o, op);
+      steps.push({ who: `${CHN[o]}`, state: ov ? (ov.state == "next" ? "later" : ov.state) : op.y >= op.need ? "later" : "risk", head: yeaWord(op), line: (ov ? ov.line + " " : "") + "Only matters if this chamber passes it first." });
     }
     return steps;
   }
@@ -634,7 +648,7 @@ const LGX = (() => {
         `<details class="lgx-full-record"><summary>Full legislative record</summary>${((G.done || []).slice(8).concat(G.arch || []).slice(0, 200)).map(b => `<article class="lgx-res"><b>${E(b.t)}</b> <small>${E(b.q0 || "")} · ${E(stageName(b))} · ${b.sp.id === 0 ? "yours" : E(nmOfId(b.sp.id))}</small><br><small>${E(b.why || "")}</small>${b.slim || typeof histH !== "function" ? "" : histH(b)}</article>`).join("") || `<p class="lgx-note">No earlier bills on file.</p>`}</details>`;
     },
     reset() { PROJ = null; },
-    billPath, billPathH,
+    billPath, billPathH, senateGate,
     meta: LGX_META
   };
 })();
