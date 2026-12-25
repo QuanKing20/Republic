@@ -25,7 +25,7 @@ function dkIdentity(){
 function dkPips(){const m=slotMax();return`<span class="dk-pips" role="img" aria-label="${G.cap} of ${m} schedule slots left">${Array.from({length:m},(_,i)=>`<i class="${i<G.cap?"on":""}"></i>`).join("")}</span>`}
 function dkMeters(){
  const inc=OFFB[G.off]||0;
- return`<div class="dk-meters"><div><small>Schedule slots</small>${dkPips()}<b>${G.cap} of ${slotMax()}</b></div><div><small>${budLabel()}</small><b>$${Math.round(G.bud||0)}k</b><span>${inc?"+"+inc+"k a quarter":"no payroll"}</span></div><div><small>${execOff()?"Senior aides":"Staff"}</small><b>${G.stf||0} of ${STAFFMAX}</b><span>${G.stf?"briefing and casework covered":"you answer it all yourself"}</span></div><div><small>Campaign funds</small><b>${esc(hqMoney(G.cash))}</b><span>${G.cash>=8?"enough for a rally":"under $8k"}</span></div></div>`}
+ return`<div class="dk-meters"><div><small>Schedule slots</small>${dkPips()}<b>${G.cap} of ${slotMax()}</b></div><div><small>${budLabel()}</small><b>${esc(omny(G.bud||0))}</b><span>${inc?"+"+esc(omny(inc))+" a quarter":"no payroll"}</span></div><div><small>${execOff()?"Senior aides":"Staff"}</small><b>${G.stf||0} of ${STAFFMAX}</b><span>${G.stf?"briefing and casework covered":"you answer it all yourself"}</span></div><div><small>Campaign funds</small><b>${esc(hqMoney(G.cash))}</b><span>${G.cash>=8?"enough for a rally":"under "+mny(8)}</span></div></div>`}
 // One normalized list of everything that waits on a decision: the same sources and the same order as the shipped desk.
 function dkQueue(W){
  const q=[],cab=(G.off===1||G.off===2)?W.inbox.filter(i=>i.sub==="cab"):[];
@@ -44,9 +44,9 @@ function dkPowers(){
  const out=[],cap=G.cap,ch=pch(),add=(t,d,act,price,off,why)=>out.push({t,d,act,price,off:!!off,why:why||""});
  const mine=dkMine().filter(b=>["committee","calendar"].includes(b.st)&&b.ch===ch).sort((a,b)=>(b.st==="calendar")-(a.st==="calendar")||a.id-b.id)[0];
  if(G.off>=0){add("Draft a bill","Write the text, check its cost, then file it.","tab='Draft';render()","free");
-  if(mine)add("Rally public support",`For “${esc(mine.t)}”; raises attention, buys no votes.`,`rally(${mine.id})`,"$8k + 1 slot",cap<1||G.cash<8,cap<1?"Your schedule is full this quarter.":G.cash<8?"You need $8k in campaign funds.":"");
+  if(mine)add("Rally public support",`For “${esc(mine.t)}”; raises attention, buys no votes.`,`rally(${mine.id})`,mny(8)+" + 1 slot",cap<1||G.cash<8,cap<1?"Your schedule is full this quarter.":G.cash<8?"You need "+mny(8)+" in campaign funds.":"");
   if(mine&&ch==="USH"&&mine.st==="calendar"&&!(G.act||{})["d"+mine.id])add("Discharge petition","Pull the bill past the leadership.",`discharge(${mine.id})`,"1 slot",cap<1,"")}
- if(OFFB[G.off]!=null&&G.off>=0)add("Hire a staffer",`Adds a schedule slot; ${SAL}k a quarter.`,"hire()",SAL+"k/qtr",G.stf>=STAFFMAX||!OFFB[G.off],G.stf>=STAFFMAX?"Your office is fully staffed.":"");
+ if(OFFB[G.off]!=null&&G.off>=0)add("Hire a staffer",`Adds a schedule slot; ${omny(SAL)} a quarter.`,"hire()",omny(SAL)+"/qtr",G.stf>=STAFFMAX||!OFFB[G.off],G.stf>=STAFFMAX?"Your office is fully staffed.":"");
  if(G.off===1||G.off===2)add("Run the government","Agencies, orders and the courts.","tab='Executive';render()","free");
  add("Open the Chamber","Committees, the calendar and the floor.","tab='Legislature';render()","free");
  add("Elections","Your seat, the cycle and the campaign.","tab='Elections';render()","free");

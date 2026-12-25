@@ -339,7 +339,7 @@ STY.con={gap:3,title:s=>`${sxWho(s,"c").nm} is stuck at ${sxWho(s,"a").nm}`,
   else if(!d.res&&s.stg==1&&age>=3)sxEnd(s,`${c.nm}’s case dragged on without a decision.`)},
  ask(s){const d=s.d,a=agOf(d.l,d.aid),c=who(s.cast.c.id);if(!a||!c||s.stg>0||d.res||G.off<0)return null;const h=headOf(a),opts=[];
   opts.push({id:"call",l:`Call ${h?h.nm:"the agency"} about the case (1 slot)`});
-  opts.push({id:"staff",l:"Put your own staff on the file ($10k)",lock:sxLock((G.bud||0)>=10,"your office budget is too low")});
+  opts.push({id:"staff",l:"Put your own staff on the file ("+omny(10)+")",lock:sxLock((G.bud||0)>=10,"your office budget is too low")});
   opts.push({id:"hear",l:"Use an oversight hearing to ask about caseloads (1 slot)",lock:sxLock(PLLEG()&&sxLv()==d.l,"only a member of that government’s legislature can")});
   opts.push({id:"order",l:"Direct the agency to expedite it",lock:sxLock(PLGOV()&&d.l=="S"||G.off==2&&d.l=="F","only the chief executive directs this agency")});
   opts.push({id:"press",l:"Tell a reporter about the case"});opts.push({id:"ign",l:"Refer them to the agency help line"});

@@ -12,7 +12,7 @@ test("a winning campaign costs about what real ones did: US House millions, Sena
   const typical = k => run(`mny(${{ seat: 37, ss: 92, ush: 63, uss: 180, gov: 193, pres: 560 }[k]},"${k}")`);
   assert.equal(typical("ush"), "$2.79 million");
   assert.match(typical("uss"), /^\$4[0-9](\.\d)? million$/, "Ohio Senate: 3.96 dollars a resident");
-  assert.match(typical("pres"), /^\$1\.1[78] billion$/);
+  assert.match(typical("pres"), /^\$1\.0[67] billion$/);
   assert.match(typical("seat"), /^\$\d{3}k$/, "a state house race costs a few hundred thousand dollars in Ohio");
 });
 test("the ad price, the fund balance and the cost message share one scale, whatever the formatter", () => {
@@ -35,14 +35,31 @@ test("the internal units are untouched: an ad buy costs the same game units as b
   assert.equal(run('Math.round(TIERS[1]*UNT("ush","OH"))'), 96);
   assert.equal(run('Math.round(TIERS[1]*UNT("seat","OH"))'), 29);
 });
-test("moving to a race at another scale opens a new committee, in the new scale, and states the transfer rule", () => {
+test("moving to a race at another scale never multiplies real dollars: same-level moves carry them, cross-level moves open a new committee in launch pledges", () => {
   const run = game("OH", 5);
-  const note = (a, b) => run(`committeeNote(${JSON.stringify(a)},${JSON.stringify(b)},96)`);
+  const mv = (a, b, c) => JSON.parse(run(`JSON.stringify(committeeMove(${JSON.stringify(a)},${JSON.stringify(b)},${c}))`));
   const ush = { k: "seat", ch: "USH", st: "OH" }, uss = { k: "seat", ch: "USS", st: "OH" }, st = { k: "seat", ch: "SH", st: "OH" }, gov = { k: "gov", st: "OH" };
-  assert.match(note(ush, uss), /new campaign committee opens for the .* race with \$[\d.]+ million in the bank \(your .* committee held \$[\d.]+ million\)\. Federal campaign committees may transfer/);
-  assert.match(note(st, ush), /State campaign money cannot be used in a federal race/);
-  assert.match(note(uss, gov), /Federal campaign money is not carried into a state race/);
-  assert.equal(note(ush, ush), "", "the same race opens no new committee");
-  const a = note(ush, uss).match(/with (\$[^ ]+ \w+)/)[1];
-  assert.equal(a, run('mny(96,"uss","OH")'), "the new balance uses the new office's scale");
+  const real = (c, k) => Number(run(`${c}*1000*mfac("${k}","OH")`));
+  const fed = mv(ush, uss, 96);
+  assert.ok(Math.abs(real(fed.cash, "uss") - real(96, "ush")) < 1, "House to Senate keeps the real dollars");
+  assert.match(fed.note, /Federal committees may transfer funds between federal races/);
+  const sta = mv(st, gov, 96);
+  assert.ok(Math.abs(real(sta.cash, "gov") - real(96, "seat")) < 1, "state house to governor keeps the real dollars");
+  assert.ok(real(sta.cash, "gov") < 1e6, "a state-house fund is under a million dollars as a governor's fund");
+  assert.doesNotMatch(sta.note, /\$\d+(\.\d+)? million.*\$\d+k/, "no old balance shown beside a bigger one");
+  const cross = mv(st, ush, 96);
+  assert.equal(cross.cash, 96, "launch pledges keep the game's own units");
+  assert.match(cross.note, /new campaign committee opens for the .* race with \$[\d.]+ million in launch pledges/);
+  assert.match(cross.note, /State campaign money cannot be used in a federal race.*goes back to its donors/);
+  assert.match(mv(uss, gov, 96).note, /Federal campaign money cannot be used in a state race/);
+  assert.equal(mv(ush, ush, 96), null, "the same race opens no new committee");
+});
+test("office funds, salaries and campaign money print as dollars on one scale (a staffer-quarter about $19k, a House fund under campaign scale)", () => {
+  const run = game("OH", 5);
+  assert.equal(run("omny(SAL)"), "$19k");
+  assert.equal(run("omny(OFFB[4])"), "$68k");
+  for (const f of ["deskview.js", "office.js", "screens.js", "ui.js"]) {
+    const s = fs.readFileSync(path.join(ROOT, "src", f), "utf8");
+    assert.ok(!/\$\$\{Math\.round\(G\.bud\|\|0\)\}k|\$\$\{SAL\}k|\$\$\{fee\}k|"\$"\+Math\.round\(G\.bud/.test(s), f + " prints the office budget in raw game units");
+  }
 });

@@ -46,15 +46,16 @@ function setRun(k){if(k!="none"){if(!OFC[k]){const why="Unknown office.";msg=why
  if(same){render();return ""}
  G.cst=G.cst||{};if(cur&&!cur.dead)G.cst[cur.yr+cur.k]=cur;campStaffEnd();G.run=k;const old=G.cst[NEXTY()+k];if(old&&!old.dead){G.camp=old;delete G.cst[NEXTY()+k]}else{G.camp=null;ensureCamp(1)}
  if(G.camp&&typeof p75Safe==="function")p75Safe("filing");
- if(k!="none"&&cur&&G.cash>0){const note=committeeNote(cur,G.camp,G.cash);if(note)msg=note}
+ if(k!="none"&&cur&&G.cash>0){const mv=committeeMove(cur,G.camp,G.cash);if(mv){G.cash=mv.cash;msg=mv.note}}
  render();return ""}
-// Moving to a race at another scale opens a new campaign committee. Federal committees may move money between federal
-// races (House, Senate, President); state campaign money cannot go into a federal race, so a state committee closes and
-// the new one opens on money raised from the same supporters. The balance is shown in the scale of the new race.
-function committeeNote(a,b,cash){if(!a||!b||a.k==b.k&&a.ch==b.ch)return "";const ka=contestOffice(a),kb=contestOffice(b);if(ka==kb)return "";
- const fed=k=>k=="ush"||k=="uss"||k=="pres",from=mny(cash,ka,a.st),to=mny(cash,kb,b.st);
- const how=fed(ka)&&fed(kb)?"Federal campaign committees may transfer funds between federal races, so the money moves across.":fed(kb)?"State campaign money cannot be used in a federal race, so your old committee closes and the new one opens on money raised from the same supporters.":"Federal campaign money is not carried into a state race, so your old committee closes and the new one opens on money raised from the same supporters.";
- return `A new campaign committee opens for the ${kn(kb)} race with ${to} in the bank (your ${kn(ka)} committee held ${from}). ${how}`}
+// Moving to a race at another scale opens a new campaign committee. Real dollars never multiply. Federal committees may transfer funds between federal races (House,
+// Senate, President) and a state candidate may redesignate a state fund for another state office, so in those moves the same real dollars carry across (and are worth less in
+// a bigger race). State money cannot go into a federal race, nor federal money into a state race: the old committee closes, its money goes back to donors, and the new one opens
+// on pledges from the supporters who followed you. Those launch pledges keep the opening fund in the game's own units, so the difficulty of the climb does not change (documented simplification).
+function committeeMove(a,b,cash){if(!a||!b||a.k==b.k&&a.ch==b.ch)return null;const ka=contestOffice(a),kb=contestOffice(b);if(ka==kb)return null;
+ const fed=k=>k=="ush"||k=="uss"||k=="pres",same=fed(ka)==fed(kb);
+ if(same){const c=cash*mfac(ka,a.st)/mfac(kb,b.st),from=mny(cash,ka,a.st);return{cash:c,note:`Your ${kn(ka)} committee's ${from} moves into a new committee for the ${kn(kb)} race. ${fed(ka)?"Federal committees may transfer funds between federal races.":"A state candidate may redesignate a campaign fund for another state office."} The same money is a small start in a race this size.`}}
+ return{cash,note:`A new campaign committee opens for the ${kn(kb)} race with ${mny(cash,kb,b.st)} in launch pledges from supporters who followed you. ${fed(kb)?"State campaign money cannot be used in a federal race, so your old committee closes and its money goes back to its donors.":"Federal campaign money cannot be used in a state race, so your old committee closes and its money goes back to its donors."}`}}
 const rivals=C=>{const me=G.me,L=C.ph=="prim"?(me.aff=="I"?[]:C.hop[me.p].filter(x=>x!==me)):[C.nom.D,C.nom.R,C.ind].filter(x=>x&&x!==me&&(x.p!=me.p||x===C.nom[me.p]&&C.out));return L},mainOpp=C=>{const me=G.me;if(me.aff=="I"){const L=["D","R"].map(p=>C.ph=="prim"?cand(C,p):C.nom[p]).filter(x=>x&&x!==me);if(L.length<2)return L[0]||null;const v=pollOf(C).V||{};return(v.D||0)>=(v.R||0)?L[0]:L[1]}if(C.ph=="prim")return C.hop[me.p].filter(x=>x!==me).sort((a,b)=>pScore(C,b,me.p)-pScore(C,a,me.p))[0];return C.nom[me.p=="D"?"R":"D"]||C.nom[me.p=="D"?"R":"D"]};
 const inRace=C=>C&&!C.out&&!C.dead&&(C.ph=="prim"?C.hop[G.me.p].includes(G.me)||C.ind===G.me:(C.nom[G.me.p]===G.me||C.ind===G.me));
 function snapTerms(C){const x=shareOf(C,{poll:1});return{sh:x.sh,t:Object.fromEntries(x.P.map(p=>[p[0],p[1]]))}}
