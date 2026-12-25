@@ -21,9 +21,26 @@ function readSafe(root,relative){
  const rel=path.relative(root,fs.realpathSync(p));if(!rel||rel.startsWith(".."+path.sep)||path.isAbsolute(rel)||!fs.statSync(p).isFile())throw Error("Unsafe profile file: "+relative);
  return fs.readFileSync(p)
 }
-const INVENTORY_SHA="b534060d4ad40fc36f01102025e52ff440e00d68e1eed0832fd36c7659b6f20a";
+const INVENTORY_SHA="efb09cca2b8358999c5b9104d83388aafa6e4a558d1ed2618cb5d65b16a294cc";
 // Included in the portable launcher at build time. All runtime bytes are
 // allowlisted at build time, then rechecked before binding the loopback port.
+function assertDependencies(files){
+ const origin="http://localhost",check=(owner,ref)=>{
+  if(!ref||ref.startsWith("#"))return;
+  const url=new URL(ref,origin+owner);
+  if(url.origin===origin)assert.ok(files.has(decodeURIComponent(url.pathname)),"Unlisted "+owner.slice(1)+" dependency: "+url.pathname);
+ };
+ const page=files.get("/index.html").bytes.toString("utf8").replace(/<!--[\s\S]*?-->/g,"");
+ for(const [tag] of page.matchAll(/<(?:script|link|img|source|audio|video)\b[^>]*>/gi)){
+  for(const m of tag.matchAll(/\s(?:src|href|poster)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi))check("/index.html",m[1]||m[2]||m[3]);
+ }
+ for(const [name,{bytes}] of files){
+  if(!name.endsWith(".css"))continue;
+  const css=bytes.toString("utf8").replace(/\/\*[\s\S]*?\*\//g,"");
+  for(const m of css.matchAll(/url\(\s*(?:"([^"]+)"|'([^']+)'|([^\s)]+))\s*\)/gi))check(name,m[1]||m[2]||m[3]);
+  for(const m of css.matchAll(/@import\s+(?:"([^"]+)"|'([^']+)')/gi))check(name,m[1]||m[2]);
+ }
+}
 function snapshot(root, profileDir) {
  const raw = readSafe(profileDir, "inventory.json");
  assert.equal(sha(raw), INVENTORY_SHA, "Changed package inventory");
@@ -33,14 +50,8 @@ function snapshot(root, profileDir) {
   assert.equal(sha(bytes), digest, "Missing or changed package file: " + name);
   files.set("/" + name, {bytes, type: types[path.extname(name)]});
  }
- // A valid inventory hash alone cannot detect omitted entry-page dependencies.
- const page = files.get("/index.html").bytes.toString("utf8").replace(/<!--[\s\S]*?-->/g, "");
- for (const [tag] of page.matchAll(/<(?:script|link)\b[^>]*>/gi)) {
-  const ref = tag.match(/\s(?:src|href)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/i);
-  if (!ref) continue;
-  const url = new URL(ref[1] || ref[2] || ref[3], "http://localhost/index.html");
-  if (url.origin === "http://localhost") assert.ok(files.has(url.pathname), "Unlisted index.html dependency: " + url.pathname);
- }
+ // A valid inventory hash alone cannot detect omitted entry-page or stylesheet dependencies.
+ assertDependencies(files);
  return {m:{port:47725}, files, receipt:{files:files.size, hash:INVENTORY_SHA}};
 }
 function start(root,{baseLine=false,ui=true,worker=true,power="off",desktop=false,profileDir=__dirname,testPort}={}){
@@ -83,4 +94,4 @@ if(desktop)assert.equal(power,"off","Desktop uses original arithmetic");
  });
  return {url,origin,receipt:snap.receipt,server,listen:()=>new Promise((resolve,reject)=>{server.once("error",reject);server.listen(port,"127.0.0.1",()=>{server.removeListener("error",reject);resolve(url)})})}
 }
-module.exports={start,snapshot};
+module.exports={start,snapshot,assertDependencies};

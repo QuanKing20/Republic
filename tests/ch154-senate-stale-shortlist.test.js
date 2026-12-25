@@ -47,3 +47,16 @@ test("expiry recruits a qualified same-party successor when no current candidate
  })())`));
  assert.equal(r.state,"expired");assert.equal(r.changed,true);assert.equal(r.party,r.required);assert.ok(r.age>=30);assert.equal(r.appointed,1);assert.equal(r.n,r.count);
 });
+for(const rule of ["A","P"])test("a successor governor fills an empty recruitment pool under rule "+rule,()=>{
+ const g=career();
+ const r=JSON.parse(g.run(`JSON.stringify((()=>{
+  SVAC.OH="${rule}";const sen=members("USS").find(x=>!x.P&&x.st===G.home);
+  if(!senAppOpen(sen))throw Error("no shortlist");
+  const it=G.inbox.find(i=>i.sub==="senapp"),slot=members("USS").indexOf(sen),n=members("USS").length,cls=sen.cls;
+  for(const w of members("SS").concat(G.USH.filter(x=>x.st===G.home)))if(!w.P)w.sc=1;
+  G.gov=mkExec("Governor",sen.p==="D"?"R":"D",h0().lean);G.off=-1;
+  expireInbox();const successor=members("USS")[slot];
+  return {state:it.st,changed:successor.id!==sen.id,party:successor.p,required:"${rule}"==="A"?G.gov.p:sen.p,age:ageOf(successor),appointed:successor.appt,n,count:members("USS").length,cls,actual:successor.cls};
+ })())`));
+ assert.equal(r.state,"expired");assert.equal(r.changed,true);assert.equal(r.party,r.required);assert.ok(r.age>=30);assert.equal(r.appointed,1);assert.equal(r.n,r.count);assert.equal(r.actual,r.cls);
+});
