@@ -179,7 +179,10 @@ function framed(x,o,kind=nkind(x)){const k=kind,l=OUT[o].lean,pt=(x.b.match(/\((
  return{h:T[0]+x.h,d:T[1]}}
 function pressOf(o){const seen=new Set(),arr=G.news.filter(x=>{const k=JSON.stringify([x.h,x.b]);if(seen.has(k))return false;seen.add(k);return true}).map(x=>({...x,k:nkind(x)})),pri={law:5,scandal:5,politics:4,fail:4,econ:3,disaster:4,misc:1};
  const sc=x=>(pri[x.k]||1)+(x.h.includes(G.home)||x.b.includes(G.home)?3:0)+(x.h.includes(G.me.nm)||x.b.includes(G.me.nm)?4:0)-(/ adopts:/.test(x.h)&&!x.h.startsWith(G.home)?3:0),lead=arr.slice(0,14).sort((a,b)=>sc(b)-sc(a))[0];return{lead,rest:arr.filter(x=>x!==lead).slice(0,9)}}
-function actorOf(x){const s=x.h+" "+x.b,names=[];for(const c of CHALL)for(const m of members(c))if(m.nm.length>5&&s.includes(m.nm)){names.push(m);if(names.length>1)break}if(names.length)return names[0];return null}
+// The person a story is about: a name in the headline wins, then "You …" means the player, then whoever is named first in the text.
+// (It used to take the first member in chamber order, so "You win the Governor race" carried the defeated rival's face.)
+function actorOf(x){const h=String(x.h||""),b=String(x.b||""),pick=(txt)=>{let best=null,bi=1e9;for(const c of CHALL)for(const m of members(c)){if(!m||!m.nm||m.nm.length<=5)continue;const i=txt.indexOf(m.nm);if(i>=0&&i<bi){best=m;bi=i}}return best};
+ const fromH=pick(h)||(()=>{let best=null,bi=1e9;const pl=(typeof G!=="undefined"&&G&&G.pool)||{};for(const id in pl){const m=pl[id];if(!m||!m.nm||m.nm.length<=5)continue;const i=h.indexOf(m.nm);if(i>=0&&i<bi){best=m;bi=i}}for(const m of [G.gov,G.prs]){if(m&&m.nm&&m.nm.length>5){const i=h.indexOf(m.nm);if(i>=0&&i<bi){best=m;bi=i}}}return best})();if(fromH)return fromH;if(/^You\b/.test(h)&&typeof G!=="undefined"&&G&&G.me)return G.me;return pick(b)}
 function opinion(o,lead,kindOverride){const a=appr(),h0_=h0(),mood=G.n.mood,l=OUT[o].lean;const t=G.off<0?"the political field open to challengers":a>58?"approval high":a<42?"approval falling":"opinion divided";
  const e=h0_.u>6?"unemployment is a worry":h0_.u<4.2?"jobs are plentiful":"the economy is steady";
  if(lead){const kind=kindOverride||nkind(lead),takes={
@@ -189,6 +192,11 @@ function opinion(o,lead,kindOverride){const a=appr(),h0_=h0(),mood=G.n.mood,l=OU
  politics:["Look beyond the personalities to what their choices mean for public services and voters.","The campaign should be judged on its record and the commitments it can afford to keep.","Watch which coalitions form and what their participants ask for in return."],
  disaster:["The first concern is whether households can recover and basic services are restored.","Emergency resources should reach those affected without losing fiscal oversight.","Recovery and the effectiveness of public decisions will be the next developments to track."],
  econ:["The household impact matters as much as national aggregates.","Revenue, borrowing costs and the durability of growth matter alongside the headline.","Compare the latest figures with prior quarters and separate observed changes from policy claims."]};
+ const R=G.rwl&&lead.rk&&G.rwl[lead.rk];
+ if(R&&R.p&&(R.who||R.won)){const win=R.who||"You",d=R.p=="D",r=R.p=="R",off=R.k=="pres"?"the presidency":R.k=="gov"?"the governorship":R.k=="seat"?"the seat":"the office",own=l<0?d:l>0?r:null;
+  if(own===true)return `${R.who?R.who+" wins":"You win"} ${off}, and this paper’s readers will say it was earned. A mandate is only a promise to deliver: the first budget and the first appointments will show whether it is kept.`;
+  if(own===false)return `This paper did not back ${R.who||"the winner"}, and says so plainly. The result is the voters’ to give. ${R.who?"The winner":"You"} will now be judged on the budget and the appointments, not the campaign.`;
+  return `The voters have chosen, and the paper’s job now is to hold the result to account. ${R.who?"The winner":"You"} will be measured by the first budget, the first appointments and whether campaign promises survive contact with the legislature.`}
  if(takes[kind])return `On today’s lead: “${lead.h}”. ${takes[kind][l<0?0:l>0?1:2]} ${kind==="econ"?sn(G.home)+" unemployment is "+f1(h0_.u)+"%.":""}`.trim();
  }
  return l<0?`Working families will judge ${G.home}’s leaders on whether ${e}. With ${t}, the question is who gets the benefit of the doubt.`:l>0?`The budget office keeps score even when politicians do not. ${e[0].toUpperCase()+e.slice(1)}. With ${t}, the bills now moving will show who is serious about spending.`:`${e[0].toUpperCase()+e.slice(1)}. With ${t}, the next session will test whether the parties can still cut deals.`}

@@ -3,6 +3,8 @@
 // committees, and a real bill procedure (committee -> calendar -> floor -> other chamber -> conference -> executive -> override).
 const CHN={SH:"State House",SS:"State Senate",USH:"U.S. House",USS:"U.S. Senate"},OFFCH={0:"SH",3:"SS",4:"USH",5:"USS"},CHOFF={SH:0,SS:3,USH:4,USS:5},SLOTS={SH:3,SS:3,USH:3,USS:2},CHALL=["SH","SS","USH","USS"];
 const COMS=[["fin","Finance & Revenue"],["lab","Labor & Human Services"],["edu","Education"],["hlt","Health"],["inf","Infrastructure"],["hou","Housing"]],CAT2COM={edu:"edu",hlt:"hlt",inf:"inf",wel:"lab",hou:"hou"};
+// appropriations only: a line-item veto strikes spending items, never tax, credit or exemption provisions (Wisconsin's wider partial veto is a documented simplification)
+const APPR=["sp","program","grant","housing"];
 const TYCOM={tax:"fin",bracket:"fin",credit:"fin",exempt:"fin",repeal:"fin",mw:"lab",reg:"lab",rentcap:"hou",housing:"hou"},FISC=["tax","bracket","credit","exempt","sp","program","grant","housing"];
 const NUMF=["d","per","budget","total","amt","cap","lvl"];
 let IX=null;
@@ -15,12 +17,16 @@ function nmem(dl,p0,pf){const p=p0||((dl+gs()*4)>0?"D":"R");return dec({id:G.pid
 // table; if the state list ever differs, the same method (equal proportions, 2 U.S.C. 2a) runs on the game's populations. Source: Census Bureau, "Apportionment Data" (2020);
 // the electoral votes agree with the 2024 results table (Wikipedia "2024 United States presidential election"). docs/research/state-lean-2024.md
 const HOUSE2020={AL:7,AK:1,AZ:9,AR:4,CA:52,CO:8,CT:5,DE:1,FL:28,GA:14,HI:2,ID:2,IL:17,IN:9,IA:4,KS:4,KY:6,LA:6,ME:2,MD:8,MA:9,MI:13,MN:8,MS:4,MO:8,MT:2,NE:3,NV:4,NH:2,NJ:12,NM:3,NY:26,NC:14,ND:1,OH:15,OK:5,OR:6,PA:17,RI:2,SC:7,SD:1,TN:9,TX:38,UT:4,VT:1,VA:11,WA:10,WV:2,WI:8,WY:1};
+// Each state's two Senate seats belong to two of the three classes (Constitution, Article I, section 3; senate.gov "Classes of senators"). Class 1 is up in 2030, 2036, 2042;
+// class 2 in 2032, 2038, 2044; class 3 in 2028, 2034, 2040. `cls` is 0 for class 3, 1 for class 1 and 2 for class 2 (clsOf(year)). The 2026 specials (Ohio and Florida,
+// class 3 seats vacated by Vance and Rubio) are over when the game opens in 2027; those seats return to the ballot in 2028.
+const SENCL={AL:[2,3],AK:[2,3],AZ:[1,3],AR:[2,3],CA:[1,3],CO:[2,3],CT:[1,3],DE:[1,2],FL:[1,3],GA:[2,3],HI:[1,3],ID:[2,3],IL:[2,3],IN:[1,3],IA:[2,3],KS:[2,3],KY:[2,3],LA:[2,3],ME:[1,2],MD:[1,3],MA:[1,2],MI:[1,2],MN:[1,2],MS:[1,2],MO:[1,3],MT:[1,2],NE:[1,2],NV:[1,3],NH:[2,3],NJ:[1,2],NM:[1,2],NY:[1,3],NC:[2,3],ND:[1,3],OH:[1,3],OK:[2,3],OR:[2,3],PA:[1,3],RI:[1,2],SC:[2,3],SD:[2,3],TN:[1,2],TX:[1,2],UT:[1,3],VT:[1,3],VA:[1,2],WA:[1,3],WV:[1,2],WI:[1,3],WY:[1,2]};
 function apportion(){const ids=Object.keys(G.S);if(ids.length==50&&ids.every(i=>HOUSE2020[i]))return{...HOUSE2020};const seats={};ids.forEach(i=>seats[i]=1);
  for(let k=ids.length;k<435;k++){let b=null,bv=-1;for(const i of ids){const n=seats[i],v=G.S[i].pop/Math.sqrt(n*(n+1));if(v>bv){bv=v;b=i}}seats[b]++}return seats}
 function initInst(){G.pid=G.pid||1000;G.ap=apportion();G.ev={};G.USH=[];G.USS=[];G.sen=[];G.bills=[];G.done=[];G.act={};G.ld={};G.cm={};G.floor=[];G.recon=-9;G.pcm=null;
  const ids=Object.keys(G.S),h=h0();ids.forEach((id,i)=>{const s=G.S[id];G.ev[id]=G.ap[id]+2;
   {const pf=distBuild(s.lean,G.ap[id],id);for(let k=0;k<G.ap[id];k++)G.USH.push(Object.assign(nmem(pf[k].dl,null,pf[k]),{st:id,dist:k+1}))}
-  [i%3,(i+1)%3].forEach(c=>G.USS.push(Object.assign(nmem(s.lean+gs()*7),{st:id,cls:c})))});
+  (SENCL[id]?SENCL[id].map(n=>[,1,2,0][n]):[i%3,(i+1)%3]).forEach(c=>G.USS.push(Object.assign(nmem(s.lean+gs()*7),{st:id,cls:c})))});
  if(G.home!="NE"){const N=SIZES[G.home][1],pf=distBuild(h.lean,N,G.home);for(let i=0;i<N;i++)G.sen.push(Object.assign(nmem(pf[i].dl,null,pf[i]),{dist:i+1}))}
  G.prs=G.prs||{nm:pick(FN)+" "+pick(LN),p:G.n.pp,ideo:(G.n.pp=="D"?-.4:.4)+gs()*.15,int:.5};
  IX=null;CHALL.forEach(organize);G.inst=1}
@@ -89,7 +95,9 @@ function relUpdate(M,b,yes){settle(M,b,yes);recVote(M,b,yes);favSettle(M,b);cauV
   if(b.cmt&&b.cmt[m.id]>0&&!y){remember(m,"betray",0,"",b.id);brokeBy(m,b)}
   else remember(m,"vote",y?3:pr?(close?-1:-.3):(close?-2:-.5),`${y?"voted for":pr?"voted Present on":"voted against"} your ${b.t}`,b.id)}}
  else{const me=M.find(m=>m.P);if(!me)return;const sp=who(b.sp.id),pv=me.v,w=pv===1?"for":pv===2?"Present on":"against";if(b.fv)pub("vote",pv===1?.3:pv===2?0:-.2,`You voted ${w} ${b.t}`);
-  if(sp&&!sp.P){const close=Math.abs(G.me.ideo-b.i)<.6;remember(sp,"vote",pv===1?2:pv===2?(close?-.6:-.2):(close?-1.5:-.5),`you voted ${w} their ${b.t}`,b.id)}}}
+  if(sp&&!sp.P){const close=Math.abs(G.me.ideo-b.i)<.6;remember(sp,"vote",pv===1?2:pv===2?(close?-.6:-.2):(close?-1.5:-.5),`you voted ${w} their ${b.t}`,b.id);
+  // a Nay that decided the roll call is remembered far longer than one more vote on the losing side
+  if(pv===0){const c=v=>M.filter(m=>m.v===v).length,r0={M,y:c(1),n:c(0),p:c(2),nv:c(3)},r1={...r0,y:r0.y+1,n:r0.n-1};if(!carried(b.ch,r0)&&carried(b.ch,r1))remember(sp,"slight",-6,`your Nay decided the vote and killed their ${b.t}`,b.id)}}}}
 // ---- committee
 // A press buys a session of urgency, not permanent immunity: work the bill, its chair, or the public in the last two quarters
 // and the leader and committee chair treat it as live. Older saves that only carry the old flag keep it until they are worked.
@@ -291,10 +299,27 @@ function deskTell(b,sign){const sp=b.sp&&b.sp.id?who(b.sp.id):null;
 function deskMoment(b,kind,f,x,ovr,rs,cs){const ex=f?"President":"Governor",who=b.sp.id==0?"you":nmOf(b.sp.id),vt=((b.rcl&&b.rcl.y)||[]).length;const rc=(b.rc||[]).filter(r=>r.kind!="override").slice(-2).map(r=>`${CHN[r.ch]} ${r.y}–${r.n}`).join("; ");
  if(kind=="veto"){const mine=G.off==(f?2:1);
   moment("veto"+b.id,mine?"You vetoed it":"Your bill was vetoed",b.t,[[mine?"Your decision:":"Who vetoed it:",mine?`you returned ${b.t} to the ${CHN[b.ch]} unsigned.`:`${ex} ${x.nm} (${x.p}) returned ${b.t} unsigned.`],rc?["The vote it passed by:",rc+"."]:null,[mine?"Whose bill:":"Sponsor:",who=="you"?"yours.":who+" carried it."],ovr?["The override:",`${rs.map((r,i)=>CHN[cs[i]]+" "+r.y+"–"+r.n).join("; ")}. The veto was overridden and the bill became law anyway.`]:["The override:",`${rs.map((r,i)=>CHN[cs[i]]+" "+r.y+"–"+r.n).join("; ")}; ${ovLab(cs[0])} needed in each chamber. The veto stands and the bill is dead.`],mine?["What next:","Members who voted for it, and the groups it was for, will remember. The sponsor will not forget it either."]:["What next:","You may refile a changed bill, or take the argument to voters."]])}
- else{const o=provSig(b.fin);moment("law"+b.id,"You signed it into law",b.t,[["Your decision:",`you signed ${b.t} as ${ex}.`],["What it does:",b.fin.map(p=>D(p,h0(),f)).slice(0,4).join("; ")+"."],rc?["The vote it passed by:",rc+"."]:null,["Sponsor:",who=="you"?"yours.":who+" carried it."],["What next:","Provisions take effect as scheduled; watch the Laws and Economy tabs, and a court challenge is possible."]])}}
+ else{const o=provSig(b.fin);moment("law"+b.id,"You signed it into law",b.t,[["Your decision:",`you signed ${b.t} as ${ex}.`],["What it does:",b.fin.map(p=>D(p,h0(),f)).slice(0,4).join("; ")+"."],b.ilv?["Your line-item veto:",b.ilvo?`you struck ${b.ilvt}, and the legislature voted to restore it, so it stands.`:`you struck ${b.ilvt}. The legislature could not muster ${ovLab(chs(false)[0])} in each chamber to restore it.`]:null,rc?["The vote it passed by:",rc+"."]:null,["Sponsor:",who=="you"?"yours.":who+" carried it."],["What next:","Provisions take effect as scheduled; watch the Laws and Economy tabs, and a court challenge is possible."]])}}
+// Line-item veto: 44 states let the governor strike items from a spending bill; Indiana, Nevada, New Hampshire, North Carolina, Rhode Island and Vermont do not, and the President
+// has none (Clinton v. City of New York, 1998). Sources: Ballotpedia, "Line item veto authority"; NPR on the 1998 ruling (read 2026-12-25). Simplification: only appropriations
+// (APPR provisions: sp, program, grant, housing) can be struck, and a struck item is not put to an override vote.
+const NOILV=new Set(["IN","NV","NH","NC","RI","VT"]),hasILV=st=>!NOILV.has(st);
+function itemVeto(b,x,P,signing){if(b.lvl=="F"||!hasILV(G.home)||P.length<2)return null;
+ const struck=P.filter(p=>APPR.includes(p.t)&&vetoes(x,b,bv(b,[p]))),R=P.filter(p=>!struck.includes(p));
+ return struck.length&&R.length&&(signing||!vetoes(x,b,bv(b,R)))?{struck,R}:null}
+// Strike the items, sign the rest, then let the legislature vote on putting the struck items back (the same override rule as a whole-bill veto: ovRule of each chamber).
+function ilvApply(b,x,struck,R,P,mine){const cs=chs(false).filter(c=>members(c).length),rs=cs.map(c=>chamberVote(b,c,struck,"override")),ovr=rs.every((r,i)=>overrides(cs[i],r));
+ b.ilv=struck.length;const who1=mine?"you":x.nm,list=struck.map(p=>D(p,h0())).join("; ");b.ilvt=(struck.length==1?"the item to ":"these items: ")+list;
+ if(ovr){b.fin=P;b.ilvo=1;log(b,b.ch,"override",`Governor ${who1} struck ${b.ilvt}; the legislature overrode the line-item veto (${rs.map((r,i)=>CHN[cs[i]]+", Yeas "+r.y+", Nays "+r.n).join("; ")}; ${ovLab(cs[0])} needed in each chamber), so the items stand.`);news(`Legislature restores items vetoed by ${mine?G.me.nm:x.nm}`,`${struck.length} line-item veto${struck.length==1?"":"es"} overridden in ${b.t}.`)}
+ else{b.fin=R;log(b,b.ch,"veto",`Governor ${who1} signed the bill after a line-item veto: struck ${b.ilvt}. The override failed (${rs.map((r,i)=>CHN[cs[i]]+", Yeas "+r.y+", Nays "+r.n).join("; ")}; ${ovLab(cs[0])} needed in each chamber).`);news(`${mine?G.me.nm:x.nm} line-item vetoes ${b.t}`,`${struck.length} item${struck.length==1?"":"s"} struck from the bill.`)}
+ return !ovr}
+// the spending items in a bill awaiting the player governor's signature that a line-item veto could strike (indices into the bill's provisions)
+const ilvItems=b=>b.lvl=="F"||!hasILV(G.home)||(b.fin||[]).length<2?[]:b.fin.map((p,i)=>APPR.includes(p.t)?i:-1).filter(i=>i>=0);
 function execStep(b){const f=b.lvl=="F",x=exOf(b),P=b.fin,bb=bv(b,P),mine=G.off==(f?2:1),a=G.act["x"+b.id];let sign;
  if(mine){if(a===undefined&&!b.wait){b.wait=1;log(b,b.ch,"exec",`Awaiting your decision as ${f?"President":"Governor"}.`);return}sign=a!==undefined?a==1:vote(G.me,bb)>0;deskTell(b,sign)}
- else{const prom=G.dl.find(d=>d.st=="open"&&d.k=="sign"&&d.bill==b.id&&d.by=="them");sign=prom?true:!(vetoes(x,b,bb)&&!ovSafe(b));if(prom)closeDeal(prom,true,"signed as the executive promised")}
+ else{const prom=G.dl.find(d=>d.st=="open"&&d.k=="sign"&&d.bill==b.id&&d.by=="them");sign=prom?true:!(vetoes(x,b,bb)&&!ovSafe(b));if(prom)closeDeal(prom,true,"signed as the executive promised");
+  const iv=itemVeto(b,x,P,sign);if(iv){sign=true;ilvApply(b,x,iv.struck,iv.R,P,false)}}
+ if(sign&&mine&&!f){const pick=(G.act["i"+b.id]||[]).filter(i=>ilvItems(b).includes(i)),struck=pick.map(i=>P[i]);if(struck.length&&struck.length<P.length)ilvApply(b,x,struck,P.filter((p,i)=>!pick.includes(i)),P,true)}
  if(sign){const own=b.sp.id==0&&!b.req||b.req;lawOf(b,false);if(mine&&!own)deskMoment(b,"sign",f,x);return}
  log(b,b.ch,"veto",`${f?"President":"Governor"} ${mine?"you":x.nm} (${mine?G.me.p:x.p}) vetoed the bill (ideology gap ${f2(xgap(x,bb))}).`);
  const cs=chs(f).filter(c=>members(c).length),rs=cs.map(c=>chamberVote(b,c,P,"override"));

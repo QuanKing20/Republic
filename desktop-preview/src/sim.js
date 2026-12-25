@@ -42,11 +42,11 @@ function elect(yr){driftDist();const maj0=Object.fromEntries(CHALL.map(ch=>[ch,G
    // A governor or president is not on the ballot for the legislature but lives with the result: say what it changes for the office.
    else if((G.off==1&&(ch=="SH"||ch=="SS"))||(G.off==2&&(ch=="USH"||ch=="USS"))){const mine=G.me.p===L2.maj,pres=G.off==2,T=!pres&&G.ex&&G.ex.bud&&(G.ex.bud.st=="draft"||G.ex.bud.st=="talks")?(()=>{try{return bTally().ch[ch]}catch(e){return null}})():null,cf=ch=="USS"?" and confirms your nominees":"";
     post("exec",{key:"swing"+ch+yr,sub:"swing",t:`${PN2(L2.maj)} take control of the ${CHN[ch]}`,body:`The ${CHN[ch]} now has a ${L2.maj=="D"?"Democratic":"Republican"} majority under ${nmOf(L2.lead)}, ${L2.seats.D} Democrats to ${L2.seats.R} Republicans. ${mine?`Its leader is in your party, so your agenda has a friendlier floor.`:`${nmOf(L2.lead)} decides what reaches the floor${cf}, so your bills, ${pres?"budget request":"budget"} and appointments now depend on winning over that caucus.`}${T?` Your open budget draft stands at ${T.y} of ${T.y+T.n} Yeas there (${T.ok?"enough to pass":"short of a majority"}).`:""}`,why:"Chambers are reorganized after each election: new leaders, new committee chairs, and the leader's priorities set what reaches the floor.",opts:[{id:"go",l:"Open the Executive tab"}],tab:"Executive",dl:3,pri:4})}}}
- out.forEach(o=>news(o[0],o[1]))}
+ out.forEach(o=>news(o[0],o[1],o[2]))}
 const ngDom=()=>({st:$("st").value,pt:$("pt").value,sd:$("sd").value,se:$("se").value,nm:$("nm").value,ix:+$("ix").value,bg:$("bg").value});
 function newGame(c){SVWARN=0;SVFAIL="";c=c&&c.st?c:ngDom();const st=c.st,pt=c.pt;R=+c.sd||(Date.now()%99991);dfReset();
  const S={};RAW.split(",").forEach(a=>{const s=mk(a);S[s.id]=s});const h=S[st],N=SIZES[st][0];
- G={S,home:st,n:{q:0,gap:0,inf:2.5,r:3.8,u:4,h:5,tb:6.6,aw:65,mood:0,pp:"R",rec:0},leg:[],off:0,yrs:0,cap:4,bud:8,stf:0,fl:0,met:{},cash:0,news:[],laws:[],floor:[],bid:1,lid:1,run:"seat",P:null,E:null,cal:2};
+ G={S,home:st,n:{q:0,gap:0,inf:2.5,r:3.8,u:4,h:5,tb:6.6,aw:65,mood:0,pp:"R",rec:0},leg:[],off:0,yrs:0,cap:4,bud:8,stf:0,fl:0,met:{},cash:0,news:[],laws:[],floor:[],bid:1,lid:1,run:"seat",P:null,E:null,cal:2};settleStart();
  // districts: the state is a mix of places; the player gets a real one (safe, competitive or uphill for their party), chosen on the setup screen
  const PF=distBuild(h.lean,N,st),sg=pt=="D"?1:-1,tgt=({safe:20,up:-10}[c.se])||0;let bi=0,bd=1e9;PF.forEach((x,i)=>{const d=Math.abs(x.dl*sg-tgt)+rnd()*3;if(d<bd){bd=d;bi=i}});const pp=PF.splice(bi,1)[0];
  G.leg.push({id:0,P:1,nm:esc(String(c.nm||"You").trim().slice(0,30)||"You"),p:pt,ideo:Number.isFinite(+c.ix)?+c.ix/100:0,amb:.7,loy:.5+(c.loy||0),int:.6,rsk:.5+(c.rsk||0),yrs:0,cash:0,rel:0,mem:[],cat:"edu",dl:pp.dl,sc:0,ar:pp.ar,dst:{...pp,no:1+Math.floor(rnd()*N)}});
@@ -217,7 +217,7 @@ function stress(){const live=G,r0=R,dr0=DR;let lo=99,hi=0,rc=0,pp,n,h;
   for(let i=0;i<120;i++){const o=G.n.rec;tick(1);lo=Math.min(lo,G.n.u);hi=Math.max(hi,G.n.u);if(!o&&G.n.rec)rc++;if(G.n.pp!=pp[pp.length-1])pp.push(G.n.pp)}
   n=G.n;h=G.S[G.home];STX=`30 years from this save (your game is untouched): national unemployment ${f1(lo)} to ${f1(hi)}%, ${rc} recessions, inflation ends at ${f1(n.inf)}%, ${G.home} population ${f2(h.pop)}M, presidents ${pp.join(" then ")}.`}
  finally{G=live;R=r0;DR=dr0;IX=null}render()}
-function fund(){if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;const a=fundRaise();msg=`Raised $${a}k from donors and allies.`;render()}
+function fund(){if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;const a=fundRaise();msg=`Raised ${mny(a)} from donors and allies.`;render()}
 function swp(){const me=G.me;me.p=me.p=="D"?"R":"D";CHALL.flatMap(members).forEach(m=>{if(!m.P&&m.p!=me.p)remember(m,'sw',-6*(.5+m.loy),'you switched parties',0)});news(`${me.nm} switches to the ${me.p=="D"?"Democratic":"Republican"} Party`,"Former colleagues call it opportunism and trust drops, most among loyal partisans. The new caucus is wary but welcomes the vote.");render()}
 function res(){if(G.off==1)gzMark(G.me);G.off=-1;G.bud=0;G.stf=0;syncSeat();news(G.me.nm+" resigns","You leave office. You can run for a seat again at the next election.");render()}
 function an(){const h=G.S[G.home],ch=draftCh(),fed=FEDQ(ch),txt=curDraft(),r=parse(txt,h,fed);
