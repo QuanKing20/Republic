@@ -335,7 +335,7 @@ STY.con={gap:3,title:s=>{const a=s.cast.a,d=a&&AGD.find(x=>x[0]==a.id);return`${
  urgent:()=>false,
  step(s){const d=s.d,a=agOf(d.l,d.aid),c=who(s.cast.c.id),age=G.n.q-s.t0;if(!a||!c){sxEnd(s);return}
   if(d.res&&age>=1){sxEnd(s,`${c.nm}’s case was settled${d.how?` (${d.how})`:""}. A thank-you note arrives.`);return}
-  if(!d.res&&s.stg==0&&age>=3){sxStage(s,1);sxLog(s,`${c.nm} gives up on the agency and goes to the paper.`);sxCover(s,`${c.nm}: ${CON_ISS[a.iss][0]} stuck for ${d.mo+3} months`,`${c.nm}, a ${c.job}, tells the ${OUT[jr0().out].n} that ${AGT[d.l][d.aid]} has not answered. ${s.acted?"Your office says it is working on it.":"Your office did not return calls."}`,"","");if(!s.acted){remember(c,"slight",-5,"your office ignored them",0);if(G.off>=0)pub("service",-.5,`You ignored a constituent’s case at ${AGT[d.l][d.aid]}`)}}
+  if(!d.res&&s.stg==0&&age>=3){sxStage(s,1);sxLog(s,`${c.nm} gives up on the agency and goes to the paper.`);sxCover(s,`${c.nm}: ${CON_ISS[a.iss][0]} stuck for ${d.mo+3} months`,`${c.nm}, ${aAn(c.job)} ${c.job}, tells the ${OUT[jr0().out].n} that ${AGT[d.l][d.aid]} has not answered. ${s.acted?"Your office says it is working on it.":"Your office did not return calls."}`,"","");if(!s.acted){remember(c,"slight",-5,"your office ignored them",0);if(G.off>=0)pub("service",-.5,`You ignored a constituent’s case at ${AGT[d.l][d.aid]}`)}}
   else if(!d.res&&s.stg==1&&age>=3)sxEnd(s,`${c.nm}’s case dragged on without a decision.`)},
  ask(s){const d=s.d,a=agOf(d.l,d.aid),c=who(s.cast.c.id);if(!a||!c||s.stg>0||d.res||G.off<0)return null;const h=headOf(a),opts=[];
   opts.push({id:"call",l:`Call ${h?h.nm:"the agency"} about the case (1 slot)`});
