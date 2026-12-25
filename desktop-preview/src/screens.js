@@ -327,9 +327,11 @@ function officeDeskH(W){
  const cab=exec?W.inbox.filter(i=>i.sub==="cab"):[];
  const rows=[],read=[];
  if(W.brk)rows.push(`<div class="office-urgent" style="--k:${sxKc(W.brk)}"><span class="pulse"></span><div><small class="tag">Breaking</small><b>${esc(W.brk.t)}</b><p>${esc((W.brk.log[W.brk.log.length-1]||{}).t||"")}</p></div><button onclick="SXV=${W.brk.id};tab='Stories';render()">${esc(sxStatus(W.brk).lbl)}</button></div>`);
- for(const it of W.inbox)if(!cab.includes(it))rows.push(itemH(it));
- for(const s of W.dec)if(s!==W.brk)rows.push(officeStoryRow(s));
- for(const b of W.sig)rows.push(officeSignatureRow(b));
+ // the most important decision first (deskRank in office.js): what closes this quarter and costs something to miss, then requests, stories and letters; equal ranks keep their order
+ {const ent=[];for(const it of W.inbox)if(!cab.includes(it))ent.push([deskRank(it),itemH(it)]);
+  for(const s of W.dec)if(s!==W.brk)ent.push([45,officeStoryRow(s)]);
+  for(const b of W.sig)ent.push([80,officeSignatureRow(b)]);
+  rows.push(...ent.map((e,i)=>({e,i})).sort((x,y)=>y.e[0]-x.e[0]||x.i-y.i).map(o=>o.e[1]))}
  for(const s of W.other.slice(0,2))read.push(officeStoryRow(s));
  // A file that can only be read is never the first control. When nothing awaits an answer,
  // the desk leads with the act (a nomination or the chamber's work) and the files follow.
