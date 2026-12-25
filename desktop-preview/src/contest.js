@@ -26,9 +26,13 @@ function contestOffice(C){
 // state of 6.7M); President $1.175B (Harris campaign, FEC 2024); statehouse $1.7 and state senate $1.4 per resident of the district and governor $4 per resident are documented ESTIMATES
 // (Michigan incumbents $173k and $337k, Wyoming $13k and $18k, Nebraska over $100k; Wisconsin's record 2022 governor race cost $164M). Game winner baselines (thousand game dollars, Ohio): see docs/research/campaign-money.md.
 const MNYG={seat:37,ss:92,ush:63,uss:180/11.8,gov:193/11.8,pres:560};
-function mfac(k,st){const h=G.S[st||G.home],P=h.pop*1e6,z=SIZES[h.id]||[100,40];
- const real=k=="seat"?1.7*P/z[0]/1000:k=="ss"?1.4*P/z[1]/1000:k=="ush"?2790:k=="uss"?3.96*h.pop*1000:k=="gov"?4*h.pop*1000:1074000;
- const game=k=="uss"||k=="gov"?MNYG[k]*h.pop:MNYG[k];return real/game}
+// Real cost of an average winning campaign, in thousands of dollars (the figure the game's baseline winner spending is mapped onto).
+// Senate and governor: $26.5 million at the average state (6.7 million people) times (population / 6.7 million) to the power 0.47. The exponent is a fit to FEC disbursements of the 59 Senate winners with data in 2022 and 2024
+// (docs/research/campaign-money.md): cost grows with the square root of population, not in proportion, so California is about $61 million (Schiff 2024: $62.8 million) and Wyoming about $8 million (Barrasso: $6.9 million).
+// The governor curve reuses the shape (ESTIMATE) and the $4 per resident anchor at the average state.
+function mreal(k,st){const h=G.S[st||G.home],P=h.pop*1e6,z=SIZES[h.id]||[100,40],sq=Math.pow(h.pop/6.7,.47);
+ return k=="seat"?1.7*P/z[0]/1000:k=="ss"?1.4*P/z[1]/1000:k=="ush"?2790:k=="uss"?26530*sq:k=="gov"?26800*sq:1074000}
+function mfac(k,st){const h=G.S[st||G.home],game=k=="uss"||k=="gov"?MNYG[k]*h.pop:MNYG[k];return mreal(k,st)/game}
 function moneyK(){if(G.camp)return contestOffice(G.camp);return MNYG[G.run]!=null?G.run:"seat"}
 // One money format for the whole game: usdM (util.js, takes millions) when it exists; the older local spelling is only the fallback for a build without it.
 function mnyF(d){if(typeof usdM==="function"&&Math.abs(d)>=1e6)return usdM(d/1e6);const a=Math.abs(d),t=(v,n)=>String(+v.toFixed(n));return a>=1e9?"$"+t(d/1e9,2)+" billion":a>=1e6?"$"+t(d/1e6,a>=1e7?1:2)+" million":a>=1e3?"$"+Math.round(d/1e3)+"k":"$"+Math.round(d)}
