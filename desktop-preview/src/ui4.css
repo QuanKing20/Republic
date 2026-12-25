@@ -937,3 +937,9 @@ html body .shell .view[data-screen="Justice"] .economic-report>.c.just-draft>h3,
 @media (max-width:1500px){html body .shell .view[data-screen="Justice"] .economic-report>.c.just-draft{grid-template-columns:repeat(2,minmax(0,1fr))}}
 html body .shell .view[data-screen="Justice"] .economic-report>.c.just-draft .row{display:flex!important;align-items:flex-start;justify-content:space-between;gap:14px}
 html body .shell .view[data-screen="Justice"] .economic-report>.c.just-draft .row button{flex:none;margin:0}
+html body .shell .view[data-screen="Justice"] .economic-report>.c.just-draft .n>.row{flex-direction:row!important;align-items:flex-start!important}
+html body .shell .view[data-screen="Justice"] .economic-report>.c.just-draft .n>.row>span{flex:1 1 auto!important}
+/* Chamber: caucus strip and the record disclosure form one even row */
+html body .shell .view .lgx-a-grid:has(.lgx-caucus){align-items:stretch}
+html body .shell .view .lgx-a-grid>.lgx-record-all{padding:14px 16px;background:#0f1a24;border:1px solid #223240;border-radius:8px;align-self:stretch}
+html body .shell .view .lgx-a-grid>.lgx-record-all>summary{font-size:15px;color:#f3ecd6;cursor:pointer}
