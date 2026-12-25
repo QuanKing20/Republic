@@ -11,6 +11,7 @@ const RULES = [
   ["1 with a plural noun", /(?<![\d.,])1 (?:seats|incumbents|pts|points|comebacks|votes|bills)\b/],
   ["abbreviated points in a sentence", /\bby \d+(?:\.\d+)? pts\b/],
   ["hyphen as a minus sign", /\bnet -\d/],
+  ["money as raw millions or yrs", /\$\d[\d,.]*M\b|\d yrs\b/],
   ["double space", /\S {2,}\S/],
   ["raw value", /\b(undefined|NaN|\[object|\$\{)/],
   ["possessive without a noun", /(?:Speaker|Gov\.|Governor) [^|.]*’s the /],
