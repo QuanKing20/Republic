@@ -29,3 +29,9 @@ test("the report is dropped quietly if the player has left the governor's office
   const g = mk(24); disaster(g, "decl"); g.run("G.off=0"); for (let i = 0; i < 4; i++) g.run("tick(1)");
   assert.equal(g.run("openI().find(i=>i.sub=='rec')"), undefined);
 });
+test("the follow-up names the player's own choice and sorts ahead of other desk items due the same quarter", () => {
+  const g = mk(24); disaster(g, "decl"); const it = toReport(g);
+  assert.match(it.t, /^Follow-up to your emergency declaration: flood recovery is /);
+  assert.equal(it.fu, 1); assert.equal(it.pri, 9);
+  assert.equal(g.run("inboxOrder"+"&&openI().sort(inboxOrder)[0].sub"), "rec", "it leads the queue");
+});
