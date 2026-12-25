@@ -9,3 +9,7 @@
 - State sales tax (2026): https://taxfoundation.org/data/all/state/2026-sales-tax-rates/ (read; none: AK DE MT NH OR).
 - Top corporate income tax (2026): https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/ (read; gross receipts instead: NV OH TX WA; none: SD WY).
 - Property tax rates are still the generic 1.1 (not sourced yet). Balance check: 50 states, 20 idle years: reserves 0 to 75% of revenue, no arrears, unemployment 3.3 to 6.8 (preview: reserves 0 to 61%, unemployment 5.2 to 7.4).
+
+## Settled opening economy (applied)
+- `settleStart()` (economy.js) steps a copy of every state for 16 quarters with no policy and neutral national inputs and stores, per quarter, the gap between the state's real unemployment rate (BLS, Nov 2026) and the model's own moving target (`s.ucs`), so a state stays on its real rate while nothing changes. The random stream is untouched. Minimum wages are the Department of Labor's 2026 table.
+- The earlier regression in 'Your laws in practice' was not a settling transient: Florida (real $15 wage) passed a "Wage Uniformity Act" through its NPC legislature that cut the wage to the $7.25 floor within six quarters. That bill is now only filed for wages within $2.50 of the floor (a deliberate simplification: states do not repeal higher minimum wages; Florida's is constitutional).
