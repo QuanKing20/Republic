@@ -25,6 +25,14 @@ function remember(m,k,w,t,b){if(!m||m.P)return;if(!t){if(!w)return;t=w<0?"someth
 const relLbl=m=>m.bt&&m.rel<0?"feels betrayed by you":m.rel>=40?"close ally":m.rel>=15?"friendly":m.rel>-15?(m.mem&&m.mem.length?"cordial":"has not dealt with you"):m.rel>-40?"wary of you":"hostile to you";
 function pub(k,w,t){G.pub=G.pub||[];G.pub.unshift({q:G.n.q,k,w,t});if(G.pub.length>150)G.pub.length=150}
 const appr=()=>cl(Math.round(50+(G.pub||[]).reduce((a,e)=>a+wt(e),0)),5,95);
+// Job approval without the economy: the election already counts the economy once ("Economic mood" in vs()), so the "Public record" term reads this.
+const apprX=()=>cl(Math.round(50+(G.pub||[]).reduce((a,e)=>a+(e.k=="econ"?0:wt(e)),0)),5,95);
+// Voters hold whoever runs an economy to account for it: a governor for the state's, a president for the nation's. Each quarter the sentiment index of that economy (the same
+// one the election reads: wages against prices and jobs) is added to approval as an "econ" event. A governor is held less responsible than a president (state economies follow
+// the nation, so 0.6 of it). Everyone else is judged on their own record. Pure with respect to random numbers; writes only G.pub. The text appears once a year so the lists stay readable.
+function econAppr(){if(G.off!=1&&G.off!=2)return;const gv=G.off==1,s=gv?G.S[G.home]:G.n;if(!s||!Number.isFinite(s.mood))return;const w=+(.5*(gv?.6:1)*s.mood).toFixed(2);if(Math.abs(w)<.05)return;
+ const where=gv?sn(G.home):"the nation",ue=`unemployment is ${f1(s.u)}%`+(gv?"":`, inflation ${f1(G.n.inf)}%`);
+ pub("econ",w,G.n.q%4==0?(s.mood>=.6?`The economy of ${where} is strong: ${ue}`:s.mood<=-.6?`The economy of ${where} is weak: ${ue}`:`The economy of ${where} is steady: ${ue}`):"")}
 // Standing for keeping promises counts only the last six years (credOf), the same window colleagues use when they decide whether to trust a commitment.
 // The lifetime tally G.rep is kept for the record, but it must not follow a member forever: a record repaired by keeping your word is repaired.
 const word=()=>{const c=credOf();return(c.k+1)/(c.k+c.b*2+2)};
@@ -799,13 +807,13 @@ function recordPts(){const acc=G.me.acc||[];let L=0;for(const a of acc)if(a&&a.q
 // Experiment switch (not saved): ELX 0 = current rules, 1 = moderate, 2 = strong consequences. Extra weight on approval is relative to what
 // peers in that office typically have (APM), so the average player is unchanged and only better or worse performance moves the result.
 const APM={ush:38,uss:26,gov:25,pres:23,seat:43,ss:38},APS=[[0,0],[1,{seat:.13,ss:.14,ush:.16,gov:.2,uss:.2,pres:.25}],[2,{seat:.2,ss:.22,ush:.25,gov:.33,uss:.33,pres:.4}]];
-function perfEx(k){const m=typeof ELX!="undefined"?ELX:0;if(!m)return 0;const sl=APS[m][1][k];if(sl==null)return 0;return (sl-1/9)*cl(appr()-(APM[k]||38),-30,30)}
+function perfEx(k){const m=typeof ELX!="undefined"?ELX:0;if(!m)return 0;const sl=APS[m][1][k];if(sl==null)return 0;return (sl-1/9)*cl(apprX()-(APM[k]||38),-30,30)}
 // Independent acceptance (Freebuff, 2026-12-13): the record term on its own moved the mandatory
 // macro balance gate to 19.2% of quarters with falling output (limit 19%), because it changes who
 // wins office and therefore which laws reach the economy. It is therefore part of the experiment
 // switch (ELX 1 or 2), not of the default build. ELX 0 = the rules shipped before #231.
 function pollEx(k){const s1=G.me.p=="D"?1:-1,gs2=Object.values(G.grp).reduce((a,g)=>a+g.rel/100*1.4,0),m=typeof ELX!="undefined"?ELX:0,lf=m?[0,1.5,2.5][m]:0,rp=lf?+(recordPts()*lf).toFixed(2):0;
- return[["Public record",s1*((appr()-50)/9+perfEx(k))],...(lf?[["Legislative record",s1*rp]]:[]),["Interest groups",s1*cl(gs2,-3.5,3.5)]]}
+ return[["Public record",s1*((apprX()-50)/9+perfEx(k))],...(lf?[["Legislative record",s1*rp]]:[]),["Interest groups",s1*cl(gs2,-3.5,3.5)]]}
 // ---- NPC careers: ambitious legislators move up when a higher seat flips to their party
 // ---- calendar and attention
 function calendar(){const e=[],q=G.n.q;
