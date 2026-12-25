@@ -391,7 +391,7 @@ function ctLine(C,r){const c=[[C.nom.D,"D"],[C.nom.R,"R"],...(C.ind?[[C.ind,"I"]
  const rows=c.map(([m,p])=>({m,p,ev:C.k=="pres"?(r.ev&&r.ev[p])||0:0,pv:(pv[p]||0)*100}));rows.sort((a,b)=>C.k=="pres"?b.ev-a.ev||b.pv-a.pv:b.pv-a.pv);
  return rows.map(x=>`${x.m.nm} (${x.p=="I"?"independent":x.p}) ${C.k=="pres"?`${x.ev} electoral votes and `:""}${f1(x.pv)}% of the vote`).join("; ")}
 const pchron=t=>{const m=G.me;m.car=m.car||[];m.car.push({q:G.n.q,t});if(m.car.length>12)m.car.shift()};
-function campElection(yr,out,mood){(G.inbox||[]).forEach(i=>{if(i.k=="camp"&&i.st=="open"){i.st="expired";i.end=G.n.q}});const C=G.camp&&G.camp.yr==yr&&!G.camp.dead?G.camp:null,h=h0(),n=G.n,fm=m=>.6*((G.S[m.st]||h).mood)+.4*n.mood,sk=m=>!C||m!==C.seat,done={};
+function campElection(yr,out,mood){if(yr>=2032&&G.rb==null&&G.rc==1&&typeof reapp2030=="function")reapp2030();(G.inbox||[]).forEach(i=>{if(i.k=="camp"&&i.st=="open"){i.st="expired";i.end=G.n.q}});const C=G.camp&&G.camp.yr==yr&&!G.camp.dead?G.camp:null,h=h0(),n=G.n,fm=m=>.6*((G.S[m.st]||h).mood)+.4*n.mood,sk=m=>!C||m!==C.seat,done={};
  if(C&&C.ph=="prim")primResolve(C);
  const hs=G.home,R={SH:chUpC(hs,"SH",yr)?chamberRace("SH",()=>mood,G.gov.p,m=>seatUpC(hs,"SH",yr,m)&&sk(m)):{t:{D:0,R:0},ev:[],ret:0,def:0,back:0,up:0,none:1}};if(chUpC(hs,"SS",yr)&&G.sen.length)R.SS=chamberRace("SS",()=>mood,G.gov.p,m=>seatUpC(hs,"SS",yr,m)&&sk(m));if(yr%2==0){R.USH=chamberRace("USH",fm,n.pp,sk);R.USS=chamberRace("USS",fm,n.pp,m=>m.cls==clsOf(yr)&&sk(m))}
  const ex=[];
