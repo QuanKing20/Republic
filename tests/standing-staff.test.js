@@ -34,3 +34,9 @@ test("the aides an office comes with add no schedule slots; hired aides still do
   g.run("G.off=1;G.stf=2"); assert.equal(g.run("slotMax()"), 4);
   g.run("G.off=4;G.stf=2"); assert.equal(g.run("slotMax()"), 6);
 });
+test("a U.S. Representative's top bar says the figures are the part they direct, not the whole office", () => {
+  const g = load(); g.run(`newGame({st:"OH",pt:"D",sd:7,nm:"QA",start:"office",age:50});G.intro=0;MN.on=0`);
+  g.run("G.off=4"); assert.equal(g.run("budLabel()"), "Office funds you direct"); assert.equal(g.run("staffLabel()"), "Added staff");
+  assert.match(g.run("budTip()"), /\$1\.93 million/); assert.match(g.run("staffTip()"), /18 permanent staff/);
+  g.run("G.off=0"); assert.equal(g.run("budLabel()"), "Office budget"); assert.equal(g.run("staffLabel()"), "Office staff");
+});
