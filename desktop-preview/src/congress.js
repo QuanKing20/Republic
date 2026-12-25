@@ -23,6 +23,23 @@ const HOUSE2020={AL:7,AK:1,AZ:9,AR:4,CA:52,CO:8,CT:5,DE:1,FL:28,GA:14,HI:2,ID:2,
 const SENCL={AL:[2,3],AK:[2,3],AZ:[1,3],AR:[2,3],CA:[1,3],CO:[2,3],CT:[1,3],DE:[1,2],FL:[1,3],GA:[2,3],HI:[1,3],ID:[2,3],IL:[2,3],IN:[1,3],IA:[2,3],KS:[2,3],KY:[2,3],LA:[2,3],ME:[1,2],MD:[1,3],MA:[1,2],MI:[1,2],MN:[1,2],MS:[1,2],MO:[1,3],MT:[1,2],NE:[1,2],NV:[1,3],NH:[2,3],NJ:[1,2],NM:[1,2],NY:[1,3],NC:[2,3],ND:[1,3],OH:[1,3],OK:[2,3],OR:[2,3],PA:[1,3],RI:[1,2],SC:[2,3],SD:[2,3],TN:[1,2],TX:[1,2],UT:[1,3],VT:[1,3],VA:[1,2],WA:[1,3],WV:[1,2],WI:[1,3],WY:[1,2]};
 function apportion(){const ids=Object.keys(G.S);if(ids.length==50&&ids.every(i=>HOUSE2020[i]))return{...HOUSE2020};const seats={};ids.forEach(i=>seats[i]=1);
  for(let k=ids.length;k<435;k++){let b=null,bv=-1;for(const i of ids){const n=seats[i],v=G.S[i].pop/Math.sqrt(n*(n+1));if(v>bv){bv=v;b=i}}seats[b]++}return seats}
+// The 2030 census is taken on 1 April 2030 and the new apportionment, delivered by the end of that year, first governs the 2032 elections (U.S. Constitution, Article I, section 2; 2 U.S.C. 2a).
+// There is no official count yet, so the game applies a published projection: the January 2026 projections by the American Redistricting Project and Carnegie Mellon's Jonathan Cervas,
+// built on Census Bureau 2025 population estimates and reported by the Deseret News (see docs/research/reapportionment-2030.md). They give ranges for Florida (+2 to +4), New York (-1 to -2)
+// and Illinois (-1 to -2); the lower end of each is used so that the House stays at 435 seats. A projection, not a count: it is listed as a simplification.
+const PROJ2030={TX:4,FL:2,AZ:1,GA:1,ID:1,NC:1,UT:1,CA:-4,NY:-1,IL:-1,MN:-1,PA:-1,WI:-1,OR:-1,RI:-1};
+function reapp2030(){G.rb=1;if(!G.ap||!G.USH||!G.USH.length)return;const gain=[],lose=[],ch=[];
+ for(const id in PROJ2030){if(!G.S[id]||G.ap[id]==null)continue;const d=PROJ2030[id],nu=Math.max(1,G.ap[id]+d);if(nu>G.ap[id])for(let k=G.ap[id];k<nu;k++)gain.push({id,dist:k+1});else if(nu<G.ap[id]){const mine=G.USH.filter(m=>m.st==id&&!m.P).sort((a,b)=>b.dist-a.dist).slice(0,G.ap[id]-nu);lose.push(...mine.map(m=>({id,m})))}}
+ if(gain.length!=lose.length)return; // a state list that is not the real fifty cannot take the projection
+ const pfs={};for(const g of gain)(pfs[g.id]=pfs[g.id]||distBuild(G.S[g.id].lean,gain.filter(x=>x.id==g.id).length,g.id));const used={};
+ lose.forEach((x,i)=>{const g=gain[i],k=used[g.id]=(used[g.id]||0)+1,pf=pfs[g.id][k-1],at=G.USH.indexOf(x.m);if(at<0)return;
+  retire(x.m,"redistricted",`District eliminated in the 2030 redistricting (${x.id} lost a seat)`);
+  G.USH[at]=noUndef(Object.assign(nmem(pf.dl,null,pf),{st:g.id,dist:g.dist}));chron(G.USH[at],`Elected to a new House seat created by the 2030 census (${g.id})`)});
+ for(const id in PROJ2030){if(!G.S[id]||G.ap[id]==null)continue;const nu=Math.max(1,G.ap[id]+PROJ2030[id]);if(nu==G.ap[id])continue;ch.push(`${id} ${PROJ2030[id]>0?"+":"\u2212"}${Math.abs(nu-G.ap[id])}`);G.ap[id]=nu;G.ev[id]=nu+2;
+  const L=G.USH.filter(m=>m.st==id).sort((a,b)=>a.dist-b.dist);L.forEach((m,i)=>{m.dist=i+1})}
+ IX=null;if(typeof organize=="function")organize("USH");
+ if(typeof alog=="function")alog("census","The new House map takes effect for the 2032 elections: "+ch.join(", ")+".",{w:3,st:G.home})}
+function reappNews(){G.ra=1;news("The 2030 census moves House seats","Texas gains four seats, Florida two, and Arizona, Georgia, Idaho, North Carolina and Utah one each; California loses four, and New York, Illinois, Minnesota, Pennsylvania, Wisconsin, Oregon and Rhode Island one each. The new districts and electoral votes apply from the 2032 elections (the game uses a published projection, not a count).")}
 function initInst(){G.pid=G.pid||1000;G.ap=apportion();G.ev={};G.USH=[];G.USS=[];G.sen=[];G.bills=[];G.done=[];G.act={};G.ld={};G.cm={};G.floor=[];G.recon=-9;G.pcm=null;
  const ids=Object.keys(G.S),h=h0();ids.forEach((id,i)=>{const s=G.S[id];G.ev[id]=G.ap[id]+2;
   {const pf=distBuild(s.lean,G.ap[id],id);for(let k=0;k<G.ap[id];k++)G.USH.push(Object.assign(nmem(pf[k].dl,null,pf[k]),{st:id,dist:k+1}))}

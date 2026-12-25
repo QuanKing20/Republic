@@ -1,6 +1,6 @@
 "use strict";
 function tick(sim){const n=G.n,S=G.S,h=S[G.home];
- n.q++;if(G.off>=0){G.yrs+=.25;const hy=G.me.hy||(G.me.hy={});hy[G.off]=(hy[G.off]||0)+.25}distSync();svTick();wrTick();
+ n.q++;if(G.off>=0){G.yrs+=.25;const hy=G.me.hy||(G.me.hy={});hy[G.off]=(hy[G.off]||0)+.25}distSync();if(n.q>=16&&G.ra==null&&typeof reappNews=="function")reappNews();if(n.q>=20&&G.rb==null&&typeof reapp2030=="function")reapp2030();svTick();wrTick();
  natStep(n);
  for(const id in S){const s=S[id];
   if(rnd()<rPower(s.risk,3)*.02){const da=2+2*rnd(),dk=pick(["Hurricane","Wildfire","Flood","Tornado outbreak"]);s.sh+=da;if(G.ex)exDisaster(id,dk,da);news(`${dk} hits ${sn(id)}`,`Business closures lift joblessness about ${f1(s.sh)} points until rebuilding catches up; repair costs strain the state budget.`)}

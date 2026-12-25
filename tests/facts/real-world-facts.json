@@ -2393,7 +2393,7 @@
   },
   {
    "id": "taxinc.GA",
-   "what": "GA top individual income tax rate, 2026 (0 where none) — Georgia H.B. 463 (signed 11 May 2026) cut the rate from 5.19% to 4.99% retroactive to 1 Jan 2026; Tax Foundation's 2026 table still shows 5.19%",
+   "what": "GA top individual income tax rate, 2026 (0 where none) \u2014 Georgia H.B. 463 (signed 11 May 2026) cut the rate from 5.19% to 4.99% retroactive to 1 Jan 2026; Tax Foundation's 2026 table still shows 5.19%",
    "check": "G.S.GA.tx.inc",
    "value": 4.99,
    "tol": 0,
@@ -2413,7 +2413,7 @@
   },
   {
    "id": "taxcorp.GA",
-   "what": "GA top corporate income tax rate, 2026 (0 where none) — Georgia H.B. 463 (signed 11 May 2026) cut the rate from 5.19% to 4.99% retroactive to 1 Jan 2026; Tax Foundation's 2026 table still shows 5.19%",
+   "what": "GA top corporate income tax rate, 2026 (0 where none) \u2014 Georgia H.B. 463 (signed 11 May 2026) cut the rate from 5.19% to 4.99% retroactive to 1 Jan 2026; Tax Foundation's 2026 table still shows 5.19%",
    "check": "G.S.GA.tx.corp",
    "value": 4.99,
    "tol": 0,
@@ -10140,6 +10140,156 @@
    "source": "https://en.wikipedia.org/wiki/2024_United_States_presidential_election_in_Nebraska",
    "asOf": "2024-11-05",
    "reviewBy": "2028-06-01"
+  },
+  {
+   "id": "apportion2030.TX",
+   "what": "TX House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.TX",
+   "value": 4,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.FL",
+   "what": "FL House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.FL",
+   "value": 2,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.AZ",
+   "what": "AZ House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.AZ",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.GA",
+   "what": "GA House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.GA",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.ID",
+   "what": "ID House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.ID",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.NC",
+   "what": "NC House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.NC",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.UT",
+   "what": "UT House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.UT",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.CA",
+   "what": "CA House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.CA",
+   "value": -4,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.NY",
+   "what": "NY House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.NY",
+   "value": -1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.IL",
+   "what": "IL House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.IL",
+   "value": -1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.MN",
+   "what": "MN House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.MN",
+   "value": -1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.PA",
+   "what": "PA House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.PA",
+   "value": -1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.WI",
+   "what": "WI House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.WI",
+   "value": -1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.OR",
+   "what": "OR House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.OR",
+   "value": -1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "apportion2030.RI",
+   "what": "RI House seats change after the 2030 census in the published projection used by the game (a projection, not a count)",
+   "check": "PROJ2030.RI",
+   "value": -1,
+   "tol": 0,
+   "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
+   "asOf": "2026-01-29",
+   "reviewBy": "2031-03-01"
   }
  ],
  "simplifications": [
@@ -10237,6 +10387,11 @@
    "id": "energy.hawaii-oil",
    "what": "Hawaii's generation is about 84% oil; the game has no oil plants, so Hawaii's oil share sits in the gas slot (gas 0.84, wind 0.072, solar 0.077, hydro 0.011)",
    "reason": "The nearest dispatchable thermal fuel in a six-fuel model; Hawaii's real wind, solar and hydro shares of its total generation are kept (663, 705 and 100 thousand MWh of 9,161)."
+  },
+  {
+   "id": "congress.apportion2030",
+   "what": "The 2030 reapportionment applies a published projection (Texas +4, Florida +2, Arizona, Georgia, Idaho, North Carolina and Utah +1; California -4, New York, Illinois, Minnesota, Pennsylvania, Wisconsin, Oregon and Rhode Island -1), taking the lower end of the Florida, New York and Illinois ranges so the House stays at 435",
+   "reason": "No official count exists before the census of 1 April 2030; the game does not run its own count because its state populations are not the Census Bureau's. Slots of eliminated districts are reassigned to the gaining states before the 2032 elections."
   }
  ],
  "knownGaps": [],
