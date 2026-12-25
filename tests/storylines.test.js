@@ -165,6 +165,18 @@ test("a governor's main industry story follows the state's own concentration, an
   const f0 = g.run("G.S.WY.ec.ind[0].f"); g.run("(()=>{const s=sxOpen().find(s=>s.k=='sec');G.S.WY.res=1e3;STY.sec.act(s,'tax')})()");
   assert.ok(g.run("G.S.WY.ec.ind[0].f") > f0, "tax relief raises the sector's output through sxJobs");
 });
+test("industry aid is priced to the state: small states can afford the options, and an empty reserve is stated plainly", () => {
+  for (const [st, pt, sd] of [["WY", "R", 862], ["NV", "D", 865], ["MI", "D", 866], ["OH", "D", 863]]) {
+    const g = gov(st, pt, sd); g.run("G.me.indq=undefined;G.n.q=Math.max(G.n.q,8)"); for (let i = 0; i < 600 && !g.run("sxOpen().some(s=>s.k=='sec')"); i++) g.run("G.n.q++;G.me.indq=undefined;indTick()");
+    if (!g.run("sxOpen().some(s=>s.k=='sec')")) continue;
+    const r = JSON.parse(g.run(`JSON.stringify((()=>{const z=G.S[G.home],s=sxOpen().find(s=>s.k=='sec'),M=secM(s.d);return{M,rev:Math.round(rev(z)*z.pop),res:Math.round(sxRes(G.home)),opts:STY.sec.ask(s).opts.map(o=>({id:o.id,lock:!!o.lock}))}})())`));
+    assert.ok(r.M <= Math.round(r.rev * .02) + 1, st + ": aid is at most 2% of a year's revenue, " + r.M + " of " + r.rev);
+    if (r.res >= r.M) assert.ok(!r.opts.find(o => o.id === "tax").lock, st + ": tax relief is open when the reserve covers it");
+  }
+  const g = gov("WY", "R", 862); g.run("G.me.indq=undefined;G.n.q=Math.max(G.n.q,8)"); for (let i = 0; i < 400 && !g.run("sxOpen().some(s=>s.k=='sec')"); i++) g.run("G.n.q++;G.me.indq=undefined;indTick()");
+  g.run("G.S.WY.res=0"); assert.match(g.run("STY.sec.ask(sxOpen().find(s=>s.k=='sec')).why"), /cannot pay for either program/);
+  g.run("G.S.WY.res=1e3"); assert.doesNotMatch(g.run("STY.sec.ask(sxOpen().find(s=>s.k=='sec')).why"), /cannot pay/);
+});
 test("a governor is shown housing and plant-closing stories only for their own state", () => {
   const g = gov("OH", "D", 864);   g.run("for(const st in G.S){G.S[st].ec.hs.rt=1.4;G.S[st].h=H0*1.4}G.S.OH.ec.hs.rt=1.7;G.S.OH.h=H0*1.7");
   const sc = JSON.parse(g.run("JSON.stringify([...STY.hou.scan(),...STY.clo.scan()].map(c=>c.sc))")); assert.ok(sc.length >= 1 && sc.every(x => x === "OH"), JSON.stringify(sc));
