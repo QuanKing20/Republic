@@ -1020,6 +1020,86 @@
    "source": "https://en.wikipedia.org/wiki/2024_United_States_presidential_election",
    "asOf": "2024-11-05",
    "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "disaster.federal-share",
+   "what": "Federal share of eligible public disaster costs under a presidential declaration (fraction)",
+   "check": "FEDSHARE",
+   "value": 0.75,
+   "tol": 0,
+   "source": "https://www.law.cornell.edu/uscode/text/42/5172",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "courts.partisan-election-states",
+   "what": "States that elect supreme court justices in partisan elections",
+   "check": "Object.values(CTSEL).filter(r=>r[0]=='pe').length",
+   "value": 8,
+   "tol": 0,
+   "source": "https://www.brennancenter.org/our-work/research-reports/how-state-judges-are-selected",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "courts.nonpartisan-election-states",
+   "what": "States that elect supreme court justices in nonpartisan elections",
+   "check": "Object.values(CTSEL).filter(r=>r[0]=='ne').length",
+   "value": 14,
+   "tol": 0,
+   "source": "https://www.brennancenter.org/our-work/research-reports/how-state-judges-are-selected",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "courts.legislature-states",
+   "what": "States whose legislature chooses supreme court justices",
+   "check": "Object.values(CTSEL).filter(r=>r[0]=='lg').length",
+   "value": 2,
+   "tol": 0,
+   "source": "https://www.brennancenter.org/our-work/research-reports/how-state-judges-are-selected",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "courts.seats.TX",
+   "what": "Texas Supreme Court seats",
+   "check": "ctSel('TX').n",
+   "value": 9,
+   "tol": 0,
+   "source": "https://www.pollcheck.com/state-supreme-courts/",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "courts.seats.OH",
+   "what": "Ohio Supreme Court seats",
+   "check": "ctSel('OH').n",
+   "value": 7,
+   "tol": 0,
+   "source": "https://www.pollcheck.com/state-supreme-courts/",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "courts.seats.WV",
+   "what": "West Virginia Supreme Court of Appeals seats",
+   "check": "ctSel('WV').n",
+   "value": 5,
+   "tol": 0,
+   "source": "https://www.pollcheck.com/state-supreme-courts/",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "courts.term.OH",
+   "what": "Ohio Supreme Court term, years",
+   "check": "ctSel('OH').t",
+   "value": 6,
+   "tol": 0,
+   "source": "https://www.pollcheck.com/state-supreme-courts/",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
   }
  ],
  "simplifications": [
@@ -1027,6 +1107,36 @@
    "id": "elections.winner-take-all",
    "what": "All 50 states award electoral votes winner-take-all",
    "reason": "Maine and Nebraska split by district in reality; the game has no congressional-district map yet. Tracked in the accuracy audit row C3."
+  },
+  {
+   "id": "emergency.default-two-quarters",
+   "what": "States with no fixed emergency limit in the NCSL 2022 compilation get a two-quarter emergency",
+   "reason": "Real emergencies in those states have no fixed end until terminated; two quarters is the game's span so powers do not last indefinitely."
+  },
+  {
+   "id": "relief-fund.base",
+   "what": "The yearly Disaster Relief Fund base of $20,261 million",
+   "reason": "Taken from a secondary summary of FEMA's FY2024 appropriation (P.L. 118-47), not read from the appropriation text; to verify."
+  },
+  {
+   "id": "white-house.staff",
+   "what": "The tooltip says several hundred staff work in the White House Office",
+   "reason": "Rests on an undated Congressional Research Service summary; no number is used in any calculation."
+  },
+  {
+   "id": "courts.rows",
+   "what": "The per-state supreme court method, seats and term table",
+   "reason": "Built from two secondary tables (Pollcheck, Congress Countdown); only the category counts and three seat counts here were checked against a source, other rows are to verify against each court's own site."
+  },
+  {
+   "id": "clemency.board",
+   "what": "Every governor holds the pardon power outright",
+   "reason": "Some states require a board recommendation or give a board the decision; no per-state source has been read."
+  },
+  {
+   "id": "succession.lieutenant-governor",
+   "what": "Governor and lieutenant governor share a party and die only of age",
+   "reason": "About half the states elect them separately; resignation, impeachment and removal are not modeled."
   }
  ],
  "knownGaps": []
