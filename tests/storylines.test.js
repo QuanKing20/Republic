@@ -165,6 +165,26 @@ test("a governor's main industry story follows the state's own concentration, an
   const f0 = g.run("G.S.WY.ec.ind[0].f"); g.run("(()=>{const s=sxOpen().find(s=>s.k=='sec');G.S.WY.res=1e3;STY.sec.act(s,'tax')})()");
   assert.ok(g.run("G.S.WY.ec.ind[0].f") > f0, "tax relief raises the sector's output through sxJobs");
 });
+test("budget standoff runs start to finish in a real career, with and without a line-item veto, and reserves under 6% of revenue are enough to start it", () => {
+  for (const [st, pt, iv] of [["CA", "R", true], ["IN", "D", false]]) {
+    const g = gov(st, pt, 77); assert.equal(g.run("hasIV(G.home)"), iv);
+    const seen = []; let stage1 = false, ended = false;
+    const keep = () => { if (g.run("G.off") !== 1) g.run(`setExec('gov',{nm:G.me.nm,p:'${pt}',ideo:0,int:50,id:0,P:1},"defeated");G.off=1`); };
+    for (let q = 0; q < 60 && !ended; q++) {
+      g.run("G.cap=4;if(G.en)enClose()");
+      const o = g.run("(()=>{const s=sxOpen().find(x=>x.k=='bud');if(!s)return null;const it=G.inbox.find(i=>i.st=='open'&&i.sid==s.id);return it?JSON.stringify({id:s.id,stg:s.stg,due:it.due,ask:s.askId}):null})()");
+      if (o) { const d = JSON.parse(o); if (d.stg === 1) stage1 = true; seen.push(d.stg); g.run(`sxDo(${d.id},'${d.stg === 0 ? "hold" : "split"}',${d.stg},${d.due},${JSON.stringify(d.ask)})`); }
+      g.run("tick(1)"); keep(); if (seen.includes(1) && !g.run("sxOpen().some(s=>s.k=='bud')")) ended = true;
+    }
+    assert.deepEqual(seen.slice(0, 2), [0, 1], st + ": the first decision, then the deadline decision three quarters later");
+    assert.ok(stage1 && ended, st + ": the standoff ends after the second decision");
+  }
+  const g = gov("OH", "D", 860); g.run("members('SH').forEach(m=>{m.p='R'});G.me.budq=undefined;G.n.q=Math.max(G.n.q,8)");
+  const R = +g.run("(budR(G.home).rev)"); g.run(`G.S.OH.res=${0.07 * R}/G.S.OH.pop`); let n = 0; for (let i = 0; i < 60; i++) { g.run("G.n.q++;G.me.budq=undefined;budTick()"); n += g.run("sxOpen().some(s=>s.k=='bud')") ? 1 : 0; g.run("sxOpen().filter(s=>s.k=='bud').forEach(s=>s.open=0)"); }
+  assert.equal(n, 0, "7% of revenue in reserve is healthy enough");
+  g.run(`G.S.OH.res=${0.05 * R}/G.S.OH.pop`); let m = 0; for (let i = 0; i < 60 && !m; i++) { g.run("G.n.q++;G.me.budq=undefined;budTick()"); m = g.run("sxOpen().some(s=>s.k=='bud')") ? 1 : 0; }
+  assert.equal(m, 1, "5% of revenue in reserve starts it");
+});
 test("industry aid is priced to the state: small states can afford the options, and an empty reserve is stated plainly", () => {
   for (const [st, pt, sd] of [["WY", "R", 862], ["NV", "D", 865], ["MI", "D", 866], ["OH", "D", 863]]) {
     const g = gov(st, pt, sd); g.run("G.me.indq=undefined;G.n.q=Math.max(G.n.q,8)"); for (let i = 0; i < 600 && !g.run("sxOpen().some(s=>s.k=='sec')"); i++) g.run("G.n.q++;G.me.indq=undefined;indTick()");
