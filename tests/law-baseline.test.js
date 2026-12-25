@@ -11,7 +11,7 @@ test("the baseline panel shows the state's own current numbers, separate from en
   const run = game("OH");
   const html = run("vLaws()");
   assert.match(html, /Rules in force today in Ohio/);
-  assert.match(html, /not a law you passed/);
+  assert.match(html, /Not a law you passed/);
   const v = JSON.parse(run(`JSON.stringify({inc:G.S.OH.tx.inc,sal:G.S.OH.tx.sal,mw:G.S.OH.mw})`));
   assert.ok(html.includes(`<b>${run(`f1(${v.inc})`)}%</b><small>Income tax`), "income tax is the state's value");
   assert.ok(html.includes(`<b>${run(`f1(${v.sal})`)}%</b><small>Sales tax`));
