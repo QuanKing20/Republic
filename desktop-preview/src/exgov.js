@@ -108,6 +108,18 @@ function xgTog(key, el) {
   const b = el.querySelector(".xg-acc-b");
   if (el.open && b && b.getAttribute("data-xg-lazy") === key && XGLAZY[key]) { b.innerHTML = xgSafe(key, XGLAZY[key]); b.setAttribute("data-xg-lazy", ""); }
 }
+// First in line: the vice president for a President, the lieutenant governor (or the officer who stands in for one) for a governor.
+// Read-only: names come from what the game stores (G.vp, G.lt) and the rule from the office, never from rendering-time people.
+function xgSuccH(l) {
+  const f = l == "F", v = f ? (typeof vpOf == "function" && vpOf()) : (typeof ltOf == "function" && ltOf());
+  if (!f && typeof ltTitle != "function") return "";
+  const T = f ? "Vice President" : ltTitle(), chief = f ? "President" : "Governor";
+  if (!v) return `<section class="xg-sec xg-succ"><div class="xg-sh"><h3>First in line</h3></div><p class="xg-none">${f ? "There is no vice president at present." : `${xgE(T)}: no one holds the office at present.`} If the ${chief.toLowerCase()} left office now, ${f ? "the line of succession would decide the successor." : "the state’s line of succession would decide the successor."}</p></section>`;
+  const rule = f ? "If the presidency falls vacant, the Vice President takes the oath and serves out the term."
+    : (T == "Lieutenant Governor" ? `If the governorship falls vacant, the Lieutenant Governor takes the oath and serves out the term, and a new Lieutenant Governor is named.`
+      : `${xgE(T)} is first in line here: if the governorship falls vacant, they take the oath and serve out the term.`);
+  return `<section class="xg-sec xg-succ"><div class="xg-sh"><h3>First in line</h3></div><div class="xg-succ-b">${xgPf(v, 56)}<div><b>${xgE(v.nm)}</b> ${PB(v.p)}<br><small class="m">${xgE(T)}${f ? "" : " of " + xgE(sn(G.home))}</small><p>${rule}</p></div></div></section>`;
+}
 function xgNomH(n, l, bare) {
   const row = (m, i) => { const r = n.proj[i];
     return `<div class="cand">${portrait(m, 44)}<div><b>${xgE(m.nm)}</b> ${PB(m.p)} <small class="m">${xgE(m.job)}</small><br><small class="m">${m.cmp > 0.68 ? "highly capable" : m.cmp < 0.45 ? "thin résumé" : "capable"} · ${m.int > 0.65 ? "clean record" : m.int < 0.4 ? "ethics questions" : "ordinary record"} · ${xgIdeoW(m.ideo)}${i === 2 ? " · bipartisan pick" : ""}</small><br><small class="${r.ok ? "xg-ok" : "xg-no"}">Chamber outlook ${r.y}–${r.n}: ${r.ok ? "likely confirmed" : "likely rejected"}</small></div><button class="${i ? "s" : ""}" onclick="xNom(${n.id},${i})">Nominate</button></div>`; };
@@ -170,7 +182,7 @@ function xgA(X) {
   const queue = l ? `<section class="xg-sec" aria-labelledby="xga-q"><div class="xg-sh"><h3 id="xga-q">${X.queue.length ? `Needs your decision <b>${X.queue.length}</b>` : "Nothing is waiting"}</h3></div>
     ${X.queue.length ? `<ol class="xg-list">${X.queue.map(r => xgRowH(X, r, false)).join("")}</ol>` : `<p class="xg-none">Department heads bring matters to you when they need a decision. Use the quarter on the levers.</p>`}</section>`
     : `<section class="xg-sec"><div class="xg-sh"><h3>Your role</h3></div><p class="xg-none">${chN(show)} ${xgE(X.chief.nm)} (${X.chief.p}) runs the ${lvN(show)} government. As a legislator you confirm nominees, pass budgets and can investigate. Higher office puts these decisions on your desk.</p></section>`;
-  const cab = `<section class="xg-sec" aria-labelledby="xga-c"><div class="xg-sh"><h3 id="xga-c">${l ? "Your cabinet" : "The cabinet"}</h3><small>Average performance ${avg} · ${acting} acting head${acting === 1 ? "" : "s"}</small></div>${xgCabTable(X)}</section>`;
+  const cab = `<section class="xg-sec" aria-labelledby="xga-c"><div class="xg-sh"><h3 id="xga-c">${l ? "Your cabinet" : "The cabinet"}</h3><small>Average performance ${avg} · ${acting} acting head${acting === 1 ? "" : "s"}</small></div>${xgCabTable(X)}</section>${l ? xgSafe("First in line", () => xgSuccH(l)) : ""}`;
   const nOrd = xgOrdersActive(X), nPr = X.probes.length;
   const forceBuild = () => ordsH(), prBuild = () => probesH();
   const levers = l ? `<section class="xg-sec xg-levers" aria-labelledby="xga-l"><div class="xg-sh"><h3 id="xga-l">Levers of office</h3></div>
