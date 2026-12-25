@@ -101,7 +101,7 @@ function ngPolKey(e,i,v){const delta={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,Arro
 function ngSty(v){NG.sty=v;wzMark("sty",v);pvUp()}
 function bsumH(){const ix=ixOf(NG.pos),pp=effP(),f=wzFac(pp,ix,NG.pa),nr=nearestIdn(NG.pos),g=grpOf(NG.pos),sgn=pp=="D"?-1:1,
   brk=POL.map((a,i)=>[a[1],NG.pos[i]*sgn]).filter(x=>x[1]<=-1.5).map(x=>x[0].toLowerCase()).slice(0,4),
-  top=Object.entries(g).filter(x=>x[1]!=0).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,4).map(x=>GROUPS.find(y=>y[0]==x[0])[1]+" "+(x[1]>0?"+":"")+x[1]);
+  top=Object.entries(g).filter(x=>x[1]!=0).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,4).map(x=>GROUPS.find(y=>y[0]==x[0])[1]+" "+(x[1]>0?"+":"−")+Math.abs(x[1]));
  return`<div class="stat3"><div><small>Overall</small><b>${IXL(ix)}</b></div><div><small>You sit with</small><b style="font-size:calc(15px*var(--ts))">${f}</b></div><div><small>Closest identity</small><b style="font-size:calc(15px*var(--ts))">${nr.d<.34?nr.nm:"Your own mix"}</b></div></div>
  <p class="m" style="margin:10px 0 0">${brk.length&&NG.pa!="I"?`<b style="color:#e0a050">Breaks with your party on:</b> ${brk.join(", ")}. Expect friction in primaries and with leadership. `:NG.pa=="I"?`As an independent you have no party machine or primary, but nobody owes you a vote either. `:""}${top.length?`Starting goodwill: ${top.join(" · ")}.`:"You start with no strong group ties."}</p>`}
 // ---- background and platform
