@@ -154,4 +154,10 @@ test("the reporting period sits in the title block, not on the picture", () => {
 test("the office brief does not call a barred candidate a contender", () => {
   const src = fs.readFileSync(path.join(ROOT, "src/elections.js"), "utf8");
   assert.match(src, /lg\.ok \? vv\.lbl : "cannot run yet"/);
+
+});
+
+test("an office that is not on the ballot says why before 'Nothing to declare'", () => {
+  const src = fs.readFileSync(path.join(ROOT, "src/elections.js"), "utf8");
+  assert.match(src, /\$\{esc\(a\.why\)\} Nothing to declare for this office this cycle\./);
 });
