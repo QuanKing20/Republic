@@ -265,6 +265,32 @@
       "status": "generic",
       "checked": "2026-12-25",
       "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
+    },
+    "people-hall": {
+      "real": "A grand official corridor (no specific building)",
+      "links": [],
+      "reason": "Not a depiction of a real place: a grand public corridor for the People tab. It reads more European palace than U.S. Capitol, so it is not captioned or used as the Capitol.",
+      "matches": [
+        "A long corridor with a runner, tall windows, sconces and framed portraits suits a seat of government"
+      ],
+      "gaps": [
+        "Not any specific American building; the gilt and the painted portrait lean European"
+      ],
+      "status": "generic",
+      "checked": "2026-12-25"
+    },
+    "situation-room": {
+      "real": "A government crisis conference room (not the White House Situation Room)",
+      "links": [],
+      "reason": "Not a depiction of a real place: a generic crisis conference room for the Stories tab. The White House Situation Room is not shown and is not named.",
+      "matches": [
+        "Long conference table, leather chairs, a world map: a plausible crisis meeting room"
+      ],
+      "gaps": [
+        "No wall screens, unlike a real situation room; no flags"
+      ],
+      "status": "generic",
+      "checked": "2026-12-25"
     }
   }
 }

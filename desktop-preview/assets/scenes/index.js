@@ -125,5 +125,19 @@ const SCENE_PAINT = {
     "height": 576,
     "bytes": 243190,
     "sha256": "ffe7d6a00f2f19c5868de0b2c844daac4cbb98f25a8005ae9db566c0a929fb9c"
+  },
+  "people-hall": {
+      "file": "people-hall.webp",
+      "width": 1024,
+      "height": 576,
+      "bytes": 34186,
+      "sha256": "eae063464aa61cb11fdfec24408d78a07084c3e3d08e86596bb7b6b013ffbafb"
+  },
+  "situation-room": {
+      "file": "situation-room.webp",
+      "width": 1024,
+      "height": 576,
+      "bytes": 28848,
+      "sha256": "ac9ef1f6a10efee166d5a739155f1547ab41dd399fa87295671862c3aa63bbf9"
   }
 };
