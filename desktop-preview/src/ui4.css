@@ -975,3 +975,22 @@ html body .night.nv-a .nva-row-bar i{transform-origin:left center}
 /* Reporting bar: the shared .meter rule replaced the gold fill with a see-through sheen, so 100% looked empty. */
 html body .night.nv-a .nva-meter{height:10px}
 html body .night.nv-a .nva-meter i{background:linear-gradient(90deg,#c6a466,#ecd098)!important;box-shadow:0 0 10px #ecd09855}
+
+/* Moments: signing and vetoing a bill. The memorable-achievement card takes on the weight of the act: a seal for a
+   signature, a stamp for a veto. Motion only when allowed. */
+html body .mm[data-mood] .mmc{position:relative;overflow:hidden}
+html body .mm[data-mood="law"] .mmc{border-top:5px solid #d9b765;box-shadow:0 0 0 1px #d9b76566,0 24px 70px #000a,0 0 90px #d9b76522}
+html body .mm[data-mood="law"] .mmc h2{color:#ffe9b0}
+html body .mm[data-mood="law"] .mmc::after{content:"\00A7";position:absolute;right:26px;top:128px;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font:700 34px var(--serif);color:#5a3b10;background:radial-gradient(circle at 35% 30%,#f3d98d,#c9a24e 55%,#8f6d27);box-shadow:0 3px 10px #0008,inset 0 0 0 3px #e9cc7d88;pointer-events:none}
+html body .mm[data-mood="veto"] .mmc{border-top:5px solid #c4574f;box-shadow:0 0 0 1px #c4574f55,0 24px 70px #000a,0 0 90px #c4574f1c}
+html body .mm[data-mood="veto"] .mmc .kick{color:#e49a92}
+html body .mm[data-mood="veto"] .mmc h2{color:#f2dbd6}
+html body .mm[data-mood="veto"] .mmc::after{content:"VETOED";position:absolute;right:22px;top:132px;padding:5px 12px;border:3px solid #c4574f;border-radius:4px;color:#e0766d;font:800 22px var(--sans);letter-spacing:.14em;transform:rotate(-9deg);background:#1a0f0f88;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  html body .mm[data-mood] .mmc{animation:mm-rise .5s cubic-bezier(.2,.8,.2,1) both}
+  html body .mm[data-mood="law"] .mmc::after{animation:mm-seal .5s cubic-bezier(.2,1.5,.4,1) .55s both}
+  html body .mm[data-mood="veto"] .mmc::after{animation:mm-stamp .38s cubic-bezier(.2,1.6,.4,1) .5s both}
+  @keyframes mm-rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+  @keyframes mm-seal{from{opacity:0;transform:scale(.3) rotate(-30deg)}to{opacity:1;transform:none}}
+  @keyframes mm-stamp{from{opacity:0;transform:rotate(-9deg) scale(2)}to{opacity:1;transform:rotate(-9deg) scale(1)}}
+}
