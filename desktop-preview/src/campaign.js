@@ -89,8 +89,10 @@ function presExit(){const p=G.prs;if(!p||p.P||!p.id||Y0()%4===0||contested(p)||(
 // G.lt holds the id (optional: older saves lack it until the first quarter after loading, because loading never creates people). Made on the story stream; the death roll uses hn, never rnd().
 const LTNONE={OR:"Secretary of State",WY:"Secretary of State",ME:"President of the Senate",NH:"President of the Senate"};
 const ltTitle=st=>LTNONE[st||G.home]||"Lieutenant Governor", ltOf=()=>{const id=G.lt;return id!=null&&G.pool?G.pool[id]||null:null};
-function ltMake(g,quiet){if(!g||!G.sx||!G.sx.pid)return null;const old=ltOf(),T=ltTitle();
- const m=sxRng(()=>{const x=Object.assign(sxPerson(0,g.p),{now:T,hi:2,yrs:2+Math.floor(hs(G.sx.pid,11)*8),amb:.4,cmp:.5,lt:1,gv:g.id||0});bornAt(x,42+Math.floor(hs(x.id,5)*20));x.ideo=cl(((g.ideo||0)+x.ideo)/2,-1,1);return x});
+// The person is made on a stream of their own (G.lr) with ids from 80000 (G.ltn): the story stream and its id counter are left alone, so adding lieutenant governors does not change any other seed.
+function ltPerson(dl,p){const keep=R,p0=G.pid;R=(G.lr!=null?G.lr:0x2f6e2b1)|0;try{const m=nmem(dl,p);G.pid=p0;m.id=G.ltn=(G.ltn||79999)+1;G.lr=R;return m}finally{R=keep}}
+function ltMake(g,quiet){if(!g)return null;const old=ltOf(),T=ltTitle();
+ const m=(()=>{const x=Object.assign(ltPerson(0,g.p),{now:T,hi:2,yrs:2+Math.floor(hs(g.id||1,11)*8),amb:.4,cmp:.5,lt:1,gv:g.id||0});bornAt(x,42+Math.floor(hs(x.id,5)*20));x.ideo=cl(((g.ideo||0)+x.ideo)/2,-1,1);return x})();
  G.pool[m.id]=m;G.lt=m.id;chron(m,"Became "+T);
  if(old&&old.id!==m.id){old.out={q:G.n.q,how:"left"};delete old.now;chron(old,"Left the office of "+T)}
  if(!quiet)alog("exec",`${m.nm} (${m.p}) becomes ${T} of ${sn(G.home)}.`,{w:1,ids:[m.id],st:G.home});return m}
