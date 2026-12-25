@@ -825,3 +825,9 @@ html .shell .view[data-screen="Economy"] .economic-breakdown>span:has(.hb){flex:
 .gv-rank i{width:10px;height:10px;border-radius:2px}.gv-rank span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gv-rank b{text-align:right;font-variant-numeric:tabular-nums}
 .gv-rank em{font-style:normal;text-align:right;color:#aebbc6;font-variant-numeric:tabular-nums}.gv-rank em.up{color:#86bba0}.gv-rank em.dn{color:#e09a91}
 
+
+/* Election night: the desk card sits centred over a dimmed chamber instead of hanging from the top edge. */
+body .night{display:grid;place-items:center;align-content:center;background:linear-gradient(180deg,#05080ce6,#05080cf2),radial-gradient(ellipse at 50% 35%,#1c3144 0%,#070c12 80%);background:radial-gradient(ellipse at 50% 38%,#0b1119b0 0%,#05080cf5 85%),url(../assets/scenes/legislative-chamber.webp) center/cover no-repeat,#05080c}
+body .night>.nbox{margin:auto;max-height:calc(100vh - 40px);box-shadow:0 24px 80px #000c,0 0 0 1px #b89a6655}
+body .night.nv-a,body .night.nv-b{align-items:center}
+body .night.nv-a,body .night.nv-b{background:radial-gradient(ellipse at 50% 42%,#0b111980 0%,#05080cf0 85%),url(../assets/scenes/legislative-chamber.webp) center/cover no-repeat,#05080c!important}
