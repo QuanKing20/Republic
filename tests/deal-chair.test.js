@@ -43,7 +43,7 @@ test("a chair who has not scheduled a bill for lack of momentum tells the player
     return {n:it.length,ix:b.ix,body:it[0]&&it[0].body,opts:it[0]&&it[0].opts.map(o=>o.id),again:G.inbox.filter(i=>i.k=="chair").length}})()`);
   assert.equal(r.ix >= 1, true, "scenario reached the no-momentum branch");
   assert.equal(r.n, 1);
-  assert.ok(/has not scheduled/.test(r.body) && /more quarters/.test(r.body));
+  assert.ok(/has not scheduled/.test(r.body) && /dies in \d+ quarters? when the (legislative session|Congress) ends/.test(r.body));
   assert.deepEqual(r.opts, ["talk", "ok"]);
   assert.equal(r.again, 1);
 });

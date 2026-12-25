@@ -3640,6 +3640,196 @@
    "source": "https://www.crfb.org/blogs/cbo-releases-february-2026-budget-and-economic-outlook",
    "asOf": "2026-02-11",
    "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "disaster.federal-share",
+   "what": "Federal share of eligible public disaster costs under a presidential declaration (fraction)",
+   "check": "FEDSHARE",
+   "value": 0.75,
+   "tol": 0,
+   "source": "https://www.law.cornell.edu/uscode/text/42/5172",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "courts.partisan-election-states",
+   "what": "States that elect supreme court justices in partisan elections",
+   "check": "Object.values(CTSEL).filter(r=>r[0]=='pe').length",
+   "value": 8,
+   "tol": 0,
+   "source": "https://www.brennancenter.org/our-work/research-reports/how-state-judges-are-selected",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "courts.nonpartisan-election-states",
+   "what": "States that elect supreme court justices in nonpartisan elections",
+   "check": "Object.values(CTSEL).filter(r=>r[0]=='ne').length",
+   "value": 14,
+   "tol": 0,
+   "source": "https://www.brennancenter.org/our-work/research-reports/how-state-judges-are-selected",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "courts.legislature-states",
+   "what": "States whose legislature chooses supreme court justices",
+   "check": "Object.values(CTSEL).filter(r=>r[0]=='lg').length",
+   "value": 2,
+   "tol": 0,
+   "source": "https://www.brennancenter.org/our-work/research-reports/how-state-judges-are-selected",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "courts.seats.TX",
+   "what": "Texas Supreme Court seats",
+   "check": "ctSel('TX').n",
+   "value": 9,
+   "tol": 0,
+   "source": "https://www.pollcheck.com/state-supreme-courts/",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "courts.seats.OH",
+   "what": "Ohio Supreme Court seats",
+   "check": "ctSel('OH').n",
+   "value": 7,
+   "tol": 0,
+   "source": "https://www.pollcheck.com/state-supreme-courts/",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "courts.seats.WV",
+   "what": "West Virginia Supreme Court of Appeals seats",
+   "check": "ctSel('WV').n",
+   "value": 5,
+   "tol": 0,
+   "source": "https://www.pollcheck.com/state-supreme-courts/",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "courts.term.OH",
+   "what": "Ohio Supreme Court term, years",
+   "check": "ctSel('OH').t",
+   "value": 6,
+   "tol": 0,
+   "source": "https://www.pollcheck.com/state-supreme-courts/",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "emergency.limit.AK",
+   "what": "AK governor's emergency lasts 30 days without the legislature; the game rounds to quarters (1 = up to one quarter)",
+   "check": "emDur('AK')",
+   "value": 1,
+   "tol": 0,
+   "source": "https://wyoleg.gov/InterimCommittee/2024/07-2024042215-03LimitsonExecutiveAuthorityinOtherStatesFactSheet.pdf",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "emergency.limit.MI",
+   "what": "MI governor's emergency lasts 28 days without the legislature; the game rounds to quarters (1 = up to one quarter)",
+   "check": "emDur('MI')",
+   "value": 1,
+   "tol": 0,
+   "source": "https://wyoleg.gov/InterimCommittee/2024/07-2024042215-03LimitsonExecutiveAuthorityinOtherStatesFactSheet.pdf",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "emergency.limit.WI",
+   "what": "WI governor's emergency lasts 60 days without the legislature; the game rounds to quarters (1 = up to one quarter)",
+   "check": "emDur('WI')",
+   "value": 1,
+   "tol": 0,
+   "source": "https://wyoleg.gov/InterimCommittee/2024/07-2024042215-03LimitsonExecutiveAuthorityinOtherStatesFactSheet.pdf",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "emergency.limit.KS",
+   "what": "KS governor's emergency lasts 15 days (extendable by the Legislative Coordinating Council) without the legislature; the game rounds to quarters (1 = up to one quarter)",
+   "check": "emDur('KS')",
+   "value": 1,
+   "tol": 0,
+   "source": "https://wyoleg.gov/InterimCommittee/2024/07-2024042215-03LimitsonExecutiveAuthorityinOtherStatesFactSheet.pdf",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "emergency.limit.SC",
+   "what": "SC governor's emergency lasts 15 days without the legislature; the game rounds to quarters (1 = up to one quarter)",
+   "check": "emDur('SC')",
+   "value": 1,
+   "tol": 0,
+   "source": "https://wyoleg.gov/InterimCommittee/2024/07-2024042215-03LimitsonExecutiveAuthorityinOtherStatesFactSheet.pdf",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "emergency.limit.UT",
+   "what": "UT governor's emergency lasts 30 days without the legislature; the game rounds to quarters (1 = up to one quarter)",
+   "check": "emDur('UT')",
+   "value": 1,
+   "tol": 0,
+   "source": "https://wyoleg.gov/InterimCommittee/2024/07-2024042215-03LimitsonExecutiveAuthorityinOtherStatesFactSheet.pdf",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "governor.min-age.OH",
+   "what": "OH minimum age for governor",
+   "check": "(()=>{const h=G.home;G.home='OH';const v=MINAGE.gov;G.home=h;return v})()",
+   "value": 18,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "governor.min-age.SD",
+   "what": "SD minimum age for governor",
+   "check": "(()=>{const h=G.home;G.home='SD';const v=MINAGE.gov;G.home=h;return v})()",
+   "value": 21,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "governor.min-age.IL",
+   "what": "IL minimum age for governor",
+   "check": "(()=>{const h=G.home;G.home='IL';const v=MINAGE.gov;G.home=h;return v})()",
+   "value": 25,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "governor.min-age.OK",
+   "what": "OK minimum age for governor",
+   "check": "(()=>{const h=G.home;G.home='OK';const v=MINAGE.gov;G.home=h;return v})()",
+   "value": 31,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "governor.min-age.TX",
+   "what": "TX minimum age for governor",
+   "check": "(()=>{const h=G.home;G.home='TX';const v=MINAGE.gov;G.home=h;return v})()",
+   "value": 30,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
   }
  ],
  "simplifications": [
@@ -3662,6 +3852,36 @@
    "id": "tax.headline-rates",
    "what": "Each state's income tax is its top marginal (or flat) rate; sales and corporate taxes are the state-level rates",
    "reason": "The model has one rate per tax and no bracket schedule at the start; graduated states therefore raise more than their averages suggest. Washington's capital-gains-only tax, gross-receipts taxes (NV, OH, TX, WA) and local sales taxes are not modeled; property tax stays at the generic rate until a source is read."
+  },
+  {
+   "id": "emergency.default-two-quarters",
+   "what": "States with no fixed emergency limit in the NCSL 2022 compilation get a two-quarter emergency",
+   "reason": "Real emergencies in those states have no fixed end until terminated; two quarters is the game's span so powers do not last indefinitely."
+  },
+  {
+   "id": "relief-fund.base",
+   "what": "The yearly Disaster Relief Fund base of $20,261 million",
+   "reason": "Taken from a secondary summary of FEMA's FY2024 appropriation (P.L. 118-47), not read from the appropriation text; to verify."
+  },
+  {
+   "id": "white-house.staff",
+   "what": "The tooltip says several hundred staff work in the White House Office",
+   "reason": "Rests on an undated Congressional Research Service summary; no number is used in any calculation."
+  },
+  {
+   "id": "courts.rows",
+   "what": "The per-state supreme court method, seats and term table",
+   "reason": "Built from two secondary tables (Pollcheck, Congress Countdown); only the category counts and three seat counts here were checked against a source, other rows are to verify against each court's own site."
+  },
+  {
+   "id": "clemency.board",
+   "what": "Every governor holds the pardon power outright",
+   "reason": "Some states require a board recommendation or give a board the decision; no per-state source has been read."
+  },
+  {
+   "id": "succession.lieutenant-governor",
+   "what": "Governor and lieutenant governor share a party and die only of age",
+   "reason": "About half the states elect them separately; resignation, impeachment and removal are not modeled."
   }
  ],
  "knownGaps": [

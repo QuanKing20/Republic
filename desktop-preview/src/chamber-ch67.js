@@ -65,7 +65,7 @@
     const all = [...g.decide, ...g.wait, ...g.read, ...g.els, ...g.closed];
     let sel = SXV != null ? G.sx.st.find(s => s.id === SXV) : null;
     if (!sel) sel = g.decide[0] || g.home[0] || null;
-    ws.innerHTML = `<div class="ch67-bar"><div><small class="ch67-kick">Situation room · ${E(Q(G.n.q))}</small></div>${counts(g)}</div>`;
+    ws.innerHTML = `<div class="ch67-bar"><div><small class="ch67-kick">Briefing room · ${E(Q(G.n.q))}</small></div>${counts(g)}</div>`;
     const body = el("div", "ch67-sa-body"), list = el("nav", "ch67-list"); list.setAttribute("aria-label", "Files");
     const row = (s, st) => { const stt = sxStatus(s), b = el("button", "ch67-file" + (sel && sel.id === s.id ? " on" : ""));
       b.type = "button"; b.style.setProperty("--k", kc(s)); if (sel && sel.id === s.id) b.setAttribute("aria-current", "true");

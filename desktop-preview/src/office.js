@@ -249,16 +249,16 @@ function chairNote(b,chair,C){if(G.off<0||!chair||chair.P)return null;const P=b.
  return post("chair",{key:"ch"+b.id,mid:chair.id,bill:b.id,ch:b.ch,t:`Chair ${chair.nm} will not schedule “${b.t}”`,
   body:`${chair.nm} (${chair.p}), chair of the ${C.nm} Committee, has declined to hold a hearing on your ${b.t}. ${why} Until the chair acts the bill cannot reach a vote, and it dies after about ${left} more quarters of inaction.`,
   why:"A chair weighs what the bill does, the relationship and the bill's momentum. Meet the chair, or change the bill to answer the objection.",dl:3,opts:[{id:"talk",l:"Meet the chair"},{id:"ok",l:"Noted"}]})}
-function idleNote(b,chair,C){if(G.off<0||!chair||chair.P)return null;const left=Math.max(1,9-(b.age||0));
+function idleNote(b,chair,C){if(G.off<0||!chair||chair.P)return null;const left=dieIn(b);
  return post("chair",{key:"ci"+b.id,mid:chair.id,bill:b.id,ch:b.ch,t:`“${b.t}” is waiting in committee`,
-  body:`Chair ${chair.nm} (${chair.p}) of the ${C.nm} Committee has not scheduled your ${b.t}. Nobody has pressed for it lately, so it sits behind the chair's own priorities. It dies after about ${left} more quarters of inaction.`,
+  body:`Chair ${chair.nm} (${chair.p}) of the ${C.nm} Committee has not scheduled your ${b.t}. Nobody has pressed for it lately, so it sits behind the chair's own priorities. It dies in ${left} quarter${left==1?"":"s"} when the ${sessName(b)} ends if it has still not had a hearing.`,
   why:"A chair schedules the bills members are asking about. Meeting the chair or the committee's members keeps yours in view.",dl:3,opts:[{id:"talk",l:"Meet the chair"},{id:"ok",l:"Noted"}]})}
 // Last-chance notice: a committee bill dies after nine quarters, and the player must hear of it while three quarters are left, whatever the cause.
-function dyingNote(b,chair,C){if(G.off<0||!chair||chair.P||b.st!="committee")return null;const left=Math.max(1,9-(b.age||0)),
+function dyingNote(b,chair,C){if(G.off<0||!chair||chair.P||b.st!="committee")return null;const left=dieIn(b),
   why=!b.hn?(b.hs?`Chair ${chair.nm} (${chair.p}) has declined to schedule a hearing${b.sp.p!=chair.p?" on an opposing party’s bill":""}`:`Chair ${chair.nm} (${chair.p}) has not scheduled a hearing`):`The ${C.nm} Committee has held its hearing, but Chair ${chair.nm} (${chair.p}) has not called a markup`;
  b.dn=G.n.q;
  return post("chair",{key:"cx"+b.id,mid:chair.id,bill:b.id,ch:b.ch,t:`“${b.t}” will die in committee`,
-  body:`${why}. Your ${b.t} dies in ${left} quarters if it is still in the ${C.nm} Committee, and a bill that dies must be filed again from the start.`,
+  body:`${why}. Your ${b.t} dies in ${left} quarter${left==1?"":"s"}${b.hn?"":" when the "+sessName(b)+" ends"} if it is still in the ${C.nm} Committee, and a bill that dies must be filed again from the start.`,
   why:"Meeting the chair, winning members of the committee, or amending the bill toward what the chair will accept are the ways to keep it alive.",dl:3,opts:[{id:"talk",l:"Meet the chair"},{id:"ok",l:"Noted"}],pri:2})}
 function calendarNote(b){if(G.off<0||b.sp.id!==0||b.req)return null;const L=who(G.ld[b.ch].lead);if(!L||L.P)return null;const left=Math.max(1,9-(b.cal||0));
  return post("chair",{key:"cc"+b.id,mid:L.id,bill:b.id,ch:b.ch,t:`“${b.t}” is waiting for a floor vote`,
@@ -571,7 +571,7 @@ const qlab=q=>"Q"+(((q%4)+4)%4+1)+" "+(2027+Math.floor(q/4));
 // a memorable moment: a full-screen dossier card for the achievements that matter (laws, leadership, saved jobs), with the concrete consequences
 function moment(k,kicker,title,lines){G.mm=G.mm||[];if(G.mm.some(x=>x.k==k))return;G.mm.push({k,kicker,title,lines:lines.filter(Boolean),q:dt()})}
 function mmNext(){if(G.mm&&G.mm.length)G.mm.shift();render()}
-function momentH(){const m=G&&G.mm&&G.mm[0];if(!m)return"";return`<div class="mm" role="dialog" aria-label="${esc(m.kicker)}"><div class="mmc">${momentScene(m)}<small class="kick">${esc(m.kicker)} · ${esc(m.q)}</small><h2>${esc(m.title)}</h2>${m.lines.map(l=>typeof l==="string"?`<p>${esc(l)}</p>`:`<p><b>${esc(l[0])}</b> ${esc(l[1])}</p>`).join("")}<button class="big" onclick="mmNext()">${G.mm.length>1?`Continue (${G.mm.length-1} more)`:"Continue"}</button></div></div>`}
+function momentH(){const m=G&&G.mm&&G.mm[0];if(!m)return"";return`<div class="mm" data-mood="${/^veto/.test(String(m.k))?"veto":/^law/.test(String(m.k))?"law":/^office/.test(String(m.k))?"office":/^lose/.test(String(m.k))?"lose":"plain"}" role="dialog" aria-label="${esc(m.kicker)}"><div class="mmc">${momentScene(m)}<small class="kick">${esc(m.kicker)} · ${esc(m.q)}</small><h2>${esc(m.title)}</h2>${m.lines.map(l=>typeof l==="string"?`<p>${esc(l)}</p>`:`<p><b>${esc(l[0])}</b> ${esc(l[1])}</p>`).join("")}<button class="big" onclick="mmNext()">${G.mm.length>1?`Continue (${G.mm.length-1} more)`:"Continue"}</button></div></div>`}
 function milestone(k,t){if(G.ms.some(x=>x.k==k))return;G.ms.push({k,q:dt(),t});alog("people",t+".",{w:2,ids:[0]});news(t,"A career milestone, recorded in your history and on the record your rivals will run against.");digest(t)}
 // History uses dt() labels. Keep the old bill-date fallback for undated saves.
 function pledgeEventInWindow(d,e){
@@ -781,7 +781,16 @@ function objTick(){if(G.n.q%4)return;for(const c of CHALL)for(const m of members
   else if(m.obj.k=="higher"&&m.yrs>=12){m.obj={k:"safe",t:"has made peace with staying where they are"}}
   else if(m.obj.k=="safe"&&m.amb>.6&&m.yrs>=6&&hn(m.id,G.n.q)<.2)m.obj={k:"chair",com:CAT2COM[m.cat]||"fin",t:`has started angling to chair the ${cmName(CAT2COM[m.cat]||"fin")} Committee`}}}
 const OFFB={0:8,3:10,4:18,5:28,1:40,2:60},SAL=5,STAFFMAX=4;
-const slotMax=()=>4+(G.stf||0),fileMax=()=>2+(G.stf||0);
+// A governor or President inherits a standing office (the White House Office is roughly 400 people; a governor's office is a standing staff too), so a newly sworn executive starts with part of the staff already on the payroll. Legislators build their offices themselves.
+const OFFSTF={1:2,2:3};
+// What the top-bar figures are called. For a governor or President the money is the pot they direct themselves and the staff are their closest aides; the standing office of the White House or a governor's mansion is far larger and runs on its own budget.
+const execOff=()=>G.off===1||G.off===2,
+ budLabel=()=>execOff()?"Discretionary fund":G.off===4||G.off===5?"Office funds you direct":"Office budget",
+ budTip=()=>execOff()?"The money you direct yourself. The ordinary cost of running the "+(G.off===2?"White House":"governor’s office")+" is paid from its own budget and is not drawn from this fund.":G.off===4?"In the real House each Member has an allowance averaging about $1.93 million a year (FY2024), and it pays the standing staff, the district office and travel. This figure is only the part you direct yourself, so it is far smaller.":G.off===5?"Senators also have an allowance that pays a standing staff, district offices and travel. This figure is only the part you direct yourself.":"Public office funds",
+ staffLabel=()=>execOff()?"Senior aides":G.off===4||G.off===5?"Added staff":"Office staff",
+ staffVal=()=>execOff()?(G.stf||0)+" of "+STAFFMAX:String(G.stf||0),
+ staffTip=()=>execOff()?"Your closest aides. "+(G.off===2?"Several hundred more staff work in the White House Office behind them.":"The governor’s office staff work behind them.")+" Aides you hire beyond the ones the office comes with give you more schedule slots.":G.off===4?"A House Member may employ up to 18 permanent staff (2 U.S.C. 5321). Your standing office is already paid for; this counts only the extra staff you hire, who add schedule slots.":G.off===5?"Your standing Senate staff is already in place; this counts only the extra staff you hire, who add schedule slots.":"Staff on payroll";
+const inhStf=()=>(typeof OFFSTF!=="undefined"&&OFFSTF[G.off])||0,slotMax=()=>4+Math.max(0,(G.stf||0)-inhStf()),fileMax=()=>2+Math.max(0,(G.stf||0)-inhStf());
 function canFile(){if((G.fl||0)>=fileMax()){msg=`Your staff can prepare only ${fileMax()} bill${fileMax()==1?"":"s"} a quarter${G.stf<STAFFMAX&&OFFB[G.off]?"; hiring another staffer raises that":""}.`;return false}return true}
 function hire(){if(!OFFB[G.off]){msg="Without an office there is no payroll to put staff on.";return render()}if(G.stf>=STAFFMAX){msg="The office has no room for more staff.";return render()}G.stf++;msg=`You hired a staffer. Salaries cost $${SAL}k a quarter from your office budget.`;render()}
 function letGo(){if(G.stf>0){G.stf--;G.cap=Math.min(G.cap,slotMax());msg="You let a staffer go."}render()}

@@ -369,9 +369,13 @@ function campElection(yr,out,mood){(G.inbox||[]).forEach(i=>{if(i.k=="camp"&&i.s
  const ex=[];
  if(C){aiAct(C,.4);blitz(C);resolve(C);if(C.k=="gov"||C.k=="pres")done[C.k]=1}
  for(const k of[...(govUpC(hs,yr)?["gov"]:[]),...(yr%4==0?["pres"]:[])])if(!done[k]){const N=npcRun(k,yr);applyContest(N,out);ex.push(N)}
- let pt=null;if(C){const won=applyContest(C,out),me=G.me;pt=won;const r=C.res,w=r.winner;
+ let pt=null;if(C){const prevOff=G.off,won=applyContest(C,out),me=G.me;pt=won;const r=C.res,w=r.winner;
   const v=ctLine(C,r);
   const pv=contestPopularShares(C,r),mine=C.nom[me.p]===me||C.ind===me,sh=C.ind===me?pv.I*100:me.p=="D"?pv.D*100:pv.R*100;
+  if(!won&&C.player&&typeof OFC!=="undefined"&&OFC[contestOffice(C)]){const ok=contestOffice(C),prim=!mine,pl=w.p=="D"?"D":w.p=="R"?"R":"ind.";
+   moment("lose"+yr+ok,prim?"Lost the primary":"Lost the election",prim?"Out of the race":"Defeat",[["The result:",prim?`You were eliminated in the primary, so ${w.nm} (${pl}) won the ${kn(ok)} race in November.`:`${w.nm} (${pl}) won the ${kn(ok)} race. You finished with ${f1(sh)}% of the vote.`],["Your position:",G.off>=0?`You remain ${OFFN()}.`:"You are out of office."],["What stays with you:","Your record and your relationships carry on. The people you ran against remember the race."],["What next:",G.off>=0?"Keep working in your office. You can run again when the next filing opens.":"Open the Elections tab to see when you can run again, or build your standing from outside office."]])}
+  if(won&&mine&&typeof OFC!=="undefined"&&OFC[contestOffice(C)]){const ok=contestOffice(C),oc=OFC[ok],again=prevOff===G.off&&G.off>=0;
+   moment("office"+yr+ok,again?"Re-elected":"Won the election",OFFN(),[["Your office:",`${oc.t}: ${oc.el.charAt(0).toLowerCase()+oc.el.slice(1)}.`],["Your mandate:",`You won with ${f1(sh)}% of the vote.`],["Your term:",`${(typeof calTerm=="function"&&calTerm(G.home,ok))||oc.term}.`],["The oath:",ok=="pres"?"The oath is taken on January 20. The game starts your term at the turn of the year.":"Most officials take the oath in January; the game starts your term at the turn of the year."],["What you can do:",oc.pw.join(" ")],again?["What next:","Your record and your promises are on the table again; the next race starts from here."]:["What next:","Open the Office tab: answer your first letters, set your platform and see who leads the chamber and the committees."]])}
   out.push([won?`You win the ${kn(contestOffice(C))} race`:mine?`You lose the ${kn(contestOffice(C))} race`:`You are not on the November ballot`,mine?`${w.nm} (${w.p=="D"?"D":w.p=="R"?"R":"ind."}) wins. Result: ${v}. You finished with ${f1(sh)}%. ${whyRace(r.P,me.p=="D"?1:-1,won)}`:`You lost the primary, so ${w.nm} won the seat in November. Result: ${v}.`])}
  campStaffEnd();G.camp=null;G.en=mkNight(C,ex,R,yr,out);return R}
 function mkNight(C,ex,R,yr,out){const en={yr,fr:[],sum:[],seen:0,t:0},c=C||ex.find(x=>x.k=="pres")||ex[0];if(!c||!c.res){en.none=1;return en}
@@ -405,7 +409,7 @@ function whyRace(P,s,won){
  const net=camp.reduce((a,x)=>a+x[1],0),weak=camp.slice().sort((a,b)=>a[1]-b[1])[0],f=x=>`${x[0]} ${sg(x[1])}`;
  return `${rest.length?`Circumstances: ${rest.map(f).join(", ")}. `:""}Your campaign: ${camp.map(f).join(", ")}, ${sg(net)} in all (points, from your side).${!won&&weak[1]<0?` Your weakest lever was ${weak[0].toLowerCase()}.`:""}`}
 function consq(C,r){if(!C)return"";const me=G.me,w=r.winner,won=w===me,k=contestOffice(C),nx=NEXTY();
- if(won)return k=="pres"?"You are President of the United States. Congress, the press and the world are now watching every decision you make.":`You are sworn in as ${OFFN()}. The campaign account is spent; your donors expect to be heard, and your opponents will be back.`;
+ if(won)return k=="pres"?"You won the presidency. The oath is taken on January 20; the game starts your term at the turn of the year, and Congress, the press and the world are now watching every decision you make.":`You won the election for ${OFFN()}. Most officials take the oath in January and the game starts your term at the turn of the year. The campaign account is spent; your donors expect to be heard, and your opponents will be back.`;
  const mine=C.nom[me.p]===me||C.ind===me;return `${mine?"You lost":"You were eliminated before November"}. ${G.off<0||(G.off!=1&&G.off!=2&&C.k!="seat"&&typeof seatUp==="function"&&seatUp(G.off,C.yr))?`Your record, relationships and name recognition carry into your next campaign. The next election is ${nx}: rebuild, raise money, and run again.`:`You keep your current office. ${w.nm} is the new face to watch.`}`}
 // Playback state is local to an election screen. Timer ticks must not alter saves.
 const electionPlayback=new WeakMap();

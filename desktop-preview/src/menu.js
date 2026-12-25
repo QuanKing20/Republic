@@ -179,7 +179,7 @@ function sumH(){const bg=BGS.find(b=>b.id==NG.bg)||BGS[0],ix=ixOf(NG.pos),row=RA
  return`<h2>Your candidate file</h2><p class="lede">Check the file below. When you begin, the quarters start to move.</p>
  <div class="dossier"><div class="stamp">Confidential</div><div>${ngPort(150,0,1)}</div><div><h3>${esc(NG.nm.trim()||"You")}</h3><div class="m">${partyLab()} · ${wzFac(effP(),ix,NG.pa)} · age ${NG.age}</div>
  <div class="kk">Before politics</div><p style="margin:0">${esc(bg.n)}. ${esc(bg.d)}</p>
- <div class="kk">Beliefs</div><p style="margin:0">${posBrief(NG.pos,5).join("; ")}. Style: ${STYL.find(x=>x[3]==NG.sty)[1].toLowerCase()}.</p>
+ <div class="kk">Beliefs</div><ul class="wz-beliefs" style="margin:0;padding-left:18px">${posBrief(NG.pos,5).map(t=>{const i=String(t).indexOf(": ");return i>0?`<li><b>${esc(String(t).slice(0,i))}</b>: ${esc(String(t).slice(i+2))}</li>`:`<li>${esc(t)}</li>`}).join("")}<li><b>style</b>: ${STYL.find(x=>x[3]==NG.sty)[1].toLowerCase()}</li></ul>
  <div class="kk">Platform</div><p style="margin:0">${NG.pri.length?NG.pri.map(k=>CATS[k]).join(", "):"No promises made."}</p>
  <div class="kk">${NG.start=="office"?"First office":"Where you start"}</div><p style="margin:0">${NG.start=="office"?`${NG.st=="NE"?"State senator in the unicameral Legislature":"Member of the "+N[0]+"-seat State House"} of <b>${sn(NG.st)}</b>, in a ${{safe:"safe",comp:"competitive",up:"uphill"}[NG.se]} seat.`:`${NG.start=="citizen"?"A private citizen":"A community organizer"} in <b>${sn(NG.st)}</b>, living in a ${{safe:"safe",comp:"competitive",up:"uphill"}[NG.se]} district for your party. You hold no office yet and must earn a place on the ballot.`}</p></div></div>
  ${fl("World seed (optional)")}<input id="ng-sd" value="${esc(NG.sd)}" placeholder="Same seed, same world" size="20" maxlength="9" oninput="NG.sd=this.value.replace(/[^0-9]/g,'');this.value=NG.sd" inputmode="numeric"><small class="m" style="margin-left:10px">A number. Share it to replay the same world.</small>`}
@@ -332,11 +332,17 @@ function banner(ni){if(!G||!G.me)return"";if(typeof natOn==="function"&&natOn(ta
   // The Executive hero right below this banner paints the officeholder's own room, so a governor's or president's banner keeps a text masthead instead of a second copy of the same plate.
   case"Executive":return sceneH(G.off==1||G.off==2?"executive":"office",lv?(lv=="federal"?"The White House":"The Governor’s office"):"Executive branch",lv?esc(G.off==2?"President "+me.nm:"Governor "+me.nm):"The executive branch",lv?"Your orders, appointments, budget and crises.":"Who runs the agencies, and how well.","",5);
   case"Elections":return typeof electionsBannerH==="function"?electionsBannerH():sceneH("hq","Elections",esc(me.nm)+" · "+sn(G.home),"Candidacy, campaign, polling and the count.",portrait(me,104,"priority"),11);
-  case"Stories":return sceneH(ni>3?"crisis":"people","Situation room","Developing situations","","",13);
-  case"People":return sceneH("people","Who’s who","People","Everyone who matters to your career.","",17);
+  case"Stories":return sceneH("crisis","Briefing room","Developing situations","","",13);
+  case"People":return peopleStripH(sceneH("people","Who’s who","People","Everyone who matters to your career.","",17));
   case"Draft":return sceneH("draft","Drafting desk","Write the law","Draft, analyze and introduce bills. Every provision is explained, costed and counted.","",5);
   case"Laws":return sceneH("laws","The lawbook","Laws in force","Every enacted law, its provisions, its effects and its challenges.","",9);
   case"State":return sceneH("nation","The Nation","The fifty states",ch103On()&&!(+ST.nat)?"Inspect state conditions and compare them with your home state.":"Click a state to see who governs it and what it has done.","",4);
   case"News":return sceneH("press","The press","Newspapers and polls","What the papers say, and what the numbers show.","",15)}
  return""}
-function momentScene(m){const k=(m.kicker||"")+" "+(m.title||"");const kd=/scandal|setback|crisis|lost|fail|veto|strike|default/i.test(k)?"crisis":/elect|won|comeback|campaign|mandate/i.test(k)?"hq":"ceremony";return sceneH(kd,"","","","",String(m.k||"").length+3)}
+function momentScene(m){const k=(m.kicker||"")+" "+(m.title||"");const kd=/^(law|veto|office)\d/.test(String(m.k||""))?"ceremony":/^lose\d/.test(String(m.k||""))?"hq":/scandal|setback|crisis|lost|fail|veto|strike|default/i.test(k)?"crisis":/elect|won|comeback|campaign|mandate/i.test(k)?"hq":"ceremony";return sceneH(kd,"","","","",String(m.k||"").length+3)}
+
+// People banner: the chamber's leaders and committee chairs, read from the real organisation (pure: creates nothing, draws no random numbers).
+function peopleStripH(h){try{const ch=(typeof chOf==="function"&&G.me&&chOf(G.me))||"SH",ld=G.ld&&G.ld[ch],ids=[ld&&ld.lead,ld&&ld.min,...((G.cm&&G.cm[ch])||[]).map(c=>c&&c.chair)].filter((id,i,a)=>id!=null&&id!==0&&a.indexOf(id)===i);
+ const ms=ids.map(id=>who(id)).filter(m=>m&&!m.P).slice(0,6);if(ms.length<3)return h;
+ const strip=`<div class="people-strip" role="group" aria-label="Chamber leaders and committee chairs">${ms.map(m=>`<span class="ps" data-t="${esc(m.nm)}">${portrait(m,58)}</span>`).join("")}</div>`;
+ return h.replace(/<\/header>\s*$/,strip+"</header>")}catch(e){return h}}
