@@ -4,7 +4,7 @@
 const fs=require("node:fs"),path=require("node:path");
 const root=process.argv[2]||"desktop-preview";
 const read=name=>fs.readFileSync(path.join(root,"src",name+".js"),"utf8");
-const names=["util","data","helpers","politics","congress","beliefs","fiscal","foreign"];
+const names=["util","data","helpers","politics","congress","beliefs","fiscal","foreign","campaign"];
 // Keep the real deterministic belief hash, omit graphical asset initialization.
 const hash=read("art").split("\n").find(l=>l.startsWith("const hs="));
 if(!hash)throw Error("Missing actual art hash");
