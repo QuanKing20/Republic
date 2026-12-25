@@ -21,17 +21,20 @@ test("an endorser whose candidate you beat remembers it", () => {
   assert.ok(r.d <= -2.5, "beating their endorsed candidate costs about 3 points: " + JSON.stringify(r));
   assert.match(r.why, /beat the candidate they endorsed/);
 });
-test("a Nay that decided the vote is remembered by the bill's sponsor", () => {
+test("a Nay that decided the vote is remembered by the bill's sponsor, counted by the chamber's own rule", () => {
   const g = game();
-  const r = J(g, `(()=>{const ch=pch(),M=members(ch),sp=M.find(x=>!x.P&&x.id);sp.mem=[];const src=G.bills.find(z=>z.p&&z.p.length&&z.lvl=="S");
-   const b=mkB("Narrow Act",JSON.parse(JSON.stringify(src.p)),{id:sp.id,p:sp.p},h0(),G.bid++);fileBill(b,ch,false);
-   const ys=M.filter(x=>!x.P&&x!==sp);ys.forEach((x,i)=>x.v=i%2?1:0);M.forEach(x=>{if(x.P)x.v=0});
-   const ny=M.filter(x=>x.v===1).length,nn=M.filter(x=>x.v===0).length;const nay=M.find(x=>x.P);
-   // make yeas one fewer than the Nays so the player's Nay decides it
-   const need=nn-1-ny;if(need>0){const f=M.filter(x=>!x.P&&x.v===0).slice(0,need);f.forEach(x=>x.v=1)}if(need<0){const f=M.filter(x=>!x.P&&x.v===1).slice(0,-need);f.forEach(x=>x.v=0)}
-   const before=relPeek(sp);relUpdate(M,b,false);return {d:relPeek(sp)-before,why:(sp.mem||[]).map(e=>e.t).join("|"),ny:M.filter(x=>x.v===1).length,nn:M.filter(x=>x.v===0).length}})()`);
-  assert.ok(r.d <= -5, "the sponsor is clearly angry: " + JSON.stringify(r));
-  assert.match(r.why, /decided the vote/);
+  const run = yeas => J(g, `(()=>{const ch=pch(),M=members(ch),sp=M.find(x=>!x.P&&x.id);sp.mem=[];const src=G.bills.find(z=>z.p&&z.p.length&&z.lvl=="S");
+   const b=mkB("Narrow Act "+${yeas},JSON.parse(JSON.stringify(src.p)),{id:sp.id,p:sp.p},h0(),G.bid++);fileBill(b,ch,false);b.ch=ch;
+   const others=M.filter(x=>!x.P);M.forEach(x=>{x.v=0});let k=0;for(const x of others){if(k<${yeas}&&x!==sp){x.v=1;k++}}sp.v=1;const me=M.find(x=>x.P);me.v=0;
+   const need=Math.floor(M.length/2)+1,y=M.filter(x=>x.v===1).length;const before=relPeek(sp);relUpdate(M,b,new Set());
+   return {need,y,d:relPeek(sp)-before,why:(sp.mem||[]).map(e=>e.t).join("|")}})()`);
+  const probe = J(g, `Math.floor(members(pch()).length/2)+1`);
+  const exact = run(probe - 2); // sponsor + (need-2) others = need-1 Yeas: the player's Nay is the one vote short
+  assert.equal(exact.y, exact.need - 1, "fixture: one Yea short of the majority of members elected");
+  assert.ok(exact.d <= -5 && /decided the vote/.test(exact.why), "the Nay that left it one short is remembered: " + JSON.stringify(exact));
+  const far = run(probe - 6);
+  assert.ok(far.y <= far.need - 3, "fixture: far short");
+  assert.doesNotMatch(far.why, /decided the vote/, "a Nay on a bill that was going to fail anyway is not blamed");
 });
 test("a rivalry reads in order: the player's gesture is logged before its consequence, and the card has no stray spaces", () => {
   const g = game();
