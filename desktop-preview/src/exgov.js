@@ -175,12 +175,14 @@ function xgCabTable(X) {
       ${l ? `<td>${r.h ? `<button class="s" onclick="xFire('${show}','${r.id}')" aria-label="Replace ${xgE(r.h.nm)}">Replace</button>` : ""}</td>` : ""}</tr>`).join("")}
     </tbody></table>${anyHist ? "" : '<p class="xg-foot">You have not dealt with these officials yet; their standing with you appears here once you do.</p>'}`;
 }
+// What a legislator's desk really covers: state legislators pass the state budget; the Senate alone confirms federal nominees; the House does not.
+function xgRole() { const o = G.off; return o == 4 ? "As a member of the House you pass the federal budget, can investigate and can impeach; the Senate confirms nominees." : o == 5 ? "As a senator you confirm nominees, pass the federal budget and can investigate." : "As a legislator you pass budgets and can investigate; confirmations depend on the state." }
 function xgA(X) {
   const { l, show, rows } = X, E = X.E;
   const avg = Math.round(rows.reduce((s, r) => s + r.a.perf, 0) / rows.length), acting = rows.filter(r => !r.h).length;
   const queue = l ? `<section class="xg-sec" aria-labelledby="xga-q"><div class="xg-sh"><h3 id="xga-q">${X.queue.length ? `Needs your decision <b>${X.queue.length}</b>` : "Nothing is waiting"}</h3></div>
     ${X.queue.length ? `<ol class="xg-list">${X.queue.map(r => xgRowH(X, r, false)).join("")}</ol>` : `<p class="xg-none">Department heads bring matters to you when they need a decision. Use the quarter on the levers.</p>`}</section>`
-    : `<section class="xg-sec"><div class="xg-sh"><h3>Your role</h3></div><p class="xg-none">${chN(show)} ${xgE(X.chief.nm)} (${X.chief.p}) runs the ${lvN(show)} government. As a legislator you confirm nominees, pass budgets and can investigate. Higher office puts these decisions on your desk.</p></section>`;
+    : `<section class="xg-sec"><div class="xg-sh"><h3>Your role</h3></div><p class="xg-none">${chN(show)} ${xgE(X.chief.nm)} (${X.chief.p}) runs the ${lvN(show)} government. ${xgRole()} Higher office puts these decisions on your desk.</p></section>`;
   const cab = `<section class="xg-sec" aria-labelledby="xga-c"><div class="xg-sh"><h3 id="xga-c">${l ? "Your cabinet" : "The cabinet"}</h3><small>Average performance ${avg} · ${acting} acting head${acting === 1 ? "" : "s"}</small></div>${xgCabTable(X)}</section>${l ? xgSafe("First in line", () => xgSuccH(l)) : ""}`;
   const nOrd = xgOrdersActive(X), nPr = X.probes.length;
   const forceBuild = () => ordsH(), prBuild = () => probesH();
