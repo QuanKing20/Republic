@@ -60,8 +60,8 @@ const SCENE_PAINT = {
     "file": "campaign-hq.webp",
     "width": 1024,
     "height": 576,
-    "bytes": 156992,
-    "sha256": "264da114e9d84be77e15072b3cf2a0d65274264d8ac41574107dce6d8c87e492"
+    "bytes": 33286,
+    "sha256": "d511c1ccd48e217e991a1506d5c43d169b72d8dd0cbaf39ddda8c9d9083a96eb"
   },
   "legislative-chamber": {
     "file": "legislative-chamber.webp",
@@ -88,22 +88,22 @@ const SCENE_PAINT = {
     "file": "archives.webp",
     "width": 1024,
     "height": 576,
-    "bytes": 200728,
-    "sha256": "249e194d096840e50ddcf9ab6d46821b32873aa39788654ab0bb8b574385fc86"
+    "bytes": 53700,
+    "sha256": "f7b9cc9555fff58cf10f41db6d7110282aa8632801d5fe2973d9407ff0d22721"
   },
   "national-atlas": {
     "file": "national-atlas.webp",
     "width": 1024,
     "height": 576,
-    "bytes": 193240,
-    "sha256": "a020f06538678f8b6ec6c1cafeec9a2185065a0db5bcb440a58e20029bfcd776"
+    "bytes": 27678,
+    "sha256": "8c049f16905aab4f6d855c8264bfc335b6edc286636e89d0c4335eac4283226e"
   },
   "economic-office": {
     "file": "economic-office.webp",
     "width": 1024,
     "height": 576,
-    "bytes": 137534,
-    "sha256": "f7714d7571674842adef9df5b5031e098ff621f918bc502086d8c84cf4884fd8"
+    "bytes": 38030,
+    "sha256": "8d786aa47c142dc474809cf81919b5ce60037a6a2764d3e0e05b472b0d299719"
   },
   "power-grid": {
     "file": "power-grid.webp",
@@ -123,8 +123,8 @@ const SCENE_PAINT = {
     "file": "law-library.webp",
     "width": 1024,
     "height": 576,
-    "bytes": 243190,
-    "sha256": "ffe7d6a00f2f19c5868de0b2c844daac4cbb98f25a8005ae9db566c0a929fb9c"
+    "bytes": 47836,
+    "sha256": "195d3dcf1cf3fb24ae29989cb0a0ac0e9d25c13b29deac2bd631d14e6612dc77"
   },
   "people-hall": {
       "file": "people-hall.webp",
