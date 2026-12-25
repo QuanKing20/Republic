@@ -78,3 +78,13 @@ test("confirmation topic matches the vote rule", () => {
   assert.match(exec, /confirmationCh=l=>l==="S"&&G\.home==="NE"\?"SH"/); assert.ok(t.includes("Nebraska"));
   for (const w of ["ideology", "ethics", "judicial philosophy", "acting head"]) assert.ok(t.includes(w), w);
 });
+
+test("overlapping guide topics were merged, and their content survives", () => {
+  const help = read("help.js"), all = help + enc, has = id => all.includes(`{id:"${id}"`);
+  for (const gone of ["trouble", "tips", "courts", "proc-example"]) assert.ok(!has(gone), gone + " was merged away");
+  const part = (src, id) => { const i = src.indexOf(`{id:"${id}"`); assert.ok(i >= 0, id); return src.slice(i, src.indexOf("\n{id:\"", i + 5)); };
+  assert.ok(part(help, "faq").includes("I cannot file a bill") && part(help, "faq").includes("Skip to results"));
+  assert.ok(topic("tips-career").includes("Do few things well"));
+  assert.ok(topic("gov-cases").includes("Vacancies"));
+  for (const s of ["Needs your attention", "Last quarters"]) assert.ok(!all.includes(s), "names a screen section that no longer exists: " + s);
+});
