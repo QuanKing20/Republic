@@ -2393,12 +2393,12 @@
   },
   {
    "id": "taxinc.GA",
-   "what": "GA top individual income tax rate, 2026 (0 where none)",
+   "what": "GA top individual income tax rate, 2026 (0 where none) \u2014 Georgia H.B. 463 (signed 11 May 2026) cut the rate from 5.19% to 4.99% retroactive to 1 Jan 2026; Tax Foundation's 2026 table still shows 5.19%",
    "check": "G.S.GA.tx.inc",
-   "value": 5.19,
+   "value": 4.99,
    "tol": 0,
-   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
-   "asOf": "2026-01-01",
+   "source": "https://taxnews.ey.com/news/2026-1249-georgia-law-lowers-individual-personal-income-tax-rate-retroactive-to-january-1-2026 (read 2026-12-25: H.B. 463, 4.99% from 5.19%, retroactive to 1 Jan 2026, then 0.125 point cuts to 3.99%); signing date and corporate rate from news coverage found by search (Law360, WABE, JD Supra: not opened); official georgia.gov / legis.ga.gov pages did not load",
+   "asOf": "2026-05-11",
    "reviewBy": "2028-01-01"
   },
   {
@@ -2413,12 +2413,12 @@
   },
   {
    "id": "taxcorp.GA",
-   "what": "GA top corporate income tax rate, 2026 (0 where none)",
+   "what": "GA top corporate income tax rate, 2026 (0 where none) \u2014 Georgia H.B. 463 (signed 11 May 2026) cut the rate from 5.19% to 4.99% retroactive to 1 Jan 2026; Tax Foundation's 2026 table still shows 5.19%",
    "check": "G.S.GA.tx.corp",
-   "value": 5.19,
+   "value": 4.99,
    "tol": 0,
-   "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
-   "asOf": "2026-01-01",
+   "source": "https://taxnews.ey.com/news/2026-1249-georgia-law-lowers-individual-personal-income-tax-rate-retroactive-to-january-1-2026 (read 2026-12-25: H.B. 463, 4.99% from 5.19%, retroactive to 1 Jan 2026, then 0.125 point cuts to 3.99%); signing date and corporate rate from news coverage found by search (Law360, WABE, JD Supra: not opened); official georgia.gov / legis.ga.gov pages did not load",
+   "asOf": "2026-05-11",
    "reviewBy": "2028-01-01"
   },
   {
