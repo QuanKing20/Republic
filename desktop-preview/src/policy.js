@@ -186,7 +186,7 @@ PROV.program={sup:"full",stat:(s,p)=>p.per!=null?p.per*elig(s,p)*MAXT:p.budget/p
   rec(it,"spent",cost*P/4);rec(it,"admin",ad2*P/4);rec(it,"improper",cost*lk*P/4);it.out.eligible=Math.round(el*P);it.out.enrolled=Math.round(en||el*P*ra*MAXT)},
  msg:(p,s)=>`${Math.round(elig(s,p)*100)}% of residents qualify; enrollment ramps toward ${Math.round(MAXT*100)}% take-up and administration costs about 8–12% of benefits.${p.area=="wel"?" Poverty relief counts only the share of recipients who are poor.":""}`};
 PROV.grant={sup:"partial",note:"capital benefit of grants is approximated by a slowly decaying asset stock",stat:(s,p)=>p.total/((p.len||4)/4)/pp(s),lean:()=>.2,
- desc:p=>`grant of ${usd(p.total/1e6)}M over ${(p.len||4)/4} yrs for ${AREAN[p.area]}`,
+ desc:p=>`grant of ${usdM(p.total/1e6)} over ${(p.len||4)/4} yrs for ${AREAN[p.area]}`,
  val:p=>{p.len=p.len||4;return p.total<1e6?"grant is too small to matter":p.len>80?"grants may run at most 20 years":null},
  tk(s,it,X,rat,P){const p=it.p,c=p.total/(p.len/4)/P*rat;s.ast=s.ast||{};s.ast[p.area]=(s.ast[p.area]||0)+c*.25*(p.aud?1:.94);X.cost+=c;X.adm+=c*(p.aud?.05:.02);X.pe[p.area]=(X.pe[p.area]||0)+c*(p.aud?.99:.94);rec(it,"spent",c*P/4)},
  msg:(p,s)=>`One-off capital for ${AREAN[p.area]}: spending lasts ${p.len/4} years, and a decaying asset keeps helping afterwards.`};
