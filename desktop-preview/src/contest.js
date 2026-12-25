@@ -105,9 +105,14 @@ function termsOf(C,o={}){const k=contestOffice(C),st=o.st||C.st,S=G.S[st]||h0(),
  if(!o.poll){ex.push(["Late deciders",C.hid.ld],["Turnout",C.hid.tu*(d.gnd-r.gnd)/60])}
  const nz=o.poll?0:(k=="pres"?C.hid.sw+(hn(st.charCodeAt(0)*31+st.charCodeAt(1),C.hid.sd)-.5)*3.4:C.hid.nz);
  return{D,R,x:vs({dl,ci:D.ideo,oi:R.ideo,mood,ps,iD:C.seat===D,iR:C.seat===R,sD:0,sR:0,ex,nz})}}
-function indT(C,x,D,R,st=C.st){const I=C.ind,i=cs(C,I),sa=C.k==="pres"?(C.sa?.[st]?.I||0):0,dis=cl(-(cs(C,D).fav+cs(C,R).fav)/60,0,1),t=cl(.012+.0011*i.nid+.0006*i.gnd+.012*A_(i.ad+sa)+.025*dis+.2*dis*i.nid/100*(i.gnd/100+.4)+(I.P?.015:0)+(C.seat===I?.1:0),.01,.62),pD=1/(.2+Math.abs(I.ideo-D.ideo)),pR=1/(.2+Math.abs(I.ideo-R.ideo));return{t,wD:pD/(pD+pR)}}
+function indT(C,x,D,R,st=C.st){const I=C.ind,i=cs(C,I),sa=C.k==="pres"?(C.sa?.[st]?.I||0):0,dis=cl(-(cs(C,D).fav+cs(C,R).fav)/60,0,1),t=cl(.012+.0011*i.nid+.0006*i.gnd+.012*A_(i.ad+sa)+.025*dis+.2*dis*i.nid/100*(i.gnd/100+.4)+(I.P?.015:0)+(C.seat===I?.1:0),.01,I.P||I===G.me?.62:.42),pD=1/(.2+Math.abs(I.ideo-D.ideo)),pR=1/(.2+Math.abs(I.ideo-R.ideo));return{t:I.mnr?cl(t*.25,.004,.03):t,wD:pD/(pD+pR)}}
+// An independent or minor-party candidate draws from each party's voters in proportion to the votes that party would have had and to how close
+// the candidate stands to it, and a party's nominee always keeps a core of its own voters (partisans who vote the party line): real
+// governor races show it. Colorado 2010: the Republican nominee kept 11% against a 36% independent; no nominee has finished near 2% in a statewide race.
+const CORE=.4;
+function indV(a,z){const wD=z.wD,wa=wD*a,wr=(1-wD)*(1-a),sD=wa/Math.max(1e-9,wa+wr);let lD=Math.min(z.t*sD,a*(1-CORE)),lR=Math.min(z.t*(1-sD),(1-a)*(1-CORE));return{D:a-lD,R:1-a-lR,I:lD+lR}}
 function shareOf(C,o={}){const T=termsOf(C,o),d=cl(T.x.sh,.5,99.5),P=T.x.P.filter(p=>p[0]!="Campaign money"&&Math.abs(p[1])>.001);let V={D:d/100,R:1-d/100,I:0};
- if(C.ind){const z=indT(C,T.x,T.D,T.R,o.st),a=cl(d/100,.005,.995),D0=Math.max(.001,a-z.t*z.wD),R0=Math.max(.001,1-a-z.t*(1-z.wD)),k=(1-z.t)/(D0+R0);V={D:D0*k,R:R0*k,I:z.t}}return{sh:d,P,V,D:T.D,R:T.R}}
+ if(C.ind){const z=indT(C,T.x,T.D,T.R,o.st),a=cl(d/100,.005,.995),V0=indV(a,z);V=V0}return{sh:d,P,V,D:T.D,R:T.R}}
 const winP=V=>V.I>V.D&&V.I>V.R?"I":V.D>V.R?"D":"R";
 function pollOf(C,o={}){const x=shareOf(C,{...o,poll:1}),moe=cl(6-(G.hq&&G.hq.pol?2.2:0)-Math.min(2,C.rev)*.5,2.2,7),sd=o.st?o.st.charCodeAt(0)+o.st.charCodeAt(1):0,noise=(hn(C.hid.sd*3+sd,G.n.q)-.5)*2*moe*.5;return{...x,sh:x.sh+noise,moe}}
 // ---- primaries and nominations
@@ -147,8 +152,8 @@ function primStage(C){C.prim={};for(const p of["D","R"]){const L=C.hop[p];if(!L.
   if(nR==1&&alive.length>2&&C.k!="pres"){const th=RUNOFF[C.st],r0=rounds[0].res;if(th&&r0[0].sh<th){const two=r0.slice(0,2).map(x=>alive.find(c=>c.id==x.id)),sc2=two.map(c=>[c,pScore(C,c,p)+(hn(c.id,C.hid.sd+31)-.5)*2.2]),T2=sc2.reduce((a,x)=>a+Math.exp(x[1]/1.5),0),res2=sc2.map(x=>({id:x[0].id,sh:100*Math.exp(x[1]/1.5)/T2})).sort((a,b)=>b.sh-a.sh);
    rounds[0].drop=r0.slice(2).map(x=>x.id);rounds[0].n="First ballot";rounds.push({n:"Runoff",res:res2});const rw=two.find(c=>c.id==res2[0].id);rw.mo=(rw.mo||0)+.4}}
   const w=alive.find(c=>c.id==rounds[rounds.length-1].res[0].id);C.nom[p]=w;C.prim[p]={rounds,win:w.id};
-  for(const c of L)if(c!==w){if(!c.P){chron(c,`Lost the ${PN(p)} nomination for ${kn(contestOffice(C))}`);if(c.rsk>.8&&c.amb>.7&&!C.ind&&C.k!="seat"&&rnd()<.18){C.ind=c;C.indN="Independent"}}else C.out="primary"}}
- if(!C.ind&&C.k!="seat"&&C.k!="ss"&&rnd()<(C.k=="pres"?.45:.3)){const o=Object.assign(freshFor(C.ch,0,rnd()<.5?"D":"R"),{p:"I",ideo:gs()*.55,amb:.5,yrs:1,q:.3});o.pl=pick(["Libertarian","Green","Forward Alliance","Reform"]);o.nm=o.nm;C.ind=regCand(C,o);C.indN=o.pl}
+  for(const c of L)if(c!==w){if(!c.P){chron(c,`Lost the ${PN(p)} nomination for ${kn(contestOffice(C))}`);if(c.rsk>.8&&c.amb>.7&&!C.ind&&C.k!="seat"&&rnd()<.04){C.ind=c;C.indN="Independent";c.mnr=0}}else C.out="primary"}}
+ if(!C.ind&&C.k!="seat"&&C.k!="ss"&&rnd()<(C.k=="pres"?.45:.3)){const o=Object.assign(freshFor(C.ch,0,rnd()<.5?"D":"R"),{p:"I",ideo:gs()*.55,amb:.5,yrs:1,q:.3});o.mnr=hn(o.id||0,C.yr+7)<(C.k=="pres"?.7:.92)?1:0;o.pl=pick(["Libertarian","Green","Forward Alliance","Reform"]);o.nm=o.nm;C.ind=regCand(C,o);C.indN=o.pl}
  if(C.ind)cs(C,C.ind);C.ph="gen";C.log.unshift({q:G.n.q,t:"nominations settled: "+["D","R"].map(p=>C.nom[p]?`${C.nom[p].nm} (${p})`:"").join(" vs ")})}
 // The ledger is read-only on screen render, seeded from older saves on an
 // action or quarter. A previously banked endorsement is never credited twice.
