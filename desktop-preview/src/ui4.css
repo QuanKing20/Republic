@@ -1215,3 +1215,14 @@ html body .cp-record .cp-area{fill:rgba(79,179,169,.15)}
 html body .cp-record .cp-line{fill:none;stroke:#4fb3a9;stroke-width:2.5;stroke-linejoin:round}
 html body .cp-record .cp-m line{stroke:#d9b866;stroke-dasharray:2 3;opacity:.7}
 html body .cp-record .cp-m path{fill:#d9b866;stroke:#0f1923;stroke-width:1}
+
+/* Who decides your next bill (Chamber, your desk) */
+html body .lgx-path{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:1px solid rgba(120,100,60,.35)}
+html body .lgx-path li{padding:9px 12px 10px;border-left:3px solid rgba(120,100,60,.35);display:flex;flex-direction:column;gap:3px;min-width:0}
+html body .lgx-path li small{font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;opacity:.75}
+html body .lgx-path li b{font-size:.92rem;line-height:1.25}
+html body .lgx-path li span{font-size:.78rem;line-height:1.35;opacity:.85}
+html body .lgx-path-done{border-left-color:#4f7f5a !important}
+html body .lgx-path-next{border-left-color:#c49a3a !important}
+html body .lgx-path-risk{border-left-color:#a8452f !important}
+html body .lgx-path-later{border-left-color:rgba(120,100,60,.35) !important;opacity:.85}
