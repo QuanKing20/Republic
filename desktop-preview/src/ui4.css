@@ -1026,3 +1026,9 @@ html body #stp .dossier{border:0!important;background:none!important;box-shadow:
 html body #stp .dossier .stamp{display:none!important}
 html body #stp .dossier .kk{margin-top:14px}
 html body #stp .dossier::before,html body #stp .dossier::after{display:none!important}
+
+/* First day in office: the long explanation folds away so the first screen shows the first things to do. */
+html body .memo .fd-more{margin:2px 0 10px}
+html body .memo .fd-more>summary{cursor:pointer;color:#e8c56d;font-weight:600;font-size:14px;padding:4px 0}
+html body .memo .fd-more[open]>summary{margin-bottom:6px}
+html body .memo p>.hp{display:inline-grid!important;vertical-align:middle!important;margin:0 8px 0 4px!important;position:static!important;transform:none!important}
