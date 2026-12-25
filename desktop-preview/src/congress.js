@@ -40,7 +40,13 @@ function reapp2030(){G.rb=1;if(!G.ap||!G.USH||!G.USH.length)return;const have={}
  lose.forEach((x,i)=>{const g=gain[i],k=used[g.id]=(used[g.id]||0)+1,pf=pfs[g.id][k-1],at=G.USH.indexOf(x.m);if(at<0)return;
   retire(x.m,"redistricted",`District eliminated in the 2030 redistricting (${x.id} lost a seat)`);
   G.USH[at]=noUndef(Object.assign(nmem(pf.dl,null,pf),{st:g.id,dist:g.dist}));chron(G.USH[at],`Elected to a new House seat created by the 2030 census (${g.id})`)});
+ const d0=(G.USH.find(m=>m.P)||{}).dist;
  for(const id in G.ap){if(have[id]==G.ap[id])continue;ch.push(`${id} ${G.ap[id]>have[id]?"+":"\u2212"}${Math.abs(G.ap[id]-have[id])}`);G.USH.filter(m=>m.st==id).sort((a,b)=>a.dist-b.dist).forEach((m,i)=>{m.dist=i+1})}
+ const pm=G.USH.find(m=>m.P);
+ if(pm&&have[pm.st]!==G.ap[pm.st]){const nm=typeof sn=="function"?sn(pm.st):pm.st,dn=G.ap[pm.st]-have[pm.st],d1=pm.dist,old=d0;
+  if(pm.dst)pm.dst.no=d1;const body=`${nm} ${dn>0?"gains":"loses"} ${Math.abs(dn)} House seat${Math.abs(dn)==1?"":"s"} and now has ${G.ap[pm.st]}. Your district is kept${d1!==old?`; the new map numbers it District ${d1} (it was District ${old})`:` as District ${d1}`}. ${dn<0?"Members whose districts were eliminated leave the House at the 2032 election, and some of their voters are redrawn into yours.":"The new districts go to the other members of the delegation."}`;
+  if(typeof post=="function")post("camp",{key:"census2030",sub:"info",t:"The new congressional map takes effect",body});
+  if(typeof news=="function")news(`${nm} redraws its House districts`,body)}
  IX=null;if(typeof organize=="function")organize("USH");
  if(typeof alog=="function")alog("census","The new House map is used for the 2032 elections: "+ch.join(", ")+".",{w:3,st:G.home})}
 function reappNews(){G.ra=1;news("The 2030 census moves House seats","Texas gains four seats, Florida two, and Arizona, Georgia, Idaho, North Carolina and Utah one each; California loses four, and New York, Illinois, Minnesota, Pennsylvania, Wisconsin, Oregon and Rhode Island one each. The new districts and electoral votes apply from the 2032 elections (the game uses a published projection, not a count).")}

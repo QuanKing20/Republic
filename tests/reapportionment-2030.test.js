@@ -27,11 +27,17 @@ test("the House stays at 435 and 538 electoral votes, Texas gains four, Californ
 test("the player's House seat is never taken, even in a state that loses seats", () => {
   const run = runtime(ROOT);
   run('render=()=>{};startFresh();newGame({st:"CA",pt:"D",sd:8,nm:"T",start:"office",age:40,se:"comp"});G.intro=0;MN.on=0;G.en=null');
-  run('(()=>{const m=G.USH.filter(x=>x.st=="CA").sort((a,b)=>b.dist-a.dist)[0];const me=G.me;me.P=1;const i=G.USH.indexOf(m);G.USH[i]=Object.assign(me,{st:"CA",dist:m.dist,cls:undefined});me.dl=m.dl;G.off=4})()');
+  run('(()=>{const m=G.USH.filter(x=>x.st=="CA").sort((a,b)=>b.dist-a.dist)[0];const me=G.me;me.P=1;const i=G.USH.indexOf(m);G.USH[i]=Object.assign(me,{st:"CA",dist:m.dist,cls:undefined});me.dl=m.dl;me.dst={nm:"Test district",no:m.dist,lv:4};G.off=4})()');
   const adv = n => { for (let i = 0; i < n; i++) run("tick(1);try{if(G.en&&!G.en.seen){enSkip();enClose()}}catch(e){}"); };
   adv(24);
   assert.equal(run("G.USH.filter(m=>m.P).length"), 1, "the player still holds a House seat after the 2032 election map");
   assert.equal(run("G.USH.length"), 435);
+  assert.equal(run("G.me.dst.no"), run("G.me.dist"), "the district number the player sees follows the new map");
+  assert.equal(run("G.me.dist"), 48, "the highest district of California is now District 48");
+  const item = JSON.parse(run('JSON.stringify((G.inbox||[]).find(i=>i.key=="census2030")||null)'));
+  assert.ok(item, "the player is told what happened to their district");
+  assert.match(item.body, /California loses 4 House seats and now has 48/); assert.match(item.body, /District 48 \(it was District 52\)/);
+  assert.ok(JSON.parse(run("JSON.stringify(G.news.map(n=>n.h))")).some(h => /California redraws its House districts/.test(h)));
 });
 test("the history line lists exactly the seats that moved, eleven gained and eleven lost", () => {
   const run = runtime(ROOT);
