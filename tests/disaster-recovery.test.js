@@ -35,3 +35,8 @@ test("the follow-up names the player's own choice and sorts ahead of other desk 
   assert.equal(it.fu, 1); assert.equal(it.pri, 9);
   assert.equal(g.run("inboxOrder"+"&&openI().sort(inboxOrder)[0].sub"), "rec", "it leads the queue");
 });
+test("the governing desk puts follow-ups to the player's own choices first", () => {
+  const g = mk(24); disaster(g, "decl"); toReport(g);
+  const q = JSON.parse(g.run("JSON.stringify(xgQueue({items:openI().filter(i=>i.k==='exec'),desk:[],noms:[],em:null}).map(r=>r.it&&r.it.sub))"));
+  assert.equal(q[0], "rec", "first on the desk: " + JSON.stringify(q));
+});
