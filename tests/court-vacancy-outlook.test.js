@@ -1,5 +1,6 @@
 // CH153: the inbox item for a Supreme Court vacancy named three nominees with no hint of how the
 // confirming chamber would vote, while the Executive desk showed it. Each option now carries the outlook.
+// (Run in a confirmation state, New Jersey: Ohio appoints without a confirmation vote, so it shows no outlook by design.)
 const test = require("node:test"), assert = require("node:assert/strict"), path = require("path");
 const { pathToFileURL } = require("node:url");
 let pw = null; try { pw = require("playwright"); } catch (e) { }
@@ -16,7 +17,7 @@ test("a court vacancy item shows the confirmation outlook of every nominee", { s
     if (await p.locator("#pfg").isVisible()) { await p.locator('#pfg button[data-g="pid"]').first().click(); await p.locator("#wnext").click(); }
     await p.locator("#ng-nm").fill("Dana Whitfield"); await p.locator("#wnext").click();
     await p.click('[data-g="pa"][data-v="D"]'); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="owner"]'); await p.click("#wnext");
-    await p.locator('[data-g="start"][data-v="office"]').click(); await p.locator("#ng-st").selectOption("OH"); await p.locator("#wnext").click();
+    await p.locator('[data-g="start"][data-v="office"]').click(); await p.locator("#ng-st").selectOption("NJ"); await p.locator("#wnext").click();
     await p.locator("#ng-sd").fill("80"); await p.locator("#wnext").click();
     await p.locator("#main-content").waitFor({ state: "visible" });
     const r = await p.evaluate(() => {
