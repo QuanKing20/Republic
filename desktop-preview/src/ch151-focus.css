@@ -234,3 +234,26 @@ html[data-graphics-sprint="1"] main.view:is([data-screen="Laws"], [data-screen="
 html[data-ch151-stack="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-columns { grid-template-columns: minmax(0, 1fr); }
 html[data-ch151-snug="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-columns { grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; }
 html[data-ch151-tight="1"][data-graphics-sprint="1"] main.view[data-screen="Laws"] .ch67-la-body { grid-template-columns: minmax(0, 1fr); }
+
+/* 22. Legislature, U.S. House seating plan: with 435 seats the shared
+   hemicycle draws each seat tile at 2.4 SVG units (about 2 px wide on a
+   1280 screen), so the plan reads as faint dotted arcs. Scale the seat marks
+   around each seat's own centre for the 435-seat U.S. House only; the U.S.
+   Senate and the state chambers already draw 5-12 px tiles. The hits grow
+   with the tiles and the decorative bottom edge is not drawn at this size. */
+html[data-graphics-sprint="1"] main.view[data-screen="Legislature"] .lgx-plan svg.hemi[aria-label="U.S. House seating"] :is(.seat-tile, .seat-hit, .seat-ring, .seat-player) {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(2.2);
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Legislature"] .lgx-plan svg.hemi[aria-label="U.S. House seating"] .seat-edge { display: none; }
+
+/* 23. Legislature figures with five cards (a U.S. Senator's view: Seats,
+   Majority, Cloture, Projected yea, Your schedule): the auto-fit grid fits
+   four 118 px tracks at 1440 and leaves "Your schedule" alone on a second row.
+   ch151-focus.js marks the root when the main column is too narrow for five
+   tracks; the five-card set then uses three equal columns (3 + 2 rows) and
+   keeps five across on wide screens (1920). */
+html[data-ch151-five="1"][data-graphics-sprint="1"] main.view[data-screen="Legislature"] .ch70-board .lgx-figures:has(> div:nth-child(5):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}

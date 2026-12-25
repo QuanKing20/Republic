@@ -20,13 +20,14 @@ const CONFIGS = [
 ];
 const keyOf = c => `${c.W}x${c.H}-ts${c.ts}${c.sc && c.sc !== 100 ? `-sc${c.sc}` : ""}`;
 const SHOTS = {
-  "1280x720-ts100": { before: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "laws"], after: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "laws"] },
-  "1280x720-ts125": { before: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "legislature-campaign", "legislature-profile", "laws", "laws-detail-bottom"], after: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "legislature-campaign", "legislature-profile", "laws", "laws-detail-bottom"] },
-  "1440x900-ts100": { before: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "laws"], after: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "laws"] },
-  "1440x900-ts125": { before: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "laws", "laws-detail-bottom"], after: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "laws", "laws-detail-bottom"] }
+  "1280x720-ts100": { before: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "legislature-house", "laws"], after: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "legislature-house", "laws"] },
+  "1280x720-ts125": { before: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "legislature-house", "legislature-campaign", "legislature-profile", "laws", "laws-detail-bottom", "senate-figures"], after: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "legislature-house", "legislature-campaign", "legislature-profile", "laws", "laws-detail-bottom", "senate-figures"] },
+  "1440x900-ts100": { before: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "legislature-house", "laws", "senate-figures"], after: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "legislature-house", "laws", "senate-figures"] },
+  "1440x900-ts125": { before: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "legislature-house", "laws", "laws-detail-bottom"], after: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "legislature-house", "laws", "laws-detail-bottom"] },
+  "1920x1080-ts100": { before: ["senate-figures"], after: ["senate-figures"] }
 };
 const checks = [], failures = [], shots = [], results = {};
-let settingsScale = null;
+let settingsScale = null, chambersExtra = null;
 function check(name, cond, detail) {
   checks.push({ name, ok: !!cond, ...(detail !== undefined ? { detail } : {}) });
   if (!cond) { failures.push({ name, detail }); console.log("FAIL", name, detail !== undefined ? JSON.stringify(detail).slice(0, 500) : ""); }
@@ -218,6 +219,20 @@ const stgFn = p => p.evaluate(() => {
   return { card: [Math.round(cr.left), Math.round(cr.right)], spans, clipped, overlap, inCard: spans.every(s => s.x >= cr.left - 1 && s.r <= cr.right + 1) };
 });
 
+/* U.S. House seating plan: the 435 seat tiles must stay readable and separate. */
+const ushSeatsFn = p => p.evaluate(() => {
+  const svg = document.querySelector("main.view .lgx-plan svg.hemi");
+  if (!svg || svg.getAttribute("aria-label") !== "U.S. House seating") return null;
+  const pr = svg.closest(".lgx-plan").getBoundingClientRect(), sr = svg.getBoundingClientRect();
+  const tiles = [...svg.querySelectorAll(".seat-tile")].map(t => { const r = t.getBoundingClientRect(); return { w: r.width, h: r.height, l: r.left, t: r.top, r: r.right, b: r.bottom }; });
+  if (!tiles.length) return null;
+  const pts = tiles.map(r => [r.l + r.w / 2, r.t + r.h / 2]);
+  let minD = 1e9;
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]); if (d < minD) minD = d; }
+  const minW = Math.min(...tiles.map(r => r.w)), minH = Math.min(...tiles.map(r => r.h)), maxDim = Math.max(...tiles.map(r => Math.max(r.w, r.h)));
+  return { count: tiles.length, minW: Math.round(minW * 100) / 100, minH: Math.round(minH * 100) / 100, maxDim: Math.round(maxDim * 100) / 100, minCentreDist: Math.round(minD * 100) / 100, clearance: Math.round((minD - maxDim) * 100) / 100, inside: tiles.every(r => r.l >= pr.left - 1 && r.r <= pr.right + 1 && r.t >= sr.top - 1 && r.b <= sr.bottom + 1) };
+});
+
 const lawsGeomFn = p => p.evaluate(async () => {
   const main = document.querySelector(".main"), wrap = document.querySelector("main.view .ch67-detail-wrap"), det = [...document.querySelectorAll("main.view .ch67-detail")].find(d => !d.hidden);
   if (!wrap || !det) return null;
@@ -404,6 +419,13 @@ async function runMode(browser, cfg, mode) {
   res.focus.chamberTab = await press(p, "#lgx-tab-SS", "Enter", 500);
   res.chvAfterTab = await p.evaluate(() => CHV);
   res.focus.chamberTabBack = await press(p, "#lgx-tab-SH", "Enter", 500);
+  // U.S. House seating plan: switch chamber, measure the 435 seat tiles, return.
+  await press(p, "#lgx-tab-USH", "Enter", 650);
+  res.ushSeats = await ushSeatsFn(p);
+  await p.evaluate(() => { const m = document.querySelector(".main"); if (m) m.scrollTop = 0; });
+  await p.waitForTimeout(220);
+  await shot(p, mode, cfg, "legislature-house");
+  await press(p, "#lgx-tab-SH", "Enter", 500);
   // filter select (decorator rebuilds the node)
   await p.evaluate(() => { const s = document.querySelector("#lgx-filter"); s.scrollIntoView({ block: "center" }); s.focus(); });
   await p.selectOption("#lgx-filter", "trust");
@@ -616,6 +638,8 @@ async function runMode(browser, cfg, mode) {
       check(`[${k}] base Close campaign loses focus proven`, B.focus.campaignClose && B.focus.campaignClose.tag === "BODY", B.focus.campaignClose && B.focus.campaignClose.tag);
       check(`[${k}] Close campaign focuses Run the campaign`, okFocus(A.focus.campaignClose, a => a.tag === "BUTTON" && /^(Run the campaign|Open campaign)$/.test(a.txt) && a.inMain && a.fv && a.ring && a.inVp), A.focus.campaignClose);
       check(`[${k}] chamber tabs keep focus`, okFocus(A.focus.chamberTab, a => a.id === "lgx-tab-SS" && a.inMain && a.fv && a.ring && a.inVp) && A.chvAfterTab === "SS" && okFocus(A.focus.chamberTabBack, a => a.id === "lgx-tab-SH" && a.fv && a.ring), { a: A.focus.chamberTab, chv: A.chvAfterTab, back: A.focus.chamberTabBack });
+      check(`[${k}] U.S. House seating plan keeps 435 readable, separate seat tiles inside the plan`, !!A.ushSeats && A.ushSeats.count === 435 && A.ushSeats.minW >= 4.4 && A.ushSeats.minH >= 4.4 && A.ushSeats.minCentreDist > A.ushSeats.maxDim + 0.8 && A.ushSeats.inside === true, A.ushSeats);
+      check(`[${k}] base U.S. House seat tiles are too small to read proven`, !!B.ushSeats && B.ushSeats.minW <= 3.0 && B.ushSeats.minH <= 3.6, B.ushSeats);
       /* Legislature: profile drawer */
       check(`[${k}] profile drawer opens with focus inside`, A.focus.drawerOpen && A.focus.drawerOpen.inDialog && A.focus.drawerOpen.tag === "BUTTON", A.focus.drawerOpen);
       check(`[${k}] base profile drawer close loses focus proven`, B.focus.drawerCloseEsc && B.focus.drawerCloseEsc.tag === "BODY", B.focus.drawerCloseEsc && B.focus.drawerCloseEsc.tag);
@@ -713,6 +737,49 @@ async function runMode(browser, cfg, mode) {
       check(`[${k}] Draft and Legislature clipping scans stay clean${at}`, clipNames.every(n2 => A.clips[n2] && A.clips[n2].mainOver <= 1 && A.clips[n2].viewOver <= 1 && A.clips[n2].own.length === 0 && A.clips[n2].anc.length === 0), Object.fromEntries(clipNames.map(n2 => [n2, A.clips[n2] && { mainOver: A.clips[n2].mainOver, viewOver: A.clips[n2].viewOver, own: A.clips[n2].own.slice(0, 2), anc: A.clips[n2].anc.slice(0, 2) }])));
       check(`[${k}] save/RNG and view text parity hold before = after${at}`, B.sig.length === A.sig.length && B.sig.every((s, i) => s.saveHash === A.sig[i].saveHash && s.saveLen === A.sig[i].saveLen && s.rng === A.sig[i].rng && s.viewHash === A.sig[i].viewHash && s.label === A.sig[i].label), { n: A.sig.length });
     }
+    /* ---------------- U.S. Senate member: five figure cards ---------------- */
+    const EXTRA_CONFIGS = [
+      { W: 1280, H: 720, ts: 125 },
+      { W: 1440, H: 900, ts: 100 },
+      { W: 1920, H: 1080, ts: 100 }
+    ];
+    chambersExtra = { configs: EXTRA_CONFIGS.map(keyOf), results: {} };
+    const USS_FIX = () => {
+      const M = G.USS, target = M.find(m => !m.P && m.id);
+      if (!target) throw Error("no USS seat");
+      seatPlayer("USS", target);
+      G.off = 5; CHV = "USS"; HM = "party"; tab = "Legislature"; PRO = null;
+      render();
+    };
+    const figFn = p => p.evaluate(() => {
+      const dl = document.querySelector("main.view .lgx-figures"); if (!dl) return null;
+      const dr = dl.getBoundingClientRect();
+      const cards = [...dl.children].map(c => { const r = c.getBoundingClientRect(); return { t: (c.textContent || "").replace(/\s+/g, " ").trim().slice(0, 26), top: Math.round(r.top), b: Math.round(r.bottom), inCol: r.left >= dr.left - 1 && r.right <= dr.right + 1 }; });
+      const rowsMap = new Map(); for (const c of cards) rowsMap.set(c.top, (rowsMap.get(c.top) || 0) + 1);
+      const rows = [...rowsMap.values()];
+      return { ch: typeof CHV !== "undefined" ? CHV : null, count: cards.length, mine: cards.some(c => /^Your schedule/i.test(c.t)), rows, balanced: rows.length === 1 || Math.max(...rows) - Math.min(...rows) <= 1, inCol: cards.every(c => c.inCol), cols: getComputedStyle(dl).gridTemplateColumns };
+    });
+    for (const cfg of EXTRA_CONFIGS) {
+      const k = keyOf(cfg), modes = {};
+      console.log("== senate member " + k);
+      for (const mode of ["before", "after"]) {
+        const ui = await openCareer(browser, cfg, mode), p = ui.p;
+        await p.evaluate(USS_FIX);
+        await p.evaluate(() => document.fonts.ready);
+        await p.waitForTimeout(650);
+        modes[mode] = { fig: await figFn(p), errors: ui.errors };
+        await p.evaluate(() => { const m = document.querySelector(".main"); if (m) m.scrollTop = 0; });
+        await p.waitForTimeout(200);
+        await shot(p, mode, cfg, "senate-figures");
+        await ui.ctx.close();
+      }
+      chambersExtra.results[k] = { before: modes.before, after: modes.after };
+      const B = modes.before, A = modes.after;
+      check(`[${k}] U.S. Senate member figures show all five cards (Seats, Majority, Cloture, Projected yea, Your schedule)`, !!A.fig && A.fig.ch === "USS" && A.fig.count === 5 && A.fig.mine === true, A.fig);
+      check(`[${k}] U.S. Senate member figures stay in balanced rows inside the column`, !!A.fig && A.fig.balanced === true && A.fig.inCol === true && (cfg.W >= 1920 ? A.fig.rows.length === 1 : A.fig.rows.length === 2 && A.fig.rows[0] === 3 && A.fig.rows[1] === 2), A.fig);
+      if (cfg.W === 1440) check(`[${k}] base U.S. Senate member figures leave "Your schedule" alone on a second row proven`, !!B.fig && B.fig.balanced === false && B.fig.rows.join(",") === "4,1", B.fig);
+      check(`[${k}] no page errors in the U.S. Senate member view`, B.errors.length === 0 && A.errors.length === 0, { b: B.errors, a: A.errors });
+    }
   } finally {
     await browser.close();
     if (typeof server.close === "function") server.close();
@@ -728,7 +795,8 @@ async function runMode(browser, cfg, mode) {
     screenshots: shots,
     checks,
     results,
-    settingsScale
+    settingsScale,
+    chambersExtra
   };
   fs.writeFileSync(receiptPath, JSON.stringify(receipt, null, 1));
   console.log(`\nCH151 Draft/Laws/Legislature: ${checks.length} checks, ${failures.length} failures, ${shots.length} screenshots`);

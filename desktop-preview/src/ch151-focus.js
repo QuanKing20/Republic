@@ -264,12 +264,14 @@
     var tight = wide && mw > 0 && mw < 1120 && grown;
     var stack = wide && mw > 0 && mw < 900 && grown;
     var snug = wide && mw >= 900 && mw < 1060 && grown;
+    var five = wide && mw > 0 && mw < 1320;
     fitFlag("data-ch151-compact", compact);
     fitFlag("data-ch151-short", short);
     fitFlag("data-ch151-narrow", narrow);
     fitFlag("data-ch151-tight", tight);
     fitFlag("data-ch151-stack", stack);
     fitFlag("data-ch151-snug", snug);
+    fitFlag("data-ch151-five", five);
     fitFlag("data-ch151-tiny", wide && eh <= 640);
   }
   function fitSoon() { if (!fitRaf && typeof requestAnimationFrame === "function") fitRaf = requestAnimationFrame(function () { fit(); }); }

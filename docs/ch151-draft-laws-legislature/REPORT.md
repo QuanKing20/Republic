@@ -9,13 +9,13 @@
 
 CH152 changed the Laws workspace to mount only the selected detail pane (`chamber-ch67.js`) and added `src/ch152-desktop-density.css`. The same CH151 stylesheet and focus script are loaded after `ch152-desktop-density.css` and after `ch149-interface-refinement.js`; no CH152 or CH150 code was changed. The runtime inventory now has **2089** entries (CH152's 2087 plus the two CH151 files).
 
-The carry-forward commit `718e8222d` re-ran the full harness on the CH152 build: **282 checks, 0 failures, 40 screenshots**, including the carried-forward Laws selection check against the lazy detail pane. The later desktop polish batches (sections 5 to 21 below) raised the harness to **488 checks, 0 failures, 60 screenshots** on the same base (418 for the four main configs plus 70 for the App Settings matrix added in section 22). The official visual audit (`tools/qa/visual-audit.js`) was also run on the built preview; see "Official visual audit" below.
+The carry-forward commit `718e8222d` re-ran the full harness on the CH152 build: **282 checks, 0 failures, 40 screenshots**, including the carried-forward Laws selection check against the lazy detail pane. The later desktop polish batches (sections 5 to 24 below) raised the harness to **506 checks, 0 failures, 74 screenshots** on the same base (418 for the four main configs, 70 for the App Settings matrix added in section 22, 8 for the U.S. House seating view and 10 for the U.S. Senate member figures added in section 25). The official visual audit (`tools/qa/visual-audit.js`) was also run on the built preview; see "Official visual audit" below.
 
 ## What was done
 
 1. Audited the **Draft**, **Laws** and **Legislature** tabs at 1280x720 and 1440x900 with 100% and 125% text, using a populated fixture (six state laws in force/scheduled/expired/enjoined/repealed, saved drafts, an analyzed and filed player bill, a recorded division, routine business).
 2. Proved and fixed twenty-one visual and text defects with one last-loaded stylesheet (`desktop-preview/src/ch151-focus.css`) and one presentation-only focus script (`desktop-preview/src/ch151-focus.js`), plus three player-facing text fixes in rendering code: the projected bill title in the Chamber figures (`desktop-preview/src/legislature.js`), the income-tax provision wording (`desktop-preview/src/policy.js`) and the singular bill-history count (`desktop-preview/src/screens.js`, "1 event" instead of "1 events"). None of the text fixes changes rules, state, ids or RNG; no gameplay mechanic was edited.
-3. Added `candidate-qa/ch151-draft-laws-legislature.cjs`: each config opens the same fixture twice — "before" (CH151 stylesheet disabled, CH151 script skipped) and "after" (the build) — and compares geometry, keyboard behavior, parity and screenshots. **488 checks, 0 failures, 60 screenshots** (including five App Settings interface-scale/text-size configs, section 22).
+3. Added `candidate-qa/ch151-draft-laws-legislature.cjs`: each config opens the same fixture twice — "before" (CH151 stylesheet disabled, CH151 script skipped) and "after" (the build) — and compares geometry, keyboard behavior, parity and screenshots. **506 checks, 0 failures, 74 screenshots** (including five App Settings interface-scale/text-size configs in section 22, the U.S. House seating view and the U.S. Senate member figures in section 25).
 4. Focused regressions pass: `tests/drafting.test.js`, `tests/chamber-ch67-workspaces.test.js`, `tests/chamber-ch70-desktop.test.js`, `tests/realism-ch149.test.js`, `tests/desktop-successor.test.js`, `tests/tech-desktop.test.js`, plus `tests/m5.test.js`, `tests/m8.test.js`, `tests/m9.test.js` and `tests/m15.test.js` after the provision wording fix (129 tests, 0 failures). The existing desktop interface gate `candidate-qa/ch149-interface-refinement.cjs` also passes on this build: **1238 checks, 0 failures, 35 screenshots**. Its "before" mode now also disables the CH151 stylesheet and focus script where present, because CH151 fixes the same Draft textarea clipping that CH149 proved; without that, the CH149 base-defect proof no longer reproduced (the 1 failing check was the old clipping proof, and all "after" checks still passed). No CH149 assertion was removed or loosened.
 
 ## Defects found and corrected
@@ -298,6 +298,36 @@ Before the fix the same five configs all had the text box ending below the botto
 - Save/RNG/view parity holds before = after at every checkpoint.
 The harness is now **488 checks, 0 failures, 60 screenshots**; `verify-ch151.cjs` asserts the five settings configs and their results. The runtime pins were refreshed (2089 entries), `ch149-interface-refinement.cjs` still passes (**1238 checks, 0 failures, 35 screenshots**), and the focused node suites pass (including `tests/realism-ch149.test.js`, 8 tests). The focus script now also guards its marker code so the minimal node-VM test DOM (which has no `hasAttribute`) loads it without error.
 
+### 23. Legislature: U.S. House seating plan drew 435 seat tiles too small to read
+The shared hemicycle gives the U.S. House (435 seats) the minimum tile size (2.4 SVG units). On a 1280x720 screen the plan is 418 px wide (0.653 scale), so each seat tile measured only 2.07 px (bounding box) and the 435-seat plan read as faint dotted arcs instead of a red/blue seating chart; at 1440x900 the tiles were 2.74 px.
+
+**Fix (presentation CSS only):** in section 22 of `ch151-focus.css`, the seat tile, hit area, selection ring and player marker of the U.S. House seating SVG (`aria-label="U.S. House seating"`) are scaled 2.2x around each seat's own centre; the 1 px decorative seat edge is not drawn at this size. The U.S. Senate (100 seats) and the state chambers already draw 5-12 px tiles and are unchanged.
+
+| Config | Base tile (px) | After tile (px) | Seats | Closest seat centres | Clearance after | Inside plan |
+|---|---|---|---|---|---|---|
+| 1280x720, 100% and 125% | 2.07 | 4.55 | 435 | 8.81 px | 1.44 px | yes |
+| 1440x900, 100% and 125% | 2.74 | 6.02 | 435 | 11.65 px | 1.90 px | yes |
+
+Tile sizes are bounding boxes of the rotated seats (`minW`/`minH`); `maxDim` is 7.37 px at 1280 and 9.75 px at 1440, below the nearest seat-centre distance, so no two seats touch. The five App Settings configs keep the same guards (tiles 4.55-8.10 px, all 435 inside the plan).
+
+### 24. Legislature: a U.S. Senator's five "THE CHAMBER" figures left "Your schedule" alone on a second row
+For a player seated in the U.S. Senate the figures show five cards (Seats, Majority, Cloture, Projected yea, Your schedule). The shared auto-fit grid fits four 118 px tracks at 1440x900 (a 590 px centre column), so at both 100% and 125% text the fifth card wrapped to a second row alone: 4 + 1.
+
+**Fix:** `ch151-focus.js` sets `data-ch151-five` when the main column is narrower than 1320 px (five tracks do not fit); section 23 of `ch151-focus.css` gives a five-card `.lgx-figures` three equal columns. It lays out 3 + 2 at 1280 and 1440 and keeps all five across at 1920. Four-card sets (State House, State Senate, U.S. House) and the rules in section 11 are unchanged.
+
+| Config | Base rows | After rows | After columns |
+|---|---|---|---|
+| 1280x720, 125% | 3 + 2 | 3 + 2 | 3 x 143 px |
+| 1440x900, 100% | **4 + 1** | **3 + 2** | 3 x 188 px |
+| 1920x1080, 100% | 5 | 5 | 5 x 153 px |
+
+All five cards stay inside the column in every config. The test fixture moves the player into an open U.S. Senate seat with the game's own `seatPlayer("USS", target)` and `G.off = 5` in the browser only (no save or gameplay rule is changed).
+
+### 25. Tests for the two chamber views
+- Every main config switches to the U.S. House tab, measures all 435 tile bounding boxes and the nearest seat-centre distance, then returns to the State House. After: `minW/minH >= 4.4`, `minCentreDist > maxDim + 0.8`, all tiles inside the plan; base: tiles below 3 px. Screenshots `legislature-house` (all four configs, before and after).
+- A separate U.S. Senate member fixture (1280x720 125%, 1440x900 100%, 1920x1080 100%, before and after; receipt `chambersExtra`) checks the five cards, balanced rows inside the column (3 + 2 at 1280/1440, 5 across at 1920) and proves the base 4 + 1 orphan at 1440. Screenshots `senate-figures`.
+- Harness total: **506 checks, 0 failures, 74 screenshots**; `verify-ch151.cjs` asserts the new measurements (exit 0). `ch149-interface-refinement.cjs` still passes (**1238 checks, 0 failures, 35 screenshots**), and the focused node suites pass (`tests/drafting.test.js` 18, `tests/chamber-ch67-workspaces.test.js` 7, `tests/chamber-ch70-desktop.test.js` 6, `tests/realism-ch149.test.js` 8; 0 failures). The runtime pins were refreshed (2089 entries).
+
 ## Official visual audit
 
 The repository's objective audit (`tools/qa/visual-audit.js`) was extended with `draft` and `laws` scenarios in `tools/qa/visual/scenarios.js` (Draft with two saved drafts, Laws with three enacted state laws) so the same system checks all three owned screens. Command:
@@ -307,7 +337,7 @@ NODE_PATH=<node_modules with playwright> node tools/qa/visual-audit.js --game --
 ```
 
 - **Before** (`audit/before-legislature-findings.json`, Legislature only, 4 views): 16 findings — 5 high `clip.text` on the shared rail footer labels, 1 medium `section.empty` on the Caucuses heading, 1 low `state.colour-only` on the selected chamber tab, 9 low `target.small` on the disclosure summaries.
-- **After** (`audit/after-findings.json`, Draft + Laws + Legislature, 18 views: 1440, 1920, 2560, 125% and 150% text, panes; re-run after sections 17–20): 18 views, **18 findings, 0 for review**: 0 `state.colour-only`, 0 `target.small`, 0 `section.empty`, 0 contrast or overflow findings on the three screens. The 18 remaining findings are all in the shared shell and owned by another lane: 15 high `clip.text` on the five rail footer labels (`lg-paper.css` visually-hidden `span` labels inside icon buttons that already carry `aria-label` and `title` — the audit treats the 1px clipped screen-reader text as cut text) and 3 medium `clip.text` where the shared command bar `#bar .nx` clips "Next: General election · Q4 2028" by 2.2px at 2560 (`ch146-desktop-polish.css`). Neither shared file was edited.
+- **After** (`audit/after-findings.json`, Draft + Laws + Legislature, 18 views: 1440, 1920, 2560, 125% and 150% text, panes; re-run after sections 23–24): 18 views, **18 findings, 0 for review**: 0 `state.colour-only`, 0 `target.small`, 0 `section.empty`, 0 contrast or overflow findings on the three screens. The 18 remaining findings are all in the shared shell and owned by another lane: 15 high `clip.text` on the five rail footer labels (`lg-paper.css` visually-hidden `span` labels inside icon buttons that already carry `aria-label` and `title` — the audit treats the 1px clipped screen-reader text as cut text) and 3 medium `clip.text` where the shared command bar `#bar .nx` clips "Next: General election · Q4 2028" by 2.2px at 2560 (`ch146-desktop-polish.css`). Neither shared file was edited.
 
 Audit screenshots are kept as `audit/before-legislature-w1440.png` and `audit/after-legislature-w1440.png`, `after-legislature-text125.png`, `after-draft-w1440.png`, `after-laws-w1440.png`.
 
@@ -345,9 +375,9 @@ node tests/chamber-ch70-desktop.test.js
 
 ## Evidence
 
-- `receipt.json` — 488 checks, 0 failures, full before/after measurements for all four configs plus the five App Settings configs (`settingsScale`).
-- `audit/` — official visual-audit before/after findings (JSON) and screenshots for Draft, Laws and Legislature. The after run was refreshed after section 21: same 18 views, same 18 shared-shell findings (0 for review on the three owned screens).
-- `shots/before/` and `shots/after/` — 60 screenshots (Draft editor/saved drafts/analysis at all four configs/final check, Legislature after filing / recorded division / campaign open / profile drawer, Laws top and detail bottom).
+- `receipt.json` — 506 checks, 0 failures, full before/after measurements for all four configs plus the five App Settings configs (`settingsScale`) and the three U.S. Senate member configs (`chambersExtra`).
+- `audit/` — official visual-audit before/after findings (JSON) and screenshots for Draft, Laws and Legislature. The after run was refreshed after sections 23–24: same 18 views, same 18 shared-shell findings (0 for review on the three owned screens).
+- `shots/before/` and `shots/after/` — 74 screenshots (Draft editor/saved drafts/analysis at all four configs/final check, Legislature after filing / recorded division / U.S. House seating / campaign open / profile drawer, Laws top and detail bottom, and the U.S. Senate member figures at 1280/1440/1920).
 - `SHA256SUMS.txt` — checksums of the evidence files.
 
 ## Notes and limits
@@ -358,6 +388,6 @@ node tests/chamber-ch70-desktop.test.js
 - Observed but not edited (shared shell, owned by another lane): the floating "Open your desk" button from `shellDecH` overlaps the bottom-left of the Laws list and other screens at 1280x720 with 125% text. It belongs to the shared command bar, so it was left for its owner.
 - Three text-only rendering changes are included beyond the stylesheet and focus script: `src/legislature.js` (projected bill title ellipsis), `src/policy.js` ("point" / "points" in the income-tax provision description) and `src/screens.js` ("1 event" / "N events"). Their runtime inventory hashes and the launcher pin were refreshed with `src/ch151-focus.css` (still 2089 entries); the gameplay suites listed above pass. The small dot after each provision's status chip is the intended support-level badge (● fully supported) from `badge()`, not an artifact.
 - Draft editor at heights up to 900px (sections 5, 17 and 21): the banner stays compact only up to 820px; at 1440x900 the full banner is kept. Section 17 shortens the text box and hides the helper sentence under the chips; section 21 makes the same rules respond to the app's interface scale and text size (effective width/height markers). At 100% interface scale the text box is 209px at 1440x900/100%, 162px at 1440x900/125%, 164px at 1280x720/100%, 150px at 1280x720/125%; at 125% interface scale it is 130px (text 100%) and 100px (text 125%) at 1280x720, and 175px at 1440x900/125%. Font sizes follow the text-size setting unchanged. At 1440x900 and 1920x1080 the ten chips fit one row; at 1280x720 they use two rows, all above the bottom bar.
-- The harness accepts `CH151_PORT` (default 48051) so it can run beside another lane's copy of the same harness; all evidence in this report was produced on port 48059 with the default behaviour otherwise unchanged.
+- The harness accepts `CH151_PORT` (default 48051) so it can run beside another lane's copy of the same harness; the final evidence run (sections 23-25) used port 48053 with the default behaviour otherwise unchanged.
 - Official visual audit (section "Official visual audit"): the only findings left after the fixes are shared-shell artifacts outside this lane — the rail footer's visually-hidden screen-reader labels (buttons already have `aria-label` and `title`) and a 2.2px clip on the command bar's next-election line at 2560px. They are recorded here and left for the shared-shell owner. `tools/qa/visual/scenarios.js` is QA tooling, not a runtime file, so it is outside the runtime inventory.
 - Not merged; draft PR only. Owner review and merge decision remain with the owner.
