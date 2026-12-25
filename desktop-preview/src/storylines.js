@@ -180,9 +180,10 @@ function housingOnMyAgenda(){return(G.plat||[]).includes("hou")||[...(G.bills||[
 // ---- governor stories that come from the state itself (docs/research/storylines-1225.md, "Governor stories from the state")
 // 1) The budget standoff: thin reserves and a legislature the governor's party does not run. Branches, and returns three quarters later at the deadline.
 // 2) The main industry under strain: the state's most concentrated sector (location quotient from the model's own employment shares) hits a bad stretch.
-// Governors without a line-item veto: Indiana, Nevada, New Hampshire, North Carolina, Rhode Island, Vermont (Ballotpedia, NGA via the Rhode Island Senate Finance file) and Maryland (Wikipedia; the legislature there may only cut, never add).
-const NOIV=["IN","NV","NH","NC","RI","VT","MD"];
-const hasIV=st=>NOIV.indexOf(st)<0;
+// Governors without a line-item veto: Indiana, Nevada, New Hampshire, North Carolina, Rhode Island and Vermont (Ballotpedia; NGA via the Rhode Island Senate Finance file). Maryland has one for the budgets it can now add to:
+// the 2020 amendment (Question 1, 74.67% yes) lets the General Assembly add or increase items from the fiscal 2024 budget and lets the governor veto the items it adds (Department of Legislative Services fiscal note, SB 1028 of 2020).
+// One list for the game: when the item-veto branch (hasILV in congress.js) is present it decides; otherwise the same six states are used here.
+const hasIV=st=>typeof hasILV==="function"?hasILV(st):["IN","NV","NH","NC","RI","VT"].indexOf(st)<0;
 const lgOpp=()=>{const me=G.me.p,h=members("SH"),s=members("SS");return h.length&&h.filter(m=>m.p===me).length*2<h.length||(s.length&&s.filter(m=>m.p===me).length*2<s.length)};
 const budR=st=>{const z=G.S[st];return{rev:rev(z)*z.pop,res:sxRes(st)}};
 function budTick(){if(G.off!==1||G.n.q<6||sxOpen().some(s=>s.k==="bud")||G.n.q-((G.me.budq)||-99)<16)return;
@@ -217,7 +218,11 @@ STY.bud={gap:99,title:s=>`${sn(s.sc)}’s budget standoff`,scan:()=>[],urgent:()
 const INDS={agr:{n:"energy and farming",why:"Oil, gas and farm prices have slid and producers are laying off.",tag:"extractive and farm employers"},
  mfg:{n:"manufacturing",why:"Plants are cutting shifts as orders fall.",tag:"factory employers"},fin:{n:"finance",why:"Banks and insurers are cutting back.",tag:"finance employers"},
  hos:{n:"tourism and hospitality",why:"Bookings have fallen and hotels and restaurants are cutting hours.",tag:"hotels and restaurants"},pro:{n:"professional and technology services",why:"Layoffs are spreading through firms that sell services.",tag:"service firms"}};
-function indLQ(){const N={};let T=0;for(const st in G.S){const z=G.S[st];z.ec.ind.forEach((q,i)=>{N[i]=(N[i]||0)+q.sh*z.pop});T+=z.pop}
+// Only states whose concentrated sector is confirmed by BLS state employment (November 2026, docs/research/data/bls-state-industry-2026-11.csv; location quotient of at least 1.2 against the U.S.) get this story.
+// Mining and logging stands for the model's "agriculture and energy". A state not listed here, or one whose model sector disagrees, is held back.
+const INDOK={WY:"agr",ND:"agr",AK:"agr",TX:"agr",NV:"hos",HI:"hos",FL:"hos",NY:"fin",DE:"fin",OH:"mfg",MI:"mfg"};
+function indLQ(){if(!G||!INDOK[G.home])return null;const r=indLQ0();return r&&r.k===INDOK[G.home]?r:null}
+function indLQ0(){const N={};let T=0;for(const st in G.S){const z=G.S[st];z.ec.ind.forEach((q,i)=>{N[i]=(N[i]||0)+q.sh*z.pop});T+=z.pop}
  const z=G.S[G.home];let best=null;z.ec.ind.forEach((q,i)=>{const k=IND[i][0];if(!INDS[k])return;const lq=q.sh/(N[i]/T);if(lq>=1.3&&(!best||lq>best.lq))best={k,i,lq,sh:q.sh}});return best}
 function indTick(){if(G.off!==1||G.n.q<6||sxOpen().some(s=>s.k==="sec")||G.n.q-((G.me.indq)||-99)<20)return;
  const b=indLQ();if(!b||hn(G.me.id||1,G.n.q+409)>=.1*(b.lq-1))return;G.me.indq=G.n.q;const z=G.S[G.home],jobs=Math.round(z.pop*1e6*z.ls*(1-z.u/100)*b.sh*.06),I=INDS[b.k];

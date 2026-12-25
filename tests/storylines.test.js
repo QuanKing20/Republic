@@ -168,3 +168,15 @@ test("a governor is shown housing and plant-closing stories only for their own s
   const g = gov("OH", "D", 864);   g.run("for(const st in G.S){G.S[st].ec.hs.rt=1.4;G.S[st].h=H0*1.4}G.S.OH.ec.hs.rt=1.7;G.S.OH.h=H0*1.7");
   const sc = JSON.parse(g.run("JSON.stringify([...STY.hou.scan(),...STY.clo.scan()].map(c=>c.sc))")); assert.ok(sc.length >= 1 && sc.every(x => x === "OH"), JSON.stringify(sc));
 });
+
+test("the main-industry story needs a sector that BLS state employment confirms (location quotient 1.2 or more), and the item-veto list has six states", () => {
+  const fs = require("fs"), rows = fs.readFileSync(__dirname + "/../docs/research/data/bls-state-industry-2026-11.csv", "utf8").trim().split("\n").slice(1).map(l => l.split(",")), US = rows.find(r => r[0] === "US");
+  const col = { agr: 2, mfg: 3, fin: 4, pro: 5, hos: 6 }, lq = (st, k) => { const r = rows.find(x => x[0] === st); return (+r[col[k]] / +r[1]) / (+US[col[k]] / +US[1]); };
+  const ok = JSON.parse(load().run("JSON.stringify(INDOK)"));
+  for (const [st, k] of Object.entries(ok)) assert.ok(lq(st, k) >= 1.2, st + " " + k + " location quotient " + lq(st, k).toFixed(2));
+  assert.ok(lq("CA", "pro") < 1.2, "California's professional services are not concentrated enough in BLS data");
+  const ca = gov("CA", "D", 870); assert.equal(ca.run("indLQ()"), null, "an unconfirmed state gets no industry story");
+  const mi = gov("MI", "D", 871); assert.equal(mi.run("indLQ().k"), "mfg");
+  const none = JSON.parse(load().run('JSON.stringify(["IN","NV","NH","NC","RI","VT","MD","OH"].map(s=>[s,hasIV(s)]))'));
+  assert.deepEqual(none.filter(x => !x[1]).map(x => x[0]), ["IN", "NV", "NH", "NC", "RI", "VT"], "Maryland has an item veto over items the legislature adds since the fiscal 2024 budget");
+});
