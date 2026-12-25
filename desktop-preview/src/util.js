@@ -2,6 +2,9 @@
 // Shared parser/application wage policy limits.
 const MW_POLICY_RANGE=Object.freeze([7.25,30]);
 const STATE_TAX_POLICY_RANGE=Object.freeze({inc:Object.freeze([0,20]),sal:Object.freeze([0,12]),corp:Object.freeze([0,15]),prop:Object.freeze([0,4])});
+/* English number agreement for generated sentences: nn(1,"seat") is "1 seat", nn(2,"seat") is "2 seats" */
+const nn=(n,w,pw)=>`${n} ${Math.abs(n)==1?w:(pw||w+"s")}`;
+const capFirst=s=>{s=String(s);return s.charAt(0).toUpperCase()+s.slice(1)};
 const esc=s=>String(s).replace(/&(?!(?:amp|lt|gt|quot|#39);)|[<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]),$=i=>document.getElementById(i),cl=(x,a,b)=>Math.max(a,Math.min(b,x)),f1=x=>x.toFixed(1),f2=x=>x.toFixed(2),sg=x=>(x>=0?"+":"−")+Math.abs(x).toFixed(1);
 const cnt=(n,w,m)=>`${n} ${n==1?w:m||w+"s"}`;
 let R=1,G=null,tab="Office",kp="u",sel=null,msg="",MET="u",DR=null,TTL="",DFID=0,DRC=0,ICH="",CHV="SH",STX="",TXT="Raise the minimum wage by $2. Spend $400 million on education. Raise the income tax by 0.5 points. In 2 years.";

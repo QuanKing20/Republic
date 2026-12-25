@@ -22,10 +22,14 @@ function readSafe(root,relative){
  return fs.readFileSync(p)
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 const INVENTORY_SHA="1e9bc7227e7d8ce2f49c9bc20ea228d3fd9b7d58ddef880489183d5004078b81";
 =======
 const INVENTORY_SHA="de868ac4662126a80e1da635b69090499f48c1e11542d5ed53ebf6fcab07f4c9";
 >>>>>>> origin/claude/chair-outlook-1225
+=======
+const INVENTORY_SHA="79e9109b0820bd19348c4db39961edb20058632337a1051c65f4aba86d8e4e5d";
+>>>>>>> origin/claude/project-thread-8r6576
 // Included in the portable launcher at build time. All runtime bytes are
 // allowlisted at build time, then rechecked before binding the loopback port.
 function snapshot(root, profileDir) {

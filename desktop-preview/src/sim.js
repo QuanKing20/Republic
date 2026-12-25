@@ -31,9 +31,9 @@ function elect(yr){driftDist();const maj0=Object.fromEntries(CHALL.map(ch=>[ch,G
  // incumbent or a challenger who lost) has no campaign for the next cycle until they declare again.
  G.run=G.off>=0?"seat":"none";if(G.me.nr&&G.me.nr.yr<=yr)delete G.me.nr;if(G.me.gr)G.me.gr.sig=0;G.me.pet={};G.me.fld={};G.E=out;IX=null;syncSeat();prunePool();officeStaffing();/* the office budget and staff end with the seat, not a quarter later; a new officeholder starts with the office's first quarter of budget, not $0 until the next quarter */
  const t=R.SH.t,L=G.leg.filter(act),d=L.filter(m=>m.p=="D").length;
- if(!R.SH.none)news(`${yr} state legislative elections`,`Democrats net ${t.D-t.R>=0?"+":""}${t.D-t.R} seats; the chamber is now D ${d}, R ${L.length-d}. ${R.SH.def} incumbents lost and ${R.SH.ret} retired${R.SH.back?`, with ${R.SH.back} comeback${R.SH.back>1?"s":""}`:""}. Statewide mood ${sg(h.mood)} (real pay ${sg(h.rwg)}%, unemployment change ${sg(h.du*4)} points a year) favored the ${(G.gov.p=="D")==(mood>0)?"Democrats":"Republicans"}.`);
+ if(!R.SH.none)news(`${yr} state legislative elections`,`${seatNet(t.D-t.R)}; the chamber is now D ${d}, R ${L.length-d}. ${nn(R.SH.def,"incumbent")} lost and ${R.SH.ret} retired${R.SH.back?`, with ${nn(R.SH.back,"comeback")}`:""}. Statewide mood ${sg(h.mood)} (real pay ${sg(h.rwg)}%, unemployment change ${sg(h.du*4)} points a year) favored the ${(G.gov.p=="D")==(mood>0)?"Democrats":"Republicans"}.`);
  for(const ch of["SS","USH","USS"]){const r=R[ch];if(!r||!G.ld[ch])continue;const L2=G.ld[ch];const sw=r.t.D-r.t.R,side=sw>=0?"Democrats":"Republicans",big=Math.abs(sw)>=Math.max(3,L2.seats.D+L2.seats.R>200?18:3),flipd=maj0[ch]&&L2.maj&&maj0[ch]!==L2.maj;
-  news(big&&!flipd?`${side} gain ${Math.abs(sw)} seats in the ${CHN[ch]}`:`${yr} ${CHN[ch]} elections`,`Democrats net ${r.t.D-r.t.R>=0?"+":""}${r.t.D-r.t.R} seats; ${r.def} incumbents lost, ${r.ret} retired. The ${CHN[ch]} is now D ${L2.seats.D}, R ${L2.seats.R} (${L2.maj=="D"?"Democratic":"Republican"} majority; leader ${nmOf(L2.lead)}).`);r.ev.forEach(e=>news(e[0],e[1]))}
+  news(big&&!flipd?`${side} gain ${Math.abs(sw)} seats in the ${CHN[ch]}`:`${yr} ${CHN[ch]} elections`,`${seatNet(r.t.D-r.t.R)}; ${nn(r.def,"incumbent")} lost, ${r.ret} retired. The ${CHN[ch]} is now D ${L2.seats.D}, R ${L2.seats.R} (${L2.maj=="D"?"Democratic":"Republican"} majority; leader ${nmOf(L2.lead)}).`);r.ev.forEach(e=>news(e[0],e[1]))}
  R.SH.ev.forEach(e=>news(e[0],e[1]));alElect(yr,R);govMeaning(yr);
  // A chamber that changes hands is the biggest result of a legislative election; say so, and say what it means for the player.
  {const PN2=p=>p=="D"?"Democrats":"Republicans";for(const ch of CHALL){const L2=G.ld[ch];if(!L2||!maj0[ch]||L2.maj===maj0[ch])continue;
@@ -169,6 +169,8 @@ function nqStop(onlyDue=false){
  if(!best)return null;
  return {t:(best.t||best.sub||"something needs your decision")+(best.due===G.n.q+1?" — decide before advancing":"")};
 }
+/* "Democrats net +3 seats", "Democrats net −1 seat", or no net change */
+function seatNet(x){return x==0?"Democrats gain no seats on net":`Democrats net ${x>0?"+":"−"}${nn(Math.abs(x),"seat")}`}
 function nq(k){
  if(typeof saveBrowserQueueFull==="function"&&saveBrowserQueueFull()){saveBrowserQueueNotice();return}
  // A year skip should not silently expire an urgent item that is already
