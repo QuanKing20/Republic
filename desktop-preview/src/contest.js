@@ -21,6 +21,17 @@ function contestOffice(C){
  if(C.k!=="seat")return C.k;
  switch(C.ch){case "SS":return "ss";case "USH":return "ush";case "USS":return "uss";default:return "seat"}
 }
+// Real-dollar display of campaign money. The game keeps its internal units (so win odds, difficulty and saves are unchanged); every campaign dollar on screen is shown at the real scale of the office
+// being run for. Real winning-campaign anchors: U.S. House $2.79M (2022 average winner, Wikipedia "Campaign finance in the United States"); Senate about $3.96 per resident ($26.53M over the average
+// state of 6.7M); President $1.175B (Harris campaign, FEC 2024); statehouse $1.7 and state senate $1.4 per resident of the district and governor $4 per resident are documented ESTIMATES
+// (Michigan incumbents $173k and $337k, Wyoming $13k and $18k, Nebraska over $100k; Wisconsin's record 2022 governor race cost $164M). Game winner baselines (thousand game dollars, Ohio): see docs/research/campaign-money.md.
+const MNYG={seat:37,ss:92,ush:63,uss:180/11.8,gov:193/11.8,pres:560};
+function mfac(k,st){const h=G.S[st||G.home],P=h.pop*1e6,z=SIZES[h.id]||[100,40];
+ const real=k=="seat"?1.7*P/z[0]/1000:k=="ss"?1.4*P/z[1]/1000:k=="ush"?2790:k=="uss"?3.96*h.pop*1000:k=="gov"?4*h.pop*1000:1175000;
+ const game=k=="uss"||k=="gov"?MNYG[k]*h.pop:MNYG[k];return real/game}
+function moneyK(){if(G.camp)return contestOffice(G.camp);return MNYG[G.run]!=null?G.run:"seat"}
+function mnyF(d){const a=Math.abs(d),t=(v,n)=>String(+v.toFixed(n));return a>=1e9?"$"+t(d/1e9,2)+" billion":a>=1e6?"$"+t(d/1e6,a>=1e7?1:2)+" million":a>=1e3?"$"+Math.round(d/1e3)+"k":"$"+Math.round(d)}
+function mny(x,k,st){const h=typeof G!=="undefined"&&G&&G.S&&G.S[st||G.home];return h?mnyF(x*1000*mfac(k||moneyK(),st)):"$"+Math.round(x)+"k"}
 const UNT=(k,st)=>k=="seat"?18:k=="ss"?30:k=="ush"?60:k=="pres"?2.5*(G.S[st||G.home].pop):4*(G.S[st||G.home].pop);
 function issuesOf(st){const s=G.S[st]||h0(),v={hou:(s.h-5)*.9,wel:(s.pov-11)/3,edu:.2,hlt:.3,inf:.15,jobs:(s.u-4.5)*.8,tax:.35};
  return Object.keys(v).map(k=>[k,v[k]+hn(st.charCodeAt(0)+st.charCodeAt(1)*7,k.charCodeAt(0))*.9]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>({k:x[0],sal:cl(.5+x[1]*.25,.35,1.4)}))}

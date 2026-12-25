@@ -194,7 +194,7 @@ function dossierRibbonH(ap){
  ${ribbonMetric("bud",budLabel(),"$"+Math.round(G.bud||0)+"k",budTip())}
  ${ribbonMetric("staff",staffLabel(),staffVal(),staffTip())}
  </div>`:`${ribbonMetric("org","Volunteers",String(Math.round(G.me.oo?.org||0)),"Your volunteer network")}${ribbonMetric("allies","Party allies",String(CHALL.flatMap(members).filter(m=>!m.P&&m.p===G.me.p&&m.rel>=8).length),"Support in your party")}`}
- ${ribbonMetric("funds","Campaign funds","$"+Math.round(G.cash)+"k","Campaign cash on hand")}
+ ${ribbonMetric("funds","Campaign funds",mny(Math.round(G.cash)),"Campaign cash on hand")}
  </div><button class="s dossier-guide" onclick="openGuide()" data-t="Open the guide to this screen. Shortcut: H" aria-label="Guide to this screen">${ic("help",18)}<span>Guide</span></button></header>`;
 }
 const dKey=()=>PRO+"|"+HLP+"|"+MNU;
