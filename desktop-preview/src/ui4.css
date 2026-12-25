@@ -1155,3 +1155,45 @@ html body .cp.cp-career .cp-tl li.cp-now{padding-top:0;justify-content:flex-star
 html body .cp.cp-career .cp-face{width:44px;height:44px}
 html body .cp.cp-career .cp-tl li.cp-now:before{top:20px}
 html body .cp.cp-career .cp-tl li.cp-now time,html body .cp.cp-career .cp-tl li.cp-now span:last-child{padding-left:0}
+
+/* Energy and Drafting centerpieces */
+html body .cp-energy{display:grid;grid-template-columns:1.3fr 1fr;gap:16px 22px;margin:14px 0;padding:14px 16px;border:1px solid rgba(120,140,160,.3);border-radius:6px;background:rgba(18,26,36,.55)}
+html body .cp-energy h3,html body .cp-draft small{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+html body .cp-energy h3{margin:0 0 8px}
+html body .cp-energy .cpe-pipe{grid-column:1/-1}
+html body .cpe-cap{display:flex;height:26px;border-radius:4px;overflow:hidden;gap:2px}
+html body .cpe-cap i{display:block}
+html body .cpe-new{background:repeating-linear-gradient(45deg,var(--c) 0 4px,transparent 4px 8px) !important;outline:1px solid var(--c);outline-offset:-1px}
+html body .cpe-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:.74rem}
+html body .cpe-leg span{display:inline-flex;align-items:center;gap:5px}html body .cpe-leg i{width:10px;height:10px;border-radius:2px;display:inline-block}
+html body .cpe-gauge{position:relative;height:18px;border-radius:9px;background:linear-gradient(90deg,#7a3a30 0 27%,#8a6a2c 27% 50%,#2f5c40 50% 67%,#2a4b6a 67% 100%);margin:18px 0 4px}
+html body .cpe-band{position:absolute;top:-3px;bottom:-3px;border:1px solid #f0d88a;border-radius:4px}
+html body .cpe-mark{position:absolute;top:-8px;width:3px;height:34px;background:#fff;transform:translateX(-1px)}
+html body .cpe-mark b{position:absolute;top:-16px;left:-14px;font-size:.85rem;white-space:nowrap}
+html body .cpe-ticks{display:flex;justify-content:space-between;font-size:.7rem;opacity:.7}
+html body .cpe-pipe ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+html body .cpe-pipe li{display:grid;grid-template-columns:minmax(150px,1.2fr) 3fr 60px minmax(120px,1fr);align-items:center;gap:10px;font-size:.82rem}
+html body .cpe-nm{display:flex;align-items:center;gap:6px}html body .cpe-nm i{width:9px;height:9px;border-radius:2px;flex:none}
+html body .cpe-track{height:10px;background:rgba(255,255,255,.07);border-radius:5px;overflow:hidden}
+html body .cpe-track b{display:block;height:100%;background:#4f86b0;border-radius:5px;position:relative}
+html body .cpe-track u{position:absolute;left:0;top:0;bottom:0;background:#c49a3a;text-decoration:none}
+html body .cpe-y{font-weight:700;text-align:right}
+html body .cpe-pipe small,html body .cpe-note{opacity:.7;font-size:.72rem}
+html body .cp-draft{display:grid;grid-template-columns:minmax(160px,.8fr) 1.6fr 1.2fr;gap:14px 20px;margin:10px 0;padding:14px 16px;border:1px solid rgba(196,154,58,.45);border-radius:6px;background:rgba(40,32,16,.35)}
+html body .cp-draft small{display:block;opacity:.75;text-transform:none;letter-spacing:0;font-size:.74rem}
+html body .cpd-cost b{display:block;font-size:1.5rem;line-height:1.15;margin:4px 0}
+html body .cpd-win ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+html body .cpd-win li{display:grid;grid-template-columns:110px 1fr 56px;align-items:center;gap:8px;font-size:.8rem}
+html body .cpd-win li span:last-child{text-align:right;font-weight:600}
+html body .cpd-axis{position:relative;height:10px;background:rgba(255,255,255,.06);border-radius:3px}
+html body .cpd-axis::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:rgba(255,255,255,.4)}
+html body .cpd-axis b{position:absolute;top:0;bottom:0;border-radius:2px}
+html body .cpd-axis b.up{background:#3f9a5f}html body .cpd-axis b.dn{background:#b5503f}
+html body .cpd-vitals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+html body .cpd-v{padding:6px 8px;border-left:3px solid rgba(150,150,150,.5)}html body .cpd-v b{font-size:1.1rem;display:block}
+html body .cpd-g{border-left-color:#3f9a5f}html body .cpd-b{border-left-color:#b5503f}
+html body .cpd-vote{margin-top:12px}
+html body .cpd-bar{position:relative;height:10px;background:rgba(255,255,255,.08);border-radius:5px;margin:5px 0}
+html body .cpd-bar i{position:absolute;left:0;top:0;bottom:0;background:#4f86b0;border-radius:5px 0 0 5px}
+html body .cpd-bar u{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#fff}
+@media(max-width:1100px){html body .cp-energy,html body .cp-draft{grid-template-columns:1fr}html body .cpe-pipe li{grid-template-columns:1fr 2fr 56px}}
