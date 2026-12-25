@@ -260,3 +260,23 @@ test("people circle and approval record draw from stored relationships and appro
   assert.match(run(`cpInsert("People",'<header>H</header><div>x</div>')`), /<\/header><section class="cp cp-circle"/);
   assert.equal(run(`(()=>{const k=G.apH;G.apH=[50];const h=cpRecordH();G.apH=k;return h})()`), "", "no chart without a history");
 });
+test("laws and stories centerpieces draw real state, count what the lawbook holds and change nothing", () => {
+  const run = career("OH", 5, 20);
+  const before = run("JSON.stringify(G)");
+  const laws = run("cpLawsH()");
+  const n = run("(G.S[G.home].laws||[]).length"), prov = run("G.S[G.home].laws.reduce((a,l)=>a+l.items.length,0)");
+  assert.ok(n >= 5, "the career enacted laws");
+  assert.match(laws, new RegExp("What became of the " + prov + " provisions"));
+  const cols = (laws.match(/class="cpl-col"/g) || []).length, sum = [...laws.matchAll(/class="cpl-n">(\d+)</g)].reduce((a, m) => a + +m[1], 0);
+  assert.ok(cols >= 2, "several years drawn");
+  assert.ok(sum <= n && sum >= Math.min(n, 1), "yearly counts never exceed the laws on file (" + sum + " of " + n + ")");
+  assert.match(run("cpInsert('Laws','<div>x</div>')"), /^<section class="cp cp-laws"/);
+  const st = run("cpStoriesH()");
+  const open = run("sxOpen().filter(s=>s.sc==G.home||s.k==='frc').length");
+  assert.ok(open > 0, "this seed has an open story file (got " + open + ")");
+  assert.equal((st.match(/<li class="cps-card/g) || []).length, Math.min(8, open));
+  assert.match(st, /cps-pips|cps-wait/);
+  assert.equal(run("JSON.stringify(G)"), before, "drawing changed the game");
+  assert.equal(run("(G.sx.st.forEach(s=>s.open=false),cpStoriesH())"), "", "no open files, no strip");
+  assert.equal(run("(G.S[G.home].laws.length=0,cpLawsH())"), "", "no laws, no chart");
+});
