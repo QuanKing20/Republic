@@ -3862,6 +3862,16 @@
    "id": "tax.headline-rates",
    "what": "Each state's income tax is its top marginal (or flat) rate; sales and corporate taxes are the state-level rates",
    "reason": "The model has one rate per tax and no bracket schedule at the start; graduated states therefore raise more than their averages suggest. Washington's capital-gains-only tax, gross-receipts taxes (NV, OH, TX, WA) and local sales taxes are not modeled; property tax stays at the generic rate until a source is read."
+  },
+  {
+   "id": "lg-vacancy-one-year",
+   "what": "After a succession the lieutenant governor's office stays empty for one year (`G.ltv`) before the state fills it",
+   "reason": "Real states differ (special election, appointment with legislative approval, or the next in line acts); the game uses one delay for all. Maine and New Hampshire (Senate president first in line) per Wikipedia's lieutenant-governor article; state constitution text not loaded, to verify."
+  },
+  {
+   "id": "impeachment-procedure",
+   "what": "Every state uses the federal impeachment procedure: lower chamber majority impeaches, upper chamber convicts by two thirds",
+   "reason": "Real procedures differ (e.g. Nebraska's single chamber; some states try the case before the supreme court or require different thresholds). Nebraska: the one chamber both impeaches and tries, at two thirds. Per-state rules to verify."
   }
  ],
  "knownGaps": []

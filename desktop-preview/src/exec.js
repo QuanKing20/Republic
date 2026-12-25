@@ -171,6 +171,7 @@ function exAct(it,oid,exp){if(it.sub==="cvote"){const n=G.ex.nom.find(x=>x.id===
  if(sub=="res"){if(oid=="talk"){if(!slot())return;const ok=hn(h.id,q)<.45+.004*h.rel;if(ok){a.mor=Math.min(100,a.mor+14);remember(h,"help",4,"you listened when they wanted to quit",0);return done(`${h.nm} agreed to stay.`)}exLeave(l,a,"could not be saved");return done(`${h.nm} resigned anyway.`)}exLeave(l,a,"was lost");return done("You accepted the resignation.")}
  if(sub=="dis")return exDisAct(it,oid,done);
  if(sub=="rec")return exRecAct(it,oid,done);
+ if(sub=="imp"||sub=="imx")return exImpAct(it,oid,done);
  if(sub=="pdn")return exClemAct(it,oid,done);
  if(sub=="fra")return exAidAct(it,oid,done);
  if(sub=="frd")return exFiredAct(it,oid,done);
@@ -344,6 +345,7 @@ function bAuto(){const B=G.ex.bud;if(!B||B.st=="done"||B.fy!=2027+Math.floor(G.n
  if(opp&&rnd()<.4){G.ex.sd={q:G.n.q,l:B.l};for(const a of ags(B.l))a.mor=Math.max(0,a.mor-10);pub("budget",-2.5,"A budget impasse shut down parts of government");news("Government shutdown",`No budget was passed. Non-essential services in the ${lvN(B.l)} government are suspended until a deal is reached.`)}
  else{pub("budget",-.6,"Your budget stalled; programs continue at last year’s levels");news("Budget stalls; programs continue at last year’s levels","A stopgap measure kept government open.")}}
 // ---- emergencies expire; the legislature must extend them
+<<<<<<< HEAD
 // ---- national emergencies (National Emergencies Act, 50 U.S.C. 1601-1651; 1622 read at Cornell LII): the President declares and names the powers; Congress must vote on ending it within six months and
 // every six months after; a joint resolution to end it faces the President's veto, so ending it over objection takes two thirds of both chambers; it lapses each anniversary unless the President renews it.
 // Declaring costs a schedule slot and gives the emergency orders issued under it legal authority (`emOn("F")` in `ordAuth`). Only the President; computer-run Presidents do not declare. Statute names other than the NEA are **to verify**.
@@ -364,6 +366,32 @@ function exNatReview(){const E=G.ex,e=E.em.F;if(!e||!e.nat||e.rv==null||G.n.q<e.
  news("Congress declines to end the national emergency",`The six-month review ended with the termination resolution defeated (${line}).`)}
 function exEmAct(it,oid,done){const E=G.ex,e=E.em[it.l];if(!e||it.emQ!=null&&it.emQ!==e.q0||it.emEnd!=null&&it.emEnd!==e.q1)return done("That emergency declaration is no longer pending.");if(oid=="ext"&&it.l=="F"&&e.nat){e.q1=G.n.q+4;e.done=0;e.rv=G.n.q+2;pub("crisis",-.3,"You renewed the national emergency");return done("You published the notice of continuation; the emergency runs another year.")}
  if(oid=="ext"){const ok=(G.ld[lowerOf(it.l)]||{}).maj==chief(it.l).p||hn(G.n.q,5)<.35;if(ok){e.q1=G.n.q+(it.l=="S"?1:2);e.done=0;return done("The legislature voted to extend the emergency for one more quarter.")}lapse(it.l);return done("The legislature refused to extend it; emergency powers lapse.")}lapse(it.l);return done("You let the emergency lapse.")}
+=======
+// ---- impeachment (U.S. Const. Art. I sec. 2 cl. 5, sec. 3 cl. 6-7, Art. II sec. 4; state constitutions differ, all treated alike): the lower chamber impeaches by majority, the upper chamber tries the case and convicts
+// by two thirds; removal passes the office to the next in line (`setExec`). Only the player's own office is tried (a computer-run President or governor is not). It needs a record: the sum of the "ethics" opinion
+// measures over the last eight quarters. Every vote is a roll of the real members (party, record and a seeded roll), never ad hoc. Simplifications are listed in docs/research/national-emergencies-and-impeachment.md.
+const impCh=l=>l=="F"?["USH","USS"]:["SH",G.home=="NE"?"SH":"SS"],
+ ethicsStanding=()=>(G.pub||[]).filter(x=>x.k=="ethics"&&G.n.q-x.q<8).reduce((a,x)=>a+(x.w||0),0);
+function impVote(l,ch,sev,def,conv){const p=chief(l).p,q=G.n.q,M=members(ch);let y=0,n=0;
+ for(const m of M){if(!m||!m.p)continue;const s=(m.p==p?-1.5:m.p=="I"?-.3:.7)+sev*.14-(def?.35:0)+(hn(q*29+(m.id%9973),conv?61:59)-.5)*1.0;if(s>(conv?.6:.2))y++;else n++}
+ return{y,n,ok:conv?y*3>=2*(y+n):y>n}}
+function exImpeachTick(){const E=G.ex,l=exLv(),q=G.n.q;if(!l||!chief(l).P)return;const I=E.imp;
+ if(I&&I.st=="trial"&&q>=I.tq){const[,up]=impCh(l),r=impVote(l,up,I.sev,I.d,true),line=`${r.y} to convict, ${r.n} to acquit`;I.st="done";I.end=q;
+  if(r.ok){const succ=l=="F"?vpOf():ltOf(),w=succ&&succ.p==chief(l).p?succ:mkExec(l=="F"?"President":"Governor",chief(l).p,h0().lean);
+   news(`${chN(l)} ${chief(l).nm} is convicted and removed from office`,`The ${l=="F"?"Senate":"upper chamber"} voted ${line}, at least two thirds. ${w.nm} (${w.p}) takes the oath as ${l=="F"?"President":"Governor"}.`);alog("exec",`${chN(l)} ${chief(l).nm} is convicted on articles of impeachment and removed; ${w.nm} succeeds.`,{w:3,ids:[w.id],lv:l});
+   const me=G.me;setExec(l=="F"?"pres":"gov",w,"removed");if(l!="F"){G.lt=null;G.ltv=q}G.off=-1;G.bud=0;G.stf=0;syncSeat();post("exec",{key:"imc"+q,sub:"imx",l,t:"You were removed from office",body:`The trial ended ${line}. You leave office.`,why:"A conviction ends the term. Your record and relationships stay with you.",opts:[{id:"ok",l:"Acknowledge"}],dl:4});return}
+  news(`${chN(l)} ${chief(l).nm} is acquitted at trial`,`The ${l=="F"?"Senate":"upper chamber"} voted ${line}; two thirds were needed to convict.`);pub("ethics",-1,"You were tried and acquitted; the accusations linger");pub("crisis",.4,"You survived the impeachment trial");return}
+ if(I&&I.st=="trial")return;if(I&&q-I.q<8)return;
+ const st=ethicsStanding();if(st>-5)return;const sev=-st-4;if(!(hn(q*19+(l=="F"?3:5),53)<Math.min(.5,.08*sev)))return;
+ const[lo]=impCh(l),r=impVote(l,lo,sev,0,false),line=`${r.y}–${r.n}`;
+ if(!r.ok){E.imp={st:"done",q,end:q};news(`${chN(l)} survives an impeachment push`,`The ${l=="F"?"House":"lower chamber"} voted ${line} and declined to impeach ${chief(l).nm}.`);return}
+ E.imp={l,st:"trial",q,tq:q+1,sev,d:0};news(`${l=="F"?"House":"Lower chamber"} impeaches ${chN(l)} ${chief(l).nm}`,`The articles passed ${line}. The ${l=="F"?"Senate":"upper chamber"} will hold the trial; two thirds are needed to convict.`);alog("exec",`${chN(l)} ${chief(l).nm} is impeached (${line}).`,{w:3,lv:l});pub("ethics",-1.5,"You were impeached");
+ post("exec",{key:"imp"+q,sub:"imp",l,t:`You have been impeached: the ${l=="F"?"Senate":"upper chamber"} tries the case next quarter`,body:`The ${l=="F"?"House":"lower chamber"} adopted articles of impeachment ${line}, citing the record of ethics failures of the past two years. A conviction needs two thirds of the ${l=="F"?"Senate":"upper chamber"}.`,why:"A public defense costs a schedule slot and wins a few votes at trial; silence leaves the case to your record and your party’s loyalty.",opts:[{id:"defend",l:"Mount a public defense"},{id:"quiet",l:"Say nothing"}],dl:1,pri:9})}
+function exImpAct(it,oid,done){const E=G.ex,I=E.imp;if(it.sub=="imx")return done("Noted.");if(!I||I.st!=="trial"||exLv()!==it.l)return done("The trial is no longer pending.");
+ if(oid=="defend"){if(G.cap<1){msg="Your schedule is full this quarter.";it.st="open";return}G.cap--;I.d=1;return done("You made your case to the country; some senators will hesitate.")}
+ return done("You said nothing; the case rests on your record.")}
+function exEmAct(it,oid,done){const E=G.ex,e=E.em[it.l];if(!e||it.emQ!=null&&it.emQ!==e.q0||it.emEnd!=null&&it.emEnd!==e.q1)return done("That emergency declaration is no longer pending.");if(oid=="ext"){const ok=(G.ld[lowerOf(it.l)]||{}).maj==chief(it.l).p||hn(G.n.q,5)<.35;if(ok){e.q1=G.n.q+(it.l=="S"?1:2);e.done=0;return done("The legislature voted to extend the emergency for one more quarter.")}lapse(it.l);return done("The legislature refused to extend it; emergency powers lapse.")}lapse(it.l);return done("You let the emergency lapse.")}
+>>>>>>> origin/claude/ch153-impeachment
 function lapse(l){const E=G.ex;let n=0;for(const r of E.ord)if(r.l==l&&r.st=="active"&&r.em&&!r.proc){for(const[sid,lid]of r.refs)repealLaw(G.S[sid],lid);r.st="lapsed";r.end=G.n.q;if(typeof ctMoot=="function")ctMoot(r.id,"lapse");n++}if(n)news(`${chN(l)}'s emergency orders lapse`,`${n} order${n>1?"s":""} issued under emergency powers ended with the emergency.`)}
 function npcOrder(l){const c=chief(l),E=G.ex;if(E.ord.filter(o=>o.l==l&&o.st=="active"&&o.by).length>=3)return;const d=c.p=="D",k=d?pick(["surge","stand","wage","surge"]):pick(["permit","permit","surge"]),a=k=="surge"?pick(d?["hou","wel","hlt","edu"]:["inf","edu"]):null,O=ORD[k];if(ordAuth(l,O.key(a),O.proc,O.doc).v<.4&&rnd()<.65)return;const r=mkOrder(l,{nm:O.nm(a),doc:O.doc,key:O.key(a),P:s=>O.P(s,a),proc:O.proc,dir:O.dir(a),g:O.g(a),ag:k=="surge"?a:"com"});
  news(`${chN(l)} ${c.nm} signs an order: ${r.nm}`,`${r.bs.replace(/^./,x=>x.toUpperCase())}. The order takes effect immediately.`)}
@@ -386,7 +414,7 @@ function exTick(){if(!G.ex)exInit();const E=G.ex,q=G.n.q;exTransition();exExpire
  for(const l of["F","S"])for(const a of E.ag[l]){agStep(l,a);const h=headOf(a);
      if(!h&&!E.nom.some(n=>n.l==l&&n.ag==a.id&&(n.st=="pick"||n.st=="vote"))&&q-(a.lq==null?-99:a.lq)>=2){if(chief(l).P)openNom(l,a);else npcAppoint(l,a)}
   else if(h&&a.mor<25&&rnd()<.3)exLeave(l,a,"has lost its sense of purpose")}
- E.nom=E.nom.filter(n=>n.st=="pick"||n.st=="vote"||q-n.q<8);exFx();exClemency();
+ E.nom=E.nom.filter(n=>n.st=="pick"||n.st=="vote"||q-n.q<8);exFx();exImpeachTick();exClemency();
  if(q%4==0){E.aid.y=0;E.aid.sp=0;E.aid.sup=0;}
  exNatReview();
  for(const l of["F","S"]){const e=E.em[l];if(e&&q>=e.q1&&!e.done){e.done=1;if(chief(l).P)post("exec",{key:"em"+l+q,sub:"emx",l,emQ:e.q0,emEnd:e.q1,t:"Your emergency powers expire",body:`The ${e.k.toLowerCase()} emergency declaration runs out. Orders issued under it end with it unless the legislature agrees to extend it.`,why:"Extending needs the legislature; if the other party runs it, expect a refusal and a public fight.",opts:[{id:"ext",l:"Ask the legislature to extend"},{id:"lapse",l:"Let it lapse"}],dl:1,pri:4});else exEmAct({l},((G.ld[lowerOf(l)]||{}).maj==chief(l).p)?"ext":"lapse",()=>0)}}
