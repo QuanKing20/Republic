@@ -481,11 +481,41 @@ function cpRecordH() {
   return `<section class="cp cp-record" aria-labelledby="cp-rec-t"><header><span class="cp-kick">Your record</span><h2 id="cp-rec-t">Job approval is ${Math.round(now)}%, between ${Math.round(lo)}% and ${Math.round(hi)}% over these ${A.length} quarters</h2></header><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Job approval over ${A.length} quarters, from ${Math.round(A[0])} to ${Math.round(now)} percent, with ${marks.length} milestones marked">${grid}<polygon points="${area}" class="cp-area"/><polyline points="${pts}" class="cp-line"/>${mk}</svg><small class="cp-foot">Diamonds are milestones in your career; hover one to read it.${marks.length ? "" : " None fall in this window."}</small></section>`;
 }
 function cpAfterFirst(html, add, tag) { tag = tag || "</section>"; const i = html.indexOf(tag); return i < 0 ? add + html : html.slice(0, i + tag.length) + add + html.slice(i + tag.length); }
+
+// ---- Laws: the lawbook as a picture (laws per year by kind, what state they are in, the newest three). Pure reading of h.laws.
+function cpLawsH() {
+  const h = G.S[G.home], L = (h && h.laws) || []; if (!L.length) return "";
+  const yr = q => { const m = /(\d{4})/.exec(qlab(q)); return m ? +m[1] : 0; };
+  const by = {}; for (const l of L) { const y = yr(l.q), k = l.ord ? "o" : l.fed ? "f" : "s"; (by[y] = by[y] || { s: 0, f: 0, o: 0 })[k]++; }
+  const ys = Object.keys(by).map(Number).sort((a, b) => a - b).slice(-10), mx = Math.max(...ys.map(y => by[y].s + by[y].f + by[y].o));
+  const cols = ys.map(y => { const r = by[y], n = r.s + r.f + r.o;
+    return `<div class="cpl-col" role="listitem" aria-label="${y}: ${r.s} state, ${r.f} federal, ${r.o} executive orders"><span class="cpl-n">${n}</span><div class="cpl-stack" style="height:${Math.round(n / mx * 100)}%">${["o", "f", "s"].map(k => r[k] ? `<i class="cpl-${k}" style="flex:${r[k]}"></i>` : "").join("")}</div><span class="cpl-y">${String(y).slice(2) == "" ? y : "’" + String(y).slice(2)}</span></div>`; }).join("");
+  const cnt = {}; for (const l of L) for (const [k, n] of Object.entries(lawRecordCounts(l))) cnt[k] = (cnt[k] || 0) + n;
+  const tot = Object.values(cnt).reduce((a, b) => a + b, 0) || 1, order = ["inforce", "sched", "susp", "struck", "repealed", "ended", "carried", "unres"].filter(k => cnt[k]);
+  const bar = order.map(k => `<i class="cpl-st-${k}" style="flex:${cnt[k]}" data-t="${esc(LR_LABEL[k] + ": " + cnt[k])}"></i>`).join("");
+  const leg = order.map(k => `<span><i class="cpl-st-${k}"></i>${cnt[k]} ${esc(LR_LABEL[k].toLowerCase())}</span>`).join("");
+  const newest = L.slice(-3).reverse().map(l => `<li><b>${esc(l.title)}</b><small>#${l.id} · ${l.ord ? "Executive order" : l.fed ? "Federal" : "State"} · ${esc(qlab(l.q))}</small></li>`).join("");
+  const kinds = [["s", "State law"], ["f", "Federal law"], ["o", "Executive order"]];
+  return `<section class="cp cp-laws" aria-label="The lawbook at a glance"><div class="cpl-chart"><h3>Laws enacted per year</h3><div class="cpl-cols" role="list">${cols}</div><div class="cpl-key">${kinds.map(([k, t]) => `<span><i class="cpl-${k}"></i>${t}</span>`).join("")}</div></div>
+  <div class="cpl-side"><h3>What became of the ${tot} provisions</h3><div class="cpl-bar" role="img" aria-label="${esc(order.map(k => cnt[k] + " " + LR_LABEL[k].toLowerCase()).join(", "))}">${bar}</div><div class="cpl-leg">${leg}</div><h3>Newest</h3><ul class="cpl-new">${newest}</ul></div></section>`;
+}
+// ---- Stories: every open file as a card with its kind and a clock; the ones that need you come first.
+function cpStoriesH() {
+  if (!G.sx || typeof sxOpen != "function") return "";
+  const ST = sxOpen().filter(s => s.sc == G.home || s.k === "frc"); if (!ST.length) return "";
+  const rank = s => { const k = sxStatus(s).k; return k == "decide" ? 0 : k == "wait" ? 2 : 1; };
+  const L = ST.slice().sort((a, b) => rank(a) - rank(b) || (a.due || 99) - (b.due || 99)).slice(0, 8);
+  const cards = L.map(s => { const c = SXC[s.k] || SXC.gen, st = sxStatus(s), left = st.k == "decide" ? Math.max(0, st.left) : null;
+    const clock = left == null ? `<span class="cps-wait">${st.k == "wait" ? "Awaiting response" : "Watching"}</span>` : `<span class="cps-pips" aria-label="${left} quarter${left == 1 ? "" : "s"} left">${[0, 1, 2, 3].map(i => `<i class="${i < left ? "on" : ""}"></i>`).join("")}</span><span class="cps-left">${left <= 0 ? "Decide now" : left + (left == 1 ? " quarter" : " quarters") + " left"}</span>`;
+    return `<li class="cps-card cps-${st.k}" style="--k:${c[0]}"><span class="cps-ic">${ic(c[1], 16)}</span><span class="cps-kind">${esc(c[2])}</span><b>${esc(s.t || "")}</b><div class="cps-clock">${clock}</div></li>`; }).join("");
+  const need = ST.filter(s => sxStatus(s).k == "decide").length;
+  return `<section class="cp cp-stories" aria-label="Open files"><h3>${need ? `${need} file${need == 1 ? "" : "s"} need${need == 1 ? "s" : ""} you` : "Nothing is waiting on you"}<small>${ST.length} open</small></h3><ul class="cps-list">${cards}</ul></section>`;
+}
 function cpInsert(tab, html) {
   let add = "";
-  try { add = tab == "Elections" ? cpRoadH() : tab == "Office" ? cpCareerH() : tab == "Economy" ? cpEconH() : tab == "Executive" ? cpExecH() : tab == "Courts" ? cpCourtsH() : tab == "People" ? cpCircleH() : tab == "History" ? cpRecordH() : ""; } catch (e) { add = ""; }
+  try { add = tab == "Elections" ? cpRoadH() : tab == "Office" ? cpCareerH() : tab == "Economy" ? cpEconH() : tab == "Executive" ? cpExecH() : tab == "Courts" ? cpCourtsH() : tab == "People" ? cpCircleH() : tab == "History" ? cpRecordH() : tab == "Laws" ? cpLawsH() : tab == "Stories" ? cpStoriesH() : ""; } catch (e) { add = ""; }
   if (!add) return html;
-  if (tab == "Economy" || tab == "People" || tab == "History") return cpAfterFirst(html, add, "</header>");
+  if (tab == "Economy" || tab == "People" || tab == "History" || tab == "Stories") return cpAfterFirst(html, add, "</header>");
   if (tab == "Executive") { const j = html.indexOf('<div class="xg-wrap'); if (j >= 0) return html.slice(0, j) + add + html.slice(j); }
   if (tab == "Courts" || tab == "Executive") return cpAfterFirst(html, add);
   const m = tab == "Office" ? html.match(/<div class="office-front"/) : html.match(/<div class="(?:el-[abc]-grid)"|<section class="el-/);
