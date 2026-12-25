@@ -10,6 +10,7 @@ function career(st, seed, quarters) {
   for (let i = 0; i < quarters; i++) run("try{G.mm=[];if(G.en)enClose();G.inbox=[];tick(1);G.mm=[];if(G.en)enClose()}catch(e){}");
   return run;
 }
+
 test("a long lawbook folds each record to one line and opens only the two newest", () => {
   const run = career("OH", 5, 20);
   const n = run("(G.S[G.home].laws||[]).length");
@@ -21,10 +22,12 @@ test("a long lawbook folds each record to one line and opens only the two newest
   assert.match(html, /<span class="law-fold-n">\d+ provisions?<\/span>/);
   assert.match(html, /Rules in force today/);
 });
+
 test("the closed-story fold rule exists in the markup source", () => {
   const src = require("fs").readFileSync(require("path").join(ROOT, "src/storyui.js"), "utf8");
   assert.match(src, /<details class="case-record"\$\{!full&&s\.open\?" open":""\}>/);
 });
+
 test("the federal budget panel says so when nothing is requested", () => {
   const run = runtime(ROOT);
   run(`render=()=>{};startFresh();newGame({st:"OH",pt:"D",sd:3,nm:"Dana Whitfield",start:"office",age:40,se:"comp"});G.intro=0;MN.on=0`);
