@@ -377,6 +377,7 @@ function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="ope
   else if(it.k=="floor"){done("You let it ride. The vote is held when you advance time; the count on the floor is the one you leave it with.");msg=it.res}
   else {done("Noted.");msg="Noted on your record."}}
  else if(it.k=="vote"){if(!pch()){done("You do not sit in that chamber, so there is no vote to cast.");msg=it.res;render();return}if(oid=="y"||oid=="n"||oid=="p")G.act["v"+it.bill]=oid=="y"?1:oid=="p"?2:0;done(oid=="auto"?(typeof myPledge=="function"&&myPledge(G.bills.find(x=>x.id==it.bill)||{})?"You left it to your own judgment, and your promise on this bill stands.":"You left it to your own judgment."):`You decided to vote ${oid=="y"?"Yea":oid=="p"?"Present":"Nay"}.`)}
+ else if(it.k=="ask"&&it.sub=="senapp"){senAppDo(it,oid);msg=it.res;return render()}
  else if(it.k=="ask"){
   if(expiredInvitation(it,m)){done("That invitation is no longer available.");msg=it.res;return render()}
   if(slotInvitation(it)){
@@ -436,7 +437,7 @@ function staleInbox(){for(const it of G.inbox){if(it.st!="open")continue;const g
 // chamber really acted without you. Decisions the player could have taken are also written to the
 // digest, so the desk never loses an item silently.
 function expireInbox(){staleInbox();const said=[];
- for(const it of G.inbox){if(it.st!="open"||it.due>G.n.q)continue;it.st="expired";it.end=G.n.q;
+ for(const it of G.inbox){if(it.st!="open"||it.due>G.n.q)continue;it.st="expired";it.end=G.n.q;if(it.k=="ask"&&it.sub=="senapp"){senAppDo(it,null);continue}
   const b=it.bill?(G.bills.find(x=>x.id==it.bill)||G.done.find(x=>x.id==it.bill)||(G.arch||[]).find(x=>x.id==it.bill)):null,bt=b?`“${b.t}”`:"the bill";
   if(it.k=="ask"){const m=who(it.mid);if(expiredInvitation(it,m)){it.res="That invitation is no longer available.";continue}if(m)remember(m,"slight",-1,`you never answered their request (${it.t})`,0);if(it.ob){const ob=(G.ob||[]).find(x=>x.id==it.ob);if(ob&&ob.st=="open")ob.st="lapsed"}it.res="You never answered; they noticed."}
   else if(it.k=="con"&&it.sub=="res")it.res="Filed without comment.";
@@ -538,6 +539,7 @@ function scandal(m,ch,en){m.sc=1;const known=pch()==ch||m.rel!=0,s=storyOpen({id
  news(`Ethics probe targets ${m.nm} (${m.p})`,`Reports allege undisclosed donor ties. If on the ballot, the member loses about 3 points.${en?" Several colleagues with scores to settle are said to be behind the leak.":""}`);
  if(known&&pch()==ch)post("sto",{key:"sc"+m.id,sid:s.id,mid:m.id,ch,t:`Ethics probe: ${m.nm}`,body:`${m.nm} (${m.p}, ${FNAME(m.fac)}), your colleague in the ${CHN[ch]}, is under investigation over undisclosed donor ties. Reporters are asking where you stand.`,why:"If they’re guilty, standing by them costs you. If they’re cleared, calling for their head makes an enemy.",dl:2,opts:[{id:"call",l:"Call for resignation"},{id:"defend",l:"Defend them publicly"},{id:"quiet",l:"Stay out of it"}],pri:2})}
 function scandalEnd(s){const m=who(s.mid);if(!m)return s.st="done";const guilty=hn(m.id,s.q)<(1-m.int)*.7+.1;s.st="done";m.sc=0;const st=s.stance;
+ if(guilty&&s.ch=="USS"&&typeof senAppOpen=="function"&&senAppOpen(m)){news(`${m.nm} to resign from the Senate`,`The senator will step down once Governor ${G.me.nm} names a successor.`);s.lines.push({q:dt(),t:`${m.nm} agreed to resign.`});if(st=="defend")pub("scandal",-4,`You stood by ${m.nm} before the scandal was proven`);else if(st=="call")pub("scandal",2,`You called out ${m.nm} early`);return}
  if(guilty){let vac=null;const ch=s.ch,i=members(ch).indexOf(m);if(i>=0){retire(m,"retired",`Resigned from the ${CHN[ch]} amid scandal`);const sc=typeof mdSucceed=="function"?mdSucceed(m,ch):null,seat={st:m.st,dist:m.dist,cls:m.cls,dl:m.dl};if(sc){seatIn(members(ch),i,sc,seat,ch);if(sc.app)sc.w.appt=1;chron(sc.w,`${sc.how}, taking the ${CHN[ch]} seat ${m.nm} left`);alog("vacancy",`${sc.w.nm} (${sc.w.p}) takes the ${CHN[ch]} seat ${m.nm} vacated, ${sc.how}, moving up from the ${CHN[sc.from.ch]}.`,{w:2,ids:[sc.w.id,m.id],st:m.st||G.home});vac=sc}else members(ch)[i]=Object.assign(nmem(m.dl,m.p),{st:m.st,dist:m.dist,cls:m.cls});IX=null;organize(ch)}news(`${m.nm} resigns amid scandal`,`The ${CHN[ch]} member leaves after the ethics probe found the donor ties were concealed.${vac?` ${vac.w.nm} (${vac.w.p}), ${vac.how}, takes the seat.`:""}`);s.lines.push({q:dt(),t:`${m.nm} resigned after the probe.`});
   if(st=="defend")pub("scandal",-4,`You stood by ${m.nm} before the scandal was proven`);else if(st=="call")pub("scandal",2,`You called out ${m.nm} early`)}
  else{news(`${m.nm} cleared by ethics panel`,"The investigators found no violation.");s.lines.push({q:dt(),t:`${m.nm} was cleared.`});
