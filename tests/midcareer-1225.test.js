@@ -82,3 +82,8 @@ test("the baseline gives the regulation scale and the empty cabinet portrait is 
   const css = fs.readFileSync(path.join(ROOT, "src/ui4.css"), "utf8");
   assert.match(css, /\.xg-empty[^}]*radial-gradient/);
 });
+
+test("an office that is not on the ballot says why before 'Nothing to declare'", () => {
+  const src = fs.readFileSync(path.join(ROOT, "src/elections.js"), "utf8");
+  assert.match(src, /\$\{esc\(a\.why\)\} Nothing to declare for this office this cycle\./);
+});
