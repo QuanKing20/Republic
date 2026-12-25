@@ -38,3 +38,25 @@ test("the value map colours every state from the model's own number and reading 
   assert.equal(run("JSON.stringify(G)").length, before, "drawing did not change the game");
   const other = game(5, 6); assert.equal(run("rnd()"), other("rnd()"), "drawing consumed no random numbers");
 });
+test("over many careers, a face beside a story or headline is the person the title names, or carries their name beside it", () => {
+  let cards = 0, named = 0, byName = 0, rows = 0;
+  for (const [seed, q] of [[3, 10], [5, 14], [9, 18], [12, 22], [21, 26], [30, 16], [44, 20], [57, 24], [61, 12]]) {
+    const run = game(seed, q);
+    const out = JSON.parse(run(`JSON.stringify((()=>{
+      const res=[],html=cpStoriesH();
+      for(const li of html.split('<li class="cps-card').slice(1)){
+        const pid=(li.match(/data-pid="(\\d+)"/)||[])[1],title=((li.match(/<b>([^<]*)<\\/b>/)||[])[1]||""),wn=(li.match(/class="cps-who">([^<]*)</)||[])[1]||"";
+        const p=pid?who_(+pid):null;res.push({pid,title,who:wn,nm:p?p.nm:null})}
+      const rows=[];for(const x of (G.news||[]).slice(0,60)){const a=cpNamed(x.h);rows.push({h:x.h,nm:a?a.nm:null,any:null})}
+      return {res,rows}})())`.replace("who_(", "who(")));
+    for (const r of out.res) {
+      if (!r.pid) continue; cards++;
+      const titleNames = r.title.includes(r.nm);
+      if (titleNames) named++;
+      else { byName++; assert.ok(r.who.startsWith(r.nm), `seed ${seed}: face of ${r.nm} on "${r.title}" has no name beside it (${r.who})`); }
+    }
+    for (const r of out.rows) { rows++; if (r.nm) assert.ok(r.h.includes(r.nm), `seed ${seed}: headline face ${r.nm} is not named in "${r.h}"`); }
+  }
+  assert.ok(cards >= 10, "enough story cards were checked: " + cards);
+  assert.ok(rows >= 50, "enough headlines were checked: " + rows);
+});

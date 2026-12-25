@@ -1392,3 +1392,5 @@ html body .mp .mp-index button[data-mp=story] .cpf{flex:none;margin-left:.3em}
 html body .mp .mp-index button[data-mp=story]:has(>.cpf){display:grid !important;grid-template-columns:34px minmax(0,1fr);column-gap:12px;align-items:start}
 html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-index button[data-mp="story"]:has(>.cpf){grid-template-columns:34px minmax(0,1fr) !important;column-gap:12px !important}
 html body .cps-who{display:block;font-size:.72rem;opacity:.75;margin-top:2px}
+html body .office-face{display:flex;flex-direction:column;align-items:center;gap:2px;max-width:72px;text-align:center}
+html body .office-face .cps-who{font-size:.64rem;line-height:1.2;margin:0}
