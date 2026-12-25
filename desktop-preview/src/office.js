@@ -437,6 +437,7 @@ function staleInbox(){for(const it of G.inbox){if(it.st!="open")continue;const g
 // chamber really acted without you. Decisions the player could have taken are also written to the
 // digest, so the desk never loses an item silently.
 function expireInbox(){staleInbox();const said=[];
+ for(const it of G.inbox)if(it.st=="open"&&it.k=="ask"&&it.sub=="senapp"&&(!G.gov||!G.gov.P||G.off!=1)){it.st="expired";senAppDo(it,null)} // office lost: the desk closes
  for(const it of G.inbox){if(it.st!="open"||it.due>G.n.q)continue;it.st="expired";it.end=G.n.q;if(it.k=="ask"&&it.sub=="senapp"){senAppDo(it,null);continue}
   const b=it.bill?(G.bills.find(x=>x.id==it.bill)||G.done.find(x=>x.id==it.bill)||(G.arch||[]).find(x=>x.id==it.bill)):null,bt=b?`“${b.t}”`:"the bill";
   if(it.k=="ask"){const m=who(it.mid);if(expiredInvitation(it,m)){it.res="That invitation is no longer available.";continue}if(m)remember(m,"slight",-1,`you never answered their request (${it.t})`,0);if(it.ob){const ob=(G.ob||[]).find(x=>x.id==it.ob);if(ob&&ob.st=="open")ob.st="lapsed"}it.res="You never answered; they noticed."}

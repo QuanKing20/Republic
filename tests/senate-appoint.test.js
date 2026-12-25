@@ -49,3 +49,12 @@ test("a guilty ethics finding for a Senate seat opens the desk for a player gove
   assert.equal(r.open, true);
   assert.equal(r.stay, true);
 });
+
+test("a senator who agreed to resign does not stay seated forever when the governor leaves office before deciding", () => {
+  const g = game("OH", "R");
+  const r = J(g, `(()=>{${SETUP}senAppOpen(sen);const it=G.inbox.find(i=>i.sub=="senapp");G.off=-1;G.gov=Object.assign({},G.gov,{P:0});expireInbox();
+   return {st:it.st,old:members("USS").includes(sen),n:members("USS").length,res:it.res}})()`);
+  assert.equal(r.old, false, "the departing senator no longer holds the seat");
+  assert.equal(r.st, "expired");
+  assert.match(r.res, /successor filled the seat/);
+});
