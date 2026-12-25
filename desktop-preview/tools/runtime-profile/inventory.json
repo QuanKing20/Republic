@@ -1913,7 +1913,7 @@
   "assets/scenes/president-office.webp": "1a774f1f19a32ef77e11d65e6ef7c35687c65e996e63986bce23f414300d3335",
   "assets/scenes/press-desk.webp": "358cb0f45861fde69fcda11741e9555e07dcd7f8fba2f007415259f8e55ea53e",
   "assets/scenes/senate-office.webp": "70dcafb663ba97c4695d1670516837b8df8abb9c05e6ea7ad7bea1cedea31532",
-  "index.html": "307461e0c4db65577894f3842ad844a4c41dc6355e382502f27765e469d9b711",
+  "index.html": "63a052a003feecc8af44cadead7cbac3d125db965bf4053d6d6ba9e0b089b2aa",
   "src/alliance.js": "a8c355c83e9a75b0054156dcf9dcf2854d7cb5cfa6986e7242a877e590701a43",
   "src/almanac.js": "460aba1131f1fdeceb11b2b09ce066c23bca898bae202b130f90decfd019f7e5",
   "src/art.js": "1292ad58929e171f7651f2289db1c892f49a6c31c88a6eecb26df5c045a2fd74",
@@ -1998,44 +1998,24 @@
   "src/chamber-v84-a11y.js": "1a812ad8296d6735b54c7e446087942b200f824d2559a242d52543bb34caffca",
   "src/chamber01.css": "86934cf4bb025cb690865cb400ccba365fc854c3d6606b5f6ad33037208092ba",
   "src/comparison-v8.css": "575f605af9a1d2d829353a278b96d8d73b55b9d7e33a6b1b36a75b092de2e3e2",
-<<<<<<< HEAD
-  "src/congress.js": "6890a9ca1eefde37425a4d84213fbd6811269f6cdd6ab97776920ca5fa090b39",
+  "src/congress.js": "50e19b71fb61ddd9e844f731293069bf77fef02092c4e75deca0418ad6f020e3",
   "src/contest.js": "77cb25fa606d6f1586154b4880b788adafc90f563af3f5e8d86096f2a6cc8b80",
-=======
-  "src/congress.js": "a0be6bf6bbf05f61caa2724e1284e08dafc8b412fdec0d672d570c6ea9940286",
-  "src/contest.js": "55aee460dbfcbbb3b3604ddce8e21b6009b0e3769e4fd180b4215184ffb04a16",
->>>>>>> origin/claude/project-thread-8r6576
   "src/courts.js": "25b5087784c4d8af1765e91b13024256524b94047132f93f903ae273082369f4",
-<<<<<<< HEAD
   "src/crew.js": "71ce29cf1009d4db5f3d3d30e3ba305875be8c5e07f2fab3f45492e537fea00e",
   "src/data.js": "81103e15a8523db6b67d11d80566af639def88cd00bfd48ea1c4f26a76d1ec12",
-  "src/deskview.js": "b6f5581aad298f57b4b39721c97a5fd660231a13c1f0702a32638779cae0511a",
-  "src/drafting.js": "57f00eceb71f464f81226cd7e9530ae36541b5d314d8626bc0b66edaeb2b7d46",
+  "src/deskview.js": "561344e573a1248e556e1c22d7c61fa1727bf831f10aa7ac35a3a728ffe66371",
+  "src/drafting.js": "e632ef64c3af10390bf16e375874d9d6718c448da5b98d50efd88a9b3fd929ea",
   "src/econ.js": "fa50b9ebdeefddba3cbb1a8b72ef5fbfb3fe2917ed0ebe49b68a39dcf00565ec",
   "src/economy.js": "57d1ba51555e34eefde49b61b27041d612c897396ad271ea98c833087277e218",
   "src/econui.js": "2bea310e103a78e3f0468c243d92abed573a7ccbfe896c51fde79ab3fd2533c7",
-=======
-  "src/crew.js": "2aeb8ca56def65fef2530baa5bab144fd52e6f2a6cfb35a757a1d4e746c8ffd7",
-  "src/data.js": "effe18a0c67b9341f34031bd001ce5c12e3c4f7a39ef19016b40be11ec6f0629",
-  "src/deskview.js": "f2bb4d7a80d67d6c3530c3fed27dd2fb8e021df2e477b6a27a2a9c39be6c8d55",
-  "src/drafting.js": "c280bdf2c7e9a73b3b7385b7e4a509f64c1cb3499b23751ced1110eba24926d4",
-  "src/econ.js": "90f30d6ea415b88ebf2e63bcfb5af15620b2c83feaca4be8d37b9350eb86fcca",
-  "src/economy.js": "e3e70a1fdc93043f52b6c09a45660c1a9e644cc892c5dcfc8862bf4780fb782a",
-  "src/econui.js": "2ac9f84a81d325acdbe428ada721de9cf19c0b5dc75a7b607f394b8df1fc38c3",
->>>>>>> origin/claude/chair-outlook-1225
   "src/elections.css": "cc783a3326ccd76b1f6b6bfd70ba9ae567647cf84e05466b5e0fb83178427806",
-  "src/elections.js": "613751bc29a564e5543ae5ca44f167072b0d3af256005030270487b051f23508",
+  "src/elections.js": "0b2de653d3d396b6f673bd56253eabef96573c18f79b8947db4359107e0e40d5",
   "src/encyc.js": "d157bf853ef5eb0112b4438c2e7fd5a94ae8d46e4ed5246b94fb10d68696b099",
-<<<<<<< HEAD
   "src/energy.js": "fc85a928ee1ea2c29e034fef4a13156d7d4bf4da9630310b77498b36940644e5",
-  "src/energyui.js": "1a698451e91b02c9ee721999c3c22d1b6b55a7131c6f1425d6148c688a63a065",
-=======
-  "src/energy.js": "592dd94322acc114e6ba0d1c636618557def712d2e0efdb0cf32a84d193bca7a",
-  "src/energyui.js": "0558bb20490819a7247742e716c14259a701b9d35dd1e55021d84b53ed8dfc7c",
->>>>>>> origin/claude/project-thread-8r6576
+  "src/energyui.js": "0e8b97f5ae86cfba6ed0db1a7340f90efda81fc1ad1a57f722bef8d16b532714",
   "src/exdesk.css": "612a564a08dbdf00e3c2dd8ac6410f213b2a5dfd71652911e06cdab55c941033",
   "src/exdesk.js": "22565e3c3987351e8eae9e9bf2d600f6e292ddb28389eabfafaafc2e451ea40d",
-  "src/exec.js": "ca4348ba3c0d381ea580a394a9126127b4ad18f734fe65a279a3619e7cda9df4",
+  "src/exec.js": "d7ccde946813535b6752604e16f5b3831f34da71983f19f347c4667c93993424",
   "src/exgov.css": "7c9168e984fb80e90cd0f4e0a98a69b35aa652ef6994f6fce4a30f70ff4304ad",
   "src/exgov.js": "04ab80e613b186af8d60341856960c0d79352f777229920fdc18af7f9fda522f",
   "src/exview.js": "cca1ceca210c0a23adf0aa118a4c358b9dc0561e916cd49e7b5743458f913efb",
@@ -2049,13 +2029,8 @@
   "src/graphics-people.css": "5abc7f8dc951c8e7c2543e33f646beed4ec4de6535c800d527e24d82d0be2316",
   "src/grassroots.js": "d79cb57db5a1d8e3e74a3c0aaebe503a0541b8a6e8f1eb78dca53a6b3ff21578",
   "src/help.js": "34d3314176674be2b1ecab42fcb90f37bdd9138f58f664065800f401101b8165",
-<<<<<<< HEAD
-  "src/helpers.js": "11ebf87015c50be5e45e3a3aac0294898cee7d473ba79c282597d883a7bd3349",
+  "src/helpers.js": "3eadb1ba50ea86a6751efd03d0135f8505f411ef71da1750dc6e73ef933e89ce",
   "src/hq.js": "162a83929306207fd1e12ed21e043df2953786417aa4389ccddfa34427cf61a5",
-=======
-  "src/helpers.js": "56d12c7db64e73708d22ce142998212e9c78d67032ab1e294c9b3185f35a4f7f",
-  "src/hq.js": "49a4155d091b224ace12c1a028ead462985efb9166ac0f1688405bf11a56a860",
->>>>>>> origin/claude/project-thread-8r6576
   "src/install.js": "0e319c031a93931925d17f0270d46627a7314b24786e5923661e0a7044e514f5",
   "src/interface.css": "9d3e90b0ada190962e7363b501206b81e6c9b5e67c641f72f9a6b90323e5a72d",
   "src/justice.js": "2e9e76427553d7f348e726677eff8426f5c245a82499577a70cdd9346573025a",
@@ -2077,7 +2052,7 @@
   "src/natview.js": "62f17ba5606fed6aef19e098cb92b71e8a67505d7dfbb3872f97732daad1239a",
   "src/night.css": "a91b2524c95b569b49e023806deea85ca0dddab7c2ad4ab9588fa23cb098a1a5",
   "src/nightview.js": "45cb6789670a016596450437dee0bf0f2c3cca164d7b118685f638f4229d919d",
-  "src/office.js": "56b9cbbb97f2889df9d41cdda39a8c0741d5912e8f1a958725351db5bffabe25",
+  "src/office.js": "db825caf851e0e652f4690ec7fad45d060e17e302c57cf4db504eec9de68be11",
   "src/opening.css": "51db1bb84bf7e8a25b2554a647d0e077d5adf04d24e2cf0509376189c7daf920",
   "src/opening.js": "9793da2003dc070ba4af630c8795dabf3f25248aabb7ba0827ab6d24874c1c65",
   "src/pack.js": "7ff6203198ec325e922b591447c5447511ccdb32bd6d2044dec6d4405d8e778c",
@@ -2101,33 +2076,18 @@
   "src/save-store.js": "eae6dc9a7073709779caacb215b9a22db58a94033c984aafe4ae96b8adf27d1f",
   "src/save-worker.js": "173838c4a8d05604b6f8f497cac5efbcf7ece040add598df20fa0ffa547dac18",
   "src/scenes.js": "214915620232e0a79bab693a3369b6497949635f8cf730627fac54e064ab59c8",
-<<<<<<< HEAD
-  "src/screens.js": "b6ee41635686551621be08a8d50a4e2e84d428ed5f521345d3a103a26f827113",
-  "src/sim.js": "59eb09a3f92102c5cce9029f85fd96dc8d4b894c374eef6e9fe95b590833494c",
+  "src/screens.js": "d47e1d3559d759e925a62afd2786b0f3c2e1bb325872ca0d534460b52ff6d5c4",
+  "src/sim.js": "b7de40f3c123a8d1be5d439bd2f2885e7b9d65e40cd9ab9a3fb51d8202dfbaae",
   "src/stories-laws.css": "bc3f39faef2b572a01637624c2a5c3a78c83be9d56b8435fa7944d879b150d56",
-  "src/stories.js": "aac2ee2db268108e4ec5218b0cd6258ba0a21adbacd63f742c14eb737f62382e",
+  "src/stories.js": "ff2d06dae210645ff81c694dea19dabfc531208daef46449849159e91baa3211",
   "src/story.js": "c55a3c70b6e35d39ddc03e5babcfe0ba52bc8f00e78d85fa9b446ac7556f1e26",
   "src/storyui.js": "0dc285b117583ce1369ba75754a7db35298136406c0d1cf49bab9fe3d2830507",
-=======
-  "src/screens.js": "038c19c112a1cd564c9c86a99c8e273ea96dfbf61dc503a1babd7b0ee0441e30",
-  "src/sim.js": "471edd71fc986c8eab5d432d54aafb83ad072dabc7cb122706248567b062db8c",
-  "src/stories-laws.css": "bc3f39faef2b572a01637624c2a5c3a78c83be9d56b8435fa7944d879b150d56",
-  "src/stories.js": "7092dc99ae7726b538b1b6284ad547b5037d1fd3d031538f6653d35b611b08ce",
-  "src/story.js": "1d564939b46346c6d7aaee098b8bfb1a55b49609a71998a040cf8d2f898f4f32",
-  "src/storyui.js": "fbd9a4a61d8b9487d3938c33442e46d19c49bd396e56cf736b353eade28b2a4b",
->>>>>>> origin/claude/project-thread-8r6576
   "src/style.css": "066387d185afdfd9aea646e4995f631f51f59c9ce2280623a4ff50d9c55a90ef",
   "src/ui.js": "64a2a320ad91f65369f444938394d76be9fcc1a5f19f52c79d42081cfc2766e0",
   "src/ui2.css": "99854fd9249c94653ea8560c7898c87b359720a3a914ce33ef3eeaca4ac92788",
-<<<<<<< HEAD
   "src/ui3.css": "4109ad9f883f068d28918236029a38ab45b723c1aec93a92ffe48dad698cbcf3",
-  "src/ui4.css": "63bb47a8e1390fa40fd190fc0239046a8a85a0ecbe05fa52fbb0d575dbe86b08",
-  "src/util.js": "cb6692b038df73719334bd910c0238cb31f4241413a7e8ae5fb531698b8b2b0c",
-=======
-  "src/ui3.css": "c1e1ae462f438039604aad2cc7b40287a375ef3ac06c5b7c0b00db705096a6f8",
-  "src/ui4.css": "c572e105bab67fe4f309167bf60277605bf918ebc81b8dee0cd923b2f456e86c",
-  "src/util.js": "f42d6a414e2eb08116cdc5f0e2124ace0400ccbb2a9df08df61f93861794740b",
->>>>>>> origin/claude/project-thread-8r6576
+  "src/ui4.css": "55b91386fa29a7c664676fe2d6e01ee6f756f4d19bbb86f5a4d5ad3bc2179733",
+  "src/util.js": "214a194e4e246b7bb80dc4038382f2b7b4c646c3e65c293f78020b9c0c879d97",
   "src/vw-civic.css": "464031f7447349c494d200f89af974bf692ae4b4c59db28e13967230d339ccc6",
-  "src/world.js": "1ef214fc7d8bb2bb8f745bf89ff91a7e1433ab4ab29a1bc73299824bd961c334"
+  "src/world.js": "9e04ee838dd064701c52e7a53273a6829717f65c116cccea75ae25c0034a5c88"
 }
