@@ -35,3 +35,14 @@ test("the internal units are untouched: an ad buy costs the same game units as b
   assert.equal(run('Math.round(TIERS[1]*UNT("ush","OH"))'), 96);
   assert.equal(run('Math.round(TIERS[1]*UNT("seat","OH"))'), 29);
 });
+test("moving to a race at another scale opens a new committee, in the new scale, and states the transfer rule", () => {
+  const run = game("OH", 5);
+  const note = (a, b) => run(`committeeNote(${JSON.stringify(a)},${JSON.stringify(b)},96)`);
+  const ush = { k: "seat", ch: "USH", st: "OH" }, uss = { k: "seat", ch: "USS", st: "OH" }, st = { k: "seat", ch: "SH", st: "OH" }, gov = { k: "gov", st: "OH" };
+  assert.match(note(ush, uss), /new campaign committee opens for the .* race with \$[\d.]+ million in the bank \(your .* committee held \$[\d.]+ million\)\. Federal campaign committees may transfer/);
+  assert.match(note(st, ush), /State campaign money cannot be used in a federal race/);
+  assert.match(note(uss, gov), /Federal campaign money is not carried into a state race/);
+  assert.equal(note(ush, ush), "", "the same race opens no new committee");
+  const a = note(ush, uss).match(/with (\$[^ ]+ \w+)/)[1];
+  assert.equal(a, run('mny(96,"uss","OH")'), "the new balance uses the new office's scale");
+});
