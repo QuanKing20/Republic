@@ -21,6 +21,20 @@ const SCENE_PAINT = {
     "bytes": 50536,
     "sha256": "a6ff111d0cf96d739d0fa78ccbdd1d698c7a1e221ba128d5f979be422e092a16"
   },
+  "justice-institution": {
+    "file": "justice-institution.webp",
+    "width": 1024,
+    "height": 576,
+    "bytes": 63424,
+    "sha256": "db8d03c065d34db0bd2990f79d1c3028acbddb31a466a8235f758d3ee28bd6e0"
+  },
+  "press-desk": {
+    "file": "press-desk.webp",
+    "width": 1024,
+    "height": 576,
+    "bytes": 64224,
+    "sha256": "b8d124209e028689d6e0611a2c0e2c8224cefdbe1ff68fc74e68e064747aa0d8"
+  },
   "house-office": {
     "file": "house-office.webp",
     "width": 830,

@@ -92,7 +92,7 @@ function hqFactsH(){const v=(f,d)=>{try{return f()}catch(e){return d}};const fl=
 function sceneH(kind,kick,title,text,who,seed){
  const special=!!title&&(kind==="hq"||kind==="nation"||kind==="press");
  const folio=!special?"":kind==="hq"?hqFactsH():kind==="nation"?`<div class="hero-folio"><small>Union</small><strong>${Object.keys(G.S).length}</strong><span>${ch103On()&&tab==="State"&&!(+ST.nat)?esc(sn(SSEL&&G.S[SSEL]?SSEL:G.home))+" inspected":"States · "+esc(sn(G.home))+" selected at home"}</span></div>`:kind==="press"?`<div class="hero-folio"><small>Current edition</small><strong>${esc(dt())}</strong><span>Domestic affairs</span></div>`:"";
- const art=kind==="press"&&title?pressPlateH():decorativeSceneH(kind);
+ const art=kind==="press"&&title?(scenePaintH("press-desk")||pressPlateH()):decorativeSceneH(kind);
  return `<header class="scene${special?" editorial-hero":""}" data-k="${kind}">${art}<div class="cap">${kind==="hq"&&who?`<div class="campaign-hero-portrait">${who}</div>`:""}<div class="scene-heading"><small>${kick}</small><h2>${title}</h2>${text?`<p>${text}</p>`:""}</div>${kind!=="hq"&&who?`<div class="who2">${who}</div>`:""}${folio}</div></header>`;
 }
 // UI completion pass: banners whose art says what the section is. Focal art lives on the right half (the left half carries the title on a calm panel).
@@ -149,7 +149,7 @@ const sceneArt2b=sceneArt;sceneArt=function(kind,seed){return sceneArt3(kind,see
 
 // Optional original painted office assets. Never store art in a career save.
 // Missing or corrupt art falls back to a quiet CSS surface, never the rejected vector scenery.
-const OPTIONAL_SCENE_KEYS=["campaign-hq","legislative-chamber","judicial-chamber","news-room","archives","national-atlas","economic-office","power-grid","justice-institution","drafting-room","law-library"];
+const OPTIONAL_SCENE_KEYS=["campaign-hq","legislative-chamber","judicial-chamber","news-room","archives","national-atlas","economic-office","power-grid","justice-institution","press-desk","drafting-room","law-library"];
 const officeSceneKey=off=>off===2?"president-office":off===1?"governor-office":off<0?"citizen-office":off===4?"house-office":off===5?"senate-office":"legislative-office";
 function scenePaintH(key,cls="scene-paint"){
  const asset=typeof SCENE_PAINT!=="undefined"&&SCENE_PAINT[key];
@@ -161,5 +161,5 @@ function scenePaintH(key,cls="scene-paint"){
 }
 function officeSceneH(off,kind,seed){return scenePaintH(officeSceneKey(off))}
 // Keep the retired vector renderer available solely as a negative calibration fixture.
-function decorativeSceneH(kind){const distinct={hq:"campaign-hq",chamber:"legislative-chamber",draft:"drafting-room",laws:"law-library",nation:"national-atlas",press:"news-room",people:"archives",crisis:"news-room"}[kind];if(distinct){const paint=scenePaintH(distinct);if(paint)return paint}const key=kind==="people"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):kind==="chamber"||kind==="draft"||kind==="laws"?"legislative-office":kind==="office"||kind==="ceremony"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):null;return key?scenePaintH(key):""}
+function decorativeSceneH(kind){const distinct={hq:"campaign-hq",chamber:"legislative-chamber",draft:"drafting-room",laws:"law-library",nation:"national-atlas",press:"press-desk",people:"archives",crisis:"news-room"}[kind];if(distinct){const paint=scenePaintH(distinct);if(paint)return paint}const key=kind==="people"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):kind==="chamber"||kind==="draft"||kind==="laws"?"legislative-office":kind==="office"||kind==="ceremony"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):null;return key?scenePaintH(key):""}
 function gameplayStageH(screen){return screen==="Office"||screen==="People"?scenePaintH(officeSceneKey(typeof G!=="undefined"&&G?G.off:-1),"view-stage"):screen==="Legislature"?scenePaintH("legislative-office","view-stage"):""}
