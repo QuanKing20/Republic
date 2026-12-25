@@ -102,7 +102,7 @@ function elOfficeDetail(v, k, nx) {
   if (over) {
     const nom = G.camp.nom[G.me.p], nxo = calOn() ? (typeof nextBallotYr === "function" ? nextBallotYr(k) : calNext(k)) : null;
     act = `<p class="el-lede"><b>Your campaign for this office is over.</b> ${G.camp.out === "primary" ? `You lost the ${PN(G.me.p)} primary, so you are not on the November ballot${nom ? `; ${esc(nom.nm)} is the party’s nominee` : ""}.` : "You are not on this election’s ballot."}</p><p class="el-note">${G.off >= 0 ? `You keep your ${esc(OFFN())} seat.` : "You hold no office."} The campaign tools are closed for this race${nxo ? `; this office is next on the ballot in ${nxo}` : ""}.</p>`;
-  } else if (!a.ok) act = `<p class="el-note">Nothing to declare for this office this cycle.</p>`;
+  } else if (!a.ok) act = `<p class="el-lede">${esc(a.why)} Nothing to declare for this office this cycle.</p>`;
   else if (!lg.ok) {
     const ballot = eligP(balKey(k)) ? null : balRoute(k);
     act = `<p class="el-lede"><b>You cannot run yet:</b> ${esc(lg.bar)}.</p>${ballot ? `<div class="el-act-row">${ballot.b.sig ? `<button type="button" onclick="balDrive('${k}')">Collect petition signatures <small>(1 slot)</small></button>` : ""}${ballot.b.fee ? `<button type="button" class="s" onclick="fund()">Raise money <small>(1 slot)</small></button>` : ""}</div>` : ""}`;

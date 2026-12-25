@@ -161,3 +161,8 @@ test("a stacked bar names every segment and its value for screen readers", () =>
   const h = run(`stackBarH([[30,"#111","Rent"],[70,"#222","Food"]],{title:"Spending"})`);
   assert.match(h, /aria-label="Spending: Rent 30%, Food 70%"/);
 });
+
+test("an office that is not on the ballot says why before 'Nothing to declare'", () => {
+  const src = fs.readFileSync(path.join(ROOT, "src/elections.js"), "utf8");
+  assert.match(src, /\$\{esc\(a\.why\)\} Nothing to declare for this office this cycle\./);
+});
