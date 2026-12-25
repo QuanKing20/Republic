@@ -88,3 +88,38 @@ Worst problem in this pass: **a reversed appeals ruling stayed in the precedent 
 - I did not run the complete project test suite; I ran the focused court tests, the new tests and the launcher pin test.
 - I did not look at the Court screen in a browser or review screenshots for these changes.
 - I did not re-check each state's supreme court selection rule against its own official court website. The existing table has a research note that already marks those rows "to verify".
+
+## Pass 3 (2026-12-25)
+
+### What I checked
+
+- Re-read `desktop-preview/src/courts.js`, the Courts tab in `govui.js`, and the court nomination and confirmation paths in `exec.js`. Listed the rules, numbers and choices: the `CTSEL` table, case stages (injunction, trial, appeal, Supreme Court), retirement hazards, precedent weights, argument fit, nominations and confirmations.
+- Played 10 scripted careers in OH, TX, CA, AL, MA, NJ, VA, SC, GA and MI (both parties, all five selection methods), 100 quarters each, plus a Rhode Island career. Result: 0 runtime errors. In the Rhode Island career, 5 state justices left the bench at ages 70–72, even though Rhode Island gives life tenure. The probe also saw 79 bench cards that printed the philosophy label twice.
+- Opened and saved https://www.brennancenter.org/our-work/analysis-opinion/life-tenure-rarity-state-supreme-courts (updated 2 Oct 2024): 47 states use fixed terms; only Rhode Island gives its justices life tenure; Massachusetts and New Hampshire have a mandatory retirement age of 70; 31 states impose mandatory age limits, most commonly 70.
+
+### What I found
+
+Worst problem in this pass: **the state retirement rules contradicted the opened page.**
+
+`ctBench()` gave every state justice the same hidden retirement hazard: a 50% chance each quarter to leave once they turn 72. That forced Rhode Island justices out despite life tenure, and it let Massachusetts and New Hampshire justices serve past their mandatory retirement age of 70. `ctSelText()` also said all term-0 appointment states serve "to the mandatory retirement age" without naming 70, and said the same for Rhode Island.
+
+### The fix
+
+- `desktop-preview/src/courts.js`: Massachusetts and New Hampshire state justices now retire at 70. Rhode Island state justices have no age-based retirement hazard (life tenure). Other states keep the existing age-72 hazard because their individual ages were not verified. `ctSelText()` now says "mandatory retirement age of 70" for MA and NH and "hold the seat for life" for RI.
+- Added `tests/court-retirement-age.test.js` (4 tests for MA, NH, RI and the selection text). Each test failed on the unmodified `courts.js` and passes after the fix.
+- Re-pinned `desktop-preview/tools/runtime-profile/inventory.json` and `INVENTORY_SHA` in `launch.cjs`. `tests/launcher-inventory-pin.test.js` passes (2 tests).
+
+### Still wrong (seen, not fixed)
+
+- Other states' mandatory retirement ages still use the generic age-72 hazard. Only MA, NH and RI were verified against the page.
+- Retirement news says "appointed by a D governor" for justices who were elected by voters (`apt.by` is "the voters").
+- `cfWhy()` says "Senators objected" and the vacancy item says "Senate's middle" for state chambers, including the Nebraska Legislature.
+- Old `blk` entries on permanently void provisions keep pointing at case ids trimmed from `G.ct.cs`.
+- The bench card prints the philosophy label twice ("Age 64 · liberal" then "liberal · …"); the probe saw 79 such cards.
+
+### Tests run
+
+- New test: `node --test tests/court-retirement-age.test.js` — fails before the fix (MA and NH: seat still filled at 70; RI: justice leaves at 75; text lacks the rule), passes after (4/4).
+- Focused court suite: 112 tests, 109 pass, 0 fail, 3 skipped.
+- `node --test tests/launcher-inventory-pin.test.js` — passes (2/2).
+- Did not run the complete project test suite, and did not view the Court screen in a browser.
