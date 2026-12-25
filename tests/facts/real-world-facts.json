@@ -1247,6 +1247,11 @@
    "id": "succession.lieutenant-governor",
    "what": "Governor and lieutenant governor share a party and die only of age",
    "reason": "About half the states elect them separately; resignation, impeachment and removal are not modeled."
+  },
+  {
+   "id": "lg-vacancy-one-year",
+   "what": "After a succession the lieutenant governor's office stays empty for one year (`G.ltv`) before the state fills it",
+   "reason": "Real states differ (special election, appointment with legislative approval, or the next in line acts); the game uses one delay for all. Maine and New Hampshire (Senate president first in line) per Wikipedia's lieutenant-governor article; state constitution text not loaded, to verify."
   }
  ],
  "knownGaps": []
