@@ -18,3 +18,7 @@ Scope: how long a governor's emergency declaration lasts in the game, and how a 
 ## Simplifications
 
 Real limits are measured in days; the game is quarterly, so durations round to whole quarters. Some states have no limit; the game does not model that. Emergency powers differ by what they unlock; the game applies one set of authority terms (`ordAuth`).
+
+## Inauguration timing (simplification)
+
+Real terms start in January (the President on January 20, 20th Amendment, §1; most governors and legislators in January, some other dates). The game resolves each election at the end of the fourth quarter and seats winners as the year turns, so the last weeks of the old term are not played after the vote. Election-night text says so. A playable lame-duck window is not built.
