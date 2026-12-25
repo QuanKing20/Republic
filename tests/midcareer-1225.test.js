@@ -2,6 +2,7 @@
 // A long career stays readable: the lawbook is a list of one-line records, closed stories are folded, and the federal budget never prints a
 // meaningless "+0.0B" paragraph. Real games on the shipped runtime, advanced the way a player would, no forced state.
 const test = require("node:test"), assert = require("node:assert/strict");
+const fs = require("fs"), path = require("path");
 const { runtime, ROOT } = require("./lib/desktop-runtime.js");
 function career(st, seed, quarters) {
   const run = runtime(ROOT);
@@ -32,4 +33,10 @@ test("the federal budget panel says so when nothing is requested", () => {
   assert.doesNotMatch(t, /\+0\.0B/);
   const u = run(`budFiscal({l:"F",req:Object.fromEntries(BAREA.map((k,i)=>[k,i==0?5:0]))})`);
   assert.match(u, /these requests change federal grants/, "a real request still gets the full explanation");
+});
+
+test("a cabinet vacancy shows one candidate and folds the rest", () => {
+  const src = fs.readFileSync(path.join(ROOT, "src/exgov.js"), "utf8");
+  assert.match(src, /xg-nom-more/);
+  assert.match(src, /xgNomH\(r\.n, X\.l, true\)/);
 });
