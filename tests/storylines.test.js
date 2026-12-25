@@ -126,8 +126,9 @@ test("the candid-interview quote follows the player's record and state instead o
   const q = (acc, b, k, st, id) => { const g = gov(st, "D", 850); return g.run(`G.me.id=${id};G.rep.b=${b};G.rep.k=${k};intQuote(${acc})`); };
   assert.match(q(0, 0, 0, "OH", 1), /prove|law yet|Ohio/);
   assert.match(q(2, 0, 0, "OH", 1), /started|first law|One law/);
-  assert.match(q(4, 0, 0, "OH", 1), /record|Three laws|done a lot/);
+  assert.match(q(4, 0, 0, "OH", 1), /record|laws are a start|done a lot/);
   assert.match(q(1, 5, 1, "OH", 1), /record|promised|what I said/, "broken promises change the line");
+  for (const acc of [3, 7, 12]) for (let id = 1; id < 60; id++) { const t = q(acc, 0, 0, "OH", id); assert.doesNotMatch(t, /\bThree laws\b/, "no fixed count in the line"); const n = /(\d+) laws/.exec(t); if (n) assert.equal(+n[1], acc, "a quoted count is the real one: " + t); }
   const seen = new Set(); for (let id = 1; id < 40; id++) seen.add(q(0, 0, 0, "OH", id)); assert.ok(seen.size >= 2, "several wordings for the same record");
   assert.ok([...Array(40).keys()].some(id => /Ohio/.test(q(0, 0, 0, "OH", id + 1)) ), "the state name can appear");
   assert.ok([...Array(40).keys()].some(id => /Texas/.test(q(0, 0, 0, "TX", id + 1))), "and it follows the state");

@@ -116,3 +116,8 @@ test("the inconclusive record draws no random numbers", () => {
   g.run("G.n.q=G.nlaws[0].q+6;npcLawReview()");
   assert.equal(g.run("R"), before, "writing the inconclusive record never draws from the seeded stream");
 });
+
+test("an inconclusive review whose only trouble is thin history does not call the record 'mixed'", () => {
+  const src = require("node:fs").readFileSync(__dirname + "/../desktop-preview/src/office.js", "utf8");
+  assert.match(src, /kk=="mixed"\?"the record is mixed":"the record is too thin to judge"/);
+});
