@@ -14,7 +14,18 @@ function ready(k){const n=NEED[k];if(!n)return{ok:1,items:[]};const s=standing()
  if(n.alt){const ok=s.hi>=1||(s.laws>=4&&s.fame>=40);add("Held higher office, or a statewide profile (4 laws, 40 recognition)",ok?"yes":"not yet",0,ok)}
  if(n.hi2){const ok=s.hi>=2||(s.hi>=1&&s.fame>=55);add("Governor or U.S. senator, or a national profile",ok?"yes":"not yet",0,ok);add("National name recognition",Math.round(s.fame),n.fame)}
  return{ok:it.every(x=>x.ok),items:it}}
-function theme(){const me=G.me,c={};(me.acc||[]).forEach(a=>a.iss.forEach(k=>c[k]=(c[k]||0)+1));const k=Object.keys(c).sort((a,b)=>c[b]-c[a]||(a<b?-1:a>b?1:0))[0];
+// What running on each issue would be worth, from facts already on screen. Pure: it reads the race and the player's record and writes nothing.
+function msgOpts(C){const me=G.me,s1=me.p=="D"?1:-1,iss=C.k=="pres"?issuesOf(G.home):C.iss,D=cand(C,"D"),R=cand(C,"R"),ks=[...new Set([...(iss||[]).map(x=>x.k),...Object.keys(ISSN).filter(k=>(me.acc||[]).some(a=>a.iss.includes(k)))])];
+ return ks.map(k=>{const sal=msgIssue(C,iss,k),n=(me.acc||[]).filter(a=>a.iss.includes(k)).length,e=(me.eff||{})[k]||0,opp=mainOpp(C),rec=opp?recT(C,opp,k):0,own=s1*ISSD[k];
+  const now=C.msg?s1*msgPts(C,D,R,iss,C.msg):0,pts=s1*msgPts(C,D,R,iss,k),flip=C.msg&&C.msg!=k?.4:0;
+  return{k,l:ISSN[k],sal,high:sal>=.8,n,e,rec,own,pts:+pts.toFixed(1),gain:+(pts-now-flip).toFixed(1),flip:!!flip,on:C.msg==k}}).sort((a,b)=>b.pts-a.pts)}
+function setMessage(k){const C=inC();if(!C)return;if(!ISSN[k]){msg="That is not an issue in this race.";return render()}if(C.msg==k){msg="You are already running on "+ISSN[k]+".";return render()}
+ if(C.msg)C.flip=(C.flip||0)+1;C.msg=k;const o=msgOpts(C).find(x=>x.k==k),th=theme();
+ msg=`You now run on ${ISSN[k]}. ${o.n?`You can point to ${o.n} law${o.n>1?"s":""} on it.`:o.e?"You can only point to effort, not results.":"You have nothing behind it yet, so ads on it persuade less."}${C.flip?" Changing your message cost you some credibility.":""}`;render()}
+function theme(){const me=G.me,c={},CM=G.camp,mk=CM&&!CM.dead&&G.run!="none"&&CM.msg&&ISSN[CM.msg]?CM.msg:null;
+ if(mk){const n=(me.acc||[]).filter(a=>a.iss.includes(mk)).length,e=(me.eff||{})[mk]||0;
+  if(n)return{k:mk,cred:Math.min(1.35,.85+.25*n),t:`your ${ISSN[mk]} law${n>1?"s":""}`,kind:"delivered"};if(e)return{k:mk,cred:.5,t:`your effort on ${ISSN[mk]}`,kind:"tried"};return{k:mk,cred:.3,t:`your case on ${ISSN[mk]}`,kind:"none"}}
+ (me.acc||[]).forEach(a=>a.iss.forEach(k=>c[k]=(c[k]||0)+1));const k=Object.keys(c).sort((a,b)=>c[b]-c[a]||(a<b?-1:a>b?1:0))[0];
  if(k)return{k,cred:Math.min(1.35,.85+.25*c[k]),t:`your ${ISSN[k]||k} law${c[k]>1?"s":""}`,kind:"delivered"};
  const e=Object.keys(me.eff||{}).sort((a,b)=>me.eff[b]-me.eff[a])[0];if(e)return{k:e,cred:.5,t:`your effort on ${ISSN[e]||e}`,kind:"tried"};return{k:null,cred:.3,t:"your promise to listen",kind:"none"}}
 function promises(){const me=G.me;return(G.plat||[]).map(k=>({k,st:(me.acc||[]).some(a=>a.iss.includes(k))?"delivered":(me.eff||{})[k]?"tried":"nothing"}))}

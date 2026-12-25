@@ -87,6 +87,12 @@ function recT(C,c,k){if(c.P){const L=(G.me.acc||[]).filter(a=>a.iss.includes(k))
 // to both nominees by the same rule. Positive favours the Democrat. Public information, so it is part of polls. (docs/research/career-progression.md)
 const AGE_FROM=72,ageDoubt=c=>{const a=c&&typeof ageOf=="function"?ageOf(c):0;return a>AGE_FROM?cl(Math.min(a-AGE_FROM,8)*.18+Math.max(a-80,0)*.5,0,12):0};
 const ageGap=(D,R)=>+(ageDoubt(R)-ageDoubt(D)).toFixed(2);
+// The campaign message: the issue the player chooses to run on. Voters already weigh each salient issue by who owns it and whose record backs it (isT above); running on
+// an issue counts it a second time, so it helps where your party owns the issue and you can point to a record, and it backfires where the opponent has the stronger claim.
+// An issue that is not salient in this race moves few votes. Changing the message after it was set reads as inconsistency (C.flip). Pure: no random numbers, nothing written.
+function msgIssue(C,iss,k){const x=(iss||[]).find(y=>y.k==k);return x?x.sal:.3}
+function msgPts(C,D,R,iss,k){return msgIssue(C,iss,k)*(ISSD[k]*.9+recT(C,D,k)-recT(C,R,k))*.9}
+function msgTerms(C,D,R,iss,s1){if(!C.msg||!ISSN[C.msg])return[];const o=[["Campaign message ("+ISSN[C.msg]+")",+msgPts(C,D,R,iss,C.msg).toFixed(2)]];if(C.flip>0)o.push(["Message discipline",+(-s1*.4*C.flip).toFixed(2)]);return o}
 function termsOf(C,o={}){const k=contestOffice(C),st=o.st||C.st,S=G.S[st]||h0(),D=cand(C,"D"),R=cand(C,"R"),d=cs(C,D),r=cs(C,R),fq=k=="pres"||k=="uss"||k=="ush",mood=fq?.6*S.mood+.4*G.n.mood:.6*h0().mood+.4*G.n.mood,ps=fq?G.n.pp:G.gov.p,dl=o.dl!=null?o.dl:C.dl,sa=C.sa[st]||{D:0,R:0},bl=blocsOf(st),iss=k=="pres"?issuesOf(st):C.iss,s1=G.me.p=="D"?1:-1;
  const pb=["u","s","r"].reduce((a,b)=>a+bl[b]*(d.pr[b]-r.pr[b]),0)*2.4,isT=iss.reduce((a,x)=>a+x.sal*(ISSD[x.k]*.9+recT(C,D,x.k)-recT(C,R,x.k))*.9,0);
  const ex=[["Name recognition",1.8*(d.nid-r.nid)/100],["Favorability",3*(d.fav-r.fav)/100],["Advertising",A_(d.ad+(sa.D||0))-A_(r.ad+(sa.R||0))],["Ground game",1.8*(d.gnd-r.gnd)/100],["Local presence",pb],["Endorsements",cl(d.end-r.end,-3,3)],["Local issues",isT]];
@@ -95,7 +101,7 @@ function termsOf(C,o={}){const k=contestOffice(C),st=o.st||C.st,S=G.S[st]||h0(),
   const ic=C.seat&&(C.seat===D||C.seat===R)?C.seat:null;
   if(ic){const sg=ic.p==="D"?1:-1;ex.push(["Incumbent’s record",+(-sg*1.5*cl(mdVuln(ic),-1,1)).toFixed(2)])}}
  if(C.ph!="prim"||o.late)ex.push(["Debate",cl(d.deb-r.deb,-3,3)]);
- if(D.P||R.P||C.ind&&C.ind.P){const pe=pollEx(k);ex.push(...pe,...wrTerms(C,s1),["Experience",s1*(cl(k=="pres"?expYrs():G.yrs,0,k=="pres"?16:12)*.3-(k=="pres"?4:2)+(G.me.cit&&!G.me.held&&G.me.gr&&k=="seat"?cl((G.me.gr.acc||[]).reduce((a,x)=>a+(x.lost?.15:x.part?.35:.6),0),0,1.7):0))])}
+ if(D.P||R.P||C.ind&&C.ind.P){const pe=pollEx(k);ex.push(...pe,...wrTerms(C,s1),...msgTerms(C,D,R,iss,s1),["Experience",s1*(cl(k=="pres"?expYrs():G.yrs,0,k=="pres"?16:12)*.3-(k=="pres"?4:2)+(G.me.cit&&!G.me.held&&G.me.gr&&k=="seat"?cl((G.me.gr.acc||[]).reduce((a,x)=>a+(x.lost?.15:x.part?.35:.6),0),0,1.7):0))])}
  if(!o.poll){ex.push(["Late deciders",C.hid.ld],["Turnout",C.hid.tu*(d.gnd-r.gnd)/60])}
  const nz=o.poll?0:(k=="pres"?C.hid.sw+(hn(st.charCodeAt(0)*31+st.charCodeAt(1),C.hid.sd)-.5)*3.4:C.hid.nz);
  return{D,R,x:vs({dl,ci:D.ideo,oi:R.ideo,mood,ps,iD:C.seat===D,iR:C.seat===R,sD:0,sR:0,ex,nz})}}
