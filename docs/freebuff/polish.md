@@ -1,4 +1,4 @@
-# Freebuff polish: courts (pass 1)
+# Freebuff polish: courts (passes 1 and 2)
 
 Date: 2026-12-25
 Branch: `freebuff/polish` (started from `claude/good-build-c221827e`)
@@ -47,8 +47,44 @@ Run the new test from the repo root:
 
 A manual check in the game: start a career as governor in Ohio, let a state Supreme Court vacancy arise, and open the vacancy item. The age shown for each nominee before appointment now equals the age on their bench card after appointment. Before the fix they differed.
 
-## What I did not check
+## Pass 2 (2026-12-25)
 
-- I did not run the complete project test suite; I ran the focused court tests, the new test and the launcher pin test.
-- I did not look at the Court screen in a browser or review screenshots for this change.
+### What I checked
+
+- Re-read `desktop-preview/src/courts.js`, the Courts tab in `govui.js`, and the confirmation helpers in `exec.js`.
+- Played 10 scripted careers again in the same 10 states (both parties, all five court-selection methods), 100 quarters each. Result: 0 runtime errors, 182 seated judicial nominees with printed age equal to seated age, 32 closed cases. One appeals ruling was reversed at a higher level.
+- Opened and saved these real-world pages:
+  - https://www.brennancenter.org/our-work/analysis-opinion/life-tenure-rarity-state-supreme-courts — 47 states use fixed terms; 31 states impose mandatory retirement ages (most common age is 70); Massachusetts and New Hampshire require retirement at 70; only Rhode Island grants life tenure.
+  - https://www.courts.michigan.gov/siteassets/publications/benchbooks/appeals-opinions/appeals-opinions.pdf?r=1 — a decision that has been fully reversed is no longer binding precedent.
+
+### What I found
+
+Worst problem in this pass: **a reversed appeals ruling stayed in the precedent list and still shaped later cases.**
+
+`ctAdv()` added a new precedent entry at appeals and again at the Supreme Court. When the Supreme Court reversed the appeals ruling, both entries stayed in `G.ct.pr`. `ctPrecN()` counted both: the reversed appeals ruling counted at half weight in the old direction, and the Precedent card reported both an upheld and a struck ruling. Real-world rule: a reversed decision is no longer binding precedent.
+
+### The fix
+
+- `desktop-preview/src/courts.js`: each precedent entry now records its case id (`cid`), and a higher-tier ruling in the same case removes the earlier entry for that case before adding the new one.
+- Added `tests/court-precedent-reversal.test.js` (OH and TX). It forces an appeals strike and a Supreme Court uphold, then checks that only the Supreme Court ruling remains, that `ctPrecN()` equals the full Supreme Court weight (not half), and that the Precedent card shows `1 upheld` and `0 struck`. It failed before the fix and passes after.
+- Re-pinned `desktop-preview/tools/runtime-profile/inventory.json` and `INVENTORY_SHA` in `launch.cjs`. `tests/launcher-inventory-pin.test.js` passes.
+
+### Still wrong (seen, not fixed)
+
+- `ctBench()` gives every state justice a 50% chance per quarter to retire once they turn 72. This applies to every state, including Rhode Island (life tenure in the source page), and ignores the 70 retirement age in Massachusetts and New Hampshire.
+- Retirement news for a justice elected by voters says "appointed by a D governor" when their party matches the governor's party.
+- `cfWhy()` says "Senators objected" and the vacancy item says "Senate's middle" for state chambers, including the Nebraska Legislature.
+- Old `blk` entries on permanently void provisions keep pointing at case ids that were trimmed from `G.ct.cs`.
+- The bench card prints the philosophy label twice ("Age 64 · liberal" on one line, then "liberal · precedent-minded").
+
+### Tests run
+
+- New test: `node --test tests/court-precedent-reversal.test.js` — fails before the fix, passes after.
+- Focused court suite (court/courts/m7/nominee/confirmation/successor tests, 108 tests): 105 pass, 0 fail, 3 skipped.
+- `node --test tests/launcher-inventory-pin.test.js` — passes.
+
+### What I did not check (both passes)
+
+- I did not run the complete project test suite; I ran the focused court tests, the new tests and the launcher pin test.
+- I did not look at the Court screen in a browser or review screenshots for these changes.
 - I did not re-check each state's supreme court selection rule against its own official court website. The existing table has a research note that already marks those rows "to verify".
