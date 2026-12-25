@@ -5142,6 +5142,26 @@
    "reviewBy": "2028-06-01"
   },
   {
+   "id": "carryover.DE",
+   "what": "DE: all bills carry over from the first to the second year of the General Assembly and die at its end",
+   "check": "CARRY.has('DE')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.legis.delaware.gov/resources/faq",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-06-01"
+  },
+  {
+   "id": "carryover.PA",
+   "what": "PA: the second year is a continuation of the first; bills die at the end of the two-year session (secondary sources; PA's own rules were not reachable)",
+   "check": "CARRY.has('PA')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.cga.ct.gov/PS97/rpt/olr/htm/97-R-0818.htm",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-06-01"
+  },
+  {
    "id": "carryover.CA",
    "what": "CA: bills carry over between years of the legislative biennium",
    "check": "CARRY.has('CA')?1:0",
@@ -11232,11 +11252,6 @@
    "id": "impeachment-procedure",
    "what": "Every state uses the federal impeachment procedure: lower chamber majority impeaches, upper chamber convicts by two thirds",
    "reason": "Real procedures differ (e.g. Nebraska's single chamber; some states try the case before the supreme court or require different thresholds). Nebraska: the one chamber both impeaches and tries, at two thirds. Per-state rules to verify."
-  },
-  {
-   "id": "carryover.DE-PA",
-   "what": "Delaware and Pennsylvania are treated as bill carry-over states",
-   "reason": "The Book of the States 2023 table marks them as not carrying over (Pennsylvania's row is flagged as carried forward from an earlier survey), but both run two-year General Assemblies and a 2025 FiscalNote list names them as carry-over; kept as carry-over until read from the state rules."
   },
   {
    "id": "override.AK-3-4",
