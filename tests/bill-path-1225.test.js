@@ -47,7 +47,11 @@ test("a Senate bill projected at 51 to 59 Yeas is a risk and says 60 are needed,
   assert.match(plain.line, /60 are needed to end a filibuster/);
   assert.match(plain.line, /51 would pass it/);
   assert.equal(g(`{p:[{t:"sp",k:"inf",d:44,o:1}],clo:0}`, 51).state, "risk");
-  assert.equal(g(`{p:[{t:"sp",k:"inf",d:44,o:1}],clo:0}`, 60).state, "next");
+  const edge = g(`{p:[{t:"sp",k:"inf",d:44,o:1}],clo:0}`, 61);
+  assert.equal(edge.state, "risk", "60 to 63 projected Yeas is right at the line");
+  assert.match(edge.line, /Right at the 60-vote line/);
+  assert.equal(g(`{p:[{t:"sp",k:"inf",d:44,o:1}],clo:0}`, 60).state, "risk");
+  assert.equal(g(`{p:[{t:"sp",k:"inf",d:44,o:1}],clo:0}`, 64).state, "next");
   assert.equal(g(`{p:[{t:"sp",k:"inf",d:44,o:1}],clo:1}`, 55).state, "next");
   const rec = g(`{p:[{t:"tax",k:"inc",d:-1,o:1}],clo:0,sp:{id:9,p:G.ld.USS.maj}}`, 55);
   assert.equal(rec.state, "next");
