@@ -36,3 +36,10 @@ test("a public defense costs a slot and lowers the case against you", () => {
 test("real votes: a defense lowers the conviction count for the same trial", () => {
   const g = mk("pres", 24); const a = JSON.parse(g.run("JSON.stringify(impVote('F','USS',12,0,true))")), b = JSON.parse(g.run("JSON.stringify(impVote('F','USS',12,1,true))")); assert.ok(b.y <= a.y); assert.ok(a.y + a.n === b.y + b.n);
 });
+test("Nebraska's single chamber impeaches and tries the case itself", () => {
+  const g = load(); g.run(`newGame({st:"NE",pt:"D",sd:24,nm:"QA",start:"office",age:50});G.intro=0;MN.on=0;lbills=function(){};scandal=function(){};G.bills=[];render=function(){}`);
+  assert.deepEqual(JSON.parse(g.run("JSON.stringify(impCh('S'))")), ["SH", "SH"]);
+  g.run(`setExec('gov',{nm:'QA',p:'D',ideo:0,int:50,id:0,P:1},"defeated");G.off=1;tick(1);xNomAll('S');ltEnsure();G.cap=4`);
+  taint(g, -3); g.run("impVote=function(l,ch,s,d,conv){return conv?{y:30,n:10,ok:true}:{y:30,n:10,ok:true}}"); const I = run(g, 40); assert.ok(I && I.st == "trial");
+  g.run("G.n.q+=1;exImpeachTick()"); assert.equal(g.run("G.off"), -1);
+});
