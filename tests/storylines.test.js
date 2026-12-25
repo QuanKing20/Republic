@@ -117,6 +117,7 @@ test("insurance market story starts without a storm in a hurricane or wildfire s
   const start = (st, pt, sd) => { const g = gov(st, pt, sd); g.run("G.me.insq=undefined"); for (let q = 0; q < 300 && !g.run("sxOpen().some(s=>s.k=='ins')"); q++) g.run("G.n.q++;insMarket()"); return g; };
   const g = start("FL", "R", 930); assert.ok(g.run("sxOpen().some(s=>s.k=='ins')"), "Florida governor"); assert.equal(g.run("sxOpen().find(s=>s.k=='ins').d.mkt"), 1);
   assert.match(g.run("sxOpen().find(s=>s.k=='ins').t"), /insurance market under hurricane risk/);
-  const oh = gov("OH", "D", 931); for (let q = 0; q < 300; q++) oh.run("G.n.q++;insMarket()"); assert.ok(!oh.run("sxOpen().some(s=>s.k=='ins')"), "Ohio has no such market story");
+  for (const [st, pt] of [["OH", "D"], ["KS", "R"], ["AZ", "R"]]) { const x = gov(st, pt, 931); for (let q = 0; q < 300; q++) x.run("G.n.q++;insMarket()"); assert.ok(!x.run("sxOpen().some(s=>s.k=='ins')"), st + ": no documented pullback, no market story without a storm"); }
+  const ny = start("NY", "D", 932); assert.match(ny.run("sxOpen().find(s=>s.k=='ins').why"), /the coast and Long Island/, "a milder, area-named version"); assert.doesNotMatch(ny.run("sxOpen().find(s=>s.k=='ins').why"), /no longer pays/);
   const r0 = g.run("R"); g.run("G.me.insq=undefined;sxOpen().forEach(s=>s.k=='ins'&&(s.open=0));for(let i=0;i<30;i++){G.n.q++;insMarket()}"); assert.equal(g.run("R"), r0, "no random draws");
 });
