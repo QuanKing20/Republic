@@ -20,3 +20,14 @@ test("Florida keeps its $15 minimum wage through eight quarters in six different
     assert.ok(run("G.S.FL.mw") >= 15, `seed ${sd}: ${run("G.S.FL.mw")}`);
   }
 });
+test("a save made before the settled start (a state with only a fixed offset s.uc) keeps that offset", () => {
+  const run = game(5);
+  const step = uc => Number(run(`(()=>{const c=JSON.parse(JSON.stringify(G.S.OH));delete c.ucs;delete c.uq;c.uc=${uc};const R0=R;stepS(c,{});R=R0;return c.u})()`));
+  const d = step(2) - step(0);
+  assert.ok(Math.abs(d - .35 * 2) < .05, `a fixed offset of 2 moves the quarter's unemployment by about 0.7: ${d}`);
+});
+test("New York and Oregon open on their statewide minimum wages, not the New York City and Portland rates", () => {
+  const run = game(5);
+  assert.equal(run("G.S.NY.mw"), 16);
+  assert.equal(run("G.S.OR.mw"), 15.55);
+});
