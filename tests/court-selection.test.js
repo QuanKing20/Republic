@@ -43,3 +43,6 @@ test("a justice who matches the electorate is almost always kept; appointed-for-
   assert.ok(kept >= 14, "kept " + kept);
   const g = mk("NJ", 24); const ids = g.run("JSON.stringify(G.ct.sc.S)"); g.run("G.ct.sc.S.forEach(i=>{G.pool[i].te=G.n.q});ctStand()"); assert.equal(g.run("JSON.stringify(G.ct.sc.S)"), ids);
 });
+test("the state's court is named in full, not by its postal code", () => {
+  const g = mk("OH", 24); assert.equal(g.run("CTN('S')"), "Ohio Supreme Court"); assert.match(g.run("G.pool[G.ct.sc.S[0]].now"), /^Justice, Ohio Supreme Court$/);
+});
