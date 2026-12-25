@@ -1364,6 +1364,7 @@ html body .cp-bf{display:flex;flex-direction:column;align-items:center;gap:3px;m
 html body .cp-bf small{font-size:.68rem;opacity:.8}
 html body .cp-circle foreignObject .cpf{display:flex}
 html body .cps-ic .cpf{width:34px;height:34px}
+<<<<<<< HEAD
 /* faces and value maps (round 13) */
 html body .office-row{display:flex;gap:12px;align-items:flex-start}
 html body .office-row>div{flex:1;min-width:0}
@@ -1391,3 +1392,6 @@ html body .cp-energy>.cp-valmap{grid-column:2;grid-row:2;max-width:none;justify-
 html body .mp .mp-index button[data-mp=story] .cpf{flex:none;margin-left:.3em}
 html body .mp .mp-index button[data-mp=story]:has(>.cpf){display:grid !important;grid-template-columns:34px minmax(0,1fr);column-gap:12px;align-items:start}
 html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-index button[data-mp="story"]:has(>.cpf){grid-template-columns:34px minmax(0,1fr) !important;column-gap:12px !important}
+=======
+html body .cps-who{display:block;font-size:.72rem;opacity:.75;margin-top:2px}
+>>>>>>> claude/desktop-faces-1225

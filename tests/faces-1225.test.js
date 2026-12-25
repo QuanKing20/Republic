@@ -68,3 +68,11 @@ test("another member's bill on the Chamber list offers whatever co-sign control 
   run(`coSignBtn=b=>'<i id="cosign-probe"></i>'`);
   assert.equal(has(), true, "the button the game provides appears beside Project vote");
 });
+
+test("a story card that shows a person's face also names them, so the face is never unexplained", () => {
+  const run = game(5, 8);
+  const out = JSON.parse(run(`JSON.stringify((()=>{const h=cpStoriesH();const faces=(h.match(/class="cpf/g)||[]).length;const who=(h.match(/class="cps-who"/g)||[]).length;return {faces,who,len:h.length}})())`));
+  assert.ok(out.len > 100, "the stories board is drawn");
+  assert.ok(out.faces > 0, "at least one story card shows a person");
+  assert.equal(out.who, out.faces, "every face on the stories board carries a name line");
+});
