@@ -803,3 +803,11 @@ body .view[data-screen="Stories"] .case>.case-art.case-art{order:0;position:rela
 .view[data-screen="Stories"] .case .story-case-meta{margin-bottom:10px}
 /* On a short desktop window the first choice of a waiting story must stay above the quarter bar, so the art moves below the choices (1280x720: first choice 739 -> within the window). */
 @media(max-height:760px){body .view[data-screen="Stories"] .case>.case-art.case-art{order:9;margin:var(--ch-s3,14px) 0 0}}
+
+/* Painted headers for Elections and Executive */
+.el-head-c{position:relative;isolation:isolate;overflow:hidden;min-height:150px}
+.el-head-c>.el-head-art{position:absolute;inset:0 0 0 auto;width:min(48%,600px);height:100%;object-fit:cover;object-position:center 40%;z-index:-1;opacity:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 60%),linear-gradient(0deg,transparent 0,#000 55%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 60%),linear-gradient(0deg,transparent 0,#000 55%);mask-composite:intersect;transition:opacity .4s}
+.el-head-c>.el-head-art.is-ready{opacity:.9}
+html body .shell .view[data-screen="Executive"] .xg .xhero{min-height:176px!important}
+html body .shell .view[data-screen="Executive"] .xg .xhero>.scene-paint{filter:brightness(1.5) saturate(1.12)}
+html body .shell .view[data-screen="Executive"] .xg .xhero:after{background:linear-gradient(90deg,#0b1a25d9,#10202c55 55%,#0c192310)!important}
