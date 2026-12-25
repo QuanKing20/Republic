@@ -76,7 +76,7 @@
   function rowHtml(m, ch, sel, i) {
     const ro = roleOf(m, ch), st = seatsOf(m, ch), p = party(m);
     return `<li><button type="button" class="r80-row${sel === m.id ? " on" : ""}${ro ? " r80-lead-" + ro.k : ""}" data-r80-row="${m.id}" data-person="${m.id}" data-party="${p}" data-trust="${m.rv ? "rival" : personTrust(m)}" aria-pressed="${sel === m.id}" tabindex="${i === 0 ? 0 : -1}" onclick="S80open(${Number(m.id)})">` +
-      `${face(m, 40)}<span class="r80-who"><b>${safe(m.nm)}</b><small>${safe(m.job || "Public life")} · ${Number(m.yrs || 0)} yr${(m.yrs || 0) == 1 ? "" : "s"}</small></span>` +
+      `${face(m, 40)}<span class="r80-who"><b>${safe(m.nm)}</b><small>${safe(m.job || "Public life")} · ${Number(m.yrs || 0)} year${(m.yrs || 0) == 1 ? "" : "s"}</small></span>` +
       `<span class="r80-party" data-party="${p}"><i>${p}</i>${partyWord(p)}</span>` +
       `<span class="r80-role">${ro ? `<em class="r80-badge r80-b-${ro.k}">${safe(ro.t)}</em>` : `<span class="r80-dim">${st.length ? st.length + " committee" + (st.length === 1 ? "" : "s") : "No committee seat"}</span>`}</span>` +
       `<span class="r80-fac" title="${safe(st.join(", "))}"><i class="r80-dot" style="--h:${(Number(facKey(m).replace(/\D/g, "")) * 47 + 20) % 360}"></i>${safe(facName(m))}</span>` +
@@ -116,7 +116,7 @@
   }
   function glanceHtml(m, ch) {
     const ro = roleOf(m, ch), st = seatsOf(m, ch), mem = (m.mem || []).filter(real).slice(-1)[0];
-    return `<div class="r80-glance" data-r80-glance="${m.id}"><div class="r80-g-row"><span class="r80-g-k">Age</span><span>${ageOf(m)} · Born ${careerYear()-ageOf(m)}${m.rising&&ageOf(m)<35?" · Rising star":""}</span></div><div class="r80-g-row"><span class="r80-g-k">Standing</span><span>${ro ? `<em class="r80-badge r80-b-${ro.k}">${safe(ro.t)}</em>` : "Rank-and-file member"} · ${Number(m.yrs || 0)} yr${(m.yrs || 0) == 1 ? "" : "s"}</span></div>` +
+    return `<div class="r80-glance" data-r80-glance="${m.id}"><div class="r80-g-row"><span class="r80-g-k">Age</span><span>${ageOf(m)} · Born ${careerYear()-ageOf(m)}${m.rising&&ageOf(m)<35?" · Rising star":""}</span></div><div class="r80-g-row"><span class="r80-g-k">Standing</span><span>${ro ? `<em class="r80-badge r80-b-${ro.k}">${safe(ro.t)}</em>` : "Rank-and-file member"} · ${Number(m.yrs || 0)} year${(m.yrs || 0) == 1 ? "" : "s"}</span></div>` +
       `<div class="r80-g-row"><span class="r80-g-k">Wing</span><span>${safe(facName(m))}</span></div>` +
       `<div class="r80-g-row"><span class="r80-g-k">Committees</span><span>${st.length ? st.map(s => `<em class="r80-pill">${safe(s)}</em>`).join("") : '<span class="r80-dim">None</span>'}</span></div>` +
       `<div class="r80-g-row"><span class="r80-g-k">Toward you</span>${relCell(m)}</div>` +

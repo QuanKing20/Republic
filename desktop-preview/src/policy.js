@@ -145,7 +145,7 @@ function pol_pre(s){const X={cost:0,adm:0,rev:0,inv:0,hb:0,rc:null,cp:0,co:0,pe:
  s.px=X;return X}
 function pol_h(s,h0,h1,X){if(X.rc==null){return h1}const al=h0*(1+X.rc/400-(X.wg||0));if(h1>al){s.rcp=(s.rcp||0)+(h1-al);h1=al}else if(s.rcp)s.rcp*=1.01;return h1}
 // ---- mechanisms
-const AREAN={edu:"education",hlt:"healthcare",inf:"infrastructure",wel:"welfare",hou:"housing"};
+const AREAN={edu:"education",hlt:"health care",inf:"infrastructure",wel:"welfare",hou:"housing"};
 PROV.repeal={sup:"full",stat:()=>0,lean:()=>0,msg:p=>`Removes the law “${p.title}”: its active provisions are undone (repealing a rent cap releases suppressed rent pressure) and pending ones are canceled.`,desc:p=>`repeal “${p.title}”`,val:()=>null};
 PROV.rentcap={sup:"full",stat:()=>.3,lean:()=>.6,desc:p=>p.cap==0?"freeze rents":`cap rent increases at ${p.cap}% a year`,
  val:(p,x)=>p.cap<0||p.cap>15?"rent caps must be between 0% and 15% a year":x.rc?"only one rent cap per bill":(x.rc=1,null),
@@ -203,7 +203,7 @@ const AREAKW=[["edu",/scholarship|tuition|\bcollege|\bstudent|\beducat|\bschool/
 function areaOf(c){const k=Object.keys(CK).find(z=>CK[z].test(c));if(k)return k;const a=AREAKW.find(a=>a[1].test(c));return a?a[0]:/\b(pay|give|send)\b/.test(c)?"wel":null}
 function period(c){if(/\b(one[- ]time|once|lump[- ]sum)\b/.test(c))return{bad:"one-time payments are not modeled; give an annual amount or use a grant"};
  return{m:/\b(bi-?weekly|every two weeks)\b/.test(c)?26:/\b(monthly|(a|per|each|every) month)\b/.test(c)?12:/\b(weekly|(a|per|each|every) week)\b/.test(c)?52:/\b(daily|(a|per|each|every) day)\b/.test(c)?365:/\b(quarterly|(a|per|each|every) quarter)\b/.test(c)?4:1}}
-function progFrom(c,ctx,k){const pr=period(c);if(pr.bad)return{why:pr.bad};const{cur,el}=ctx,a=money(c),pc=pctOf(c),area=k||areaOf(c);if(!area)return{why:"say which area the program covers (education, healthcare, housing, welfare, infrastructure)"};
+function progFrom(c,ctx,k){const pr=period(c);if(pr.bad)return{why:pr.bad};const{cur,el}=ctx,a=money(c),pc=pctOf(c),area=k||areaOf(c);if(!area)return{why:"say which area the program covers (education, health care, housing, welfare, infrastructure)"};
  const words=/\b(million|billion|trillion|thousand)\b|\bbn\b|\bmm\b|\d\s*[mbk]\b/.test(c),pp0=pp(cur),hasEl=el.g||el.cap;
  if(a==null&&!(pc&&pc.rel))return{why:"no dollar amount or percentage given"};
  const P0={area,g:el.g,cap:el.cap};
@@ -231,12 +231,12 @@ const PARSERS=[
   if(!ref&&!tm.length){const o=all.find(l=>!!l.fed!=fd&&c.includes(nm(l)));if(o)return{why:fd?`“${o.title}” is a state law; Congress cannot repeal or amend it here`:`“${o.title}” is a federal law; only Congress and the President can change it`}}
   if(!hit.length){const TY=[[/rent (control|cap|stabiliz|regulation)|rent cap/,"rentcap"],[/housing (program|construction)|public housing/,"housing"],[/bracket|surcharge|millionaire/,"bracket"],[/\bcredit\b/,"credit"],[/\bexemption\b/,"exempt"],[/\bgrant\b/,"grant"],[/\b(benefit|assistance|program)\b/,"program"]];
    const t=TY.find(x=>x[0].test(c));if(t)hit=act.filter(l=>l.items.some(i=>i.p.t==t[1]&&(i.st=="active"||i.st=="pending")))}
-  if(!hit.length)return/\b(act|law|program|credit|exemption|grant|surcharge|bracket|ordinance|statute)\b/.test(c)?{why:"no enacted law matches that reference (laws can be repealed by title, e.g. “Repeal the Rent Cap Act”)"}:null;
+  if(!hit.length)return/\b(act|law|program|credit|exemption|grant|surcharge|bracket|ordinance|statute)\b/.test(c)?{why:"no enacted law matches that reference (laws can be repealed by title, e.g., “Repeal the Rent Cap Act”)"}:null;
   const L=hit[hit.length-1],W=hit.length>1&&!tm.length?[`Several laws matched; acting on the most recent: “${L.title}”.`]:[],R={t:"repeal",law:L.id,title:L.title,...(L.fed?{fid:L.fid}:{})},am=/\b(amend|modify|revise|replace)\b/.test(vb[0]);
   if(!am)return{P:[R],W};const ti=ref?ref.index+ref[0].length:tm.includes(L)?c.indexOf(nm(L))+nm(L).length:0,mm=c.slice(ti).match(/\b(?:so that|to)\b/),rest=mm?c.slice(ti+mm.index+mm[0].length).trim():"";if(!rest)return{why:"say what the amended law should do (“Amend the X Act to …”)"};
   const r=seg1(rest,ctx.dir,cur);if(r.bad)return{why:r.bad.why};return{P:[R,...r.P.map(p=>({...p,am:L.id}))],W:W.concat(r.W)}},
  function rent(c,ctx){if(!/\brents?\b|\brental\b/.test(c)||!/\b(cap|control|freeze|stabiliz\w*|limit|ban|prohibit|restrict|ceiling|increases?|growth|hikes?)\b/.test(c)||/\b(assistance|subsid\w*|voucher|aid)\b/.test(c))return null;
-  if(/\bfreeze\b/.test(c))return{P:[{t:"rentcap",cap:0}],W:[]};const pc=pctOf(c);if(!pc)return{why:"give the rent cap as a percentage, e.g. “cap rent increases at 3%”"};return{P:[{t:"rentcap",cap:pc.v}],W:[]}},
+  if(/\bfreeze\b/.test(c))return{P:[{t:"rentcap",cap:0}],W:[]};const pc=pctOf(c);if(!pc)return{why:"give the rent cap as a percentage, e.g., “cap rent increases at 3%”"};return{P:[{t:"rentcap",cap:pc.v}],W:[]}},
  function housing(c){if(!/\b(build|construct\w*|create|produce|develop|add)\b/.test(c)||!/\b(homes?|housing units?|units|apartments|houses|dwellings?)\b/.test(c))return null;
   let cost=250000,m=c.match(/\$\s*(\d+(?:\.\d+)?)\s*(k|thousand|million)?\s*(?:each|per (?:unit|home|house))/);if(m){cost=+m[1]*(m[2]=="million"?1e6:m[2]?1e3:1);c=c.replace(m[0]," ")}
   m=c.match(/(\d+(?:\.\d+)?)\s*(thousand|k|million)?\s+(?:[a-z-]+\s+){0,3}?(?:homes?|units|apartments|houses|dwellings)/);if(!m)return{why:"say how many homes to build"};if(!(+m[1]>0))return{why:"must build at least one home"};
@@ -252,7 +252,7 @@ const PARSERS=[
   const pr=period(c);if(pr.bad)return{why:pr.bad};const a=money(c);if(a==null)return{why:"no credit amount given"};return{P:[{t:"credit",k:k||"inc",amt:a*pr.m,g:el.g,cap:el.cap}],W:el.W}},
  function bracket(c,ctx){if(!/\btax(es)?\b/.test(c))return null;const{el,cur}=ctx,mil=/\bmillionaires?\b/.test(c),bt=c.match(/\bbetween\s+\$(\d+(?:\.\d+)?)\s*(k|thousand|million|m)?\s+thru\s+\$(\d+(?:\.\d+)?)\s*(k|thousand|million|m)?/),ab=bt?null:c.match(/\b(?:over|above|exceeding|more than|at least)\s+\$\s*(\d+(?:\.\d+)?)\s*(k|thousand|million|m)?/),bl=bt?null:c.match(/\b(?:under|below|less than|up to)\s+\$\s*(\d+(?:\.\d+)?)\s*(k|thousand|million|m)?/);
   if(!(mil||ab||bl||bt||el.cap||el.g||/\b(brackets?|wealthy|top 1)/.test(c)))return null;
-  if(el.bad)return{why:el.bad};if(/\b(wealthy|top 1|brackets?)\b/.test(c)&&!(mil||ab||bl||bt))return{why:"name an income threshold, e.g. “on incomes over $200,000”"};
+  if(el.bad)return{why:el.bad};if(/\b(wealthy|top 1|brackets?)\b/.test(c)&&!(mil||ab||bl||bt))return{why:"name an income threshold, e.g., “on incomes over $200,000”"};
   if(!ctx.hv)return{why:"say whether to raise or cut the rate"};
   if(!TAXN.inc.test(c)||/\b(sales|corporate|property|business)\b/.test(c))return{why:"income thresholds are only supported for the income tax"};
   if(el.g)return{why:"group-specific tax rates are not modeled; use an exemption or credit for that group"};

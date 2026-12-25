@@ -1,6 +1,6 @@
 # Republic style guide
 
-All player-facing text follows this guide. American English throughout (color, labor, defense, program, judgment).
+All player-facing text follows this guide. American English throughout (color, labor, defense, program, judgment); write "health care" as two words.
 
 ## Voice
 - Official documents (roll calls, journals, bill text, court orders, press releases) use the formal voice of the real document. News is plain, past tense, active voice, no hype. Interface labels are short and neutral. Character speech is speech and may be casual, but never copies official labels ("I'd vote yes" is fine; a roll call says Yea).
@@ -20,12 +20,13 @@ All player-facing text follows this guide. American English throughout (color, l
 
 ## Numbers, dates and units
 - Dates: "Q3 2026" for quarters, "March 4, 2027" for days; never "3/4/27".
-- Money: "$1.2 million", "$3.4 billion", "$850,000"; per-capita "$4,200 per resident"; percentages "4.1%"; percentage points "1.3 points". Use an en dash for ranges and score pairs ("52–47"), a true minus sign for negatives in charts.
+- Money: "$1.2 million", "$3.4 billion", "$850,000"; per-capita "$4,200 per resident"; percentages "4.1%"; percentage points "1.3 points" (or "1 point"). Write "points" in text and labels, never "pts" or "pp".
+- Signed figures: round first, never show a signed zero ("+0.0" or "−0.0"), and use a true minus sign (−, U+2212) for negative numbers in text, labels, tables and charts, not a hyphen-minus. Use an en dash for ranges and score pairs ("52–47").
 - Energy: MW, GW, TWh, "¢/kWh"; electricity prices in cents per kilowatt-hour.
-- Abbreviate only when standard: GDP, CPI, EPA, FERC, NRC, EIA. Spell out on first use in help text.
+- Abbreviate only when standard: GDP, CPI, EPA, FERC, NRC, EIA. Spell out on first use in help text. Write years in full in prose ("1 year", "5 years", "a year"), not "yr", "yrs" or "/yr".
 
 ## Punctuation
-- Serial comma. Single space after a period. Straight apostrophes in code, typographic only where the font handles it. No trailing periods on button labels or table cells; full sentences end with a period.
+- Serial comma. Single space after a period. Use a comma after "e.g." and "i.e." ("e.g., cut, cap, repeal"). Straight apostrophes in code, typographic only where the font handles it. No trailing periods on button labels or table cells; full sentences end with a period.
 
 ## Interface text
 - Buttons start with a verb ("Cast vote", "Sign bill"). Confirmations state the consequence. Errors say what failed and what to do. Empty states say what will appear and how to start it.

@@ -18,7 +18,7 @@ function appMain(){return typeof document!="undefined"&&document.querySelector?d
 function skipToMain(){const m=document.getElementById("main-content");if(m){const a=appMain();if(a)a.scrollTop=0;m.focus();m.scrollIntoView({block:"start"})}return false}
 // CH103: read-only, opt-in comparison; no simulation or save writes.
 const ch103On=()=>typeof location!=="undefined"&&new URLSearchParams(location.search).get("ch103")==="1";
-const ch103Signed=(v,n=1)=>Number.isFinite(v)?(v>0?"+":"")+v.toFixed(n):"—";
+const ch103Signed=(v,n=1)=>Number.isFinite(v)?sfmt(v,n):"—";
 function ch103Value(k,v){
  if(!Number.isFinite(v))return "Not recorded";
  if(k==="lean"){const n=Math.round(v);return n===0?"Even":(n>0?"D+":"R+")+Math.abs(n)}
@@ -41,7 +41,7 @@ function ch103Picker(sid){
 }
 function ch103Dossier(sid){
  const s=G.S[sid],h=G.S[G.home],own=sid===G.home;
- const def=[["u","Unemployment"," pp",1],["w","Average pay","k",1],["pov","Poverty"," pp",1],["h","Housing ratio","×",2],["pop","Population","M",2],["lean","Partisan lean"," pts",0]];
+ const def=[["u","Unemployment"," points",1],["w","Average pay","k",1],["pov","Poverty"," points",1],["h","Housing ratio","×",2],["pop","Population","M",2],["lean","Partisan lean"," points",0]];
  const delta=(k,a,b,suf,n)=>{if(!Number.isFinite(a)||!Number.isFinite(b))return "—";let v=+(a-b).toFixed(n);return k==="w"?(v>0?"+":v<0?"−":"")+"$"+Math.abs(v).toFixed(n)+suf:ch103Signed(v,n)+suf};
  const table=`<table class="c103-comparison"><thead><tr><th scope="col">Measure</th><th scope="col">${esc(sn(sid))}</th>${own?"":`<th scope="col">${esc(sn(G.home))}</th><th scope="col">Difference</th>`}</tr></thead><tbody>${def.map(([k,l,suf,n])=>`<tr><th scope="row">${l}</th><td>${esc(ch103Value(k,s[k]))}</td>${own?"":`<td>${esc(ch103Value(k,h[k]))}</td><td>${esc(delta(k,s[k],h[k],suf,n))}</td>`}</tr>`).join("")}</tbody></table>`;
  return `<div class="c103-dossier"><div class="c103-record-head"><h3>${esc(sn(sid))}</h3><span>${own?"Your state":"Compared with "+esc(sn(G.home))}</span></div>${table}${own?"":'<p class="c103-note">Difference = selected state minus home (rounded). Positive partisan points indicate a more Democratic lean; negative points indicate a more Republican lean.</p>'}<div class="c103-notes"><h4>Recorded conditions</h4><p>${esc(s.why.u||"No data yet.")}</p><p>${esc(s.why.b||"")}</p></div></div>`;
@@ -82,7 +82,7 @@ function policyOutcomeH(s,compact=false){
  html+='<div class="policy-checkpoints">'+keys.map(k=>'<span class="'+(reviews[k]?"complete":"")+'">'+(reviews[k]?"✓ ":"")+k+'Q '+(reviews[k]?"reviewed":age>=k?"not recorded":"pending")+'</span>').join("")+'</div>';
  if(e){html+='<p><b>Latest review: '+latest+' quarters after enactment.</b> '+["Inconclusive","Limited evidence","Moderate evidence","Stronger evidence"][Math.max(0,Math.min(3,e.ev?.n||0))]+'.</p>';
  if(!compact){const bdK={Unemployment:"u",Poverty:"p","Housing cost / income":"h"},quiet=(name,v)=>{const b=e.bd&&e.bd[bdK[name]];return Number.isFinite(b)&&Math.abs(v)<.5*b};
- html+='<div class="policy-measures">'+changes.map(([name,v])=>quiet(name,v)?'<div><small>'+esc(name)+'</small><b title="Smaller than the usual swing between states, so it cannot be told apart from chance.">within normal swing</b></div>':'<div><small>'+esc(name)+'</small><b>'+sg(v)+(name==="Housing cost / income"?"×":" pts")+'</b></div>').join("")+'</div><p class="m">Adjusted comparisons, not proof of a law’s causal effect.</p>';if(e.ev?.why?.length)html+='<details><summary>What limits the evidence?</summary><ul>'+e.ev.why.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul></details>'}}
+ html+='<div class="policy-measures">'+changes.map(([name,v])=>quiet(name,v)?'<div><small>'+esc(name)+'</small><b title="Smaller than the usual swing between states, so it cannot be told apart from chance.">within normal swing</b></div>':'<div><small>'+esc(name)+'</small><b>'+sg(v)+(name==="Housing cost / income"?"×":" points")+'</b></div>').join("")+'</div><p class="m">Adjusted comparisons, not proof of a law’s causal effect.</p>';if(e.ev?.why?.length)html+='<details><summary>What limits the evidence?</summary><ul>'+e.ev.why.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul></details>'}}
  else html+='<p class="m">No outcome review has been recorded yet. '+(next?"Next scheduled review: "+esc(qlab(s.q+next))+".":"")+'</p>';
  if(!compact)html+='<p class="m">'+(Number.isFinite(s.w)?"Recorded voter reaction: "+sg(s.w)+". ":"")+(s.rx?.length?esc(s.rx.join("; "))+".":"")+'</p>';
  return html+'</section>';
@@ -170,7 +170,7 @@ const PIC={tax:"coin",bracket:"coin",credit:"coin",exempt:"coin",program:"coin",
 // "Why you won": the model terms behind an election result, drawn as a small diverging bar chart beside the front-page story.
 function pressWhyH(x){const R=typeof G!=="undefined"&&G&&G.rwl&&x.rk&&G.rwl[x.rk];if(!R||!R.terms||!R.terms.length||!String(x.q||"").includes(String(R.yr)))return"";
  const T=R.who?`Why ${R.who} won`:R.won?"Why you won":"Why you lost",
- mx=Math.max(1,...R.terms.map(t=>Math.abs(t[1]))),lev=typeof CAMP_TERMS!=="undefined"?CAMP_TERMS:[],grp=(name,list)=>list.length?`<div role="group" aria-label="${name}"><h5>${name}</h5>`+list.map(t=>`<div class="pw-row" role="listitem"><span>${esc(t[0])}</span><div class="pw-bar" aria-hidden="true"><i class="${t[1]>=0?"up":"dn"}" style="width:${Math.round(Math.abs(t[1])/mx*50)}%"></i></div><b class="${t[1]>=0?"up":"dn"}">${t[1]>0?"+":"−"}${Math.abs(t[1]).toFixed(1)}</b></div>`).join("")+"</div>":"";
+ mx=Math.max(1,...R.terms.map(t=>Math.abs(t[1]))),lev=typeof CAMP_TERMS!=="undefined"?CAMP_TERMS:[],grp=(name,list)=>list.length?`<div role="group" aria-label="${name}"><h5>${name}</h5>`+list.map(t=>`<div class="pw-row" role="listitem"><span>${esc(t[0])}</span><div class="pw-bar" aria-hidden="true"><i class="${t[1]>=0?"up":"dn"}" style="width:${Math.round(Math.abs(t[1])/mx*50)}%"></i></div><b class="${t[1]>=0?"up":"dn"}">${sfmt(t[1])}</b></div>`).join("")+"</div>":"";
  return `<aside class="press-why" aria-label="${esc(T)}"><h4>${esc(T)}</h4><div role="list">${grp(R.who?"Campaign":"Your campaign",R.terms.filter(t=>lev.includes(t[0])))}${grp(R.who?"Conditions":"Circumstances",R.terms.filter(t=>!lev.includes(t[0])))}</div><small>${R.who?"Points added to or taken from the winner’s vote, as the model counted them.":"Points added to or taken from your vote, as the model counted them. Circumstances were outside your control."}</small></aside>`}
 function vN(){if(PWV)return pollWatchH();const o=OUT[NWS]?NWS:"led",O=OUT[o],pr=pressOf(o);if(!pr.lead)return`${pwHead()}<div class="c"><p class="m">No news yet.</p></div>`;const f=x=>framed(x,o),L=f(pr.lead),act=actorOf(pr.lead),buz=(G.buzz||[]).slice(0,6);
  return`${pwHead()}

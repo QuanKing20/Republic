@@ -3,7 +3,7 @@
 // game's own mood and tide terms supply the national environment. Source: Wikipedia, "2024 United States presidential election", results by state (state margins from the vote shares; national 48.3% Harris, 49.8% Trump). docs/research/state-lean-2024.md
 const RAW="AL:5.1:-29,AK:.7:-11.6,AZ:7.3:-4,AR:3:-29.1,CA:39:21.6,CO:5.8:12.5,CT:3.6:16,DE:1:16.2,FL:22:-11.6,GA:11:-0.7,HI:1.4:24.6,ID:1.9:-35,IL:12.6:12.4,IN:6.8:-17.5,IA:3.2:-11.7,KS:2.9:-14.6,KY:4.5:-29,LA:4.6:-20.5,ME:1.4:8.4,MD:6.2:30,MA:7:26.7,MI:10:0.1,MN:5.7:5.7,MS:2.9:-21.4,MO:6.2:-16.9,MT:1.1:-18.4,NE:2:-19,NV:3.1:-1.6,NH:1.4:4.3,NJ:9.3:7.4,NM:2.1:7.5,NY:19.6:14.1,NC:10.5:-1.7,ND:.8:-35,OH:11.8:-9.7,OK:4:-32.8,OR:4.2:15.8,PA:13:-0.2,RI:1.1:15.3,SC:5.2:-16.4,SD:.9:-27.7,TN:7:-28.2,TX:29.5:-12.2,UT:3.3:-20.1,VT:.65:33,VA:8.6:7.3,WA:7.7:19.7,WV:1.8:-40.4,WI:5.9:0.6,WY:.58:-44.3";
 const GRID=["AK . . . . . . . . . ME",". . . . . . . . . VT NH","WA ID MT ND MN IL WI MI NY RI MA","OR NV WY SD IA IN OH PA NJ CT .","CA UT CO NE MO KY WV VA MD DE .",". AZ NM KS AR TN NC SC . . .",". . . OK LA MS AL GA . . .","HI . . TX . . . . FL . ."].map(r=>r.split(" "));
-const CATS={edu:"education",hlt:"healthcare",inf:"infrastructure",wel:"welfare",hou:"housing"},SH={edu:.3,hlt:.28,inf:.14,wel:.14,hou:.02},TX={corp:"corporate",inc:"income",sal:"sales",prop:"property"},RF={inc:.55,sal:.38,corp:.12,prop:1.2};
+const CATS={edu:"education",hlt:"health care",inf:"infrastructure",wel:"welfare",hou:"housing"},SH={edu:.3,hlt:.28,inf:.14,wel:.14,hou:.02},TX={corp:"corporate",inc:"income",sal:"sales",prop:"property"},RF={inc:.55,sal:.38,corp:.12,prop:1.2};
 const CK={edu:/\b(educat\w*|schools?|universit\w*|college\w*)/,hlt:/\b(health\w*|medicaid|medicare|hospitals?|clinics?)/,inf:/\b(roads?|infrastructure|transit|bridges?|broadband|highways?)\b/,wel:/\b(welfare|cash assist\w*|benefits?|food assist\w*|food stamps|income support)\b/,hou:/\b(housing|rent|rental)\b/};
 const FN="Alex Jordan Casey Morgan Riley Taylor Dana Chris Sam Pat Lee Robin Jamie Avery Quinn Devon Marcus Elena Tomas Priya Grace Omar Hannah Luis Nora Jerome Carmen Walter Ingrid Felix Maya Dwight Rosa Harold Tamika Gus Leah Victor Imani Ray Celeste Boris Ada Calvin Noor Silas Wendy Andre Lila Mateo Joan Kofi Beth Raul Yasmin Cliff Opal Hugo Thea Stan Marisol Dev Frances".split(" "),LN="Walker Nguyen Garcia Hughes Patel Brooks Okafor Schmidt Rossi Kim Larsen Murphy Reyes Shaw Dunn Voss Cole Hart Banks Moreno Alvarez Bennett Castillo Delgado Ellison Foster Gallagher Hayes Ibarra Jensen Kowalski Lindqvist Mahoney Novak Ortega Pruitt Quigley Ramirez Sutter Tran Underhill Vasquez Whitfield Yoder Zimmer Abbott Barlow Carver Dietrich Espinoza Fitzgerald Gomez Holloway Iverson Jablonski Keane Lombardi Mbeki Nakamura Osei Petrov Ruiz Sandoval Thatcher Ulrich Vance Wozniak Xiong Yamada Zielinski".split(" ");
 // Real state legislature sizes [lower house, upper house]; Nebraska is unicameral (49).
@@ -14,7 +14,7 @@ const GROUPS=[["tea","Teachers’ Union"],["lab","Labor Federation"],["cha","Cha
 const FACS={prg:["Progressive Caucus","D"],mnd:["Mainstream Democrats","D"],bld:["Blue Dog Coalition","D"],frd:["Freedom Caucus","R"],mnr:["Mainstream Republicans","R"],mod:["Moderate Republicans","R"]};
 function careerBackground(b,age){
  if(age>=23)return b;
- const job=({teacher:"school tutor",organizer:"student organizer",owner:"small-business founder",broker:"housing intern",nurse:"healthcare aide",cpa:"bookkeeping assistant",advocate:"tenant activist"})[b.id]||b.job;
+ const job=({teacher:"school tutor",organizer:"student organizer",owner:"small-business founder",broker:"housing intern",nurse:"health care aide",cpa:"bookkeeping assistant",advocate:"tenant activist"})[b.id]||b.job;
  return {...b,n:job[0].toUpperCase()+job.slice(1),job};
 }
 const BGS=[
@@ -22,7 +22,7 @@ const BGS=[
  {id:"organizer",n:"Labor organizer",job:"labor organizer",d:"Unions back you, and you speak with authority on wages and welfare.",g:{lab:22,ten:8},x:"wel"},
  {id:"owner",n:"Small-business owner",job:"small-business owner",d:"The Chamber of Commerce is friendly, and you know what keeps a payroll running.",g:{cha:20,tpa:6},x:"inf"},
  {id:"broker",n:"Real-estate developer",job:"real-estate developer",d:"Builders and realtors are in your corner; housing is your field.",g:{rea:22,cha:6},x:"hou"},
- {id:"nurse",n:"Nurse and hospital manager",job:"nurse and hospital manager",d:"Hospitals and seniors’ groups respect you; healthcare is your field.",g:{hos:22,sen:6},x:"hlt"},
+ {id:"nurse",n:"Nurse and hospital manager",job:"nurse and hospital manager",d:"Hospitals and seniors’ groups respect you; health care is your field.",g:{hos:22,sen:6},x:"hlt"},
  {id:"cpa",n:"Accountant and auditor",job:"accountant",d:"The Taxpayers Association vouches for you, and numbers are your authority.",g:{tpa:22,cha:6},x:"inf"},
  {id:"advocate",n:"Tenant advocate",job:"tenant advocate",d:"Renters’ groups and seniors know your name; you know housing and welfare.",g:{ten:22,sen:6},x:"hou"}
 ];

@@ -76,8 +76,8 @@ function gstance(g,P,x){let v=0,r="";const add=(a,t)=>{v+=a;if(Math.abs(a)>=Math
   if(g=="cha"){if(t=="tax"&&p.k=="corp")add(p.d>0?-1:.9,p.d>0?"a higher corporate tax":"a lower corporate tax");if(t=="mw")add(p.d>0?-.8:.6,p.d>0?"a higher minimum wage":"a lower minimum wage");if(t=="reg")add(p.d>0?-.7:.7,p.d>0?"more regulation":"less regulation");if(t=="rentcap")add(-.3,"rent regulation")}
   if(g=="rea"){if(t=="rentcap")add(-1,"rent regulation");if(t=="housing")add(.8,"more homebuilding");if(t=="reg")add(p.d>0?-.7:.8,p.d>0?"more building regulation":"less building regulation");if(t=="tax"&&p.k=="prop")add(p.d>0?-.8:.7,p.d>0?"a higher property tax":"a lower property tax")}
   if(g=="tpa"){if((t=="tax"||t=="bracket")&&p.d>0)add(-1,"a tax increase");if((t=="tax"||t=="bracket")&&p.d<0)add(.8,"a tax cut");if(t=="sp"&&p.d<0)add(.3,"spending cuts")}
-  if(g=="hos"&&k=="hlt")add(p.d<0?-1:.9,p.d<0?"healthcare cuts":"more healthcare funding");
-  if(g=="sen"){if(t=="program"&&p.g&&/seniors/.test(p.g))add(.8,"benefits for seniors");if(k=="hlt")add(p.d<0?-.6:.4,"healthcare");if(t=="tax"&&p.k=="prop")add(p.d>0?-.5:.6,"property taxes")}
+  if(g=="hos"&&k=="hlt")add(p.d<0?-1:.9,p.d<0?"health care cuts":"more health care funding");
+  if(g=="sen"){if(t=="program"&&p.g&&/seniors/.test(p.g))add(.8,"benefits for seniors");if(k=="hlt")add(p.d<0?-.6:.4,"health care");if(t=="tax"&&p.k=="prop")add(p.d>0?-.5:.6,"property taxes")}
   if(g=="ten"){if(t=="rentcap")add(1,"a rent cap");if(t=="housing")add(.6,"more housing");if(t=="repeal")add(-.4,"repealing a law")}}
  if(["tpa","cha"].includes(g)&&x.def>.012)add(-.5*Math.min(1.5,x.def/.03),"a deficit");
  return[cl(v,-1,1),r]}

@@ -162,7 +162,7 @@ function elPrimaryBlock(C) {
 function elPollH(v, C, d = elPollData(C)) {
   if (!d) return "";
   const me = G.me, pr = C.ph === "prim", pe = C.ind === me;
-  const mv = (C.mv || []).map(m => `${esc(m[0])} ${m[1] > 0 ? "+" : ""}${f1(m[1])}`).join(" · ");
+  const mv = (C.mv || []).map(m => `${esc(m[0])} ${sfmt(m[1])}`).join(" · ");
   let big, unit, sub, meter, label;
   if (d.pres) { big = d.gp.ev; unit = "EV"; label = C.ind ? "Three-way model: your electoral votes" : pr ? "If nominated: projected electoral votes for your party" : "Projected: your party’s electoral votes"; sub = `${d.gp.tossups} in toss-up states · ${d.gp.majority} to win · ${f1(d.gp.nat)}% of decided voters nationwide`; meter = cl(d.gp.ev / d.gp.total * 100, 0, 100); }
   else { big = f1(d.sh) + "%"; unit = ""; label = C.ind ? "Three-way decided-voter model estimate" : pr ? "If you win the nomination: polling against the likely opponent" : "Polling estimate"; sub = C.ind ? "Three-way model · not a published poll" : `±${f1(d.moe)} points · two-party vote`; meter = cl(d.sh, 0, 100); }
@@ -212,8 +212,8 @@ function elMsgH(C) {
   let o; try { o = msgOpts(C); } catch (x) { return ""; }
   if (!o.length) return "";
   const lab = x => (x.sal >= .8 ? "high" : x.sal >= .5 ? "moderate" : "low") + " salience";
-  const tip = x => `${ISSN[x.k]}: ${lab(x)} in this race. ${x.own > .1 ? "Your party owns the issue." : x.own < -.1 ? "The other party owns the issue." : "Neither party owns the issue."} Your record: ${x.n ? x.n + " law" + (x.n > 1 ? "s" : "") : x.e ? "effort only" : "nothing yet"}. Opponent's record: ${x.rec > .2 ? "established" : "none"}. Worth ${x.pts >= 0 ? "+" : ""}${f1(x.pts)} points of vote share${C.msg && !x.on ? "; switching costs 0.4 points of credibility, net " + (x.gain >= 0 ? "+" : "") + f1(x.gain) : ""}.`;
-  return `<div class="el-note el-msg" role="group" aria-label="Campaign message" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><b>Run on</b>${o.map(x => `<button type="button" class="s${x.on ? " on" : ""}" aria-pressed="${x.on}" data-t="${esc(tip(x))}" onclick="setMessage('${x.k}')">${esc(x.l)} · ${x.pts >= 0 ? "+" : ""}${f1(x.pts)}</button>`).join("")}${C.msg ? "" : "<small>Choose the issue you want voters to hear about. It is worth more where your party owns it and you have a record.</small>"}</div>`;
+  const tip = x => `${ISSN[x.k]}: ${lab(x)} in this race. ${x.own > .1 ? "Your party owns the issue." : x.own < -.1 ? "The other party owns the issue." : "Neither party owns the issue."} Your record: ${x.n ? x.n + " law" + (x.n > 1 ? "s" : "") : x.e ? "effort only" : "nothing yet"}. Opponent's record: ${x.rec > .2 ? "established" : "none"}. Worth ${sfmt(x.pts)} points of vote share${C.msg && !x.on ? "; switching costs 0.4 points of credibility, net " + sfmt(x.gain) : ""}.`;
+  return `<div class="el-note el-msg" role="group" aria-label="Campaign message" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><b>Run on</b>${o.map(x => `<button type="button" class="s${x.on ? " on" : ""}" aria-pressed="${x.on}" data-t="${esc(tip(x))}" onclick="setMessage('${x.k}')">${esc(x.l)} · ${sfmt(x.pts)}</button>`).join("")}${C.msg ? "" : "<small>Choose the issue you want voters to hear about. It is worth more where your party owns it and you have a record.</small>"}</div>`;
 }
 function elActionsH(v, C) {
   const tr = theme(), blocks = elActionBlocks(C);
