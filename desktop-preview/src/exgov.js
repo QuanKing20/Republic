@@ -110,13 +110,14 @@ function xgTog(key, el) {
 }
 // First in line: the vice president for a President, the lieutenant governor (or the officer who stands in for one) for a governor.
 // Read-only: names come from what the game stores (G.vp, G.lt) and the rule from the office, never from rendering-time people.
+const chief_p = l => (typeof chief == "function" && chief(l) ? chief(l).p : "");
 function xgSuccH(l) {
   const f = l == "F", v = f ? (typeof vpOf == "function" && vpOf()) : (typeof ltOf == "function" && ltOf());
   if (!f && typeof ltTitle != "function") return "";
   const T = f ? "Vice President" : ltTitle(), chief = f ? "President" : "Governor";
   if (!v) return `<section class="xg-sec xg-succ" aria-labelledby="xga-s"><div class="xg-sh"><h3 id="xga-s">First in line</h3></div><p class="xg-none">${f ? "The vice presidency is empty at present." : `The office of ${xgE(T)} is empty at present. The game fills it about a year after it falls empty.`}</p></section>`;
   const rule = f ? "If the presidency falls vacant, the Vice President takes the oath and serves out the term."
-    : `If the governorship falls vacant, ${T == "Lieutenant Governor" ? "the Lieutenant Governor" : "the " + xgE(T)} takes the oath and serves out the term. The game then leaves that office empty for about a year before someone new takes it.`;
+    : `If the governorship falls vacant, ${T == "Lieutenant Governor" ? "the Lieutenant Governor" : "the " + xgE(T)} takes the oath and serves out the term${T == "Lieutenant Governor" && typeof ltSep == "function" && ltSep() ? (v.p !== chief_p(l) ? ", although the two belong to different parties: this state elects them separately" : ". This state elects the two separately, so they can belong to different parties") : ""}. The game then leaves that office empty for about a year before someone new takes it.`;
   return `<section class="xg-sec xg-succ" aria-labelledby="xga-s"><div class="xg-sh"><h3 id="xga-s">First in line</h3></div><div class="xg-succ-b">${xgPf(v, 56)}<div><b>${xgE(v.nm)}</b> ${PB(v.p)}<br><small class="m">${xgE(T)}${f ? "" : " of " + xgE(sn(G.home))}</small><p>${rule}</p></div></div></section>`;
 }
 function xgNomH(n, l, bare) {

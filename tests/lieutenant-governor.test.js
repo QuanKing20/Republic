@@ -34,3 +34,25 @@ test("making a lieutenant governor leaves the story stream and id counter alone"
   const g = mk("OH", 24); g.run("G.lt=null;G.ltn=null;G.lr=null"); const pid = g.run("G.sx.pid"), sr = g.run("G.sx.r"), r = g.run("R"), pidg = g.run("G.pid");
   g.run("ltEnsure()"); assert.ok(g.run("!!ltOf()")); assert.equal(g.run("G.sx.pid"), pid); assert.equal(g.run("G.sx.r"), sr); assert.equal(g.run("R"), r); assert.equal(g.run("G.pid"), pidg); assert.ok(g.run("G.lt") >= 80000);
 });
+test("separately elected states can have a lieutenant governor of the other party; joint-ticket states never do", () => {
+  const sep = (st, seed) => { const g = mk(st, seed); g.run("G.lt=null;ltEnsure()"); return g.run("ltOf().p") !== g.run("G.gov.p"); };
+  let mixed = 0, same = 0; for (let s = 1; s <= 24; s++) (sep("TX", s) ? mixed++ : same++);
+  assert.ok(mixed >= 2 && same >= 8, `Texas: ${mixed} other-party, ${same} same-party in 24 seeds`);
+  for (let s = 1; s <= 24; s++) assert.equal(sep("OH", s), false, "Ohio runs the two on one ticket");
+  const g = mk("TX", 3); g.run("G.lt=null;ltEnsure()"); const a = g.run("ltOf().p"); g.run("G.lt=null;ltEnsure()"); assert.equal(g.run("ltOf().p"), a, "the draw is deterministic");
+});
+test("in a separately elected state the lieutenant governor succeeds whatever the party; elsewhere a same-party successor is used", () => {
+  let tried = 0;
+  for (let s = 1; s <= 40 && tried < 2; s++) {
+    const g = mk("TX", s); g.run("G.lt=null;ltEnsure()"); if (g.run("ltOf().p") === g.run("G.gov.p")) continue; tried++;
+    const lt = g.run("G.lt"), gp = g.run("G.gov.p"); g.run("govDies(G.gov)");
+    assert.equal(g.run("G.gov.id"), lt, "the lieutenant governor takes the oath"); assert.notEqual(g.run("G.gov.p"), gp, "the governor's party changes hands");
+    assert.ok(g.run("G.news.some(n=>/elected separately and of the other party/.test(JSON.stringify(n)))"));
+  }
+  assert.equal(tried, 2, "found two mixed-party Texas seeds");
+});
+test("the list of separately elected states has seventeen entries and the Executive tab says so", () => {
+  assert.equal(mk("TX", 3).run("SEPLG.size"), 17);
+  const g = mk("TX", 3); g.run("G.lt=null;ltEnsure()"); assert.match(g.run("xgSuccH('S')"), /elects the two separately|elects them separately/);
+  assert.doesNotMatch(mk("OH", 3).run("ltEnsure(),xgSuccH('S')"), /separately/);
+});
