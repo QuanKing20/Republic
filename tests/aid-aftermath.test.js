@@ -9,7 +9,7 @@ const request = (g, oid) => { g.run("G.S.MA.sh=4;exDisaster('MA','Flood',4)"); c
 const next = g => { for (let i = 0; i < 4 && !g.run("openI().find(i=>i.sub=='fra')"); i++) g.run("tick(1)"); return g.run("openI().find(i=>i.sub=='fra')"); };
 test("a refused request comes back with a choice: send late aid or stand firm", () => {
   const g = mk(24); request(g, "deny"); assert.equal(g.run("openI().find(i=>i.sub=='fra')"), undefined, "not on the day");
-  const it = next(g); assert.ok(it, "it returns within four quarters"); assert.deepEqual(it.opts.map(o => o.id), ["late", "firm"]);
+  const it = next(g); assert.ok(it, "it returns within four quarters"); assert.deepEqual(it.opts.map(o => o.id), ["late", "firm"]); assert.match(it.t, /^Follow-up to your refusal/); assert.equal(it.fu, 1);
   const sh = g.run("G.S.MA.sh"), y = g.run("G.ex.aid.y"); g.run(`inboxAct(${it.id},'late')`);
   assert.ok(g.run("G.S.MA.sh") < sh, "late aid reduces the damage"); assert.equal(g.run("G.ex.aid.y"), y + 1, "and uses the emergency fund");
 });
