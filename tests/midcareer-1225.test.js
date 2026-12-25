@@ -240,3 +240,56 @@ test("two results with the same headline keep separate charts, and a split presi
   const t = run(`(()=>{const C={k:"pres",nom:{D:{nm:"Dee Lee",p:"D"},R:{nm:"Ray Poe",p:"R"}},ind:null};const r={ev:{D:210,R:328},V:{D:.485,R:.479},st:{},P:[]};contestPopularShares=()=>({D:.485,R:.479});return raceStory(C,r,true,false)})()`);
   assert.match(t, /Ray Poe \(R\) won the presidential race with 328 electoral votes, despite finishing second in the popular vote: 47\.9% to 48\.5% for Dee Lee/);
 });
+
+test("economy, executive and courts centerpieces draw real state and sit after the hero", () => {
+  const run = career("OH", 5, 10);
+  run(`G.off=1`);
+  const before = run("JSON.stringify([G.n.q,G.n.hist.length,G.ct.cs.length,Object.keys(G.pool).length])");
+  const eco = run("cpEconH()"), exe = run("cpExecH()"), crt = run("cpCourtsH()");
+  assert.equal(run("JSON.stringify([G.n.q,G.n.hist.length,G.ct.cs.length,Object.keys(G.pool).length])"), before, "rendering changes nothing");
+  assert.equal((eco.match(/class="cp-tile /g) || []).length, 4);
+  assert.match(eco, /Real growth[\s\S]*Inflation[\s\S]*Unemployment[\s\S]*policy rate/);
+  assert.match(eco, /<polyline points="[\d., ]+"/);
+  const n = run("ags(exLv()||'S').length");
+  assert.equal((exe.match(/class="cp-ag"/g) || []).length, n, "one cell per department");
+  assert.match(exe, /aria-label="Performance \d+ of 100"/);
+  assert.match(crt, /class="cp-bench" role="img" aria-label="\d+ liberal, \d+ moderate, \d+ conservative, \d+ vacant"/);
+  assert.equal((crt.match(/<li class="(on)?"><b>\d+<\/b>/g) || []).length, 4, "four docket stages");
+  assert.match(run(`cpInsert("Economy",'<section><header>H</header></section><p>x</p>')`), /<\/header><section class="cp cp-econ"/);
+  assert.match(run(`cpInsert("Executive",'<div class="xhero"></div><div class="xg-wrap"></div>')`), /xhero"><\/div><section class="cp cp-exec"[\s\S]*<div class="xg-wrap"/);
+});
+
+test("people circle and approval record draw from stored relationships and approval history", () => {
+  const run = career("OH", 5, 12);
+  run(`(()=>{const L=G.leg.filter(m=>m.id).slice(0,6);L[0].rel=9;L[1].rel=7;L[2].rel=6;L[3].rel=5;L[4].rel=-6;L[5].rel=-4})()`);
+  const before = run("JSON.stringify([G.n.q,G.apH.length,Object.keys(G.pool).length])");
+  const c = run("cpCircleH()"), r = run("cpRecordH()");
+  assert.equal(run("JSON.stringify([G.n.q,G.apH.length,Object.keys(G.pool).length])"), before);
+  assert.match(c, /\d+ close ties and \d+ strained/);
+  assert.ok((c.match(/class="cp-n w"/g) || []).length >= 4 && (c.match(/class="cp-n c"/g) || []).length >= 2, "close and strained people are both drawn");
+  assert.match(c, /onclick="openPro\(\d+\)"/);
+  assert.match(r, /Job approval is \d+%/);
+  assert.match(r, /<polyline points="[\d., ]+" class="cp-line"/);
+  assert.match(run(`cpInsert("People",'<header>H</header><div>x</div>')`), /<\/header><section class="cp cp-circle"/);
+  assert.equal(run(`(()=>{const k=G.apH;G.apH=[50];const h=cpRecordH();G.apH=k;return h})()`), "", "no chart without a history");
+});
+test("laws and stories centerpieces draw real state, count what the lawbook holds and change nothing", () => {
+  const run = career("OH", 5, 20);
+  const before = run("JSON.stringify(G)");
+  const laws = run("cpLawsH()");
+  const n = run("(G.S[G.home].laws||[]).length"), prov = run("G.S[G.home].laws.reduce((a,l)=>a+l.items.length,0)");
+  assert.ok(n >= 5, "the career enacted laws");
+  assert.match(laws, new RegExp("What became of the " + prov + " provisions"));
+  const cols = (laws.match(/class="cpl-col"/g) || []).length, sum = [...laws.matchAll(/class="cpl-n">(\d+)</g)].reduce((a, m) => a + +m[1], 0);
+  assert.ok(cols >= 2, "several years drawn");
+  assert.ok(sum <= n && sum >= Math.min(n, 1), "yearly counts never exceed the laws on file (" + sum + " of " + n + ")");
+  assert.match(run("cpInsert('Laws','<div>x</div>')"), /^<section class="cp cp-laws"/);
+  const st = run("cpStoriesH()");
+  const open = run("sxOpen().filter(s=>s.sc==G.home||s.k==='frc').length");
+  assert.ok(open > 0, "this seed has an open story file (got " + open + ")");
+  assert.equal((st.match(/<li class="cps-card/g) || []).length, Math.min(8, open));
+  assert.match(st, /cps-pips|cps-wait/);
+  assert.equal(run("JSON.stringify(G)"), before, "drawing changed the game");
+  assert.equal(run("(G.sx.st.forEach(s=>s.open=false),cpStoriesH())"), "", "no open files, no strip");
+  assert.equal(run("(G.S[G.home].laws.length=0,cpLawsH())"), "", "no laws, no chart");
+});
