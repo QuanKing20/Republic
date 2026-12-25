@@ -388,19 +388,19 @@ function cpRoadH() {
     let o, lg, ups;
     try { o = officeFor(k); lg = legal(k); ups = ys.map(y => calNext(k, null, y) === y); } catch (e) { continue; }
     if (!o || !ups.some(Boolean)) continue;
-    const st = k === held ? "held" : lg.ok ? "open" : lg.perm ? "barred" : "wait";
+    const fixable = !lg.ok && !lg.perm && /^you need /.test(lg.bar || ""), st = k === held ? "held" : lg.ok ? "open" : lg.perm ? "barred" : fixable ? "fix" : "wait";
     const own = k == "seat" && G.off == 0 && pch() == "SH" ? "SH" : k == "ss" && G.off == 3 ? "SS" : "", tl = st == "held" && own ? tlimOf(G.home, own) : 0;
     // years in office at each election (the same rule eligP uses): past the limit, the seat can no longer be run for
     const capped = ys.map(y => !!tl && (((G.me.hy || {})[G.off] || 0) + Math.max(0, y + .85 - yNow())) >= tl - .01);
     const lim = st == "held" && (lg.perm || capped[0]);
-    rows.push({ k, t: o.t, ups, st, lim, capped, tl, why: st == "held" ? (lim ? "You hold this office; the law bars another term" : tl && capped.some(Boolean) ? `You hold this office; ${sn(G.home)} limits members to ${tl} years` : "You hold this office") : st == "open" ? "Open to you" : st == "barred" ? "Barred by law" : "Cannot run yet" });
+    rows.push({ k, t: o.t, ups, st, lim, capped, tl, why: st == "held" ? (lim ? "You hold this office; the law bars another term" : tl && capped.some(Boolean) ? `You hold this office; ${sn(G.home)} limits members to ${tl} years` : "You hold this office") : st == "open" ? "Open to you" : st == "barred" ? "Barred by law" : st == "fix" ? esc("Open once you have it: " + lg.bar) : lg.bar ? esc("Cannot run yet: " + lg.bar) : "Cannot run yet" });
   }
   if (!rows.length) return "";
-  const first = rows.filter(r => r.st == "open" || (r.st == "held" && !r.lim)).map(r => ({ r, y: ys[r.ups.findIndex((u, i) => u && !(r.capped && r.capped[i]))] })).filter(x => x.y).sort((a, b) => a.y - b.y)[0];
+  const first = rows.filter(r => r.st == "open" || r.st == "fix" || (r.st == "held" && !r.lim)).map(r => ({ r, y: ys[r.ups.findIndex((u, i) => u && !(r.capped && r.capped[i]))] })).filter(x => x.y).sort((a, b) => a.y - b.y)[0];
   const head = first ? `Your next chance: ${first.r.t}, ${first.y}` : "No race is open to you in the next ten years";
   const th = ys.map((y, i) => `<th scope="col" class="${i == 0 ? "now" : ""}">${y}</th>`).join("");
   const body = rows.map(r => `<tr class="cpr-${r.st}"><th scope="row">${esc(r.t)}<small>${r.why}</small></th>${r.ups.map((u, i) => `<td class="${i == 0 ? "now" : ""}">${u ? `<i class="cp-dot cp-${r.capped && r.capped[i] ? "barred" : r.st}" title="${esc(r.t)}, ${ys[i]}: ${r.capped && r.capped[i] ? "term limit reached" : r.why}"></i><span class="cp-sr">${r.why}</span>` : ""}</td>`).join("")}</tr>`).join("");
-  return `<section class="cp cp-road" aria-labelledby="cp-road-t"><header><span class="cp-kick">The road ahead</span><h2 id="cp-road-t">${esc(head)}</h2></header><div class="cp-scroll"><table><caption class="cp-sr">Election years for each office over the next ten years. A dot is a general election.</caption><thead><tr><td></td>${th}</tr></thead><tbody>${body}</tbody></table></div><footer class="cp-leg"><span><i class="cp-dot cp-held"></i>You hold it</span><span><i class="cp-dot cp-open"></i>Open to you</span><span><i class="cp-dot cp-wait"></i>Cannot run yet</span><span><i class="cp-dot cp-barred"></i>Barred by law</span><small>Eligibility is shown as of today.</small></footer></section>`;
+  return `<section class="cp cp-road" aria-labelledby="cp-road-t"><header><span class="cp-kick">The road ahead</span><h2 id="cp-road-t">${esc(head)}</h2></header><div class="cp-scroll"><table><caption class="cp-sr">Election years for each office over the next ten years. A dot is a general election.</caption><thead><tr><td></td>${th}</tr></thead><tbody>${body}</tbody></table></div><footer class="cp-leg"><span><i class="cp-dot cp-held"></i>You hold it</span><span><i class="cp-dot cp-open"></i>Open to you</span><span><i class="cp-dot cp-fix"></i>Open once you pay or collect signatures</span><span><i class="cp-dot cp-wait"></i>Cannot run yet</span><span><i class="cp-dot cp-barred"></i>Barred by law</span><small>Eligibility is shown as of today.</small></footer></section>`;
 }
 function cpCareerH() {
   const ms = G.ms || [], held = cpHeld(), me = G.me, yr = x => (String(x.q).match(/\d{4}/) || [""])[0];

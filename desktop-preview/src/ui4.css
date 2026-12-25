@@ -1129,6 +1129,7 @@ html body .cp .cp-dot{display:inline-block;width:14px;height:14px;border-radius:
 html body .cp .cp-held{background:#d9b866;box-shadow:0 0 0 3px rgba(217,184,102,.25)}
 html body .cp .cp-open{background:#4fb3a9}
 html body .cp .cp-wait{background:#6b7a8a}
+html body .cp .cp-fix{background:transparent;border:2px solid #d9a441;box-sizing:border-box}
 html body .cp .cp-barred{background:transparent;border:2px solid #6b7a8a}
 html body .cp .cp-leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font:12px/1 var(--sans,sans-serif);color:#9fb0c0;align-items:center}
 html body .cp .cp-leg .cp-dot{width:10px;height:10px;margin-right:6px}

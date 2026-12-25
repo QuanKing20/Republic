@@ -44,3 +44,20 @@ test("the drafting verdict states the same cost, winners and vote as the analysi
   run(`TXT=TXT+" Spend $1 million on parks."`);
   assert.equal(run("cpDraftH()"), "", "an edited draft has no verdict until it is analysed again");
 });
+test("the road ahead says what a blocked race needs, and a fixable bar is not 'Cannot run yet'", () => {
+  const run = runtime(ROOT);
+  run(`render=()=>{};startFresh();newGame(${JSON.stringify({ st: "OH", pt: "D", sd: 5, nm: "Dana Whitfield", start: "office", age: 55, se: "comp" })});G.intro=0;MN.on=0;G.inbox=[];G.cash=0`);
+  const fee = run(`(()=>{const lg=legal("ush");return lg.ok?"":lg.bar})()`);
+  assert.match(fee, /^you need /, "a state legislator with no funds is blocked on the filing fee");
+  const html = run("cpRoadH()");
+  assert.match(html, /Open once you have it: you need /);
+  assert.doesNotMatch(html, /Cannot run yet<\/small>/, "no row is left with only 'Cannot run yet'");
+  assert.match(html, /cp-fix/);
+  const head = /<h2 id="cp-road-t">([^<]*)</.exec(html)[1];
+  assert.match(head, /^Your next chance: /, "a race you can fix counts as a next chance: " + head);
+  assert.equal(run("(G.cash=1e7,/Open once you have it/.test(cpRoadH()))"), false, "with the money, the same race is open");
+});
+test("an unopposed primary does not claim you lead a field", () => {
+  const src = require("fs").readFileSync(require("path").join(ROOT, "src/hq.js"), "utf8");
+  assert.match(src, /No other candidate has filed in this primary/);
+});
