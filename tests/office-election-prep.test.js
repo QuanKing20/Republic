@@ -42,3 +42,20 @@ test("every elected office is covered: governor and President get the card too, 
   const pres = fresh({ age: 50 }); pres('G.off=2;G.run="seat";G.n.q=3');
   assert.ok(+pres("electionPrep().well") > +pres("electionPrep().per") * 5, "a presidential race takes many fundraising slots, not one");
 });
+test("when the state has its own filing calendar the card says when filing closes, and says so once it has", () => {
+  const run = fresh(); run("G.n.q=1");
+  assert.equal(run("electionPrep().fil"), null, "without a state calendar the card says nothing about filing");
+  run(`globalThis.filTxt=(st,y)=>"December 8, "+(y-1);globalThis.filingOpen=()=>true;globalThis.filingLeft=()=>2`);
+  assert.match(text(run("officeElectionH()")), /Filing closes December 8, 2027, 2 quarters from now\./);
+  run("globalThis.filingLeft=()=>0"); assert.match(text(run("officeElectionH()")), /Filing closes December 8, 2027, this quarter\./);
+  run("globalThis.filingOpen=()=>false"); assert.match(text(run("officeElectionH()")), /The filing deadline for this election has passed\./);
+  assert.doesNotMatch(text(run("officeElectionH()")), /Filing closes/);
+});
+test("where the real-scale money layer exists the card prints this state's dollars, not the game's flat figure", () => {
+  const run = fresh(); run("G.n.q=1");
+  run(`globalThis.mny=(x,k,st)=>"R$"+Math.round(x)+k+st`);
+  const h = text(run("officeElectionH()"));
+  assert.match(h, /about R\$144seatOH/, "the cost of a well-funded race goes through mny with the office and the home state");
+  assert.match(h, /You have R\$0seatOH/); assert.match(h, /At about R\$21seatOH a fundraising slot/);
+  assert.doesNotMatch(h, /\$144,000/);
+});
