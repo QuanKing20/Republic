@@ -33,3 +33,14 @@ test("a Nay that decided the vote is remembered by the bill's sponsor", () => {
   assert.ok(r.d <= -5, "the sponsor is clearly angry: " + JSON.stringify(r));
   assert.match(r.why, /decided the vote/);
 });
+test("a rivalry reads in order: the player's gesture is logged before its consequence, and the card has no stray spaces", () => {
+  const g = game();
+  const r = J(g, `(()=>{const m=members(pch()).find(x=>!x.P&&x.p!=G.me.p);m.yrs=5;m.mem=[];remember(m,"betray",-14,"you broke your word",0);relOf(m);
+   const s=STY.rvl.mk(m);const a=sxAskOf(s);const body=a.body;
+   let got=null;for(let i=0;i<40&&!got;i++){const t=STY.rvl.mk(m);t.log=[];STY.rvl.act(t,"meet");if(t.d.tr)got=t}
+   if(!got)return {body,none:1};const out="";
+   return {body,logged:(got.log||[]).map(l=>l.t),out}})()`);
+  assert.equal(r.none,undefined,"a truce was reached within 40 tries");
+  assert.doesNotMatch(r.body, /\s{2,}/);
+  assert.ok(!r.logged.some(t => /agreed to a truce/.test(t)), "act() must not log the consequence before the engine logs the player's action");
+});
