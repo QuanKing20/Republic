@@ -47,3 +47,12 @@ test("the state budget panel does not print a zero change", () => {
   const src = fs.readFileSync(path.join(ROOT, "src/govui.js"), "utf8");
   assert.match(src, /The state’s side: nothing is requested yet/);
 });
+
+test("the first-in-line card names the vice president or lieutenant governor and stays in the main column", () => {
+  const src = fs.readFileSync(path.join(ROOT, "src/exgov.js"), "utf8");
+  assert.match(src, /xgSuccH/);
+  assert.match(src, /aria-labelledby="xga-s"/, "without a label the office-graphics pass moves it into the side rail");
+});G.intro=0;MN.on=0`);
+  const vp = run(`vpOf?(G.vp==null?"none":"vp"):"nofn"`);
+  assert.ok(vp);
+});

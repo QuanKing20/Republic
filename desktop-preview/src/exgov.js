@@ -114,11 +114,11 @@ function xgSuccH(l) {
   const f = l == "F", v = f ? (typeof vpOf == "function" && vpOf()) : (typeof ltOf == "function" && ltOf());
   if (!f && typeof ltTitle != "function") return "";
   const T = f ? "Vice President" : ltTitle(), chief = f ? "President" : "Governor";
-  if (!v) return `<section class="xg-sec xg-succ"><div class="xg-sh"><h3>First in line</h3></div><p class="xg-none">${f ? "There is no vice president at present." : `${xgE(T)}: no one holds the office at present.`} If the ${chief.toLowerCase()} left office now, ${f ? "the line of succession would decide the successor." : "the state’s line of succession would decide the successor."}</p></section>`;
+  if (!v) return `<section class="xg-sec xg-succ" aria-labelledby="xga-s"><div class="xg-sh"><h3 id="xga-s">First in line</h3></div><p class="xg-none">${f ? "There is no vice president at present." : `${xgE(T)}: no one holds the office at present.`} If the ${chief.toLowerCase()} left office now, ${f ? "the line of succession would decide the successor." : "the state’s line of succession would decide the successor."}</p></section>`;
   const rule = f ? "If the presidency falls vacant, the Vice President takes the oath and serves out the term."
     : (T == "Lieutenant Governor" ? `If the governorship falls vacant, the Lieutenant Governor takes the oath and serves out the term, and a new Lieutenant Governor is named.`
       : `${xgE(T)} is first in line here: if the governorship falls vacant, they take the oath and serve out the term.`);
-  return `<section class="xg-sec xg-succ"><div class="xg-sh"><h3>First in line</h3></div><div class="xg-succ-b">${xgPf(v, 56)}<div><b>${xgE(v.nm)}</b> ${PB(v.p)}<br><small class="m">${xgE(T)}${f ? "" : " of " + xgE(sn(G.home))}</small><p>${rule}</p></div></div></section>`;
+  return `<section class="xg-sec xg-succ" aria-labelledby="xga-s"><div class="xg-sh"><h3 id="xga-s">First in line</h3></div><div class="xg-succ-b">${xgPf(v, 56)}<div><b>${xgE(v.nm)}</b> ${PB(v.p)}<br><small class="m">${xgE(T)}${f ? "" : " of " + xgE(sn(G.home))}</small><p>${rule}</p></div></div></section>`;
 }
 function xgNomH(n, l, bare) {
   const row = (m, i) => { const r = n.proj[i];
