@@ -972,3 +972,6 @@ html body .night.nv-a .nva-row-bar i{transform-origin:left center}
   @keyframes nva-stamp{from{opacity:0;transform:scale(1.7) rotate(-5deg)}to{opacity:1;transform:none}}
   @keyframes nva-glow{50%{text-shadow:0 0 44px #d9b765aa}}
 }
+/* Reporting bar: the shared .meter rule replaced the gold fill with a see-through sheen, so 100% looked empty. */
+html body .night.nv-a .nva-meter{height:10px}
+html body .night.nv-a .nva-meter i{background:linear-gradient(90deg,#c6a466,#ecd098)!important;box-shadow:0 0 10px #ecd09855}
