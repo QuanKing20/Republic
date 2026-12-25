@@ -1020,6 +1020,56 @@
    "source": "https://en.wikipedia.org/wiki/2024_United_States_presidential_election",
    "asOf": "2024-11-05",
    "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "governor.min-age.OH",
+   "what": "OH minimum age for governor",
+   "check": "(()=>{const h=G.home;G.home='OH';const v=MINAGE.gov;G.home=h;return v})()",
+   "value": 18,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "governor.min-age.SD",
+   "what": "SD minimum age for governor",
+   "check": "(()=>{const h=G.home;G.home='SD';const v=MINAGE.gov;G.home=h;return v})()",
+   "value": 21,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "governor.min-age.IL",
+   "what": "IL minimum age for governor",
+   "check": "(()=>{const h=G.home;G.home='IL';const v=MINAGE.gov;G.home=h;return v})()",
+   "value": 25,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "governor.min-age.OK",
+   "what": "OK minimum age for governor",
+   "check": "(()=>{const h=G.home;G.home='OK';const v=MINAGE.gov;G.home=h;return v})()",
+   "value": 31,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "governor.min-age.TX",
+   "what": "TX minimum age for governor",
+   "check": "(()=>{const h=G.home;G.home='TX';const v=MINAGE.gov;G.home=h;return v})()",
+   "value": 30,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-12-25"
   }
  ],
  "simplifications": [
