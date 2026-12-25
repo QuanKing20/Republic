@@ -21,7 +21,11 @@ function readSafe(root,relative){
  const rel=path.relative(root,fs.realpathSync(p));if(!rel||rel.startsWith(".."+path.sep)||path.isAbsolute(rel)||!fs.statSync(p).isFile())throw Error("Unsafe profile file: "+relative);
  return fs.readFileSync(p)
 }
+<<<<<<< HEAD
 const INVENTORY_SHA="af1eec9b6b9f76d6f3e4c6db6a1de4ae4f2c049f78cc83f6fbd1ca340f4fe793";
+=======
+const INVENTORY_SHA="a7bf3cc05a3f237e3b4fa7c6b3af159d4332df47b9c952a8983c70bc453b50a8";
+>>>>>>> origin/claude/desk-rank-followup-1225
 // Included in the portable launcher at build time. All runtime bytes are
 // allowlisted at build time, then rechecked before binding the loopback port.
 function snapshot(root, profileDir) {
