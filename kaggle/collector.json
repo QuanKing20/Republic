@@ -1,65 +1,23 @@
 {
   "schema": 2,
   "kind": "republic-kaggle-collector",
-  "observedAt": "2026-12-25T07:49:20.234059+00:00",
+  "observedAt": "2026-12-25T08:29:20.424618+00:00",
   "source": "local",
   "jobs": {
     "office-art-v1": {
       "version": 1,
-      "status": "error",
-      "errorClass": "unclassified"
+      "status": "unavailable"
     }
   },
   "benchmarks": {
     "republic-office-reasoning-v1": {
-      "version": 2,
-      "models": {
-        "gemini-3.8-flash": {
-          "status": "completed"
-        }
-      }
+      "status": "unavailable"
     },
     "republic-office-source-trace-v2": {
-      "version": 1,
-      "models": {
-        "gemini-3.8-flash": {
-          "status": "completed"
-        },
-        "gpt-6.2-astra": {
-          "status": "completed"
-        },
-        "claude-opus-5-5-default": {
-          "status": "completed"
-        }
-      }
+      "status": "unavailable"
     }
   },
-  "quota": {
-    "gpu": {
-      "used": 0.0,
-      "remaining": 30.0,
-      "total": 30.0,
-      "refreshAt": "2026-12-26T00:00:00+00:00"
-    },
-    "tpu": {
-      "used": 0.0,
-      "remaining": 20.0,
-      "total": 20.0,
-      "refreshAt": "2026-12-26T00:00:00+00:00"
-    },
-    "daily": {
-      "used": 0.0,
-      "remaining": 10.0,
-      "total": 10.0,
-      "refreshAt": null
-    },
-    "monthly": {
-      "used": 0.13,
-      "remaining": 99.87,
-      "total": 100.0,
-      "refreshAt": "2027-01-05T19:10:42.895000"
-    }
-  },
+  "quota": {},
   "discovery": {
     "kernels": "available",
     "tasks": "available"
