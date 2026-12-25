@@ -6,10 +6,8 @@
 // ---- hazards by state: disasters strike where the hazard is (a wildfire in Wyoming, a hurricane in Texas), not uniformly.
 // Source: FEMA National Risk Index hazard ranks, simplified to the main perils (docs/research/storylines-1225.md).
 const HAZ=(()=>{const m={},put=(l,k)=>l.split(" ").forEach(s=>m[s]=k);
- put("FL LA MS AL GA SC NC",["Hurricane","Flood","Tornado outbreak"]);put("TX",["Hurricane","Tornado outbreak","Wildfire","Flood"]);
- put("NJ NY CT RI MA DE MD VA ME NH HI",["Flood","Hurricane"]);put("PA VT WV",["Flood","Tornado outbreak"]);
- put("OH IN IL MI WI MN IA MO KS NE SD ND KY TN AR OK",["Tornado outbreak","Flood"]);
- put("CA OR WA ID MT NV UT AZ NM CO WY AK",["Wildfire","Flood"]);return m})();
+ // Ranked by FEMA declarations since 2000 (OpenFEMA DisasterDeclarationsSummaries, one per disaster and state, fire-management grants counted as wildfire; severe storms count as tornado outbreaks only in tornado states, otherwise as floods)
+ put("AK",["Flood","Wildfire"]); put("AL",["Tornado outbreak","Hurricane"]); put("AR",["Tornado outbreak","Flood","Hurricane"]); put("AZ CO ID MT NM NV OR UT WA WY",["Wildfire","Flood"]); put("CA HI",["Wildfire","Flood","Hurricane"]); put("CT MA MD ME NH NY PA RI VT WV",["Flood","Hurricane"]); put("DE",["Hurricane","Flood"]); put("FL",["Hurricane","Wildfire","Flood"]); put("GA",["Hurricane","Wildfire","Tornado outbreak"]); put("IA IL IN MO OH WI",["Tornado outbreak","Flood"]); put("KS",["Tornado outbreak","Wildfire"]); put("KY NE SD",["Tornado outbreak","Wildfire","Flood"]); put("LA",["Hurricane","Flood","Tornado outbreak"]); put("MI",["Flood","Tornado outbreak"]); put("MN ND",["Tornado outbreak","Flood","Wildfire"]); put("MS",["Tornado outbreak","Hurricane","Flood"]); put("NC SC",["Hurricane","Flood","Wildfire"]); put("NJ VA",["Flood","Hurricane","Wildfire"]); put("OK",["Wildfire","Tornado outbreak","Flood"]); put("TN",["Tornado outbreak","Wildfire","Hurricane"]); put("TX",["Wildfire","Hurricane","Flood"]); return m})();
 const hazOf=id=>HAZ[id]||["Flood","Tornado outbreak"];
 
 // ---- "The insurer of last resort": a disaster in a hazard state strains the property insurance market for years.
