@@ -156,7 +156,7 @@ test("the reporting period sits in the title block, not on the picture", () => {
 
 test("the office brief does not call a barred candidate a contender", () => {
   const src = fs.readFileSync(path.join(ROOT, "src/elections.js"), "utf8");
-  assert.match(src, /lg\.ok \? vv\.lbl : "cannot run yet"/);
+  assert.match(src, /lg\.ok \? vv\.lbl : \(lg\.perm \? "barred by law" : "cannot run yet"\)/);
 });
 
 test("an office that is not on the ballot says why before 'Nothing to declare'", () => {
@@ -195,4 +195,65 @@ test("a stacked bar names every segment and its value for screen readers", () =>
   const run = runtime(ROOT);
   const h = run(`stackBarH([[30,"#111","Rent"],[70,"#222","Food"]],{title:"Spending"})`);
   assert.match(h, /aria-label="Spending: Rent 30%, Food 70%"/);
+});
+
+test("a bar that waiting cannot lift is a flag on the eligibility result, not a reading of its wording", () => {
+  const run = career("OH", 5, 1);
+  run(`G.me.pt=2;G.off=2;G.me.tm=2`);
+  assert.equal(run(`legal("pres").perm`), true, "two terms as President is permanent");
+  assert.equal(run(`G.me.pt=0;G.off=0;G.me.tm=1;legal("pres").perm`), false, "an age or residence bar is not");
+  assert.equal(run(`G.me.hy={0:99};G.off=0;legal("seat").perm`), run(`!!tlimOf(G.home,"SH")&&legal("seat").bar!==""`), "a reached term limit is permanent only where the state has one");
+  assert.doesNotMatch(fs.readFileSync(path.join(ROOT, "src/elections.js"), "utf8"), /barPerm/);
+});
+
+test("an election story reads as a newspaper and the numbers go to a Why-you-won chart", () => {
+  const run = career("OH", 5, 24);
+  assert.ok(run("!!G.rwl && Object.keys(G.rwl).length>0"), "the election stored its chart terms");
+  const items = JSON.parse(run(`JSON.stringify(G.news.filter(x=>x.rk&&G.rwl[x.rk]).map(x=>({h:x.h,b:x.b})))`));
+  assert.ok(items.length >= 1);
+  for (const x of items) {
+    assert.doesNotMatch(x.b, /Biggest factors|points, from your side|Circumstances:|[+−-]\d+\.\d \(/, "no spreadsheet text in " + x.h);
+    assert.match(x.b, /won the .* race with \d+\.\d% of the vote/);
+  }
+  const h = JSON.parse(run(`JSON.stringify(G.news.filter(x=>x.rk&&G.rwl[x.rk]).map(x=>[x.h,pressWhyH(x)]))`)).find(a => a[1]);
+  assert.ok(h, "a front-page story gets the chart");
+  assert.match(h[1], /class="press-why"/);
+  assert.match(h[1], /Why (you won|you lost|[A-Z][^<]* won)/);
+  assert.match(h[1], /class="pw-row"/);
+});
+
+test("the road-ahead and career centerpieces draw real state without changing it", () => {
+  const run = career("OH", 5, 8);
+  const before = run("JSON.stringify([G.n,G.ms,G.pool&&Object.keys(G.pool).length])");
+  const road = run("cpRoadH()"), car = run("cpCareerH()");
+  assert.equal(run("JSON.stringify([G.n,G.ms,G.pool&&Object.keys(G.pool).length])"), before);
+  assert.match(road, /<table>/);
+  assert.match(road, /scope="row"/);
+  assert.ok((road.match(/class="cp-dot cp-(held|open|wait|barred)"/g) || []).length >= 3, "dots are drawn for election years");
+  assert.match(car, /class="cp-tl"/);
+  assert.match(car, /cp-now/);
+  assert.match(run(`cpInsert("Office","<p>x</p><div class=\\"office-front\\"></div>")`), /cp-career[\s\S]*office-front/);
+});
+
+test("the editors' note on an election gives a view tied to the paper, and the road ahead honours term limits", () => {
+  const run = career("OH", 5, 24);
+  const lead = JSON.parse(run(`JSON.stringify(G.news.filter(x=>x.rk&&G.rwl[x.rk]&&G.rwl[x.rk].who)[0]||null)`));
+  assert.ok(lead, "an election story exists");
+  const her = run(`opinion("her",${JSON.stringify(lead)})`), dis = run(`opinion("dis",${JSON.stringify(lead)})`);
+  assert.doesNotMatch(her, /On today’s lead|“/);
+  assert.notEqual(her, dis, "a progressive and a conservative paper do not write the same note");
+  const road = run(`(G.off=0,cpRoadH())`);
+  assert.match(road, /limits members to \d+ years/);
+  assert.match(road, /class="cp-dot cp-barred"/);
+});
+
+test("two results with the same headline keep separate charts, and a split presidential result says so", () => {
+  const run = career("OH", 5, 24);
+  run(`G.rwl={};rwStore("2036:gov:1",{yr:2036,won:true,who:"A",p:"D",k:"gov",terms:[["Incumbency",2]]});rwStore("2036:gov:2",{yr:2036,won:true,who:"B",p:"R",k:"gov",terms:[["Partisan lean",3]]})`);
+  const a = run(`pressWhyH({h:"X wins the governorship",q:"Q4 2036",rk:"2036:gov:1"})`), b = run(`pressWhyH({h:"X wins the governorship",q:"Q4 2036",rk:"2036:gov:2"})`);
+  assert.match(a, /Incumbency/); assert.doesNotMatch(a, /Partisan lean/);
+  assert.match(b, /Partisan lean/); assert.doesNotMatch(b, /Incumbency/);
+  assert.equal(run(`pressWhyH({h:"X wins the governorship",q:"Q4 2036"})`), "", "no key, no chart");
+  const t = run(`(()=>{const C={k:"pres",nom:{D:{nm:"Dee Lee",p:"D"},R:{nm:"Ray Poe",p:"R"}},ind:null};const r={ev:{D:210,R:328},V:{D:.485,R:.479},st:{},P:[]};contestPopularShares=()=>({D:.485,R:.479});return raceStory(C,r,true,false)})()`);
+  assert.match(t, /Ray Poe \(R\) won the presidential race with 328 electoral votes, despite finishing second in the popular vote: 47\.9% to 48\.5% for Dee Lee/);
 });

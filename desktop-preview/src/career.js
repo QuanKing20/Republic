@@ -361,8 +361,10 @@ function applyContest(C,out){const me=G.me,res=C.res,w=res.winner,pl=C.player,wo
  if(pl&&won)refreshDist();
  if(pl){G.cash=0;G.me.nid=cs(C,me).nid;G.me.fav=0;G.me.acc=G.me.acc||[];if(won){milestone("won"+k+C.yr,`Won the ${kn(k)} race`);if(me.lost){milestone("back"+C.yr,`Comeback: back in office after ${me.lost} defeat${me.lost>1?"s":""}`);me.lost=0}}else{pchron(`Lost the ${C.yr} race for ${kn(k)}`);me.lost=(me.lost||0)+1}if(won)pchron(`Elected: ${kn(k)}, ${C.yr}`)}
  if(!pl){const D=C.nom.D,R=C.nom.R,pn=p=>{const x=C.prim&&C.prim[p],n=C.hop[p].length;if(!x||n<2)return"";const r=x.rounds[x.rounds.length-1];return`${C.nom[p].nm} won a ${n}-way ${PN(p)} primary`+(x.rounds.some(q=>q.drop)?` after ${x.rounds.filter(q=>q.drop).map(q=>who(q.drop[0]).nm).join(" and ")} withdrew`:"")},tag=c=>c?`${c.nm} (${c.p=="I"?"ind.":c.p}${c===C.seat?", incumbent":""})`:"";
-  const body=`${tag(D)} faced ${tag(R)}${C.ind?` and independent ${C.ind.nm}`:""}. Result: ${ctLine(C,res)}. ${[pn("D"),pn("R")].filter(Boolean).join("; ")}${[pn("D"),pn("R")].some(Boolean)?". ":""}${k=="pres"?`Closest states: ${res.close.join(", ")}. `:""}${why(res.P||[],w.p=="D"?1:-1)}`;
-  out.push([k=="pres"?`${C.yr} presidential election: ${PN(w.p)} ${w.nm} wins with ${res.ev[w.p]||0} electoral votes`:`${w.nm} (${w.p}${w.ind?", independent":""}) wins the governorship`,body])}
+  const cl=k=="pres"?res.close.slice(0,3):[],T=raceTerms(res.P||[],w.p=="D"?1:-1),pos=k=="pres"?[]:T.filter(x=>x[1]>0).slice(0,2),nmw=x=>(RW_WORD[x[0]]||x[0].toLowerCase()).replace(/\byour (views|campaign|advertising|field|name|debate|endorsements)/,"the candidate’s $1").replace("the voters’","the voters’"),pr=[pn("D"),pn("R")].filter(Boolean);
+  const body=`${raceStory(C,res,true,false)} ${pr.length?pr.join("; ")+". ":""}${cl.length?`The closest states were ${rwList(cl)}. `:""}${pos.length?`${rwList(pos.map(nmw)).replace(/^./,m=>m.toUpperCase())} did the most for the winner.`:""}`.trim();
+  const hd=k=="pres"?`${C.yr} presidential election: ${PN(w.p)} ${w.nm} wins with ${res.ev[w.p]||0} electoral votes`:`${w.nm} (${w.p}${w.ind?", independent":""}) wins the governorship`;const rk=`${C.yr}:${k}:${w.id!=null?w.id:w.nm}`;rwStore(rk,{yr:C.yr,won:true,who:w.nm,p:w.p,k,terms:(k=="pres"?[]:T).slice(0,8).map(x=>[x[0],Math.round(x[1]*10)/10])});
+  out.push([hd,body,rk])}
  return won}
 // Who got what, every total attributed to its candidate by name, the winner first. A presidential result never leads with the loser's electoral total.
 function contestPopularShares(C,r){if(C.k!=="pres")return r.V||{};
@@ -385,7 +387,8 @@ function campElection(yr,out,mood){(G.inbox||[]).forEach(i=>{if(i.k=="camp"&&i.s
    moment("lose"+yr+ok,prim?"Lost the primary":"Lost the election",prim?"Out of the race":"Defeat",[["The result:",prim?`You were eliminated in the primary, so ${w.nm} (${pl}) won the ${kn(ok)} race in November.`:`${w.nm} (${pl}) won the ${kn(ok)} race. You finished with ${f1(sh)}% of the vote.`],["Your position:",G.off>=0?`You remain ${OFFN()}.`:"You are out of office."],["What stays with you:","Your record and your relationships carry on. The people you ran against remember the race."],["What next:",G.off>=0?"Keep working in your office. You can run again when the next filing opens.":"Open the Elections tab to see when you can run again, or build your standing from outside office."]])}
   if(won&&mine&&typeof OFC!=="undefined"&&OFC[contestOffice(C)]){const ok=contestOffice(C),oc=OFC[ok],again=prevOff===G.off&&G.off>=0;
    moment("office"+yr+ok,again?"Re-elected":"Won the election",OFFN(),[["Your office:",`${oc.t}: ${oc.el.charAt(0).toLowerCase()+oc.el.slice(1)}.`],["Your mandate:",`You won with ${f1(sh)}% of the vote.`],["Your term:",`${(typeof calTerm=="function"&&calTerm(G.home,ok))||oc.term}.`],["The oath:",ok=="pres"?"The oath is taken on January 20. The game starts your term at the turn of the year.":"Most officials take the oath in January; the game starts your term at the turn of the year."],["What you can do:",oc.pw.join(" ")],again?["What next:","Your record and your promises are on the table again; the next race starts from here."]:["What next:","Open the Office tab: answer your first letters, set your platform and see who leads the chamber and the committees."]])}
-  out.push([won?`You win the ${kn(contestOffice(C))} race`:mine?`You lose the ${kn(contestOffice(C))} race`:`You are not on the November ballot`,mine?`${w.nm} (${w.p=="D"?"D":w.p=="R"?"R":"ind."}) wins. Result: ${v}. You finished with ${f1(sh)}%. ${whyRace(r.P,me.p=="D"?1:-1,won)}`:`You lost the primary, so ${w.nm} won the seat in November. Result: ${v}.`])}
+  const rkp=`${yr}:${contestOffice(C)}:${w.id!=null?w.id:w.nm}`;if(mine)rwStore(rkp,{yr,won:!!won,p:won?me.p:(w.p),k:contestOffice(C),share:Math.round(sh*10)/10,terms:raceTerms(r.P,me.p=="D"?1:-1).slice(0,8).map(x=>[x[0],Math.round(x[1]*10)/10])});
+  out.push([won?`You win the ${kn(contestOffice(C))} race`:mine?`You lose the ${kn(contestOffice(C))} race`:`You are not on the November ballot`,mine?raceStory(C,r,won,true):`You lost the primary, so ${w.nm} won the seat in November. Result: ${v}.`,mine?rkp:undefined])}
  campStaffEnd();G.camp=null;G.en=mkNight(C,ex,R,yr,out);return R}
 function mkNight(C,ex,R,yr,out){const en={yr,fr:[],sum:[],seen:0,t:0},c=C||ex.find(x=>x.k=="pres")||ex[0];if(!c||!c.res){en.none=1;return en}
  const r=c.res,mine=!!C&&c===C;en.k=contestOffice(c);en.title=`${yr} ${KN[en.k]} election`;en.pl=mine;en.D=r.D&&r.D.nm;en.R=r.R&&r.R.nm;en.I=r.I&&r.I.nm;en.w=r.winner.nm;en.wp=r.w;
@@ -395,7 +398,7 @@ function mkNight(C,ex,R,yr,out){const en={yr,fr:[],sum:[],seen:0,t:0},c=C||ex.fi
   for(const f of[.12,.3,.5,.72,.9,1]){let rem=f,tot=0,d=0;const seen=[];for(const k of ord){const take=Math.min(rem,b[k].w);if(take>0){d+=take*b[k].D;tot+=take;rem-=take;seen.push(k)}}
    const D=d/tot,fin=r.V.D*100,I=r.V.I*100;en.fr.push({pct:Math.round(f*100),D:f==1?fin:D*(1-r.V.I),R:f==1?r.V.R*100:(100-D)*(1-r.V.I),I:f==1?I:I,note:f==1?"All precincts reporting.":note[seen[seen.length-1]]})}
   en.bl=r.bl;en.ord=ord}
- en.sum=[...(out||[]).slice(0,3),...R.SH.ev.slice(0,1),...(R.USS?R.USS.ev.slice(0,1):[]),...(R.USH?R.USH.ev.slice(0,1):[])].slice(0,6);
+ en.sum=[...(out||[]).slice(0,3).map(x=>mine&&/^You (win|lose) the /.test(x[0])&&r.P?[x[0],x[1]+" "+whyRace(r.P,G.me.p=="D"?1:-1,c.res.winner===G.me||c.res.w===G.me.p)]:x),...R.SH.ev.slice(0,1),...(R.USS?R.USS.ev.slice(0,1):[]),...(R.USH?R.USH.ev.slice(0,1):[])].slice(0,6);
  // The night that is over is still a record: the shares, the reporting areas, who was on the
  // ballot and what the last published poll said. It is kept on the night itself because the
  // campaign object is discarded once the race resolves.
@@ -417,6 +420,23 @@ function whyRace(P,s,won){
  if(!camp.length)return why(P||[],s);
  const net=camp.reduce((a,x)=>a+x[1],0),weak=camp.slice().sort((a,b)=>a[1]-b[1])[0],f=x=>`${x[0]} ${sg(x[1])}`;
  return `${rest.length?`Circumstances: ${rest.map(f).join(", ")}. `:""}Your campaign: ${camp.map(f).join(", ")}, ${sg(net)} in all (points, from your side).${!won&&weak[1]<0?` Your weakest lever was ${weak[0].toLowerCase()}.`:""}`}
+// The front page tells the race as a newspaper would; the numbers behind it go to the small "Why you won" chart (G.rw, read by pressWhyH).
+const RW_WORD={"Partisan lean":"the state’s partisan lean","Incumbency":"incumbency","Economic mood":"the mood of the economy","Ideology fit":"how closely your views match the voters’","Name recognition":"your name recognition","Favorability":"how voters regard you","Advertising":"your advertising","Ground game":"your field organization","Endorsements":"your endorsements","Debate":"your debate performance"};
+const rwList=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+function rwStore(h,o){G.rwl=G.rwl||{};G.rwl[h]=o;const ks=Object.keys(G.rwl);while(ks.length>6)delete G.rwl[ks.shift()]}
+function raceTerms(P,s){return (P||[]).map(x=>[x[0],x[1]*s]).filter(x=>Math.abs(x[1])>=.05).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))}
+function raceStory(C,r,won,mine){
+ const pv=contestPopularShares(C,r),c=[[C.nom.D,"D"],[C.nom.R,"R"],...(C.ind?[[C.ind,"I"]]:[])].filter(x=>x[0]),pt=p=>p=="I"?"independent":p;
+ const rows=c.map(([m,p])=>({m,p,ev:C.k=="pres"?(r.ev&&r.ev[p])||0:0,pv:(pv[p]||0)*100})).sort((a,b)=>C.k=="pres"?b.ev-a.ev||b.pv-a.pv:b.pv-a.pv);
+ const w=rows[0],rest=rows.slice(1),off=C.k=="pres"?"presidential":kn(contestOffice(C));
+ const you=x=>mine&&x.m===G.me,nmx=x=>you(x)?"You":`${x.m.nm} (${pt(x.p)})`,nmo=x=>you(x)?"you":`${x.m.nm} (${pt(x.p)})`;
+ const top=rows.reduce((a,b)=>b.pv>a.pv?b:a),split=C.k=="pres"&&top!==w;
+ let t=split?`${nmx(w)} won the ${off} race with ${w.ev} electoral votes, despite finishing second in the popular vote: ${f1(w.pv)}% to ${f1(top.pv)}% for ${nmo(top)}.`+(rest.filter(x=>x!==top).length?` Also on the ballot: ${rwList(rest.filter(x=>x!==top).map(x=>`${nmo(x)} at ${f1(x.pv)}%`))}.`:""):`${nmx(w)} won the ${off} race with ${f1(w.pv)}% of the vote${C.k=="pres"?` and ${w.ev} electoral votes`:""}`+(rest.length?`, ahead of ${rwList(rest.map(x=>`${nmo(x)} at ${f1(x.pv)}%`))}.`:".");
+ if(!mine)return t;
+ const T=raceTerms(r.P,G.me.p=="D"?1:-1),pos=T.filter(x=>x[1]>0),neg=T.filter(x=>x[1]<0),nm=x=>RW_WORD[x[0]]||x[0].toLowerCase();
+ if(won){if(pos.length)t+=` ${rwList(pos.slice(0,2).map(nm)).replace(/^./,m=>m.toUpperCase())} carried the campaign${neg.length?`, while ${nm(neg[0])} pulled the other way`:""}.`}
+ else{if(neg.length)t+=` ${rwList(neg.slice(0,2).map(nm)).replace(/^./,m=>m.toUpperCase())} cost you the race${pos.length?`, even with ${nm(pos[0])} on your side`:""}.`}
+ return t}
 function consq(C,r){if(!C)return"";const me=G.me,w=r.winner,won=w===me,k=contestOffice(C),nx=NEXTY();
  if(won)return k=="pres"?"You won the presidency. The oath is taken on January 20; the game starts your term at the turn of the year, and Congress, the press and the world are now watching every decision you make.":`You won the election for ${OFFN()}. Most officials take the oath in January and the game starts your term at the turn of the year. The campaign account is spent; your donors expect to be heard, and your opponents will be back.`;
  const mine=C.nom[me.p]===me||C.ind===me;return `${mine?"You lost":"You were eliminated before November"}. ${G.off<0||(G.off!=1&&G.off!=2&&C.k!="seat"&&typeof seatUp==="function"&&seatUp(G.off,C.yr))?`Your record, relationships and name recognition carry into your next campaign. The next election is ${nx}: rebuild, raise money, and run again.`:`You keep your current office. ${w.nm} is the new face to watch.`}`}

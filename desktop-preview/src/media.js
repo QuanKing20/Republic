@@ -98,7 +98,7 @@
     const face=person?`<figure>${portrait(person,208,"priority")}<figcaption>${safe(person.nm)} · ${safe(person.p)}</figcaption></figure>`:"";
     return `<article class="mp-lead"><div class="mp-copy"><div class="mp-kicker">${byline(x)}</div>
       <h3 tabindex="-1" id="mp-headline">${safe(line.h)}</h3>
-      <p>${safe(x.b)}${c105On()?"":safe(line.d)}</p>${c105On()&&line.d?`<p class="c105-framing"><strong>Editorial framing:</strong> ${safe(line.d.trim())}</p>`:""}</div>${face}</article>`;
+      <p>${safe(x.b)}${c105On()?"":safe(line.d)}</p>${typeof pressWhyH==="function"?pressWhyH(x):""}${c105On()&&line.d?`<p class="c105-framing"><strong>Editorial framing:</strong> ${safe(line.d.trim())}</p>`:""}</div>${face}</article>`;
   }
   function comment(x){
     if(!x)return "";
