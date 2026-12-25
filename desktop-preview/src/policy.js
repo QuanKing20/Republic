@@ -120,7 +120,10 @@ PROV.defense={sup:"full",val:(p,x)=>{const nv=(x.dfx||0)+p.d;if(Math.abs(p.d)>40
  on:(s,it)=>nationalBounded(s,it,"dfx",.6,1.9,1,true),off:(s,it)=>nationalBounded(s,it,"dfx",.6,1.9,-1,true),
  tk:(s,it)=>{if(s===G.S[G.home]&&G.F)it.out.index=+G.F.dfx.toFixed(2)},
  msg:(p,s,A,B)=>`${p.d>0?"More defense spending builds readiness and deters crises over several years, and raises federal borrowing unless offset":"Less defense spending saves federal money, but readiness slowly erodes and crises can become more dangerous"}. It does not change this state's economy directly; contractors and bases feel it through federal outlays.`};
-const D=(p,s,f)=>PROV[p.t].desc(p,f?natView(s):s)+(p.aud?", with audits and enforcement":"");
+// Timing the player wrote ("for 5 years", "expires in 5 years", "takes effect in 2 years") is part of the provision, so the analysis says what the parser understood.
+const timeNote=p=>{const mo=q=>q<4?`${q} quarter${q==1?"":"s"}`:q%4==0?`${q/4} year${q==4?"":"s"}`:`${(q/4).toFixed(1).replace(/\.0$/,"")} years`,o=[];
+ if(p.t!="housing"&&p.t!="grant"&&p.len!=null)o.push(`for ${mo(p.len)}`);if(p.until!=null)o.push(`expiring in ${mo(p.until)}`);if(p.dl)o.push(`starting in ${mo(p.dl)}`);return o.length?` (${o.join(", ")})`:""};
+const D=(p,s,f)=>PROV[p.t].desc(p,f?natView(s):s)+(p.aud?", with audits and enforcement":"")+timeNote(p);
 // ---- enacted-law engine
 function mkLaw(id,title,P,now,dl){return{id,title,q:now,st:"active",items:P.map(p=>{const start=now+(p.dl??dl??0);let len=p.len;
  if(p.t=="grant"&&len==null)len=4;if(p.t=="housing"&&len==null)len=16;

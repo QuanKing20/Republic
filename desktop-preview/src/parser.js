@@ -3,27 +3,30 @@
 // anything not understood goes to `bad` with a reason; modeling gaps go to `warn`/p.note.
 // Mechanism-specific parsers live in policy.js (PARSERS); this file handles text, numbers, dates and validation.
 const LIM={tax:STATE_TAX_POLICY_RANGE,taxStep:10,mw:MW_POLICY_RANGE,mwStep:15,regStep:5,spMult:3,maxProv:12,progPC:1200,maxQ:40,maxLen:2000},LIMF={inc:[5,45],sal:[0,10],corp:[5,40],prop:[0,5]},LIMT=(s,k)=>s.$fed?LIMF[k]:LIM.tax[k];
-const NUMW={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,fifteen:15,twenty:20};
+const NUMW={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,hundred:100,"twenty-five":25,"seventy-five":75};
 const NEG=/\b(do not|does not|did not|don't|doesn't|shall not|must not|should not|cannot|can't|never|no longer|not|without|except|unless|prohibit\w*|forbid\w*|forbidden|outlaw\w*|disallow\w*|halt|prevent\w*|moratorium|ban|bans|banned|stop)\b|\bno (?:new|more|further)\b/;
 const MONTHS="january february march april may june july august september october november december".split(" ");
 const DN=/\b(cut|cuts|lower|reduce|decrease|repeal|abolish|eliminate|scrap|slash|deregulat\w*|loosen|relax|streamline|trim|shrink|end)\b/,UP=/\b(raise|increase|hike|add|boost|expand|tighten|strengthen|stricter|strict|more|spend|appropriate|allocate|invest|fund|create)\b/,ZERO=/\b(repeal|abolish|eliminate|scrap|end)\b/;
-const TAXN={inc:/\bincome\b/,sal:/\b(sales|vat)\b/,corp:/\b(corporate|corporation|corporations|business)\b/,prop:/\bproperty\b/};
+const TAXN={inc:/(?<!\b(?:low|middle|moderate|high|lower|upper)[- ])\bincome\b/,sal:/\b(sales|vat)\b/,corp:/\b(corporate|corporation|corporations|business)\b/,prop:/\bproperty\b/};
 const UNIT={trillion:1e12,billion:1e9,bn:1e9,b:1e9,million:1e6,mm:1e6,m:1e6,thousand:1e3,k:1e3};
 function qIndex(yr,q){return(yr-2027)*4+q-1}
 const unitQ=(u,v)=>u=="year"?Math.round(v*4):u=="month"?Math.ceil(v/3):Math.round(v);
 function cut(c,m){return(c.slice(0,m.index)+" "+c.slice(m.index+m[0].length)).replace(/\s+/g," ").trim()}
 function takeExp(c){let m,len=null,until=null; // expiration: "for 3 years", "expires in 5 years", "until 2032"
- if(m=c.match(/\b(?:for|lasting)\s+(?:the\s+next\s+)?(\d+(?:\.\d+)?)\s*(year|month|quarter)s?\b/))len=unitQ(m[2],+m[1]);
- else if(m=c.match(/\b(?:expires?|sunsets?|ends?|terminates?|lapses?)\s+(?:in|after)\s+(\d+(?:\.\d+)?)\s*(year|month|quarter)s?\b/))until=unitQ(m[2],+m[1]);
+ if(m=c.match(/\b(?:for|lasting|lasts?|runs?\s+for|(?:remains?|stays?)\s+in\s+(?:effect|force)\s+for)\s+(?:the\s+next\s+)?(\d+(?:\.\d+)?)\s*(year|month|quarter)s?\b/))len=unitQ(m[2],+m[1]);
+ else if(m=c.match(/\b(?:expires?|expiring|sunsets?|sunsetting|sunset\s+it|ends?|ending|terminates?|lapses?)\s+(?:in|after)\s+(\d+(?:\.\d+)?)\s*(year|month|quarter)s?\b/))until=unitQ(m[2],+m[1]);
  else if(m=c.match(/\b(?:until|through|expires?|sunsets?|ends?)\s+(?:(?:on|in|at the end of)\s+)?(?:q([1-4])\s+)?(20\d\d)\b/))until=qIndex(+m[2],m[1]?+m[1]:1)+(/through/.test(m[0])?(m[1]?1:4):0)-G.n.q;
  if(m)c=cut(c,m);return{c,len,until}}
+// words that only point back at an earlier provision ("this program", "the law will", "it"): a sentence made of these plus a time limit or date modifies what came before
+const ORPHW=new Set("which who and both this the that these those it its takes effect change program programs law act bill provision provisions section measure policy funding spending credit exemption tax change changes increase cut rule requirement benefit grant will shall would is are set to should then also appropriation expenditure legislation".split(" "));
+const ORPH=c=>{const w=c.replace(/[^a-z\s]/g," ").split(/\s+/).filter(Boolean);return w.length>0&&w.length<=6&&w.every(x=>ORPHW.has(x))};
 function takeDate(c){ // effective date -> {c:rest,dl}|{c,err}
  let m,dl=null;const cur=G.n.q;
- if(m=c.match(/\b(?:in|after)\s+(\d+(?:\.\d+)?)\s*(year|month|quarter)s?\b/))dl=unitQ(m[2],+m[1]);
- else if(m=c.match(/\bnext year\b/))dl=4-cur%4;
+ if(m=c.match(/\b(?:(?:starting|beginning|commencing|effective|(?:takes?|taking|to take)\s+effect|to\s+(?:start|begin))\s+)?(?:in|after)\s+(\d+(?:\.\d+)?)\s*(year|month|quarter)s?\b/))dl=unitQ(m[2],+m[1]);
+ else if(m=c.match(/\b(?:(?:starting|beginning|commencing|effective|(?:takes?|taking|to take)\s+effect)\s+)?next year\b/))dl=4-cur%4;
  else if(m=c.match(/\b(?:starting|beginning|effective|from|as of|in|on|by)\s+(?:(january|february|march|april|may|june|july|august|september|october|november|december)\s+)?(?:q([1-4])\s+)?(20\d\d)\b/)){
   const q=m[2]?+m[2]:m[1]?Math.floor(MONTHS.indexOf(m[1])/3)+1:1;dl=qIndex(+m[3],q)-cur;if(dl<0)return{c,err:"that effective date has already passed"}}
- else if(m=c.match(/\b(?:effective\s+)?immediately\b/))dl=0;
+ else if(m=c.match(/\b(?:(?:effective|(?:takes?|taking|to take)\s+effect|starting|beginning)\s+)?immediately\b/))dl=0;
  if(m){c=cut(c,m);if(dl>LIM.maxQ)return{c,err:"effective dates more than 10 years out are not allowed"}}
  return{c,dl}}
 function money(c){let m=c.match(/\$\s*(\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand|bn|b|m|k)?\b/)||c.match(/(\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand|bn|mm|m|b|k)\b/);
@@ -95,17 +98,18 @@ const geoPlace=c=>{const m=c.match(GEOC);return m?m[0]:null};
 function parse(t,s,fed){if(fed)s=natView(s);const bad=[],warn=[],all=[];let gdl=null,res=false,hasFund=false,title=null;
  t=String(t||"");if(t.length>LIM.maxLen){return{P:[],bad:[{c:t.slice(0,60)+"…",why:`bill text is longer than ${LIM.maxLen} characters`}],warn,dl:0,fund:{},sup:{full:0,partial:0,unsupported:1},title}}
  const tm=t.match(/^\s*(?:title|name)\s*:\s*([^\n;]+)/i);if(tm){title=tm[1].trim().slice(0,60);t=t.slice(tm[0].length)}
- t=t.toLowerCase().replace(/(^|[^\w.])\.(?=\d)/g,"$10.").replace(/\b(violence|crime|gang) prevention\b/g,"$1 reduction").replace(/(\d),(?=\d{3}\b)/g,"$1").replace(/(\d)\s*%/g,"$1 percent").replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)\b(?=\s*(?:years?|months?|quarters?|points?|percent|million|billion|dollars?))/g,(x,w)=>NUMW[w]);
+ t=t.toLowerCase().replace(/(^|[^\w.])\.(?=\d)/g,"$10.").replace(/\b(violence|crime|gang) prevention\b/g,"$1 reduction").replace(/(\d),(?=\d{3}\b)/g,"$1").replace(/(\d)\s*%/g,"$1 percent").replace(/\bhalf\s+(?:a|of\s+a)\s+(?:percentage\s+)?(point|percent)\b/g,"0.5 $1").replace(/\b(?:a\s+)?quarter\s+(?:of\s+a\s+)?(?:percentage\s+)?(point|percent)\b/g,"0.25 $1").replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty-five|twenty|thirty|forty|fifty|sixty|seventy-five|seventy|eighty|ninety|hundred)\b(?=\s*(?:years?|months?|quarters?|points?|percent|million|billion|thousand|dollars?))/g,(x,w)=>NUMW[w]);
  const AM="\\$?\\d+(?:\\.\\d+)?\\s*(?:k|thousand|million|m)?",dl$=a=>a.trim().startsWith("$")?a.trim():"$"+a.trim();
  t=t.replace(new RegExp("\\bbetween\\s+("+AM+")\\s+(?:and|to)\\s+("+AM+")","g"),(m,a,b)=>"between "+dl$(a)+" thru "+dl$(b)).replace(new RegExp("\\b(?:over|above|more than)\\s+("+AM+")\\s+(?:and|but)\\s+(?:under|below|less than)\\s+("+AM+")","g"),(m,a,b)=>"between "+dl$(a)+" thru "+dl$(b));
+ t=t.replace(/\b(?:people|residents|persons|adults|citizens|those|everyone|anyone)\s+(?:over|older than|aged)\s+6[05](?:\s+(?:and|or)\s+(?:over|older|up))?\b/g,"seniors").replace(/\b6[05]\s+(?:and|or)\s+(?:over|older)\b/g,"seniors");
  const GW="(?:seniors?|elderly|retirees?|veterans?|children|kids|students?|disabled|farmers?|women|immigrants?|teachers?|renters?|homeowners?|nurses?|minorities|small businesses)";
  for(let i=0;i<4;i++)t=t.replace(new RegExp("\\b("+GW+")\\s*(?:,\\s*and\\s+|,\\s*|\\s+and\\s+|\\s+or\\s+)(?="+GW+"\\b)","g"),"$1 plus ");
  {const ES="(?:solar|wind|nuclear|natural gas|gas|coal|hydro\\w*|renewables?|geothermal)";for(let i=0;i<4;i++)t=t.replace(new RegExp("\\b("+ES+")(?:\\s+(?:power|energy|plants?|farms?|projects?))?\\s*(?:,\\s*and\\s+|,\\s*|\\s+and\\s+|\\s+or\\s+)(?="+ES+"\\b)","g"),"$1 plus ");
   // a target year in an energy rule ("by 2040") is not an effective date
   t=t.split(/([;\n]|\.(?!\d))/).map(z=>/\b(coal|renewables?|clean|carbon|emissions?)\b/.test(z)&&/\b(require\w*|phase|close|retire|shut|cut|reduce|standard|mandate|limit)\b/.test(z)?z.replace(/\bby\s+(20\d\d)\b/g,"target $1"):z).join("")}
- const x={tx:{...s.tx},mw:s.mw,reg:s.reg,sp:{...s.sp},cmw:s.cmw||0,dbr:0,pc:0,ex:{},rc:0},cur0=()=>Object.assign(Object.create(s),{tx:x.tx,mw:x.mw,reg:x.reg,sp:x.sp});
+ let prevStart=0,curStart=0,cld={};const x={tx:{...s.tx},mw:s.mw,reg:s.reg,sp:{...s.sp},cmw:s.cmw||0,dbr:0,pc:0,ex:{},rc:0},cur0=()=>Object.assign(Object.create(s),{tx:x.tx,mw:x.mw,reg:x.reg,sp:x.sp});
  const go=(txt,isFund)=>{
-  txt.split(/[;\n]|\.(?!\d)/).map(q=>q.trim()).filter(Boolean).forEach(cl=>{
+  txt.split(/[;\n]|\.(?!\d)/).map(q=>q.trim()).filter(Boolean).forEach(cl=>{prevStart=curStart;curStart=all.length;cld={};
    const rm=cl.match(/,?\s*\b(?:from|using|out of|drawn from)\s+(?:the\s+)?(?:state\s+)?(?:reserve|rainy.day fund|surplus)\b/);if(rm){res=hasFund=true;cl=cl.replace(rm[0],"")}
    const f=parseFunding(cl);cl=f.main;
    if(f.fund){hasFund=true;if(/\b(reserve|rainy|surplus)\b/.test(f.fund))res=true;else go(f.fund,true)}
@@ -113,13 +117,24 @@ function parse(t,s,fed){if(fed)s=natView(s);const bad=[],warn=[],all=[];let gdl=
    segs.forEach(g=>{buf=buf?buf+" "+g:g;if(/\d/.test(g)||/\b(repeal|abolish|eliminate|scrap|rescind|freeze|cancel)\b/.test(g)||/\b(immediately|next year)\b/.test(g)){m.push(buf);buf=""}});if(buf)m.push(buf);
    let dir=0;const mark=all.length;
    m.forEach(sg0=>{const e=takeExp(sg0),d=takeDate(e.c);if(d.err){bad.push({c:sg0,why:d.err});return}
+    // A sentence or phrase that only limits what came before ("This program expires in 5 years.", "The law takes effect in 2 years.", "..., expiring in 4 years") or what follows ("Beginning in 2 years, spend ...") carries no provision of its own.
+    if((e.len!=null||e.until!=null||d.dl!=null)&&(!d.c.replace(/[^a-z$\d]/g,"")||ORPH(d.c))){const whole=/\b(?:act|bill|law|legislation)\b/.test(d.c),here=all.slice(mark),pool=whole?all:here.length?here:all.slice(prevStart,curStart),lone=cl===sg0||m.length==1;
+     if(!here.length&&m.length>1&&!whole){if(e.len!=null)cld.len=e.len;if(e.until!=null)cld.until=e.until;if(d.dl!=null)cld.dl=d.dl;return}
+     if(e.len!=null||e.until!=null){if(!pool.length){bad.push({c:sg0,why:"there is no earlier provision for this time limit to apply to; put it in the same sentence (“for 5 years”)"});return}
+      if((e.len!=null&&(e.len<1||e.len>LIM.maxQ*2))||(e.until!=null&&(e.until<1||e.until>LIM.maxQ*2))){bad.push({c:sg0,why:"duration must be between 1 quarter and 20 years"});return}
+      for(const p of pool){if(e.len!=null&&p.len==null)p.len=e.len;if(e.until!=null&&p.until==null)p.until=e.until}}
+     if(d.dl!=null){if(whole||lone||!pool.length)gdl=d.dl;else pool.forEach(p=>{if(p.dl==null)p.dl=d.dl})}return}
     if(!d.c.replace(/[^a-z$\d]/g,"")){if(d.dl!=null){if(cl===sg0||m.length==1)gdl=d.dl;else all.slice(mark).forEach(p=>{if(p.dl==null)p.dl=d.dl})}return}
     const geo=geoPlace(d.c);if(geo){bad.push({c:sg0,why:`“${geo}” is a place inside the state: provisions here cannot be targeted at one city or county and would silently become statewide, so name no place`});return}
     const r=seg1(d.c,dir,cur0());if(DN.test(d.c))dir=-1;else if(UP.test(d.c))dir=1;
     r.W.forEach(w=>warn.includes(w)||warn.push(w));if(r.bad){bad.push(r.bad);return}
-    r.P.forEach(p=>{if(p.t!="repeal"||d.dl!=null)p.dl=d.dl;if(e.len!=null&&p.len==null)p.len=e.len;if(e.until!=null)p.until=e.until;if(isFund)p.f=1;
+    r.P.forEach(p=>{if(p.t!="repeal"||d.dl!=null)p.dl=d.dl;if(e.len!=null&&p.len==null)p.len=e.len;if(e.until!=null)p.until=e.until;if(p.dl==null&&cld.dl!=null)p.dl=cld.dl;if(p.len==null&&cld.len!=null)p.len=cld.len;if(p.until==null&&cld.until!=null)p.until=cld.until;if(isFund)p.f=1;
      if(p.dl==null&&gdl!=null)p.dl=gdl;const why=vld(p,x,s,all.length);if(why){bad.push({c:d.c,why});return}
-     const T=PROV[p.t];p.sup=T.sup;if(T.note)p.note=T.note;all.push(p)})})});
+     const T=PROV[p.t];p.sup=T.sup;if(T.note)p.note=T.note;all.push(p)})});
+   // "It takes effect in 2 years and expires in 4 years." has no provision of its own: both limits go to the sentence before.
+   if(all.length===mark&&(cld.len!=null||cld.until!=null||cld.dl!=null)){const pool=all.slice(prevStart,curStart);
+    if(cld.len!=null||cld.until!=null){if(!pool.length)bad.push({c:cl,why:"there is no earlier provision for this time limit to apply to; put it in the same sentence (“for 5 years”)"});else pool.forEach(p=>{if(cld.len!=null&&p.len==null)p.len=cld.len;if(cld.until!=null&&p.until==null)p.until=cld.until})}
+    if(cld.dl!=null){if(pool.length)pool.forEach(p=>{if(p.dl==null)p.dl=cld.dl});else gdl=cld.dl}}})
  };
  go(t,false);
  all.forEach(p=>{if(p.dl==null)p.dl=gdl==null?0:gdl});

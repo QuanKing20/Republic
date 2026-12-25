@@ -274,12 +274,14 @@ function firstDay(){if(G.off===1||G.off===2)return firstDayExec();const h=h0(),m
 function officeElectionH(){const E=electionPrep();if(!E)return"";
  // Where the real-scale money layer exists (mny: office and state), the card prints real dollars for this state; otherwise the game's own units.
  const M=x=>typeof mny=="function"?mny(x,E.key,G.home):balMon(x);
+ // The cost is what winners really spent (mreal, in $k, per office and state), not the game's own "well funded" line, which is the same flat figure in every state.
+ const avg=typeof mreal=="function"&&typeof usdM=="function"?usdM(mreal(E.key,G.home)/1000):"";
  const near=E.qs<=2?"last":E.qs<=4?"soon":"plan",
   head=near==="last"?"The election is almost here":near==="soon"?"Start raising money now":"Plan your campaign money",
   when=E.qs<=0?"This is the election quarter.":`${E.qs} quarter${E.qs==1?"":"s"} away`,
   need=E.slots<=E.qs*E.perQ?`At about ${M(E.per)} a fundraising slot, closing the gap takes about ${E.slots} slot${E.slots==1?"":"s"}; you have ${E.perQ} a quarter, shared with your bills and constituents.`:`At about ${M(E.per)} a fundraising slot, closing the gap takes about ${E.slots} slots, more than the ${E.qs*E.perQ} left before election day. Expect to run on less.`;
  return`<section class="c office-election office-election-${near}" aria-label="Election forecast"><header class="office-sec-head"><div><small class="command-kicker">Election day ${esc(E.day)} · ${esc(when)}</small><h2>${esc(head)}</h2></div></header>
-  <p>A well-funded race for ${esc(E.name)} takes about <b>${M(E.well)}</b>. You have <b>${M(Math.max(0,E.have))}</b>. ${esc(need)} Money buys advertising and field work; it does not win the race by itself.</p>
+  <p>${avg?`The average winning campaign for ${esc(E.name)} costs about <b>${avg}</b>.`:`A well-funded race for ${esc(E.name)} takes about <b>${M(E.well)}</b>.`} You have <b>${M(Math.max(0,E.have))}</b>. ${esc(need)} Money buys advertising and field work; it does not win the race by itself.</p>
   ${E.fil?`<p class="m">${E.fil.open?`Filing closes ${esc(E.fil.txt)}${E.fil.left==null?"":E.fil.left<=0?", this quarter":`, ${E.fil.left} quarter${E.fil.left==1?"":"s"} from now`}.`:"The filing deadline for this election has passed."}</p>`:""}
   ${E.bar?`<p class="m">Before you can file: ${esc(E.bar)}.</p>`:""}
   <div class="office-act-row"><button onclick="fund()" ${G.cap<1?'disabled title="Your schedule is full this quarter."':""}>Raise money (1 slot)</button> <button class="s" onclick="tab='Elections';render()">Open the Elections tab</button></div></section>`}
@@ -316,10 +318,12 @@ function officeHeaderH(former=false){
  </section>`}
 function officeStoryRow(s){
  const st=sxStatus(s),category=(SXC[s.k]||SXC.gen)[2];
- return`<div class="office-row office-story"><div><small class="tag">${esc(category)}</small><b>${esc(s.t||category)}</b><p>${esc((s.log[s.log.length-1]||{}).t||"")}</p></div><button onclick="SXV=${s.id};tab='Stories';render()">${esc(st.lbl)}</button></div>`}
+ const cp=Object.values(s.cast||{}).find(x=>x&&x.k=="p"),tf=typeof cpTitleFace==="function"?cpTitleFace(s.t,cp?who(cp.id):null):null,pp=tf?tf.m:null;
+ return`<div class="office-row office-story">${pp?`<span class="office-face">${cpFace(pp,40,"",pp.nm+(pp.job?", "+pp.job:""))}<small class="cps-who">${esc(pp.nm)}</small></span>`:""}<div><small class="tag">${esc(category)}</small><b>${esc(s.t||category)}</b><p>${esc((s.log[s.log.length-1]||{}).t||"")}</p></div><button onclick="SXV=${s.id};tab='Stories';render()">${esc(st.lbl)}</button></div>`}
 function officeSignatureRow(b){
  let line="";try{line=b.p&&b.p.length?D(b.p[0],h0(),b.lvl=="F"):""}catch(e){}
- return`<div class="office-row office-signature"><div><small class="tag">Awaiting your signature</small><b>${esc(b.t)}</b><p>${esc(line||"It has passed both chambers and waits on you.")}</p></div><button onclick="tab='Legislature';CHV='${b.ch}';G.foc=${b.id};render()">Review for signature</button></div>`}
+ const sp=b.sp&&b.sp.id&&typeof cpFace==="function"?who(b.sp.id):null;
+ return`<div class="office-row office-signature">${sp?`<span class="office-face">${cpFace(sp,40,"",sp.nm+" (sponsor)")}<small class="cps-who">${esc(sp.nm)}, sponsor</small></span>`:""}<div><small class="tag">Awaiting your signature</small><b>${esc(b.t)}</b><p>${esc(line||"It has passed both chambers and waits on you.")}</p></div><button onclick="tab='Legislature';CHV='${b.ch}';G.foc=${b.id};render()">Review for signature</button></div>`}
 // A quiet quarter used to leave the desk as a large empty card. A member's quarter is not
 // empty: the chamber has business, they hold committee seats and the next election has a
 // date. Every line here is read from the model; nothing is invented and nothing is a bonus.
@@ -480,7 +484,7 @@ function officePlatformH(){
  return`<details class="c office-platform"><summary><span>Your platform</span><b>${G.plat.length} of 3</b></summary><p class="m">Choose up to three issues you promised to work on. Voters hold you to them.</p>${platChips()}</details>`}
 function officeStaffH(){
  const inc=OFFB[G.off]||0,pay=SAL*(G.stf||0),run=G.stf?Math.floor((G.bud||0)/pay):0;
- return`<section class="c office-staff"><h3>Staff and budget</h3><div class="row"><span>${G.stf||0} of ${STAFFMAX} staff ${hp("stf")}<br><small class="m">+${omny(inc)} a quarter · salaries ${omny(pay)}${G.stf?` · ${run} quarter${run===1?"":"s"} of payroll in the bank`:" · no payroll yet"}</small></span></div><p class="m office-staff-note">Each staffer adds a schedule slot and room to prepare one more ${G.off===1||G.off===2?"request to the legislature":"bill"} a quarter — ${slotMax()} slots and ${fileMax()} ${G.off===1||G.off===2?"requests":"bills"} at present.${G.stf?" The chief of staff writes your briefing; the district office answers letters while you are on the floor.":" Without staff you write your own briefing and answer every letter yourself."}</p><button class="s" onclick="hire()" ${G.stf>=STAFFMAX||!inc?"disabled":""} title="${G.stf>=STAFFMAX?"Your office is fully staffed.":!inc?"You hold no office, so there is no payroll.":""}">Hire a staffer (${omny(SAL)}/qtr)</button> <button class="s" onclick="letGo()" ${G.stf?"":"disabled"} title="${G.stf?"":"You have no staff to let go."}">Let one go</button></section>`}
+ return`<section class="c office-staff"><h3>Staff and budget</h3>${typeof payTxt=="function"&&payTxt(G.off)?`<p class="m office-pay">${payTxt(G.off)}</p>`:""}<div class="row"><span>${G.stf||0} of ${STAFFMAX} staff ${hp("stf")}<br><small class="m">+${omny(inc)} a quarter · salaries ${omny(pay)}${G.stf?` · ${run} quarter${run===1?"":"s"} of payroll in the bank`:" · no payroll yet"}</small></span></div><p class="m office-staff-note">Each staffer adds a schedule slot and room to prepare one more ${G.off===1||G.off===2?"request to the legislature":"bill"} a quarter — ${slotMax()} slots and ${fileMax()} ${G.off===1||G.off===2?"requests":"bills"} at present.${G.stf?" The chief of staff writes your briefing; the district office answers letters while you are on the floor.":" Without staff you write your own briefing and answer every letter yourself."}</p><button class="s" onclick="hire()" ${G.stf>=STAFFMAX||!inc?"disabled":""} title="${G.stf>=STAFFMAX?"Your office is fully staffed.":!inc?"You hold no office, so there is no payroll.":""}">Hire a staffer (${omny(SAL)}/qtr)</button> <button class="s" onclick="letGo()" ${G.stf?"":"disabled"} title="${G.stf?"":"You have no staff to let go."}">Let one go</button></section>`}
 
 const officeMeNm=()=>G.me&&G.me.nm?G.me.nm:"";
 function officePressH(){
