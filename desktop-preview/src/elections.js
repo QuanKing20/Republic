@@ -380,6 +380,28 @@ function elDesignC() {
 
 // ---- Centerpiece visuals (pure rendering from real state: no G changes, no rnd(), no new people) ----
 function cpHeld() { return G.off == 1 ? "gov" : G.off == 2 ? "pres" : G.off == 0 ? ({ SS: "ss", USH: "ush", USS: "uss" }[pch()] || "seat") : null; }
+// ---- Shared face and place pieces (round 12). One face per person everywhere: portrait() is derived from the person's id and look,
+// never from the tab. cpFace rings it with a tone; cpMapH draws the real map with the home state and the states in play marked.
+function cpFace(m, sz, tone, label) {
+  if (!m) return `<i class="cpf cpf-vac" style="width:${sz}px;height:${sz}px" title="No one yet">?</i>`;
+  const t = label || m.nm || "";
+  return `<span class="cpf${tone ? " cpf-" + tone : ""}" style="width:${sz}px;height:${sz}px" title="${esc(t)}" data-pid="${esc(String(m.id))}">${portrait(m, sz)}</span>`;
+}
+function cpMapH(play, opt) {
+  opt = opt || {}; const all = play === "all", set = new Set(Array.isArray(play) ? play : []);
+  const fill = id => id === G.home ? "#c49a3a" : (all || set.has(id)) ? "#3f8f8a" : "#223140";
+  const cap = opt.cap ? `<figcaption>${esc(opt.cap)}</figcaption>` : "";
+  let svg = usMap({ fill, home: G.home, small: true, labels: false, tip: id => sn(id) });
+  if (opt.zoom && typeof MAPD != "undefined" && MAPD[G.home]) {
+    // frame the home state with its neighbours: the bounding box of its outline, padded, at the figure's aspect ratio
+    const n = (MAPD[G.home].d.match(/-?\d+\.?\d*/g) || []).map(Number), xs = n.filter((_, i) => i % 2 == 0), ys = n.filter((_, i) => i % 2 == 1);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const w = Math.max(190, (x1 - x0) * 1.9, (y1 - y0) * 1.9 * 1.7), h = w / 1.7;
+    svg = svg.replace('viewBox="0 0 975 610"', `viewBox="${(cx - w / 2).toFixed(0)} ${(cy - h / 2).toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}"`);
+  }
+  return `<figure class="cp-map" aria-label="${esc(opt.label || "Map of the United States")}">${svg}${cap}</figure>`;
+}
+
 function cpRoadH() {
   const y0 = NEXTY(), ys = Array.from({ length: 10 }, (_, i) => y0 + i), held = cpHeld(), rows = [];
   for (const k of ["seat", "ss", "ush", "uss", "gov", "pres"]) {
@@ -400,7 +422,7 @@ function cpRoadH() {
   const head = first ? `Your next chance: ${first.r.t}, ${first.y}` : "No race is open to you in the next ten years";
   const th = ys.map((y, i) => `<th scope="col" class="${i == 0 ? "now" : ""}">${y}</th>`).join("");
   const body = rows.map(r => `<tr class="cpr-${r.st}"><th scope="row">${esc(r.t)}<small>${r.why}</small></th>${r.ups.map((u, i) => `<td class="${i == 0 ? "now" : ""}">${u ? `<i class="cp-dot cp-${r.capped && r.capped[i] ? "barred" : r.st}" title="${esc(r.t)}, ${ys[i]}: ${r.capped && r.capped[i] ? "term limit reached" : r.full || r.why}"></i><span class="cp-sr">${r.why}</span>` : ""}</td>`).join("")}</tr>`).join("");
-  return `<section class="cp cp-road" aria-labelledby="cp-road-t"><header><span class="cp-kick">The road ahead</span><h2 id="cp-road-t">${esc(head)}</h2></header><div class="cp-scroll"><table><caption class="cp-sr">Election years for each office over the next ten years. A dot is a general election.</caption><thead><tr><td></td>${th}</tr></thead><tbody>${body}</tbody></table></div><footer class="cp-leg"><span><i class="cp-dot cp-held"></i>You hold it</span><span><i class="cp-dot cp-open"></i>Open to you</span><span><i class="cp-dot cp-fix"></i>Open once you pay or collect signatures</span><span><i class="cp-dot cp-wait"></i>Cannot run yet</span><span><i class="cp-dot cp-barred"></i>Barred by law</span><small>Eligibility is shown as of today.</small></footer></section>`;
+  return `<section class="cp cp-road" aria-labelledby="cp-road-t"><header class="cp-road-h"><div><span class="cp-kick">The road ahead</span><h2 id="cp-road-t">${esc(head)}</h2></div>${cpMapH(first && first.r.k == "pres" ? "all" : [], { zoom: !(first && first.r.k == "pres"), label: "Where your next race is held", cap: first ? (first.r.k == "pres" ? "A presidential race is national" : sn(G.home) + " is where you would run") : sn(G.home) })}</header><div class="cp-scroll"><table><caption class="cp-sr">Election years for each office over the next ten years. A dot is a general election.</caption><thead><tr><td></td>${th}</tr></thead><tbody>${body}</tbody></table></div><footer class="cp-leg"><span><i class="cp-dot cp-held"></i>You hold it</span><span><i class="cp-dot cp-open"></i>Open to you</span><span><i class="cp-dot cp-fix"></i>Open once you pay or collect signatures</span><span><i class="cp-dot cp-wait"></i>Cannot run yet</span><span><i class="cp-dot cp-barred"></i>Barred by law</span><small>Eligibility is shown as of today.</small></footer></section>`;
 }
 function cpCareerH() {
   const ms = G.ms || [], held = cpHeld(), me = G.me, yr = x => (String(x.q).match(/\d{4}/) || [""])[0];
@@ -478,9 +500,9 @@ function cpExecH() {
   const avg = Math.round(L.reduce((s, a) => s + (a.perf || 0), 0) / L.length);
   const cells = L.map(a => {
     const h = headOf(a), p = Math.round(a.perf || 0), tone = p < 40 ? "b" : p < 60 ? "w" : "g", nm = agNm(l, a.id).replace("State Department of ", "").replace("Department of ", "");
-    return `<div class="cp-ag" role="listitem"><span class="cp-ag-f">${h ? portrait(h, 40) : `<i class="cp-vac" title="No confirmed head">?</i>`}</span><span class="cp-ag-t"><b>${esc(nm)}</b><small>${h ? esc(h.nm) : "Acting head only"}</small></span><span class="cp-ag-bar cp-t-${tone}" role="img" aria-label="Performance ${p} of 100"><i style="width:${p}%"></i></span><span class="cp-ag-n">${p}</span></div>`;
+    return `<div class="cp-ag" role="listitem"><span class="cp-ag-f">${h ? cpFace(h, 40, tone) : `<i class="cp-vac" title="No confirmed head">?</i>`}</span><span class="cp-ag-t"><b>${esc(nm)}</b><small>${h ? esc(h.nm) : "Acting head only"}</small></span><span class="cp-ag-bar cp-t-${tone}" role="img" aria-label="Performance ${p} of 100"><i style="width:${p}%"></i></span><span class="cp-ag-n">${p}</span></div>`;
   }).join("");
-  return `<section class="cp cp-exec" aria-labelledby="cp-exec-t"><header><span class="cp-kick">The administration</span><h2 id="cp-exec-t">How the departments are performing: ${avg} of 100 on average</h2></header><div class="cp-ags" role="list">${cells}</div></section>`;
+  return `<section class="cp cp-exec" aria-labelledby="cp-exec-t"><header class="cp-road-h"><div><span class="cp-kick">The administration</span><h2 id="cp-exec-t">How the departments are performing: ${avg} of 100 on average</h2></div>${l === "S" ? cpMapH([], { zoom: true, label: "The state you govern", cap: sn(G.home) }) : cpMapH("all", { label: "The nation you govern", cap: "The whole Union" })}</header><div class="cp-ags" role="list">${cells}</div></section>`;
 }
 // Courts: the bench's balance and where the docket stands, for the level the Courts tab is showing.
 function cpCourtsH() {

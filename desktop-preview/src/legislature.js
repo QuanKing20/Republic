@@ -337,6 +337,13 @@ const LGX = (() => {
     return { state: "risk", line: `Likely, not counted: 51 would pass it, but 60 are needed to end a filibuster. ${p.y} are projected Yea.` };
   }
 
+  /** The members who could still go either way on this bill, closest to the line first. Pure: reads votes, creates nothing. */
+  function swingOf(b, ch, committee, n) {
+    const C = committee && b.cm && G.cm && G.cm[ch] && typeof cmte === "function" ? cmte(ch, b.cm) : null;
+    const M = (C ? C.mem.map(who) : members(ch)).filter(m => m && !m.P), bb = bv(b, (b.ver && b.ver[ch]) || b.p);
+    return M.map(m => [m, Math.abs(vote(m, bb))]).sort((x, y) => x[1] - y[1] || x[0].id - y[0].id).slice(0, n).map(x => x[0]);
+  }
+
   function billPath(b) {
     if (!b || !["committee", "calendar", "conference"].includes(b.st)) return null;
     const ch = b.ch, steps = [];
@@ -352,13 +359,14 @@ const LGX = (() => {
         cs = o ? { state: o.ok ? "next" : "risk", head: o.p >= .85 ? "Chair: very likely" : o.p > .15 ? "Chair: could go either way" : "Chair: unlikely", line: E(o.line.split(/ The chair looks again| A chair is less/)[0].replace(/[.”]+$/, m => m.includes("”") ? "”" : ".")), p: o.p }
           : { state: "next", head: "Committee chair", line: `${E(C.nm)} Committee decides whether to hear it.` };
       }
+      cs.faces = chair ? [chair] : [];
       steps.push(Object.assign({ who: "Committee chair" }, cs));
       const cp = projected(b, ch);
-      steps.push({ who: "Committee vote", state: cp.y >= cp.need ? "next" : "risk", head: yeaWord(cp), line: `Likely, not counted: the ${E(C.nm)} Committee needs ${cp.need} of ${cp.tot}. Members can still change their minds.` });
+      steps.push({ who: "Committee vote", faces: swingOf(b, ch, true, 4), state: cp.y >= cp.need ? "next" : "risk", head: yeaWord(cp), line: `Likely, not counted: the ${E(C.nm)} Committee needs ${cp.need} of ${cp.tot}. Members can still change their minds.` });
     }
     if (b.st !== "conference") {
       const fp = projected(Object.assign({}, b, { st: "calendar" }), ch), sv = senateGate(b, ch, fp);
-      steps.push({ who: `${CHN[ch]} floor`, state: sv ? sv.state : fp.y >= fp.need ? "next" : "risk", head: yeaWord(fp), line: sv ? sv.line : `Likely, not counted: needs ${fp.need} of ${fp.tot}${fp.u ? `; ${fp.u} are undecided` : ""}.` });
+      steps.push({ who: `${CHN[ch]} floor`, faces: swingOf(b, ch, false, 4), state: sv ? sv.state : fp.y >= fp.need ? "next" : "risk", head: yeaWord(fp), line: sv ? sv.line : `Likely, not counted: needs ${fp.need} of ${fp.tot}${fp.u ? `; ${fp.u} are undecided` : ""}.` });
     }
     const o = typeof oth === "function" ? oth(ch) : null;
     if (o && !(b.pass && b.pass[o]) && (b.org === ch || b.st === "conference")) {
@@ -372,7 +380,7 @@ const LGX = (() => {
   function billPathH(b) {
     const steps = billPath(b);
     if (!steps || !steps.length) return "";
-    return `<ol class="lgx-path" aria-label="Who decides this bill next, as likelihoods">${steps.map(s => `<li class="lgx-path-${s.state}"><small>${E(s.who)}</small><b>${E(s.head)}</b><span>${s.line}</span></li>`).join("")}</ol>`;
+    return `<ol class="lgx-path" aria-label="Who decides this bill next, as likelihoods">${steps.map(s => `<li class="lgx-path-${s.state}"><small>${E(s.who)}</small><b>${E(s.head)}</b><span>${s.line}</span>${s.faces && s.faces.length && typeof cpFace === "function" ? `<div class="lgx-path-faces" aria-label="${s.who === "Committee chair" ? "The chair" : "Closest to the line"}">${s.faces.map(m => cpFace(m, 34, m.p === "D" ? "d" : m.p === "R" ? "r" : "", `${m.nm} (${m.p})`)).join("")}<small>${s.who === "Committee chair" ? E(s.faces[0].nm) : "Could go either way"}</small></div>` : ""}</li>`).join("")}</ol>`;
   }
 
   function ownBillsPanel(st, variant) {
@@ -649,7 +657,7 @@ const LGX = (() => {
         `<details class="lgx-full-record"><summary>Full legislative record</summary>${((G.done || []).slice(8).concat(G.arch || []).slice(0, 200)).map(b => `<article class="lgx-res"><b>${E(b.t)}</b> <small>${E(b.q0 || "")} · ${E(stageName(b))} · ${b.sp.id === 0 ? "yours" : E(nmOfId(b.sp.id))}</small><br><small>${E(b.why || "")}</small>${b.slim || typeof histH !== "function" ? "" : histH(b)}</article>`).join("") || `<p class="lgx-note">No earlier bills on file.</p>`}</details>`;
     },
     reset() { PROJ = null; },
-    billPath, billPathH, senateGate,
+    billPath, billPathH, senateGate, swingOf,
     meta: LGX_META
   };
 })();
