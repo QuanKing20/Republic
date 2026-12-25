@@ -178,7 +178,7 @@ PROV.exempt={sup:"partial",note:"group shares of the tax base are approximated b
  msg:(p,s,A)=>`Exempts about ${Math.round(exShare(s,p)*100)}% of the ${TX[p.k]}-tax base, costing roughly ${usd(exBase(s,p)*exShare(s,p))} per person a year.`};
 const FBK={inc:"inc",sal:"exc",corp:"corp",prop:"prop"},exBase=(s,p,fed)=>{const F=fed||s.$fed,rate=fed&&!s.$fed?s.ftx[FBK[p.k]]:s.tx[p.k];return y(s)*(F?FB[FBK[p.k]]:RF[p.k])*rate/100*(p.k=="corp"?s.inv:1)},exShare=(s,p)=>p.cat?CATSH[p.cat]:(p.cap?(p.k=="inc"?incB(s,p.cap):shB(s,p.cap)):1)*(p.g?Math.min(1,gsh(p.g)*(p.k=="prop"&&p.g.includes("seniors")?1.4:1)):1);
 PROV.program={sup:"full",stat:(s,p)=>p.per!=null?p.per*elig(s,p)*MAXT:p.budget/pp(s),lean:()=>.5,
- desc:p=>`${AREAN[p.area]} program: ${p.per!=null?usd(p.per)+" per recipient":usd(p.budget/1e6)+"M a year"} for ${elDesc(p)}`,
+ desc:p=>`${AREAN[p.area]} program: ${p.per!=null?usd(p.per)+" per recipient":usdM(p.budget/1e6)+" a year"} for ${elDesc(p)}`,
  val:p=>p.per!=null&&(p.per<1||p.per>50000)?"benefit must be $1–$50,000 per recipient a year":p.budget!=null&&p.budget<1e5?"program budget is too small to matter":null,
  tk(s,it,X,rat,P){const p=it.p,qa=it.rt.qa++,ra=1-rPower(.6,qa+1),el=elig(s,p);let cost,en=0;
   if(p.per!=null){en=el*P*MAXT*ra;cost=en*p.per/P}else cost=p.budget/P*ra;cost*=rat;const ad=cost*(.08+(qa<2?.04:0));
