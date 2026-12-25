@@ -62,7 +62,7 @@ function xgQueue(X) {
   const out = []; let cab = false;
   for (const it of X.items) {
     const left = it.due - G.n.q; if (it.sub === "cab") cab = true;
-    out.push({ kind: it.sub === "cab" ? "cab" : "item", it, left, bill: it.bill ? G.bills.find(b => b.id == it.bill) : null, w: left * 10 + (it.sub === "cab" ? -5 : 0) - (it.pri || 0) });
+    out.push({ kind: it.sub === "cab" ? "cab" : "item", it, left, bill: it.bill ? G.bills.find(b => b.id == it.bill) : null, w: left * 10 + (it.sub === "cab" ? -5 : 0) - (it.pri || 0) - (it.fu ? 30 : 0) });
   }
   for (const b of X.desk) out.push({ kind: "bill", b, left: 0, w: -3 });
   if (!cab) for (const n of X.noms) out.push({ kind: "nom", n, left: 2, w: 15 });
