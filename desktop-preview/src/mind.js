@@ -94,13 +94,19 @@ function mdChallenger(ch,p,inc){const k=MDCH[ch],low=ch=="SS"?[["SH",G.leg]]:ch=
 // Amendment lets a state legislature authorize this, and most do; docs/research/npc-decision.md), choosing the member of the rung below who wants the step most and whom they trust;
 // any other seat goes to the party's strongest figure from the rung below. Only the home state has persons below the chamber, so other states' vacancies stay with newcomers.
 // Returns {w,from,how} like mdChallenger, or null. Pure: deterministic from stored fields (no rnd()).
+// How each state fills a U.S. Senate vacancy: S = special election only (no gubernatorial appointment), P = the governor must appoint someone of the departed senator's party,
+// L = the governor picks from a list the departed senator's party (Utah: the legislature) supplies, so the party holds the seat; every other state lets the governor appoint freely.
+// Sources: Pew Research Center, "How do states fill vacancies in the U.S. Senate?" (2024-08-06); Wikipedia, "United States Senate special elections" (Oregon reinstated a same-party appointment in 2025,
+// Kentucky ended appointments in 2024). Connecticut (legislature approves by two thirds, and only if a year or less remains) is treated as free appointment: to verify.
+const SVAC={KY:"S",ND:"S",RI:"S",WI:"S",AZ:"P",NV:"P",OK:"P",OR:"P",HI:"L",MD:"L",MT:"L",NC:"L",WV:"L",WY:"L",UT:"L"};
 function mdSucceed(m,ch){const k=MDCH[ch];if(!k||!m||m.P||(m.st&&m.st!=G.home&&(ch=="USH"||ch=="USS")))return null;
- const gov=G.gov,app=ch=="USS"&&gov&&!gov.P?gov:null,p=app?app.p:m.p;
+ const rule=ch=="USS"?SVAC[G.home]||"A":"A";if(rule=="S")return null; // a special election fills the seat; no appointment is allowed
+ const gov=G.gov,app=ch=="USS"&&gov&&!gov.P?gov:null,p=app&&rule=="A"?app.p:m.p;
  if(ch=="USS"&&gov&&gov.P)return null; // the player governor appoints through the desk, not here
  const low=ch=="SS"?[["SH",G.leg]]:ch=="USH"?[["SH",G.leg],["SS",G.sen]]:ch=="USS"?[["USH",G.USH.filter(x=>x.st==G.home)],["SS",G.sen]]:[];let best=null;
  for(const[lc,L]of low)for(const c of L){if(c.P||c===m||contested(c)||c.p!=p||(c.yrs||0)<2||c.sc||(c.amb||0)<=.3||!eligible(c,k))continue;
   const r=mdUtil(c,k,{open:true,inc:0}),tie=app?mdTie(app,c)[0]+(c.fac&&c.fac==app.fac?.1:0)+((c.loy||0)-.5)*.2:0,u=r.u+tie;if(u>.45&&(!best||u>best.u))best={w:c,u,from:{ch:lc},T:r.T,app}}
- if(!best)return null;best.how=app?`appointed by Governor ${app.nm} (${app.p})`:`chosen to fill the vacancy`;return best}
+ if(!best)return null;best.how=app?`appointed by Governor ${app.nm} (${app.p})${rule=='P'?', as the law requires, of the departed senator’s party':rule=='L'?', from the list the departed senator’s party supplied':''}`:`chosen to fill the vacancy`;return best}
 
 // ---- NPC political memory (docs/research/npc-politics.md): who kept faith and who broke it, remembered by the person wronged.
 // m.gr = {otherId:[weight -1..1, quarter, reason]}; weight fades linearly over MDGR quarters, so an old betrayal stops mattering unless it is repeated.
