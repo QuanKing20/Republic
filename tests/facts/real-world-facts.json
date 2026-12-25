@@ -1020,6 +1020,1006 @@
    "source": "https://en.wikipedia.org/wiki/2024_United_States_presidential_election",
    "asOf": "2024-11-05",
    "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.AL",
+   "what": "AL unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.AL.u",
+   "value": 3.6,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.AL",
+   "what": "AL minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.AL.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.AK",
+   "what": "AK unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.AK.u",
+   "value": 4.3,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.AK",
+   "what": "AK minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.AK.mw",
+   "value": 14.0,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.AZ",
+   "what": "AZ unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.AZ.u",
+   "value": 4.9,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.AZ",
+   "what": "AZ minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.AZ.mw",
+   "value": 15.15,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.AR",
+   "what": "AR unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.AR.u",
+   "value": 3.8,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.AR",
+   "what": "AR minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.AR.mw",
+   "value": 11.0,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.CA",
+   "what": "CA unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.CA.u",
+   "value": 5.0,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.CA",
+   "what": "CA minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.CA.mw",
+   "value": 16.9,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.CO",
+   "what": "CO unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.CO.u",
+   "value": 4.4,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.CO",
+   "what": "CO minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.CO.mw",
+   "value": 15.16,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.CT",
+   "what": "CT unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.CT.u",
+   "value": 5.1,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.CT",
+   "what": "CT minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.CT.mw",
+   "value": 16.94,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.DE",
+   "what": "DE unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.DE.u",
+   "value": 4.6,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.DE",
+   "what": "DE minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.DE.mw",
+   "value": 15.0,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.FL",
+   "what": "FL unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.FL.u",
+   "value": 4.1,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.FL",
+   "what": "FL minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.FL.mw",
+   "value": 15.0,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.GA",
+   "what": "GA unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.GA.u",
+   "value": 3.4,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.GA",
+   "what": "GA minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.GA.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.HI",
+   "what": "HI unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.HI.u",
+   "value": 2.7,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.HI",
+   "what": "HI minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.HI.mw",
+   "value": 16.0,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.ID",
+   "what": "ID unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.ID.u",
+   "value": 3.7,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.ID",
+   "what": "ID minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.ID.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.IL",
+   "what": "IL unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.IL.u",
+   "value": 4.3,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.IL",
+   "what": "IL minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.IL.mw",
+   "value": 15.0,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.IN",
+   "what": "IN unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.IN.u",
+   "value": 3.5,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.IN",
+   "what": "IN minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.IN.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.IA",
+   "what": "IA unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.IA.u",
+   "value": 3.3,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.IA",
+   "what": "IA minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.IA.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.KS",
+   "what": "KS unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.KS.u",
+   "value": 3.9,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.KS",
+   "what": "KS minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.KS.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.KY",
+   "what": "KY unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.KY.u",
+   "value": 4.3,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.KY",
+   "what": "KY minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.KY.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.LA",
+   "what": "LA unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.LA.u",
+   "value": 3.8,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.LA",
+   "what": "LA minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.LA.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.ME",
+   "what": "ME unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.ME.u",
+   "value": 3.3,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.ME",
+   "what": "ME minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.ME.mw",
+   "value": 15.1,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.MD",
+   "what": "MD unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.MD.u",
+   "value": 3.7,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.MD",
+   "what": "MD minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.MD.mw",
+   "value": 15.0,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.MA",
+   "what": "MA unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.MA.u",
+   "value": 4.1,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.MA",
+   "what": "MA minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.MA.mw",
+   "value": 15.0,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.MI",
+   "what": "MI unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.MI.u",
+   "value": 4.9,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.MI",
+   "what": "MI minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.MI.mw",
+   "value": 13.73,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.MN",
+   "what": "MN unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.MN.u",
+   "value": 4.7,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.MN",
+   "what": "MN minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.MN.mw",
+   "value": 11.41,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.MS",
+   "what": "MS unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.MS.u",
+   "value": 3.5,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.MS",
+   "what": "MS minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.MS.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.MO",
+   "what": "MO unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.MO.u",
+   "value": 3.6,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.MO",
+   "what": "MO minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.MO.mw",
+   "value": 15.0,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.MT",
+   "what": "MT unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.MT.u",
+   "value": 3.0,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.MT",
+   "what": "MT minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.MT.mw",
+   "value": 10.85,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.NE",
+   "what": "NE unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.NE.u",
+   "value": 2.8,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.NE",
+   "what": "NE minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.NE.mw",
+   "value": 15.0,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.NV",
+   "what": "NV unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.NV.u",
+   "value": 4.6,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.NV",
+   "what": "NV minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.NV.mw",
+   "value": 12.0,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.NH",
+   "what": "NH unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.NH.u",
+   "value": 2.3,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.NH",
+   "what": "NH minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.NH.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.NJ",
+   "what": "NJ unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.NJ.u",
+   "value": 4.1,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.NJ",
+   "what": "NJ minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.NJ.mw",
+   "value": 15.92,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.NM",
+   "what": "NM unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.NM.u",
+   "value": 4.7,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.NM",
+   "what": "NM minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.NM.mw",
+   "value": 12.0,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.NY",
+   "what": "NY unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.NY.u",
+   "value": 4.1,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.NY",
+   "what": "NY minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.NY.mw",
+   "value": 17.0,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.NC",
+   "what": "NC unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.NC.u",
+   "value": 3.4,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.NC",
+   "what": "NC minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.NC.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.ND",
+   "what": "ND unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.ND.u",
+   "value": 2.3,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.ND",
+   "what": "ND minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.ND.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.OH",
+   "what": "OH unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.OH.u",
+   "value": 3.4,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.OH",
+   "what": "OH minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.OH.mw",
+   "value": 11.0,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.OK",
+   "what": "OK unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.OK.u",
+   "value": 4.0,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.OK",
+   "what": "OK minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.OK.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.OR",
+   "what": "OR unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.OR.u",
+   "value": 4.7,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.OR",
+   "what": "OR minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.OR.mw",
+   "value": 16.3,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.PA",
+   "what": "PA unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.PA.u",
+   "value": 3.4,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.PA",
+   "what": "PA minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.PA.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.RI",
+   "what": "RI unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.RI.u",
+   "value": 3.4,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.RI",
+   "what": "RI minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.RI.mw",
+   "value": 16.0,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.SC",
+   "what": "SC unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.SC.u",
+   "value": 3.9,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.SC",
+   "what": "SC minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.SC.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.SD",
+   "what": "SD unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.SD.u",
+   "value": 2.0,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.SD",
+   "what": "SD minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.SD.mw",
+   "value": 11.85,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.TN",
+   "what": "TN unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.TN.u",
+   "value": 3.5,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.TN",
+   "what": "TN minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.TN.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.TX",
+   "what": "TX unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.TX.u",
+   "value": 4.3,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.TX",
+   "what": "TX minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.TX.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.UT",
+   "what": "UT unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.UT.u",
+   "value": 3.4,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.UT",
+   "what": "UT minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.UT.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.VT",
+   "what": "VT unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.VT.u",
+   "value": 2.6,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.VT",
+   "what": "VT minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.VT.mw",
+   "value": 14.42,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.VA",
+   "what": "VA unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.VA.u",
+   "value": 3.6,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.VA",
+   "what": "VA minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.VA.mw",
+   "value": 12.77,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.WA",
+   "what": "WA unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.WA.u",
+   "value": 4.6,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.WA",
+   "what": "WA minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.WA.mw",
+   "value": 17.13,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.WV",
+   "what": "WV unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.WV.u",
+   "value": 3.9,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.WV",
+   "what": "WV minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.WV.mw",
+   "value": 8.75,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.WI",
+   "what": "WI unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.WI.u",
+   "value": 3.3,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.WI",
+   "what": "WI minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.WI.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "unemp.WY",
+   "what": "WY unemployment rate at the start of a new game (BLS, Nov 2026, preliminary)",
+   "check": "G.S.WY.u",
+   "value": 3.2,
+   "tol": 0,
+   "source": "https://www.bls.gov/web/laus/laumstrk.htm",
+   "asOf": "2026-11-30",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "minwage.WY",
+   "what": "WY minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "check": "G.S.WY.mw",
+   "value": 7.25,
+   "tol": 0,
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "asOf": "2026-11-05",
+   "reviewBy": "2028-01-01"
   }
  ],
  "simplifications": [
@@ -1027,6 +2027,11 @@
    "id": "elections.winner-take-all",
    "what": "All 50 states award electoral votes winner-take-all",
    "reason": "Maine and Nebraska split by district in reality; the game has no congressional-district map yet. Tracked in the accuracy audit row C3."
+  },
+  {
+   "id": "economy.minwage-single-rate",
+   "what": "One minimum wage per state",
+   "reason": "Real states have exemptions by employer size (Ohio, Montana, West Virginia), tipped rates and city or county rates; the game models one statewide rate."
   }
  ],
  "knownGaps": []
