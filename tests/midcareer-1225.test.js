@@ -109,3 +109,8 @@ test("large amounts read as billions, not $27038M (27038 is $27 billion)", () =>
   assert.doesNotMatch(d, /\$\d{4,}M/, d);
   assert.match(d, /\$\d[\d.,]* (million|billion|trillion) a year/, d);
 });
+
+test("an office that is not on the ballot says why before 'Nothing to declare'", () => {
+  const src = fs.readFileSync(path.join(ROOT, "src/elections.js"), "utf8");
+  assert.match(src, /\$\{esc\(a\.why\)\} Nothing to declare for this office this cycle\./);
+});
