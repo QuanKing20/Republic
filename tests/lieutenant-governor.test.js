@@ -30,3 +30,7 @@ test("a player governor has a first in line too", () => {
   const g = mk("OH", 24); g.run("(()=>{const w={nm:G.me.nm,p:G.me.p,ideo:G.me.ideo,int:G.me.int,id:0,P:1};setExec('gov',w,'defeated');G.off=1})()"); g.run("ltEnsure()");
   assert.ok(g.run("!!ltOf()")); const a = g.run("G.lt"); g.run("ltEnsure()"); assert.equal(g.run("G.lt"), a);
 });
+test("making a lieutenant governor leaves the story stream and id counter alone", () => {
+  const g = mk("OH", 24); g.run("G.lt=null;G.ltn=null;G.lr=null"); const pid = g.run("G.sx.pid"), sr = g.run("G.sx.r"), r = g.run("R"), pidg = g.run("G.pid");
+  g.run("ltEnsure()"); assert.ok(g.run("!!ltOf()")); assert.equal(g.run("G.sx.pid"), pid); assert.equal(g.run("G.sx.r"), sr); assert.equal(g.run("R"), r); assert.equal(g.run("G.pid"), pidg); assert.ok(g.run("G.lt") >= 80000);
+});
