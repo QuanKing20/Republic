@@ -165,7 +165,7 @@ function enPeople(){const s=G.S[G.home],E=s&&s.en;if(!E||!G.sx||!G.pool)return;E
 // Summary numbers used by stories, the UI and tests
 const enShare=(s,ks)=>{const g=s.en&&s.en.g;if(!g)return 0;return enSh(g,0,ks)};
 // ---------------------------------------------------------------------------------------------------- provisions
-const enUsd=v=>"$"+(Math.abs(v)>=1000?f1(v/1000)+" billion":Math.round(Math.abs(v))+" million");
+const enUsd=v=>usdM(Math.abs(v));
 const enRows=(s,ks)=>{const g=(s.en&&s.en.g)||{};return ks.reduce((a,k)=>a+(g[k]||0),0)};
 PROV.ecredit={sup:"full",stat:(s,p)=>-p.d*enRows(s,p.src)/Math.max(.1,s.pop)*-1,lean:p=>p.src.some(k=>k=="coal"||k=="gas")&&!p.src.some(k=>k=="sol"||k=="win"||k=="nuc")?.5:-.45,
  desc:p=>`pay a production credit of $${f1(p.d)} per megawatt-hour for ${p.src.map(k=>ENN[k].toLowerCase()).join(", ")} power`,val:(p,x)=>{if(!(p.d>0&&p.d<=80))return"a production credit must be between $0 and $80 per megawatt-hour";x.ec=(x.ec||0)+1;return x.ec>3?"at most three credits per bill":null},
