@@ -73,3 +73,12 @@ test("a sitting governor or president opens the Elections brief on their own off
   run(`G.off=0;CD.sel=null;cdView()`);
   assert.equal(run(`CD.sel`), "seat");
 });
+
+test("the baseline gives the regulation scale and the empty cabinet portrait is a silhouette, not a question mark", () => {
+  const run = career("OH", 5, 1);
+  const html = run(`G.S[G.home].laws=[];lawBaselineH(G.S[G.home])`);
+  assert.match(html, /on a 0 to 10 scale \(5 is typical\)/);
+  assert.doesNotMatch(html, /index \d/);
+  const css = fs.readFileSync(path.join(ROOT, "src/ui4.css"), "utf8");
+  assert.match(css, /\.xg-empty[^}]*radial-gradient/);
+});
