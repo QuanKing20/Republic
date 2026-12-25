@@ -288,10 +288,12 @@ function officeHeaderH(former=false){
  </section>`}
 function officeStoryRow(s){
  const st=sxStatus(s),category=(SXC[s.k]||SXC.gen)[2];
- return`<div class="office-row office-story"><div><small class="tag">${esc(category)}</small><b>${esc(s.t||category)}</b><p>${esc((s.log[s.log.length-1]||{}).t||"")}</p></div><button onclick="SXV=${s.id};tab='Stories';render()">${esc(st.lbl)}</button></div>`}
+ const cp=Object.values(s.cast||{}).find(x=>x&&x.k=="p"),pp=cp&&typeof cpFace==="function"?who(cp.id):null;
+ return`<div class="office-row office-story">${pp?`<span class="office-face">${cpFace(pp,40,"",pp.nm+(pp.job?", "+pp.job:""))}</span>`:""}<div><small class="tag">${esc(category)}</small><b>${esc(s.t||category)}</b><p>${esc((s.log[s.log.length-1]||{}).t||"")}</p></div><button onclick="SXV=${s.id};tab='Stories';render()">${esc(st.lbl)}</button></div>`}
 function officeSignatureRow(b){
  let line="";try{line=b.p&&b.p.length?D(b.p[0],h0(),b.lvl=="F"):""}catch(e){}
- return`<div class="office-row office-signature"><div><small class="tag">Awaiting your signature</small><b>${esc(b.t)}</b><p>${esc(line||"It has passed both chambers and waits on you.")}</p></div><button onclick="tab='Legislature';CHV='${b.ch}';G.foc=${b.id};render()">Review for signature</button></div>`}
+ const sp=b.sp&&b.sp.id&&typeof cpFace==="function"?who(b.sp.id):null;
+ return`<div class="office-row office-signature">${sp?`<span class="office-face">${cpFace(sp,40,"",sp.nm+" (sponsor)")}</span>`:""}<div><small class="tag">Awaiting your signature</small><b>${esc(b.t)}</b><p>${esc(line||"It has passed both chambers and waits on you.")}</p></div><button onclick="tab='Legislature';CHV='${b.ch}';G.foc=${b.id};render()">Review for signature</button></div>`}
 // A quiet quarter used to leave the desk as a large empty card. A member's quarter is not
 // empty: the chamber has business, they hold committee seats and the next election has a
 // date. Every line here is read from the model; nothing is invented and nothing is a bonus.

@@ -716,7 +716,7 @@
 /* Native law register: desktop institutional typography and truthful status proportions. */
 .view[data-screen="Laws"] .law-register{padding:18px;min-width:0}
 .view[data-screen="Laws"] .law-register h3{font:600 24px/1.25 var(--serif);color:#eee3ca;margin:0 0 14px}
-.view[data-screen="Laws"] .law-register-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.view[data-screen="Laws"] .law-register-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
 .view[data-screen="Laws"] .law-register-summary>div{display:grid;gap:5px;padding:12px;border-top:2px solid #aa9360;background:#1b2835;min-width:0}
 .view[data-screen="Laws"] .law-register-summary b{font:600 26px/1.2 var(--serif);color:#f5e8cd;font-variant-numeric:tabular-nums}
 .view[data-screen="Laws"] .law-register-summary small{font-size:12px;line-height:1.4;color:#c4d1db;overflow-wrap:anywhere}
@@ -1364,3 +1364,30 @@ html body .cp-bf{display:flex;flex-direction:column;align-items:center;gap:3px;m
 html body .cp-bf small{font-size:.68rem;opacity:.8}
 html body .cp-circle foreignObject .cpf{display:flex}
 html body .cps-ic .cpf{width:34px;height:34px}
+/* faces and value maps (round 13) */
+html body .office-row{display:flex;gap:12px;align-items:flex-start}
+html body .office-row>div{flex:1;min-width:0}
+html body .office-face{flex:none}
+html body .law-sponsor{display:inline-flex;align-items:center;gap:6px;margin-left:10px;vertical-align:middle;font-weight:400}
+html body .law-sponsor small{font-size:.72rem;opacity:.75}
+html body .cpl-new li{position:relative}
+html body .cpl-new li .law-sponsor{margin:0 8px 0 0;float:left}
+html body .press-side-face{float:left;margin:2px 10px 4px 0}
+html body .cp-valmap{margin:0}
+html body .cp-valmap figcaption{font-size:.72rem;opacity:.85;margin-top:4px;line-height:1.35}
+html body .cpv-key{display:flex;align-items:center;gap:6px;margin-bottom:3px;font-size:.7rem}
+html body .cpv-key i{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,rgb(63,143,138),rgb(216,195,122),rgb(200,88,77))}
+html body .cp-econ{display:grid;grid-template-columns:1fr minmax(240px,320px);gap:6px 20px}
+html body .cp-econ>header,html body .cp-econ>.cp-foot{grid-column:1}
+html body .cp-econ>.cp-tiles{grid-column:1}
+html body .cp-econ>.cp-valmap{grid-column:2;grid-row:1/4;align-self:center}
+html body .cp-energy>.cp-valmap{grid-column:1/-1;max-width:420px}
+@media(max-width:1100px){html body .cp-econ{grid-template-columns:1fr}html body .cp-econ>.cp-valmap{grid-column:1;grid-row:auto}}
+html body .cp-econ .cp-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+html body .cp-econ .cp-tile{min-width:0;overflow:hidden}
+html body .cp-energy .cpe-pipe{grid-column:1}
+html body .cp-energy>.cp-valmap{grid-column:2;grid-row:2;max-width:none;justify-self:end;width:min(100%,340px)}
+@media(max-width:1100px){html body .cp-energy>.cp-valmap{grid-column:1;grid-row:auto;justify-self:start}}
+html body .mp .mp-index button[data-mp=story] .cpf{flex:none;margin-left:.3em}
+html body .mp .mp-index button[data-mp=story]:has(>.cpf){display:grid !important;grid-template-columns:34px minmax(0,1fr);column-gap:12px;align-items:start}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-index button[data-mp="story"]:has(>.cpf){grid-template-columns:34px minmax(0,1fr) !important;column-gap:12px !important}
