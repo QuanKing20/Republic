@@ -999,3 +999,8 @@ html body .mm[data-mood="office"] .mmc{border-top:5px solid #d9b765;box-shadow:0
 html body .mm[data-mood="office"] .mmc h2{color:#ffe9b0}
 html body .mm[data-mood="office"] .mmc::after{content:"\2605";position:absolute;right:26px;top:128px;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font:700 30px var(--serif);color:#5a3b10;background:radial-gradient(circle at 35% 30%,#f3d98d,#c9a24e 55%,#8f6d27);box-shadow:0 3px 10px #0008,inset 0 0 0 3px #e9cc7d88;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){html body .mm[data-mood="office"] .mmc::after{animation:mm-seal .5s cubic-bezier(.2,1.5,.4,1) .55s both}}
+
+/* Moments: defeat. Sober, no seal; the card says what happened, what stays and what is next. */
+html body .mm[data-mood="lose"] .mmc{border-top:5px solid #8a7b84;box-shadow:0 0 0 1px #8a7b8466,0 24px 70px #000a}
+html body .mm[data-mood="lose"] .mmc h2{color:#e4dce0}
+html body .mm[data-mood="lose"] .mmc .kick{color:#bfb1b8}
