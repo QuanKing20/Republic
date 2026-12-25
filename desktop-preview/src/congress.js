@@ -28,17 +28,21 @@ function apportion(){const ids=Object.keys(G.S);if(ids.length==50&&ids.every(i=>
 // built on Census Bureau 2025 population estimates and reported by the Deseret News (see docs/research/reapportionment-2030.md). They give ranges for Florida (+2 to +4), New York (-1 to -2)
 // and Illinois (-1 to -2); the lower end of each is used so that the House stays at 435 seats. A projection, not a count: it is listed as a simplification.
 const PROJ2030={TX:4,FL:2,AZ:1,GA:1,ID:1,NC:1,UT:1,CA:-4,NY:-1,IL:-1,MN:-1,PA:-1,WI:-1,OR:-1,RI:-1};
-function reapp2030(){G.rb=1;if(!G.ap||!G.USH||!G.USH.length)return;const gain=[],lose=[],ch=[];
- for(const id in PROJ2030){if(!G.S[id]||G.ap[id]==null)continue;const d=PROJ2030[id],nu=Math.max(1,G.ap[id]+d);if(nu>G.ap[id])for(let k=G.ap[id];k<nu;k++)gain.push({id,dist:k+1});else if(nu<G.ap[id]){const mine=G.USH.filter(m=>m.st==id&&!m.P).sort((a,b)=>b.dist-a.dist).slice(0,G.ap[id]-nu);lose.push(...mine.map(m=>({id,m})))}}
- if(gain.length!=lose.length)return; // a state list that is not the real fifty cannot take the projection
- const pfs={};for(const g of gain)(pfs[g.id]=pfs[g.id]||distBuild(G.S[g.id].lean,gain.filter(x=>x.id==g.id).length,g.id));const used={};
+// Electoral votes follow the new count from the start of 2032 (the 2032 presidential election uses them); the House map changes at the 2032 election itself, so every member elected in 2030
+// serves out the term they won (the game replaces every House seat at the November election) and nobody loses a seat early.
+function reappEV(){G.rc=1;if(!G.ap)return;for(const id in PROJ2030){if(!G.S[id]||G.ap[id]==null)continue;G.ap[id]=Math.max(1,G.ap[id]+PROJ2030[id]);G.ev[id]=G.ap[id]+2}}
+// Called as the 2032 House election is held: the slots of eliminated districts are retired and reassigned to the new seats of the gaining states, then districts are renumbered.
+// The player's own seat and the seat the player is contesting are never taken.
+function reapp2030(){G.rb=1;if(!G.ap||!G.USH||!G.USH.length)return;const have={},gain=[],lose=[],ch=[],keep=G.camp&&G.camp.seat;G.USH.forEach(m=>{have[m.st]=(have[m.st]||0)+1});
+ for(const id in G.ap){const w=G.ap[id],h=have[id]||0;if(w>h)for(let k=h;k<w;k++)gain.push({id,dist:k+1});else if(w<h)lose.push(...G.USH.filter(m=>m.st==id&&!m.P&&m!==keep).sort((a,b)=>b.dist-a.dist).slice(0,h-w).map(m=>({id,m})))}
+ if(gain.length!=lose.length)return;
+ const pfs={},used={};for(const g of gain)(pfs[g.id]=pfs[g.id]||distBuild(G.S[g.id].lean,gain.filter(x=>x.id==g.id).length,g.id));
  lose.forEach((x,i)=>{const g=gain[i],k=used[g.id]=(used[g.id]||0)+1,pf=pfs[g.id][k-1],at=G.USH.indexOf(x.m);if(at<0)return;
   retire(x.m,"redistricted",`District eliminated in the 2030 redistricting (${x.id} lost a seat)`);
   G.USH[at]=noUndef(Object.assign(nmem(pf.dl,null,pf),{st:g.id,dist:g.dist}));chron(G.USH[at],`Elected to a new House seat created by the 2030 census (${g.id})`)});
- for(const id in PROJ2030){if(!G.S[id]||G.ap[id]==null)continue;const nu=Math.max(1,G.ap[id]+PROJ2030[id]);if(nu==G.ap[id])continue;ch.push(`${id} ${PROJ2030[id]>0?"+":"\u2212"}${Math.abs(nu-G.ap[id])}`);G.ap[id]=nu;G.ev[id]=nu+2;
-  const L=G.USH.filter(m=>m.st==id).sort((a,b)=>a.dist-b.dist);L.forEach((m,i)=>{m.dist=i+1})}
+ for(const id in G.ap){if(have[id]==G.ap[id])continue;ch.push(`${id} ${G.ap[id]>have[id]?"+":"\u2212"}${Math.abs(G.ap[id]-have[id])}`);G.USH.filter(m=>m.st==id).sort((a,b)=>a.dist-b.dist).forEach((m,i)=>{m.dist=i+1})}
  IX=null;if(typeof organize=="function")organize("USH");
- if(typeof alog=="function")alog("census","The new House map takes effect for the 2032 elections: "+ch.join(", ")+".",{w:3,st:G.home})}
+ if(typeof alog=="function")alog("census","The new House map is used for the 2032 elections: "+ch.join(", ")+".",{w:3,st:G.home})}
 function reappNews(){G.ra=1;news("The 2030 census moves House seats","Texas gains four seats, Florida two, and Arizona, Georgia, Idaho, North Carolina and Utah one each; California loses four, and New York, Illinois, Minnesota, Pennsylvania, Wisconsin, Oregon and Rhode Island one each. The new districts and electoral votes apply from the 2032 elections (the game uses a published projection, not a count).")}
 function initInst(){G.pid=G.pid||1000;G.ap=apportion();G.ev={};G.USH=[];G.USS=[];G.sen=[];G.bills=[];G.done=[];G.act={};G.ld={};G.cm={};G.floor=[];G.recon=-9;G.pcm=null;
  const ids=Object.keys(G.S),h=h0();ids.forEach((id,i)=>{const s=G.S[id];G.ev[id]=G.ap[id]+2;
