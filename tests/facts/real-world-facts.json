@@ -3830,14 +3830,29 @@
    "source": "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States",
    "asOf": "2026-12-25",
    "reviewBy": "2027-12-25"
+  },
+  {
+   "id": "evsplit.ME",
+   "what": "Maine: district offsets (ME-1, ME-2) in points from the 2024 district margins minus the state margin",
+   "check": "EVSPLIT.ME.map(x=>+x.toFixed(2)).join(',')=='14.66,-15.98'?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/2024_United_States_presidential_election_in_Maine",
+   "asOf": "2024-11-05",
+   "reviewBy": "2028-06-01"
+  },
+  {
+   "id": "evsplit.NE",
+   "what": "Nebraska: district offsets (NE-1, NE-2, NE-3) from the 2024 district margins minus the state margin",
+   "check": "EVSPLIT.NE.map(x=>+x.toFixed(2)).join(',')=='7.49,25.05,-33.13'?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/2024_United_States_presidential_election_in_Nebraska",
+   "asOf": "2024-11-05",
+   "reviewBy": "2028-06-01"
   }
  ],
  "simplifications": [
-  {
-   "id": "elections.winner-take-all",
-   "what": "All 50 states award electoral votes winner-take-all",
-   "reason": "Maine and Nebraska split by district in reality; the game has no congressional-district map yet. Tracked in the accuracy audit row C3."
-  },
   {
    "id": "economy.minwage-single-rate",
    "what": "One minimum wage per state",
@@ -3882,6 +3897,11 @@
    "id": "succession.lieutenant-governor",
    "what": "Governor and lieutenant governor share a party and die only of age",
    "reason": "About half the states elect them separately; resignation, impeachment and removal are not modeled."
+  },
+  {
+   "id": "elections.split-offsets-fixed",
+   "what": "Maine's and Nebraska's district results are the state's result plus fixed 2024 district offsets",
+   "reason": "The game has no congressional-district map for presidential voting; the offsets (district margin minus state margin in 2024) keep each district's lean while the national mood moves all of them."
   }
  ],
  "knownGaps": [
