@@ -3810,6 +3810,1536 @@
    "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
    "asOf": "2026-01-01",
    "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "senate.AL.class1",
+   "what": "AL has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"AL\"&&m.cls==[,1,2,0][1]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.AL.class2",
+   "what": "AL has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"AL\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.AL.class3",
+   "what": "AL has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"AL\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.AK.class1",
+   "what": "AK has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"AK\"&&m.cls==[,1,2,0][1]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.AK.class2",
+   "what": "AK has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"AK\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.AK.class3",
+   "what": "AK has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"AK\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.AZ.class1",
+   "what": "AZ has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"AZ\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.AZ.class2",
+   "what": "AZ has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"AZ\"&&m.cls==[,1,2,0][2]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.AZ.class3",
+   "what": "AZ has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"AZ\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.AR.class1",
+   "what": "AR has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"AR\"&&m.cls==[,1,2,0][1]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.AR.class2",
+   "what": "AR has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"AR\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.AR.class3",
+   "what": "AR has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"AR\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.CA.class1",
+   "what": "CA has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"CA\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.CA.class2",
+   "what": "CA has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"CA\"&&m.cls==[,1,2,0][2]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.CA.class3",
+   "what": "CA has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"CA\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.CO.class1",
+   "what": "CO has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"CO\"&&m.cls==[,1,2,0][1]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.CO.class2",
+   "what": "CO has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"CO\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.CO.class3",
+   "what": "CO has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"CO\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.CT.class1",
+   "what": "CT has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"CT\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.CT.class2",
+   "what": "CT has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"CT\"&&m.cls==[,1,2,0][2]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.CT.class3",
+   "what": "CT has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"CT\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.DE.class1",
+   "what": "DE has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"DE\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.DE.class2",
+   "what": "DE has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"DE\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.DE.class3",
+   "what": "DE has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"DE\"&&m.cls==[,1,2,0][3]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.FL.class1",
+   "what": "FL has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"FL\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.FL.class2",
+   "what": "FL has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"FL\"&&m.cls==[,1,2,0][2]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.FL.class3",
+   "what": "FL has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"FL\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.GA.class1",
+   "what": "GA has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"GA\"&&m.cls==[,1,2,0][1]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.GA.class2",
+   "what": "GA has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"GA\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.GA.class3",
+   "what": "GA has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"GA\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.HI.class1",
+   "what": "HI has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"HI\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.HI.class2",
+   "what": "HI has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"HI\"&&m.cls==[,1,2,0][2]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.HI.class3",
+   "what": "HI has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"HI\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.ID.class1",
+   "what": "ID has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"ID\"&&m.cls==[,1,2,0][1]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.ID.class2",
+   "what": "ID has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"ID\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.ID.class3",
+   "what": "ID has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"ID\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.IL.class1",
+   "what": "IL has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"IL\"&&m.cls==[,1,2,0][1]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.IL.class2",
+   "what": "IL has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"IL\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.IL.class3",
+   "what": "IL has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"IL\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.IN.class1",
+   "what": "IN has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"IN\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.IN.class2",
+   "what": "IN has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"IN\"&&m.cls==[,1,2,0][2]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.IN.class3",
+   "what": "IN has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"IN\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.IA.class1",
+   "what": "IA has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"IA\"&&m.cls==[,1,2,0][1]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.IA.class2",
+   "what": "IA has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"IA\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.IA.class3",
+   "what": "IA has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"IA\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.KS.class1",
+   "what": "KS has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"KS\"&&m.cls==[,1,2,0][1]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.KS.class2",
+   "what": "KS has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"KS\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.KS.class3",
+   "what": "KS has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"KS\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.KY.class1",
+   "what": "KY has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"KY\"&&m.cls==[,1,2,0][1]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.KY.class2",
+   "what": "KY has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"KY\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.KY.class3",
+   "what": "KY has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"KY\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.LA.class1",
+   "what": "LA has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"LA\"&&m.cls==[,1,2,0][1]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.LA.class2",
+   "what": "LA has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"LA\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.LA.class3",
+   "what": "LA has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"LA\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.ME.class1",
+   "what": "ME has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"ME\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.ME.class2",
+   "what": "ME has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"ME\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.ME.class3",
+   "what": "ME has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"ME\"&&m.cls==[,1,2,0][3]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MD.class1",
+   "what": "MD has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MD\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MD.class2",
+   "what": "MD has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MD\"&&m.cls==[,1,2,0][2]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MD.class3",
+   "what": "MD has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MD\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MA.class1",
+   "what": "MA has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MA\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MA.class2",
+   "what": "MA has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MA\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MA.class3",
+   "what": "MA has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MA\"&&m.cls==[,1,2,0][3]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MI.class1",
+   "what": "MI has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MI\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MI.class2",
+   "what": "MI has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MI\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MI.class3",
+   "what": "MI has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MI\"&&m.cls==[,1,2,0][3]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MN.class1",
+   "what": "MN has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MN\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MN.class2",
+   "what": "MN has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MN\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MN.class3",
+   "what": "MN has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MN\"&&m.cls==[,1,2,0][3]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MS.class1",
+   "what": "MS has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MS\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MS.class2",
+   "what": "MS has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MS\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MS.class3",
+   "what": "MS has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MS\"&&m.cls==[,1,2,0][3]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MO.class1",
+   "what": "MO has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MO\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MO.class2",
+   "what": "MO has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MO\"&&m.cls==[,1,2,0][2]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MO.class3",
+   "what": "MO has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MO\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MT.class1",
+   "what": "MT has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MT\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MT.class2",
+   "what": "MT has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MT\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.MT.class3",
+   "what": "MT has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"MT\"&&m.cls==[,1,2,0][3]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NE.class1",
+   "what": "NE has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NE\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NE.class2",
+   "what": "NE has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NE\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NE.class3",
+   "what": "NE has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NE\"&&m.cls==[,1,2,0][3]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NV.class1",
+   "what": "NV has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NV\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NV.class2",
+   "what": "NV has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NV\"&&m.cls==[,1,2,0][2]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NV.class3",
+   "what": "NV has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NV\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NH.class1",
+   "what": "NH has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NH\"&&m.cls==[,1,2,0][1]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NH.class2",
+   "what": "NH has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NH\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NH.class3",
+   "what": "NH has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NH\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NJ.class1",
+   "what": "NJ has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NJ\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NJ.class2",
+   "what": "NJ has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NJ\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NJ.class3",
+   "what": "NJ has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NJ\"&&m.cls==[,1,2,0][3]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NM.class1",
+   "what": "NM has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NM\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NM.class2",
+   "what": "NM has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NM\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NM.class3",
+   "what": "NM has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NM\"&&m.cls==[,1,2,0][3]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NY.class1",
+   "what": "NY has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NY\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NY.class2",
+   "what": "NY has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NY\"&&m.cls==[,1,2,0][2]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NY.class3",
+   "what": "NY has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NY\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NC.class1",
+   "what": "NC has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NC\"&&m.cls==[,1,2,0][1]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NC.class2",
+   "what": "NC has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NC\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.NC.class3",
+   "what": "NC has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"NC\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.ND.class1",
+   "what": "ND has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"ND\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.ND.class2",
+   "what": "ND has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"ND\"&&m.cls==[,1,2,0][2]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.ND.class3",
+   "what": "ND has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"ND\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.OH.class1",
+   "what": "OH has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"OH\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.OH.class2",
+   "what": "OH has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"OH\"&&m.cls==[,1,2,0][2]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.OH.class3",
+   "what": "OH has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"OH\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.OK.class1",
+   "what": "OK has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"OK\"&&m.cls==[,1,2,0][1]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.OK.class2",
+   "what": "OK has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"OK\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.OK.class3",
+   "what": "OK has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"OK\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.OR.class1",
+   "what": "OR has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"OR\"&&m.cls==[,1,2,0][1]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.OR.class2",
+   "what": "OR has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"OR\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.OR.class3",
+   "what": "OR has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"OR\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.PA.class1",
+   "what": "PA has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"PA\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.PA.class2",
+   "what": "PA has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"PA\"&&m.cls==[,1,2,0][2]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.PA.class3",
+   "what": "PA has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"PA\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.RI.class1",
+   "what": "RI has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"RI\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.RI.class2",
+   "what": "RI has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"RI\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.RI.class3",
+   "what": "RI has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"RI\"&&m.cls==[,1,2,0][3]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.SC.class1",
+   "what": "SC has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"SC\"&&m.cls==[,1,2,0][1]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.SC.class2",
+   "what": "SC has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"SC\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.SC.class3",
+   "what": "SC has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"SC\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.SD.class1",
+   "what": "SD has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"SD\"&&m.cls==[,1,2,0][1]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.SD.class2",
+   "what": "SD has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"SD\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.SD.class3",
+   "what": "SD has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"SD\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.TN.class1",
+   "what": "TN has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"TN\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.TN.class2",
+   "what": "TN has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"TN\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.TN.class3",
+   "what": "TN has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"TN\"&&m.cls==[,1,2,0][3]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.TX.class1",
+   "what": "TX has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"TX\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.TX.class2",
+   "what": "TX has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"TX\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.TX.class3",
+   "what": "TX has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"TX\"&&m.cls==[,1,2,0][3]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.UT.class1",
+   "what": "UT has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"UT\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.UT.class2",
+   "what": "UT has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"UT\"&&m.cls==[,1,2,0][2]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.UT.class3",
+   "what": "UT has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"UT\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.VT.class1",
+   "what": "VT has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"VT\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.VT.class2",
+   "what": "VT has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"VT\"&&m.cls==[,1,2,0][2]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.VT.class3",
+   "what": "VT has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"VT\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.VA.class1",
+   "what": "VA has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"VA\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.VA.class2",
+   "what": "VA has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"VA\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.VA.class3",
+   "what": "VA has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"VA\"&&m.cls==[,1,2,0][3]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.WA.class1",
+   "what": "WA has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"WA\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.WA.class2",
+   "what": "WA has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"WA\"&&m.cls==[,1,2,0][2]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.WA.class3",
+   "what": "WA has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"WA\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.WV.class1",
+   "what": "WV has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"WV\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.WV.class2",
+   "what": "WV has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"WV\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.WV.class3",
+   "what": "WV has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"WV\"&&m.cls==[,1,2,0][3]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.WI.class1",
+   "what": "WI has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"WI\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.WI.class2",
+   "what": "WI has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"WI\"&&m.cls==[,1,2,0][2]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.WI.class3",
+   "what": "WI has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"WI\"&&m.cls==[,1,2,0][3]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.WY.class1",
+   "what": "WY has a Senate seat in class 1 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"WY\"&&m.cls==[,1,2,0][1]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.WY.class2",
+   "what": "WY has a Senate seat in class 2 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"WY\"&&m.cls==[,1,2,0][2]).length",
+   "value": 1,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.WY.class3",
+   "what": "WY has a Senate seat in class 3 (1 yes, 0 no)",
+   "check": "G.USS.filter(m=>m.st==\"WY\"&&m.cls==[,1,2,0][3]).length",
+   "value": 0,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Classes_of_United_States_senators",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.class3.year",
+   "what": "class 3 Senate seats are next up in 2028",
+   "check": "clsOf(2028)==[,1,2,0][3]?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.senate.gov/senators/Class_I_II_III_senators.htm",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.class1.year",
+   "what": "class 1 Senate seats are next up in 2030",
+   "check": "clsOf(2030)==[,1,2,0][1]?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.senate.gov/senators/Class_I_II_III_senators.htm",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
+  },
+  {
+   "id": "senate.class2.year",
+   "what": "class 2 Senate seats are next up in 2032",
+   "check": "clsOf(2032)==[,1,2,0][2]?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.senate.gov/senators/Class_I_II_III_senators.htm",
+   "asOf": "2026-12-25",
+   "reviewBy": "2034-01-01"
   }
  ],
  "simplifications": [
