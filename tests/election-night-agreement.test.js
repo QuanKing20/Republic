@@ -13,7 +13,7 @@ function night(start, sd) {
   return { html: run("__NIGHT_VARIANT__=\"A\";nightH()"), en: JSON.parse(run("JSON.stringify(G.en)")), me: run("G.me.nm") };
 }
 const cases = [];
-for (const [start, seeds] of [["office", [1, 4, 6, 9]], ["citizen", [1, 2]]]) for (const sd of seeds) { const n = night(start, sd); if (n) cases.push({ start, sd, ...n }); }
+for (const [start, seeds] of [["office", [1, 4, 6, 9, 11, 12, 13, 14, 15, 16]], ["citizen", [1, 2, 3, 4]]]) for (const sd of seeds) { const n = night(start, sd); if (n) cases.push({ start, sd, ...n }); }
 test("real games produced a win, a loss and a race the player is not in", () => {
   assert.ok(cases.some(c => c.en.mine && c.en.w === c.me), "a win");
   assert.ok(cases.some(c => c.en.mine && c.en.w !== c.me && c.en.myShare != null), "a loss");
