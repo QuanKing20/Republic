@@ -167,7 +167,7 @@ function worldTick(){try{vpEnsure();presExit()}catch(e){}try{ltEnsure();govExit(
  if(G.fd.length<3&&hs(G.n.q,77)<.22){const ch=CHALL[Math.floor(hs(G.n.q,78)*4)];const M=members(ch).filter(m=>!m.P&&m.amb>.55&&m.fd==null);const a=M[Math.floor(hs(G.n.q,79)*M.length)];
   if(a){const rv=mdRival(a),b2=rv?rv.o:M.filter(o=>o!==a&&o.fac!=a.fac&&(o.p!=a.p||Math.abs(o.ideo-a.ideo)>.35)).sort((x,y)=>hs(x.id,G.n.q)-hs(y.id,G.n.q))[0];
    if(b2){a.fd=b2.id;b2.fd=a.id;G.fd.push({a:a.id,b:b2.id,q:G.n.q});mdMark(a,b2,-.5,"a public feud");mdMark(b2,a,-.5,"a public feud");chron(a,`Feud with ${b2.nm}`);chron(b2,`Feud with ${a.nm}`);buzz("feud",`${nm2(a)} and ${nm2(b2)} are feuding over ${CATS[a.cat]}. Expect them to vote against each other’s bills.`,[a.id,b2.id]);
-    news(`${a.nm} and ${b2.nm} clash`,`The ${CHN[ch]} members, ${a.p==b2.p?"both "+a.p+" but of rival wings":a.p+" and "+b2.p}, are in a public feud over ${CATS[a.cat]}. Colleagues say it is now personal.`)}}}
+    news(`${a.nm} and ${b2.nm} clash`,`The ${CHN[ch]} members, ${a.p==b2.p?"both "+PTYN[a.p][1]+" but of rival wings":PTYN[a.p][0]+" and "+PTYN[b2.p][0]}, are in a public feud over ${CATS[a.cat]}. Colleagues say it is now personal.`)}}}
 }
 // ---- the press: three outlets cover the same events differently
 const OUT={led:{n:"The Capitol Ledger",s:"Independent · Since the first session",c:"var(--br)",lean:0},her:{n:"Commonwealth Herald",s:"Progressive daily",c:"var(--D)",lean:-1},dis:{n:"The Free Dispatch",s:"Conservative weekly",c:"var(--R)",lean:1}};
