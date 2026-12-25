@@ -925,3 +925,8 @@ html body .shell .view .el-c-rail .el-endorse-row button.s{font-size:13px!import
 html body .shell .view .el-c-rail .el-kicker{font-size:11px!important}
 html body .shell .view .el-c-rail .el-endorse-row button.s{white-space:nowrap;min-width:92px}
 html body .shell .view .el-c-main :is(.viz-note,figcaption,.el-context) :is(small,p){font-size:13px!important}
+
+/* Round 10: Elections sub-headings were 9.5px serif capitals; make them section labels, and bound the approval chart */
+html body .shell .view h3.el-subhead,html body .shell .view .el-subhead{font:700 12px/1.4 var(--sans,sans-serif)!important;letter-spacing:.12em!important;text-transform:uppercase;color:#d9bb81!important;margin:14px 0 6px!important}
+html body .shell .view .el-viz-chart svg,html body .shell .view .el-context .viz-chart svg{max-height:300px}
+html body .shell .view .el-event p,html body .shell .view .el-log .el-log-row,html body .shell .view .el-log li{font-size:14px!important;line-height:1.55}
