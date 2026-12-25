@@ -1,0 +1,4 @@
+# State leans and apportionment (data pass, Dec 2026)
+- Lean = state 2024 presidential margin (Harris minus Trump, vote-share points; Wikipedia, "2024 United States presidential election", results by state) minus the national margin (-1.5; Trump 49.8, Harris 48.3). The nation sits near zero so the game's own national mood/tide terms are not counted twice. Population-weighted lean in the game: about -0.3 (was +3.9 with 2020 margins, which were raw and inconsistent with a neutral tide).
+- House seats: Census 2020 apportionment; electoral votes = seats + 2, DC 3, total 538; checked against the 2024 table (all 50 agree). Maine/Nebraska district splits still to do (all states winner-take-all).
+- Verification: margins and electoral votes read from the Wikipedia 2024 results page; Census table not read directly (matches the electoral table).
