@@ -1,6 +1,6 @@
 "use strict";
 // When a chair declines a minority player's bill the player has real routes: majority-party co-sponsors ease the other-party penalty, and the part the chair would hear can be split off.
-// Sources: Harbridge-Yong, Volden and Wiseman (Center for Effective Lawmaking) on bipartisan cosponsorship; single-subject rules in 43 state constitutions (Wikipedia, Briffault).
+// Sources: Harbridge-Yong, Volden and Wiseman (Center for Effective Lawmaking) on bipartisan cosponsorship; single-subject rules in state constitutions (Wikipedia, Briffault).
 const test = require("node:test"), assert = require("node:assert/strict");
 const { previewLoader } = require("../tools/qa/play/preview-load");
 const load = previewLoader();
@@ -48,4 +48,14 @@ test("a split can come up empty: no part is offered when the chair would hear no
   assert.ok(r.none, "some pairs have no hearable part: " + JSON.stringify(r));
   assert.ok(r.slot && r.slot.made === false, "no slot, no split");
   assert.match(r.slot.msg, /no bill slots left/);
+});
+
+test("the carried bill is one the chair really hears: the combination is tested under the id it gets", () => {
+  const g = game();
+  const r = J(g, `(()=>{const T=${JSON.stringify(TX)};let split=0,heard=0,bad=[];
+   for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const b=${FILE(["__A__"]).replace('["__A__"]', "[T[i],T[j]]")};const pl=splitPlan(b);if(!pl||pl.no)continue;G.fl=0;billSplit(b.id);const nb=G.bills.find(x=>x.split==b.id);if(!nb){bad.push([i,j,"none"]);continue}split++;
+    const C=cmte(nb.ch,nb.cm),chair=who(C.chair);if(chair.P||chairOK(chair,nb,0))heard++;else bad.push([i,j])}
+   return {split,heard,bad}})()`);
+  assert.ok(r.split >= 3, "fixture: several pairs can be split " + JSON.stringify(r));
+  assert.equal(r.heard, r.split, "every carried bill is one its chair would hear at filing: " + JSON.stringify(r));
 });
