@@ -40,3 +40,10 @@ test("a cabinet vacancy shows one candidate and folds the rest", () => {
   assert.match(src, /xg-nom-more/);
   assert.match(src, /xgNomH\(r\.n, X\.l, true\)/);
 });
+
+test("the state budget panel does not print a zero change", () => {
+  const run = career("OH", 5, 2);
+  run(`G.off=0;G.run="seat"`);
+  const src = fs.readFileSync(path.join(ROOT, "src/govui.js"), "utf8");
+  assert.match(src, /The state’s side: nothing is requested yet/);
+});
