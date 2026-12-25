@@ -34,7 +34,10 @@ for (const c of cases) test(`final count agrees with itself: ${c.start} seed ${c
   const winners = rows.filter(x => x.win);
   assert.equal(winners.length, 1, "exactly one winner row");
   assert.equal(winners[0].name, en.w, "the winner row is the headline's winner");
-  assert.ok(winners[0].share >= Math.max(...rows.map(x => x.share)) - 0.05, "the winner holds the top share " + JSON.stringify(rows));
+  if (en.k === "pres") {
+    // The Electoral College decides a presidential race, so the winner may trail in the popular vote (as in 2000 and 2016): require the electoral majority instead.
+    assert.ok(en.ev && en.ev[en.wp] >= 270, "a presidential winner holds 270 electoral votes " + JSON.stringify(en.ev));
+  } else assert.ok(winners[0].share >= Math.max(...rows.map(x => x.share)) - 0.05, "the winner holds the top share " + JSON.stringify(rows));
   const mg = html.match(/<b>([^<]*)<\/b> wins by <b>([\d.]+)<\/b> points/);
   if (mg) {
     assert.equal(mg[1], en.w, "margin names the winner");
