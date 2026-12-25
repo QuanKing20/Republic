@@ -53,3 +53,12 @@ test("the first-in-line card names the vice president or lieutenant governor and
   assert.match(src, /xgSuccH/);
   assert.match(src, /aria-labelledby="xga-s"/, "without a label the office-graphics pass moves it into the side rail");
 });
+
+test("a removal from office has its own big-moment mood and ceremony scene", () => {
+  const run = runtime(ROOT);
+  run(`render=()=>{};startFresh();newGame({st:"OH",pt:"D",sd:3,nm:"Dana Whitfield",start:"office",age:40,se:"comp"});G.intro=0;MN.on=0;G.mm=[];
+    moment("removed12","Convicted and removed","You were removed from office",[["The vote:","80 to convict, 20 to acquit; two thirds were needed."],["Who takes the oath:","Cliff Hughes (D) takes the oath as President."]])`);
+  assert.equal(run(`momentH().match(/data-mood="([a-z]+)"/)[1]`), "removed");
+  assert.match(run(`momentH()`), /80 to convict, 20 to acquit; two thirds were needed\./);
+  assert.equal(run(`momentScene(G.mm[0])`).length > 0, true);
+});

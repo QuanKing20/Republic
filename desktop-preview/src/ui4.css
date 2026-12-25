@@ -1062,3 +1062,6 @@ html body .xg-q .xg-nom{border-top:0;padding-top:0}
 html body .xg-q .xg-nom .cand{padding:6px 0}
 html body .xg-succ-b{display:flex;gap:14px;align-items:center;padding:10px 0}
 html body .xg-succ-b p{margin:6px 0 0;max-width:62ch}
+html body .mm[data-mood="removed"] .mmc{border-top:5px solid #9b4a4a;box-shadow:0 0 0 1px #9b4a4a66,0 24px 70px #000a}
+html body .mm[data-mood="removed"] .mmc h2{color:#f0dede}
+html body .mm[data-mood="removed"] .mmc .kick{color:#d9a0a0}
