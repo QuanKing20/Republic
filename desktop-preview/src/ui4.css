@@ -908,3 +908,20 @@ html body .shell .view .cir-mast-a .cir-plate{opacity:.95!important;filter:satur
 html body .shell .view .cir-mast-a::after{background:linear-gradient(90deg,var(--ch-paper) 0%,#10151cee 40%,#10151c55 66%,#10151c00 88%),linear-gradient(0deg,#10151cb0 0%,#10151c00 40%)!important}
 html body .shell .view .cir-mast-tabs{background:rgba(9,16,23,.78);border-radius:6px;padding:2px 6px;backdrop-filter:blur(3px)}
 html body .shell .view .cir-mast-tabs .lgx-chamber{text-shadow:0 1px 2px #000}
+
+/* Round 9: Economy industry list as a scannable table; Elections rail text sizes */
+html body .shell .view .economic-breakdown{display:grid!important;grid-template-columns:minmax(150px,1.3fr) minmax(90px,1.4fr) 56px 90px 100px;gap:6px 14px;align-items:center;padding:10px 4px!important}
+html body .shell .view .economic-breakdown>span{min-width:0!important;flex:none!important;font-size:14px}
+html body .shell .view .economic-breakdown>span:first-child{font-weight:600;color:#eef0f2}
+html body .shell .view .economic-breakdown>span:nth-child(3){font:600 15px/1 var(--serif,Georgia,serif)!important;color:#f3ecd6!important;text-align:right}
+html body .shell .view .economic-breakdown>span:nth-child(n+4){color:#a6bac6!important;font-size:12.5px!important}
+html body .shell .view .economic-breakdown>span:nth-child(6){display:none}
+html body .shell .view .economic-breakdown .hb{display:block;height:10px;background:#1b2833;border-radius:5px;overflow:hidden}
+html body .shell .view .economic-breakdown .hb i{display:block;height:100%;border-radius:5px}
+html body .shell .view .el-c-rail :is(small,.el-note,.el-ph-meta){font-size:13px!important;line-height:1.5}
+html body .shell .view .el-c-rail .el-endorse-row{padding:8px 0}
+html body .shell .view .el-c-rail .el-endorse-row b{font-size:15px}
+html body .shell .view .el-c-rail .el-endorse-row button.s{font-size:13px!important;padding:6px 12px!important}
+html body .shell .view .el-c-rail .el-kicker{font-size:11px!important}
+html body .shell .view .el-c-rail .el-endorse-row button.s{white-space:nowrap;min-width:92px}
+html body .shell .view .el-c-main :is(.viz-note,figcaption,.el-context) :is(small,p){font-size:13px!important}
