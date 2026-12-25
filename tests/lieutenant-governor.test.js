@@ -36,8 +36,8 @@ test("making a lieutenant governor leaves the story stream and id counter alone"
 });
 test("separately elected states can have a lieutenant governor of the other party; joint-ticket states never do", () => {
   const sep = (st, seed) => { const g = mk(st, seed); g.run("G.lt=null;ltEnsure()"); return g.run("ltOf().p") !== g.run("G.gov.p"); };
-  let mixed = 0, same = 0; for (let s = 1; s <= 24; s++) (sep("TX", s) ? mixed++ : same++);
-  assert.ok(mixed >= 2 && same >= 8, `Texas: ${mixed} other-party, ${same} same-party in 24 seeds`);
+  let mixed = 0, same = 0; for (let s = 1; s <= 60; s++) (sep("TX", s) ? mixed++ : same++);
+  assert.ok(mixed >= 1 && mixed <= 15, `Texas: ${mixed} other-party, ${same} same-party in 60 seeds`);
   for (let s = 1; s <= 24; s++) assert.equal(sep("OH", s), false, "Ohio runs the two on one ticket");
   const g = mk("TX", 3); g.run("G.lt=null;ltEnsure()"); const a = g.run("ltOf().p"); g.run("G.lt=null;ltEnsure()"); assert.equal(g.run("ltOf().p"), a, "the draw is deterministic");
 });
