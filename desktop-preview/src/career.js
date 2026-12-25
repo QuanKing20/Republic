@@ -39,7 +39,7 @@ function kindFor(yr){let k=G.run;if(sitOut(yr)&&(k=="seat"||k=="none"))return"no
 function ensureCamp(explicit){const yr=NEXTY();let k=kindFor(yr);if(k=="none"||!G.me){campStaffEnd();G.camp=null;return}if(G.camp&&G.camp.yr==yr&&G.camp.k==k&&!G.camp.dead)return;campStaffEnd();if(eligP(k)){G.run=k=G.off==0||G.off<0?"seat":"none";if(k=="none"||eligP(k)){G.camp=null;G.run="none";return}}
  G.camp=buildContest(k,yr);const C=G.camp;crewRivalEnter(C);const s=cs(C,G.me);s.nid=cl(G.me.nid||fame(),4,97);wrSlate(C,s);s.cash=0;s.fav=cl(G.me.fav||0,-60,60);if(G.me.oo){s.gnd=cl(s.gnd+(G.me.oo.gnd||0),0,100);s.end=Math.min(3,s.end+(G.me.oo.end||0));G.me.oo.gnd=0;G.me.oo.end=0}G.me.eff=G.me.eff||{};C.hist=[];C.snap=null;C.fl=0;C.log.unshift({q:G.n.q,t:`you open a campaign for ${kn(contestOffice(C))}`});if(explicit)balFile(C);[...C.hop.D,...C.hop.R].forEach(c=>{if(c!==G.me&&c.out&&c.out.how=="defeated")C.log.push({q:G.n.q,t:`${c.nm}, who lost office in ${2027+Math.floor(c.out.q/4)}, is running again`})})}
 // Returns the refusal reason (empty string when accepted) because render0() clears msg after showing the toast.
-function setRun(k){if(k!="none"){if(!OFC[k]){const why="Unknown office.";msg=why;render();return why}const a=avail(k,NEXTY());if(!a.ok){const why=a.why;msg=why;render();return why}}if(k!=G.run&&NEXTY()==Y0()&&G.n.q%4>=1&&k!="none"){const why="The filing deadline for this year’s election has passed.";msg=why;render();return why}if(k!="none"&&!legal(k).ok){const why=`You cannot run: ${legal(k).bar}.`;msg=why;render();return why}const cur=G.camp,same=cur&&!cur.dead&&cur.k==k&&cur.yr==NEXTY()&&G.run==k;
+function setRun(k){if(k!="none"){if(!OFC[k]){const why="Unknown office.";msg=why;render();return why}const a=avail(k,NEXTY());if(!a.ok){const why=a.why;msg=why;render();return why}}if(k!=G.run&&NEXTY()==Y0()&&(typeof filingOpen=="function"?!filingOpen():G.n.q%4>=1)&&k!="none"){const why="The filing deadline for this year’s election has passed.";msg=why;render();return why}if(k!="none"&&!legal(k).ok){const why=`You cannot run: ${legal(k).bar}.`;msg=why;render();return why}const cur=G.camp,same=cur&&!cur.dead&&cur.k==k&&cur.yr==NEXTY()&&G.run==k;
  // Refused nominations must not change the dated sit-out choice before the next campaign tick.
  if(!same&&cur&&!cur.dead&&cur.ph=="gen"&&inRace(cur)){const why=`You already hold the ${PN(G.me.p)} nomination for ${kn(cur.k)}; you cannot switch races now.`;msg=why;render();return why}
  if(G.off>=0){if(k=="none")G.me.nr={yr:seatYr(),q:G.n.q};else if(k=="seat"||k==({1:"gov",2:"pres"}[G.off]))delete G.me.nr}
@@ -110,14 +110,14 @@ function hqPay(C){
 }
 function campTick(){const me=G.me,yr=Y0(),q=G.n.q;me.nid=cl((me.nid||fame())+(fame()-(me.nid||fame()))*.12,3,98);if(G.off>=0)me.hi=Math.max(me.hi||0,{0:0,3:1,4:1,5:2,1:2,2:3}[G.off]||0);
  if(G.cash<0)G.cash=0;ensureCamp();const C=G.camp;if(!C)return;
- const ey=C.yr==yr,qy=q%4;if(ey&&qy>=1&&C.fl===0&&!C.dead){
+ const ey=C.yr==yr,qy=q%4,rel=q-(C.yr-2027)*4;if(rel>filQ(G.home,C.yr)&&rel<=3&&C.fl===0&&!C.dead){
   balDeadline(C);
   // Failed filing ends this campaign before polling, primaries or payroll.
   if(C.dead||G.camp!==C)return;
  }
  C.mv=moved(C);C.snap=snapTerms(C);(C.hist??=[]).push([G.n.q,pollOf(C,C.k=="pres"?{st:G.home,dl:G.S[G.home].lean}:{}).sh]);if(C.hist.length>14)C.hist.shift();
  if(C.ph==="prim"&&inRace(C))endMarket(C);
- if(C.ph=="prim"&&ey&&qy==1)primResolve(C);
+ if(C.ph=="prim"&&rel==priQ(G.home,C.yr))primResolve(C);
  if(C.ph=="gen"&&ey&&qy==2)debateRun(C);
  aiAct(C,ey?[.12,.2,.28,.4][qy]:.05);campEvents(C);
  // staff are paid from campaign funds
@@ -497,4 +497,4 @@ function enTimer(){
  ENT=id;
 }
 // ---- calendar entries for an active campaign
-function campCal(q){const C=G.camp;if(!C||C.dead)return[];const b=(C.yr-2027)*4,o=[];if(C.ph=="prim")o.push([b+1,C.hop.D.length+C.hop.R.length>2?"Primary elections":"Nomination decided","prim"]);o.push([b+2,"General election debate","deb"]);if(C.ph=="prim"&&q<=b)o.push([b,"Filing deadline for this year’s election","file"]);return o.filter(x=>x[0]>=q)}
+function campCal(q){const C=G.camp;if(!C||C.dead)return[];const b=(C.yr-2027)*4,o=[];if(C.ph=="prim")o.push([b+priQ(G.home,C.yr),C.hop.D.length+C.hop.R.length>2?"Primary elections":"Nomination decided","prim"]);o.push([b+2,"General election debate","deb"]);if(C.ph=="prim"&&q<=b+filQ(G.home,C.yr))o.push([b+filQ(G.home,C.yr),"Filing deadline for this year’s election","file"]);return o.filter(x=>x[0]>=q)}

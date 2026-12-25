@@ -193,7 +193,7 @@ calendar=function(){const e=[],q=G.n.q;
  for(const d of G.dl)if(d.st=="open"&&d.due)e.push([d.due,`Promise due: ${d.t}`,"deal"]);
  const ey=NEXTY(),out=G.camp&&!G.camp.dead&&!inRace(G.camp);
  if(out){const k=contestOffice(G.camp),ny=enterYr(k)||ey+2;e.push([(ny-2027)*4+3,`Next election you can enter: ${OFC[k]?OFC[k].t:"State legislative seat"}, November ${ny}`,"elect"])}
- else if(!G.camp&&G.run==="none"&&G.off<0&&(G.n.q%4>=1||(calOn()&&!seatUpC(G.home,"SH",ey,calSeatM("seat",ey))))){
+ else if(!G.camp&&G.run==="none"&&G.off<0&&(G.n.q%4>=1||!filingOpen()||(calOn()&&!seatUpC(G.home,"SH",ey,calSeatM("seat",ey))))){
   // The first election the seat is on the ballot and filing is still open: the coming one, else the next cycle (never a date that flips with the quarter).
   const ny=enterYr("seat")||ey+2;
   e.push([(ny-2027)*4+3,ny===ey?`General election, November ${ey}`:`Next election you can enter: State legislative seat, November ${ny}`,"elect"])}

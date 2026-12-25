@@ -10170,6 +10170,1006 @@
    "source": "https://alaskapublic.org/news/politics/elections/2026-11-03/early-results-show-alaskans-rejecting-ranked-choice-voting-repeal",
    "asOf": "2026-11-03",
    "reviewBy": "2027-02-01"
+  },
+  {
+   "id": "filing.AL.deadline",
+   "what": "AL filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"AL\").fm*100+filRaw(\"AL\").fd",
+   "value": 123,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.AL.primary",
+   "what": "AL 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"AL\").pm*100+filRaw(\"AL\").pd",
+   "value": 519,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.AK.deadline",
+   "what": "AK filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"AK\").fm*100+filRaw(\"AK\").fd",
+   "value": 601,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.AK.primary",
+   "what": "AK 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"AK\").pm*100+filRaw(\"AK\").pd",
+   "value": 818,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.AZ.deadline",
+   "what": "AZ filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"AZ\").fm*100+filRaw(\"AZ\").fd",
+   "value": 323,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.AZ.primary",
+   "what": "AZ 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"AZ\").pm*100+filRaw(\"AZ\").pd",
+   "value": 721,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.AR.deadline",
+   "what": "AR filing deadline for the 2026 congressional primary (month*100+day, in the year before the election)",
+   "check": "filRaw(\"AR\").fm*100+filRaw(\"AR\").fd",
+   "value": 1111,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.AR.primary",
+   "what": "AR 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"AR\").pm*100+filRaw(\"AR\").pd",
+   "value": 303,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.CA.deadline",
+   "what": "CA filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"CA\").fm*100+filRaw(\"CA\").fd",
+   "value": 306,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.CA.primary",
+   "what": "CA 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"CA\").pm*100+filRaw(\"CA\").pd",
+   "value": 602,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.CO.deadline",
+   "what": "CO filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"CO\").fm*100+filRaw(\"CO\").fd",
+   "value": 318,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.CO.primary",
+   "what": "CO 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"CO\").pm*100+filRaw(\"CO\").pd",
+   "value": 630,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.CT.deadline",
+   "what": "CT filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"CT\").fm*100+filRaw(\"CT\").fd",
+   "value": 609,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.CT.primary",
+   "what": "CT 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"CT\").pm*100+filRaw(\"CT\").pd",
+   "value": 811,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.DE.deadline",
+   "what": "DE filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"DE\").fm*100+filRaw(\"DE\").fd",
+   "value": 714,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.DE.primary",
+   "what": "DE 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"DE\").pm*100+filRaw(\"DE\").pd",
+   "value": 915,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.FL.deadline",
+   "what": "FL filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"FL\").fm*100+filRaw(\"FL\").fd",
+   "value": 424,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.FL.primary",
+   "what": "FL 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"FL\").pm*100+filRaw(\"FL\").pd",
+   "value": 818,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.GA.deadline",
+   "what": "GA filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"GA\").fm*100+filRaw(\"GA\").fd",
+   "value": 306,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.GA.primary",
+   "what": "GA 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"GA\").pm*100+filRaw(\"GA\").pd",
+   "value": 519,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.HI.deadline",
+   "what": "HI filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"HI\").fm*100+filRaw(\"HI\").fd",
+   "value": 602,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.HI.primary",
+   "what": "HI 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"HI\").pm*100+filRaw(\"HI\").pd",
+   "value": 808,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.ID.deadline",
+   "what": "ID filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"ID\").fm*100+filRaw(\"ID\").fd",
+   "value": 227,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.ID.primary",
+   "what": "ID 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"ID\").pm*100+filRaw(\"ID\").pd",
+   "value": 519,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.IL.deadline",
+   "what": "IL filing deadline for the 2026 congressional primary (month*100+day, in the year before the election)",
+   "check": "filRaw(\"IL\").fm*100+filRaw(\"IL\").fd",
+   "value": 1103,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.IL.primary",
+   "what": "IL 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"IL\").pm*100+filRaw(\"IL\").pd",
+   "value": 317,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.IN.deadline",
+   "what": "IN filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"IN\").fm*100+filRaw(\"IN\").fd",
+   "value": 206,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.IN.primary",
+   "what": "IN 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"IN\").pm*100+filRaw(\"IN\").pd",
+   "value": 505,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.IA.deadline",
+   "what": "IA filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"IA\").fm*100+filRaw(\"IA\").fd",
+   "value": 313,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.IA.primary",
+   "what": "IA 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"IA\").pm*100+filRaw(\"IA\").pd",
+   "value": 602,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.KS.deadline",
+   "what": "KS filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"KS\").fm*100+filRaw(\"KS\").fd",
+   "value": 601,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.KS.primary",
+   "what": "KS 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"KS\").pm*100+filRaw(\"KS\").pd",
+   "value": 804,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.KY.deadline",
+   "what": "KY filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"KY\").fm*100+filRaw(\"KY\").fd",
+   "value": 109,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.KY.primary",
+   "what": "KY 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"KY\").pm*100+filRaw(\"KY\").pd",
+   "value": 519,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.LA.deadline",
+   "what": "LA filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"LA\").fm*100+filRaw(\"LA\").fd",
+   "value": 114,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.LA.primary",
+   "what": "LA 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"LA\").pm*100+filRaw(\"LA\").pd",
+   "value": 516,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.ME.deadline",
+   "what": "ME filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"ME\").fm*100+filRaw(\"ME\").fd",
+   "value": 316,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.ME.primary",
+   "what": "ME 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"ME\").pm*100+filRaw(\"ME\").pd",
+   "value": 609,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MD.deadline",
+   "what": "MD filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"MD\").fm*100+filRaw(\"MD\").fd",
+   "value": 224,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MD.primary",
+   "what": "MD 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"MD\").pm*100+filRaw(\"MD\").pd",
+   "value": 623,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MA.deadline",
+   "what": "MA filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"MA\").fm*100+filRaw(\"MA\").fd",
+   "value": 602,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MA.primary",
+   "what": "MA 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"MA\").pm*100+filRaw(\"MA\").pd",
+   "value": 901,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MI.deadline",
+   "what": "MI filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"MI\").fm*100+filRaw(\"MI\").fd",
+   "value": 421,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MI.primary",
+   "what": "MI 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"MI\").pm*100+filRaw(\"MI\").pd",
+   "value": 804,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MN.deadline",
+   "what": "MN filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"MN\").fm*100+filRaw(\"MN\").fd",
+   "value": 602,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MN.primary",
+   "what": "MN 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"MN\").pm*100+filRaw(\"MN\").pd",
+   "value": 811,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MS.deadline",
+   "what": "MS filing deadline for the 2026 congressional primary (month*100+day, in the year before the election)",
+   "check": "filRaw(\"MS\").fm*100+filRaw(\"MS\").fd",
+   "value": 1226,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MS.primary",
+   "what": "MS 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"MS\").pm*100+filRaw(\"MS\").pd",
+   "value": 310,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MO.deadline",
+   "what": "MO filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"MO\").fm*100+filRaw(\"MO\").fd",
+   "value": 331,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MO.primary",
+   "what": "MO 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"MO\").pm*100+filRaw(\"MO\").pd",
+   "value": 804,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MT.deadline",
+   "what": "MT filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"MT\").fm*100+filRaw(\"MT\").fd",
+   "value": 304,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.MT.primary",
+   "what": "MT 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"MT\").pm*100+filRaw(\"MT\").pd",
+   "value": 602,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NE.deadline",
+   "what": "NE filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"NE\").fm*100+filRaw(\"NE\").fd",
+   "value": 217,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NE.primary",
+   "what": "NE 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"NE\").pm*100+filRaw(\"NE\").pd",
+   "value": 512,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NV.deadline",
+   "what": "NV filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"NV\").fm*100+filRaw(\"NV\").fd",
+   "value": 313,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NV.primary",
+   "what": "NV 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"NV\").pm*100+filRaw(\"NV\").pd",
+   "value": 609,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NH.deadline",
+   "what": "NH filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"NH\").fm*100+filRaw(\"NH\").fd",
+   "value": 612,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NH.primary",
+   "what": "NH 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"NH\").pm*100+filRaw(\"NH\").pd",
+   "value": 908,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NJ.deadline",
+   "what": "NJ filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"NJ\").fm*100+filRaw(\"NJ\").fd",
+   "value": 323,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NJ.primary",
+   "what": "NJ 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"NJ\").pm*100+filRaw(\"NJ\").pd",
+   "value": 602,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NM.deadline",
+   "what": "NM filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"NM\").fm*100+filRaw(\"NM\").fd",
+   "value": 203,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NM.primary",
+   "what": "NM 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"NM\").pm*100+filRaw(\"NM\").pd",
+   "value": 602,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NY.deadline",
+   "what": "NY filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"NY\").fm*100+filRaw(\"NY\").fd",
+   "value": 406,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NY.primary",
+   "what": "NY 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"NY\").pm*100+filRaw(\"NY\").pd",
+   "value": 623,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NC.deadline",
+   "what": "NC filing deadline for the 2026 congressional primary (month*100+day, in the year before the election)",
+   "check": "filRaw(\"NC\").fm*100+filRaw(\"NC\").fd",
+   "value": 1219,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.NC.primary",
+   "what": "NC 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"NC\").pm*100+filRaw(\"NC\").pd",
+   "value": 303,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.ND.deadline",
+   "what": "ND filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"ND\").fm*100+filRaw(\"ND\").fd",
+   "value": 406,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.ND.primary",
+   "what": "ND 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"ND\").pm*100+filRaw(\"ND\").pd",
+   "value": 609,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.OH.deadline",
+   "what": "OH filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"OH\").fm*100+filRaw(\"OH\").fd",
+   "value": 204,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.OH.primary",
+   "what": "OH 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"OH\").pm*100+filRaw(\"OH\").pd",
+   "value": 505,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.OK.deadline",
+   "what": "OK filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"OK\").fm*100+filRaw(\"OK\").fd",
+   "value": 403,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.OK.primary",
+   "what": "OK 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"OK\").pm*100+filRaw(\"OK\").pd",
+   "value": 616,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.OR.deadline",
+   "what": "OR filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"OR\").fm*100+filRaw(\"OR\").fd",
+   "value": 303,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.OR.primary",
+   "what": "OR 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"OR\").pm*100+filRaw(\"OR\").pd",
+   "value": 519,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.PA.deadline",
+   "what": "PA filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"PA\").fm*100+filRaw(\"PA\").fd",
+   "value": 310,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.PA.primary",
+   "what": "PA 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"PA\").pm*100+filRaw(\"PA\").pd",
+   "value": 519,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.RI.deadline",
+   "what": "RI filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"RI\").fm*100+filRaw(\"RI\").fd",
+   "value": 624,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.RI.primary",
+   "what": "RI 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"RI\").pm*100+filRaw(\"RI\").pd",
+   "value": 909,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.SC.deadline",
+   "what": "SC filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"SC\").fm*100+filRaw(\"SC\").fd",
+   "value": 330,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.SC.primary",
+   "what": "SC 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"SC\").pm*100+filRaw(\"SC\").pd",
+   "value": 609,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.SD.deadline",
+   "what": "SD filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"SD\").fm*100+filRaw(\"SD\").fd",
+   "value": 331,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.SD.primary",
+   "what": "SD 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"SD\").pm*100+filRaw(\"SD\").pd",
+   "value": 602,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.TN.deadline",
+   "what": "TN filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"TN\").fm*100+filRaw(\"TN\").fd",
+   "value": 310,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.TN.primary",
+   "what": "TN 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"TN\").pm*100+filRaw(\"TN\").pd",
+   "value": 806,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.TX.deadline",
+   "what": "TX filing deadline for the 2026 congressional primary (month*100+day, in the year before the election)",
+   "check": "filRaw(\"TX\").fm*100+filRaw(\"TX\").fd",
+   "value": 1208,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.TX.primary",
+   "what": "TX 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"TX\").pm*100+filRaw(\"TX\").pd",
+   "value": 303,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.UT.deadline",
+   "what": "UT filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"UT\").fm*100+filRaw(\"UT\").fd",
+   "value": 313,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.UT.primary",
+   "what": "UT 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"UT\").pm*100+filRaw(\"UT\").pd",
+   "value": 623,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.VT.deadline",
+   "what": "VT filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"VT\").fm*100+filRaw(\"VT\").fd",
+   "value": 528,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.VT.primary",
+   "what": "VT 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"VT\").pm*100+filRaw(\"VT\").pd",
+   "value": 811,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.VA.deadline",
+   "what": "VA filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"VA\").fm*100+filRaw(\"VA\").fd",
+   "value": 526,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.VA.primary",
+   "what": "VA 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"VA\").pm*100+filRaw(\"VA\").pd",
+   "value": 804,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.WA.deadline",
+   "what": "WA filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"WA\").fm*100+filRaw(\"WA\").fd",
+   "value": 508,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.WA.primary",
+   "what": "WA 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"WA\").pm*100+filRaw(\"WA\").pd",
+   "value": 804,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.WV.deadline",
+   "what": "WV filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"WV\").fm*100+filRaw(\"WV\").fd",
+   "value": 131,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.WV.primary",
+   "what": "WV 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"WV\").pm*100+filRaw(\"WV\").pd",
+   "value": 512,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.WI.deadline",
+   "what": "WI filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"WI\").fm*100+filRaw(\"WI\").fd",
+   "value": 601,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.WI.primary",
+   "what": "WI 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"WI\").pm*100+filRaw(\"WI\").pd",
+   "value": 811,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.WY.deadline",
+   "what": "WY filing deadline for the 2026 congressional primary (month*100+day)",
+   "check": "filRaw(\"WY\").fm*100+filRaw(\"WY\").fd",
+   "value": 529,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "filing.WY.primary",
+   "what": "WY 2026 congressional primary date (month*100+day)",
+   "check": "filRaw(\"WY\").pm*100+filRaw(\"WY\").pd",
+   "value": 818,
+   "tol": 0,
+   "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+   "asOf": "2026-05-18",
+   "reviewBy": "2027-12-01"
   }
  ],
  "simplifications": [
@@ -10267,6 +11267,16 @@
    "id": "energy.hawaii-oil",
    "what": "Hawaii's generation is about 84% oil; the game has no oil plants, so Hawaii's oil share sits in the gas slot (gas 0.84, wind 0.072, solar 0.077, hydro 0.011)",
    "reason": "The nearest dispatchable thermal fuel in a six-fuel model; Hawaii's real wind, solar and hydro shares of its total generation are kept (663, 705 and 100 thousand MWh of 9,161)."
+  },
+  {
+   "id": "calendar.filing-2026-pattern",
+   "what": "Every cycle and every office uses each state's 2026 congressional filing deadline and primary date (month and day), by quarter; elections in odd-numbered years (state offices only) keep the plain calendar, filing closing with the first quarter and the primary in the second",
+   "reason": "The FEC table covers 2026 congressional races only. State and local offices, other years and later calendar changes are not in it. A deadline in the same quarter as the primary closes with the quarter before, because the game moves in quarters."
+  },
+  {
+   "id": "calendar.filing-split-states",
+   "what": "Alabama uses 19 May (not the 11 August date for four districts), Louisiana its Senate dates (14 January, 16 May), Virginia its House deadline (26 May), and Nebraska and Oregon the incumbents' deadline (17 February, 3 March) rather than the later date for other candidates",
+   "reason": "These are 2026 one-offs after redistricting or office-specific dates. They are not turned into permanent rules."
   }
  ],
  "knownGaps": [],
