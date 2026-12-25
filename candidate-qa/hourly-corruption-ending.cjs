@@ -3,7 +3,7 @@ const {runtime}=require("./long-career-continuity.cjs");
 const assert=require("node:assert/strict");
 const g=runtime(process.argv[2]||"desktop-preview");
 g(`render=()=>{};startFresh();newGame({st:"OH",pt:"D",sd:42,nm:"Corruption QA",start:"office",age:40,se:"safe"});MN.on=0;G.intro=0;G.sx||sxInit&&sxInit();for(let i=0;i<8;i++){G.cap=3;tick(1)}`);
-const end=(guilty,flags)=>g(`(()=>{const a=G.ex.ag.S[0],h=headOf(a);if(!h)return "nohead";const s=STY.cor.mk("S",a,h);s.d.guilty=${guilty};Object.assign(s.d,${JSON.stringify(flags)});s.stg=1;s.t0=G.n.q-3;STY.cor.step(s);const x=G.sx.hist.find(y=>y.id===s.id);return x?x.out:"open"})()`);
+const end=(guilty,flags)=>g(`(()=>{const a=G.ex.ag.S.find(x=>headOf(x)),h=a&&headOf(a);if(!h)return "nohead";const s=STY.cor.mk("S",a,h);s.d.guilty=${guilty};Object.assign(s.d,${JSON.stringify(flags)});s.stg=1;s.t0=G.n.q-3;STY.cor.step(s);const x=G.sx.hist.find(y=>y.id===s.id);return x?x.out:"open"})()`);
 const a=end(true,{def:1});assert.match(a,/ was removed after the probe confirmed misuse\. Your steps: stood by the official\.$/,a);
 const b=end(false,{push:1,call:1});assert.match(b,/ was cleared\. Your steps: demanded a hearing; called for the official to step aside\.$/,b);
 const c=end(false,{});assert.match(c,/ was cleared\. You took no action\.$/,c);

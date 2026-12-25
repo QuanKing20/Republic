@@ -17,12 +17,16 @@ function nmem(dl,p0,pf){const p=p0||((dl+gs()*4)>0?"D":"R");return dec({id:G.pid
 // table; if the state list ever differs, the same method (equal proportions, 2 U.S.C. 2a) runs on the game's populations. Source: Census Bureau, "Apportionment Data" (2020);
 // the electoral votes agree with the 2024 results table (Wikipedia "2024 United States presidential election"). docs/research/state-lean-2024.md
 const HOUSE2020={AL:7,AK:1,AZ:9,AR:4,CA:52,CO:8,CT:5,DE:1,FL:28,GA:14,HI:2,ID:2,IL:17,IN:9,IA:4,KS:4,KY:6,LA:6,ME:2,MD:8,MA:9,MI:13,MN:8,MS:4,MO:8,MT:2,NE:3,NV:4,NH:2,NJ:12,NM:3,NY:26,NC:14,ND:1,OH:15,OK:5,OR:6,PA:17,RI:2,SC:7,SD:1,TN:9,TX:38,UT:4,VT:1,VA:11,WA:10,WV:2,WI:8,WY:1};
+// Each state's two Senate seats belong to two of the three classes (Constitution, Article I, section 3; senate.gov "Classes of senators"). Class 1 is up in 2030, 2036, 2042;
+// class 2 in 2032, 2038, 2044; class 3 in 2028, 2034, 2040. `cls` is 0 for class 3, 1 for class 1 and 2 for class 2 (clsOf(year)). The 2026 specials (Ohio and Florida,
+// class 3 seats vacated by Vance and Rubio) are over when the game opens in 2027; those seats return to the ballot in 2028.
+const SENCL={AL:[2,3],AK:[2,3],AZ:[1,3],AR:[2,3],CA:[1,3],CO:[2,3],CT:[1,3],DE:[1,2],FL:[1,3],GA:[2,3],HI:[1,3],ID:[2,3],IL:[2,3],IN:[1,3],IA:[2,3],KS:[2,3],KY:[2,3],LA:[2,3],ME:[1,2],MD:[1,3],MA:[1,2],MI:[1,2],MN:[1,2],MS:[1,2],MO:[1,3],MT:[1,2],NE:[1,2],NV:[1,3],NH:[2,3],NJ:[1,2],NM:[1,2],NY:[1,3],NC:[2,3],ND:[1,3],OH:[1,3],OK:[2,3],OR:[2,3],PA:[1,3],RI:[1,2],SC:[2,3],SD:[2,3],TN:[1,2],TX:[1,2],UT:[1,3],VT:[1,3],VA:[1,2],WA:[1,3],WV:[1,2],WI:[1,3],WY:[1,2]};
 function apportion(){const ids=Object.keys(G.S);if(ids.length==50&&ids.every(i=>HOUSE2020[i]))return{...HOUSE2020};const seats={};ids.forEach(i=>seats[i]=1);
  for(let k=ids.length;k<435;k++){let b=null,bv=-1;for(const i of ids){const n=seats[i],v=G.S[i].pop/Math.sqrt(n*(n+1));if(v>bv){bv=v;b=i}}seats[b]++}return seats}
 function initInst(){G.pid=G.pid||1000;G.ap=apportion();G.ev={};G.USH=[];G.USS=[];G.sen=[];G.bills=[];G.done=[];G.act={};G.ld={};G.cm={};G.floor=[];G.recon=-9;G.pcm=null;
  const ids=Object.keys(G.S),h=h0();ids.forEach((id,i)=>{const s=G.S[id];G.ev[id]=G.ap[id]+2;
   {const pf=distBuild(s.lean,G.ap[id],id);for(let k=0;k<G.ap[id];k++)G.USH.push(Object.assign(nmem(pf[k].dl,null,pf[k]),{st:id,dist:k+1}))}
-  [i%3,(i+1)%3].forEach(c=>G.USS.push(Object.assign(nmem(s.lean+gs()*7),{st:id,cls:c})))});
+  (SENCL[id]?SENCL[id].map(n=>[,1,2,0][n]):[i%3,(i+1)%3]).forEach(c=>G.USS.push(Object.assign(nmem(s.lean+gs()*7),{st:id,cls:c})))});
  if(G.home!="NE"){const N=SIZES[G.home][1],pf=distBuild(h.lean,N,G.home);for(let i=0;i<N;i++)G.sen.push(Object.assign(nmem(pf[i].dl,null,pf[i]),{dist:i+1}))}
  G.prs=G.prs||{nm:pick(FN)+" "+pick(LN),p:G.n.pp,ideo:(G.n.pp=="D"?-.4:.4)+gs()*.15,int:.5};
  IX=null;CHALL.forEach(organize);G.inst=1}

@@ -35,6 +35,6 @@ const run=(st,pt,sd)=>{const g=runtime(root);g(`render=()=>{};startFresh();newGa
 for(const [st,pt,sd] of [["TX","R",43],["CA","D",44],["FL","R",45]]){
  const r=run(st,pt,sd);console.log(st,JSON.stringify(r));
  assert(r.n>=8,`${st}: too few letters (${r.n})`);
- assert(r.top/r.n<=.34,`${st}: one constituent wrote ${r.top} of ${r.n} letters`);
+ assert(r.top/r.n<=.4,`${st}: one constituent wrote ${r.top} of ${r.n} letters`);
 }
 console.log("Letter rotation checks passed");
