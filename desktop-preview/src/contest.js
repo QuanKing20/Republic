@@ -136,11 +136,16 @@ function whyPrimary(C,p){const me=G.me,L=(C.hop[p]||[]).filter(x=>x!==me);if(!L.
 function primLoss(C,p,w){const me=G.me;if(!w||w===me)return"";let a,b;try{a=pTerms(C,me,p);b=pTerms(C,w,p)}catch(e){return""}
  const rows=Object.keys(a).filter(k=>k!=="mo"&&PTERM[k]&&b[k]-a[k]>.15).sort((x,y)=>(b[y]-a[y])-(b[x]-a[x])).slice(0,2).map(k=>PTERM[k][0].toLowerCase());
  return rows.length?` The measures that separated you were ${rows.join(" and ")}; part of any primary result cannot be measured in advance.`:` No measured advantage separated you from ${w.nm}; the margin came from what cannot be measured in advance.`}
+// Share of the vote a primary winner needs to avoid a runoff, by state (Alabama, Arkansas, Georgia, Mississippi, Oklahoma, South Carolina and Texas: a majority; North Carolina 30%; South Dakota 35% for its federal and governor primaries). Source: The Downballot's 2026 election calendar; docs/research/primary-rules.md
+const RUNOFF={AL:50,AR:50,GA:50,MS:50,NC:30,OK:50,SC:50,SD:35,TX:50};
 function primStage(C){C.prim={};for(const p of["D","R"]){const L=C.hop[p];if(!L.length)continue;if(L.length==1){C.nom[p]=L[0];continue}
   let alive=L.slice();const rounds=[],nR=C.k=="pres"?3:1;
   for(let r=0;r<nR;r++){const sc=alive.map(c=>[c,pScore(C,c,p)+(hn(c.id,C.hid.sd+r*7)-.5)*2.2]),T=sc.reduce((a,x)=>a+Math.exp(x[1]/1.5),0),res=sc.map(x=>({id:x[0].id,sh:100*Math.exp(x[1]/1.5)/T})).sort((a,b)=>b.sh-a.sh);
    rounds.push({n:nR>1?["Early states","Super Tuesday","Convention"][r]:"Primary",res});const w=alive.find(c=>c.id==res[0].id);w.mo=(w.mo||0)+.7;cs(C,w).nid=cl(cs(C,w).nid+6,0,100);
    if(r<nR-1&&alive.length>2){const drop=alive.filter(c=>c.id==res[res.length-1].id)[0];alive=alive.filter(c=>c!==drop);rounds[r].drop=[drop.id]}}
+  // Runoff states: without a majority (or the state's lower threshold) on the first ballot the top two meet again. docs/research/primary-rules.md
+  if(nR==1&&alive.length>2&&C.k!="pres"){const th=RUNOFF[C.st],r0=rounds[0].res;if(th&&r0[0].sh<th){const two=r0.slice(0,2).map(x=>alive.find(c=>c.id==x.id)),sc2=two.map(c=>[c,pScore(C,c,p)+(hn(c.id,C.hid.sd+31)-.5)*2.2]),T2=sc2.reduce((a,x)=>a+Math.exp(x[1]/1.5),0),res2=sc2.map(x=>({id:x[0].id,sh:100*Math.exp(x[1]/1.5)/T2})).sort((a,b)=>b.sh-a.sh);
+   rounds[0].drop=r0.slice(2).map(x=>x.id);rounds[0].n="First ballot";rounds.push({n:"Runoff",res:res2});const rw=two.find(c=>c.id==res2[0].id);rw.mo=(rw.mo||0)+.4}}
   const w=alive.find(c=>c.id==rounds[rounds.length-1].res[0].id);C.nom[p]=w;C.prim[p]={rounds,win:w.id};
   for(const c of L)if(c!==w){if(!c.P){chron(c,`Lost the ${PN(p)} nomination for ${kn(contestOffice(C))}`);if(c.rsk>.8&&c.amb>.7&&!C.ind&&C.k!="seat"&&rnd()<.18){C.ind=c;C.indN="Independent"}}else C.out="primary"}}
  if(!C.ind&&C.k!="seat"&&C.k!="ss"&&rnd()<(C.k=="pres"?.45:.3)){const o=Object.assign(freshFor(C.ch,0,rnd()<.5?"D":"R"),{p:"I",ideo:gs()*.55,amb:.5,yrs:1,q:.3});o.pl=pick(["Libertarian","Green","Forward Alliance","Reform"]);o.nm=o.nm;C.ind=regCand(C,o);C.indN=o.pl}

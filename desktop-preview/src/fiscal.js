@@ -9,7 +9,7 @@
 // FICTIONAL: all political reactions (budget impasses, deficit deals, partisan appropriations) below.
 // ============================================================================================================
 const gdpOf=s=>s.ec&&s.ec.gdp?s.ec.gdp:y(s)*2.6*s.pop/1000,ssOf=s=>s.ec.dm.ol*24000*(s.w/s.ec.w0)*s.pop/1000;
-const FSH={mc:.031,def:.030,om:.023,def0:5.8,debt0:.97,ar0:3.0};
+const FSH={mc:.031,def:.030,om:.023,def0:5.8,debt0:1.01,ar0:3.0};
 // revenue by type ($B per year) from the tax bases actually produced by the states
 function fedRev(){let r={inc:0,pay:0,corp:0,exc:0,pol:0},n=G.n,GDP=0;
  for(const id in G.S){const s=G.S[id],Y=y(s)*s.pop/1000,F=s.ftx;GDP+=gdpOf(s);{const ft=s.ec.ft;if(ft){const k=s.pop/1000;r.inc+=ft.inc*k;r.pay+=ft.pay*k;r.corp+=ft.corp*k;r.exc+=ft.exc*k}else{r.inc+=Y*FB.inc*F.inc/100;r.pay+=Y*FB.pay*F.pay/100;r.corp+=Y*FB.corp*F.corp/100*s.inv;r.exc+=Y*FB.exc*F.exc/100}}r.pol+=s.pop*(s.fx?s.fx.rev:0)/1000}

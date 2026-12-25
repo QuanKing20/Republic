@@ -9,6 +9,11 @@ const declare = g => { g.run(`G.S.${g.run("G.home")}.sh=4;exDisaster(G.home,'Flo
 test("an emergency declaration lasts two quarters by default and one in Virginia, West Virginia and North Carolina", () => {
   for (const [st, n] of [["OH", 2], ["VA", 1], ["WV", 1], ["NC", 1]]) { const g = mk(st, 24); const q0 = g.run("G.n.q"); declare(g); assert.equal(g.run("G.ex.em.S.q1") - q0, n, st); }
 });
+test("every state whose statute ends an emergency within about two months gets one quarter; states with no sourced limit get the default", () => {
+  const g = load(); g.run(`newGame({st:"OH",pt:"D",sd:1,nm:"QA",start:"office",age:50});G.intro=0;MN.on=0`);
+  for (const st of ["AK", "KS", "KY", "MI", "MN", "MT", "NC", "SC", "UT", "WA", "WI"]) assert.equal(g.run(`emDur("${st}")`), 1, st);
+  for (const st of ["TX", "CA", "NY", "FL", "ME", "GA"]) assert.equal(g.run(`emDur("${st}")`), 2, st);
+});
 test("the prompt and the news say how long it lasts", () => {
   const g = mk("VA", 24); g.run("G.S.VA.sh=4;exDisaster('VA','Flood',4)"); assert.match(g.run("openI().find(i=>i.sub=='dis').why"), /for one quarter; the legislature must act/);
   const h = mk("OH", 24); h.run("G.S.OH.sh=4;exDisaster('OH','Flood',4)"); assert.match(h.run("openI().find(i=>i.sub=='dis').why"), /for two quarters; the legislature must act/);

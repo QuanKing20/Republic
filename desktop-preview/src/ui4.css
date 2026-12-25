@@ -943,3 +943,92 @@ html body .shell .view[data-screen="Justice"] .economic-report>.c.just-draft .n>
 html body .shell .view .lgx-a-grid:has(.lgx-caucus){align-items:stretch}
 html body .shell .view .lgx-a-grid>.lgx-record-all{padding:14px 16px;background:#0f1a24;border:1px solid #223240;border-radius:8px;align-self:stretch}
 html body .shell .view .lgx-a-grid>.lgx-record-all>summary{font-size:15px;color:#f3ecd6;cursor:pointer}
+
+/* Election night: the call. The result panel takes the winner's party light, the player's own win or loss colours the
+   headline, and (only when motion is allowed) the panel rises, the bars grow and the FINAL stamp lands. */
+html body .night.nv-a .nva-result{position:relative;overflow:hidden;isolation:isolate}
+html body .night.nv-a .nva-result::before{content:"";position:absolute;inset:0 0 auto 0;height:210px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 100% at 18% 0%,var(--nva-wash,#d3b36c33),transparent 70%)}
+html body .night.nv-a .nva-w-d{--nva-wash:#4f86d63d}
+html body .night.nv-a .nva-w-r{--nva-wash:#d4605a38}
+html body .night.nv-a .nva-w-i{--nva-wash:#d3b36c38}
+html body .night.nv-a .nva-k-win{border-color:#d9b765;box-shadow:inset 0 2px 0 #d9b765,0 0 0 1px #d9b76555,0 18px 60px #d9b7651f}
+html body .night.nv-a .nva-k-win .nva-result-head h3{color:#ffe9b0;text-shadow:0 0 28px #d9b76566}
+html body .night.nv-a .nva-k-win .nva-personal{color:#f2dca0}
+html body .night.nv-a .nva-k-win .nva-final-stamp{background:#d9b76526;border-color:#d9b765;color:#ffe9b0}
+html body .night.nv-a .nva-k-loss .nva-personal{color:#e7b9b0}
+html body .night.nv-a .nva-k-loss .nva-result-head h3{color:#eadfca}
+html body .night.nv-a .nva-row.is-winner{background:linear-gradient(90deg,#d9b76526,transparent 70%)}
+html body .night.nv-a .nva-row-bar i{transform-origin:left center}
+@media (prefers-reduced-motion:no-preference){
+  html body .night.nv-a .nva-result{animation:nva-rise .55s cubic-bezier(.2,.8,.2,1) both}
+  html body .night.nv-a .nva-row-bar i{animation:nva-grow .9s cubic-bezier(.2,.8,.2,1) .25s both}
+  html body .night.nv-a .nva-row:nth-child(2) .nva-row-bar i{animation-delay:.4s}
+  html body .night.nv-a .nva-row:nth-child(3) .nva-row-bar i{animation-delay:.55s}
+  html body .night.nv-a .nva-final-stamp{animation:nva-stamp .42s cubic-bezier(.2,1.6,.4,1) .85s both}
+  html body .night.nv-a .nva-result-head h3{animation:nva-rise .6s ease .15s both}
+  html body .night.nv-a .nva-k-win .nva-result-head h3{animation:nva-rise .6s ease .15s both,nva-glow 2.4s ease-in-out 1s 2}
+  @keyframes nva-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes nva-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes nva-stamp{from{opacity:0;transform:scale(1.7) rotate(-5deg)}to{opacity:1;transform:none}}
+  @keyframes nva-glow{50%{text-shadow:0 0 44px #d9b765aa}}
+}
+/* Reporting bar: the shared .meter rule replaced the gold fill with a see-through sheen, so 100% looked empty. */
+html body .night.nv-a .nva-meter{height:10px}
+html body .night.nv-a .nva-meter i{background:linear-gradient(90deg,#c6a466,#ecd098)!important;box-shadow:0 0 10px #ecd09855}
+
+/* Moments: signing and vetoing a bill. The memorable-achievement card takes on the weight of the act: a seal for a
+   signature, a stamp for a veto. Motion only when allowed. */
+html body .mm[data-mood] .mmc{position:relative;overflow:hidden}
+html body .mm[data-mood="law"] .mmc{border-top:5px solid #d9b765;box-shadow:0 0 0 1px #d9b76566,0 24px 70px #000a,0 0 90px #d9b76522}
+html body .mm[data-mood="law"] .mmc h2{color:#ffe9b0}
+html body .mm[data-mood="law"] .mmc::after{content:"\00A7";position:absolute;right:26px;top:128px;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font:700 34px var(--serif);color:#5a3b10;background:radial-gradient(circle at 35% 30%,#f3d98d,#c9a24e 55%,#8f6d27);box-shadow:0 3px 10px #0008,inset 0 0 0 3px #e9cc7d88;pointer-events:none}
+html body .mm[data-mood="veto"] .mmc{border-top:5px solid #c4574f;box-shadow:0 0 0 1px #c4574f55,0 24px 70px #000a,0 0 90px #c4574f1c}
+html body .mm[data-mood="veto"] .mmc .kick{color:#e49a92}
+html body .mm[data-mood="veto"] .mmc h2{color:#f2dbd6}
+html body .mm[data-mood="veto"] .mmc::after{content:"VETOED";position:absolute;right:22px;top:132px;padding:5px 12px;border:3px solid #c4574f;border-radius:4px;color:#e0766d;font:800 22px var(--sans);letter-spacing:.14em;transform:rotate(-9deg);background:#1a0f0f88;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  html body .mm[data-mood] .mmc{animation:mm-rise .5s cubic-bezier(.2,.8,.2,1) both}
+  html body .mm[data-mood="law"] .mmc::after{animation:mm-seal .5s cubic-bezier(.2,1.5,.4,1) .55s both}
+  html body .mm[data-mood="veto"] .mmc::after{animation:mm-stamp .38s cubic-bezier(.2,1.6,.4,1) .5s both}
+  @keyframes mm-rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+  @keyframes mm-seal{from{opacity:0;transform:scale(.3) rotate(-30deg)}to{opacity:1;transform:none}}
+  @keyframes mm-stamp{from{opacity:0;transform:rotate(-9deg) scale(2)}to{opacity:1;transform:rotate(-9deg) scale(1)}}
+}
+/* Taking office: a star seal and the gold frame of a signature. */
+html body .mm[data-mood="office"] .mmc{border-top:5px solid #d9b765;box-shadow:0 0 0 1px #d9b76566,0 24px 70px #000a,0 0 90px #d9b76522}
+html body .mm[data-mood="office"] .mmc h2{color:#ffe9b0}
+html body .mm[data-mood="office"] .mmc::after{content:"\2605";position:absolute;right:26px;top:128px;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font:700 30px var(--serif);color:#5a3b10;background:radial-gradient(circle at 35% 30%,#f3d98d,#c9a24e 55%,#8f6d27);box-shadow:0 3px 10px #0008,inset 0 0 0 3px #e9cc7d88;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){html body .mm[data-mood="office"] .mmc::after{animation:mm-seal .5s cubic-bezier(.2,1.5,.4,1) .55s both}}
+
+/* Moments: defeat. Sober, no seal; the card says what happened, what stays and what is next. */
+html body .mm[data-mood="lose"] .mmc{border-top:5px solid #8a7b84;box-shadow:0 0 0 1px #8a7b8466,0 24px 70px #000a}
+html body .mm[data-mood="lose"] .mmc h2{color:#e4dce0}
+html body .mm[data-mood="lose"] .mmc .kick{color:#bfb1b8}
+
+/* Executive: the governor's/president's hero below already carries the painting, so the title strip above it is a plain bar (no second picture). */
+html body .shell main.view[data-screen="Executive"]:has(.xg.cir-exec) > header.scene{background:linear-gradient(90deg,#101a24,#16222d)!important;min-height:0!important}
+html body .shell main.view[data-screen="Executive"]:has(.xg.cir-exec) > header.scene :is(.scene-paint,img,svg.scene-art){display:none!important}
+
+/* People banner: real chamber leaders as a row of portraits over the painting. */
+html body header.scene[data-k="people"]{position:relative}
+html body header.scene[data-k="people"] .people-strip{position:absolute;right:22px;bottom:14px;display:flex;gap:10px;z-index:3}
+html body header.scene[data-k="people"] .people-strip .ps{display:block;width:58px;height:58px;border-radius:50%;overflow:hidden;border:2px solid #d9b765;box-shadow:0 4px 14px #000a;background:#0d141b}
+html body header.scene[data-k="people"] .people-strip .ps :is(svg,img,.pt){width:100%!important;height:100%!important;display:block;border:0!important;border-radius:0!important;object-fit:cover}
+@media (max-width:1100px){html body header.scene[data-k="people"] .people-strip .ps:nth-child(n+5){display:none}}
+
+/* Laws with nothing enacted yet: the rules in force come first and the register of zeros is a quiet one-line strip. */
+html body .law-register-empty .law-register-summary{display:flex!important;gap:18px;flex-wrap:wrap}
+html body .law-register-empty .law-register-summary>div{display:flex;align-items:baseline;gap:8px;border:0!important;background:none!important;padding:2px 0!important;min-height:0!important}
+html body .law-register-empty .law-register-summary>div b{font-size:15px!important}
+
+/* New-career review: the file is plain text on the page, not a shifted outline box. */
+html body #stp .dossier{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;outline:0!important}
+html body #stp .dossier .stamp{display:none!important}
+html body #stp .dossier .kk{margin-top:14px}
+html body #stp .dossier::before,html body #stp .dossier::after{display:none!important}
+
+/* First day in office: the long explanation folds away so the first screen shows the first things to do. */
+html body .memo .fd-more{margin:2px 0 10px}
+html body .memo .fd-more>summary{cursor:pointer;color:#e8c56d;font-weight:600;font-size:14px;padding:4px 0}
+html body .memo .fd-more[open]>summary{margin-bottom:6px}
+html body .memo p>.hp{display:inline-grid!important;vertical-align:middle!important;margin:0 8px 0 4px!important;position:static!important;transform:none!important}

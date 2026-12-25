@@ -1,296 +1,299 @@
 {
-  "schema": 1,
-  "rule": "No painted scene ships without an entry here: the real place it was compared with, links, what matches, what does not. status is matches (compared with a real place; links required), generic (not a real place, a reason is required), simplified (a deliberate, documented abstraction) or repaint-queued (known mismatch with the item in art-plan/PAINTING-SHOT-LIST.md that replaces it). tests/scene-accuracy.test.js fails when a scene has no entry.",
-  "scenes": {
-    "president-office": {
-      "real": "The Oval Office",
-      "links": [
-        "https://georgewbush-whitehouse.archives.gov/president/oval-office.html",
-        "https://www.whitehousehistory.org/questions/what-is-the-resolute-desk-and-where-did-it-come-from"
-      ],
-      "matches": [
-        "Resolute desk",
-        "two flags behind the desk: the U.S. flag and the President's flag",
-        "presidential seal motif",
-        "tall south-facing windows with drapes"
-      ],
-      "gaps": [
-        "Rug and carpet design and the wall colour are interpretive",
-        "The sofa seating area is simplified"
-      ],
-      "status": "matches",
-      "checked": "2026-12-25"
-    },
-    "governor-office": {
-      "real": "A state governor's ceremonial office",
-      "links": [
-        "https://governor.nebraska.gov/node/9036",
-        "https://codes.ohio.gov/ohio-revised-code/chapter-5"
-      ],
-      "matches": [
-        "state flag with a fringed hanging flag",
-        "wood desk, leather chair, state art"
-      ],
-      "gaps": [
-        "No U.S. flag beside the state flag: U.S. flag display with a state flag is customary, and the U.S. flag takes the place of honour",
-        "Generic fictional state flag by design"
-      ],
-      "status": "repaint-queued",
-      "checked": "2026-12-25",
-      "queued": "painting-list.md item 12"
-    },
-    "legislative-office": {
-      "real": "A state legislator's office in a state capitol",
-      "links": [],
-      "matches": [
-        "U.S. flag and a state flag",
-        "a state capitol dome seen through the window (correct for state level)",
-        "desk, bookshelf, lamp"
-      ],
-      "gaps": [
-        "Window view of a dome is a convenience: not every member office has one"
-      ],
-      "status": "generic",
-      "checked": "2026-12-25",
-      "reason": "A composite state-capitol member office, not a depiction of one real state's office; the U.S. and state flags and a state-house dome are correct for the level."
-    },
-    "house-office": {
-      "real": "A U.S. House member's office in Cannon, Longworth or Rayburn",
-      "links": [
-        "https://en.wikipedia.com/wiki/Old_House_Office_Building",
-        "https://www.webharvest.gov/congress113th/20141206011705/http://aderholt.house.gov/us-flag-requests/"
-      ],
-      "matches": [
-        "U.S. flag and a state flag on stands",
-        "desk, bookshelves, window onto the Capitol (true of some suites)"
-      ],
-      "gaps": [
-        "Room finish is more elegant than a typical member suite"
-      ],
-      "status": "simplified",
-      "checked": "2026-12-25"
-    },
-    "senate-office": {
-      "real": "A U.S. Senator's office in Russell, Dirksen or Hart",
-      "links": [
-        "https://www.senate.gov/about/historic-buildings-spaces/office-buildings/russell-building.htm",
-        "https://www.senate.gov/artandhistory/art/resources/pdf/Russell_Furniture_Brochure.pdf"
-      ],
-      "matches": [
-        "desk, leather chair, U.S. and state flags, bookshelf"
-      ],
-      "gaps": [
-        "Current file is the state-legislator office recoloured; its window shows a state-capitol style dome, not the U.S. Capitol",
-        "Real suites are two rooms linked by a corridor with mahogany furniture"
-      ],
-      "status": "repaint-queued",
-      "checked": "2026-12-25",
-      "queued": "Russell-style Senate office commissioned from the painting thread"
-    },
-    "citizen-office": {
-      "real": "A volunteer's organizing desk",
-      "links": [],
-      "matches": [
-        "No real-institution claim: folding chairs, bunting, a wall map"
-      ],
-      "gaps": [
-        "Not a real place: intentionally generic"
-      ],
-      "status": "generic",
-      "checked": "2026-12-25",
-      "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
-    },
-    "campaign-hq": {
-      "real": "A campaign field office",
-      "links": [],
-      "matches": [
-        "Generic field office: desks, laptops, canvass materials"
-      ],
-      "gaps": [
-        "Not a real place: intentionally generic"
-      ],
-      "status": "generic",
-      "checked": "2026-12-25",
-      "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
-    },
-    "legislative-chamber": {
-      "real": "A state legislative chamber",
-      "links": [
-        "https://webarchive.library.unt.edu/web/20130102211512/http://history.house.gov/Exhibitions-and-Publications/House-Chamber/House-Floor",
-        "https://www.senate.gov/art-artifacts/decorative-art/furniture/senate-chamber-desks/traditions.htm"
-      ],
-      "matches": [
-        "Curved desks facing a rostrum, flags: typical of a state chamber"
-      ],
-      "gaps": [
-        "Not the U.S. House (tiered benches, rostrum, gallery) or the U.S. Senate (100 individual desks)"
-      ],
-      "status": "repaint-queued",
-      "checked": "2026-12-25",
-      "queued": "painting-list.md item 13 (house-floor, senate-floor)"
-    },
-    "judicial-chamber": {
-      "real": "A federal or state courtroom",
-      "links": [
-        "https://www.supremecourt.gov/visiting/pdf/Interior_Brochure_Mar%202025_web.pdf",
-        "https://artdaily.com/news/171840/Behind-the-curtain-at-the-Supreme-Court"
-      ],
-      "matches": [
-        "Raised bench, flag, columns: a generic grand courtroom"
-      ],
-      "gaps": [
-        "The Supreme Court courtroom has red velvet drapes behind a winged bench for nine justices and 24 marble columns; this is not it"
-      ],
-      "status": "repaint-queued",
-      "checked": "2026-12-25",
-      "queued": "painting-list.md item 11 (supreme-court, state-trial-court)"
-    },
-    "justice-institution": {
-      "real": "A courthouse interior (crop of judicial-chamber)",
-      "links": [
-        "https://www.supremecourt.gov/visiting/pdf/Interior_Brochure_Mar%202025_web.pdf"
-      ],
-      "matches": [
-        "Courtroom reads as a justice setting"
-      ],
-      "gaps": [
-        "Crop of the courtroom; no police, prosecution or corrections imagery"
-      ],
-      "status": "repaint-queued",
-      "checked": "2026-12-25",
-      "queued": "painting-list.md item 14"
-    },
-    "news-room": {
-      "real": "A broadcast news studio",
-      "links": [],
-      "matches": [
-        "Anchor desk, screens, studio lighting"
-      ],
-      "gaps": [
-        "Not a real outlet: generic"
-      ],
-      "status": "generic",
-      "checked": "2026-12-25",
-      "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
-    },
-    "press-desk": {
-      "real": "A broadcast news desk (crop of news-room)",
-      "links": [],
-      "matches": [
-        "Anchor desk, screens"
-      ],
-      "gaps": [
-        "Press also covers print and online: generic"
-      ],
-      "status": "generic",
-      "checked": "2026-12-25",
-      "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
-    },
-    "economic-office": {
-      "real": "A government economics office",
-      "links": [],
-      "matches": [
-        "Analysts, monitors, charts, a bright office"
-      ],
-      "gaps": [
-        "Generic: no specific agency"
-      ],
-      "status": "generic",
-      "checked": "2026-12-25",
-      "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
-    },
-    "power-grid": {
-      "real": "A power station and transmission lines",
-      "links": [
-        "https://www.eia.gov/energyexplained/electricity/electricity-in-the-us-generation-capacity-and-sales.php"
-      ],
-      "matches": [
-        "Plant, pylons and lines"
-      ],
-      "gaps": [
-        "Shows fossil generation only; the Energy tab also covers nuclear, solar, wind and storage"
-      ],
-      "status": "repaint-queued",
-      "checked": "2026-12-25",
-      "queued": "painting-list.md item 8 (grid-control-room)"
-    },
-    "national-atlas": {
-      "real": "A study with wall maps and a globe",
-      "links": [],
-      "matches": [
-        "Globe, wall maps (blank), desk"
-      ],
-      "gaps": [
-        "Generic study"
-      ],
-      "status": "generic",
-      "checked": "2026-12-25",
-      "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
-    },
-    "archives": {
-      "real": "A records archive",
-      "links": [],
-      "matches": [
-        "Shelves of boxes and bound volumes"
-      ],
-      "gaps": [
-        "Generic"
-      ],
-      "status": "generic",
-      "checked": "2026-12-25",
-      "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
-    },
-    "law-library": {
-      "real": "A law library",
-      "links": [],
-      "matches": [
-        "Wood shelves of bound reports"
-      ],
-      "gaps": [
-        "Generic"
-      ],
-      "status": "generic",
-      "checked": "2026-12-25",
-      "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
-    },
-    "drafting-room": {
-      "real": "A drafting desk",
-      "links": [],
-      "matches": [
-        "Lamp, bound volumes, blank sheet"
-      ],
-      "gaps": [
-        "Generic"
-      ],
-      "status": "generic",
-      "checked": "2026-12-25",
-      "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
-    },
-    "people-hall": {
-      "real": "A grand official corridor (no specific building)",
-      "links": [],
-      "reason": "Not a depiction of a real place: a grand public corridor for the People tab. It reads more European palace than U.S. Capitol, so it is not captioned or used as the Capitol.",
-      "matches": [
-        "A long corridor with a runner, tall windows, sconces and framed portraits suits a seat of government"
-      ],
-      "gaps": [
-        "Not any specific American building; the gilt and the painted portrait lean European"
-      ],
-      "status": "generic",
-      "checked": "2026-12-25"
-    },
-    "situation-room": {
-      "real": "A government crisis conference room (not the White House Situation Room)",
-      "links": [],
-      "reason": "Not a depiction of a real place: a generic crisis conference room for the Stories tab. The White House Situation Room is not shown and is not named.",
-      "matches": [
-        "Long conference table, leather chairs, a world map: a plausible crisis meeting room"
-      ],
-      "gaps": [
-        "No wall screens, unlike a real situation room; no flags"
-      ],
-      "status": "generic",
-      "checked": "2026-12-25"
-    }
+ "schema": 1,
+ "rule": "No painted scene ships without an entry here: the real place it was compared with, links, what matches, what does not. status is matches (compared with a real place; links required), generic (not a real place, a reason is required), simplified (a deliberate, documented abstraction) or repaint-queued (known mismatch with the item in art-plan/PAINTING-SHOT-LIST.md that replaces it). tests/scene-accuracy.test.js fails when a scene has no entry.",
+ "scenes": {
+  "president-office": {
+   "real": "The Oval Office",
+   "links": [
+    "https://georgewbush-whitehouse.archives.gov/president/oval-office.html",
+    "https://www.whitehousehistory.org/questions/what-is-the-resolute-desk-and-where-did-it-come-from"
+   ],
+   "matches": [
+    "Resolute desk",
+    "two flags behind the desk: the U.S. flag and the President's flag",
+    "presidential seal motif",
+    "tall south-facing windows with drapes"
+   ],
+   "gaps": [
+    "Rug and carpet design and the wall colour are interpretive",
+    "The sofa seating area is simplified"
+   ],
+   "status": "matches",
+   "checked": "2026-12-25"
+  },
+  "governor-office": {
+   "real": "A state governor's ceremonial office",
+   "links": [
+    "https://governor.nebraska.gov/node/9036",
+    "https://codes.ohio.gov/ohio-revised-code/chapter-5"
+   ],
+   "matches": [
+    "state flag with a fringed hanging flag",
+    "wood desk, leather chair, state art"
+   ],
+   "gaps": [
+    "No U.S. flag beside the state flag: U.S. flag display with a state flag is customary, and the U.S. flag takes the place of honour",
+    "Generic fictional state flag by design"
+   ],
+   "status": "repaint-queued",
+   "checked": "2026-12-25",
+   "queued": "painting-list.md item 12"
+  },
+  "legislative-office": {
+   "real": "A state legislator's office in a state capitol",
+   "links": [],
+   "matches": [
+    "U.S. flag and a state flag",
+    "a state capitol dome seen through the window (correct for state level)",
+    "desk, bookshelf, lamp"
+   ],
+   "gaps": [
+    "Window view of a dome is a convenience: not every member office has one"
+   ],
+   "status": "generic",
+   "checked": "2026-12-25",
+   "reason": "A composite state-capitol member office, not a depiction of one real state's office; the U.S. and state flags and a state-house dome are correct for the level."
+  },
+  "house-office": {
+   "real": "A U.S. House member's office in Cannon, Longworth or Rayburn",
+   "links": [
+    "https://en.wikipedia.com/wiki/Old_House_Office_Building",
+    "https://www.webharvest.gov/congress113th/20141206011705/http://aderholt.house.gov/us-flag-requests/"
+   ],
+   "matches": [
+    "U.S. flag and a state flag on stands",
+    "desk, bookshelves, window onto the Capitol (true of some suites)"
+   ],
+   "gaps": [
+    "Room finish is more elegant than a typical member suite"
+   ],
+   "status": "simplified",
+   "checked": "2026-12-25"
+  },
+  "senate-office": {
+   "real": "A U.S. Senator's personal office suite in the Russell Senate Office Building",
+   "links": [
+    "https://www.aoc.gov/explore-capitol-campus/buildings-grounds/senate-office-buildings/russell",
+    "https://commons.wikimedia.org/wiki/Category:Russell_Senate_Office_Building",
+    "https://www.abc15.com/news/news-photo-gallery/inside-senator-mccain-s-office-at-the-russell-senate-building",
+    "https://www.senate.gov/about/historic-buildings-spaces/office-buildings/russell-building.htm"
+   ],
+   "matches": [
+    "Enclosed panelled suite with tall windows, fireplace and mantel, flat-top desk, leather armchairs and rug",
+    "No dome or other landmark in the windows"
+   ],
+   "gaps": [
+    "Painted by a model: furniture and moulding are typical, not a specific senator's office",
+    "Real suites are several rooms; one room is shown",
+    "No flags are shown; a real suite has a U.S. flag and the state flag behind the desk (a painted flag is being tried)"
+   ],
+   "status": "simplified",
+   "checked": "2026-12-25"
+  },
+  "citizen-office": {
+   "real": "A volunteer's organizing desk",
+   "links": [],
+   "matches": [
+    "No real-institution claim: folding chairs, bunting, a wall map"
+   ],
+   "gaps": [
+    "Not a real place: intentionally generic"
+   ],
+   "status": "generic",
+   "checked": "2026-12-25",
+   "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
+  },
+  "campaign-hq": {
+   "real": "A campaign field office",
+   "links": [],
+   "matches": [
+    "Generic field office: desks, laptops, canvass materials"
+   ],
+   "gaps": [
+    "Not a real place: intentionally generic"
+   ],
+   "status": "generic",
+   "checked": "2026-12-25",
+   "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
+  },
+  "legislative-chamber": {
+   "real": "A state legislative chamber",
+   "links": [
+    "https://webarchive.library.unt.edu/web/20130102211512/http://history.house.gov/Exhibitions-and-Publications/House-Chamber/House-Floor",
+    "https://www.senate.gov/art-artifacts/decorative-art/furniture/senate-chamber-desks/traditions.htm"
+   ],
+   "matches": [
+    "Curved desks facing a rostrum, flags: typical of a state chamber"
+   ],
+   "gaps": [
+    "Not the U.S. House (tiered benches, rostrum, gallery) or the U.S. Senate (100 individual desks)"
+   ],
+   "status": "repaint-queued",
+   "checked": "2026-12-25",
+   "queued": "painting-list.md item 13 (house-floor, senate-floor)"
+  },
+  "judicial-chamber": {
+   "real": "A federal or state courtroom",
+   "links": [
+    "https://www.supremecourt.gov/visiting/pdf/Interior_Brochure_Mar%202025_web.pdf",
+    "https://artdaily.com/news/171840/Behind-the-curtain-at-the-Supreme-Court"
+   ],
+   "matches": [
+    "Raised bench, flag, columns: a generic grand courtroom"
+   ],
+   "gaps": [
+    "The Supreme Court courtroom has red velvet drapes behind a winged bench for nine justices and 24 marble columns; this is not it"
+   ],
+   "status": "repaint-queued",
+   "checked": "2026-12-25",
+   "queued": "painting-list.md item 11 (supreme-court, state-trial-court)"
+  },
+  "justice-institution": {
+   "real": "A courthouse interior (crop of judicial-chamber)",
+   "links": [
+    "https://www.supremecourt.gov/visiting/pdf/Interior_Brochure_Mar%202025_web.pdf"
+   ],
+   "matches": [
+    "Courtroom reads as a justice setting"
+   ],
+   "gaps": [
+    "Crop of the courtroom; no police, prosecution or corrections imagery"
+   ],
+   "status": "repaint-queued",
+   "checked": "2026-12-25",
+   "queued": "painting-list.md item 14"
+  },
+  "news-room": {
+   "real": "A broadcast news studio",
+   "links": [],
+   "matches": [
+    "Anchor desk, screens, studio lighting"
+   ],
+   "gaps": [
+    "Not a real outlet: generic"
+   ],
+   "status": "generic",
+   "checked": "2026-12-25",
+   "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
+  },
+  "press-desk": {
+   "real": "A broadcast news desk (crop of news-room)",
+   "links": [],
+   "matches": [
+    "Anchor desk, screens"
+   ],
+   "gaps": [
+    "Press also covers print and online: generic"
+   ],
+   "status": "generic",
+   "checked": "2026-12-25",
+   "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
+  },
+  "economic-office": {
+   "real": "A government economics office",
+   "links": [],
+   "matches": [
+    "Analysts, monitors, charts, a bright office"
+   ],
+   "gaps": [
+    "Generic: no specific agency"
+   ],
+   "status": "generic",
+   "checked": "2026-12-25",
+   "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
+  },
+  "power-grid": {
+   "real": "A power station and transmission lines",
+   "links": [
+    "https://www.eia.gov/energyexplained/electricity/electricity-in-the-us-generation-capacity-and-sales.php"
+   ],
+   "matches": [
+    "Plant, pylons and lines"
+   ],
+   "gaps": [
+    "Shows fossil generation only; the Energy tab also covers nuclear, solar, wind and storage"
+   ],
+   "status": "repaint-queued",
+   "checked": "2026-12-25",
+   "queued": "painting-list.md item 8 (grid-control-room)"
+  },
+  "national-atlas": {
+   "real": "A study with wall maps and a globe",
+   "links": [],
+   "matches": [
+    "Globe, wall maps (blank), desk"
+   ],
+   "gaps": [
+    "Generic study"
+   ],
+   "status": "generic",
+   "checked": "2026-12-25",
+   "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
+  },
+  "archives": {
+   "real": "A records archive",
+   "links": [],
+   "matches": [
+    "Shelves of boxes and bound volumes"
+   ],
+   "gaps": [
+    "Generic"
+   ],
+   "status": "generic",
+   "checked": "2026-12-25",
+   "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
+  },
+  "law-library": {
+   "real": "A law library",
+   "links": [],
+   "matches": [
+    "Wood shelves of bound reports"
+   ],
+   "gaps": [
+    "Generic"
+   ],
+   "status": "generic",
+   "checked": "2026-12-25",
+   "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
+  },
+  "drafting-room": {
+   "real": "A drafting desk",
+   "links": [],
+   "matches": [
+    "Lamp, bound volumes, blank sheet"
+   ],
+   "gaps": [
+    "Generic"
+   ],
+   "status": "generic",
+   "checked": "2026-12-25",
+   "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
+  },
+  "people-hall": {
+   "real": "A grand official corridor (no specific building)",
+   "links": [],
+   "reason": "Not a depiction of a real place: a grand public corridor for the People tab. It reads more European palace than U.S. Capitol, so it is not captioned or used as the Capitol.",
+   "matches": [
+    "A long corridor with a runner, tall windows, sconces and framed portraits suits a seat of government"
+   ],
+   "gaps": [
+    "Not any specific American building; the gilt and the painted portrait lean European"
+   ],
+   "status": "generic",
+   "checked": "2026-12-25"
+  },
+  "situation-room": {
+   "real": "A government crisis conference room (not the White House Situation Room)",
+   "links": [],
+   "reason": "Not a depiction of a real place: a generic crisis conference room for the Stories tab. The White House Situation Room is not shown and is not named.",
+   "matches": [
+    "Long conference table, leather chairs, a world map: a plausible crisis meeting room"
+   ],
+   "gaps": [
+    "No wall screens, unlike a real situation room; no flags"
+   ],
+   "status": "generic",
+   "checked": "2026-12-25"
   }
+ }
 }
