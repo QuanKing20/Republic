@@ -91,3 +91,20 @@ test("at 1600 px and wider the candidates sit side by side and the story pairs w
   const src = fs.readFileSync(path.join(ROOT, "src/storyui.js"), "utf8");
   assert.match(src, /case-pair[^]*story-now[^]*case-stakes/);
 });
+
+test("large amounts read as billions, not $27038M (27038 is $27B)", () => {
+  const run = runtime(ROOT);
+  run(`render=()=>{}`);
+  assert.equal(run(`usdM(27038)`), "$27B");
+  assert.equal(run(`usdM(12500)`), "$13B");
+  assert.equal(run(`usdM(1000)`), "$1.0B");
+  assert.equal(run(`usdM(9500)`), "$9.5B");
+  assert.equal(run(`usdM(840)`), "$840M");
+  assert.equal(run(`usdM(12.46)`), "$12.5M");
+  assert.equal(run(`usdM(-2500)`), "-$2.5B");
+  assert.equal(run(`usdM(NaN)`), "$0M");
+  run(`startFresh();newGame({st:"OH",pt:"D",sd:3,nm:"Dana Whitfield",start:"office",age:40,se:"comp"})`);
+  const d = run(`Dleg({t:"sp",k:"hou",d:1e5},G.S[G.home])`);
+  assert.doesNotMatch(d, /\$\d{4,}M/, d);
+  assert.match(d, /\$\d[\d.,]*[MB] a year/, d);
+});

@@ -306,3 +306,6 @@ function rShuffle(list) {
   keyed.sort((a, b) => (b.k - a.k) || (a.i - b.i));
   return keyed.map(e => e.x);
 }
+
+// Money in millions of dollars, written so a large amount reads as a billion: 27038 → "$27.0B", 840 → "$840M", 12.5 → "$12.5M".
+const usdM=m=>{const a=Math.abs(m),s=m<0?"-":"";if(!isFinite(a))return"$0M";if(a>=1000)return s+"$"+(a/1000).toFixed(a>=10000?0:1)+"B";return s+"$"+(a>=100?Math.round(a):Math.round(a*10)/10).toLocaleString("en-US")+"M"};
