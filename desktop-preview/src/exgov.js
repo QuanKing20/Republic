@@ -122,8 +122,8 @@ function xgSuccH(l) {
 function xgNomH(n, l, bare) {
   const row = (m, i) => { const r = n.proj[i];
     return `<div class="cand">${portrait(m, 44)}<div><b>${xgE(m.nm)}</b> ${PB(m.p)} <small class="m">${xgE(m.job)}</small><br><small class="m">${m.cmp > 0.68 ? "highly capable" : m.cmp < 0.45 ? "thin résumé" : "capable"} · ${m.int > 0.65 ? "clean record" : m.int < 0.4 ? "ethics questions" : "ordinary record"} · ${xgIdeoW(m.ideo)}${i === 2 ? " · bipartisan pick" : ""}</small><br><small class="${r.ok ? "xg-ok" : "xg-no"}">Chamber outlook ${r.y}–${r.n}: ${r.ok ? "likely confirmed" : "likely rejected"}</small></div><button class="${i ? "s" : ""}" onclick="xNom(${n.id},${i})">Nominate</button></div>`; };
-  const rows = n.cands.map(row), rest = rows.slice(1);
-  return `<div class="xg-nom">${bare ? "" : `<b>${xgE(AGT[l][n.ag])}</b>`}${rows[0] || ""}${rest.length ? `<details class="xg-nom-more"><summary>${rest.length} other candidate${rest.length > 1 ? "s" : ""}</summary>${rest.join("")}</details>` : ""}</div>`;
+  const rows = n.cands.map(row), rest = rows.length - 1;
+  return `<div class="xg-nom">${bare ? "" : `<b>${xgE(AGT[l][n.ag])}</b>`}<div class="xg-cands" data-n="${rows.length}">${rows.join("")}</div>${rest > 0 ? `<button type="button" class="lnk xg-more" aria-expanded="false" onclick="const n=this.closest('.xg-nom');n.classList.toggle('all');this.setAttribute('aria-expanded',n.classList.contains('all'));this.textContent=n.classList.contains('all')?'Show only the first candidate':'${rest} other candidate${rest > 1 ? "s" : ""}'">${rest} other candidate${rest > 1 ? "s" : ""}</button>` : ""}</div>`;
 }
 const xgOpts = it => `<div class="xg-act">${it.opts.map((o, i) => `<button class="${i ? "s" : ""}" onclick="${it.sub === "bud" && o.id === "go" ? `xgBudgetGo(${it.id})` : `inboxAct(${it.id},'${o.id}')`}">${xgE(o.l)}</button>`).join("")}</div>`;
 // "Open the budget desk": resolve the decision, open the Budget section and bring it into view.
