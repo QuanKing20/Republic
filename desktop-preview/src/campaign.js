@@ -83,6 +83,22 @@ function vpEnsure(){if(G.prs&&!vpOf())vpMake(G.prs,true)}
 // It never fires in an election year, never for the player, and never while a live presidential race names the President. The roll uses hn, never rnd(), so worlds in which nobody dies stay seed-identical.
 function presExit(){const p=G.prs;if(!p||p.P||!p.id||Y0()%4===0||contested(p)||(G.camp&&!G.camp.dead&&G.camp.k==="pres"))return;const a=ageOf(p);if(a<50)return;const an=Math.min(.5,.0014*Math.exp(.088*(a-50))),q4=1-Math.pow(1-an,.25);if(!(hn(p.id,G.n.q+31)<q4))return;
  const v=vpOf(),w=v&&v.p===p.p&&v.id!=null?v:mkExec("President",p.p,h0().lean);w.hi=3;news(`President ${p.nm} dies`,`President ${p.nm} (${p.p}) died in office at ${a}. ${w.nm} (${w.p}), the Vice President, took the oath of office and will serve out the term.`);alog("exec",`President ${p.nm} dies in office at ${a}; ${w.nm} succeeds.`,{w:3,ids:[p.id,w.id],lv:"F"});setExec("pres",w,"died")}
+
+// ---- The Lieutenant Governor: the home state's first in line. 45 states have one; Arizona, Oregon and Wyoming pass the office to the Secretary of State and Maine and New Hampshire to the President of the Senate
+// (NCSL/NLGA summaries, to verify). One computer-run person is chosen with each governor, from the governor's party (in about half the states the two are elected separately; that is a documented simplification).
+// G.lt holds the id (optional: older saves lack it until the first quarter after loading, because loading never creates people). Made on the story stream; the death roll uses hn, never rnd().
+const LTNONE={AZ:"Secretary of State",OR:"Secretary of State",WY:"Secretary of State",ME:"President of the Senate",NH:"President of the Senate"};
+const ltTitle=st=>LTNONE[st||G.home]||"Lieutenant Governor", ltOf=()=>{const id=G.lt;return id!=null&&G.pool?G.pool[id]||null:null};
+function ltMake(g,quiet){if(!g||!G.sx||!G.sx.pid)return null;const old=ltOf(),T=ltTitle();
+ const m=sxRng(()=>{const x=Object.assign(sxPerson(0,g.p),{now:T,hi:2,yrs:2+Math.floor(hs(G.sx.pid,11)*8),amb:.4,cmp:.5,lt:1,gv:g.id||0});bornAt(x,42+Math.floor(hs(x.id,5)*20));x.ideo=cl(((g.ideo||0)+x.ideo)/2,-1,1);return x});
+ G.pool[m.id]=m;G.lt=m.id;chron(m,"Became "+T);
+ if(old&&old.id!==m.id){old.out={q:G.n.q,how:"left"};delete old.now;chron(old,"Left the office of "+T)}
+ if(!quiet)alog("exec",`${m.nm} (${m.p}) becomes ${T} of ${sn(G.home)}.`,{w:1,ids:[m.id],st:G.home});return m}
+function ltEnsure(){const g=G.gov;if(!g)return;const l=ltOf();if(l&&l.gv===(g.id||0))return;if(!l&&G.ltv!=null&&G.n.q-G.ltv<4)return;ltMake(g,true);G.ltv=null}
+function govDies(g){const a=ageOf(g),l=ltOf(),w=l&&l.p===g.p?l:mkExec("Governor",g.p,h0().lean),T=ltTitle();w.hi=Math.max(w.hi||0,2);const was=l===w;
+ news(`Governor ${g.nm} dies`,`Governor ${g.nm} (${g.p}) of ${sn(G.home)} died in office at ${a}. ${w.nm} (${w.p}), the ${was?T:"new appointee"}, took the oath of office and will serve out the term.`);
+ alog("exec",`Governor ${g.nm} dies in office at ${a}; ${w.nm} succeeds.`,{w:3,ids:[g.id,w.id],st:G.home});setExec("gov",w,"died");if(was){G.lt=null;G.ltv=G.n.q}return w}
+function govExit(){const g=G.gov;if(!g||g.P||!g.id||contested(g)||(G.camp&&!G.camp.dead&&G.camp.k==="gov"))return;const a=ageOf(g);if(a<50)return;const an=Math.min(.5,.0014*Math.exp(.088*(a-50))),q4=1-Math.pow(1-an,.25);if(!(hn(g.id,G.n.q+37)<q4))return;govDies(g)}
 function setExec(k,w,why){const old=k=="gov"?G.gov:G.prs,now=k=="gov"?"Governor":"President";if(k=="gov"&&w&&!w.P&&G.prs&&w!==G.gov&&(G.prs===w||G.prs.id===w.id)&&w.id)w=mkExec("Governor",w.p,h0().lean);/* the President cannot also be governor: the party fields someone else */
  if(old===w){if(!w.P){w.tm=(w.tm||1)+1;if(k=="pres")w.pt=(w.pt||0)+1;if(k=="gov")w.gn=(w.gn||0)+1;chron(w,`Re-elected ${now.toLowerCase()}`)}return}
  if(k=="gov"&&old)gzMark(old);

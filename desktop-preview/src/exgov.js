@@ -86,7 +86,7 @@ function xgHero(X) {
   if (!l) return `<div class="xhero">${scene}<div class="ht"><div><small>${lvName(show)}</small><h2>${chN(show)} ${xgE(X.chief.nm)}</h2></div><div class="m">${ags(show).filter(a => !headOf(a)).length} departments run by acting heads</div></div></div>`;
   // The status line carries facts the top bar and the lists below do not: standing orders, litigation and the budget.
   const cases = G.ct.cs.filter(x => x.st != "closed").length, ord = X.E.ord.filter(o => o.st === "active" && o.l === l).length, B = X.E.bud;
-  const facts = [`${ord} order${ord === 1 ? "" : "s"} in force`, `${cases} case${cases === 1 ? "" : "s"} before the courts`, B && B.st && B.l === l ? `FY${B.fy} budget ${B.st === "done" ? "settled" : "open"}` : ""].filter(Boolean);
+  const facts = [`${ord} order${ord === 1 ? "" : "s"} in force`, `${cases} case${cases === 1 ? "" : "s"} before the courts`, B && B.st && B.l === l ? `FY${B.fy} budget ${B.st === "done" ? "settled" : "open"}` : "", (() => { const v = l == "F" ? (typeof vpOf == "function" && vpOf()) : (typeof ltOf == "function" && ltOf()); return v ? `${l == "F" ? "Vice President" : ltTitle()} ${xgE(v.nm)}` : ""; })()].filter(Boolean);
   return `<div class="xhero">${scene}<div class="ht"><div><small>At your desk</small><h2>${l == "F" ? "The Oval Office" : "The Governor’s Mansion"}</h2></div><div class="m">${facts.join(" · ")}</div></div></div>`;
 }
 const xgNm = h => `<button class="lnk xg-nm" onclick="openPro(${h.id})">${xgE(h.nm)}</button>`;
