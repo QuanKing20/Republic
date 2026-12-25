@@ -131,8 +131,10 @@ function senAppDo(it,oid){const ch="USS",m=who(it.mid2),done=t=>{it.st=it.st=="e
   return done("You left the governorship before you named a successor; your successor filled the seat.")}
  const j=oid&&/^c\d+$/.test(oid)?+oid.slice(1):0,pick=it.cands[j]||it.cands[0],w=who(pick.id),i=members(ch).indexOf(m);
  if(!w||w.out||i<0)return done("That seat is no longer open.");
+ // The shortlist records a past chamber; elections can move a candidate before the appointment.
+ const from=chOf(w);if(w.P||(from!=="SS"&&(from!=="USH"||w.st!==G.home)))return done("That candidate is no longer available.");
  retire(m,"retired","Resigned from the Senate amid scandal");const gov=G.gov,seat={st:m.st,dist:m.dist,cls:m.cls,dl:m.dl};
- seatIn(members(ch),i,{w,from:{ch:pick.ch}},seat,ch);w.appt=1;const how=`appointed by Governor ${G.me.nm} (${G.me.p})`;chron(w,`${how}, taking the Senate seat ${m.nm} left`);
+ seatIn(members(ch),i,{w,from:{ch:from}},seat,ch);w.appt=1;const how=`appointed by Governor ${G.me.nm} (${G.me.p})`;chron(w,`${how}, taking the Senate seat ${m.nm} left`);
  remember(w,"ally",4,"you appointed them to the U.S. Senate",0);
  for(const o of it.cands){if(o.id==w.id)continue;const x=who(o.id);if(!x||x.P)continue;remember(x,"slight",o.x?-.8:-1.6,"you passed them over for the U.S. Senate seat",0)}
  if(pick.x){for(const x of members("SS").concat(G.USH.filter(y=>y.st==G.home))){if(!x.P&&x.p==G.me.p&&(x.amb||0)>.3)remember(x,"slight",-1.2,"you gave the Senate seat to the other party",0)}pub("press",-.6,`You gave the Senate seat to ${w.nm} of the other party`)}
