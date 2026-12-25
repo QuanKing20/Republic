@@ -121,3 +121,23 @@ test("insurance market story starts without a storm in a hurricane or wildfire s
   const ny = start("NY", "D", 932); assert.match(ny.run("sxOpen().find(s=>s.k=='ins').why"), /the coast and Long Island/, "a milder, area-named version"); assert.doesNotMatch(ny.run("sxOpen().find(s=>s.k=='ins').why"), /no longer pays/);
   const r0 = g.run("R"); g.run("G.me.insq=undefined;sxOpen().forEach(s=>s.k=='ins'&&(s.open=0));for(let i=0;i<30;i++){G.n.q++;insMarket()}"); assert.equal(g.run("R"), r0, "no random draws");
 });
+
+test("the candid-interview quote follows the player's record and state instead of one fixed line", () => {
+  const q = (acc, b, k, st, id) => { const g = gov(st, "D", 850); return g.run(`G.me.id=${id};G.rep.b=${b};G.rep.k=${k};intQuote(${acc})`); };
+  assert.match(q(0, 0, 0, "OH", 1), /prove|law yet|Ohio/);
+  assert.match(q(2, 0, 0, "OH", 1), /started|first law|One law/);
+  assert.match(q(4, 0, 0, "OH", 1), /record|laws are a start|done a lot/);
+  assert.match(q(1, 5, 1, "OH", 1), /record|promised|what I said/, "broken promises change the line");
+  for (const acc of [3, 7, 12]) for (let id = 1; id < 60; id++) { const t = q(acc, 0, 0, "OH", id); assert.doesNotMatch(t, /\bThree laws\b/, "no fixed count in the line"); const n = /(\d+) laws/.exec(t); if (n) assert.equal(+n[1], acc, "a quoted count is the real one: " + t); }
+  const seen = new Set(); for (let id = 1; id < 40; id++) seen.add(q(0, 0, 0, "OH", id)); assert.ok(seen.size >= 2, "several wordings for the same record");
+  assert.ok([...Array(40).keys()].some(id => /Ohio/.test(q(0, 0, 0, "OH", id + 1)) ), "the state name can appear");
+  assert.ok([...Array(40).keys()].some(id => /Texas/.test(q(0, 0, 0, "TX", id + 1))), "and it follows the state");
+});
+test("housing stories start in the player's home state only under real housing stress or with housing on their agenda", () => {
+  const g = gov("OH", "D", 851);
+  const r = JSON.parse(g.run(`(()=>{const out={};const str=st=>{const z=G.S[st];return(z.ec.hs.rt-1.05)*5+(z.h/H0-1)*4};
+    for(const st in G.S){G.S[st].ec.hs.rt=1.3;G.S[st].h=H0*1.3} const home=G.home; const rank=Object.keys(G.S).sort((a,b)=>str(b)-str(a));
+    G.S[home].ec.hs.rt=1.16;G.S[home].h=H0*1.15; out.low=STY.hou.scan().some(o=>o.sc===home); G.plat=["hou"]; out.agenda=STY.hou.scan().some(o=>o.sc===home); return JSON.stringify(out)})()`));
+  assert.equal(r.low, false, "a mildly stressed state far down the ranking gets no housing story without an agenda");
+  assert.equal(r.agenda, true, "a housing plank puts it back");
+});

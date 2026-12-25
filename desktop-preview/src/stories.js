@@ -92,7 +92,10 @@ STY.site={gap:5,title:s=>`${sxWho(s,"b").nm} shops a ${s.d.jobs.toLocaleString()
  auto:s=>"The governor’s office handled the pitch alone."};
 // ============================================================ housing affordability emergency
 STY.hou={gap:6,title:s=>`${sn(s.sc)} housing costs hit ${f2(G.S[s.sc].h)}× income`,
- scan(){const o=[];for(const st in G.S){const s=G.S[st],rt=s.ec.hs.rt,hr=s.h/H0;if(hr<1.14&&rt<1.14)continue;o.push({key:"hou"+st,sc:st,w:((rt-1.05)*5+(hr-1)*4)*(st==G.home?3:.5),cool:16,go:()=>STY.hou.mk(st)})}return o},
+ scan(){const o=[],str=st=>{const z=G.S[st];return(z.ec.hs.rt-1.05)*5+(z.h/H0-1)*4},rk=Object.keys(G.S).sort((a,b)=>str(b)-str(a));for(const st in G.S){const s=G.S[st],rt=s.ec.hs.rt,hr=s.h/H0;if(hr<1.14&&rt<1.14)continue;
+  // the home state's housing story needs real local stress: one of the twenty most stressed states, or housing already on the player's agenda (a platform plank, a housing bill or law)
+  if(st==G.home&&rk.indexOf(st)>=20&&!housingOnMyAgenda())continue;
+  o.push({key:"hou"+st,sc:st,w:((rt-1.05)*5+(hr-1)*4)*(st==G.home?3:.5),cool:16,go:()=>STY.hou.mk(st)})}return o},
  mk(st){const s=G.S[st],hs=s.ec.hs,M=members("SH"),loc=st==G.home?M.filter(m=>!m.P&&m.cat=="hou")[0]||M.find(m=>!m.P):null;
   const t=sxMake("hou",st,{t:{k:"g",id:"ten"},r:{k:"g",id:"rea"},...(loc?{p:{k:"p",id:loc.id}}:{g:{k:"p",id:sxGov(st).id}})},{h0:s.h,rt0:hs.rt,vac:hs.vac},`Homes cost ${f2(s.h)}× income (normal ${f2(H0)}) and rents are ${Math.round((hs.rt-1)*100)}% above baseline: vacancy is ${f1(hs.vac)}%, mortgage rates ${f1(G.n.mr)}%, regulation ${f1(s.reg)}/10.`,{her:"Tenant groups blame landlords and investors for pricing families out.",dis:"Builders blame zoning and permit delays for choking supply."});
   sxLog(t,`Tenants and builders trade blame as costs climb in ${sn(st)}.`);sxCover(t,`Housing costs squeeze ${sn(st)} families`,t.why,`Rents outrun paychecks in ${sn(st)}`,`Zoning rules blamed as housing costs climb in ${sn(st)}`);return t},
@@ -233,7 +236,7 @@ STY.int={title:s=>`${sxWho(s,"j").nm} is writing about you`,
  act(s,oid){const j=sxJr(s.d.j),me=G.me,acc=(me.acc||[]).length,weak=G.rep.b>G.rep.k||acc==0,fair=hn(me.id+j.id.length,G.n.q)<.5;
   if(oid=="off"){remember(j,"slight",-2,"declined an interview",0);pub("press",-.3,`You declined to talk to ${j.nm}`);return`${j.nm} wrote that you “declined to comment.”`}
   if(!sxSlot())return false;
-  if(oid=="open"){const w=weak?1.2:.6;remember(j,"help",3,"was candid with them",0);pub("press",w,`You were candid with ${OUT[j.out].n}`);j.log.push({q:G.n.q,t:"Interviewed the player candidly"});sxCover(s,`${j.nm}: ${me.nm} admits “I have more to prove”`,`${OUT[j.out].n} profile finds a legislator who ${acc?`passed ${acc} law${acc>1?"s":""}`:"has yet to pass a law"} and talks straight about the rest.`);return`The profile was fair${weak?" and credited your honesty":""}.`}
+  if(oid=="open"){const w=weak?1.2:.6;remember(j,"help",3,"was candid with them",0);pub("press",w,`You were candid with ${OUT[j.out].n}`);j.log.push({q:G.n.q,t:"Interviewed the player candidly"});sxCover(s,`${j.nm}: ${me.nm} admits “${intQuote(acc)}”`,`${OUT[j.out].n} profile finds a ${intRole()} who ${acc?`passed ${acc} law${acc>1?"s":""}`:"has yet to pass a law"} and talks straight about the rest.`);return`The profile was fair${weak?" and credited your honesty":""}.`}
   const caught=weak&&hn(j.id.length*13,G.n.q)<j.skep+(.2);if(caught){remember(j,"slight",-5,"caught them spinning",0);pub("press",-1.6,`${OUT[j.out].n} caught you spinning`);j.log.push({q:G.n.q,t:"Caught the player spinning"});sxCover(s,`${me.nm}’s talking points do not survive scrutiny`,`${j.nm} compares the claims to the voting record and the bills that stalled.`);return`${j.nm} checked your claims against the record. It did not go well.`}
   remember(j,"note",1,"stayed on message",0);pub("press",.4,"You stayed on message with a reporter");return"The profile was favorable, if bland."}};
 // ============================================================ committee chair: a real contest decided by relationships and what you did for people
