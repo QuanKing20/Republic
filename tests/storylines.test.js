@@ -68,3 +68,56 @@ test("storylines survive a save and load", () => {
   const g = gov("FL", "R", 870); g.run("G.S.FL.risk=0;for(let i=0;i<40&&!sxOpen().some(s=>s.k=='ins');i++){G.ex.dis.length=0;exDisaster('FL','Hurricane',3.1)}"); decide(g, "ins", "freeze");
   const txt = g.run("saveText()"); const h = load(); assert.ok(h.run(`loadText(${JSON.stringify(txt)})`)); quarters(h, 5); assert.equal(h.run("sxOpen().find(s=>s.k=='ins').stg"), 1);
 });
+
+// ---- legislators and presidents
+const leg = (seed, st = "OH", pt = "D") => { const g = load(); g.run(`newGame({st:"${st}",pt:"${pt}",se:"safe",sd:${seed},nm:"QA",start:"office",age:45});G.intro=0;MN.on=0;scandal=function(){};render=function(){}`); g.run("G.yrs=2;G.cap=4"); return g; };
+const asked = (g, k) => g.run(`G.inbox.some(i=>i.st=='open'&&i.sid!=null&&sxOpen().some(s=>s.id==i.sid&&s.k=='${k}'))`);
+const until = (g, k, n = 16) => { for (let i = 0; i < n && !asked(g, k); i++) g.run("G.cap=4;tick(1)"); assert.ok(asked(g, k), `a decision of ${k} is waiting`); };
+const startSig = (g, tk = true) => { for (let q = 0; q < 200 && !g.run("sxOpen().some(s=>s.k=='sig')"); q++) { g.run("G.n.q++;slTick()"); } const ok = g.run("sxOpen().some(s=>s.k=='sig')"); if (ok && tk) g.run("G.cap=4;tick(1)"); return ok; };
+const finishSig = (g, k, work, extra) => { decide(g, "sig", "k_" + k); until(g, "sig"); for (const o of work) decide(g, "sig", o); if (extra) g.run(extra); for (let i = 0; i < 12 && g.run("sxOpen().some(s=>s.k=='sig')"); i++) g.run("G.cap=4;tick(1)"); };
+test("signature issue: offered to a legislator after a year, never to a governor, with no random draws", () => {
+  const g = leg(900), r0 = g.run("R"), s0 = g.run("G.sx.r"); assert.ok(startSig(g, false), "offered to a legislator"); assert.equal(g.run("R"), r0); assert.equal(g.run("G.sx.r"), s0);
+  const gv = gov("OH", "D", 901); for (let q = 0; q < 200; q++) gv.run("G.n.q++;slTick()"); assert.ok(!gv.run("sxOpen().some(s=>s.k=='sig')"), "governors do not get it");
+  const fresh = leg(902); fresh.run("G.yrs=.25"); for (let q = 0; q < 200; q++) fresh.run("G.n.q++;slTick()"); assert.ok(!fresh.run("sxOpen().some(s=>s.k=='sig')"), "not in the first year");
+});
+test("signature issue: a law of yours makes you known for it; nothing at all hands opponents your record", () => {
+  const a = leg(903); assert.ok(startSig(a)); const k = json(a, "sxOpen().find(s=>s.k=='sig').d.ks[0]"); const nid0 = a.run("G.me.nid||0");
+  finishSig(a, k, ["hear", "coal"], `G.done.push({id:9999,t:'t',sp:{id:0,p:G.me.p},st:'law',p:[{t:SIGK['${k}'].law[0]}]})`); assert.equal(a.run("G.me.sig.out"), "known"); assert.ok(a.run("G.me.nid") > nid0, "name recognition rose");
+  const b = leg(903); assert.ok(startSig(b)); finishSig(b, k, [], ""); assert.equal(b.run("G.me.sig.out"), "failure");
+  assert.ok(b.run("(G.pub||[]).some(x=>x.k=='record'&&x.w<0)"), "a negative record entry"); assert.ok(a.run("(G.pub||[]).some(x=>x.k=='record'&&x.w>0)"));
+  assert.notEqual(storyOut(a, "sig")[0], storyOut(b, "sig")[0]);
+});
+test("signature issue: the bill option opens the drafting desk with a parsable bill", () => {
+  const g = leg(904); assert.ok(startSig(g)); const k = json(g, "sxOpen().find(s=>s.k=='sig').d.ks[0]"); decide(g, "sig", "k_" + k); until(g, "sig"); decide(g, "sig", "bill");
+  const txt = g.run("TXT"); assert.equal(txt, g.run(`SIGK['${k}'].txt()`)); assert.equal(g.run(`parse(${JSON.stringify(txt)},G.S[G.home],false).bad.length`), 0, txt);
+});
+const withProtege = (seed) => { const g = leg(seed); g.run("G.me.yrs=8");
+  g.run(`(()=>{const c=members(pch()).filter(m=>!m.P&&m.p==G.me.p)[0];c.mem=[];G.me.al=G.me.al||{xp:0,pr:[]};G.me.al.pr=[c.id];window.__pid=c.id;slTick()})()`); assert.ok(g.run("sxOpen().some(s=>s.k=='pro')")); return g; };
+const runPro = (g, first, second) => { until(g, "pro"); decide(g, "pro", first); until(g, "pro"); decide(g, "pro", second); for (let i = 0; i < 12 && g.run("sxOpen().some(s=>s.k=='pro')"); i++) g.run("G.cap=4;tick(1)"); };
+test("protégé: taking someone on starts a story; standing behind them ends well and telling them to wait ends badly", () => {
+  const a = withProtege(910), b = withProtege(910); runPro(a, "spon", "free"); runPro(b, "wait", "press");
+  const ea = storyOut(a, "pro")[0], eb = storyOut(b, "pro")[0]; assert.notEqual(ea, eb); assert.match(ea, /rising on your word|higher office/); assert.match(eb, /never really backed them/);
+  assert.ok(a.run("relOf(who(window.__pid))") > b.run("relOf(who(window.__pid))") + 10, "standing differs by more than 10");
+});
+test("protégé: the story ends if the mentoring ends", () => {
+  const g = withProtege(911); g.run("G.me.al.pr=[];G.n.q+=1;STY.pro.step(sxOpen().find(s=>s.k=='pro'))"); assert.ok(!g.run("sxOpen().some(s=>s.k=='pro')"));
+});
+const pres = seed => { const g = load(); g.run(`newGame({st:"OH",pt:"D",sd:${seed},nm:"QA",start:"office",age:50});G.intro=0;MN.on=0;scandal=function(){};render=function(){}`);
+  g.run(`setExec('pres',{nm:G.me.nm,p:'D',ideo:0,int:50,id:0,P:1},"defeated");G.off=2;tick(1);xNomAll("F");G.cap=4;elect=function(){}`); return g; };
+const runVp = (seed, a, b) => { const g = pres(seed); for (let i = 0; i < 40 && !g.run("sxOpen().some(s=>s.k=='vpa')"); i++) g.run("G.cap=4;tick(1)");
+  assert.ok(g.run("sxOpen().some(s=>s.k=='vpa')")); until(g, "vpa"); decide(g, "vpa", a); until(g, "vpa"); decide(g, "vpa", b);
+  for (let i = 0; i < 12 && g.run("sxOpen().some(s=>s.k=='vpa')"); i++) g.run("G.cap=4;tick(1)"); return g; };
+test("vice president: a real portfolio makes a partner, ceremony and a reminder make a rival, and only a president gets it", () => {
+  const good = runVp(920, "port", "back"), bad = runVp(920, "cer", "rem"); assert.equal(good.run("G.me.vpa.out"), "partner"); assert.equal(bad.run("G.me.vpa.out"), "rival");
+  assert.notEqual(storyOut(good, "vpa")[0], storyOut(bad, "vpa")[0]);
+  const gv = gov("OH", "D", 921); for (let q = 0; q < 100; q++) gv.run("G.n.q++;slTick()"); assert.ok(!gv.run("sxOpen().some(s=>s.k=='vpa')"));
+});
+
+test("insurance market story starts without a storm in a hurricane or wildfire state, and never in Ohio", () => {
+  const start = (st, pt, sd) => { const g = gov(st, pt, sd); g.run("G.me.insq=undefined"); for (let q = 0; q < 300 && !g.run("sxOpen().some(s=>s.k=='ins')"); q++) g.run("G.n.q++;insMarket()"); return g; };
+  const g = start("FL", "R", 930); assert.ok(g.run("sxOpen().some(s=>s.k=='ins')"), "Florida governor"); assert.equal(g.run("sxOpen().find(s=>s.k=='ins').d.mkt"), 1);
+  assert.match(g.run("sxOpen().find(s=>s.k=='ins').t"), /insurance market under hurricane risk/);
+  for (const [st, pt] of [["OH", "D"], ["KS", "R"], ["AZ", "R"]]) { const x = gov(st, pt, 931); for (let q = 0; q < 300; q++) x.run("G.n.q++;insMarket()"); assert.ok(!x.run("sxOpen().some(s=>s.k=='ins')"), st + ": no documented pullback, no market story without a storm"); }
+  const ny = start("NY", "D", 932); assert.match(ny.run("sxOpen().find(s=>s.k=='ins').why"), /the coast and Long Island/, "a milder, area-named version"); assert.doesNotMatch(ny.run("sxOpen().find(s=>s.k=='ins').why"), /no longer pays/);
+  const r0 = g.run("R"); g.run("G.me.insq=undefined;sxOpen().forEach(s=>s.k=='ins'&&(s.open=0));for(let i=0;i<30;i++){G.n.q++;insMarket()}"); assert.equal(g.run("R"), r0, "no random draws");
+});
