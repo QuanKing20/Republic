@@ -40,6 +40,7 @@ const DSIG=28; // spread of district leans around the state lean: calibrated so 
 // VETO OVERRIDE AND PASSAGE RULES BY STATE (docs/research/legislative-procedure.md).
 // OVR[state] = [numerator, denominator, basis]; basis "e" = members elected to each chamber, "p" = members present and voting with a quorum.
 // Default is two-thirds of members elected. Majority of members elected: AL AR IN KY TN WV. Three-fifths: DE IL MD NE OH (elected); NC RI (present).
-const OVR={AL:[1,2,"e"],AR:[1,2,"e"],IN:[1,2,"e"],KY:[1,2,"e"],TN:[1,2,"e"],WV:[1,2,"e"],DE:[3,5,"e"],IL:[3,5,"e"],MD:[3,5,"e"],NE:[3,5,"e"],OH:[3,5,"e"],NC:[3,5,"p"],RI:[3,5,"p"]};
+const OVR={AL:[1,2,"e"],AR:[1,2,"e"],IN:[1,2,"e"],KY:[1,2,"e"],TN:[1,2,"e"],WV:[1,2,"e"],DE:[3,5,"e"],IL:[3,5,"e"],MD:[3,5,"e"],NE:[3,5,"e"],OH:[3,5,"e"],NC:[3,5,"p"],RI:[3,5,"p"],FL:[2,3,"p"],ID:[2,3,"p"],MT:[2,3,"p"],NH:[2,3,"p"],NM:[2,3,"p"],OR:[2,3,"p"],TX:[2,3,"p"],VT:[2,3,"p"],WA:[2,3,"p"],WI:[2,3,"p"],VA:[2,3,"p"]};
+// Two thirds of members present and voting (not elected): FL ID MT NH NM OR TX VT WA WI, and VA (two thirds present including a majority of those elected: modelled as present) - Wikipedia, "Veto power in the United States", read 2026-12-25.
 // States whose constitution passes a bill by a majority of members PRESENT (with a quorum); every other state needs a majority of members elected.
 const PASSP={NM:1,WI:1};
