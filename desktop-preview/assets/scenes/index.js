@@ -46,8 +46,8 @@ const SCENE_PAINT = {
     "file": "senate-office.webp",
     "width": 830,
     "height": 464,
-    "bytes": 35744,
-    "sha256": "f2206c35795273338891b331ae6e39a1de1de180ac1b1cf000cc38f33be6192e"
+    "bytes": 17016,
+    "sha256": "70dcafb663ba97c4695d1670516837b8df8abb9c05e6ea7ad7bea1cedea31532"
   },
   "president-office": {
     "file": "president-office.webp",
