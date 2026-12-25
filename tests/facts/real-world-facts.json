@@ -2020,6 +2020,106 @@
    "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
    "asOf": "2026-11-05",
    "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.AL",
+   "what": "Share of the vote that avoids a primary runoff in AL",
+   "check": "RUNOFF.AL",
+   "value": 50,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.AR",
+   "what": "Share of the vote that avoids a primary runoff in AR",
+   "check": "RUNOFF.AR",
+   "value": 50,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.GA",
+   "what": "Share of the vote that avoids a primary runoff in GA",
+   "check": "RUNOFF.GA",
+   "value": 50,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.MS",
+   "what": "Share of the vote that avoids a primary runoff in MS",
+   "check": "RUNOFF.MS",
+   "value": 50,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.NC",
+   "what": "Share of the vote that avoids a primary runoff in NC",
+   "check": "RUNOFF.NC",
+   "value": 30,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.OK",
+   "what": "Share of the vote that avoids a primary runoff in OK",
+   "check": "RUNOFF.OK",
+   "value": 50,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.SC",
+   "what": "Share of the vote that avoids a primary runoff in SC",
+   "check": "RUNOFF.SC",
+   "value": 50,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.SD",
+   "what": "Share of the vote that avoids a primary runoff in SD",
+   "check": "RUNOFF.SD",
+   "value": 35,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.TX",
+   "what": "Share of the vote that avoids a primary runoff in TX",
+   "check": "RUNOFF.TX",
+   "value": 50,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "runoff.none-elsewhere",
+   "what": "Number of states with a primary runoff in the game",
+   "check": "Object.keys(RUNOFF).length",
+   "value": 9,
+   "tol": 0,
+   "source": "https://www.the-downballot.com/p/the-downballots-2026-election-calendar",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
   }
  ],
  "simplifications": [
@@ -2032,6 +2132,11 @@
    "id": "economy.minwage-single-rate",
    "what": "One minimum wage per state",
    "reason": "Real states have exemptions by employer size (Ohio, Montana, West Virginia), tipped rates and city or county rates; the game models one statewide rate."
+  },
+  {
+   "id": "primary.runoff-same-quarter",
+   "what": "A primary runoff is decided in the same quarter as the first ballot",
+   "reason": "The game's clock is a quarter; real runoffs follow four to six weeks later."
   }
  ],
  "knownGaps": []
