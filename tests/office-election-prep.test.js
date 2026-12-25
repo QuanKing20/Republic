@@ -12,7 +12,7 @@ test("the card appears six quarters out with the date, cash against the cost of 
   const E = JSON.parse(run("JSON.stringify(electionPrep())"));
   assert.equal(E.yr, 2028); assert.equal(E.qs, 6); assert.equal(E.have, 0); assert.equal(E.well, 144, "the game's own well-funded line for a state House seat");
   const h = text(run("officeElectionH()"));
-  assert.match(h, /Election day November 7, 2028/); assert.match(h, /6 quarters away/); assert.match(h, /about \$789k/); assert.match(h, /You have \$0/);
+  assert.match(h, /Election day November 7, 2028/); assert.match(h, /6 quarters away/); assert.ok(h.includes("costs about " + run("usdM(mreal('seat', G.home) / 1000)")), "the cost is the average winning campaign from the real cost curve: " + h.slice(0, 220)); assert.match(h, /You have \$0/);
   assert.match(h, /about 7 slots/); assert.match(run("officeElectionH()"), /onclick="fund\(\)"/); assert.match(h, /Raise money \(1 slot\)/);
   assert.match(run("vOf()"), /office-election/, "it sits on the Office desk");
 });
@@ -37,25 +37,32 @@ test("every elected office is covered: governor and President get the card too, 
     const run = fresh({ age: 50 }); run(`G.off=${off};G.run="seat";G.n.q=${q}`);
     const e = JSON.parse(run("JSON.stringify(electionPrep())")); assert.ok(e, "office " + off + " gets a forecast");
     assert.equal(e.key, key); assert.ok(e.qs >= 1 && e.qs <= 6);
-    assert.match(text(run("officeElectionH()")), new RegExp("race for " + (off === 1 ? "Governor" : "President")));
+    assert.match(text(run("officeElectionH()")), new RegExp("average winning campaign for " + (off === 1 ? "Governor" : "President")));
   }
   const pres = fresh({ age: 50 }); pres('G.off=2;G.run="seat";G.n.q=3');
   assert.ok(+pres("electionPrep().well") > +pres("electionPrep().per") * 5, "a presidential race takes many fundraising slots, not one");
 });
 test("when the state has its own filing calendar the card says when filing closes, and says so once it has", () => {
   const run = fresh(); run("G.n.q=1");
-  assert.equal(run("electionPrep().fil"), null, "without a state calendar the card says nothing about filing");
+  const real = JSON.parse(run("JSON.stringify(electionPrep().fil)"));
+  assert.ok(real && real.open === true && typeof real.left === "number" && /^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(real.txt), "with the state's own filing calendar (FEC table) the card states the deadline: " + JSON.stringify(real));
   run(`globalThis.filTxt=(st,y)=>"December 8, "+(y-1);globalThis.filingOpen=()=>true;globalThis.filingLeft=()=>2`);
   assert.match(text(run("officeElectionH()")), /Filing closes December 8, 2027, 2 quarters from now\./);
   run("globalThis.filingLeft=()=>0"); assert.match(text(run("officeElectionH()")), /Filing closes December 8, 2027, this quarter\./);
   run("globalThis.filingOpen=()=>false"); assert.match(text(run("officeElectionH()")), /The filing deadline for this election has passed\./);
   assert.doesNotMatch(text(run("officeElectionH()")), /Filing closes/);
 });
-test("where the real-scale money layer exists the card prints this state's dollars, not the game's flat figure", () => {
+test("with the real money layer the card names the average winning campaign, not a flat well-funded figure", () => {
   const run = fresh(); run("G.n.q=1");
-  run(`globalThis.mny=(x,k,st)=>"R$"+Math.round(x)+k+st`);
+  run(`globalThis.mny=(x,k,st)=>"R$"+Math.round(x)+k+st;globalThis.mreal=(k,st)=>789`);
   const h = text(run("officeElectionH()"));
-  assert.match(h, /about R\$144seatOH/, "the cost of a well-funded race goes through mny with the office and the home state");
-  assert.match(h, /You have R\$0seatOH/); assert.match(h, /At about R\$21seatOH a fundraising slot/);
-  assert.doesNotMatch(h, /\$144,000/);
+  assert.match(h, /The average winning campaign for .* costs about \$789,000/); assert.doesNotMatch(h, /well-funded/);
+  assert.match(h, /You have R\$0seatOH/, "the player's cash still goes through mny");
+});
+
+test("in the full game the card prices the race from the real cost curve (average winning campaign, scaled to the state)", () => {
+  const run = fresh({ real: 1 }); run("G.n.q=1");
+  const want = run("usdM(mreal('seat',G.home)/1000)"), h = text(run("officeElectionH()"));
+  assert.ok(h.includes("The average winning campaign for State House of Representatives costs about " + want), "card shows " + want + ": " + h.slice(0, 200));
+  assert.ok(/\$\d/.test(want) && !/well-funded/.test(h));
 });

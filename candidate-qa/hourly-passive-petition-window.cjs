@@ -8,7 +8,8 @@ function suite(){
  const eq=(a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error(JSON.stringify(a)+" != "+JSON.stringify(b))};
  const check=(name,f)=>{try{f();results.push({name,pass:true})}catch(e){results.push({name,pass:false,error:String(e)})}};
  for(const [home,p,seed] of [["OH","D",42],["TX","R",43]]){
- function fixture(q=4){R=seed;G={home,cal:1,off:-1,n:{q},cap:3,cash:20,run:"none",leg:[{id:2,nm:"Incumbent",p:p==="D"?"R":"D",dl:0}],sen:[],USH:[],USS:[],grp:{},sx:{st:[{k:"grd",open:1}]},me:{id:0,cit:1,p,nid:15,fav:0,oo:{org:8,gnd:0,end:0,roles:[]},gr:{sig:0,acc:[],ev:{gra:4,grb:1,grc:1,grd:1}}}};msg=""}
+ const fq0=h=>{const g=G;G={cal:1};const v=filQ(h);G=g;return v};
+ function fixture(q=4){R=seed;G={home,cal:1,off:-1,n:{q:q+fq0(home)},cap:3,cash:20,run:"none",leg:[{id:2,nm:"Incumbent",p:p==="D"?"R":"D",dl:0}],sen:[],USH:[],USS:[],grp:{},sx:{st:[{k:"grd",open:1}]},me:{id:0,cit:1,p,nid:15,fav:0,oo:{org:8,gnd:0,end:0,roles:[]},gr:{sig:0,acc:[],ev:{gra:4,grb:1,grc:1,grd:1}}}};msg=""}
  const doors=()=>crewYield({pr:"door",m:{id:4,nm:"Test Volunteer"}},.5);
  const snap=()=>JSON.stringify({G,R});
  check(home+" open final filing quarter retains both yields",()=>{fixture();eq(filingLeft(),0);grTick();eq(petHave("seat"),5);doors();eq(petHave("seat"),22);eq(R,seed);eq(G.cap,3);controls.push(snap())});

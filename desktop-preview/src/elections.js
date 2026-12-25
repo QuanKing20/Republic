@@ -67,9 +67,9 @@ function elPollData(C) {
 }
 function elFilingStatusLine(nx) {
   const fl = typeof filingLeft === "function" ? filingLeft() : null;
-  if (fl != null && fl >= 0) return `Filing closes in ${fl} quarter${fl === 1 ? "" : "s"} (end of March ${nx}).`;
-  if (typeof seatOffCycle === "function" && seatOffCycle() && seatNextYr()) return `Filing is open until the end of March ${nx} for offices on the ballot this cycle. Your state legislative seat is next up in ${seatNextYr()}.`;
-  return filingOpen() ? `Filing is open until the end of March ${nx}.` : `The filing deadline for the ${nx} election has passed.`;
+  if (fl != null && fl >= 0) return `Filing closes in ${fl} quarter${fl === 1 ? "" : "s"} (${filTxt(G.home,nx)}).`;
+  if (typeof seatOffCycle === "function" && seatOffCycle() && seatNextYr()) return `Filing is open until ${filTxt(G.home,nx)} for offices on the ballot this cycle. Your state legislative seat is next up in ${seatNextYr()}.`;
+  return filingOpen() ? `Filing is open until ${filTxt(G.home,nx)}.` : `The filing deadline for the ${nx} election has passed.`;
 }
 // ---------------------------------------------------------------------------------------------------- office picker + declaration
 function elOfficeCard(v, k, nx) {
@@ -97,7 +97,7 @@ function elOfficeDetail(v, k, nx) {
   const openSeat = !!(inc && !inc.P && k === "seat" && !willRun(inc, "seat", nx, G.home));
   const who2 = inc ? `${inc === G.me ? "You" : esc(inc.nm)} ${inc === G.me ? "" : `<small>(${esc(PN(inc.p))}${inc.yrs != null ? `, ${inc.yrs} year${inc.yrs === 1 ? "" : "s"} in office` : ""})</small>`}${openSeat ? " <small>· not seeking re-election, so the seat is open</small>" : ""}` : `<small>No sitting incumbent; ${k === "seat" ? "the seat is open or contested" : "an open race"}.</small>`;
   const nxy = calOn() && !a.ok ? calNext(k) : null;
-  const dates = !a.ok && nxy ? `<div><span>Next election for this office</span><b>${esc(elDay(nxy))}</b></div>` : `<div><span>Filing</span><b>${filingOpen() ? `Open until end of March ${nx}` : `Closed · ended March ${nx}`}</b></div><div><span>Primary</span><b>Q2 ${nx}</b></div><div><span>General election</span><b>${esc(elDay(nx))}</b></div>`;
+  const dates = !a.ok && nxy ? `<div><span>Next election for this office</span><b>${esc(elDay(nxy))}</b></div>` : `<div><span>Filing</span><b>${filingOpen() ? `Open until ${filTxt(G.home,nx)}` : `Closed · ended ${filTxt(G.home,nx)}`}</b></div><div><span>Primary</span><b>${priTxt(G.home,nx)}</b></div><div><span>General election</span><b>${esc(elDay(nx))}</b></div>`;
   let act = "";
   if (over) {
     const nom = G.camp.nom[G.me.p], nxo = calOn() ? (typeof nextBallotYr === "function" ? nextBallotYr(k) : calNext(k)) : null;
@@ -380,6 +380,61 @@ function elDesignC() {
 
 // ---- Centerpiece visuals (pure rendering from real state: no G changes, no rnd(), no new people) ----
 function cpHeld() { return G.off == 1 ? "gov" : G.off == 2 ? "pres" : G.off == 0 ? ({ SS: "ss", USH: "ush", USS: "uss" }[pch()] || "seat") : null; }
+// ---- Shared face and place pieces (round 12). One face per person everywhere: portrait() is derived from the person's id and look,
+// never from the tab. cpFace rings it with a tone; cpMapH draws the real map with the home state and the states in play marked.
+// The person a line of text names, if it names anyone (earliest full name in the text); never a guess from context.
+function cpNamed(text) {
+  const t = String(text || ""); let best = null, bi = 1e9;
+  const look = m => { if (!m || !m.nm || m.nm.length <= 5) return; const i = t.indexOf(m.nm); if (i >= 0 && i < bi) { best = m; bi = i; } };
+  for (const c of CHALL) for (const m of members(c)) look(m);
+  const pl = G.pool || {}; for (const id in pl) look(pl[id]);
+  look(G.gov); look(G.prs);
+  return best;
+}
+// For a story or a news line: the person its title names, else (stories only) the person it is about, so the card always shows the name beside the face.
+function cpTitleFace(title, fallback) { const n = cpNamed(title); return n ? { m: n, named: true } : fallback ? { m: fallback, named: false } : null; }
+function cpFace(m, sz, tone, label) {
+  if (!m) return `<i class="cpf cpf-vac" style="width:${sz}px;height:${sz}px" title="No one yet">?</i>`;
+  const t = label || m.nm || "";
+  return `<span class="cpf${tone ? " cpf-" + tone : ""}" style="width:${sz}px;height:${sz}px" title="${esc(t)}" data-pid="${esc(String(m.id))}">${portrait(m, sz)}</span>`;
+}
+function cpMapH(play, opt) {
+  opt = opt || {}; const all = play === "all", set = new Set(Array.isArray(play) ? play : []);
+  const fill = id => id === G.home ? "#c49a3a" : (all || set.has(id)) ? "#3f8f8a" : "#223140";
+  const cap = opt.cap ? `<figcaption>${esc(opt.cap)}</figcaption>` : "";
+  let svg = usMap({ fill, home: G.home, small: true, labels: false, tip: id => sn(id) });
+  if (opt.zoom && typeof MAPD != "undefined" && MAPD[G.home]) {
+    // frame the home state with its neighbours: the bounding box of its outline, padded, at the figure's aspect ratio
+    const n = (MAPD[G.home].d.match(/-?\d+\.?\d*/g) || []).map(Number), xs = n.filter((_, i) => i % 2 == 0), ys = n.filter((_, i) => i % 2 == 1);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const w = Math.max(190, (x1 - x0) * 1.9, (y1 - y0) * 1.9 * 1.7), h = w / 1.7;
+    svg = svg.replace('viewBox="0 0 975 610"', `viewBox="${(cx - w / 2).toFixed(0)} ${(cy - h / 2).toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}"`);
+  }
+  return `<figure class="cp-map" aria-label="${esc(opt.label || "Map of the United States")}">${svg}${cap}</figure>`;
+}
+
+// A map coloured by a real per-state number (teal low, amber middle, red high); the home state is outlined by usMap. Pure reading of G.S.
+function cpValMapH(val0, fmt, label, cap) {
+  const val = k => G.S[k] ? val0(k) : NaN;
+  const ids = Object.keys(G.S).filter(k => G.S[k] && Number.isFinite(val(k))); if (ids.length < 10) return "";
+  const v = ids.map(val), lo = Math.min(...v), hi = Math.max(...v), sp = hi - lo || 1, mix = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t)), A = [63, 143, 138], B = [216, 195, 122], C = [200, 88, 77];
+  const col = id => { const t = (val(id) - lo) / sp, c = t < .5 ? mix(A, B, t * 2) : mix(B, C, (t - .5) * 2); return `rgb(${c})`; };
+  const svg = usMap({ fill: id => Number.isFinite(val(id)) ? col(id) : "#223140", home: G.home, small: true, labels: false, tip: id => sn(id) + (Number.isFinite(val(id)) ? ": " + fmt(val(id)) : "") });
+  const rank = ids.filter(i => val(i) > val(G.home)).length + 1;
+  return `<figure class="cp-map cp-valmap" aria-label="${esc(label)}">${svg}<figcaption><span class="cpv-key"><b>${esc(fmt(lo))}</b><i></i><b>${esc(fmt(hi))}</b></span>${esc(cap)} ${esc(sn(G.home))} is ${rank}${rank % 10 == 1 && rank != 11 ? "st" : rank % 10 == 2 && rank != 12 ? "nd" : rank % 10 == 3 && rank != 13 ? "rd" : "th"} highest of ${ids.length}.</figcaption></figure>`;
+}
+// Who carried a law: the player for their own bills, the recorded sponsor for state bills others carried; nobody is named where the game did not keep it.
+function lawSponsorOf(l) {
+  if (!l || l.ord) return null;
+  const n = (G.nlaws || []).find(x => x.lawRef === l.id && x.state === G.home); if (n && n.sp) { const m = n.sp.id ? who(n.sp.id) : null; return m ? { m, you: false } : { m: null, nm: n.sp.nm, you: false }; }
+  const a = (G.snap || []).find(x => x.lawRef === l.id && x.state === G.home); if (a) return { m: G.me, you: true };
+  return null;
+}
+function lawSponsorH(l, sz) {
+  const o = lawSponsorOf(l); if (!o || typeof cpFace != "function") return "";
+  const nm = o.you ? "You" : o.m ? o.m.nm : o.nm; if (!nm) return "";
+  return `<span class="law-sponsor">${o.m ? cpFace(o.m, sz || 26, o.you ? "g" : "", nm) : ""}<small>${o.you ? "Your bill" : "Sponsored by " + esc(nm)}</small></span>`;
+}
 function cpRoadH() {
   const y0 = NEXTY(), ys = Array.from({ length: 10 }, (_, i) => y0 + i), held = cpHeld(), rows = [];
   for (const k of ["seat", "ss", "ush", "uss", "gov", "pres"]) {
@@ -400,7 +455,7 @@ function cpRoadH() {
   const head = first ? `Your next chance: ${first.r.t}, ${first.y}` : "No race is open to you in the next ten years";
   const th = ys.map((y, i) => `<th scope="col" class="${i == 0 ? "now" : ""}">${y}</th>`).join("");
   const body = rows.map(r => `<tr class="cpr-${r.st}"><th scope="row">${esc(r.t)}<small>${r.why}</small></th>${r.ups.map((u, i) => `<td class="${i == 0 ? "now" : ""}">${u ? `<i class="cp-dot cp-${r.capped && r.capped[i] ? "barred" : r.st}" title="${esc(r.t)}, ${ys[i]}: ${r.capped && r.capped[i] ? "term limit reached" : r.full || r.why}"></i><span class="cp-sr">${r.why}</span>` : ""}</td>`).join("")}</tr>`).join("");
-  return `<section class="cp cp-road" aria-labelledby="cp-road-t"><header><span class="cp-kick">The road ahead</span><h2 id="cp-road-t">${esc(head)}</h2></header><div class="cp-scroll"><table><caption class="cp-sr">Election years for each office over the next ten years. A dot is a general election.</caption><thead><tr><td></td>${th}</tr></thead><tbody>${body}</tbody></table></div><footer class="cp-leg"><span><i class="cp-dot cp-held"></i>You hold it</span><span><i class="cp-dot cp-open"></i>Open to you</span><span><i class="cp-dot cp-fix"></i>Open once you pay or collect signatures</span><span><i class="cp-dot cp-wait"></i>Cannot run yet</span><span><i class="cp-dot cp-barred"></i>Barred by law</span><small>Eligibility is shown as of today.</small></footer></section>`;
+  return `<section class="cp cp-road" aria-labelledby="cp-road-t"><header class="cp-road-h"><div><span class="cp-kick">The road ahead</span><h2 id="cp-road-t">${esc(head)}</h2></div>${cpMapH(first && first.r.k == "pres" ? "all" : [], { zoom: !(first && first.r.k == "pres"), label: "Where your next race is held", cap: first ? (first.r.k == "pres" ? "A presidential race is national" : sn(G.home) + " is where you would run") : sn(G.home) })}</header><div class="cp-scroll"><table><caption class="cp-sr">Election years for each office over the next ten years. A dot is a general election.</caption><thead><tr><td></td>${th}</tr></thead><tbody>${body}</tbody></table></div><footer class="cp-leg"><span><i class="cp-dot cp-held"></i>You hold it</span><span><i class="cp-dot cp-open"></i>Open to you</span><span><i class="cp-dot cp-fix"></i>Open once you pay or collect signatures</span><span><i class="cp-dot cp-wait"></i>Cannot run yet</span><span><i class="cp-dot cp-barred"></i>Barred by law</span><small>Eligibility is shown as of today.</small></footer></section>`;
 }
 function cpCareerH() {
   const ms = G.ms || [], held = cpHeld(), me = G.me, yr = x => (String(x.q).match(/\d{4}/) || [""])[0];
@@ -433,6 +488,7 @@ function cpEnergyH() {
     return `<li><span class="cpe-nm"><i style="background:${ENC[j.src]}"></i>${esc(j.nm)}</span><span class="cpe-track"><b style="width:${Math.round(y / mx * 100)}%"><u style="width:${pp}%"></u></b></span><span class="cpe-y">${y} yr${y == 1 ? "" : "s"}</span><small>${f1(j.gw)} GW · ${j.st == "permit" ? (j.lit > 0 ? "in court" : "permitting") : "building"}</small></li>`; }).join("");
   return `<section class="cp cp-energy" aria-label="The grid at a glance"><div><h3>Capacity by source · ${f1(tot)} GW with what is coming</h3><div class="cpe-cap" role="img" aria-label="${esc(have.map(([k, v]) => ENN[k] + " " + f1(v) + " GW").join(", "))}">${seg}</div><div class="cpe-leg">${leg}</div></div>
   <div><h3>Spare capacity at the summer peak</h3>${gauge}</div>
+  ${cpValMapH(k => G.S[k].en && G.S[k].en.p, v => f1(v) + "¢", "Retail electricity price by state", "Retail electricity price per kWh.")}
   <div class="cpe-pipe"><h3>${pj.length ? "When new plants come online" : "No plant is being permitted or built"}</h3>${pj.length ? `<ul>${rows}</ul><p class="cpe-note">Gold is time in permitting; blue is construction.</p>` : ""}</div></section>`;
 }
 // ---- Drafting: the verdict on an analysed bill before you file it: what it costs, who wins and loses, who would vote for it.
@@ -470,7 +526,7 @@ function cpEconH() {
     const dir = Math.abs(d) < 0.05 ? "flat" : d > 0 ? "up" : "down", tone = !good || dir == "flat" ? "n" : (d * good > 0 ? "g" : "b");
     return `<div class="cp-tile cp-t-${tone}" role="listitem"><span class="cp-tl-l">${l}</span><b>${f1(now)}%</b><span class="cp-tl-d">${dir == "flat" ? "Unchanged" : (dir == "up" ? "Up " : "Down ") + f1(Math.abs(d)) + " points"} since last quarter</span>${cpSpark(v, 150, 36)}</div>`;
   }).join("");
-  return `<section class="cp cp-econ" aria-labelledby="cp-econ-t"><header><span class="cp-kick">Vital signs</span><h2 id="cp-econ-t">Where the economy stands</h2></header><div class="cp-tiles" role="list">${tiles}</div><small class="cp-foot">National model, latest ${H.length} quarters. Green is a change in the direction people want; amber is a change they would not.</small></section>`;
+  return `<section class="cp cp-econ" aria-labelledby="cp-econ-t"><header><span class="cp-kick">Vital signs</span><h2 id="cp-econ-t">Where the economy stands</h2></header><div class="cp-tiles" role="list">${tiles}</div>${cpValMapH(k => G.S[k].u, v => f1(v) + "%", "Unemployment by state", "Unemployment rate by state.")}<small class="cp-foot">Latest ${H.length} quarters. Amber marks a change people would not want.</small></section>`;
 }
 // Executive: every department on one board: its head, and how well it is performing.
 function cpExecH() {
@@ -478,11 +534,17 @@ function cpExecH() {
   const avg = Math.round(L.reduce((s, a) => s + (a.perf || 0), 0) / L.length);
   const cells = L.map(a => {
     const h = headOf(a), p = Math.round(a.perf || 0), tone = p < 40 ? "b" : p < 60 ? "w" : "g", nm = agNm(l, a.id).replace("State Department of ", "").replace("Department of ", "");
-    return `<div class="cp-ag" role="listitem"><span class="cp-ag-f">${h ? portrait(h, 40) : `<i class="cp-vac" title="No confirmed head">?</i>`}</span><span class="cp-ag-t"><b>${esc(nm)}</b><small>${h ? esc(h.nm) : "Acting head only"}</small></span><span class="cp-ag-bar cp-t-${tone}" role="img" aria-label="Performance ${p} of 100"><i style="width:${p}%"></i></span><span class="cp-ag-n">${p}</span></div>`;
+    return `<div class="cp-ag" role="listitem"><span class="cp-ag-f">${h ? cpFace(h, 40, tone) : `<i class="cp-vac" title="No confirmed head">?</i>`}</span><span class="cp-ag-t"><b>${esc(nm)}</b><small>${h ? esc(h.nm) : "Acting head only"}</small></span><span class="cp-ag-bar cp-t-${tone}" role="img" aria-label="Performance ${p} of 100"><i style="width:${p}%"></i></span><span class="cp-ag-n">${p}</span></div>`;
   }).join("");
-  return `<section class="cp cp-exec" aria-labelledby="cp-exec-t"><header><span class="cp-kick">The administration</span><h2 id="cp-exec-t">How the departments are performing: ${avg} of 100 on average</h2></header><div class="cp-ags" role="list">${cells}</div></section>`;
+  return `<section class="cp cp-exec" aria-labelledby="cp-exec-t"><header class="cp-road-h"><div><span class="cp-kick">The administration</span><h2 id="cp-exec-t">How the departments are performing: ${avg} of 100 on average</h2></div>${l === "S" ? cpMapH([], { zoom: true, label: "The state you govern", cap: sn(G.home) }) : cpMapH("all", { label: "The nation you govern", cap: "The whole Union" })}</header><div class="cp-ags" role="list">${cells}</div></section>`;
 }
 // Courts: the bench's balance and where the docket stands, for the level the Courts tab is showing.
+// Courts: the justices as seated faces, ringed by where they sit on the bench (blue liberal, amber moderate, red conservative).
+function cpBenchFaces(lv) {
+  const B = (G.ct.sc[lv] || []).map(i => i ? who(i) : null); if (!B.length) return "";
+  const tone = j => { const b = phBand(j.ph); return b == "lib" ? "d" : b == "con" ? "r" : "w"; };
+  return `<div class="cp-bench-faces" role="list" aria-label="The bench, seat by seat">${B.map(j => `<div class="cp-bf" role="listitem">${j ? cpFace(j, 46, tone(j), j.nm) : cpFace(null, 46)}<small>${j ? esc(String(j.nm).split(" ").pop()) : "Vacant"}</small></div>`).join("")}</div>`;
+}
 function cpCourtsH() {
   if (!G.ct) return ""; const lv = (typeof CTV !== "undefined" && CTV) || (G.off == 0 || G.off == 1 ? "S" : "F"), cs = (G.ct.cs || []).filter(c => c.lv == lv);
   let m; try { m = benchMix(lv); } catch (e) { return ""; }
@@ -490,7 +552,7 @@ function cpCourtsH() {
   const vac = seats - m.n, ST = [["inj", "Injunction"], ["trial", "Trial"], ["appeal", "Appeal"], ["sc", "Supreme Court"]];
   const stages = ST.map(([k, t]) => { const n = cs.filter(c => c.st == k).length; return `<li class="${n ? "on" : ""}"><b>${n}</b><span>${t}</span></li>`; }).join("");
   const closed = cs.filter(c => c.st == "closed").length;
-  return `<section class="cp cp-courts" aria-labelledby="cp-courts-t"><header><span class="cp-kick">The judiciary</span><h2 id="cp-courts-t">${lv == "F" ? "The Supreme Court" : "The state’s high court"}: ${m.n} of ${seats} seats filled</h2></header><div class="cp-court-grid"><div><h3>The bench</h3><div class="cp-bench" role="img" aria-label="${m.lib} liberal, ${m.mid} moderate, ${m.con} conservative, ${vac} vacant">${seg(m.lib, "lib", "liberal")}${seg(m.mid, "mid", "moderate")}${seg(m.con, "con", "conservative")}${vac ? `<span class="cp-seg cp-vac2" style="flex:${vac}" title="Vacant: ${vac}"><b>${vac}</b> vacant</span>` : ""}</div><small class="cp-foot">Alignment of sitting justices, not predicted votes.</small></div><div><h3>The docket</h3><ol class="cp-stages">${stages}</ol><small class="cp-foot">${cs.filter(c => c.st != "closed").length} case${cs.filter(c => c.st != "closed").length == 1 ? "" : "s"} pending${closed ? `, ${closed} decided` : ""}. Each case moves left to right.</small></div></div></section>`;
+  return `<section class="cp cp-courts" aria-labelledby="cp-courts-t"><header><span class="cp-kick">The judiciary</span><h2 id="cp-courts-t">${lv == "F" ? "The Supreme Court" : "The state’s high court"}: ${m.n} of ${seats} seats filled</h2></header>${cpBenchFaces(lv)}<div class="cp-court-grid"><div><h3>The bench</h3><div class="cp-bench" role="img" aria-label="${m.lib} liberal, ${m.mid} moderate, ${m.con} conservative, ${vac} vacant">${seg(m.lib, "lib", "liberal")}${seg(m.mid, "mid", "moderate")}${seg(m.con, "con", "conservative")}${vac ? `<span class="cp-seg cp-vac2" style="flex:${vac}" title="Vacant: ${vac}"><b>${vac}</b> vacant</span>` : ""}</div><small class="cp-foot">Alignment of sitting justices, not predicted votes.</small></div><div><h3>The docket</h3><ol class="cp-stages">${stages}</ol><small class="cp-foot">${cs.filter(c => c.st != "closed").length} case${cs.filter(c => c.st != "closed").length == 1 ? "" : "s"} pending${closed ? `, ${closed} decided` : ""}. Each case moves left to right.</small></div></div></section>`;
 }
 // People: a constellation. You are the centre; the closer someone sits, the stronger the tie. Warm ties are teal, cold ones red.
 function cpCircleH() {
@@ -502,7 +564,7 @@ function cpCircleH() {
   const dots = pick.map((m, i) => {
     const wi = pick.filter(z => z.rel > 0), k = wi.indexOf(m), r = m.rel > 0 ? 58 + (wi.length > 1 ? k / (wi.length - 1) : 0) * 62 : 150 + Math.min(10, -m.rel) * 1.2, ang = i * 2.399963 + 0.4, x = cx + Math.cos(ang) * r * 2.1, y = cy + Math.sin(ang) * r * .98, warm = m.rel > 0;
     const last = String(m.nm || "").split(" ").pop();
-    return `<g class="cp-n ${warm ? "w" : "c"}" tabindex="0" role="button" aria-label="${esc(m.nm)}, ${warm ? "close" : "strained"} tie ${m.rel > 0 ? "+" : "−"}${Math.abs(Math.round(m.rel))}" onclick="openPro(${m.id})" onkeydown="if(event.key==='Enter')openPro(${m.id})"><line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/><text x="${x.toFixed(1)}" y="${(y + 23).toFixed(1)}" text-anchor="middle">${esc(last)}</text><title>${esc(m.nm)} (${m.p}): ${warm ? "close" : "strained"} tie, ${Math.abs(Math.round(m.rel))} of 10</title></g>`;
+    return `<g class="cp-n ${warm ? "w" : "c"}" tabindex="0" role="button" aria-label="${esc(m.nm)}, ${warm ? "close" : "strained"} tie ${m.rel > 0 ? "+" : "−"}${Math.abs(Math.round(m.rel))}" onclick="openPro(${m.id})" onkeydown="if(event.key==='Enter')openPro(${m.id})"><line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/><foreignObject x="${(x - 15).toFixed(1)}" y="${(y - 15).toFixed(1)}" width="30" height="30">${cpFace(m, 30, warm ? "g" : "b", m.nm)}</foreignObject><text x="${x.toFixed(1)}" y="${(y + 23).toFixed(1)}" text-anchor="middle">${esc(last)}</text><title>${esc(m.nm)} (${m.p}): ${warm ? "close" : "strained"} tie, ${Math.abs(Math.round(m.rel))} of 10</title></g>`;
   }).join("");
   return `<section class="cp cp-circle" aria-labelledby="cp-circle-t"><header><span class="cp-kick">Your circle</span><h2 id="cp-circle-t">${close.length} close ties and ${strained.length} strained. The warmer the tie, the nearer to you.</h2></header><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Relationship map"><ellipse cx="${cx}" cy="${cy}" rx="340" ry="138" class="cp-ring"/><ellipse cx="${cx}" cy="${cy}" rx="250" ry="102" class="cp-ring"/><ellipse cx="${cx}" cy="${cy}" rx="140" ry="58" class="cp-ring"/>${dots}<circle cx="${cx}" cy="${cy}" r="14" class="cp-me"/><text x="${cx}" y="${cy + 32}" text-anchor="middle" class="cp-me-t">You</text></svg><small class="cp-foot">The ${pick.length} people who stand out among legislators: the closest and the most strained. Select a name to open their profile. Teal is close; red is strained.</small></section>`;
 }
@@ -532,7 +594,7 @@ function cpLawsH() {
   const tot = Object.values(cnt).reduce((a, b) => a + b, 0) || 1, order = ["inforce", "sched", "susp", "struck", "repealed", "ended", "carried", "unres"].filter(k => cnt[k]);
   const bar = order.map(k => `<i class="cpl-st-${k}" style="flex:${cnt[k]}" data-t="${esc(LR_LABEL[k] + ": " + cnt[k])}"></i>`).join("");
   const leg = order.map(k => `<span><i class="cpl-st-${k}"></i>${cnt[k]} ${esc(LR_LABEL[k].toLowerCase())}</span>`).join("");
-  const newest = L.slice(-3).reverse().map(l => `<li><b>${esc(l.title)}</b><small>#${l.id} · ${l.ord ? "Executive order" : l.fed ? "Federal" : "State"} · ${esc(qlab(l.q))}</small></li>`).join("");
+  const newest = L.slice(-3).reverse().map(l => `<li>${lawSponsorH(l, 24)}<b>${esc(l.title)}</b><small>#${l.id} · ${l.ord ? "Executive order" : l.fed ? "Federal" : "State"} · ${esc(qlab(l.q))}</small></li>`).join("");
   const kinds = [["s", "State law"], ["f", "Federal law"], ["o", "Executive order"]];
   return `<section class="cp cp-laws" aria-label="The lawbook at a glance"><div class="cpl-chart"><h3>Laws enacted per year</h3><div class="cpl-cols" role="list">${cols}</div><div class="cpl-key">${kinds.map(([k, t]) => `<span><i class="cpl-${k}"></i>${t}</span>`).join("")}</div></div>
   <div class="cpl-side"><h3>What became of the ${tot} provisions</h3><div class="cpl-bar" role="img" aria-label="${esc(order.map(k => cnt[k] + " " + LR_LABEL[k].toLowerCase()).join(", "))}">${bar}</div><div class="cpl-leg">${leg}</div><h3>Newest</h3><ul class="cpl-new">${newest}</ul></div></section>`;
@@ -543,9 +605,9 @@ function cpStoriesH() {
   const ST = sxOpen().filter(s => s.sc == G.home || s.k === "frc"); if (!ST.length) return "";
   const rank = s => { const k = sxStatus(s).k; return k == "decide" ? 0 : k == "wait" ? 2 : 1; };
   const L = ST.slice().sort((a, b) => rank(a) - rank(b) || (a.due || 99) - (b.due || 99)).slice(0, 8);
-  const cards = L.map(s => { const c = SXC[s.k] || SXC.gen, st = sxStatus(s), left = st.k == "decide" ? Math.max(0, st.left) : null;
+  const cards = L.map(s => { const c = SXC[s.k] || SXC.gen, st = sxStatus(s), pe = Object.values(s.cast || {}).find(x => x && x.k == "p"), tf = cpTitleFace(s.t, pe ? who(pe.id) : null), pp = tf ? tf.m : null, left = st.k == "decide" ? Math.max(0, st.left) : null;
     const clock = left == null ? `<span class="cps-wait">${st.k == "wait" ? "Awaiting response" : "Watching"}</span>` : `<span class="cps-pips" aria-label="${left} quarter${left == 1 ? "" : "s"} left">${[0, 1, 2, 3].map(i => `<i class="${i < left ? "on" : ""}"></i>`).join("")}</span><span class="cps-left">${left <= 0 ? "Decide now" : left + (left == 1 ? " quarter" : " quarters") + " left"}</span>`;
-    return `<li class="cps-card cps-${st.k}" style="--k:${c[0]}"><span class="cps-ic">${ic(c[1], 16)}</span><span class="cps-kind">${esc(c[2])}</span><b>${esc(s.t || "")}</b><div class="cps-clock">${clock}</div></li>`; }).join("");
+    return `<li class="cps-card cps-${st.k}" style="--k:${c[0]}"><span class="cps-ic">${pp ? cpFace(pp, 34, "", pp.nm + (pp.job ? ", " + pp.job : "")) : ic(c[1], 16)}</span><span class="cps-kind">${esc(c[2])}</span><b>${esc(s.t || "")}</b>${pp ? `<small class="cps-who">${esc(pp.nm)}${pp.job ? ", " + esc(pp.job) : ""}</small>` : ""}<div class="cps-clock">${clock}</div></li>`; }).join("");
   const need = ST.filter(s => sxStatus(s).k == "decide").length;
   return `<section class="cp cp-stories" aria-label="Open files"><h3>${need ? `${need} file${need == 1 ? "" : "s"} need${need == 1 ? "s" : ""} you` : "Nothing is waiting on you"}<small>${ST.length} open</small></h3><ul class="cps-list">${cards}</ul></section>`;
 }
@@ -561,7 +623,7 @@ function cpJusticeH() {
     ["Cleared by police", Math.round(clr * 100) + "%", "of violent offenses", clr * 100, clr < .4 ? "bad" : "ok", f1(J.po) + " officers per 1,000 residents"],
     ["Convicted", Math.round(cf * 100) + "%", "of cases filed", cf * 100, J.bl > .25 ? "bad" : "ok", J.bl > .25 ? "Courts are backlogged" : "Courts are keeping up", sp(9, 100, "#c9a24e")],
     ["In prison", Math.round(occ * 100) + "% full", Math.round(inm).toLocaleString("en-US") + " of " + Math.round(J.cap).toLocaleString("en-US") + " beds", Math.min(100, occ * 100), occ > 1.05 ? "bad" : occ > .92 ? "warn" : "ok", occ > 1 ? "Over capacity" : "Room to spare: " + Math.round((1 - occ) * 100) + "%", sp(4, 100, "#7fc79b")],
-    ["Back within 3 years", Math.round(J.rr * 100) + "%", "of those released are re-arrested", J.rr * 100, J.rr > .5 ? "bad" : "ok", "Rehabilitation spending drives this", sp(5, 100, "#e0796f")]];
+    ["Back within 3 years", Math.round(J.rr * 100) + "%", "of those released are re-arrested", J.rr * 100, J.rr > .5 ? "bad" : "ok", "Rehabilitation, crowding, sentence length and joblessness all move this", sp(5, 100, "#e0796f")]];
   const cells = stg.map((x, i) => `<li class="cpj-s cpj-${x[4]}"><small>${esc(x[0])}</small><b>${esc(x[1])}</b><span>${esc(x[2])}</span><div class="cpj-bar" aria-hidden="true"><i style="width:${Math.max(3, Math.min(100, x[3]))}%"></i></div><em>${esc(x[5])}</em>${x[6] || ""}</li>${i < stg.length - 1 ? '<li class="cpj-arr" aria-hidden="true">›</li>' : ""}`).join("");
   return `<section class="cp cp-justice" aria-label="How the justice system is working"><h3>Where the system holds and where it strains</h3><ol class="cpj-row">${cells}</ol></section>`;
 }
