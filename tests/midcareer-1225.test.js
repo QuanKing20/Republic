@@ -144,5 +144,42 @@ test("the reporting period sits in the title block, not on the picture", () => {
 
 test("the office brief does not call a barred candidate a contender", () => {
   const src = fs.readFileSync(path.join(ROOT, "src/elections.js"), "utf8");
-  assert.match(src, /lg\.ok \? vv\.lbl : "cannot run yet"/);
+  assert.match(src, /lg\.ok \? vv\.lbl : \(typeof barPerm==="function"&&barPerm\(lg\.bar\) \? "barred by law" : "cannot run yet"\)/);
+});
+
+test("a bar that waiting cannot lift reads barred by law; an age bar reads cannot run yet", () => {
+  const run = runtime(ROOT);
+  assert.equal(run(`barPerm("the Twenty-Second Amendment bars a third presidential term")`), true);
+  assert.equal(run(`barPerm("you have served two terms as President")`), true);
+  assert.equal(run(`barPerm("you must be 35 to run for President")`), false);
+  assert.equal(run(`barPerm("your state limits governors to two consecutive terms")`), false);
+});
+
+test("an election story reads as a newspaper and the numbers go to a Why-you-won chart", () => {
+  const run = career("OH", 5, 24);
+  assert.ok(run("!!G.rwl && Object.keys(G.rwl).length>0"), "the election stored its chart terms");
+  const items = JSON.parse(run(`JSON.stringify(G.news.filter(x=>G.rwl[x.h]).map(x=>({h:x.h,b:x.b})))`));
+  assert.ok(items.length >= 1);
+  for (const x of items) {
+    assert.doesNotMatch(x.b, /Biggest factors|points, from your side|Circumstances:|[+−-]\d+\.\d \(/, "no spreadsheet text in " + x.h);
+    assert.match(x.b, /won the .* race with \d+\.\d% of the vote/);
+  }
+  const h = JSON.parse(run(`JSON.stringify(G.news.filter(x=>G.rwl[x.h]).map(x=>[x.h,pressWhyH(x)]))`)).find(a => a[1]);
+  assert.ok(h, "a front-page story gets the chart");
+  assert.match(h[1], /class="press-why"/);
+  assert.match(h[1], /Why (you won|you lost|[A-Z][^<]* won)/);
+  assert.match(h[1], /class="pw-row"/);
+});
+
+test("the road-ahead and career centerpieces draw real state without changing it", () => {
+  const run = career("OH", 5, 8);
+  const before = run("JSON.stringify([G.n,G.ms,G.pool&&Object.keys(G.pool).length])");
+  const road = run("cpRoadH()"), car = run("cpCareerH()");
+  assert.equal(run("JSON.stringify([G.n,G.ms,G.pool&&Object.keys(G.pool).length])"), before);
+  assert.match(road, /<table>/);
+  assert.match(road, /scope="row"/);
+  assert.ok((road.match(/class="cp-dot cp-(held|open|wait|barred)"/g) || []).length >= 3, "dots are drawn for election years");
+  assert.match(car, /class="cp-tl"/);
+  assert.match(car, /cp-now/);
+  assert.match(run(`cpInsert("Office","<p>x</p><div class=\\"office-front\\"></div>")`), /cp-career[\s\S]*office-front/);
 });

@@ -1,4 +1,6 @@
 "use strict";
+// A bar that no waiting can lift (a term limit, the Twenty-Second Amendment) reads "barred by law"; age and one-term gaps read "cannot run yet".
+function barPerm(b){return /Twenty-Second Amendment|two terms|in a lifetime|limits state|you have served two/.test(String(b||""))}
 // GRAPHICS RECOVERY 01/05 — Elections reconstruction and refinement (isolated review candidates A/B/C).
 // Three presentations of the real Elections screen. Every number comes from the live game state, and every
 // control calls the shipped handler (fund, adBuy, fieldBuy, appear, outreach, prepDebate, askEnd, hqHire,
@@ -105,7 +107,7 @@ function elOfficeDetail(v, k, nx) {
   } else if (!a.ok) act = `<p class="el-note">Nothing to declare for this office this cycle.</p>`;
   else if (!lg.ok) {
     const ballot = eligP(balKey(k)) ? null : balRoute(k);
-    act = `<p class="el-lede"><b>You cannot run yet:</b> ${esc(lg.bar)}.</p>${ballot ? `<div class="el-act-row">${ballot.b.sig ? `<button type="button" onclick="balDrive('${k}')">Collect petition signatures <small>(1 slot)</small></button>` : ""}${ballot.b.fee ? `<button type="button" class="s" onclick="fund()">Raise money <small>(1 slot)</small></button>` : ""}</div>` : ""}`;
+    act = `<p class="el-lede"><b>${typeof barPerm==="function"&&barPerm(lg.bar) ? "You are barred by law from running:" : "You cannot run yet:"}</b> ${esc(lg.bar)}.</p>${ballot ? `<div class="el-act-row">${ballot.b.sig ? `<button type="button" onclick="balDrive('${k}')">Collect petition signatures <small>(1 slot)</small></button>` : ""}${ballot.b.fee ? `<button type="button" class="s" onclick="fund()">Raise money <small>(1 slot)</small></button>` : ""}</div>` : ""}`;
   } else if (live) act = `<p class="el-lede"><b>${k === "seat" && G.off >= 0 ? "You are defending your seat." : "You are a declared candidate."}</b> Campaigning, ads, field work, town halls and endorsements are on this tab.</p><div class="el-act-row"><button type="button" onclick="jumpCamp()">Open the campaign</button><button type="button" class="s" onclick="fund()">Raise money <small>(1 slot)</small></button></div>`;
   else if (!open && k !== G.run) act = `<p class="el-lede">The filing deadline has passed for this year’s election.</p>`;
   else if (CD.ask === k) act = `<div class="el-confirm"><h3>${ic("ballot", 14)} Declaring for ${esc(o.t)}</h3><ul>${consequences(k).map(t => `<li>${esc(t)}</li>`).join("")}</ul><div class="el-act-row"><button type="button" onclick="cdFile('${k}')">File as a candidate</button><button type="button" class="s" onclick="cdCancel()">Not yet</button></div></div>`;
@@ -113,7 +115,7 @@ function elOfficeDetail(v, k, nx) {
   const okMark = x => `<li class="${x.ok ? "el-ok" : "el-no"}"><span aria-hidden="true">${x.ok ? "✓" : "✗"}</span><div><b>${esc(x.t)}</b><small>${x.need ? `${esc(String(x.have))} / ${esc(String(x.need))}` : esc(String(x.have))}${x.note ? " — " + esc(x.note) : ""}</small></div></li>`;
   const viabBars = vv.items.length ? vv.items.map(i => `<div class="el-vbar"><div><span>${esc(i.t)}</span><b>${i.need ? `${esc(String(i.have))} / ${esc(String(i.need))}` : esc(String(i.have))}</b></div><div class="el-meter"><i style="width:${Math.round(cl(i.fr || 0, 0, 1) * 100)}%"></i></div></div>`).join("") + `<small class="el-note">Nothing here is required. Experience, recognition, money and endorsements decide how voters see you.</small>` + viabAdviceH(k, "el-note") : `<small class="el-note">${k === "seat" ? "Incumbency and your record carry into the race." : ""}</small>`;
   const outlook = a.ok && typeof outlookOf === "function" ? (() => { const x = outlookOf(k, nx); return `<div class="el-fact"><span>Outlook</span><b>${esc(x.lbl)}</b><small>${esc(x.why.join("; "))}.</small></div>`; })() : "";
-  return `<section class="el-panel el-detail" aria-labelledby="el-detail-title"><header class="el-ph"><div class="el-ph-t"><span class="el-kicker">Office brief</span><h2 id="el-detail-title">${esc(o.t)}</h2></div><span class="el-ph-meta">${esc(calTerm(G.home, k) || o.term)}</span></header><p class="el-lede">${esc(a.why)}</p><div class="el-detail-grid"><div><h3 class="el-subhead">Powers of the office</h3><ul class="el-bullets">${o.pw.map(t => `<li>${esc(t)}</li>`).join("")}</ul><h3 class="el-subhead">Legal eligibility <small>not a measure of ability</small></h3><ul class="el-check">${lg.items.map(okMark).join("")}</ul><small class="el-note">${esc(o.law)}</small><h3 class="el-subhead">The race</h3><div class="el-facts"><div class="el-fact"><span>Constituency</span><b>${esc(distOf(k, nx))}</b></div>${outlook}<div class="el-fact"><span>Incumbent</span><b>${who2}</b></div>${inc && !inc.P && inc.p == G.me.p && G.off < 0 ? `<div class="el-fact el-wide"><span>First contest</span><b>The ${esc(PN(G.me.p))} primary</b><small>That seat is held by a member of your own party, so the incumbent is your first opponent.</small></div>` : ""}<div class="el-fact el-wide"><span>${G.camp && G.camp.k === k && G.camp.yr === nx && !G.camp.dead ? "Current opponents" : "Potential opponents"}</span><b>${fld.length ? fld.map(x => `${esc(x.nm)} <small>(${esc(x.p)})</small>`).join(", ") : `<small>${k === "gov" || k === "pres" ? "No one has said anything yet." : "No named challengers are known yet."}</small>`}</b></div></div></div><div><h3 class="el-subhead">Political viability · <b>${esc(lg.ok ? vv.lbl : "cannot run yet")}</b></h3><div class="el-vbars">${viabBars}</div><h3 class="el-subhead">Calendar</h3><div class="el-facts el-facts-3">${dates}</div></div></div>${X ? `<div class="el-leader-reply"><h3 class="el-subhead">What party leaders told you <small>(${esc(qlab(X.q))})</small></h3>${X.rep.map(r => `<div class="el-reply"><b>${esc(r.nm)}</b> ${esc(r.t)}.</div>`).join("")}</div>` : ""}<div class="el-detail-act">${act}</div></section>`;
+  return `<section class="el-panel el-detail" aria-labelledby="el-detail-title"><header class="el-ph"><div class="el-ph-t"><span class="el-kicker">Office brief</span><h2 id="el-detail-title">${esc(o.t)}</h2></div><span class="el-ph-meta">${esc(calTerm(G.home, k) || o.term)}</span></header><p class="el-lede">${esc(a.why)}</p><div class="el-detail-grid"><div><h3 class="el-subhead">Powers of the office</h3><ul class="el-bullets">${o.pw.map(t => `<li>${esc(t)}</li>`).join("")}</ul><h3 class="el-subhead">Legal eligibility <small>not a measure of ability</small></h3><ul class="el-check">${lg.items.map(okMark).join("")}</ul><small class="el-note">${esc(o.law)}</small><h3 class="el-subhead">The race</h3><div class="el-facts"><div class="el-fact"><span>Constituency</span><b>${esc(distOf(k, nx))}</b></div>${outlook}<div class="el-fact"><span>Incumbent</span><b>${who2}</b></div>${inc && !inc.P && inc.p == G.me.p && G.off < 0 ? `<div class="el-fact el-wide"><span>First contest</span><b>The ${esc(PN(G.me.p))} primary</b><small>That seat is held by a member of your own party, so the incumbent is your first opponent.</small></div>` : ""}<div class="el-fact el-wide"><span>${G.camp && G.camp.k === k && G.camp.yr === nx && !G.camp.dead ? "Current opponents" : "Potential opponents"}</span><b>${fld.length ? fld.map(x => `${esc(x.nm)} <small>(${esc(x.p)})</small>`).join(", ") : `<small>${k === "gov" || k === "pres" ? "No one has said anything yet." : "No named challengers are known yet."}</small>`}</b></div></div></div><div><h3 class="el-subhead">Political viability · <b>${esc(lg.ok ? vv.lbl : (typeof barPerm==="function"&&barPerm(lg.bar) ? "barred by law" : "cannot run yet"))}</b></h3><div class="el-vbars">${viabBars}</div><h3 class="el-subhead">Calendar</h3><div class="el-facts el-facts-3">${dates}</div></div></div>${X ? `<div class="el-leader-reply"><h3 class="el-subhead">What party leaders told you <small>(${esc(qlab(X.q))})</small></h3>${X.rep.map(r => `<div class="el-reply"><b>${esc(r.nm)}</b> ${esc(r.t)}.</div>`).join("")}</div>` : ""}<div class="el-detail-act">${act}</div></section>`;
 }
 function elFilingH(v, nx) {
   const C = G.camp, me = G.me, live = elLive(C), over = elOver(C);
@@ -376,4 +378,42 @@ function elDesignC() {
     </aside>
    </div>
   </div>`;
+}
+
+// ---- Centerpiece visuals (pure rendering from real state: no G changes, no rnd(), no new people) ----
+function cpHeld() { return G.off == 1 ? "gov" : G.off == 2 ? "pres" : G.off == 0 ? ({ SS: "ss", USH: "ush", USS: "uss" }[pch()] || "seat") : null; }
+function cpRoadH() {
+  const y0 = NEXTY(), ys = Array.from({ length: 10 }, (_, i) => y0 + i), held = cpHeld(), rows = [];
+  for (const k of ["seat", "ss", "ush", "uss", "gov", "pres"]) {
+    if (k == "ss" && pch() != "SS" && held != "ss") continue;
+    if (k == "seat" && ["SS", "USH", "USS"].includes(pch())) continue;
+    let o, lg, ups;
+    try { o = officeFor(k); lg = legal(k); ups = ys.map(y => calNext(k, null, y) === y); } catch (e) { continue; }
+    if (!o || !ups.some(Boolean)) continue;
+    const st = k === held ? "held" : lg.ok ? "open" : barPerm(lg.bar) ? "barred" : "wait";
+    const lim = st == "held" && barPerm(lg.bar);
+    rows.push({ k, t: o.t, ups, st, lim, why: st == "held" ? (lim ? "You hold this office; the law bars another term" : "You hold this office") : st == "open" ? "Open to you" : st == "barred" ? "Barred by law" : "Cannot run yet" });
+  }
+  if (!rows.length) return "";
+  const first = rows.filter(r => (r.st == "held" && !r.lim) || r.st == "open").map(r => ({ r, y: ys[r.ups.indexOf(true)] })).sort((a, b) => a.y - b.y)[0];
+  const head = first ? `Your next chance: ${first.r.t}, ${first.y}` : "No race is open to you in the next ten years";
+  const th = ys.map((y, i) => `<th scope="col" class="${i == 0 ? "now" : ""}">${y}</th>`).join("");
+  const body = rows.map(r => `<tr class="cpr-${r.st}"><th scope="row">${esc(r.t)}<small>${r.why}</small></th>${r.ups.map((u, i) => `<td class="${i == 0 ? "now" : ""}">${u ? `<i class="cp-dot cp-${r.st}" title="${esc(r.t)}, ${ys[i]}: ${r.why}"></i><span class="cp-sr">${r.why}</span>` : ""}</td>`).join("")}</tr>`).join("");
+  return `<section class="cp cp-road" aria-labelledby="cp-road-t"><header><span class="cp-kick">The road ahead</span><h2 id="cp-road-t">${esc(head)}</h2></header><div class="cp-scroll"><table><caption class="cp-sr">Election years for each office over the next ten years. A dot is a general election.</caption><thead><tr><td></td>${th}</tr></thead><tbody>${body}</tbody></table></div><footer class="cp-leg"><span><i class="cp-dot cp-held"></i>You hold it</span><span><i class="cp-dot cp-open"></i>Open to you</span><span><i class="cp-dot cp-wait"></i>Cannot run yet</span><span><i class="cp-dot cp-barred"></i>Barred by law</span><small>Eligibility is shown as of today.</small></footer></section>`;
+}
+function cpCareerH() {
+  const ms = (G.ms || []).slice(-5), held = cpHeld(), me = G.me;
+  const nodes = ms.map(m => `<li class="cp-past"><i class="cp-dot cp-held"></i><time>${esc(m.q)}</time><span>${esc(m.t)}</span></li>`);
+  nodes.push(`<li class="cp-now"><span class="cp-face">${portrait(me, 56)}</span><time>Now · ${esc(dt())}</time><span><b>${esc(typeof OFFN === "function" ? OFFN() : "Your office")}</b></span></li>`);
+  let nx = "";
+  if (held) { const y = calNext(held, null, NEXTY()); if (y) nx = `<li class="cp-next"><i class="cp-dot cp-open"></i><time>Election Day ${y}</time><span>${esc(officeFor(held).t)} is on the ballot</span></li>`; }
+  else { const y = ["seat", "gov", "ush", "uss", "pres"].map(k => { try { return calNext(k, null, NEXTY()); } catch (e) { return null; } }).filter(Boolean).sort()[0]; if (y) nx = `<li class="cp-next"><i class="cp-dot cp-open"></i><time>${y}</time><span>The next general election</span></li>`; }
+  return `<section class="cp cp-career" aria-labelledby="cp-career-t"><header><span class="cp-kick">Your career</span><h2 id="cp-career-t">${ms.length ? "How you got here, and what is next" : "Your career starts here"}</h2></header><ol class="cp-tl">${nodes.join("")}${nx}</ol></section>`;
+}
+function cpInsert(tab, html) {
+  let add = "";
+  try { add = tab == "Elections" ? cpRoadH() : tab == "Office" ? cpCareerH() : ""; } catch (e) { add = ""; }
+  if (!add) return html;
+  const m = html.match(/<div class="(?:office-front|el-[abc]-grid)"|<section class="(?:el-|office)/);
+  return m ? html.slice(0, m.index) + add + html.slice(m.index) : add + html;
 }
