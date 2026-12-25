@@ -16,7 +16,7 @@ test("the baseline panel shows the state's own current numbers, separate from en
   assert.ok(html.includes(`<b>${run(`f1(${v.inc})`)}%</b><small>Income tax`), "income tax is the state's value");
   assert.ok(html.includes(`<b>${run(`f1(${v.sal})`)}%</b><small>Sales tax`));
   assert.ok(html.includes(`<b>$${run(`f2(${v.mw})`)} an hour</b><small>Minimum wage`));
-  assert.ok(html.indexOf("Enacted laws in Ohio") < html.indexOf("Rules in force today"), "baseline sits apart from the enacted-law register");
+  assert.ok(html.indexOf("Rules in force today") < html.indexOf("Enacted laws in Ohio"), "with nothing enacted the rules in force come first, apart from the register");
 });
 test("the baseline follows the state model when it changes, and terms follow the election calendar", () => {
   const run = game("VT");
