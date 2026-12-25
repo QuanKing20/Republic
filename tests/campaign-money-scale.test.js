@@ -10,9 +10,9 @@ function game(st, sd) {
 test("a winning campaign costs about what real ones did: US House millions, Senate and governor tens of millions, President about a billion", () => {
   const run = game("OH", 5);
   const typical = k => run(`mny(${{ seat: 37, ss: 92, ush: 63, uss: 180, gov: 193, pres: 560 }[k]},"${k}")`);
-  assert.equal(typical("ush"), "$2.79 million");
-  assert.match(typical("uss"), /^\$4[0-9](\.\d)? million$/, "Ohio Senate: 3.96 dollars a resident");
-  assert.match(typical("pres"), /^\$1\.0[67] billion$/);
+  assert.equal(typical("ush"), "$2.8M");
+  assert.match(typical("uss"), /^\$4[0-9](\.\d)?M$/, "Ohio Senate: 3.96 dollars a resident");
+  assert.match(typical("pres"), /^\$1\.1B$/);
   assert.match(typical("seat"), /^\$\d{3}k$/, "a state house race costs a few hundred thousand dollars in Ohio");
 });
 test("the ad price, the fund balance and the cost message share one scale, whatever the formatter", () => {
@@ -46,10 +46,10 @@ test("moving to a race at another scale never multiplies real dollars: same-leve
   const sta = mv(st, gov, 96);
   assert.ok(Math.abs(real(sta.cash, "gov") - real(96, "seat")) < 1, "state house to governor keeps the real dollars");
   assert.ok(real(sta.cash, "gov") < 1e6, "a state-house fund is under a million dollars as a governor's fund");
-  assert.doesNotMatch(sta.note, /\$\d+(\.\d+)? million.*\$\d+k/, "no old balance shown beside a bigger one");
+  assert.doesNotMatch(sta.note, /\$\d+(\.\d+)?M.*\$\d+k/, "no old balance shown beside a bigger one");
   const cross = mv(st, ush, 96);
   assert.equal(cross.cash, 96, "launch pledges keep the game's own units");
-  assert.match(cross.note, /new campaign committee opens for the .* race with \$[\d.]+ million in launch pledges/);
+  assert.match(cross.note, /new campaign committee opens for the .* race with \$[\d.]+M in launch pledges/);
   assert.match(cross.note, /State campaign money cannot be used in a federal race.*goes back to its donors/);
   assert.match(mv(uss, gov, 96).note, /Federal campaign money cannot be used in a state race/);
   assert.equal(mv(ush, ush, 96), null, "the same race opens no new committee");

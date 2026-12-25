@@ -1653,9 +1653,9 @@
   },
   {
    "id": "minwage.NY",
-   "what": "NY minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "what": "NY minimum wage in force in 2026 at the start of a new game: the statewide rate outside New York City, Long Island and Westchester ($17.00 applies in those four places)",
    "check": "G.S.NY.mw",
-   "value": 17,
+   "value": 16,
    "tol": 0,
    "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
    "asOf": "2026-11-05",
@@ -1753,9 +1753,9 @@
   },
   {
    "id": "minwage.OR",
-   "what": "OR minimum wage in force in 2026 at the start of a new game (federal $7.25 where the state has none; Ohio and Montana: the main rate for larger employers)",
+   "what": "OR standard minimum wage in force from July 2026 (Portland metro $16.80 and non-urban counties $14.55 differ)",
    "check": "G.S.OR.mw",
-   "value": 16.3,
+   "value": 15.55,
    "tol": 0,
    "source": "https://www.dol.gov/agencies/whd/minimum-wage/state",
    "asOf": "2026-11-05",
