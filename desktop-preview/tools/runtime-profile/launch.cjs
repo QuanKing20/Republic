@@ -21,7 +21,11 @@ function readSafe(root,relative){
  const rel=path.relative(root,fs.realpathSync(p));if(!rel||rel.startsWith(".."+path.sep)||path.isAbsolute(rel)||!fs.statSync(p).isFile())throw Error("Unsafe profile file: "+relative);
  return fs.readFileSync(p)
 }
+<<<<<<< HEAD
 const INVENTORY_SHA="1ff4408109cf349d3f3a9b3f33eaa0c82ace6c0532a3181cb1d776a2cb6f4c2d";
+=======
+const INVENTORY_SHA="c9f853db16c521dd6c9147e153ddd68391e95cd03d984364c752c08c2b926839";
+>>>>>>> origin/claude/data-pass-split-1225
 // Included in the portable launcher at build time. All runtime bytes are
 // allowlisted at build time, then rechecked before binding the loopback port.
 function snapshot(root, profileDir) {

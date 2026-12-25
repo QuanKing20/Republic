@@ -216,9 +216,15 @@ function aiAct(C,f){const gen=C.ph=="gen",all=gen?[C.nom.D,C.nom.R,C.ind]:[...C.
   if(s.st=="attack"&&opp&&gen){const r=hit(C,c,opp,amt/UNT(contestOffice(C),C.st)/(C.k=="pres"?totPop()*.4:1));if(opp.P&&rnd()<.5)C.atk=(C.atk||0)+1}
   if(inc&&rnd()<.5)s.end=Math.min(3,s.end+.15)}}
 // ---- resolution
+// Maine and Nebraska give two electoral votes to the statewide winner and one to the winner of each congressional district. Offsets are each district's 2024 presidential
+// margin minus its state's (points, Democratic minus Republican), from Wikipedia's 2024 results pages: ME-1 +21.60 and ME-2 -9.04 against Maine +6.94; NE-1 -12.97, NE-2 +4.59 and
+// NE-3 -53.59 against Nebraska -20.46. docs/research/state-lean-2024.md
+const EVSPLIT={ME:[14.66,-15.98],NE:[7.49,25.05,-33.13]};
+function stEV(id,lean,statewide,winOf){const v={D:0,R:0,I:0};v[statewide]+=2;for(const off of EVSPLIT[id])v[winOf(lean+off)]+=1;return v}
+function evAdd(ev,e,id){if(e.ev){for(const k in e.ev)ev[k]+=e.ev[k]}else ev[e.w]+=id=="DC"?3:ev_(G.S[id])}
 function stRes(C,id,dl){const x=shareOf(C,{st:id,dl}),w=winP(x.V);return{...x,w}}
 function resolve(C){const res={k:contestOffice(C),yr:C.yr,D:C.nom.D,R:C.nom.R,I:C.ind,st:{}};
- if(C.k=="pres"){const ev={D:0,R:0,I:0},ids=Object.keys(G.S);for(const id of ids){const r=stRes(C,id,G.S[id].lean);ev[r.w]+=ev_(G.S[id]);res.st[id]={V:r.V,sh:r.sh,w:r.w};if(id==G.home)res.P=r.P}
+ if(C.k=="pres"){const ev={D:0,R:0,I:0},ids=Object.keys(G.S);for(const id of ids){const r=stRes(C,id,G.S[id].lean);res.st[id]={V:r.V,sh:r.sh,w:r.w};if(EVSPLIT[id]){res.st[id].ev=stEV(id,G.S[id].lean,r.w,dl=>stRes(C,id,dl).w)}evAdd(ev,res.st[id],id);if(id==G.home)res.P=r.P}
   const r=stRes(C,"DC",78);ev[r.w]+=3;res.st.DC={V:r.V,sh:r.sh,w:r.w};res.ev=ev;const tot=ev.D+ev.R+ev.I,maj=ecMaj(tot),lead=ecWin(ev,maj);res.maj=maj;
   if(lead)res.w=lead;else{const ct=contingent(C,ev,res.st);res.cont=ct;res.w=ct.w}res.close=Object.entries(res.st).sort((a,b)=>Math.abs(a[1].sh-50)-Math.abs(b[1].sh-50)).slice(0,3).map(x=>x[0]+" "+f1(x[1].sh))}
  else{const r=shareOf(C,{});res.V=r.V;res.sh=r.sh;res.P=r.P;res.w=winP(r.V);res.bl=blocRes(C,r)}
