@@ -324,7 +324,7 @@ STY.ald={gap:10,title:s=>`${sxWho(s,"a").nm} is under attack for backing you`,
 const CON_JOB=["retired machinist","home health aide","small-bakery owner","night-shift nurse","veteran","community college student","truck driver","widowed schoolteacher","dairy farmer","line cook"],
  CON_ISS={wel:["a disability benefit appeal","benefits"],hlt:["a health coverage renewal","coverage"],hou:["a rent-assistance application","housing aid"],edu:["a student-aid hearing","student aid"],inf:["a driveway and road-access permit","permits"]};
 const jr0=()=>G.sx.jr.find(j=>j.beat=="labor")||G.sx.jr[0];
-STY.con={gap:3,title:s=>`${sxWho(s,"c").nm} is stuck at ${sxWho(s,"a").nm}`,
+STY.con={gap:3,title:s=>{const a=s.cast.a,d=a&&AGD.find(x=>x[0]==a.id);return`${sxWho(s,"c").nm} is stuck in the ${d?d[1]:"state"} department`},
  scan(){if(!G.ex||G.off<0)return[];const l=sxLv()=="F"?"F":"S",o=[];for(const a of G.ex.ag[l]){if(!CON_ISS[a.iss]||a.id=="com"||a.id=="jus")continue;const bad=(70-a.perf)/40+a.bk/60;o.push({key:"con"+l+a.id,sc:G.home,w:.7+Math.max(0,bad)*1.5,cool:5,go:()=>STY.con.mk(l,a)})}return o},
  mk(l,a){const X=G.sx,S=G.S[G.home];X.cs=X.cs||[];const old=X.cs.map(id=>who(id)).filter(m=>m&&m.cn&&Math.abs(relOf(m))>=2&&!m.cb);
   let c=old.length&&rnd()<.4?pick(old):null;const again=!!c;if(!c){c=Object.assign(sxPerson(S.lean,rnd()<.5+S.lean/100?"D":"R"),{job:pick(CON_JOB),now:"constituent",cn:1});G.pool[c.id]=c;X.cs.push(c.id)}
