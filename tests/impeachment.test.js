@@ -51,5 +51,5 @@ test("after removal the old office's pending decisions are closed and the remova
 test("removal shows a big-moment card with the real vote and successor", () => {
   const g = mk("pres", 24); taint(g, -3); g.run("impVote=function(l,ch,s,d,conv){return conv?{y:70,n:30,ok:true}:{y:230,n:200,ok:true}}"); run(g, 40);
   g.run("G.n.q+=1;exImpeachTick()"); const m = JSON.parse(g.run("JSON.stringify(G.mm[0])")); assert.ok(/^removed\d/.test(m.k)); const t = JSON.stringify(m.lines);
-  assert.ok(t.includes("70 to convict, 30 to acquit")); assert.ok(t.includes(g.run("G.prs.nm"))); assert.ok(g.run("momentH()").includes('data-mood="removed"'));
+  assert.ok(t.includes("70 to convict, 30 to acquit")); assert.ok(t.includes(g.run("G.prs.nm"))); assert.ok(g.run("momentH()").includes('You were removed from office'));
 });
