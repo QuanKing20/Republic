@@ -33,3 +33,21 @@ test("the player's House seat is never taken, even in a state that loses seats",
   assert.equal(run("G.USH.filter(m=>m.P).length"), 1, "the player still holds a House seat after the 2032 election map");
   assert.equal(run("G.USH.length"), 435);
 });
+test("the history line lists exactly the seats that moved, eleven gained and eleven lost", () => {
+  const run = runtime(ROOT);
+  run('render=()=>{};startFresh();newGame({st:"OH",pt:"D",sd:22,nm:"T",start:"office",age:40,se:"comp"});G.intro=0;MN.on=0;G.en=null');
+  const before = JSON.parse(run("JSON.stringify(Object.fromEntries(Object.keys(G.S).map(id=>[id,G.USH.filter(m=>m.st==id).length])))"));
+  for (let i = 0; i < 26; i++) run("tick(1);try{if(G.en&&!G.en.seen){enSkip();enClose()}}catch(e){}");
+  const after = JSON.parse(run("JSON.stringify(Object.fromEntries(Object.keys(G.S).map(id=>[id,G.USH.filter(m=>m.st==id).length])))"));
+  const line = run('(G.al.ev||[]).concat(G.al.lg||[]).map(x=>x&&(x.t||x.text)||"").find(t=>/new House map/.test(t))||""');
+  assert.ok(line, "the new map is recorded in the world history");
+  const said = {};
+  for (const [, id, sg, n] of line.matchAll(/\b([A-Z]{2}) ([+\u2212])(\d+)/g).map(m => [m[0], m[1], m[2], +m[3]])) said[id] = (sg === "+" ? 1 : -1) * n;
+  const moved = {};
+  for (const id in before) if (after[id] !== before[id]) moved[id] = after[id] - before[id];
+  assert.deepEqual(said, moved, "the line names every state whose seat count changed, and no other");
+  const v = Object.values(moved);
+  assert.equal(v.filter(x => x > 0).reduce((a, b) => a + b, 0), 11);
+  assert.equal(-v.filter(x => x < 0).reduce((a, b) => a + b, 0), 11);
+  assert.equal(Object.keys(moved).filter(id => moved[id] < 0).length, 8, "eight states lose seats (California four, seven others one each)");
+});
