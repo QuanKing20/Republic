@@ -61,3 +61,13 @@ test("in a contested US House primary the forecast is in primary vote, matches t
   assert.ok(Math.abs(f.o.now - f.real) < 1e-9, "forecast " + f.o.now + " equals the real change " + f.real);
   assert.match(f.tip, /of the primary vote now, \+[0-9.]+ by the primary/);
 });
+
+test("field buttons show the price and poll points, never the bare ground-game score", () => {
+  const run = runtime(ROOT);
+  run("render=()=>{};startFresh();newGame(" + JSON.stringify({ st: "OH", pt: "D", sd: 44, nm: "Bal", start: "office", age: 40, se: "comp" }) + ");G.intro=0;MN.on=0;G.en=null");
+  for (let q = 0; q < 3; q++) run("tick(1)");
+  run('G.cash=200;setRun("seat")');
+  for (let q = 0; q < 6 && !run('G.camp&&G.camp.ph=="gen"'); q++) run("tick(1)");
+  const b = JSON.parse(run('(()=>{const C=G.camp,s=cs(C,G.me),t=h=>h.replace(/<[^>]+>/g,"");return JSON.stringify([0,1,2].map(i=>t(fieldOfferButton(C,s,i))).concat([t(fieldOfferButton(C,s,0)).length]))})()'));
+  for (const x of b.slice(0, 3)) assert.match(x, /^\$\d+k · [+-][0-9.]+ → [+-][0-9.]+ pts$/, x);
+});
