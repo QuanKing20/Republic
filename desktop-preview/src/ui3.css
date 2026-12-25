@@ -1939,3 +1939,7 @@ img.pt.pf[src$="/cast108e.webp"]{object-view-box:inset(0%)}
 /* CH153: the rail digits are keyboard shortcuts, not counts: show them only while the rail is hovered or focused so they are not read as unread numbers. */
 body[data-shell="a"] .nv[data-key]:not([data-key=""])::after{opacity:0;transition:opacity .15s}
 body[data-shell="a"] .rail:hover .nv[data-key]:not([data-key=""])::after,body[data-shell="a"] .rail:focus-within .nv[data-key]:not([data-key=""])::after{opacity:.8}
+
+/* Campaign message chooser: the selected issue reads as pressed */
+.el-msg .s.on{border-color:#d9b36a;background:#2a2112;color:#f0d7a0}
+.el-msg .s.on:hover{border-color:#e6c27f}
