@@ -134,7 +134,7 @@ function xgBudgetGo(id) { XGV.open.bud = true; inboxAct(id, "go"); setTimeout(()
 const ilvSet = (id, i) => { const k = "i" + id, a = G.act[k] || [], j = a.indexOf(i); G.act[k] = j >= 0 ? a.filter(z => z !== i) : [...a, i].sort((p, q) => p - q); if (G.act[k].length && G.act["x" + id] === undefined) G.act["x" + id] = 1; msg = G.act[k].length ? "You will sign the bill and strike the items marked. The legislature can vote to restore them." : "No items marked: the bill will be signed as passed."; render() };
 function xgIlv(b) {
   const idx = typeof ilvItems === "function" ? ilvItems(b) : []; if (!idx.length) return "";
-  const sel = G.act["i" + b.id] || [], x = G.gov, nm = "Line-item veto (" + G.home + " governors may strike spending items)";
+  const sel = G.act["i" + b.id] || [], x = G.gov, nm = "Line-item veto (" + sn(G.home) + " governors may strike spending items)";
   return `<div class="xg-ilv"><small class="xg-tag">${xgE(nm)}</small>${idx.map(i => `<label class="xg-ilv-i"><input type="checkbox" ${sel.includes(i) ? "checked" : ""} onchange="ilvSet(${b.id},${i})"> Strike: ${xgE(D(b.fin[i], h0()))}</label>`).join("")}${sel.length ? `<small class="m">Signing strikes ${sel.length} item${sel.length > 1 ? "s" : ""}; the legislature votes on restoring ${sel.length > 1 ? "them" : "it"} (${xgE(ovLab(chs(false)[0]))} in each chamber).</small>` : ""}</div>`;
 }
 function xgBillRow(X, b) {
