@@ -103,7 +103,7 @@ function xOrder(k,a){const l=exLv();if(!l){exCan(null,"Signing an executive orde
  if(O.fed&&l!=="F"){msg="Only the Presidency can issue this federal trade order.";render();return false}
  if(ordInForce(k,a)){msg="That order is already in force. Revoke it before issuing it again.";render();return false}
  if(G.cap<1){msg="Your schedule is full this quarter.";render();return false}G.cap--;const ag=k=="surge"?a:"com",r=mkOrder(l,{nm:O.nm(a),doc:O.doc,key:O.key(a),P:s=>O.P(s,a),proc:O.proc,dir:O.dir(a),g:O.g(a),ag});
- G.me.eff=G.me.eff||{};for(const k of Object.keys(CATS))if(ordHas(r,k))G.me.eff[k]=(G.me.eff[k]||0)+1;
+ G.me.eff=G.me.eff||{};for(const k of Object.keys(CATS))if(ordHas(r,k))G.me.eff[k]=(G.me.eff[k]||0)+1;G.ex.cr.push({k:"ordr",due:G.n.q+2,oid:r.id});
  const c=chief(l);news(`${chN(l)} ${c.nm} signs an order: ${r.nm}`,`${r.bs.replace(/^./,x=>x.toUpperCase())}. ${r.au<.4?"Legal experts expect a challenge.":r.au<.7?"The administration says the order rests on firm ground.":"The order rests on explicit statutory authority."}`);digest(`You issued an order: ${r.nm}`);msg=`Order signed: ${r.nm}. Legal authority ${Math.round(r.au*100)}%.`;render();return true}
 function xRevoke(id){const E=G.ex,r=E.ord.find(x=>x.id==id);if(!r||r.st!="active")return;if(!exCan(r.l,"Revoking an executive order"))return;for(const[sid,lid]of r.refs)repealLaw(G.S[sid],lid);r.st="revoked";r.end=G.n.q;for(const g of r.g||[])G.grp[g[0]].rel=cl(G.grp[g[0]].rel-g[1]*.5,-100,100);
  news(`${chN(r.l)} revokes: ${r.nm}`,`The order issued in ${qlab(r.q)} is rescinded.`);if(typeof ctMoot=="function")ctMoot(r.id,"order");msg=`Revoked: ${r.nm}.`;render()}
@@ -172,6 +172,7 @@ function exAct(it,oid,exp){if(it.sub==="cvote"){const n=G.ex.nom.find(x=>x.id===
  if(sub=="rec")return exRecAct(it,oid,done);
  if(sub=="fra")return exAidAct(it,oid,done);
  if(sub=="frd")return exFiredAct(it,oid,done);
+ if(sub=="ord2")return exOrdAct(it,oid,done);
  if(sub=="fda")return exFedAid(it,oid,done);
  if(sub=="out")return exOutAct(it,oid,done);
  if(sub=="disp"){const o=E.ord.find(x=>x.id==it.oid);if(!o||o.st!=="active"||o.l!=="F")return done("The disputed order is no longer in force.");if(oid=="sue"){ctFile({lv:"F",src:"order",ord:o.id,t:o.nm,pl:"state",by:0,claim:"fed",P:null,doc:o.doc,au:o.au,par:chief("F").p,own:1});return done("Your attorney general filed suit in federal court.")}
@@ -231,6 +232,15 @@ function exFiredReport(c){const h=who(c.hid);if(!h||exLv()!==c.l||!chief(c.l).P)
 function exFiredAct(it,oid,done){const h=who(it.hid);if(!h)return done("That matter is no longer available.");
  if(oid=="rebut"){if(G.cap<1){msg="Your schedule is full this quarter.";it.st="open";return}G.cap--;const ok=hn(it.hid*7,G.n.q)<.5+(h.int==null?0:.25*(.5-h.int));pub("ethics",ok?.8:-.8,ok?`Your answer on the dismissal of ${h.nm} held up`:`${h.nm}’s account of the dismissal stuck`);return done(ok?"You answered; reporters accepted your account.":"You answered, but the former official’s account stuck.")}
  pub("ethics",-.7,`You did not answer ${h.nm} after dismissing them`);return done("You said nothing; the story ran on.")}
+// ---- an executive order is reviewed two quarters after signing
+function exOrdReport(c){const r=G.ex.ord.find(x=>x.id==c.oid);if(!r||r.st!=="active"||exLv()!==r.l||r.by!==0)return;const a=r.ag?agOf(r.l,r.ag):null,perf=a?a.perf:60,sc=(perf-55)/100+(r.au-.5)*.5+(hn(r.id*29,G.n.q)-.5)*.4;
+ if(sc>=0){news(`Order is taking hold: ${r.nm}`,`Two quarters in, officials say the order is being carried out${a?` by the ${agNm(r.l,a.id)}`:""}.`);pub("order",.3,`Your order is being carried out: ${r.nm}`);return}
+ news(`Order is slow to take hold: ${r.nm}`,`Officials say the order is behind schedule${a?` at the ${agNm(r.l,a.id)}`:""}${r.au<.5?" and its legal footing is being questioned":""}.`);
+ post("exec",{key:"ox"+r.id,sub:"ord2",oid:r.id,t:`Follow-up to your order: “${r.nm}” is behind schedule`,body:`Two quarters after you signed it, ${a?`the ${agNm(r.l,a.id)} (at ${Math.round(perf)}/100) has not carried out the order`:"the order has not been carried out"} and the press is asking why.`,why:"Money and staff speed it up; revoking ends it cleanly; waiting leaves the delay on your record.",opts:[{id:"staff",l:"Give the department money and staff"},{id:"revoke",l:"Revoke the order"},{id:"wait",l:"Give it more time"}],dl:2,pri:9,fu:1})}
+function exOrdAct(it,oid,done){const r=G.ex.ord.find(x=>x.id==it.oid);if(!r||r.st!=="active")return done("That order is no longer in force.");const a=r.ag?agOf(r.l,r.ag):null;
+ if(oid=="staff"){const s=h0();s.res-=rev(s)*.004;if(a){a.hx+=12;a.mor=Math.min(100,a.mor+4)}pub("order",.5,`You backed your order with money: ${r.nm}`);return done("You funded the department; the order should now move.")}
+ if(oid=="revoke"){xRevoke(r.id);pub("order",-.4,`You revoked your own order: ${r.nm}`);return done("You revoked the order; the press noted the reversal.")}
+ pub("order",-.6,`Your order is still behind schedule: ${r.nm}`);return done("You gave it more time; critics say the delay is on you.")}
 function exFedAid(it,oid,done){const E=G.ex,d=E.dis.find(x=>x.id==it.did);if(!d||!G.S[d.st])return done("That disaster request is no longer available.");const s=G.S[d.st],a=d.a;
  d.fresp=oid=="auto"?"part":oid;E.cr.push({k:"fra",due:G.n.q+3,did:d.id});
  if(oid=="deny"){pub("crisis",-.6,`You denied ${d.st} disaster aid`);news(`${chN("F")} denies ${d.st} request`,`The governor of ${d.st} said Washington had abandoned the state.`);return done("You denied the request.")}
@@ -258,6 +268,7 @@ function exCr(){const E=G.ex,q=G.n.q,keep=[];for(const c of E.cr){if(c.due>q){ke
   if(c.k=="rec")exRecReport(c);
   if(c.k=="fra")exAidReport(c);
   if(c.k=="fired")exFiredReport(c);
+  if(c.k=="ordr")exOrdReport(c);
   if(c.k=="probe")exProbeStep(c)}E.cr=keep.concat(E.cr.filter(c=>c.due>q&&!keep.includes(c)))}
 // ---- oversight: an opposition-controlled chamber investigates agencies and orders that go wrong
 function exProbes(){const E=G.ex,q=G.n.q;for(const l of["F","S"]){const c=chief(l),maj=(G.ld[lowerOf(l)]||{}).maj;if(!maj||maj==c.p||E.pr.some(p=>p.l==l&&p.st!="done")||rnd()>.18)continue;
