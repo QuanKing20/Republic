@@ -253,6 +253,16 @@ function firstDay(){const h=h0(),me=G.me,ch=pch(),ld=ch?G.ld[ch]:null,N=SIZES[G.
  <p><b>Along the top:</b> the <b>schedule</b> is how many actions you can take each quarter and refills when you advance; the <b>office budget</b> pays staff, so spend it when a bill needs more hands; <b>campaign funds</b> matter only once you run for office. Hover any of them for details.</p></details>
  ${fdSteps()}<p style="margin-bottom:4px"><b>Your platform</b> ${hp("plat")} <small class="m">${(G.plat||[]).length} of 3 chosen</small></p>${platChips()}${fdDone()}</div></div>`}
 
+// ---- the election forecast: date, money on hand against what a race for this seat takes, and the way to raise it (while there is still time)
+function officeElectionH(){const E=electionPrep();if(!E)return"";
+ const near=E.qs<=2?"last":E.qs<=4?"soon":"plan",
+  head=near==="last"?"The election is almost here":near==="soon"?"Start raising money now":"Plan your campaign money",
+  when=E.qs<=0?"This is the election quarter.":`${E.qs} quarter${E.qs==1?"":"s"} away`,
+  need=E.slots<=E.qs*E.perQ?`At about ${balMon(E.per)} a fundraising slot, closing the gap takes about ${E.slots} slot${E.slots==1?"":"s"}; you have ${E.perQ} a quarter, shared with your bills and constituents.`:`At about ${balMon(E.per)} a fundraising slot, closing the gap takes about ${E.slots} slots, more than the ${E.qs*E.perQ} left before election day. Expect to run on less.`;
+ return`<section class="c office-election office-election-${near}" aria-label="Election forecast"><header class="office-sec-head"><div><small class="command-kicker">Election day ${esc(E.day)} · ${esc(when)}</small><h2>${esc(head)}</h2></div></header>
+  <p>A well-funded race for ${esc(E.name)} takes about <b>${balMon(E.well)}</b>. You have <b>${balMon(Math.max(0,E.have))}</b>. ${esc(need)} Money buys advertising and field work; it does not win the race by itself.</p>
+  ${E.bar?`<p class="m">Before you can file: ${esc(E.bar)}.</p>`:""}
+  <div class="office-act-row"><button onclick="fund()" ${G.cap<1?'disabled title="Your schedule is full this quarter."':""}>Raise money (1 slot)</button> <button class="s" onclick="tab='Elections';render()">Open the Elections tab</button></div></section>`}
 // ---- the Office command centre -------------------------------------------------
 // One authoritative count of what actually awaits the player: inbox requests,
 // developing situations that need a choice, and bills awaiting a signature.
@@ -521,7 +531,7 @@ function vOf(){
  const w=word(),ap=(G.apH||[]).slice(-16),mine=G.bills.filter(b=>b.sp.id==0&&!b.req),W=officeWork();
  return`${G.intro?firstDay():""}${officeHeaderH(G.off<0)}
  <div class="office-front"><div class="office-main">
-  ${G.off<0?officeReturnH():""}${officeDeskColH(W)}
+  ${G.off<0?officeReturnH():""}${officeDeskColH(W)}${G.off>=0?officeElectionH():""}
   ${G.off===1||G.off===2?officeExecH():G.off>=0?officeBillsH(mine,!(W.total===0&&pch())):""}
   <div class="doc office-brief"><div class="memo"><div class="dateline">Briefing · ${dt()} · ${esc(briefSource())}</div>${briefing().map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>
   ${G.intro?"":agendaH()}${G.intro?"":guideH()}
