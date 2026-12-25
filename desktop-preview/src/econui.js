@@ -62,7 +62,7 @@ function ecState(){const h=G.S[G.home],ec=h.ec,R=ec.R||{},n=G.n,hs=ec.hs,dm=ec.d
  <div class="c"><h3>${ic("people",14)} People</h3><p>Population ${f2(h.pop)}M: ${Math.round(dm.yo*100)}% under 18, ${Math.round(dm.wk*100)}% of working age, ${Math.round(dm.ol*100)}% 65 and over. Births less deaths add ${sg(dm.nat)}% a year; migration ${sg(dm.mig)}%.</p><p class="m">${esc(h.why.p)}</p></div>
  <div class="c"><h3>${ic("coin",14)} The state budget</h3><p>Revenue <b>$${Math.round(h.rv)}</b> and spending <b>$${Math.round(h.tot)}</b> per person; <b>${resTxt(h.res)}</b>. ${esc(credTxt(h))} ${h.cutq?`<span class="dn">The balanced-budget rule forced ${f1(h.cutq*100)}% cuts this quarter.</span>`:"States must balance their budgets: when the reserve runs dry, programs are cut, which feeds back into jobs, poverty and housing."} Federal grants to ${sn(G.home)}: $${Math.round(Object.values(h.fg).reduce((a,b)=>a+b,0))} per person.</p><p class="m">${esc(h.why.b)}</p></div></div></div>`}
 // Signed ledger rows reconcile to the actual engine totals, including small and one-off entries.
-const fiscalMoney=v=>!Number.isFinite(v)?"Not recorded":(v<0?"−":"")+(Math.abs(v)>=1000?"$"+(Math.abs(v)/1000).toFixed(2)+"T":"$"+(Math.abs(v)<10?Math.abs(v).toFixed(2):Math.abs(v).toFixed(1))+"B");
+const fiscalMoney=v=>!Number.isFinite(v)?"Not recorded":usdM(v*1000);
 const fiscalPercent=(v,P)=>Number.isFinite(v)&&Number.isFinite(P)&&P>0?(v/P*100).toFixed(2)+"%":"—";
 const fiscalRows=(x,fields)=>{
  const rows=fields.map(([key,label])=>({key,label,value:Number.isFinite(x[key])?x[key]:null}));

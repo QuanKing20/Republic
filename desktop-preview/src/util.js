@@ -306,3 +306,13 @@ function rShuffle(list) {
   keyed.sort((a, b) => (b.k - a.k) || (a.i - b.i));
   return keyed.map(e => e.x);
 }
+
+// The one way the game writes money. usdM takes MILLIONS of dollars and spells the unit out: 27038 → "$27 billion", 12500 → "$12.5 billion",
+// 840 → "$840 million", 0.526 → "$526,000". Rounding is done first and may move to the next unit (999.6 million is "$1 billion").
+// usdMs is the short form for tight chart labels only: "$27B", "$840M", "$526k".
+function usdParts(m){if(!isFinite(m))return{s:"",n:"0",u:""};const s=m<0?"\u2212":"",d=Math.abs(m)*1e6,U=[[1e12,"trillion","T"],[1e9,"billion","B"],[1e6,"million","M"]];
+ const num=(v)=>{const r=v>=100?Math.round(v):Math.round(v*10)/10;return(Number.isInteger(r)?String(r):r.toFixed(1)).replace(/\B(?=(\d{3})+(?!\d))/g,",")};
+ let k=U.findIndex(x=>d>=x[0]);if(k>=0){let r=d/U[k][0];r=r>=100?Math.round(r):Math.round(r*10)/10;while(r>=1000&&k>0){k--;r=d/U[k][0];r=r>=100?Math.round(r):Math.round(r*10)/10}return{s,n:num(d/U[k][0]),u:U[k][1],sh:U[k][2]}}
+ const t=Math.round(d/1000)*1000;if(t>=1e6)return{s,n:"1",u:"million",sh:"M"};return d>=1000?{s,n:t.toLocaleString("en-US"),u:"",sh:"",plain:1}:{s,n:String(Math.round(d)),u:"",sh:"",plain:1}}
+const usdM=m=>{const p=usdParts(m);return p.s+"$"+p.n+(p.u?" "+p.u:"")};
+const usdMs=m=>{const p=usdParts(m);return p.s+"$"+(p.plain?(Math.abs(m)*1e6>=1000?Math.round(Math.abs(m)*1e3)+"k":p.n):p.n+p.sh)};
