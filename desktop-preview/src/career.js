@@ -46,7 +46,16 @@ function setRun(k){if(k!="none"){if(!OFC[k]){const why="Unknown office.";msg=why
  if(same){render();return ""}
  G.cst=G.cst||{};if(cur&&!cur.dead)G.cst[cur.yr+cur.k]=cur;campStaffEnd();G.run=k;const old=G.cst[NEXTY()+k];if(old&&!old.dead){G.camp=old;delete G.cst[NEXTY()+k]}else{G.camp=null;ensureCamp(1)}
  if(G.camp&&typeof p75Safe==="function")p75Safe("filing");
+ if(k!="none"&&cur&&G.cash>0){const mv=committeeMove(cur,G.camp,G.cash);if(mv){G.cash=mv.cash;msg=mv.note}}
  render();return ""}
+// Moving to a race at another scale opens a new campaign committee. Real dollars never multiply. Federal committees may transfer funds between federal races (House,
+// Senate, President) and a state candidate may redesignate a state fund for another state office, so in those moves the same real dollars carry across (and are worth less in
+// a bigger race). State money cannot go into a federal race, nor federal money into a state race: the old committee closes, its money goes back to donors, and the new one opens
+// on pledges from the supporters who followed you. Those launch pledges keep the opening fund in the game's own units, so the difficulty of the climb does not change (documented simplification).
+function committeeMove(a,b,cash){if(!a||!b||a.k==b.k&&a.ch==b.ch)return null;const ka=contestOffice(a),kb=contestOffice(b);if(ka==kb)return null;
+ const fed=k=>k=="ush"||k=="uss"||k=="pres",same=fed(ka)==fed(kb);
+ if(same){const c=cash*mfac(ka,a.st)/mfac(kb,b.st),from=mny(cash,ka,a.st);return{cash:c,note:`Your ${kn(ka)} committee's ${from} moves into a new committee for the ${kn(kb)} race. ${fed(ka)?"Federal committees may transfer funds between federal races.":"A state candidate may redesignate a campaign fund for another state office."} The same money is a small start in a race this size.`}}
+ return{cash,note:`A new campaign committee opens for the ${kn(kb)} race with ${mny(cash,kb,b.st)} in launch pledges from supporters who followed you. ${fed(kb)?"State campaign money cannot be used in a federal race, so your old committee closes and its money goes back to its donors.":"Federal campaign money cannot be used in a state race, so your old committee closes and its money goes back to its donors."}`}}
 const rivals=C=>{const me=G.me,L=C.ph=="prim"?(me.aff=="I"?[]:C.hop[me.p].filter(x=>x!==me)):[C.nom.D,C.nom.R,C.ind].filter(x=>x&&x!==me&&(x.p!=me.p||x===C.nom[me.p]&&C.out));return L},mainOpp=C=>{const me=G.me;if(me.aff=="I"){const L=["D","R"].map(p=>C.ph=="prim"?cand(C,p):C.nom[p]).filter(x=>x&&x!==me);if(L.length<2)return L[0]||null;const v=pollOf(C).V||{};return(v.D||0)>=(v.R||0)?L[0]:L[1]}if(C.ph=="prim")return C.hop[me.p].filter(x=>x!==me).sort((a,b)=>pScore(C,b,me.p)-pScore(C,a,me.p))[0];return C.nom[me.p=="D"?"R":"D"]||C.nom[me.p=="D"?"R":"D"]};
 const inRace=C=>C&&!C.out&&!C.dead&&(C.ph=="prim"?C.hop[G.me.p].includes(G.me)||C.ind===G.me:(C.nom[G.me.p]===G.me||C.ind===G.me));
 function snapTerms(C){const x=shareOf(C,{poll:1});return{sh:x.sh,t:Object.fromEntries(x.P.map(p=>[p[0],p[1]]))}}
@@ -64,7 +73,7 @@ function hqStaffBio(r){
 }
 function hqQuote(r,C=G.camp){if(!Object.hasOwn(HQN,r))return null;const salary=Math.round(HQN[r][2]*Math.max(1,(FS[C&&C.ch?contestOffice(C):C?C.k:"seat"]||1)*.6)*1000)/1000;return{salary,hire:salary*2}}
 function hqPayroll(C=G.camp){if(!C||!inRace(C))return 0;return Object.keys(HQN).filter(r=>HQ()[r]).reduce((a,r)=>a+hqQuote(r,C).salary,0)}
-const hqMoney=k=>"$"+Math.round(k*1000).toLocaleString("en-US");
+const hqMoney=k=>mny(k);
 // Preserve the existing departure order. Quote once per role and use the same
 // computation in the finance panel and at settlement, including fractional pay.
 function hqPlan(C, cash=G.cash){
@@ -178,7 +187,7 @@ function campAct(it,oid){if(it.st!=="open")return;const C=G.camp,me=G.me,done=t=
  if(it.sub==="atk"&&oid==="town"&&G.cap<1){msg="A town hall needs one open schedule slot. Choose another response before the deadline.";return render()}
  const s=action?cs(C,me):null;
  if(it.sub=="ind"){if(oid=="yes"){
-  const u=UNT(contestOffice(C),C.st)*2;if(!(G.cash>=u)){msg=`The petition costs $${Math.round(u)}k in campaign funds. You cannot afford it yet.`;return render()}
+  const u=UNT(contestOffice(C),C.st)*2;if(!(G.cash>=u)){msg=`The petition costs ${mny(Math.round(u))} in campaign funds. You cannot afford it yet.`;return render()}
   const prev=C.ind&&C.ind!==me?C.ind:null;if(prev){chron(prev,`Stepped aside as an independent candidate for ${kn(contestOffice(C))} when ${me.nm} petitioned onto the ballot`);if(!prev.P){const x=pool()[prev.id];if(x&&x.out&&x.out.how=="candidate")x.out={q:G.n.q,how:"retired"}}C.log.unshift({q:G.n.q,t:`${prev.nm} (${C.indN||"independent"}) steps aside as the independent candidate`})}
   C.ind=me;C.indN="Independent";C.out=null;G.cash-=u;CHALL.flatMap(members).forEach(m=>{if(!m.P&&m.p==me.p)remember(m,"sw",-4*(.5+m.loy),"you ran against their party’s nominee",0)});C.log.unshift({q:G.n.q,t:"you petition onto the ballot as an independent"});news(`${me.nm} will run as an independent`,`After losing the primary, ${me.nm} qualified for the November ballot. Party officials are furious.`);done("You petitioned onto the ballot.")}else done("You conceded.")}
  else if(it.sub=="atk"&&C){
@@ -200,7 +209,7 @@ function campaignAdQuote(C,kind,t,scope,target){
  const cost=adAmt(C,t,scope);
  const reason=!Number.isFinite(cost)||cost<=0?"Invalid ad buy.":
   kind==="att"&&!target?"There is no opponent to contrast yet. No money spent.":
-  G.cash<cost?`That buy costs $${cost}k; you have $${Math.round(G.cash)}k. Fundraise first.`:"";
+  G.cash<cost?`That buy costs ${mny(cost)}; you have ${mny(Math.round(G.cash))}. Fundraise first.`:"";
  return {cost,reason};
 }
 // The effect of one ad buy on a campaign. adBuy applies it to the real race; adOutlook applies it to a copy.
@@ -212,8 +221,8 @@ function adBuy(kind,t,scope){const C=inC();if(!C)return;
  if(offer.reason){msg=offer.reason;return render()}
  const a=offer.cost;
  G.cash-=a;const e=adEffect(C,kind,a,scope,target),th=e.th;
- if(kind=="rec")msg=`Ad buy ($${a}k) built around ${th.t}${th.kind=="delivered"?", which voters can check":th.kind=="tried"?", though you have little to show for it yet":"; with no record behind it, it barely registers"}.`;
- else{const o=target,r=e.r;msg=r.back?`The contrast ad ($${a}k) backfired: voters saw no real weakness in ${o.nm}.`:`Contrast ad ($${a}k) on ${o.nm}'s weakness: ${r.w[1]||"their record"}.`}
+ if(kind=="rec")msg=`Ad buy (${mny(a)}) built around ${th.t}${th.kind=="delivered"?", which voters can check":th.kind=="tried"?", though you have little to show for it yet":"; with no record behind it, it barely registers"}.`;
+ else{const o=target,r=e.r;msg=r.back?`The contrast ad (${mny(a)}) backfired: voters saw no real weakness in ${o.nm}.`:`Contrast ad (${mny(a)}) on ${o.nm}'s weakness: ${r.w[1]||"their record"}.`}
  render()}
 // Election day is the last tick of the election year: ads lose half their exposure and organization 35% on every tick before it.
 const contestedPrimary=C=>C.ph==="prim"&&((C.hop||{})[G.me.p]||[]).includes(G.me)&&C.hop[G.me.p].length>1;
@@ -243,9 +252,9 @@ function fieldOffer(C,s,t){
  return {cost,gain,after,reason}
 }
 // The label gives the price and the forecast in poll points, the unit the player cares about; the ground-game score (out of 100) is in the tooltip.
-const fieldOfferLabel=(p,o)=>`$${p.cost}k`+(o&&!p.reason?" · "+outlookShort(o)+" pts":"");
+const fieldOfferLabel=(p,o)=>mny(p.cost)+(o&&!p.reason?" · "+outlookShort(o)+" pts":"");
 function fieldOfferButton(C,s,t){const p=fieldOffer(C,s,t);return `<button type="button" class="s" onclick="fieldBuy(${t})" ${p.reason?"disabled":""} title="${esc((p.reason||"Organization score +"+f1(p.gain)+", to "+f1(p.after)+" / 100")+(p.reason?"":outlookTip(fieldOutlook(C,t))))}">${fieldOfferLabel(p,fieldOutlook(C,t))}</button>`}
-function fieldBuy(t){const C=inC();if(!C)return;const s=cs(C,G.me),p=fieldOffer(C,s,t);if(p.reason){msg=p.reason;return render()}G.cash-=p.cost;buyField(C,G.me,p.cost,HQ().fld?.4:0);msg=`Paid organizers ($${p.cost}k): +${f1(p.gain)} ground, now ${f1(s.gnd)} / 100. Organization decays each quarter.`;render()}
+function fieldBuy(t){const C=inC();if(!C)return;const s=cs(C,G.me),p=fieldOffer(C,s,t);if(p.reason){msg=p.reason;return render()}G.cash-=p.cost;buyField(C,G.me,p.cost,HQ().fld?.4:0);msg=`Paid organizers (${mny(p.cost)}): +${f1(p.gain)} ground, now ${f1(s.gnd)} / 100. Organization decays each quarter.`;render()}
 // A field shift trades exposure for reliable organizing. No extra save fields.
 function trailForecast(s,b){
  const org=G.me.oo?.org||0;

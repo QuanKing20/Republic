@@ -339,7 +339,7 @@ STY.con={gap:3,title:s=>{const a=s.cast.a,d=a&&AGD.find(x=>x[0]==a.id);return`${
   else if(!d.res&&s.stg==1&&age>=3)sxEnd(s,`${c.nm}’s case dragged on without a decision.`)},
  ask(s){const d=s.d,a=agOf(d.l,d.aid),c=who(s.cast.c.id);if(!a||!c||s.stg>0||d.res||G.off<0)return null;const h=headOf(a),opts=[];
   opts.push({id:"call",l:`Call ${h?h.nm:"the agency"} about the case (1 slot)`});
-  opts.push({id:"staff",l:"Put your own staff on the file ($10k)",lock:sxLock((G.bud||0)>=10,"your office budget is too low")});
+  opts.push({id:"staff",l:"Put your own staff on the file ("+omny(10)+")",lock:sxLock((G.bud||0)>=10,"your office budget is too low")});
   opts.push({id:"hear",l:"Use an oversight hearing to ask about caseloads (1 slot)",lock:sxLock(PLLEG()&&sxLv()==d.l,"only a member of that government’s legislature can")});
   opts.push({id:"order",l:"Direct the agency to expedite it",lock:sxLock(PLGOV()&&d.l=="S"||G.off==2&&d.l=="F","only the chief executive directs this agency")});
   opts.push({id:"press",l:"Tell a reporter about the case"});opts.push({id:"ign",l:"Refer them to the agency help line"});
@@ -428,7 +428,7 @@ STY.out={gap:2,once:0,title:s=>"Out of office: what now?",
   if(oid=="meet"){if(!sxSlot())return false;const dk=DK.find(k=>k.k==(me.dst&&me.dst.ar))||DK[1],nm=o.nm2=(o.nm2||0)+1,pls=(G.plat||[]).length?G.plat:[dk.pri[0]],pk=pls[(nm-1)%pls.length],g=G.grp[OOG[pk]];if(g)g.rel=cl(g.rel+2.5,-100,100);ooC("nid",1.4);ooC("fav",.8);ooOrg(.8);
    const V=[`You hosted a house meeting on ${CATS[pk]}. About thirty neighbors came, argued about it, and left with your name and phone number.`,`A neighbor lent you her living room for a talk on ${CATS[pk]}. Fewer people came than you hoped, but the ones who did stayed an hour and two offered to host the next one.`,`The meeting on ${CATS[pk]} ran long. A man in the back challenged your numbers; you said you would find out and write to him, and you will.`,`You held a meeting in a church basement. Forty chairs, thirty-one people, and a long line of questions about ${CATS[pk]} afterward.`,`You tried a smaller format: eight people around a kitchen table, one subject, ${CATS[pk]}. It was the most honest conversation of the month.`];return V[(nm-1)%V.length]+(g?` The ${GNAME(OOG[pk])} noticed.`:"")}
   if(oid=="fund"){if(!sxSlot())return false;const p=cl(.45+.02*o.org+.04*st.al+.002*fame(),.2,.9);
-   if(rnd()<p){const amt=Math.round(1+o.org*.18+st.al*.5+(me.nid||fame())*.05+rnd()*2);G.cash+=amt;return `Friends, neighbors and a few small donors gave $${amt}k at a kitchen-table fundraiser.`}
+   if(rnd()<p){const amt=Math.round(1+o.org*.18+st.al*.5+(me.nid||fame())*.05+rnd()*2);G.cash+=amt;return `Friends, neighbors and a few small donors gave ${mny(amt)} at a kitchen-table fundraiser.`}
    G.cash+=1;return "The evening raised only $1k. People like you, but most have never given to a campaign."}
 return""},auto:()=>"The quarter passed quietly."};
 

@@ -215,7 +215,7 @@ function stress(){const live=G,r0=R,dr0=DR;let lo=99,hi=0,rc=0,pp,n,h;
   for(let i=0;i<120;i++){const o=G.n.rec;tick(1);lo=Math.min(lo,G.n.u);hi=Math.max(hi,G.n.u);if(!o&&G.n.rec)rc++;if(G.n.pp!=pp[pp.length-1])pp.push(G.n.pp)}
   n=G.n;h=G.S[G.home];STX=`30 years from this save (your game is untouched): national unemployment ${f1(lo)} to ${f1(hi)}%, ${rc} recessions, inflation ends at ${f1(n.inf)}%, ${G.home} population ${f2(h.pop)}M, presidents ${pp.join(" then ")}.`}
  finally{G=live;R=r0;DR=dr0;IX=null}render()}
-function fund(){if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;const a=fundRaise();msg=`Raised $${a}k from donors and allies.`;render()}
+function fund(){if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;const a=fundRaise();msg=`Raised ${mny(a)} from donors and allies.`;render()}
 function swp(){const me=G.me;me.p=me.p=="D"?"R":"D";CHALL.flatMap(members).forEach(m=>{if(!m.P&&m.p!=me.p)remember(m,'sw',-6*(.5+m.loy),'you switched parties',0)});news(`${me.nm} switches to the ${me.p=="D"?"Democratic":"Republican"} Party`,"Former colleagues call it opportunism and trust drops, most among loyal partisans. The new caucus is wary but welcomes the vote.");render()}
 function res(){if(G.off==1)gzMark(G.me);G.off=-1;G.bud=0;G.stf=0;syncSeat();news(G.me.nm+" resigns","You leave office. You can run for a seat again at the next election.");render()}
 function an(){const h=G.S[G.home],ch=draftCh(),fed=FEDQ(ch),txt=curDraft(),r=parse(txt,h,fed);
