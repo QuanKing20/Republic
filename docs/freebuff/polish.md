@@ -201,3 +201,41 @@ The game uses legislative election for VA and SC (`lg`), but `ctInit()` built th
 ### What I did not check (this pass)
 
 - I did not run the complete project test suite, and I did not view the Court screen in a browser.
+
+### What I did not check (pass 5)
+
+- I did not run the complete project test suite, and I did not view the Court screen in a browser.
+
+## Pass 6 (2026-12-25)
+
+### What I checked
+
+- Re-read `desktop-preview/src/courts.js`, the Courts tab in `desktop-preview/src/govui.js`, and the court nomination helpers in `desktop-preview/src/exec.js`. Listed the `CTSEL` table, case stages, retirement hazards, precedent weights, arguments and nominations.
+- Played 10 scripted careers in OH, TX, CA, AL, MA, NJ, VA, SC, GA and MI (both parties, all five selection methods), 80 quarters each: 0 runtime errors.
+- The probe rendered both benches every quarter. It saw 12,916 bench cards print the philosophy label twice (“Age 64 · liberal” then “liberal · textualist”) across 800 snapshots, in every state and on both benches. It also saw 167 stale `blk` case ids out of 1,321 on permanently void provisions in the last snapshot (MI).
+
+### What I found
+
+Worst problem in this pass: **the bench card printed each justice’s philosophy label twice.**
+
+`benchH()` in `govui.js` printed `Age ${age} · ${ph(m.ph)}` on the meta line and then `${ph(m.ph)} · ${METH[m.me]}` on the next line. Every card on the Courts tab repeated the same label, and the probe counted 12,916 such cards. The stale `blk` ids are deeper in the lawbook and less visible, so they stay on the list.
+
+### The fix
+
+- `desktop-preview/src/govui.js`: the second line now starts with the method (`${METH[m.me]}`). The philosophy label stays on the meta line with the age because one layout hides the second line. No rule or number changed; the seeded simulation is untouched.
+- Added `tests/court-bench-card-label.test.js` (6 tests: OH, TX, NJ, VA, CA state benches and the federal bench). Each test checks that every card names the philosophy label once and still shows the age and method. All 6 failed before the fix and pass after.
+- Re-pinned `src/govui.js` in `desktop-preview/tools/runtime-profile/inventory.json` and `INVENTORY_SHA` in `launch.cjs`. `tests/launcher-inventory-pin.test.js` passes (2 tests).
+
+### Still wrong (seen, not fixed)
+
+- Other states’ mandatory retirement ages still use the generic age-72 hazard. Only MA, NH and RI have verified rules.
+- `cfWhy()` says “Senators objected” and the vacancy item says “Senate’s middle” for state chambers, including the Nebraska Legislature.
+- Old `blk` entries on permanently void provisions keep pointing at case ids trimmed from `G.ct.cs` (167 of 1,321 in the last pass 6 snapshot).
+- An interim appointee in an election state who later wins an election still shows “appointed … by Governor”.
+
+### Tests run
+
+- New test: `node --test tests/court-bench-card-label.test.js` — fails before the fix (6/6), passes after (6/6).
+- Focused court suite (116 tests): 113 pass, 0 fail, 3 skipped.
+- `node --test tests/launcher-inventory-pin.test.js` — passes (2/2).
+- Did not run the complete project test suite, and did not view the Court screen in a browser.
