@@ -16,3 +16,12 @@ test("a law you did not co-sponsor leaves no such record", () => {
   const r = law(game(), false);
   assert.equal(r.st, "law"); assert.equal(r.cl.length, 0); assert.equal(r.ms, 0);
 });
+
+test("signing on to another member's bill uses one schedule slot; the chamber list button reflects it", () => {
+  const g = game();
+  for (let i = 0; i < 3; i++) g.run("G.en=null;G.cap=4;tick()");
+  const r = J(g, `(()=>{const b=G.bills.find(b=>b.sp.id&&b.sp.id!=0&&b.sp.p!=G.me.p&&["committee","calendar"].includes(b.st)&&b.ch==pch());const before=coSignBtn(b),cap0=G.cap;cosJoin(b.id);const after=coSignBtn(b);G.cap=0;const full=coSignBtn(Object.assign({},b,{cos:[]}));return{cap:cap0-G.cap+0,before,after,full,cos:(b.cos||[]).includes(0)}})()`);
+  assert.match(r.before, /Co-sponsor \(1 slot\)/); assert.doesNotMatch(r.before, /disabled/);
+  assert.equal(r.cos, true); assert.match(r.after, /You are a co-sponsor/);
+  assert.match(r.full, /disabled/, "no slot, no button");
+});
