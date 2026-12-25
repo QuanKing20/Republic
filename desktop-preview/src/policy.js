@@ -178,7 +178,7 @@ PROV.exempt={sup:"partial",note:"group shares of the tax base are approximated b
  msg:(p,s,A)=>`Exempts about ${Math.round(exShare(s,p)*100)}% of the ${TX[p.k]}-tax base, costing roughly ${usd(exBase(s,p)*exShare(s,p))} per person a year.`};
 const FBK={inc:"inc",sal:"exc",corp:"corp",prop:"prop"},exBase=(s,p,fed)=>{const F=fed||s.$fed,rate=fed&&!s.$fed?s.ftx[FBK[p.k]]:s.tx[p.k];return y(s)*(F?FB[FBK[p.k]]:RF[p.k])*rate/100*(p.k=="corp"?s.inv:1)},exShare=(s,p)=>p.cat?CATSH[p.cat]:(p.cap?(p.k=="inc"?incB(s,p.cap):shB(s,p.cap)):1)*(p.g?Math.min(1,gsh(p.g)*(p.k=="prop"&&p.g.includes("seniors")?1.4:1)):1);
 PROV.program={sup:"full",stat:(s,p)=>p.per!=null?p.per*elig(s,p)*MAXT:p.budget/pp(s),lean:()=>.5,
- desc:p=>`${AREAN[p.area]} program: ${p.per!=null?usd(p.per)+" per recipient":usd(p.budget/1e6)+"M a year"} for ${elDesc(p)}`,
+ desc:p=>`${AREAN[p.area]} program: ${p.per!=null?usd(p.per)+" per recipient":mUsd(p.budget/1e6)+" a year"} for ${elDesc(p)}`,
  val:p=>p.per!=null&&(p.per<1||p.per>50000)?"benefit must be $1–$50,000 per recipient a year":p.budget!=null&&p.budget<1e5?"program budget is too small to matter":null,
  tk(s,it,X,rat,P){const p=it.p,qa=it.rt.qa++,ra=1-rPower(.6,qa+1),el=elig(s,p);let cost,en=0;
   if(p.per!=null){en=el*P*MAXT*ra;cost=en*p.per/P}else cost=p.budget/P*ra;cost*=rat;const ad=cost*(.08+(qa<2?.04:0));
@@ -186,7 +186,7 @@ PROV.program={sup:"full",stat:(s,p)=>p.per!=null?p.per*elig(s,p)*MAXT:p.budget/p
   rec(it,"spent",cost*P/4);rec(it,"admin",ad2*P/4);rec(it,"improper",cost*lk*P/4);it.out.eligible=Math.round(el*P);it.out.enrolled=Math.round(en||el*P*ra*MAXT)},
  msg:(p,s)=>`${Math.round(elig(s,p)*100)}% of residents qualify; enrollment ramps toward ${Math.round(MAXT*100)}% take-up and administration costs about 8–12% of benefits.${p.area=="wel"?" Poverty relief counts only the share of recipients who are poor.":""}`};
 PROV.grant={sup:"partial",note:"capital benefit of grants is approximated by a slowly decaying asset stock",stat:(s,p)=>p.total/((p.len||4)/4)/pp(s),lean:()=>.2,
- desc:p=>`grant of ${usd(p.total/1e6)}M over ${(p.len||4)/4} yrs for ${AREAN[p.area]}`,
+ desc:p=>`grant of ${mUsd(p.total/1e6)} over ${(p.len||4)/4} yrs for ${AREAN[p.area]}`,
  val:p=>{p.len=p.len||4;return p.total<1e6?"grant is too small to matter":p.len>80?"grants may run at most 20 years":null},
  tk(s,it,X,rat,P){const p=it.p,c=p.total/(p.len/4)/P*rat;s.ast=s.ast||{};s.ast[p.area]=(s.ast[p.area]||0)+c*.25*(p.aud?1:.94);X.cost+=c;X.adm+=c*(p.aud?.05:.02);X.pe[p.area]=(X.pe[p.area]||0)+c*(p.aud?.99:.94);rec(it,"spent",c*P/4)},
  msg:(p,s)=>`One-off capital for ${AREAN[p.area]}: spending lasts ${p.len/4} years, and a decaying asset keeps helping afterwards.`};

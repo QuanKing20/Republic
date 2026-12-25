@@ -8,7 +8,7 @@ const world = () => { const g = load(); g.run('newGame({st:"OH",pt:"D",sd:21,nm:
 const J = (g, c) => JSON.parse(g.run(`JSON.stringify(${c})`));
 const FIND = `(()=>{const all=[];for(const b of [...G.bills,...(G.done||[])])for(const p of (b.p||[]))all.push(p);
   const src=G.bills.find(x=>x.p&&x.p.length);const mk=P=>({...src,id:99001,p:P,fin:P,ver:{},sp:{id:1,p:"D"},lvl:"S"});
-  const fs=all.filter(p=>FISC.includes(p.t)&&bi([p])<0),os=all.filter(p=>!FISC.includes(p.t)&&bi([p])>0);
+  const fs=all.filter(p=>APPR.includes(p.t)&&bi([p])<0),os=all.filter(p=>!APPR.includes(p.t)&&bi([p])>0);
   for(const f of fs)for(const f2 of fs)for(const o of os)for(let k=-10;k<=10;k++){const x={ideo:k/10,p:"R",nm:"Gov"},V=P=>vetoes(x,mk(P),bv(mk(P),P));
    if(f!==f2&&V([f])&&V([f2])&&!V([o])&&V([f,f2,o]))return {f,f2,o,x}}
   return null})()`;
@@ -72,7 +72,7 @@ test("a player governor cannot strike the non-spending item, and a state without
   const r = J(g, DESK("[2]"));
   assert.equal(r.ilv, 0, "index 2 is not a spending item");
   const none = J(world(), `(()=>{const b={lvl:"S",fin:[{t:"tax"},{t:"sp"}]};G.home="NC";const a=ilvItems(b);G.home="OH";const c=ilvItems(b);return {a,c}})()`);
-  assert.deepEqual(none, { a: [], c: [0, 1] });
+  assert.deepEqual(none, { a: [], c: [1] }, "a tax provision is never offered, even where the veto exists");
 });
 test("a governor who would sign anyway still strikes one item they cannot accept (computer governors use the veto now and then)", () => {
   const g = world();
@@ -88,4 +88,13 @@ test("large spending items read in billions and the log names what was struck", 
   const t = g.run(`Dleg({t:"sp",k:"edu",d:200},G.S.OH)`), u = g.run(`Dleg({t:"sp",k:"edu",d:2},G.S.OH)`);
   assert.match(t, /about \$\d+\.\d billion a year/);
   assert.match(u, /about \$\d{2,3}M a year/);
+});
+
+test("only appropriations can be struck: a tax, credit or exemption provision is never an item-veto target", () => {
+  const g = world();
+  const r = J(g, `(()=>{const src=G.bills.find(z=>z.p&&z.p.length);const sp=src.p.find(p=>p.t=="sp")||{t:"sp",k:"edu",d:20};const tax={t:"tax",k:"inc",d:1},cr={t:"credit",k:"inc",d:1},ex={t:"exempt",k:"sal",d:1};
+    const x={ideo:-1,p:"R",nm:"Gov"};G.home="OH";const b={...src,id:99002,p:[sp,tax,cr,ex],fin:[sp,tax,cr,ex],ver:{},sp:{id:1,p:"D"},lvl:"S"};
+    const it=itemVeto(b,x,b.fin);return {items:ilvItems(b),struck:it?it.struck.map(p=>p.t):[],appr:APPR}})()`);
+  assert.deepEqual(r.items, [0], "only the spending item is offered to the player");
+  assert.ok(r.struck.every(t => r.appr.includes(t)), "computer governors strike only appropriations: " + r.struck);
 });
