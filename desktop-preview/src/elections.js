@@ -391,29 +391,37 @@ function cpRoadH() {
     try { o = officeFor(k); lg = legal(k); ups = ys.map(y => calNext(k, null, y) === y); } catch (e) { continue; }
     if (!o || !ups.some(Boolean)) continue;
     const st = k === held ? "held" : lg.ok ? "open" : barPerm(lg.bar) ? "barred" : "wait";
-    const lim = st == "held" && barPerm(lg.bar);
-    rows.push({ k, t: o.t, ups, st, lim, why: st == "held" ? (lim ? "You hold this office; the law bars another term" : "You hold this office") : st == "open" ? "Open to you" : st == "barred" ? "Barred by law" : "Cannot run yet" });
+    const own = k == "seat" && G.off == 0 && pch() == "SH" ? "SH" : k == "ss" && G.off == 3 ? "SS" : "", tl = st == "held" && own ? tlimOf(G.home, own) : 0;
+    // years in office at each election (the same rule eligP uses): past the limit, the seat can no longer be run for
+    const capped = ys.map(y => !!tl && (((G.me.hy || {})[G.off] || 0) + Math.max(0, y + .85 - (2027 + G.n.q / 4))) >= tl - .01);
+    const lim = st == "held" && (barPerm(lg.bar) || capped[0]);
+    rows.push({ k, t: o.t, ups, st, lim, capped, tl, why: st == "held" ? (lim ? "You hold this office; the law bars another term" : tl && capped.some(Boolean) ? `You hold this office; ${sn(G.home)} limits members to ${tl} years` : "You hold this office") : st == "open" ? "Open to you" : st == "barred" ? "Barred by law" : "Cannot run yet" });
   }
   if (!rows.length) return "";
-  const first = rows.filter(r => (r.st == "held" && !r.lim) || r.st == "open").map(r => ({ r, y: ys[r.ups.indexOf(true)] })).sort((a, b) => a.y - b.y)[0];
+  const first = rows.filter(r => r.st == "open" || (r.st == "held" && !r.lim)).map(r => ({ r, y: ys[r.ups.findIndex((u, i) => u && !(r.capped && r.capped[i]))] })).filter(x => x.y).sort((a, b) => a.y - b.y)[0];
   const head = first ? `Your next chance: ${first.r.t}, ${first.y}` : "No race is open to you in the next ten years";
   const th = ys.map((y, i) => `<th scope="col" class="${i == 0 ? "now" : ""}">${y}</th>`).join("");
-  const body = rows.map(r => `<tr class="cpr-${r.st}"><th scope="row">${esc(r.t)}<small>${r.why}</small></th>${r.ups.map((u, i) => `<td class="${i == 0 ? "now" : ""}">${u ? `<i class="cp-dot cp-${r.st}" title="${esc(r.t)}, ${ys[i]}: ${r.why}"></i><span class="cp-sr">${r.why}</span>` : ""}</td>`).join("")}</tr>`).join("");
+  const body = rows.map(r => `<tr class="cpr-${r.st}"><th scope="row">${esc(r.t)}<small>${r.why}</small></th>${r.ups.map((u, i) => `<td class="${i == 0 ? "now" : ""}">${u ? `<i class="cp-dot cp-${r.capped && r.capped[i] ? "barred" : r.st}" title="${esc(r.t)}, ${ys[i]}: ${r.capped && r.capped[i] ? "term limit reached" : r.why}"></i><span class="cp-sr">${r.why}</span>` : ""}</td>`).join("")}</tr>`).join("");
   return `<section class="cp cp-road" aria-labelledby="cp-road-t"><header><span class="cp-kick">The road ahead</span><h2 id="cp-road-t">${esc(head)}</h2></header><div class="cp-scroll"><table><caption class="cp-sr">Election years for each office over the next ten years. A dot is a general election.</caption><thead><tr><td></td>${th}</tr></thead><tbody>${body}</tbody></table></div><footer class="cp-leg"><span><i class="cp-dot cp-held"></i>You hold it</span><span><i class="cp-dot cp-open"></i>Open to you</span><span><i class="cp-dot cp-wait"></i>Cannot run yet</span><span><i class="cp-dot cp-barred"></i>Barred by law</span><small>Eligibility is shown as of today.</small></footer></section>`;
 }
 function cpCareerH() {
-  const ms = (G.ms || []).slice(-5), held = cpHeld(), me = G.me;
-  const nodes = ms.map(m => `<li class="cp-past"><i class="cp-dot cp-held"></i><time>${esc(m.q)}</time><span>${esc(m.t)}</span></li>`);
-  nodes.push(`<li class="cp-now"><span class="cp-face">${portrait(me, 56)}</span><time>Now · ${esc(dt())}</time><span><b>${esc(typeof OFFN === "function" ? OFFN() : "Your office")}</b></span></li>`);
+  const ms = G.ms || [], held = cpHeld(), me = G.me, yr = x => (String(x.q).match(/\d{4}/) || [""])[0];
+  // terms are grouped by office: "Governor since 2030, re-elected twice"; nominations are folded into the wins they led to
+  const groups = [];
+  for (const m of ms) { const w = /^Won the (.+) race$/.exec(m.t); if (!w) continue; const g = groups.find(x => x.o == w[1]); if (g) { g.n++; g.last = yr(m); } else groups.push({ o: w[1], y: yr(m), n: 1, last: yr(m) }); }
+  const other = ms.filter(m => !/^Won the .+ (race|nomination)/.test(m.t) && !/nomination for/.test(m.t)).slice(-2);
+  const nodes = groups.map((g, i) => `<li class="cp-past"><i class="cp-dot cp-held"></i><time>${i == 0 ? "Began " : ""}${g.y}</time><span><b>${esc(g.o.replace(/^legislative seat$/, "Legislature"))}</b>${g.n > 1 ? `, re-elected ${g.n - 1 == 1 ? "once" : g.n - 1 == 2 ? "twice" : (g.n - 1) + " times"}` : ""}</span></li>`);
+  for (const m of other) nodes.push(`<li class="cp-past"><i class="cp-dot cp-held"></i><time>${esc(m.q)}</time><span>${esc(m.t)}</span></li>`);
+  nodes.push(`<li class="cp-now"><span class="cp-face">${portrait(me, 44)}</span><time>Now</time><span><b>${esc(typeof OFFN === "function" ? OFFN() : "Your office")}</b></span></li>`);
   let nx = "";
-  if (held) { const y = calNext(held, null, NEXTY()); if (y) nx = `<li class="cp-next"><i class="cp-dot cp-open"></i><time>Election Day ${y}</time><span>${esc(officeFor(held).t)} is on the ballot</span></li>`; }
+  if (held) { const y = calNext(held, null, NEXTY()); if (y) nx = `<li class="cp-next"><i class="cp-dot cp-open"></i><time>Election Day ${y}</time><span>${esc(officeFor(held).t)}</span></li>`; }
   else { const y = ["seat", "gov", "ush", "uss", "pres"].map(k => { try { return calNext(k, null, NEXTY()); } catch (e) { return null; } }).filter(Boolean).sort()[0]; if (y) nx = `<li class="cp-next"><i class="cp-dot cp-open"></i><time>${y}</time><span>The next general election</span></li>`; }
-  return `<section class="cp cp-career" aria-labelledby="cp-career-t"><header><span class="cp-kick">Your career</span><h2 id="cp-career-t">${ms.length ? "How you got here, and what is next" : "Your career starts here"}</h2></header><ol class="cp-tl">${nodes.join("")}${nx}</ol></section>`;
+  return `<section class="cp cp-career" aria-label="Your career"><ol class="cp-tl">${nodes.join("")}${nx}</ol></section>`;
 }
 function cpInsert(tab, html) {
   let add = "";
   try { add = tab == "Elections" ? cpRoadH() : tab == "Office" ? cpCareerH() : ""; } catch (e) { add = ""; }
   if (!add) return html;
-  const m = html.match(/<div class="(?:office-front|el-[abc]-grid)"|<section class="(?:el-|office)/);
+  const m = tab == "Office" ? html.match(/<div class="office-front"/) : html.match(/<div class="(?:el-[abc]-grid)"|<section class="el-/);
   return m ? html.slice(0, m.index) + add + html.slice(m.index) : add + html;
 }

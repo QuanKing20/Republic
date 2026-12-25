@@ -183,3 +183,15 @@ test("the road-ahead and career centerpieces draw real state without changing it
   assert.match(car, /cp-now/);
   assert.match(run(`cpInsert("Office","<p>x</p><div class=\\"office-front\\"></div>")`), /cp-career[\s\S]*office-front/);
 });
+
+test("the editors' note on an election gives a view tied to the paper, and the road ahead honours term limits", () => {
+  const run = career("OH", 5, 24);
+  const lead = JSON.parse(run(`JSON.stringify(G.news.filter(x=>G.rwl[x.h]&&G.rwl[x.h].who)[0]||null)`));
+  assert.ok(lead, "an election story exists");
+  const her = run(`opinion("her",${JSON.stringify(lead)})`), dis = run(`opinion("dis",${JSON.stringify(lead)})`);
+  assert.doesNotMatch(her, /On today’s lead|“/);
+  assert.notEqual(her, dis, "a progressive and a conservative paper do not write the same note");
+  const road = run(`(G.off=0,cpRoadH())`);
+  assert.match(road, /limits members to \d+ years/);
+  assert.match(road, /class="cp-dot cp-barred"/);
+});

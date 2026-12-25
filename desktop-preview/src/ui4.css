@@ -1144,3 +1144,10 @@ html body .cp td.now,html body .cp th.now{background:rgba(217,184,102,.08)!impor
 html body .cp tr{background:transparent!important}
 html body .cp .cp-dot{width:16px;height:16px}
 html body .cp .cp-leg .cp-dot{width:11px;height:11px}
+html body .cp.cp-career{padding:10px 18px 12px;margin:0 0 14px}
+html body .cp.cp-career .cp-tl{padding-top:0}
+html body .cp.cp-career .cp-tl li{padding-top:20px;gap:1px}
+html body .cp.cp-career .cp-tl li.cp-now{padding-top:0;justify-content:flex-start}
+html body .cp.cp-career .cp-face{width:44px;height:44px}
+html body .cp.cp-career .cp-tl li.cp-now:before{top:20px}
+html body .cp.cp-career .cp-tl li.cp-now time,html body .cp.cp-career .cp-tl li.cp-now span:last-child{padding-left:0}
