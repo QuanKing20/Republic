@@ -117,7 +117,7 @@ const xgOpts = it => `<div class="xg-act">${it.opts.map((o, i) => `<button class
 function xgBudgetGo(id) { XGV.open.bud = true; inboxAct(id, "go"); setTimeout(() => { const e = document.querySelector(".xg-levers .xg-acc[open]") || document.querySelector(".xg-levers"); if (e && e.scrollIntoView) e.scrollIntoView({ block: "start" }); }, 60); }
 function xgBillRow(X, b) {
   const ch = G.act["x" + b.id], sp = b.sp && b.sp.id ? who(b.sp.id) : null;
-  return `<li class="xg-q hot"><div class="xg-q-h">${sp ? xgPf(sp, 40) : ""}<div><small class="xg-tag">Bill awaiting your signature${sp ? " · carried by " + xgE(sp.nm) : ""}</small><b>${xgE(b.t)}</b></div><span class="xg-due hot">This quarter</span></div>
+  return `<li class="xg-q xg-bill hot"><div class="xg-q-h">${sp ? xgPf(sp, 40) : ""}<div><small class="xg-tag">Bill awaiting your signature${sp ? " · carried by " + xgE(sp.nm) : ""}</small><b>${xgE(b.t)}</b></div><span class="xg-due hot">This quarter</span></div>
     <div class="xg-act"><button class="${ch === 0 ? "s" : ""}" aria-pressed="${ch === 1}" onclick="setAct('x${b.id}',1)">Sign${ch === 1 ? " (chosen)" : ""}</button><button class="s" aria-pressed="${ch === 0}" onclick="setAct('x${b.id}',0)">Veto${ch === 0 ? " (chosen)" : ""}</button>${ch === undefined ? '<small class="m">Unchosen, the bill is decided on your record when the quarter ends.</small>' : ""}</div>${xgSafe("The bill’s desk notes", () => deskH(b))}</li>`;
 }
 function xgItem(X, r, compact) {

@@ -25,15 +25,15 @@ const SCENE_PAINT = {
     "file": "house-office.webp",
     "width": 830,
     "height": 464,
-    "bytes": 35852,
-    "sha256": "bb39b8a5068199db02e78cc741aeca0a96fd41a7eaa39e2178d8c7e629555c79"
+    "bytes": 37056,
+    "sha256": "95abc4eca0e1217e61d1962b1bdd5550557fc4d258931eaa3a8dbca5feed3ce1"
   },
   "senate-office": {
     "file": "senate-office.webp",
     "width": 830,
     "height": 464,
-    "bytes": 34592,
-    "sha256": "742e09c896caddc599458f46f403c226a709a389e63268672c8c6926f080fdc1"
+    "bytes": 35744,
+    "sha256": "f2206c35795273338891b331ae6e39a1de1de180ac1b1cf000cc38f33be6192e"
   },
   "president-office": {
     "file": "president-office.webp",

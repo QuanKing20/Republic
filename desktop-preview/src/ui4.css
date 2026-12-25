@@ -866,3 +866,17 @@ html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc>summary>s
 html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc>summary>small,html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc-s>small{grid-column:2;grid-row:2;margin:2px 0 0!important;text-align:left!important}
 html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc-off .xg-acc-s>span:before{content:none}
 html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc-off .xg-acc-s{margin-left:-8px}
+
+/* Round 8: bill-signing card puts the decision beside the bill, not under an empty gap */
+html body .shell .view[data-screen="Executive"] .xg .xg-q.xg-bill{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center}
+html body .shell .view[data-screen="Executive"] .xg .xg-q.xg-bill>.xg-q-h{grid-column:1;margin:0}
+html body .shell .view[data-screen="Executive"] .xg .xg-q.xg-bill>.xg-act{grid-column:2;grid-row:1;display:grid;grid-template-columns:auto auto;justify-content:end;gap:8px;margin:0}
+html body .shell .view[data-screen="Executive"] .xg .xg-q.xg-bill>.xg-act small{grid-column:1/-1;max-width:260px;text-align:right}
+html body .shell .view[data-screen="Executive"] .xg .xg-q.xg-bill>:not(.xg-q-h):not(.xg-act){grid-column:1/-1}
+/* Laws and other compact banners: the text plate fills the whole banner, so no painting band shows beneath it */
+html body .shell main.view>header.scene{display:flex;flex-direction:column}
+html body .shell main.view>header.scene>.cap{flex:1 1 auto}
+/* Law provision numbers sit inside the card, clear of its edge */
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .doc .n.law-record-provision:before{left:16px!important}
+.gv-mix{margin:2px 0 12px;padding:12px 14px;background:#0f1a24;border:1px solid #223240;border-radius:8px}
+.gv-mix .gv-donut{width:100%}
