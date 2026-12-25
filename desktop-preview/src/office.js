@@ -739,7 +739,7 @@ function npcLawReview(){
    why=dir?`the first sign is ${dir>0?"favorable":"unfavorable"}, but ${broad}`:kk=="mixed"?"the measures went in both directions":kk=="flat"?"no measure moved beyond the normal swing of the other states":broad;
    if(sp&&!sp.P)remember(sp,"note",0,`the record could not show what their ${r.t} did`,r.id||0);
    if(typeof alog=="function")alog("state",`${sn(G.home)}: six quarters on, the record cannot yet say what the ${r.t} did: ${why}. Its sponsor is ${nm}.`,{w:1,st:G.home,ids:sp&&!sp.P?[sp.id]:[]});
-   news(`${r.t} six quarters on`,kk=="flat"?`No measure moved beyond the normal swing of the other states. Its sponsor was ${nm}.`:`Conditions were measured against the other states: ${why}. Nothing here shows the law failed; it shows that the record cannot yet say. Its sponsor is ${nm}.`);
+   news(`${sn(G.home)}’s ${r.t} six quarters on: ${kk=="flat"?"no clear effect":dir?(dir>0?"early signs are good":"early signs are poor"):"the record is mixed"}`,kk=="flat"?`No measure moved beyond the normal swing of the other states. Its sponsor was ${nm}.`:`Conditions were measured against the other states: ${why}. Nothing here shows the law failed; it shows that the record cannot yet say. Its sponsor is ${nm}.`);
    digest(`The ${r.t}: six quarters on, ${why}. No verdict.`);continue}
   // a clear verdict, or one signal with nothing contradicting it: the second moves the sponsor at less than half
   // weight and is described as an early sign, never as a result
@@ -753,7 +753,7 @@ function npcLawReview(){
   if(my){const w=+(my*v*1.2*cf).toFixed(1);if(w){pub("review",w,`Voters weigh how you ${my>0?"voted for":"voted against"} the ${r.t}: it ${v>0?"worked":"backfired"}`);digest(`Your ${my>0?"Yea":"Nay"} on the ${r.t}: it ${v>0?"worked":"backfired"} six quarters later (${fig}).`)}if(my>0&&r.gs)grpJudge(r,{du:e.du,dp:e.dp,dh:e.dh})}
   // an issue a law visibly failed on stays on the public's mind
   if(clear&&v<0)for(const k of r.iss||[])if(CATS[k])G.sal[k]=cl((G.sal[k]||0)+.7,0,3);
-  news(`${r.t} six quarters on`,`Its sponsor was ${sp?sp.nm+" ("+sp.p+")":"a member who has since left"}. ${fig.charAt(0).toUpperCase()+fig.slice(1)}.`);
+  news(`${sn(G.home)}’s ${r.t} six quarters on: ${clear?(v>0?"it is working":"it is backfiring"):(v>0?"early signs are good":"early signs are poor")}`,`Its sponsor was ${sp?sp.nm+" ("+sp.p+")":"a member who has since left"}. ${fig.charAt(0).toUpperCase()+fig.slice(1)}.`);
  }}
 // Twelve quarters on, the same record is read again. Only an early result can be confirmed or fade, so a review that
 // ended without a verdict is not reopened. A result that holds moves the sponsor again at half weight; one that reverses
