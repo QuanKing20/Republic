@@ -1008,3 +1008,10 @@ html body .mm[data-mood="lose"] .mmc .kick{color:#bfb1b8}
 /* Executive: the governor's/president's hero below already carries the painting, so the title strip above it is a plain bar (no second picture). */
 html body .shell main.view[data-screen="Executive"]:has(.xg.cir-exec) > header.scene{background:linear-gradient(90deg,#101a24,#16222d)!important;min-height:0!important}
 html body .shell main.view[data-screen="Executive"]:has(.xg.cir-exec) > header.scene :is(.scene-paint,img,svg.scene-art){display:none!important}
+
+/* People banner: real chamber leaders as a row of portraits over the painting. */
+html body header.scene[data-k="people"]{position:relative}
+html body header.scene[data-k="people"] .people-strip{position:absolute;right:22px;bottom:14px;display:flex;gap:10px;z-index:3}
+html body header.scene[data-k="people"] .people-strip .ps{display:block;width:58px;height:58px;border-radius:50%;overflow:hidden;border:2px solid #d9b765;box-shadow:0 4px 14px #000a;background:#0d141b}
+html body header.scene[data-k="people"] .people-strip .ps :is(svg,img,.pt){width:100%!important;height:100%!important;display:block;border:0!important;border-radius:0!important;object-fit:cover}
+@media (max-width:1100px){html body header.scene[data-k="people"] .people-strip .ps:nth-child(n+5){display:none}}

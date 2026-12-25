@@ -333,10 +333,16 @@ function banner(ni){if(!G||!G.me)return"";if(typeof natOn==="function"&&natOn(ta
   case"Executive":return sceneH(G.off==1||G.off==2?"executive":"office",lv?(lv=="federal"?"The White House":"The Governor’s office"):"Executive branch",lv?esc(G.off==2?"President "+me.nm:"Governor "+me.nm):"The executive branch",lv?"Your orders, appointments, budget and crises.":"Who runs the agencies, and how well.","",5);
   case"Elections":return typeof electionsBannerH==="function"?electionsBannerH():sceneH("hq","Elections",esc(me.nm)+" · "+sn(G.home),"Candidacy, campaign, polling and the count.",portrait(me,104,"priority"),11);
   case"Stories":return sceneH("crisis","Briefing room","Developing situations","","",13);
-  case"People":return sceneH("people","Who’s who","People","Everyone who matters to your career.","",17);
+  case"People":return peopleStripH(sceneH("people","Who’s who","People","Everyone who matters to your career.","",17));
   case"Draft":return sceneH("draft","Drafting desk","Write the law","Draft, analyze and introduce bills. Every provision is explained, costed and counted.","",5);
   case"Laws":return sceneH("laws","The lawbook","Laws in force","Every enacted law, its provisions, its effects and its challenges.","",9);
   case"State":return sceneH("nation","The Nation","The fifty states",ch103On()&&!(+ST.nat)?"Inspect state conditions and compare them with your home state.":"Click a state to see who governs it and what it has done.","",4);
   case"News":return sceneH("press","The press","Newspapers and polls","What the papers say, and what the numbers show.","",15)}
  return""}
 function momentScene(m){const k=(m.kicker||"")+" "+(m.title||"");const kd=/^(law|veto|office)\d/.test(String(m.k||""))?"ceremony":/^lose\d/.test(String(m.k||""))?"hq":/scandal|setback|crisis|lost|fail|veto|strike|default/i.test(k)?"crisis":/elect|won|comeback|campaign|mandate/i.test(k)?"hq":"ceremony";return sceneH(kd,"","","","",String(m.k||"").length+3)}
+
+// People banner: the chamber's leaders and committee chairs, read from the real organisation (pure: creates nothing, draws no random numbers).
+function peopleStripH(h){try{const ch=(typeof chOf==="function"&&G.me&&chOf(G.me))||"SH",ld=G.ld&&G.ld[ch],ids=[ld&&ld.lead,ld&&ld.min,...((G.cm&&G.cm[ch])||[]).map(c=>c&&c.chair)].filter((id,i,a)=>id!=null&&id!==0&&a.indexOf(id)===i);
+ const ms=ids.map(id=>who(id)).filter(m=>m&&!m.P).slice(0,6);if(ms.length<3)return h;
+ const strip=`<div class="people-strip" role="group" aria-label="Chamber leaders and committee chairs">${ms.map(m=>`<span class="ps" data-t="${esc(m.nm)}">${portrait(m,58)}</span>`).join("")}</div>`;
+ return h.replace(/<\/header>\s*$/,strip+"</header>")}catch(e){return h}}
