@@ -125,16 +125,33 @@ function senAppOpen(m){if(!m||m.P||G.off<1||!G.gov||!G.gov.P||G.inbox.some(i=>i.
   cands:L.map(o=>({id:o.w.id,ch:o.from.ch,x:o.cross?1:0})),opts:L.map((o,j)=>({id:"c"+j,l:`${o.w.nm} (${o.w.p}, ${CHN[o.from.ch]})${o.cross?" — other party":""}`}))});return true}
 function senAppDo(it,oid){const ch="USS",m=who(it.mid2),done=t=>{it.st=it.st=="expired"?"expired":"done";it.res=t;it.end=G.n.q};if(!m||!members(ch).includes(m)){return done("The seat was already filled.")}
  if(!G.gov||!G.gov.P||G.off!=1){ // the governorship changed hands before the player decided: the sitting governor fills the seat by the state's rule (mdSucceed), or a newcomer does
-  const i=members(ch).indexOf(m);retire(m,"retired","Resigned from the Senate amid scandal");const sc=mdSucceed(m,ch),seat={st:m.st,dist:m.dist,cls:m.cls,dl:m.dl};
-  if(sc){seatIn(members(ch),i,sc,seat,ch);if(sc.app)sc.w.appt=1;chron(sc.w,`${sc.how}, taking the Senate seat ${m.nm} left`);alog("vacancy",`${sc.w.nm} (${sc.w.p}) takes the Senate seat ${m.nm} vacated, ${sc.how}.`,{w:3,ids:[sc.w.id,m.id],st:G.home});news(`${sc.w.nm} named to the Senate`,`${sc.how.replace(/^./,c=>c.toUpperCase())}, to the seat ${m.nm} left.`)}
-  else members(ch)[i]=Object.assign(nmem(m.dl,m.p),{st:m.st,dist:m.dist,cls:m.cls});IX=null;organize(ch);
+  const i=members(ch).indexOf(m);retire(m,"retired","Resigned from the Senate amid scandal");const seat={st:m.st,dist:m.dist,cls:m.cls,dl:m.dl},rule=SVAC[G.home]||"A";
+  let sc=mdSucceed(m,ch);
+  if(!sc){const app=rule!=="S"&&G.gov&&!G.gov.P?G.gov:null,p=app&&rule==="A"?app.p:m.p;
+   sc={w:freshFor(ch,m.dl,p),app,how:app?`appointed by Governor ${app.nm} (${app.p})`:"chosen to fill the vacancy"}}
+  seatIn(members(ch),i,sc,seat,ch);if(sc.app)sc.w.appt=1;chron(sc.w,`${sc.how}, taking the Senate seat ${m.nm} left`);alog("vacancy",`${sc.w.nm} (${sc.w.p}) takes the Senate seat ${m.nm} vacated, ${sc.how}.`,{w:3,ids:[sc.w.id,m.id],st:G.home});news(`${sc.w.nm} named to the Senate`,`${sc.how.replace(/^./,c=>c.toUpperCase())}, to the seat ${m.nm} left.`);
+  IX=null;organize(ch);
   return done("You left the governorship before you named a successor; your successor filled the seat.")}
- const j=oid&&/^c\d+$/.test(oid)?+oid.slice(1):0,pick=it.cands[j]||it.cands[0],w=who(pick.id),i=members(ch).indexOf(m);
- if(!w||w.out||i<0)return done("That seat is no longer open.");
- retire(m,"retired","Resigned from the Senate amid scandal");const gov=G.gov,seat={st:m.st,dist:m.dist,cls:m.cls,dl:m.dl};
- seatIn(members(ch),i,{w,from:{ch:pick.ch}},seat,ch);w.appt=1;const how=`appointed by Governor ${G.me.nm} (${G.me.p})`;chron(w,`${how}, taking the Senate seat ${m.nm} left`);
+ const rule=SVAC[G.home]||"A",gov=G.gov,i=members(ch).indexOf(m);
+ // Resolve the live identity and eligibility, not the chamber or party on a historical shortlist.
+ const live=o=>{const w=o&&who(o.id),from=w&&chOf(w);if(!w||w.P||w.out||w===m||(from!=="SS"&&(from!=="USH"||w.st!==G.home))||!eligible(w,MDCH.USS)||w.sc||contested(w))return null;
+  if(rule==="S"||(rule!=="A"&&w.p!==m.p)||(rule==="A"&&w.p!==gov.p&&w.p!==m.p))return null;
+  return {w,from:{ch:from},x:rule==="A"&&w.p!==gov.p}};
+ const j=oid&&/^c\d+$/.test(oid)?+oid.slice(1):0,staff=it.st==="expired"||!oid;
+ let pick=live(it.cands[j]);
+ if(!pick&&!staff){it.res="That candidate is no longer available. You may choose another name; your staff will refresh the list if needed.";return}
+ if(!pick){
+  pick=it.cands.map(live).find(Boolean);
+  if(!pick){const fresh=senAppList(m)[0];if(fresh)pick={w:fresh.w,from:fresh.from,x:fresh.cross}}
+  // The entire shortlist can go stale. The staff recruits a new eligible same-rule appointee instead of leaving a promised resignation unresolved.
+  if(!pick&&rule!=="S"){const w=freshFor(ch,m.dl,rule==="A"?gov.p:m.p);pick={w,x:rule==="A"&&w.p!==gov.p}}
+ }
+ if(!pick||i<0)return done("The seat is no longer available for appointment.");
+ const w=pick.w,seat={st:m.st,dist:m.dist,cls:m.cls,dl:m.dl};
+ retire(m,"retired","Resigned from the Senate amid scandal");
+ seatIn(members(ch),i,pick,seat,ch);w.appt=1;const how=`appointed by Governor ${G.me.nm} (${G.me.p})`;chron(w,`${how}, taking the Senate seat ${m.nm} left`);
  remember(w,"ally",4,"you appointed them to the U.S. Senate",0);
- for(const o of it.cands){if(o.id==w.id)continue;const x=who(o.id);if(!x||x.P)continue;remember(x,"slight",o.x?-.8:-1.6,"you passed them over for the U.S. Senate seat",0)}
+ for(const o of it.cands){if(o.id==w.id)continue;const current=live(o);if(!current)continue;const x=current.w;remember(x,"slight",current.x?-.8:-1.6,"you passed them over for the U.S. Senate seat",0)}
  if(pick.x){for(const x of members("SS").concat(G.USH.filter(y=>y.st==G.home))){if(!x.P&&x.p==G.me.p&&(x.amb||0)>.3)remember(x,"slight",-1.2,"you gave the Senate seat to the other party",0)}pub("press",-.6,`You gave the Senate seat to ${w.nm} of the other party`)}
  else pub("press",.3,`You named ${w.nm} to the Senate`);
  alog("vacancy",`${w.nm} (${w.p}) takes the Senate seat ${m.nm} vacated, ${how}.`,{w:3,ids:[w.id,m.id],st:G.home});
