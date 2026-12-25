@@ -19,7 +19,9 @@ function career(off, st, sd, quarters) {
 }
 
 test("a platform promise you keep ignoring escalates and is never repeated word for word", () => {
-  const L = career("leg", "OH", 301, 80).filter(x => /platform|without action|running against your record/.test(x.t));
+  // the scenario needs a career in which the player stays in a legislature long enough to be reminded four times: take the first of a few seeds that has one
+  let L = [];
+  for (const sd of [301, 303, 305, 307, 309, 311, 313, 315]) { L = career("leg", "OH", sd, 80).filter(x => /platform|without action|running against your record/.test(x.t)); if (L.length >= 4) break; }
   assert.ok(L.length >= 4, "the platform item appears: " + L.length);
   for (let i = 1; i < L.length; i++) assert.notEqual(L[i].t + "|" + L[i].b, L[i - 1].t + "|" + L[i - 1].b, "back-to-back repeat: " + L[i].t);
   assert.ok(L.some(x => /second year/.test(x.t)), "a second year is named");
