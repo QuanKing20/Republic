@@ -1,13 +1,13 @@
 "use strict";
 // Milestone 7: executive government. Cabinet and agencies with persistent heads, orders with legal authority, budgets negotiated with the legislature,
 // emergencies, state-federal disputes and oversight. Agency performance feeds back into how well program money works (economy.js, s.agf).
-const AGD=[["edu","Education","edu"],["hlt","Health","hlt"],["inf","Transportation","inf"],["wel","Labor and Welfare","wel"],["hou","Housing","hou"],["com","Commerce","reg"],["jus","Justice","jus"]];
-const AGT={F:{edu:"Secretary of Education",hlt:"Secretary of Health",inf:"Secretary of Transportation",wel:"Secretary of Labor and Welfare",hou:"Secretary of Housing",com:"Secretary of Commerce",jus:"Attorney General"},S:{edu:"Education Director",hlt:"Health Commissioner",inf:"Transportation Director",wel:"Social Services Director",hou:"Housing Director",com:"Commerce Director",jus:"Attorney General"}};
+const AGD=[["edu","Education","edu"],["hlt","Health and Human Services","hlt"],["inf","Transportation","inf"],["wel","Labor","wel"],["hou","Housing","hou"],["com","Commerce","reg"],["jus","Justice","jus"]];
+const AGT={F:{edu:"Secretary of Education",hlt:"Secretary of Health and Human Services",inf:"Secretary of Transportation",wel:"Secretary of Labor",hou:"Secretary of Housing and Urban Development",com:"Secretary of Commerce",jus:"Attorney General"},S:{edu:"Education Director",hlt:"Health Commissioner",inf:"Transportation Director",wel:"Labor Commissioner",hou:"Housing Director",com:"Commerce Director",jus:"Attorney General"}};
 const AGG={edu:"tea",hlt:"hos",inf:"lab",wel:"sen",hou:"ten",com:"cha",jus:"tpa"};
 const exLv=()=>G.off==1?"S":G.off==2?"F":null,chief=l=>l=="F"?G.prs:G.gov,ags=l=>G.ex.ag[l],agOf=(l,id)=>ags(l).find(a=>a.id==id),headOf=a=>a.head?who(a.head):null,XT=()=>G.ex.ag.F.concat(G.ex.ag.S);
 // Executive power belongs to whoever holds the office at that level now. Every player-driven executive action checks it, so a stale button, a leftover inbox item or a saved page can never let a former official act.
 function exCan(l,what){if(l&&exLv()===l)return true;const own=G.off==1?"the governorship":G.off==2?"the Presidency":"no executive office";msg=`${what||"That action"} requires ${l=="F"?"the Presidency":l=="S"?"the governorship of "+sn(G.home):"executive office"}. You hold ${own}.`;render();return false}
-const agNm=(l,id)=>`${l=="F"?"Department":"State Department"} of ${AGD.find(x=>x[0]==id)[1]}`,lvN=l=>l=="F"?"federal":"state",chN=l=>l=="F"?"President":"Governor";
+const agNm=(l,id)=>`${l=="F"?"Department":"State Department"} of ${l=="F"&&id=="hou"?"Housing and Urban Development":AGD.find(x=>x[0]==id)[1]}`,lvN=l=>l=="F"?"federal":"state",chN=l=>l=="F"?"President":"Governor";
 const upperOf=l=>l=="F"?"USS":"SS",lowerOf=l=>l=="F"?"USH":"SH";
 function mkSec(l,id,p,dl){const m=Object.assign(nmem(dl||0,p),{now:AGT[l][id],ag:id,lv:l,cmp:cl(.55+gs()*.2,.1,.97),yrs:2+Math.floor(rnd()*8),hi:1,amb:rnd()*.6});m.int=cl(m.int,.05,.99);pool()[m.id]=m;chron(m,`Became ${AGT[l][id]}`);return m}
 function exInit(){const E=G.ex=G.ex||{ag:{F:[],S:[]},ord:[],oid:1,em:{},dis:[],nom:[],nid:1,cr:[],bud:{},pr:[],ch:{},aid:{y:0,n:0}};
