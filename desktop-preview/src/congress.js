@@ -292,9 +292,17 @@ function deskMoment(b,kind,f,x,ovr,rs,cs){const ex=f?"President":"Governor",who=
  if(kind=="veto"){const mine=G.off==(f?2:1);
   moment("veto"+b.id,mine?"You vetoed it":"Your bill was vetoed",b.t,[[mine?"Your decision:":"Who vetoed it:",mine?`you returned ${b.t} to the ${CHN[b.ch]} unsigned.`:`${ex} ${x.nm} (${x.p}) returned ${b.t} unsigned.`],rc?["The vote it passed by:",rc+"."]:null,[mine?"Whose bill:":"Sponsor:",who=="you"?"yours.":who+" carried it."],ovr?["The override:",`${rs.map((r,i)=>CHN[cs[i]]+" "+r.y+"–"+r.n).join("; ")}. The veto was overridden and the bill became law anyway.`]:["The override:",`${rs.map((r,i)=>CHN[cs[i]]+" "+r.y+"–"+r.n).join("; ")}; ${ovLab(cs[0])} needed in each chamber. The veto stands and the bill is dead.`],mine?["What next:","Members who voted for it, and the groups it was for, will remember. The sponsor will not forget it either."]:["What next:","You may refile a changed bill, or take the argument to voters."]])}
  else{const o=provSig(b.fin);moment("law"+b.id,"You signed it into law",b.t,[["Your decision:",`you signed ${b.t} as ${ex}.`],["What it does:",b.fin.map(p=>D(p,h0(),f)).slice(0,4).join("; ")+"."],rc?["The vote it passed by:",rc+"."]:null,["Sponsor:",who=="you"?"yours.":who+" carried it."],["What next:","Provisions take effect as scheduled; watch the Laws and Economy tabs, and a court challenge is possible."]])}}
+// Line-item veto: 44 states let the governor strike items from a spending bill; Indiana, Nevada, New Hampshire, North Carolina, Rhode Island and Vermont do not, and the President
+// has none (Clinton v. City of New York, 1998). Sources: Ballotpedia, "Line item veto authority"; NPR on the 1998 ruling (read 2026-12-25). Simplification: only fiscal items
+// (FISC provisions) can be struck, and a struck item is not put to an override vote.
+const NOILV=new Set(["IN","NV","NH","NC","RI","VT"]),hasILV=st=>!NOILV.has(st);
+function itemVeto(b,x,P){if(b.lvl=="F"||!hasILV(G.home)||P.length<2)return null;
+ const struck=P.filter(p=>FISC.includes(p.t)&&vetoes(x,b,bv(b,[p]))),R=P.filter(p=>!struck.includes(p));
+ return struck.length&&R.length&&!vetoes(x,b,bv(b,R))?{struck,R}:null}
 function execStep(b){const f=b.lvl=="F",x=exOf(b),P=b.fin,bb=bv(b,P),mine=G.off==(f?2:1),a=G.act["x"+b.id];let sign;
  if(mine){if(a===undefined&&!b.wait){b.wait=1;log(b,b.ch,"exec",`Awaiting your decision as ${f?"President":"Governor"}.`);return}sign=a!==undefined?a==1:vote(G.me,bb)>0;deskTell(b,sign)}
- else{const prom=G.dl.find(d=>d.st=="open"&&d.k=="sign"&&d.bill==b.id&&d.by=="them");sign=prom?true:!(vetoes(x,b,bb)&&!ovSafe(b));if(prom)closeDeal(prom,true,"signed as the executive promised")}
+ else{const prom=G.dl.find(d=>d.st=="open"&&d.k=="sign"&&d.bill==b.id&&d.by=="them");sign=prom?true:!(vetoes(x,b,bb)&&!ovSafe(b));if(prom)closeDeal(prom,true,"signed as the executive promised");
+  if(!sign){const iv=itemVeto(b,x,P);if(iv){sign=true;b.fin=iv.R;b.ilv=iv.struck.length;log(b,b.ch,"veto",`Governor ${x.nm} (${x.p}) signed the bill after a line-item veto: struck ${iv.struck.map(p=>D(p,h0())).join("; ")}.`);news(`${x.nm} line-item vetoes ${b.t}`,`${iv.struck.length} item${iv.struck.length==1?"":"s"} struck from the bill.`)}}}
  if(sign){const own=b.sp.id==0&&!b.req||b.req;lawOf(b,false);if(mine&&!own)deskMoment(b,"sign",f,x);return}
  log(b,b.ch,"veto",`${f?"President":"Governor"} ${mine?"you":x.nm} (${mine?G.me.p:x.p}) vetoed the bill (ideology gap ${f2(xgap(x,bb))}).`);
  const cs=chs(f).filter(c=>members(c).length),rs=cs.map(c=>chamberVote(b,c,P,"override"));
