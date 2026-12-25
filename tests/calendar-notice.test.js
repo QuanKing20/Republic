@@ -39,3 +39,14 @@ test("without the meeting the same bill is still waiting a quarter later", () =>
   assert.equal(after.st, "calendar", JSON.stringify(after));
   assert.equal(after.ch, "SH");
 });
+
+test("a floor vote the leader announced and then pulled says it was taken off the schedule, and the announcement warns of it", () => {
+  const g = setup("CA", 92);
+  let h = [];
+  for (let i = 0; i < 12 && !h.some(x => /Taken off the floor schedule/.test(x)); i++) { g.run("tick()"); h = J(g, "(G.bills.find(x=>x.id==B.id)||G.done.find(x=>x.id==B.id)).hist.map(x=>x.t)"); }
+  const iA = h.findIndex(x => /set a floor vote for next quarter/.test(x)), iB = h.findIndex(x => /Taken off the floor schedule/.test(x));
+  assert.ok(iA >= 0 && iB > iA, "announced, then pulled: " + JSON.stringify(h.slice(-4)));
+  assert.ok(!h.some(x => /^Not scheduled/.test(x) && h.indexOf(x) > iA && h.indexOf(x) < iB), "no contradictory wording in between");
+  const warn = J(g, "G.inbox.concat(G.done||[]).some(i=>/pulls a vote from the schedule/.test(i.body||''))");
+  assert.equal(warn, true, "the desk notice warns the leader may pull it");
+});

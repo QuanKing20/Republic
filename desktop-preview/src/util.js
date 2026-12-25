@@ -2,9 +2,14 @@
 // Shared parser/application wage policy limits.
 const MW_POLICY_RANGE=Object.freeze([7.25,30]);
 const STATE_TAX_POLICY_RANGE=Object.freeze({inc:Object.freeze([0,20]),sal:Object.freeze([0,12]),corp:Object.freeze([0,15]),prop:Object.freeze([0,4])});
+/* English number agreement for generated sentences: nn(1,"seat") is "1 seat", nn(2,"seat") is "2 seats" */
+const nn=(n,w,pw)=>`${n} ${Math.abs(n)==1?w:(pw||w+"s")}`;
+/* "a" or "an" by sound: vowels, and the numbers spoken with a vowel (8, 11, 18, 80-89, 800-899) */
+const aAn=w=>{w=String(w);const n=/^\d+/.exec(w);if(n){const v=+n[0];return v==8||v==11||v==18||(v>=80&&v<90)||(v>=800&&v<900)?"an":"a"}return/^[aeiou]/i.test(w)?"an":"a"};
+const capFirst=s=>{s=String(s);return s.charAt(0).toUpperCase()+s.slice(1)};
 const esc=s=>String(s).replace(/&(?!(?:amp|lt|gt|quot|#39);)|[<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]),$=i=>document.getElementById(i),cl=(x,a,b)=>Math.max(a,Math.min(b,x)),f1=x=>x.toFixed(1),f2=x=>x.toFixed(2),sg=x=>(x>=0?"+":"−")+Math.abs(x).toFixed(1);
 const cnt=(n,w,m)=>`${n} ${n==1?w:m||w+"s"}`;
-let R=1,G=null,tab="Office",kp="u",sel=null,msg="",MET="u",DR=null,TTL="",DFID=0,DRC=0,ICH="",CHV="SH",STX="",TXT="Raise the minimum wage by $2. Spend $400 million on education. Raise the income tax by 0.5 points. In 2 years.";
+let R=1,G=null,tab="Office",kp="u",sel=null,msg="",MET="u",DR=null,TTL="",DFID=0,DRC=0,ICH="",CHV="SH",STX="",TXT="Raise the minimum wage by $2. Spend $400 million on education. Raise the income tax by 0.5 points. In 1 year.";
 function rnd(){let t=R=(R+0x6D2B79F5)|0;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
 const gs=()=>{let a=0;for(let i=0;i<6;i++)a+=rnd();return(a-3)*1.4142},pick=a=>a[Math.floor(rnd()*a.length)];
 

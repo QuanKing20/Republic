@@ -152,7 +152,7 @@ PROV.rentcap={sup:"full",stat:()=>.3,lean:()=>.6,desc:p=>p.cap==0?"freeze rents"
  tk(s,it,X){X.rc=X.rc==null?it.p.cap:Math.min(X.rc,it.p.cap);X.adm+=.3;it.out.suppressedPressure=+(s.rcp||0).toFixed(2)},
  off(s,it){const o=s.laws.some(L=>L.st=="active"&&L.items.some(i=>i!==it&&i.st=="active"&&i.p.t=="rentcap"));if(!o){s.h=cl(s.h+.7*(s.rcp||0),2,12);s.rcp=0}},
  msg:(p,s,A,B)=>`Rent growth is capped at ${p.cap}% a year. Housing cost ratio ${sg(B.h-A.h)} over two years, but suppressed pressure builds (${f2(B.rcp||0)}) and new supply weakens; repeal releases most of it.`};
-PROV.housing={sup:"full",stat:(s,p)=>p.units/((p.len||16)/4)*p.cost/pp(s),lean:()=>.3,desc:p=>`build ${p.units.toLocaleString("en-US")} homes at ${usd(p.cost)} each over ${(p.len||16)/4} yrs`,
+PROV.housing={sup:"full",stat:(s,p)=>p.units/((p.len||16)/4)*p.cost/pp(s),lean:()=>.3,desc:p=>`build ${p.units.toLocaleString("en-US")} homes at ${usd(p.cost)} each over ${nn((p.len||16)/4,"year")}`,
  val(p,x,s){if(!(p.units>=1))return"must build at least one home";p.len=p.len||16;if(p.len<4||p.len>80)return"construction must take 1–20 years";if(p.cost<50000||p.cost>1e6)return"cost per home must be $50,000–$1,000,000";
   const hh=pp(s)/2.5,rate=p.units/(p.len/4)/hh;if(rate>.015)return`${(rate*100).toFixed(1)}% of the housing stock a year exceeds realistic construction capacity (max 1.5%)`;return null},
  tk(s,it,X,rat,P){const p=it.p,rt=it.rt,qa=rt.qa++,yrs=p.len/4,hh=P/2.5;rt.pipe=rt.pipe||[0,0,0,0];
@@ -186,7 +186,7 @@ PROV.program={sup:"full",stat:(s,p)=>p.per!=null?p.per*elig(s,p)*MAXT:p.budget/p
   rec(it,"spent",cost*P/4);rec(it,"admin",ad2*P/4);rec(it,"improper",cost*lk*P/4);it.out.eligible=Math.round(el*P);it.out.enrolled=Math.round(en||el*P*ra*MAXT)},
  msg:(p,s)=>`${Math.round(elig(s,p)*100)}% of residents qualify; enrollment ramps toward ${Math.round(MAXT*100)}% take-up and administration costs about 8–12% of benefits.${p.area=="wel"?" Poverty relief counts only the share of recipients who are poor.":""}`};
 PROV.grant={sup:"partial",note:"capital benefit of grants is approximated by a slowly decaying asset stock",stat:(s,p)=>p.total/((p.len||4)/4)/pp(s),lean:()=>.2,
- desc:p=>`grant of ${usdM(p.total/1e6)} over ${(p.len||4)/4} yrs for ${AREAN[p.area]}`,
+ desc:p=>`grant of ${usdM(p.total/1e6)} over ${nn((p.len||4)/4,"year")} for ${AREAN[p.area]}`,
  val:p=>{p.len=p.len||4;return p.total<1e6?"grant is too small to matter":p.len>80?"grants may run at most 20 years":null},
  tk(s,it,X,rat,P){const p=it.p,c=p.total/(p.len/4)/P*rat;s.ast=s.ast||{};s.ast[p.area]=(s.ast[p.area]||0)+c*.25*(p.aud?1:.94);X.cost+=c;X.adm+=c*(p.aud?.05:.02);X.pe[p.area]=(X.pe[p.area]||0)+c*(p.aud?.99:.94);rec(it,"spent",c*P/4)},
  msg:(p,s)=>`One-off capital for ${AREAN[p.area]}: spending lasts ${p.len/4} years, and a decaying asset keeps helping afterwards.`};

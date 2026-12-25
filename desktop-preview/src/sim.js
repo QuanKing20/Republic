@@ -3,12 +3,12 @@ function tick(sim){const n=G.n,S=G.S,h=S[G.home];
  n.q++;if(G.off>=0){G.yrs+=.25;const hy=G.me.hy||(G.me.hy={});hy[G.off]=(hy[G.off]||0)+.25}distSync();svTick();wrTick();
  natStep(n);
  for(const id in S){const s=S[id];
-  if(rnd()<rPower(s.risk,3)*.02){const da=2+2*rnd(),dk=pick(["Hurricane","Wildfire","Flood","Tornado outbreak"]);s.sh+=da;if(G.ex)exDisaster(id,dk,da);news(`${dk} hits ${sn(id)}`,`Business closures lift joblessness about ${f1(s.sh)} points until rebuilding catches up; repair costs strain the state budget.`)}
+  if(rnd()<rPower(s.risk,3)*.02){const da=2+2*rnd(),dk=pick(typeof hazOf=="function"?hazOf(id):["Hurricane","Wildfire","Flood","Tornado outbreak"]);s.sh+=da;if(G.ex)exDisaster(id,dk,da);news(`${dk} hits ${sn(id)}`,`Business closures lift joblessness about ${f1(s.sh)} points until rebuilding catches up; repair costs strain the state budget.`)}
   s.pend=s.pend.filter(x=>x.due>n.q||(ap(s,x.p),false));if(s.laws)sched(s,n.q);stepS(s,n);s.hist.push([s.u,s.w,s.pop,s.pov,s.h,s.res,s.rv,s.tot]);if(s.hist.length>60)s.hist.shift()}
  agg();fedPolitics();fedStep();natAgg();procTick();officeTick();econEvents();worldTick();exTick();ctTick();sxTick();
  if(h.cutq>.01){h.cutn=(h.cutn||0)+1;const k=h.cutn,pc=f1(h.cutq*100);
   if(k==1)news(`${G.home} budget shortfall forces cuts`,`Commitments exceeded revenue and the reserve ran dry, so the balanced-budget rule cut programs ${pc}%. Weaker programs feed back into jobs, poverty and housing.`);
-  else if(k%4==0)news(`${G.home} budget cuts enter a ${k}th quarter`,`The reserve is still empty and programs were cut another ${pc}% this quarter. Agencies report longer waits, and the cuts keep weighing on jobs, poverty and housing.`)}
+  else if(k%4==0)news(`${G.home} budget cuts enter ${aAn(k)} ${k}th quarter`,`The reserve is still empty and programs were cut another ${pc}% this quarter. Agencies report longer waits, and the cuts keep weighing on jobs, poverty and housing.`)}
  else if(h.cutn){if(h.cutn>=3)news(`${G.home} budget back in balance`,`After ${h.cutn} quarters of automatic cuts, revenue again covers commitments and programs stop shrinking.`);h.cutn=0}
  if(!G.sto.some(s=>s.k=="scandal"&&s.st=="open")&&rnd()<.09){const en=mdEnemies(),pool=CHALL.flatMap(c=>members(c).filter(m=>!m.P&&!m.sc).map(m=>[m,c,(1.3-m.int)*(.5+m.rsk)*(FEDQ(c)?.5:1)*(1+Math.min(2,.5*(en[m.id]||0)))])),T=pool.reduce((a,x)=>a+x[2],0);let r=rnd()*T;for(const x of pool){r-=x[2];if(r<=0){scandal(x[0],x[1],en[x[0].id]||0);break}}}
  if(n.q%4==0)for(const id in S){if(id==G.home||rnd()>.12)continue;const s=S[id],b=genBill(s,-s.lean/45+gs()*.3,{id:-1,p:s.lean>0?"D":"R"},null,null,"S");if(!b)continue;if(b.p.some(p=>p.t=="mw"&&p.d>0)&&s.mw>=14)continue;if(!alBg(id,s,b))continue;if(b.p.some(p=>p.t=="mw"))news(`${sn(id)} adopts: ${b.t}`,b.p.map(p=>D(p,s)).join("; ")+".")}
@@ -31,9 +31,9 @@ function elect(yr){driftDist();const maj0=Object.fromEntries(CHALL.map(ch=>[ch,G
  // incumbent or a challenger who lost) has no campaign for the next cycle until they declare again.
  G.run=G.off>=0?"seat":"none";if(G.me.nr&&G.me.nr.yr<=yr)delete G.me.nr;if(G.me.gr)G.me.gr.sig=0;G.me.pet={};G.me.fld={};G.E=out;IX=null;syncSeat();prunePool();officeStaffing();/* the office budget and staff end with the seat, not a quarter later; a new officeholder starts with the office's first quarter of budget, not $0 until the next quarter */
  const t=R.SH.t,L=G.leg.filter(act),d=L.filter(m=>m.p=="D").length;
- if(!R.SH.none)news(`${yr} state legislative elections`,`Democrats net ${t.D-t.R>=0?"+":""}${t.D-t.R} seats; the chamber is now D ${d}, R ${L.length-d}. ${R.SH.def} incumbents lost and ${R.SH.ret} retired${R.SH.back?`, with ${R.SH.back} comeback${R.SH.back>1?"s":""}`:""}. Statewide mood ${sg(h.mood)} (real pay ${sg(h.rwg)}%, unemployment change ${sg(h.du*4)} points a year) favored the ${(G.gov.p=="D")==(mood>0)?"Democrats":"Republicans"}.`);
+ if(!R.SH.none)news(`${yr} state legislative elections`,`${seatNet(t.D-t.R)}; the chamber is now D ${d}, R ${L.length-d}. ${nn(R.SH.def,"incumbent")} lost and ${R.SH.ret} retired${R.SH.back?`, with ${nn(R.SH.back,"comeback")}`:""}. Statewide mood ${sg(h.mood)} (real pay ${sg(h.rwg)}%, unemployment change ${sg(h.du*4)} points a year) favored the ${(G.gov.p=="D")==(mood>0)?"Democrats":"Republicans"}.`);
  for(const ch of["SS","USH","USS"]){const r=R[ch];if(!r||!G.ld[ch])continue;const L2=G.ld[ch];const sw=r.t.D-r.t.R,side=sw>=0?"Democrats":"Republicans",big=Math.abs(sw)>=Math.max(3,L2.seats.D+L2.seats.R>200?18:3),flipd=maj0[ch]&&L2.maj&&maj0[ch]!==L2.maj;
-  news(big&&!flipd?`${side} gain ${Math.abs(sw)} seats in the ${CHN[ch]}`:`${yr} ${CHN[ch]} elections`,`Democrats net ${r.t.D-r.t.R>=0?"+":""}${r.t.D-r.t.R} seats; ${r.def} incumbents lost, ${r.ret} retired. The ${CHN[ch]} is now D ${L2.seats.D}, R ${L2.seats.R} (${L2.maj=="D"?"Democratic":"Republican"} majority; leader ${nmOf(L2.lead)}).`);r.ev.forEach(e=>news(e[0],e[1]))}
+  news(big&&!flipd?`${side} gain ${Math.abs(sw)} seats in the ${CHN[ch]}`:`${yr} ${CHN[ch]} elections`,`${seatNet(r.t.D-r.t.R)}; ${nn(r.def,"incumbent")} lost, ${r.ret} retired. The ${CHN[ch]} is now D ${L2.seats.D}, R ${L2.seats.R} (${L2.maj=="D"?"Democratic":"Republican"} majority; leader ${nmOf(L2.lead)}).`);r.ev.forEach(e=>news(e[0],e[1]))}
  R.SH.ev.forEach(e=>news(e[0],e[1]));alElect(yr,R);govMeaning(yr);
  // A chamber that changes hands is the biggest result of a legislative election; say so, and say what it means for the player.
  {const PN2=p=>p=="D"?"Democrats":"Republicans";for(const ch of CHALL){const L2=G.ld[ch];if(!L2||!maj0[ch]||L2.maj===maj0[ch])continue;
@@ -169,6 +169,8 @@ function nqStop(onlyDue=false){
  if(!best)return null;
  return {t:(best.t||best.sub||"something needs your decision")+(best.due===G.n.q+1?" — decide before advancing":"")};
 }
+/* "Democrats net +3 seats", "Democrats net −1 seat", or no net change */
+function seatNet(x){return x==0?"Democrats gain no seats on net":`Democrats net ${x>0?"+":"−"}${nn(Math.abs(x),"seat")}`}
 function nq(k){
  if(typeof saveBrowserQueueFull==="function"&&saveBrowserQueueFull()){saveBrowserQueueNotice();return}
  // A year skip should not silently expire an urgent item that is already
@@ -220,7 +222,7 @@ function swp(){const me=G.me;me.p=me.p=="D"?"R":"D";CHALL.flatMap(members).forEa
 function res(){if(G.off==1)gzMark(G.me);G.off=-1;G.bud=0;G.stf=0;syncSeat();news(G.me.nm+" resigns","You leave office. You can run for a seat again at the next election.");render()}
 function an(){const h=G.S[G.home],ch=draftCh(),fed=FEDQ(ch),txt=curDraft(),r=parse(txt,h,fed);
  if(!fed){const FO=["tariff","immig","defense"],t=r.P.filter(p=>FO.includes(p.t));if(t.length){r.P=r.P.filter(p=>!FO.includes(p.t));for(const p of t)r.bad.push({c:D(p,h),why:p.t=="immig"?"only Congress can set immigration levels; a state legislature cannot":p.t=="defense"?"only Congress and the President set defense spending; a state legislature cannot":"only Congress and the President can set tariffs; a state legislature cannot"})}}
- const{A,B}=proj(h,r.P,r.dl,r.title,fed);let rng=null;if(r.P.length){try{rng={lo:proj(h,r.P,r.dl,r.title,fed,.6).B,hi:proj(h,r.P,r.dl,r.title,fed,1.5).B}}catch(e){}}const lines=r.P.map(p=>D(p,h,fed)),net=provFin(r.P,h,fed).reduce((a,x)=>a+x.v,0),prev=DR&&DR.lines?{lines:DR.lines,net:DR.net,title:DR.title}:null;DR={...r,A,B,fed,rng,bid:G.bid,ch,sig:draftSig(),ctx:dfCtx(),txt,lines,net,prev};DRC=0;render()}
+ const{A,B}=proj(h,r.P,r.dl,r.title,fed);let rng=null;if(r.P.length){try{rng={lo:proj(h,r.P,r.dl,r.title,fed,.6).B,hi:proj(h,r.P,r.dl,r.title,fed,1.5).B}}catch(e){}}const lines=r.P.map(p=>D(p,h,fed)),net=provFin(r.P,h,fed).reduce((a,x)=>a+x.v,0),prev=DR&&DR.lines?{lines:DR.lines,net:DR.net,title:DR.title}:null;DR={...r,A,B,fed,rng,bid:G.bid,ch,sig:draftSig(),ctx:dfCtx(),txt,lines,net,prev};DRC=0;render();if(typeof document!=="undefined")setTimeout(()=>{const e=document.querySelector(".cp-draft");if(e&&e.scrollIntoView)e.scrollIntoView({block:"start"})},30)}
 // A bill's complete normalized provisions (every field that changes what the law does: amounts, levels, groups, start delay, duration), order-independent.
 // Two drafts are duplicates only when this is identical; runtime flags are ignored.
 const PROVSKIP={o:1,sup:1,st:1,at:1,ver:1,note:1},provSig=P=>P.map(p=>JSON.stringify(Object.keys(p).filter(k=>!PROVSKIP[k]).sort().map(k=>[k,typeof p[k]=="number"?+p[k].toFixed(4):p[k]]))).sort().join("|");
