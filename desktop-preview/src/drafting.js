@@ -59,12 +59,15 @@ function vD(){dfSplit();const o=introOpts(),cit=!o.length;if(o.length&&!o.includ
  <div id="dst" class="dfst ${sc}">${esc(st)}</div>`}</div>
  ${dfListH()}${DR?rD():`<div class="c"><p class="m">Analyze a draft to see its legal review, what it costs, who wins and loses, and how the chamber would vote today.</p></div>`}</div>
  <div class="stack">${DR?rDside():draftHelp()}</div></div></div>`}
-// Where the bill would go and whether its committee chair would hear it today: a pure read of the same test the chair applies (chairOK, objOf), with a scratch bill that is never filed and no new ids.
-function chairOutlook(P,ch,title){if(G.off<0||!P||!P.length||!ch)return null;const tmp={id:0,t:title||"This bill",p:P,ver:{},cmt:{},sp:{id:0,p:G.me.p},lvl:FEDQ(ch)?"F":"S",org:ch,ch,st:"committee",age:0,hn:0,pass:{},rc:[],hist:[]};tmp.cm=commOf(tmp);
- const C=cmte(ch,tmp.cm),chair=C&&who(C.chair);if(!C||!chair)return null;if(chair.P)return{line:`You chair the ${C.nm} Committee, so you decide whether it gets a hearing.`,ok:true};
- const ok=chairOK(chair,tmp,0),o=ok?null:objOf(chair,tmp,P),other=chair.p!=G.me.p;
- return ok?{ok:true,line:`It would go to the ${C.nm} Committee. Chair ${chair.nm} (${chair.p}) would schedule a hearing on it today.`}
-  :{ok:false,line:`It would go to the ${C.nm} Committee. Chair ${chair.nm} (${chair.p}) would not schedule a hearing today${o&&o.txt?`: “${o.txt}”`:""}${other?" A chair is less willing to move a bill from the other party.":""} A bill that is never heard dies after about nine quarters. Change the text, or meet the chair before you file.`}}
+// Where the bill would go and how likely its committee chair is to hear it: a pure read of the chair's own test (chairOK, objOf) on scratch bills that are never filed. The test carries noise that depends on the
+// bill's id, so the outlook is taken over eight hypothetical ids (the next real id and seven after it, no rnd) and reported as a band, not a yes or no. A refusal is not final: the chair looks again every quarter.
+function chairOutlook(P,ch,title){if(G.off<0||!P||!P.length||!ch)return null;const mk=id=>({id,t:title||"This bill",p:P,ver:{},cmt:{},sp:{id:0,p:G.me.p},lvl:FEDQ(ch)?"F":"S",org:ch,ch,st:"committee",age:0,hn:0,pass:{},rc:[],hist:[]}),t0=mk(G.bid);t0.cm=commOf(t0);
+ const C=cmte(ch,t0.cm),chair=C&&who(C.chair);if(!C||!chair)return null;if(chair.P)return{line:`You chair the ${C.nm} Committee, so you decide whether it gets a hearing.`,ok:true,p:1};
+ let yes=0,quote="";const N=8;for(let k=0;k<N;k++){const t=mk(G.bid+k);t.cm=t0.cm;if(chairOK(chair,t,0))yes++;else if(!quote){const o=objOf(chair,t,P);quote=o&&o.txt||""}}
+ const p=yes/N,other=chair.p!=G.me.p,head=`It would go to the ${C.nm} Committee. Chair ${chair.nm} (${chair.p})`;
+ if(p>=.85)return{ok:true,p,line:`${head} would very likely schedule a hearing. The chair looks again every quarter.`};
+ if(p>.15)return{ok:true,p,line:`${head} could go either way on a hearing (it depends on how the bill reads to them): about ${yes} in ${N} chances.${quote?` A typical objection: “${quote}”`:""}${other?" A chair is less willing to move a bill from the other party.":""}`};
+ return{ok:false,p,line:`${head} is unlikely to schedule a hearing${quote?`. A typical objection: “${quote}”`:""}${other?". A chair is less willing to move a bill from the other party":""}. The chair looks again every quarter, but a bill that is never heard dies after about nine quarters. Change the text, or meet the chair before you file.`}}
 function dfListH(){const L=G.drafts||[];if(!L.length)return"";return`<div class="c"><h3>${ic("draft",14)} Saved drafts</h3>${L.map(d=>`<div class="row n"><span><b>${esc(d.t)}</b> <small class="m">saved ${qlab(d.q)}${d.id==DFID?" · open now":""}</small></span><span><button class="s" onclick="dfOpen(${d.id})">Open</button> <button class="s" onclick="dfDel(${d.id})">Delete</button></span></div>`).join("")}</div>`}
 // what changed since the previous analysis of this draft, in plain provisions and money
 function dfCompare(){const p=DR.prev;if(!p)return"";const a=new Set(p.lines),b=new Set(DR.lines),add=DR.lines.filter(x=>!a.has(x)),rem=p.lines.filter(x=>!b.has(x)),dn=DR.net-p.net;
