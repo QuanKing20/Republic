@@ -76,3 +76,13 @@ test("a story card that shows a person's face also names them, so the face is ne
   assert.ok(out.faces > 0, "at least one story card shows a person");
   assert.equal(out.who, out.faces, "every face on the stories board carries a name line");
 });
+
+test("over many careers, the face on a story card is the person the title names, or carries their name beside it", () => {
+  let cards = 0;
+  for (const [seed, q] of [[3, 10], [5, 14], [9, 18], [12, 22], [21, 26], [30, 16], [44, 20], [57, 24], [61, 12]]) {
+    const run = game(seed, q);
+    const res = JSON.parse(run(`JSON.stringify(cpStoriesH().split('<li class="cps-card').slice(1).map(li=>{const pid=(li.match(/data-pid="(\\d+)"/)||[])[1],p=pid?who(+pid):null;return {pid,title:(li.match(/<b>([^<]*)<\\/b>/)||[])[1]||"",wn:(li.match(/class="cps-who">([^<]*)</)||[])[1]||"",nm:p?p.nm:null}}))`));
+    for (const r of res) { if (!r.pid) continue; cards++; if (!r.title.includes(r.nm)) assert.ok(r.wn.startsWith(r.nm), `seed ${seed}: face of ${r.nm} on "${r.title}" has no name beside it`); }
+  }
+  assert.ok(cards >= 10, "enough story cards were checked: " + cards);
+});
