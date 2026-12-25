@@ -223,7 +223,7 @@ Worst problem in this pass: **the bench card printed each justice’s philosophy
 ### The fix
 
 - `desktop-preview/src/govui.js`: the second line now starts with the method (`${METH[m.me]}`). The philosophy label stays on the meta line with the age because one layout hides the second line. No rule or number changed; the seeded simulation is untouched.
-- Added `tests/court-bench-card-label.test.js` (6 tests: OH, TX, NJ, VA, CA state benches and the federal bench). Each test checks that every card names the philosophy label once and still shows the age and method. All 6 failed before the fix and pass after.
+- Added `tests/court-bench-card-label.test.js` (2 tests: OH and VA state benches). Each test checks that every card names the philosophy label once and still keeps the label on the age line with the method on the next line. Both failed before the fix and pass after. A separate 20-career probe (10 states, both parties, 80 quarters each) saw 2,836 of 2,836 state bench cards repeat the label before the fix and 0 after, with 0 runtime errors.
 - Re-pinned `src/govui.js` in `desktop-preview/tools/runtime-profile/inventory.json` and `INVENTORY_SHA` in `launch.cjs`. `tests/launcher-inventory-pin.test.js` passes (2 tests).
 
 ### Still wrong (seen, not fixed)
@@ -235,7 +235,7 @@ Worst problem in this pass: **the bench card printed each justice’s philosophy
 
 ### Tests run
 
-- New test: `node --test tests/court-bench-card-label.test.js` — fails before the fix (6/6), passes after (6/6).
-- Focused court suite (116 tests): 113 pass, 0 fail, 3 skipped.
+- New test: `node --test tests/court-bench-card-label.test.js` — fails before the fix (2/2), passes after (2/2).
+- Focused court suite (128 tests): 125 pass, 0 fail, 3 skipped.
 - `node --test tests/launcher-inventory-pin.test.js` — passes (2/2).
 - Did not run the complete project test suite, and did not view the Court screen in a browser.
