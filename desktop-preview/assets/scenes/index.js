@@ -39,8 +39,8 @@ const SCENE_PAINT = {
     "file": "house-office.webp",
     "width": 830,
     "height": 464,
-    "bytes": 23092,
-    "sha256": "99c9c9125153464b1473dfc0e4a40198b1f0cb4ce31b3e62d5284398f6dc8813"
+    "bytes": 23616,
+    "sha256": "3877600804a584bfd993730ecda32b5ef7745f96b6bd3c67208d576a66d598ef"
   },
   "senate-office": {
     "file": "senate-office.webp",
@@ -125,5 +125,19 @@ const SCENE_PAINT = {
     "height": 576,
     "bytes": 243190,
     "sha256": "ffe7d6a00f2f19c5868de0b2c844daac4cbb98f25a8005ae9db566c0a929fb9c"
+  },
+  "people-hall": {
+      "file": "people-hall.webp",
+      "width": 1024,
+      "height": 576,
+      "bytes": 34186,
+      "sha256": "eae063464aa61cb11fdfec24408d78a07084c3e3d08e86596bb7b6b013ffbafb"
+  },
+  "situation-room": {
+      "file": "situation-room.webp",
+      "width": 1024,
+      "height": 576,
+      "bytes": 28848,
+      "sha256": "ac9ef1f6a10efee166d5a739155f1547ab41dd399fa87295671862c3aa63bbf9"
   }
 };
