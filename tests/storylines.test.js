@@ -141,3 +141,75 @@ test("housing stories start in the player's home state only under real housing s
   assert.equal(r.low, false, "a mildly stressed state far down the ranking gets no housing story without an agenda");
   assert.equal(r.agenda, true, "a housing plank puts it back");
 });
+
+test("budget standoff: needs thin reserves and an opposing legislature, branches, and a state with no line-item veto cannot strike items", () => {
+  const g = gov("OH", "D", 860);
+  g.run("G.me.budq=undefined;G.n.q=Math.max(G.n.q,8);G.S.OH.res=0");
+  g.run("members('SH').forEach(m=>{m.p='R'})"); // an opposing house
+  let started = false; for (let i = 0; i < 80 && !started; i++) { g.run("G.n.q++;G.me.budq=undefined;budTick()"); started = g.run("sxOpen().some(s=>s.k=='bud')"); }
+  assert.ok(started, "starts with thin reserves and a house run by the other party");
+  const sid = g.run("sxOpen().find(s=>s.k=='bud').id"), r0 = g.run("sxRes('OH')");
+  g.run(`G.cap=4;sxOpen().find(s=>s.id==${sid}).d.way='';STY.bud.act(sxOpen().find(s=>s.id==${sid}),'cut')`);
+  assert.ok(g.run("sxRes('OH')") > r0, "cuts raise reserves through the real ledger");
+  const a = g.run(`JSON.stringify(STY.bud.ask(Object.assign(sxMake('bud','IN',{},{gap:100,opp:1},'x'),{})))`);
+  g.run("G.home='IN'"); const h = g.run("hasIV('IN')"), h2 = g.run("hasIV('OH')"); g.run("G.home='OH'");
+  assert.equal(h, false, "Indiana's governor has no line-item veto"); assert.equal(h2, true);
+  const none = gov("OH", "D", 861); none.run("G.S.OH.res=1e5"); for (let i = 0; i < 40; i++) none.run("G.n.q++;G.me.budq=undefined;budTick()");
+  assert.ok(!none.run("sxOpen().some(s=>s.k=='bud')"), "no standoff while reserves are healthy");
+});
+test("a governor's main industry story follows the state's own concentration, and the aid changes the model", () => {
+  const g = gov("WY", "R", 862); assert.equal(g.run("indLQ().k"), "agr", "Wyoming's concentrated sector is energy and farming");
+  const oh = gov("OH", "D", 863); assert.equal(oh.run("indLQ().k"), "mfg");
+  g.run("G.me.indq=undefined;G.n.q=Math.max(G.n.q,8)"); for (let i = 0; i < 400 && !g.run("sxOpen().some(s=>s.k=='sec')"); i++) g.run("G.n.q++;G.me.indq=undefined;indTick()");
+  assert.ok(g.run("sxOpen().some(s=>s.k=='sec')"), "the story starts");
+  const f0 = g.run("G.S.WY.ec.ind[0].f"); g.run("(()=>{const s=sxOpen().find(s=>s.k=='sec');G.S.WY.res=1e3;STY.sec.act(s,'tax')})()");
+  assert.ok(g.run("G.S.WY.ec.ind[0].f") > f0, "tax relief raises the sector's output through sxJobs");
+});
+test("budget standoff runs start to finish in a real career, with and without a line-item veto, and reserves under 6% of revenue are enough to start it", () => {
+  for (const [st, pt, iv] of [["CA", "R", true], ["IN", "D", false]]) {
+    const g = gov(st, pt, 77); assert.equal(g.run("hasIV(G.home)"), iv);
+    const seen = []; let stage1 = false, ended = false;
+    const keep = () => { if (g.run("G.off") !== 1) g.run(`setExec('gov',{nm:G.me.nm,p:'${pt}',ideo:0,int:50,id:0,P:1},"defeated");G.off=1`); };
+    for (let q = 0; q < 60 && !ended; q++) {
+      g.run("G.cap=4;if(G.en)enClose()");
+      const o = g.run("(()=>{const s=sxOpen().find(x=>x.k=='bud');if(!s)return null;const it=G.inbox.find(i=>i.st=='open'&&i.sid==s.id);return it?JSON.stringify({id:s.id,stg:s.stg,due:it.due,ask:s.askId}):null})()");
+      if (o) { const d = JSON.parse(o); if (d.stg === 1) stage1 = true; seen.push(d.stg); g.run(`sxDo(${d.id},'${d.stg === 0 ? "hold" : "split"}',${d.stg},${d.due},${JSON.stringify(d.ask)})`); }
+      g.run("tick(1)"); keep(); if (seen.includes(1) && !g.run("sxOpen().some(s=>s.k=='bud')")) ended = true;
+    }
+    assert.deepEqual(seen.slice(0, 2), [0, 1], st + ": the first decision, then the deadline decision three quarters later");
+    assert.ok(stage1 && ended, st + ": the standoff ends after the second decision");
+  }
+  const g = gov("OH", "D", 860); g.run("members('SH').forEach(m=>{m.p='R'});G.me.budq=undefined;G.n.q=Math.max(G.n.q,8)");
+  const R = +g.run("(budR(G.home).rev)"); g.run(`G.S.OH.res=${0.07 * R}/G.S.OH.pop`); let n = 0; for (let i = 0; i < 60; i++) { g.run("G.n.q++;G.me.budq=undefined;budTick()"); n += g.run("sxOpen().some(s=>s.k=='bud')") ? 1 : 0; g.run("sxOpen().filter(s=>s.k=='bud').forEach(s=>s.open=0)"); }
+  assert.equal(n, 0, "7% of revenue in reserve is healthy enough");
+  g.run(`G.S.OH.res=${0.05 * R}/G.S.OH.pop`); let m = 0; for (let i = 0; i < 60 && !m; i++) { g.run("G.n.q++;G.me.budq=undefined;budTick()"); m = g.run("sxOpen().some(s=>s.k=='bud')") ? 1 : 0; }
+  assert.equal(m, 1, "5% of revenue in reserve starts it");
+});
+test("industry aid is priced to the state: small states can afford the options, and an empty reserve is stated plainly", () => {
+  for (const [st, pt, sd] of [["WY", "R", 862], ["NV", "D", 865], ["MI", "D", 866], ["OH", "D", 863]]) {
+    const g = gov(st, pt, sd); g.run("G.me.indq=undefined;G.n.q=Math.max(G.n.q,8)"); for (let i = 0; i < 600 && !g.run("sxOpen().some(s=>s.k=='sec')"); i++) g.run("G.n.q++;G.me.indq=undefined;indTick()");
+    if (!g.run("sxOpen().some(s=>s.k=='sec')")) continue;
+    const r = JSON.parse(g.run(`JSON.stringify((()=>{const z=G.S[G.home],s=sxOpen().find(s=>s.k=='sec'),M=secM(s.d);return{M,rev:Math.round(rev(z)*z.pop),res:Math.round(sxRes(G.home)),opts:STY.sec.ask(s).opts.map(o=>({id:o.id,lock:!!o.lock}))}})())`));
+    assert.ok(r.M <= Math.round(r.rev * .02) + 1, st + ": aid is at most 2% of a year's revenue, " + r.M + " of " + r.rev);
+    if (r.res >= r.M) assert.ok(!r.opts.find(o => o.id === "tax").lock, st + ": tax relief is open when the reserve covers it");
+  }
+  const g = gov("WY", "R", 862); g.run("G.me.indq=undefined;G.n.q=Math.max(G.n.q,8)"); for (let i = 0; i < 400 && !g.run("sxOpen().some(s=>s.k=='sec')"); i++) g.run("G.n.q++;G.me.indq=undefined;indTick()");
+  g.run("G.S.WY.res=0"); assert.match(g.run("STY.sec.ask(sxOpen().find(s=>s.k=='sec')).why"), /cannot pay for either program/);
+  g.run("G.S.WY.res=1e3"); assert.doesNotMatch(g.run("STY.sec.ask(sxOpen().find(s=>s.k=='sec')).why"), /cannot pay/);
+});
+test("a governor is shown housing and plant-closing stories only for their own state", () => {
+  const g = gov("OH", "D", 864);   g.run("for(const st in G.S){G.S[st].ec.hs.rt=1.4;G.S[st].h=H0*1.4}G.S.OH.ec.hs.rt=1.7;G.S.OH.h=H0*1.7");
+  const sc = JSON.parse(g.run("JSON.stringify([...STY.hou.scan(),...STY.clo.scan()].map(c=>c.sc))")); assert.ok(sc.length >= 1 && sc.every(x => x === "OH"), JSON.stringify(sc));
+});
+
+test("the main-industry story needs a sector that BLS state employment confirms (location quotient 1.2 or more), and the item-veto list has six states", () => {
+  const fs = require("fs"), rows = fs.readFileSync(__dirname + "/../docs/research/data/bls-state-industry-2026-11.csv", "utf8").trim().split("\n").slice(1).map(l => l.split(",")), US = rows.find(r => r[0] === "US");
+  const col = { agr: 2, mfg: 3, fin: 4, pro: 5, hos: 6 }, lq = (st, k) => { const r = rows.find(x => x[0] === st); return (+r[col[k]] / +r[1]) / (+US[col[k]] / +US[1]); };
+  const ok = JSON.parse(load().run("JSON.stringify(INDOK)"));
+  for (const [st, k] of Object.entries(ok)) assert.ok(lq(st, k) >= 1.2, st + " " + k + " location quotient " + lq(st, k).toFixed(2));
+  assert.ok(lq("CA", "pro") < 1.2, "California's professional services are not concentrated enough in BLS data");
+  const ca = gov("CA", "D", 870); assert.equal(ca.run("indLQ()"), null, "an unconfirmed state gets no industry story");
+  const mi = gov("MI", "D", 871); assert.equal(mi.run("indLQ().k"), "mfg");
+  const none = JSON.parse(load().run('JSON.stringify(["IN","NV","NH","NC","RI","VT","MD","OH"].map(s=>[s,hasIV(s)]))'));
+  assert.deepEqual(none.filter(x => !x[1]).map(x => x[0]), ["IN", "NV", "NH", "NC", "RI", "VT"], "Maryland has an item veto over items the legislature adds since the fiscal 2024 budget");
+});
