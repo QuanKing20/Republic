@@ -33,6 +33,7 @@ const Opening = (() => {
     </g></svg>`;
   }
   function switcher(){
+    if(!(ST&&ST.dsg))return ""; // design switches live in Settings (Opening screen designs), off by default
     return `<nav aria-label="Presentation" class="op-switch">${names.map((n,i)=>{
       const k="ABC"[i];return `<button type="button" data-k="op-${k}" onclick="Opening.choose('${k}')" aria-pressed="${mode===k}">${k} <span>${n}</span></button>`;
     }).join("")}<button onclick="Preview.open()">Designs</button></nav>`;
@@ -85,7 +86,7 @@ const Opening = (() => {
       "Enter office now or earn your first seat. Then pick a state and district.",
       "Check your record. Select any step to revise it."];
     if(pfOn()&&i===0){
-      const n=Math.ceil(PFL.length/PF_PAGE);
+      const n=Math.max(1,Math.ceil(pfList().length/PF_PAGE));
       const pages=repeat(n,j=>`<option value="${j}" ${j===(NG.pgp||0)?"selected":""}>${j+1}</option>`);
       return index+`<div class="op-jump"><label>Page <select aria-label="Portrait page" onchange="ngGalleryPage(Number(this.value)-(NG.pgp||0))">${pages}</select> of ${n}</label></div>
         <h2>${titles[0]}</h2><p class="lede">${subtitles[0]}</p><div id="pfg">${pfGridH()}</div>`;
