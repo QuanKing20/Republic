@@ -51,3 +51,11 @@ test("when the state has its own filing calendar the card says when filing close
   run("globalThis.filingOpen=()=>false"); assert.match(text(run("officeElectionH()")), /The filing deadline for this election has passed\./);
   assert.doesNotMatch(text(run("officeElectionH()")), /Filing closes/);
 });
+test("where the real-scale money layer exists the card prints this state's dollars, not the game's flat figure", () => {
+  const run = fresh(); run("G.n.q=1");
+  run(`globalThis.mny=(x,k,st)=>"R$"+Math.round(x)+k+st`);
+  const h = text(run("officeElectionH()"));
+  assert.match(h, /about R\$144seatOH/, "the cost of a well-funded race goes through mny with the office and the home state");
+  assert.match(h, /You have R\$0seatOH/); assert.match(h, /At about R\$21seatOH a fundraising slot/);
+  assert.doesNotMatch(h, /\$144,000/);
+});
