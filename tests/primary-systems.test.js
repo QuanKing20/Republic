@@ -29,3 +29,15 @@ test("ranked-choice counting in November: the independent's voters go to the nea
   assert.equal(w(V, .15, "TX"), "D", "plurality elsewhere: the leader wins");
   assert.equal(w({ D: .55, R: .30, I: .15 }, .15, "ME"), "D", "a first-round majority wins");
 });
+test("election night says when ranked-choice transfers change the winner, and a tie between the major parties goes the same way in both counts", () => {
+  const run = game();
+  const C = `{st:"ME",k:"uss",ch:"USS",yr:2030,nom:{D:{id:1,nm:"Dee Dunn",p:"D",ideo:-.5},R:{id:2,nm:"Ray Ames",p:"R",ideo:.5}},ind:{id:3,nm:"Ivy Lowe",p:"I",ideo:.2}}`;
+  const flip = run(`raceStory(${C},{V:{D:.40,R:.38,I:.22},w:"R"},false,false)`);
+  assert.match(flip, /^Ray Ames \(R\) won the .* race on ranked-choice transfers\./, flip);
+  assert.match(flip, /Dee Dunn \(D\) led the first count with 40\.0% but fell short of a majority/, flip);
+  assert.match(flip, /First-round results: .*Dee Dunn \(D\) 40\.0%/, flip);
+  const plain = run(`raceStory(${C},{V:{D:.40,R:.38,I:.22},w:"D"},false,false)`);
+  assert.doesNotMatch(plain, /ranked-choice/, "when the leader also wins the count, nothing is said about transfers");
+  const tie = JSON.parse(run(`JSON.stringify((()=>{const V={D:.4,R:.4,I:.2},C=${C};return [rcvWin(V,{wD:.5},C),winP(V)]})())`));
+  assert.equal(tie[0], tie[1], "tied major parties: rcvWin agrees with winP");
+});
