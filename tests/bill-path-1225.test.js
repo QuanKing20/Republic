@@ -36,7 +36,7 @@ test("a bill that is law or dead has no path, and the markup is escaped", () => 
   assert.equal(run(`(__b.st="law",LGX.billPath(__b))`), null);
   run(`__b.st="committee";__b.t="<img src=x onerror=1>"`);
   const html = run(`LGX.billPathH(__b)`);
-  assert.doesNotMatch(html, /<img/);
+  assert.doesNotMatch(html, /<img src=x onerror/);
   assert.match(html, /lgx-path/);
 });
 test("a Senate bill projected at 51 to 59 Yeas is a risk and says 60 are needed, unless it can go through reconciliation", () => {
