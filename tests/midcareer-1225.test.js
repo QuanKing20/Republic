@@ -227,3 +227,21 @@ test("two results with the same headline keep separate charts, and a split presi
   const t = run(`(()=>{const C={k:"pres",nom:{D:{nm:"Dee Lee",p:"D"},R:{nm:"Ray Poe",p:"R"}},ind:null};const r={ev:{D:210,R:328},V:{D:.485,R:.479},st:{},P:[]};contestPopularShares=()=>({D:.485,R:.479});return raceStory(C,r,true,false)})()`);
   assert.match(t, /Ray Poe \(R\) won the presidential race with 328 electoral votes, despite finishing second in the popular vote: 47\.9% to 48\.5% for Dee Lee/);
 });
+
+test("economy, executive and courts centerpieces draw real state and sit after the hero", () => {
+  const run = career("OH", 5, 10);
+  run(`G.off=1`);
+  const before = run("JSON.stringify([G.n.q,G.n.hist.length,G.ct.cs.length,Object.keys(G.pool).length])");
+  const eco = run("cpEconH()"), exe = run("cpExecH()"), crt = run("cpCourtsH()");
+  assert.equal(run("JSON.stringify([G.n.q,G.n.hist.length,G.ct.cs.length,Object.keys(G.pool).length])"), before, "rendering changes nothing");
+  assert.equal((eco.match(/class="cp-tile /g) || []).length, 4);
+  assert.match(eco, /Real growth[\s\S]*Inflation[\s\S]*Unemployment[\s\S]*policy rate/);
+  assert.match(eco, /<polyline points="[\d., ]+"/);
+  const n = run("ags(exLv()||'S').length");
+  assert.equal((exe.match(/class="cp-ag"/g) || []).length, n, "one cell per department");
+  assert.match(exe, /aria-label="Performance \d+ of 100"/);
+  assert.match(crt, /class="cp-bench" role="img" aria-label="\d+ liberal, \d+ moderate, \d+ conservative, \d+ vacant"/);
+  assert.equal((crt.match(/<li class="(on)?"><b>\d+<\/b>/g) || []).length, 4, "four docket stages");
+  assert.match(run(`cpInsert("Economy",'<section><header>H</header></section><p>x</p>')`), /<\/header><section class="cp cp-econ"/);
+  assert.match(run(`cpInsert("Executive",'<div class="xhero"></div><div class="xg-wrap"></div>')`), /xhero"><\/div><section class="cp cp-exec"[\s\S]*<div class="xg-wrap"/);
+});

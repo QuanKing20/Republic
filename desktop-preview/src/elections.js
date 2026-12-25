@@ -416,10 +416,52 @@ function cpCareerH() {
   else { const y = ["seat", "gov", "ush", "uss", "pres"].map(k => { try { return calNext(k, null, NEXTY()); } catch (e) { return null; } }).filter(Boolean).sort()[0]; if (y) nx = `<li class="cp-next"><i class="cp-dot cp-open"></i><time>${y}</time><span>The next general election</span></li>`; }
   return `<section class="cp cp-career" aria-label="Your career"><ol class="cp-tl">${nodes.join("")}${nx}</ol></section>`;
 }
+function cpSpark(vals, w, h) {
+  const v = vals.filter(Number.isFinite); if (v.length < 2) return "";
+  const lo = Math.min(...v), hi = Math.max(...v), sp = hi - lo || 1;
+  const pts = v.map((x, i) => `${(i / (v.length - 1) * w).toFixed(1)},${(h - 2 - (x - lo) / sp * (h - 4)).toFixed(1)}`).join(" ");
+  const last = pts.split(" ").pop().split(",");
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${last[0]}" cy="${last[1]}" r="3" fill="currentColor"/></svg>`;
+}
+// Economy: four vital signs from the model's own quarterly history, each with its direction since last quarter.
+function cpEconH() {
+  const H = (G.n.hist || []).slice(-12); if (H.length < 2) return "";
+  const T = [["Real growth", 2, 1, "A quarter earlier"], ["Inflation", 3, 0, ""], ["Unemployment", 4, -1, ""], ["Federal policy rate", 5, 0, ""]];
+  const tiles = T.map(([l, i, good]) => {
+    const v = H.map(r => r[i]), now = v[v.length - 1], d = now - v[v.length - 2];
+    const dir = Math.abs(d) < 0.05 ? "flat" : d > 0 ? "up" : "down", tone = !good || dir == "flat" ? "n" : (d * good > 0 ? "g" : "b");
+    return `<div class="cp-tile cp-t-${tone}" role="listitem"><span class="cp-tl-l">${l}</span><b>${f1(now)}%</b><span class="cp-tl-d">${dir == "flat" ? "Unchanged" : (dir == "up" ? "Up " : "Down ") + f1(Math.abs(d)) + " points"} since last quarter</span>${cpSpark(v, 150, 36)}</div>`;
+  }).join("");
+  return `<section class="cp cp-econ" aria-labelledby="cp-econ-t"><header><span class="cp-kick">Vital signs</span><h2 id="cp-econ-t">Where the economy stands</h2></header><div class="cp-tiles" role="list">${tiles}</div><small class="cp-foot">National model, latest ${H.length} quarters. Green is a change in the direction people want; amber is a change they would not.</small></section>`;
+}
+// Executive: every department on one board: its head, and how well it is performing.
+function cpExecH() {
+  if (!G.ex) return ""; const l = exLv() || "S", L = ags(l) || []; if (!L.length) return "";
+  const avg = Math.round(L.reduce((s, a) => s + (a.perf || 0), 0) / L.length);
+  const cells = L.map(a => {
+    const h = headOf(a), p = Math.round(a.perf || 0), tone = p < 40 ? "b" : p < 60 ? "w" : "g", nm = agNm(l, a.id).replace("State Department of ", "").replace("Department of ", "");
+    return `<div class="cp-ag" role="listitem"><span class="cp-ag-f">${h ? portrait(h, 40) : `<i class="cp-vac" title="No confirmed head">?</i>`}</span><span class="cp-ag-t"><b>${esc(nm)}</b><small>${h ? esc(h.nm) : "Acting head only"}</small></span><span class="cp-ag-bar cp-t-${tone}" role="img" aria-label="Performance ${p} of 100"><i style="width:${p}%"></i></span><span class="cp-ag-n">${p}</span></div>`;
+  }).join("");
+  return `<section class="cp cp-exec" aria-labelledby="cp-exec-t"><header><span class="cp-kick">The administration</span><h2 id="cp-exec-t">How the departments are performing: ${avg} of 100 on average</h2></header><div class="cp-ags" role="list">${cells}</div></section>`;
+}
+// Courts: the bench's balance and where the docket stands, for the level the Courts tab is showing.
+function cpCourtsH() {
+  if (!G.ct) return ""; const lv = (typeof CTV !== "undefined" && CTV) || (G.off == 0 || G.off == 1 ? "S" : "F"), cs = (G.ct.cs || []).filter(c => c.lv == lv);
+  let m; try { m = benchMix(lv); } catch (e) { return ""; }
+  const seats = (G.ct.sc[lv] || []).length, tot = Math.max(1, seats), seg = (n, c, t) => n ? `<span class="cp-seg cp-${c}" style="flex:${n}" title="${t}: ${n}"><b>${n}</b> ${t}</span>` : "";
+  const vac = seats - m.n, ST = [["inj", "Injunction"], ["trial", "Trial"], ["appeal", "Appeal"], ["sc", "Supreme Court"]];
+  const stages = ST.map(([k, t]) => { const n = cs.filter(c => c.st == k).length; return `<li class="${n ? "on" : ""}"><b>${n}</b><span>${t}</span></li>`; }).join("");
+  const closed = cs.filter(c => c.st == "closed").length;
+  return `<section class="cp cp-courts" aria-labelledby="cp-courts-t"><header><span class="cp-kick">The judiciary</span><h2 id="cp-courts-t">${lv == "F" ? "The Supreme Court" : "The state’s high court"}: ${m.n} of ${seats} seats filled</h2></header><div class="cp-court-grid"><div><h3>The bench</h3><div class="cp-bench" role="img" aria-label="${m.lib} liberal, ${m.mid} moderate, ${m.con} conservative, ${vac} vacant">${seg(m.lib, "lib", "liberal")}${seg(m.mid, "mid", "moderate")}${seg(m.con, "con", "conservative")}${vac ? `<span class="cp-seg cp-vac2" style="flex:${vac}" title="Vacant: ${vac}"><b>${vac}</b> vacant</span>` : ""}</div><small class="cp-foot">Alignment of sitting justices, not predicted votes.</small></div><div><h3>The docket</h3><ol class="cp-stages">${stages}</ol><small class="cp-foot">${cs.filter(c => c.st != "closed").length} case${cs.filter(c => c.st != "closed").length == 1 ? "" : "s"} pending${closed ? `, ${closed} decided` : ""}. Each case moves left to right.</small></div></div></section>`;
+}
+function cpAfterFirst(html, add, tag) { tag = tag || "</section>"; const i = html.indexOf(tag); return i < 0 ? add + html : html.slice(0, i + tag.length) + add + html.slice(i + tag.length); }
 function cpInsert(tab, html) {
   let add = "";
-  try { add = tab == "Elections" ? cpRoadH() : tab == "Office" ? cpCareerH() : ""; } catch (e) { add = ""; }
+  try { add = tab == "Elections" ? cpRoadH() : tab == "Office" ? cpCareerH() : tab == "Economy" ? cpEconH() : tab == "Executive" ? cpExecH() : tab == "Courts" ? cpCourtsH() : ""; } catch (e) { add = ""; }
   if (!add) return html;
+  if (tab == "Economy") return cpAfterFirst(html, add, "</header>");
+  if (tab == "Executive") { const j = html.indexOf('<div class="xg-wrap'); if (j >= 0) return html.slice(0, j) + add + html.slice(j); }
+  if (tab == "Courts" || tab == "Executive") return cpAfterFirst(html, add);
   const m = tab == "Office" ? html.match(/<div class="office-front"/) : html.match(/<div class="(?:el-[abc]-grid)"|<section class="el-/);
   return m ? html.slice(0, m.index) + add + html.slice(m.index) : add + html;
 }
