@@ -402,7 +402,7 @@
     else if (kind === "other") personal = "Result of this race.";
     const shareLine = onBallot(en) ? '<span class="nva-your-share">Your final share: <b>' + f1H(en.myShare) + '%</b></span>' : "";
     const poll = pollNote(en);
-    return '<div class="res broadcast-result nva-result"><div class="nva-result-head"><div><div class="broadcast-result-kicker">Official result' +
+    return '<div class="res broadcast-result nva-result nva-k-' + escH(kind) + ' nva-w-' + (party ? escH(party.charAt(0).toLowerCase()) : "x") + '"><div class="nva-result-head"><div><div class="broadcast-result-kicker">Official result' +
       (party ? ' · ' + escH(party) : '') + '</div><h3 id="broadcast-winner">' + escH(resultWins(en)) + '</h3>' +
       ((personal || shareLine) ? '<p class="nva-personal">' + escH(personal) + (personal && shareLine ? ' ' : '') + shareLine + '</p>' : '') +
       '</div><div class="nva-final-stamp">FINAL' + (env.hasFrames ? ' · 100% REPORTING' : '') + '</div></div>' +
