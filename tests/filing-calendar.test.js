@@ -72,3 +72,25 @@ test("older saves keep the old calendar", () => {
   assert.equal(run('filQ("TX")'), 0); assert.equal(run('priQ("TX")'), 1);
   assert.equal(run('filTxt("TX",2028)'), "the end of March 2028");
 });
+
+test("a player who starts in a state with a deadline in the year before still gets a full chance to file", () => {
+  for (const st of ["AR", "IL", "MS", "NC", "TX"]) {
+    for (const start of ["office", "organizer", "citizen"]) {
+      const run = runtime(ROOT);
+      run(`render=()=>{};startFresh();newGame({st:"${st}",pt:"D",sd:6,nm:"T",start:"${start}",age:40,se:"comp"});G.intro=0;MN.on=0;G.en=null`);
+      assert.equal(run("G.n.q"), 0, "every career begins in the first quarter of 2027");
+      assert.equal(run("filingOpen()"), true, `${st} ${start}: the window is open on day one`);
+      const left = run("filingLeft()");
+      assert.ok(left === null || left >= (st === "MS" ? 0 : 3), `${st} ${start}: enough quarters remain (got ${left})`);
+      assert.match(run('filTxt(G.home,NEXTY())'), st === "MS" ? /^the end of March 2027$/ : /^(November|December) \d+, 2027$/, st + ": Mississippi's first election is the 2027 state one, which keeps the plain calendar");
+      assert.match(run('filTxt(G.home,2028)'), /^(November|December) \d+, 2027$/, st + ": the 2028 election closes in the year before");
+    }
+  }
+  // the early deadline closes the window when the election year begins, not before
+  const run = runtime(ROOT);
+  run('render=()=>{};startFresh();newGame({st:"TX",pt:"D",sd:6,nm:"T",start:"organizer",age:40,se:"comp"});G.intro=0;MN.on=0;G.en=null');
+  for (let i = 0; i < 3; i++) run("tick(1);try{if(G.en&&!G.en.seen){enSkip();enClose()}}catch(e){}");
+  assert.equal(run("G.n.q"), 3); assert.equal(run("filingOpen()"), true, "open in the last quarter before 2028");
+  run("tick(1);try{if(G.en&&!G.en.seen){enSkip();enClose()}}catch(e){}");
+  assert.equal(run("filingOpen()"), false, "closed once 2028 begins");
+});

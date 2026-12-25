@@ -31,7 +31,7 @@ function grTick(){if(!grCit())return;const g=grS(),q=G.n.q,o=oo(),st=ooStand(),o
 // The state legislative seat can be off the ballot in the coming cycle while filing is open for other offices; say which.
 function seatOffCycle(){return filingOpen()&&!seatUpC(G.home,"SH",NEXTY(),calSeatM("seat",NEXTY()))}
 function seatNextYr(){try{return calNext("seat")}catch(e){return null}}
-function filingLeft(){if(!filingOpen()||!seatUpC(G.home,"SH",NEXTY(),calSeatM("seat",NEXTY())))return null;return(NEXTY()-2027)*4+filQ(G.home)-G.n.q}
+function filingLeft(){if(!filingOpen()||!seatUpC(G.home,"SH",NEXTY(),calSeatM("seat",NEXTY())))return null;return(NEXTY()-2027)*4+filQ(G.home,NEXTY())-G.n.q}
 // Passive collection obeys the same ballot deadline and qualification as manual collection.
 function grCanCollect(){const left=filingLeft();return left!=null&&left>=0&&G.run!=="seat"&&grSigNeed()>petHave("seat")&&balRoute("seat").route!=="filed"}
 const filingSoon=()=>{const l=filingLeft();return l!=null&&l>=0&&l<=4};

@@ -17,6 +17,8 @@ FEC, "2026 Congressional Primary Dates and Candidate Filing Deadlines for Ballot
 - The 2026 pattern applies to every cycle and every office. State and local offices, other years and later changes are not in the FEC table.
 - Split or one-off 2026 schedules (Alabama's four-district August primary, Louisiana's November House primary, Virginia's Senate date) are not permanent rules.
 - Presidential races use the player's home state.
+- Elections in odd-numbered years (state offices only: Kentucky, Louisiana, Mississippi, New Jersey, Virginia) keep the plain calendar (filing closes with the first quarter, primary in the second), because the FEC table covers federal races and Mississippi's December 2026 deadline cannot apply to a 2027 state election. Found by a test that starts a career in Mississippi.
+- Alabama's 11 August primary (four districts) was a special primary set by the governor after the Supreme Court lifted the block on the 2023 map, with no runoff (APR, CT Public and AP Decision Notes, found by search); Alabama's normal calendar is the May date. Louisiana's House primary on 3 November 2026 followed *Louisiana v. Callais* (FEC note 4). Neither carries into later cycles.
 - Independent and third-party petition deadlines (the FEC's last column) are not modelled; the game uses the primary deadline for every route.
 
 ## Verification
