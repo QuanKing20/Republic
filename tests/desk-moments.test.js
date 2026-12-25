@@ -1,19 +1,21 @@
 "use strict";
 // Signing and vetoing are moments: the card says what the executive did, what the bill does, how it passed, and whether a veto
-// held. Real engine, real bill awaiting the Governor's decision (Ohio, seed 5).
+// held. Real engine, a player who really won the governorship (campaign fixture), and a real bill awaiting the decision.
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path");
 const { runtime, ROOT } = require("./lib/desktop-runtime.js");
 function pending() {
-  const run = runtime(ROOT);
-  run(`render=()=>{};startFresh();newGame(${JSON.stringify({ st: "OH", pt: "D", sd: 5, ix: -40, se: "comp", nm: "Dana Whitfield", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: "office" })});G.intro=0;G.inbox=[];MN.on=0`);
-  for (let i = 0; i < 13; i++) run("tick(1)");
-  run("G.en=null;G.off=1;syncSeat();setExec('gov',G.me);G.cap=4");
+  // A real sitting Governor: the fixture wins Vermont's governor race through the campaign engine, then the game runs to a bill
+  // awaiting the Governor's decision. Nothing is forced.
+  const { discover } = require("../tools/qa/comparison-v4/election-night-fixtures.js");
+  const r = discover().govWin; assert.ok(r, "a governor-win fixture exists");
+  const run = runtime(ROOT); run("render=()=>{};startFresh();MN.on=0"); run(`loadText(${JSON.stringify(r.g.run("saveText()"))})`);
+  assert.equal(run("G.off"), 1, "the player really holds the governorship");
   let id = null;
-  for (let i = 0; i < 12 && id == null; i++) { run("tick(1)"); id = run("(G.bills.find(b=>b.st=='exec'&&b.wait&&b.sp.id!=0)||{}).id"); }
+  for (let i = 0; i < 20 && id == null; i++) { run("tick(1);if(G.en)enClose()"); id = run("(G.bills.find(b=>b.st=='exec'&&b.wait&&b.sp.id!=0)||{}).id"); }
   assert.ok(id != null, "a bill awaits the Governor");
   return { run, id, save: run("saveText()") };
 }
-const decide = (p, act) => { const run = runtime(ROOT); run("render=()=>{};startFresh();MN.on=0"); run(`loadText(${JSON.stringify(p.save)});G.act["x${p.id}"]=${act};G.mm=[];tick(1)`); return run; };
+const decide = (p, act) => { const run = runtime(ROOT); run("render=()=>{};startFresh();MN.on=0"); run(`loadText(${JSON.stringify(p.save)});G.act["x${p.id}"]=${act};G.mm=[];if(G.en)enClose();tick(1)`); return run; };
 test("signing someone else's bill gives a 'You signed it into law' moment with real content", () => {
   const p = pending(), run = decide(p, 1);
   const m = JSON.parse(run(`JSON.stringify((G.mm||[]).find(x=>x.k=="law${p.id}"))`));
