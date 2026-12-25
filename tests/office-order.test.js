@@ -41,3 +41,9 @@ test("the Office desk markup lists the signature before the request and the lett
   assert.ok(a > 0 && r > 0 && l > 0, "all three rows present");
   assert.ok(a < r && r < l, `order: signature ${a}, request ${r}, letter ${l}`);
 });
+
+test("a follow-up to the player's own choice outranks another executive item that is due sooner", () => {
+  const g = previewLoader()(); g.run('newGame({st:"OH",pt:"D",sd:33,nm:"Rank QA",start:"office",age:41,se:"safe"});G.intro=0;MN.on=0;render=function(){}');
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const q=G.n.q,rec={k:"exec",pri:9,due:q+3,fu:1},bud={k:"exec",pri:4,due:q+1};return{rec:deskRank(rec),bud:deskRank(bud),first:[bud,rec].sort(inboxOrder)[0]===rec}})())`));
+  assert.ok(r.rec > r.bud, JSON.stringify(r)); assert.equal(r.first, true);
+});
