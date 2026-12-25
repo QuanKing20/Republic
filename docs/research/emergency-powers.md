@@ -18,3 +18,24 @@ Scope: how long a governor's emergency declaration lasts in the game, and how a 
 ## Simplifications
 
 Real limits are measured in days; the game is quarterly, so durations round to whole quarters. Some states have no limit; the game does not model that. Emergency powers differ by what they unlock; the game applies one set of authority terms (`ordAuth`).
+
+## Fixed limits by state (added in the governing accuracy audit; source read)
+
+Source: NCSL, "Legislative Oversight of Emergency Executive Powers" (26 Sept 2022), Appendix A, read as reproduced in the Wyoming Legislative Service Office fact sheet "Limits on Executive Authority in Other States" (https://wyoleg.gov/InterimCommittee/2024/07-2024042215-03LimitsonExecutiveAuthorityinOtherStatesFactSheet.pdf). The NCSL page itself returned 403. Laws have changed since 2022: every row is **to verify** against current statute.
+
+| State | Limit without legislative action | Game |
+|---|---|---|
+| Alaska | 30 days (disaster and war emergencies) | 1 quarter |
+| Kansas | 15 days, extendable by the Legislative Coordinating Council in 30-day steps | 1 |
+| Kentucky | 30 days (SB 1, 2021; from a news summary, not the statute) | 1 |
+| Michigan | 28 days | 1 |
+| Minnesota | 5 days, up to 30 with the Executive Council | 1 |
+| Montana | 45 days | 1 |
+| North Carolina | 60 days if the Council of State concurs (N.C.G.S. 166A-19.20) | 1 |
+| South Carolina | 15 days without the General Assembly | 1 |
+| Utah | 30 days | 1 |
+| Washington | 30 days for waivers of statutory obligations | 1 |
+| Wisconsin | 60 days | 1 |
+| Virginia, West Virginia | earlier audit entry; no source re-read | 1 |
+
+Florida limits each order to 60 days but allows renewal, and Maine's 30 days can be renewed by the governor, so neither ends the emergency: default. Georgia requires a special session for public-health emergencies; Oklahoma, New Hampshire (90-day address), North Dakota (public health only) and the Virgin Islands are not a fixed end. In Alabama, Arizona, Arkansas, California, Colorado, Connecticut, Delaware, Hawaii, Louisiana, Massachusetts, Mississippi, Nevada, New Jersey, New Mexico, New York, Ohio, Pennsylvania, Rhode Island, South Dakota, Tennessee, Texas, Vermont, Wyoming and others the compilation lists only termination powers or no relevant provision: the game's two-quarter span is a **simplification**, not a sourced figure.
