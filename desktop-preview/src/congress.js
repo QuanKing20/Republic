@@ -138,7 +138,9 @@ function carryWhip(b,ch){const car=who(b.carry);if(!b.carry||!car||car.P||b.req|
   if(x.debt){x.debt.called=G.n.q;x.debt.bill=b.id;log(b,ch,"whip",`${nm2(car)} called in a favor from ${nm2(m)}, who promised a Yea on the floor.`);if(b.sp.id==0)buzz("whip",`${nm2(car)} collects a favor from ${nm2(m)} for “${b.t}” in the ${CHN[ch]}.`,[car.id,m.id])}
   else{log(b,ch,"whip",`${nm2(car)} worked the floor and won ${nm2(m)}’s commitment for the vote.`);if(b.sp.id==0)buzz("whip",`${nm2(car)} is managing “${b.t}” in the ${CHN[ch]} and has ${nm2(m)}’s vote.`,[car.id,m.id])}}
  return won}
-const chairOK=(c,b,k)=>c&&(c.P?G.act["h"+b.id]!==0&&(G.act["h"+b.id]===1||vote(G.me,bv(b,b.p))>k):vote(c,bv(b,b.ver[b.ch]||b.p))+(c.p==b.sp.p?.25:-.15)+(b.fast?.3:0)>k);
+// A chair weighs a bill from the other party more kindly when members of the chair's own party have signed it: two such co-sponsors ease most of the penalty (bipartisan cosponsorship is associated with committee action for minority-party members too: Harbridge-Yong, Volden and Wiseman, Center for Effective Lawmaking)
+const coRelief=(b,c)=>.09*Math.min(2,(b.cos||[]).filter(id=>{const m=id?who(id):null;return m&&!m.P&&m.p==c.p}).length),
+ chairOK=(c,b,k)=>c&&(c.P?G.act["h"+b.id]!==0&&(G.act["h"+b.id]===1||vote(G.me,bv(b,b.p))>k):vote(c,bv(b,b.ver[b.ch]||b.p))+(c.p==b.sp.p?.25:-.15+coRelief(b,c))+(b.fast?.3:0)>k);
 function stepCommittee(b){const ch=b.ch,C=cmte(ch,b.cm),chair=who(C.chair),M=C.mem.map(who).filter(Boolean),mine=b.sp.id==0&&!b.req;
  if(b.age>8)return kill(b,ch,`Stalled in the ${C.nm} Committee for two years with no action; the session ended.`);
  if(mine&&!b.dn&&b.age>=2&&dieIn(b)<=3&&typeof dyingNote=="function")dyingNote(b,chair,C);

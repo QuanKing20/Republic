@@ -24,7 +24,32 @@ function cosWill(m,b){const P=b.ver[b.ch]||b.p,bb=bv(b,P),v=V(m,bb),x=m.p!=G.me.
 function cosCands(b){const ch=b.ch,A=G.me.al||{},have=b.cos||[],sp=b.sp&&b.sp.id;if(b.sp.id!=0||b.req||!["committee","calendar"].includes(b.st))return[];
  const C=b.cm&&G.cm[ch]?cmte(ch,b.cm):null,M=members(ch).filter(m=>!m.P&&m.id!=sp&&!have.includes(m.id)&&(!C||b.st!="committee"||C.mem.includes(m.id)||true));
  const L=M.map(m=>({m,...cosWill(m,b)})).filter(x=>x.ok||x.v>-.6).sort((p,q)=>(q.ok-p.ok)||q.v-p.v).slice(0,40),out=[];
- const same=L.filter(x=>!x.x).slice(0,3),cross=L.filter(x=>x.x).slice(0,2);return[...same,...cross].sort((p,q)=>(q.ok-p.ok)||q.v-p.v)}
+ // a chair who has declined an other-party bill answers to their own side: put the chair's party first, since their signatures are what move the chair (coRelief)
+ const C2=b.cm&&G.cm[ch]?cmte(ch,b.cm):null,chair=C2&&who(C2.chair),deadlock=!!(b.hs&&chair&&!chair.P&&chair.p!=G.me.p);
+ const same=L.filter(x=>!x.x).slice(0,deadlock?1:3),cross=L.filter(x=>x.x).slice(0,deadlock?4:2);return[...same,...cross].sort((p,q)=>deadlock?((q.x&&q.m.p==chair.p)-(p.x&&p.m.p==chair.p))||(q.ok-p.ok)||q.v-p.v:(q.ok-p.ok)||q.v-p.v)}
+// ---- Splitting a bill the chair will not hear (state legislatures: many state constitutions limit a bill to one subject, a figure still to verify; a sponsor carries the part a committee will take).
+// The plan tests every provision on its own with the chair's own test. Only provisions the chair would hear leave; a spending item split from the tax that paid for it can fail the chair's fiscal test, so a split can come up empty.
+// What stays behind with the original: the rest of the text, its co-sponsors and committed votes. The carried part starts a fresh bill with a fresh clock and no commitments.
+function splitPlan(b){if(!b||b.sp.id!=0||b.req||b.st!="committee"||b.hn||!b.hs||G.off<0||pch()!=b.ch)return null;const P=b.ver[b.ch]||b.p,C=b.cm&&G.cm[b.ch]?cmte(b.ch,b.cm):null,chair=C&&who(C.chair);if(!chair||chair.P)return null;
+ if(P.length<2)return{no:"A one-provision bill cannot be split."};const H=[],R=[];
+ P.forEach((p,i)=>{const t={id:b.id,t:b.t,p:[p],ver:{},sp:b.sp,cmt:{},cos:b.cos||[],ch:b.ch,lvl:b.lvl,cm:b.cm,fast:b.fast};(chairOK(chair,t,0)?H:R).push(i)});
+ if(!H.length)return{no:`Chair ${chair.nm} would not hear any single part of it either.`,chair};
+ if(!R.length)return{no:`Chair ${chair.nm} would hear each part alone, so the objection is to the bill as a whole: change its text instead.`,chair};
+ // The carried bill is a new bill with a new id, and a chair's mood depends on the bill: test the real combination under the id it will get, drop parts until the chair would hear it, and name the committee it would really go to.
+ const id=G.bid,tryIdx=ix=>{const t=Object.assign(mkB(String(b.t).slice(0,48)+" (carried part)",ix.map(i=>({...P[i]})),{id:0,p:G.me.p},h0(),id),{lvl:FEDQ(b.ch)?"F":"S",ch:b.ch,org:b.org||b.ch,st:"committee",age:0,hn:0,pass:{},ver:{},cmt:{},rc:[],hist:[],cos:[]});t.cm=commOf(t);const C2=G.cm[b.ch]&&cmte(b.ch,t.cm),c2=C2&&who(C2.chair);return c2&&(c2.P||chairOK(c2,t,0))?{ix,chair:c2,cm:t.cm}:null};
+ const cand=[H,...H.map(i=>H.filter(j=>j!=i)).filter(x=>x.length),...H.map(i=>[i])];let pick=null;for(const ix of cand){if(pick=tryIdx(ix))break}
+ if(!pick)return{no:`Chair ${chair.nm} would hear each part alone, but not once the parts are filed together as a bill of their own.`,chair};
+ return{H:pick.ix,R:P.map((_,i)=>i).filter(i=>!pick.ix.includes(i)),chair:pick.chair,P,id}}
+function billSplit(bid){const b=bOf(bid),pl=splitPlan(b);if(!pl||pl.no){msg=pl&&pl.no||"That bill cannot be split.";return render()}
+ if((G.fl||0)>=fileMax()){msg="You have no bill slots left this quarter to file the carried part.";return render()}
+ G.fl=(G.fl||0)+1;const carry=pl.H.map(i=>({...pl.P[i]})),rest=pl.P.filter((_,i)=>!pl.H.includes(i)).map(p=>({...p}));
+ const nb=mkB(String(b.t).slice(0,48)+" (carried part)",carry,{id:0,p:G.me.p},h0(),G.bid++);fileBill(nb,b.org||b.ch,false);nb.att=.3;nb.split=b.id;
+ b.p=rest;if(b.ver&&b.ver[b.ch])b.ver[b.ch]=rest.map(p=>({...p}));b.i=bi(rest);
+ log(b,b.ch,"split",`You split ${pl.H.length} provision${pl.H.length==1?"":"s"} off to carry as a separate bill that Chair ${pl.chair.nm} would hear; ${rest.length} stay${rest.length==1?"s":""} here. Co-sponsors and committed votes stay with this bill.`);
+ log(nb,nb.ch,"split",`Carried out of “${b.t}” after Chair ${pl.chair.nm} declined it as a whole. Starts with no co-sponsors and no committed votes.`);
+ msg=`You split “${b.t}”. The part Chair ${pl.chair.nm} would hear is now “${nb.t}”, filed fresh; the rest stays where it was.`;render()}
+function splitH(b){const pl=splitPlan(b);if(!pl)return"";
+ return`<div class="n"><b>Split the bill</b> <small>(costs one of your bill slots; the part you carry starts over with no co-sponsors or committed votes)</small><br>${pl.no?`<small class="m">${esc(pl.no)}</small>`:`<small class="m">Chair ${esc(pl.chair.nm)} would hear ${pl.H.length} of the ${pl.P.length} provisions on their own: ${pl.H.map(i=>esc(D(pl.P[i],h0(),b.lvl=="F"))).join("; ")}. The rest would stay where it is.</small> <button class="s" onclick="billSplit(${b.id})" ${(G.fl||0)>=fileMax()?"disabled":""}>Carry that part (1 bill slot)</button>`}</div>`}
 function cosAsk(bid,mid){const b=bOf(bid);if(!b||!b.sp||b.sp.id!=0||b.req||pch()!==b.ch||!["committee","calendar"].includes(b.st))return;
  // A full bill cannot accept any new signature. Reject before roster lookup,
  // while retaining the specific duplicate message for an existing signer.
@@ -105,7 +130,7 @@ function wrTerms(C,s1){const A=G.me.al,k=C.k,ex=[];const xp=A?cl(A.xp,0,6):0;
 function coH(b){if(!["committee","calendar"].includes(b.st)||pch()!=b.ch||G.off<0)return"";
  const have=(b.cos||[]).map(who).filter(Boolean),names=have.map(m=>m.P?"you":`${PB(m.p)} ${esc(m.nm)}`).join(", ");
  if(b.sp.id==0&&!b.req){const C=b.cos&&b.cos.length>=COSMAX?[]:cosCands(b);
-  return`<div class="n"><b>Co-sponsors</b> <small>(${have.length} of ${COSMAX}; a request takes a slot unless they already trust you. Colleagues of a signer’s party take the cue; each signature is remembered, and more if the bill becomes law)</small>${have.length?`<div class="row"><span>${names}</span></div>`:""}${C.map(x=>`<div class="row"><span>${PB(x.m.p)} <button class="lnk" onclick="openPro(${x.m.id})">${esc(x.m.nm)}</button> <small>${FNAME(x.m.fac)} · ${relLbl(x.m)}${x.x?" · other party":""}</small><br><small class="m">${x.ok?(x.x?"Open to crossing the aisle on this.":"Likely to sign on."):esc(String(x.why||"").replace(/^./,c=>c.toUpperCase()))+(/[.!?]$/.test(x.why||"")?"":".")}</small></span><button class="s" onclick="cosAsk(${b.id},${x.m.id})">Ask</button></div>`).join("")}</div>`}
+  return`${splitH(b)}<div class="n"><b>Co-sponsors</b> <small>(${have.length} of ${COSMAX}; a request takes a slot unless they already trust you. Colleagues of a signer’s party take the cue; each signature is remembered, and more if the bill becomes law${b.hs?"; a chair of the other party answers to their own side, so signatures from the chair’s party count most":""})</small>${have.length?`<div class="row"><span>${names}</span></div>`:""}${C.map(x=>`<div class="row"><span>${PB(x.m.p)} <button class="lnk" onclick="openPro(${x.m.id})">${esc(x.m.nm)}</button> <small>${FNAME(x.m.fac)} · ${relLbl(x.m)}${x.x?" · other party":""}</small><br><small class="m">${x.ok?(x.x?"Open to crossing the aisle on this.":"Likely to sign on."):esc(String(x.why||"").replace(/^./,c=>c.toUpperCase()))+(/[.!?]$/.test(x.why||"")?"":".")}</small></span><button class="s" onclick="cosAsk(${b.id},${x.m.id})">Ask</button></div>`).join("")}</div>`}
  const sp=b.sp.id?who(b.sp.id):null;if(!sp||sp.P)return"";
  return`<div class="n"><b>Co-sponsors</b> <small>${have.length?`${names} and the sponsor ${esc(sp.nm)}. `:""}Putting your name on ${esc(sp.nm)}’s bill (1 slot) earns their lasting goodwill${sp.p!=G.me.p?`; it is a visible step across the aisle, and your own leaders will not like it`:""}.</small> ${have.includes(G.me)?"<small class='m'>You are a co-sponsor.</small>":`<button class="s" onclick="cosJoin(${b.id})">Sign on as a co-sponsor</button>`}</div>`}
 // the People tab card: the service record, the mentor, protégés and the cross-party record
