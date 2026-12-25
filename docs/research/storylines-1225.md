@@ -29,3 +29,5 @@ Design sources: the game's own belief model (`signature`, `posOf`), the existing
 - **Vice President (`vpa`)**: President only. The Vice President asks for a real portfolio (give it, keep to ceremony, send abroad), then their advisers test the next race (back them, say nothing, remind them who picks the ticket). Ending by change in regard: partner, rival or loyal.
 
 Verification status: behaviour tests in `tests/storylines.test.js` (16 total). Hazard table `HAZ` now comes from FEMA declaration counts (see above); the National Risk Index loss ranking and NOAA state summaries are still not compared.
+
+Insurance market without a storm: a governor of a state whose top two hazards include Hurricane or Wildfire (FL, LA, TX, CA, AZ, CO, HI and the dry West) can also meet the insurance story when insurers pull back after years of losses (14% a quarter by `hn`, from quarter 6, 24-quarter cooldown). Measured over eight governor careers of 40 quarters: before, the story started in 1 of 8 (Texas); governors of Ohio and New York get none by design, since their hazards are floods and tornadoes.

@@ -112,3 +112,11 @@ test("vice president: a real portfolio makes a partner, ceremony and a reminder 
   assert.notEqual(storyOut(good, "vpa")[0], storyOut(bad, "vpa")[0]);
   const gv = gov("OH", "D", 921); for (let q = 0; q < 100; q++) gv.run("G.n.q++;slTick()"); assert.ok(!gv.run("sxOpen().some(s=>s.k=='vpa')"));
 });
+
+test("insurance market story starts without a storm in a hurricane or wildfire state, and never in Ohio", () => {
+  const start = (st, pt, sd) => { const g = gov(st, pt, sd); g.run("G.me.insq=undefined"); for (let q = 0; q < 300 && !g.run("sxOpen().some(s=>s.k=='ins')"); q++) g.run("G.n.q++;insMarket()"); return g; };
+  const g = start("FL", "R", 930); assert.ok(g.run("sxOpen().some(s=>s.k=='ins')"), "Florida governor"); assert.equal(g.run("sxOpen().find(s=>s.k=='ins').d.mkt"), 1);
+  assert.match(g.run("sxOpen().find(s=>s.k=='ins').t"), /insurance market under hurricane risk/);
+  const oh = gov("OH", "D", 931); for (let q = 0; q < 300; q++) oh.run("G.n.q++;insMarket()"); assert.ok(!oh.run("sxOpen().some(s=>s.k=='ins')"), "Ohio has no such market story");
+  const r0 = g.run("R"); g.run("G.me.insq=undefined;sxOpen().forEach(s=>s.k=='ins'&&(s.open=0));for(let i=0;i<30;i++){G.n.q++;insMarket()}"); assert.equal(g.run("R"), r0, "no random draws");
+});

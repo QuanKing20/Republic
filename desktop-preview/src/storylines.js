@@ -16,9 +16,12 @@ const LASTR={FL:"Citizens Property Insurance Corporation",CA:"the California FAI
  lastr=st=>LASTR[st]||"the state’s insurer of last resort",
  insBase=st=>Math.round(10*G.S[st].pop)+20; // $ millions: scale of a state backstop
 function insStart(d){if(!G.sx||typeof sxMake!=="function"||!d||d.st!==G.home||G.off!==1)return;if(d.kind!=="Hurricane"&&d.kind!=="Wildfire")return;
- if(!hazOf(d.st).slice(0,2).includes(d.kind)||sxOpen().some(s=>s.k==="ins")||hn(d.id,d.q+71)>.7)return;
- const L=lastr(d.st);const st0=sxMake("ins",d.st,{},{kind:d.kind,dq:d.q,pol:.12,rate:"",fund:0,test:0},`The ${d.kind.toLowerCase()} left insurers with claims they say they cannot cover at today’s prices. They are asking to raise rates or leave, and every policy they drop lands at ${L}.`,{her:`Insurers warn that homeowners will lose coverage after the ${d.kind.toLowerCase()}.`,dis:"Consumer groups say insurers are using one storm to push rates up."});st0.t=STY.ins.title(st0)}
-STY.ins={gap:99,title:s=>`${sn(s.sc)} insurance market after the ${s.d.kind.toLowerCase()}`,scan:()=>[],urgent:()=>false,
+ if(!hazOf(d.st).slice(0,2).includes(d.kind)||sxOpen().some(s=>s.k==="ins")||hn(d.id,d.q+71)>.7)return;insOpen(d,false)}
+// The same market story can begin with no single storm: a state whose main peril is hurricane or wildfire sees insurers pull back after years of losses (a governor of such a state, never of Ohio).
+function insMarket(){const q=G.n.q;if(G.off!==1||q<6||sxOpen().some(s=>s.k==="ins")||q-((G.me.insq)||-99)<24)return;const k=hazOf(G.home).slice(0,2).find(x=>x==="Hurricane"||x==="Wildfire");if(!k||hn(G.me.id||1,q+73)>=.14)return;G.me.insq=q;insOpen({id:0,st:G.home,kind:k,q},true)}
+function insOpen(d,market){const L=lastr(d.st),k=d.kind.toLowerCase();
+ const st0=sxMake("ins",d.st,{},{kind:d.kind,dq:d.q,pol:.12,rate:"",fund:0,test:0,mkt:market?1:0},market?`After years of ${k} losses, insurers say covering homes in ${sn(d.st)} no longer pays at today’s prices. They are asking to raise rates or leave, and every policy they drop lands at ${L}.`:`The ${k} left insurers with claims they say they cannot cover at today’s prices. They are asking to raise rates or leave, and every policy they drop lands at ${L}.`,{her:market?`Insurers warn that homeowners will lose coverage as ${k} losses mount.`:`Insurers warn that homeowners will lose coverage after the ${k}.`,dis:"Consumer groups say insurers are using the losses to push rates up."});st0.t=STY.ins.title(st0)}
+STY.ins={gap:99,title:s=>s.d.mkt?`${sn(s.sc)} insurance market under ${s.d.kind.toLowerCase()} risk`:`${sn(s.sc)} insurance market after the ${s.d.kind.toLowerCase()}`,scan:()=>[],urgent:()=>false,
  step(s){const d=s.d,q=G.n.q,age=q-s.t0;if(G.off!==1||s.sc!==G.home){sxEnd(s,"You left the governor’s office; the matter passed to your successor.");return}
   if(s.stg===0&&d.rate&&age>=4){sxStage(s,1);d.pol=+(d.pol+(d.rate==="freeze"?.2:d.rate==="ok"?.02:d.rate==="back"?-.03:.1)+hn(s.id,q)*.04).toFixed(2);
    sxLog(s,`${lastr(s.sc)} now covers about ${Math.round(d.pol*100)}% of the state’s homes.`);sxCover(s,`${lastr(s.sc)} swells to ${Math.round(d.pol*100)}% of homes`,`Insurers have moved policies to the state plan; its claims-paying reserve now depends on a mild season.`,"","")}
@@ -30,7 +33,7 @@ STY.ins={gap:99,title:s=>`${sn(s.sc)} insurance market after the ${s.d.kind.toLo
    else{if(d.dep)G.grp.cha.rel=cl(G.grp.cha.rel+2,-100,100);pub("service",tested?1.2:.5,`${lastr(s.sc)} held through ${tested?"a second storm":"the season"}`);
     sxEnd(s,tested?`${lastr(s.sc)} paid its claims after a second ${d.kind.toLowerCase()}, without the state treasury. ${d.assess?"Policyholders had paid for that in assessments. ":""}${d.fund?"The bonds you backed covered the gap. ":""}`:`Two quiet seasons passed. ${lastr(s.sc)} shrank back as insurers returned${d.dep?" under your incentive program":""}.`)}}},
  ask(s){const d=s.d,sv=G.S[s.sc],M=insBase(s.sc),L=lastr(s.sc);if(s.sc!==G.home||G.off!==1)return null;
-  if(s.stg===0&&!d.rate)return{t:`Insurers want out after the ${d.kind.toLowerCase()}`,body:s.why,why:"Approving the increase keeps insurers writing policies but homeowners pay. A freeze is popular today and fills the state plan tomorrow. A backstop costs real reserves now. What you decide shapes the plan’s size in a year.",dl:3,opts:[
+  if(s.stg===0&&!d.rate)return{t:d.mkt?`Insurers want out of ${sn(s.sc)}`:`Insurers want out after the ${d.kind.toLowerCase()}`,body:s.why,why:"Approving the increase keeps insurers writing policies but homeowners pay. A freeze is popular today and fills the state plan tomorrow. A backstop costs real reserves now. What you decide shapes the plan’s size in a year.",dl:3,opts:[
    {id:"ok",l:"Approve the rate increases"},{id:"freeze",l:"Freeze rates for a year"},{id:"back",l:`Offer a state reinsurance backstop (${sxM(M)})`,lock:sxLock(sxRes(s.sc)>=M*2,"state reserves are too thin")},{id:"ign",l:"Leave it to the insurance commissioner"}]};
   if(s.stg===1)return{t:`${L} is filling up`,body:`${L} now covers about ${Math.round(d.pol*100)}% of homes. A second ${d.kind.toLowerCase()} would test whether it can pay. ${d.rate==="freeze"?"The rate freeze you ordered sent most of these policies there. ":d.rate==="back"?"Your backstop slowed the exodus but did not stop it. ":""}`,why:"Assessments are paid by every policyholder; bonds are paid by the state; incentives need insurers to answer. The choices overlap in cost but not in who pays.",dl:3,opts:[
    {id:"assess",l:"Raise the plan’s rates and assess policyholders",lock:sxLock(!d.fund,"you already backed the plan with bonds")},{id:"bond",l:`Back the plan with state bonds (${sxM(M*2)})`,lock:sxLock(!d.assess&&sxRes(s.sc)>=M*2,d.assess?"you already assessed policyholders":"state reserves are too thin")},
@@ -86,7 +89,7 @@ const PLLG=()=>[0,3,4,5].includes(G.off),
   job:{nm:"jobs and wages",pol:"reg",g:s=>s.u,law:["mw","cmw","tax","reg","credit","exempt"],txt:()=>(posOf(G.me)[POLX.reg]||0)>0?"Loosen business regulation by 2 points":"Raise the minimum wage by $1",lo:1}},
  sigLaws=k=>(G.done||[]).filter(b=>b.sp&&b.sp.id===0&&b.st==="law"&&(b.p||[]).some(p=>SIGK[k].law.includes(p.t))).length,
  sigVal=k=>{const v=SIGK[k].g(G.S[G.home]);return v==null?null:+v};
-function slTick(){if(!G.sx||!G.me||G.off<0)return;const q=G.n.q;
+function slTick(){if(!G.sx||!G.me||G.off<0)return;const q=G.n.q;insMarket();
  // signature issue: a legislator one year in whose beliefs point at an area the game can measure
  if(PLLG()&&(G.yrs||0)>=1&&!sxOpen().some(s=>s.k==="sig")&&q-((G.me.sig&&G.me.sig.q)||-99)>=16&&hn(G.me.id||1,q+313)<.35){
   const rk=signature(G.me,POLN).map(i=>POL[i][0]),ks=Object.keys(SIGK).filter(k=>rk.indexOf(SIGK[k].pol)>=0).sort((a,b)=>rk.indexOf(SIGK[a].pol)-rk.indexOf(SIGK[b].pol)).slice(0,3);
@@ -94,7 +97,7 @@ function slTick(){if(!G.sx||!G.me||G.off<0)return;const q=G.n.q;
  // protégé: anyone the player has just taken on
  const A=G.me.al;if(A&&A.pr){G.me.proSeen=G.me.proSeen||[];for(const id of A.pr){if(G.me.proSeen.includes(id))continue;G.me.proSeen.push(id);const m=who(id);if(m&&!m.P&&!sxOpen().some(s=>s.k==="pro"&&s.d.pid===id)){const s=sxMake("pro",G.home,{p:{k:"p",id}},{pid:id,w:0,q0:q,r0:relOf(m)},`${m.nm} (${m.p}) is the newest member you have taken under your wing.`,{her:`${m.nm} credits a mentor for a fast start.`,dis:"Critics call the pairing a patronage machine."});s.t=STY.pro.title(s)}}}
  // the Vice President's own ambition
- if(G.off===2&&q>=4&&!sxOpen().some(s=>s.k==="vpa")&&!(G.me.vpa&&G.me.vpa.q>=q-24)&&vpOf()&&hn(G.me.id||1,q+419)<.4){const v=vpOf(),s=sxMake("vpa",G.home,{v:{k:"p",id:v.id}},{vid:v.id,w:0,r0:relOf(v)},`Vice President ${v.nm} wants a role of their own, and the press has noticed.`,{her:`Vice President ${v.nm} is said to want more than ceremonies.`,dis:"Critics say the White House is hiding its Vice President."});s.t=STY.vpa.title(s)}}
+ if(G.off===2&&q>=4&&!sxOpen().some(s=>s.k==="vpa")&&!(G.me.vpa&&G.me.vpa.q>=q-24)&&vpOf()&&hn(G.me.id||1,q+419)<.4){const v=vpOf(),s=sxMake("vpa",G.home,{v:{k:"p",id:v.id}},{vid:v.id,w:0,r0:relOf(v)},`Vice President ${v.nm} wants a role of their own, and the press has noticed.`,{her:`Vice President ${v.nm} is said to want more than ceremonies.`,dis:"Critics say the White House is hiding its vice president."});s.t=STY.vpa.title(s)}}
 
 // ---- signature issue
 STY.sig={gap:99,title:s=>s.d.k?`Your signature issue: ${SIGK[s.d.k].nm}`:"What will you be known for?",scan:()=>[],urgent:()=>false,
@@ -146,8 +149,8 @@ STY.pro={gap:99,title:s=>{const m=who(s.cast.p.id);return`Your protégé ${m?m.n
 STY.vpa={gap:99,title:s=>{const v=who(s.cast.v.id);return`Vice President ${v?v.nm:""}’s ambition`},scan:()=>[],urgent:()=>false,
  step(s){const d=s.d,v=who(d.vid),age=G.n.q-s.t0;if(G.off!==2||!v||vpOf()===null||vpOf().id!==d.vid){sxEnd(s,"The vice presidency changed hands.");return}
   if(s.stg===0&&d.w&&age>=2)sxStage(s,1);else if(s.stg===1&&d.w2&&age>=2){const r=relOf(v)-(d.r0||0);let end;
-   if(r>=6){end=`${v.nm} campaigns for you and is treated as heir apparent.`;remember(v,"help",3,"you made them a partner",0);pub("press",.6,"The Vice President is your partner")}
-   else if(r<=-4){end=`${v.nm}’s allies brief against you and talk of the next race.`;pub("press",-1.2,"The Vice President’s allies are briefing against the White House")}
+   if(r>=6){end=`${v.nm} campaigns for you and is treated as heir apparent.`;remember(v,"help",3,"you made them a partner",0);pub("press",.6,"The vice president is your partner")}
+   else if(r<=-4){end=`${v.nm}’s allies brief against you and talk of the next race.`;pub("press",-1.2,"The vice president’s allies are briefing against the White House")}
    else end=`${v.nm} serves loyally and quietly.`;G.me.vpa={q:G.n.q,out:r>=6?"partner":r<=-4?"rival":"loyal"};sxEnd(s,end)}},
  ask(s){const d=s.d,v=who(d.vid);if(!v||G.off!==2)return null;const ar=POL[signature(v,1)[0]][1].toLowerCase();
   if(s.stg===0&&!d.w)return{t:`${v.nm} wants a role`,body:`${s.why} They have asked to lead the administration’s work on ${ar}.`,why:"A real portfolio makes a partner and a rival at once: credit follows the work. Ceremony keeps control and breeds resentment.",dl:3,opts:[{id:"port",l:`Give them the lead on ${ar} (1 slot)`},{id:"cer",l:"Keep them to ceremonies"},{id:"trips",l:"Send them abroad for a few months"}]};
