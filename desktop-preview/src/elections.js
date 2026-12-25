@@ -67,9 +67,9 @@ function elPollData(C) {
 }
 function elFilingStatusLine(nx) {
   const fl = typeof filingLeft === "function" ? filingLeft() : null;
-  if (fl != null && fl >= 0) return `Filing closes in ${fl} quarter${fl === 1 ? "" : "s"} (end of March ${nx}).`;
-  if (typeof seatOffCycle === "function" && seatOffCycle() && seatNextYr()) return `Filing is open until the end of March ${nx} for offices on the ballot this cycle. Your state legislative seat is next up in ${seatNextYr()}.`;
-  return filingOpen() ? `Filing is open until the end of March ${nx}.` : `The filing deadline for the ${nx} election has passed.`;
+  if (fl != null && fl >= 0) return `Filing closes in ${fl} quarter${fl === 1 ? "" : "s"} (${filTxt(G.home,nx)}).`;
+  if (typeof seatOffCycle === "function" && seatOffCycle() && seatNextYr()) return `Filing is open until ${filTxt(G.home,nx)} for offices on the ballot this cycle. Your state legislative seat is next up in ${seatNextYr()}.`;
+  return filingOpen() ? `Filing is open until ${filTxt(G.home,nx)}.` : `The filing deadline for the ${nx} election has passed.`;
 }
 // ---------------------------------------------------------------------------------------------------- office picker + declaration
 function elOfficeCard(v, k, nx) {
@@ -97,7 +97,7 @@ function elOfficeDetail(v, k, nx) {
   const openSeat = !!(inc && !inc.P && k === "seat" && !willRun(inc, "seat", nx, G.home));
   const who2 = inc ? `${inc === G.me ? "You" : esc(inc.nm)} ${inc === G.me ? "" : `<small>(${esc(PN(inc.p))}${inc.yrs != null ? `, ${inc.yrs} year${inc.yrs === 1 ? "" : "s"} in office` : ""})</small>`}${openSeat ? " <small>· not seeking re-election, so the seat is open</small>" : ""}` : `<small>No sitting incumbent; ${k === "seat" ? "the seat is open or contested" : "an open race"}.</small>`;
   const nxy = calOn() && !a.ok ? calNext(k) : null;
-  const dates = !a.ok && nxy ? `<div><span>Next election for this office</span><b>${esc(elDay(nxy))}</b></div>` : `<div><span>Filing</span><b>${filingOpen() ? `Open until end of March ${nx}` : `Closed · ended March ${nx}`}</b></div><div><span>Primary</span><b>Q2 ${nx}</b></div><div><span>General election</span><b>${esc(elDay(nx))}</b></div>`;
+  const dates = !a.ok && nxy ? `<div><span>Next election for this office</span><b>${esc(elDay(nxy))}</b></div>` : `<div><span>Filing</span><b>${filingOpen() ? `Open until ${filTxt(G.home,nx)}` : `Closed · ended ${filTxt(G.home,nx)}`}</b></div><div><span>Primary</span><b>${priTxt(G.home,nx)}</b></div><div><span>General election</span><b>${esc(elDay(nx))}</b></div>`;
   let act = "";
   if (over) {
     const nom = G.camp.nom[G.me.p], nxo = calOn() ? (typeof nextBallotYr === "function" ? nextBallotYr(k) : calNext(k)) : null;
