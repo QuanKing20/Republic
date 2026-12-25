@@ -391,7 +391,7 @@ function cpNamed(text) {
   look(G.gov); look(G.prs);
   return best;
 }
-// For a story: the person its title names, else the person it is about, so the card always shows the name beside the face.
+// For a story or a news line: the person its title names, else (stories only) the person it is about, so the card always shows the name beside the face.
 function cpTitleFace(title, fallback) { const n = cpNamed(title); return n ? { m: n, named: true } : fallback ? { m: fallback, named: false } : null; }
 function cpFace(m, sz, tone, label) {
   if (!m) return `<i class="cpf cpf-vac" style="width:${sz}px;height:${sz}px" title="No one yet">?</i>`;
@@ -413,6 +413,28 @@ function cpMapH(play, opt) {
   return `<figure class="cp-map" aria-label="${esc(opt.label || "Map of the United States")}">${svg}${cap}</figure>`;
 }
 
+// A map coloured by a real per-state number (teal low, amber middle, red high); the home state is outlined by usMap. Pure reading of G.S.
+function cpValMapH(val0, fmt, label, cap) {
+  const val = k => G.S[k] ? val0(k) : NaN;
+  const ids = Object.keys(G.S).filter(k => G.S[k] && Number.isFinite(val(k))); if (ids.length < 10) return "";
+  const v = ids.map(val), lo = Math.min(...v), hi = Math.max(...v), sp = hi - lo || 1, mix = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t)), A = [63, 143, 138], B = [216, 195, 122], C = [200, 88, 77];
+  const col = id => { const t = (val(id) - lo) / sp, c = t < .5 ? mix(A, B, t * 2) : mix(B, C, (t - .5) * 2); return `rgb(${c})`; };
+  const svg = usMap({ fill: id => Number.isFinite(val(id)) ? col(id) : "#223140", home: G.home, small: true, labels: false, tip: id => sn(id) + (Number.isFinite(val(id)) ? ": " + fmt(val(id)) : "") });
+  const rank = ids.filter(i => val(i) > val(G.home)).length + 1;
+  return `<figure class="cp-map cp-valmap" aria-label="${esc(label)}">${svg}<figcaption><span class="cpv-key"><b>${esc(fmt(lo))}</b><i></i><b>${esc(fmt(hi))}</b></span>${esc(cap)} ${esc(sn(G.home))} is ${rank}${rank % 10 == 1 && rank != 11 ? "st" : rank % 10 == 2 && rank != 12 ? "nd" : rank % 10 == 3 && rank != 13 ? "rd" : "th"} highest of ${ids.length}.</figcaption></figure>`;
+}
+// Who carried a law: the player for their own bills, the recorded sponsor for state bills others carried; nobody is named where the game did not keep it.
+function lawSponsorOf(l) {
+  if (!l || l.ord) return null;
+  const n = (G.nlaws || []).find(x => x.lawRef === l.id && x.state === G.home); if (n && n.sp) { const m = n.sp.id ? who(n.sp.id) : null; return m ? { m, you: false } : { m: null, nm: n.sp.nm, you: false }; }
+  const a = (G.snap || []).find(x => x.lawRef === l.id && x.state === G.home); if (a) return { m: G.me, you: true };
+  return null;
+}
+function lawSponsorH(l, sz) {
+  const o = lawSponsorOf(l); if (!o || typeof cpFace != "function") return "";
+  const nm = o.you ? "You" : o.m ? o.m.nm : o.nm; if (!nm) return "";
+  return `<span class="law-sponsor">${o.m ? cpFace(o.m, sz || 26, o.you ? "g" : "", nm) : ""}<small>${o.you ? "Your bill" : "Sponsored by " + esc(nm)}</small></span>`;
+}
 function cpRoadH() {
   const y0 = NEXTY(), ys = Array.from({ length: 10 }, (_, i) => y0 + i), held = cpHeld(), rows = [];
   for (const k of ["seat", "ss", "ush", "uss", "gov", "pres"]) {
@@ -466,6 +488,7 @@ function cpEnergyH() {
     return `<li><span class="cpe-nm"><i style="background:${ENC[j.src]}"></i>${esc(j.nm)}</span><span class="cpe-track"><b style="width:${Math.round(y / mx * 100)}%"><u style="width:${pp}%"></u></b></span><span class="cpe-y">${y} yr${y == 1 ? "" : "s"}</span><small>${f1(j.gw)} GW · ${j.st == "permit" ? (j.lit > 0 ? "in court" : "permitting") : "building"}</small></li>`; }).join("");
   return `<section class="cp cp-energy" aria-label="The grid at a glance"><div><h3>Capacity by source · ${f1(tot)} GW with what is coming</h3><div class="cpe-cap" role="img" aria-label="${esc(have.map(([k, v]) => ENN[k] + " " + f1(v) + " GW").join(", "))}">${seg}</div><div class="cpe-leg">${leg}</div></div>
   <div><h3>Spare capacity at the summer peak</h3>${gauge}</div>
+  ${cpValMapH(k => G.S[k].en && G.S[k].en.p, v => f1(v) + "¢", "Retail electricity price by state", "Retail electricity price per kWh.")}
   <div class="cpe-pipe"><h3>${pj.length ? "When new plants come online" : "No plant is being permitted or built"}</h3>${pj.length ? `<ul>${rows}</ul><p class="cpe-note">Gold is time in permitting; blue is construction.</p>` : ""}</div></section>`;
 }
 // ---- Drafting: the verdict on an analysed bill before you file it: what it costs, who wins and loses, who would vote for it.
@@ -503,7 +526,7 @@ function cpEconH() {
     const dir = Math.abs(d) < 0.05 ? "flat" : d > 0 ? "up" : "down", tone = !good || dir == "flat" ? "n" : (d * good > 0 ? "g" : "b");
     return `<div class="cp-tile cp-t-${tone}" role="listitem"><span class="cp-tl-l">${l}</span><b>${f1(now)}%</b><span class="cp-tl-d">${dir == "flat" ? "Unchanged" : (dir == "up" ? "Up " : "Down ") + f1(Math.abs(d)) + " points"} since last quarter</span>${cpSpark(v, 150, 36)}</div>`;
   }).join("");
-  return `<section class="cp cp-econ" aria-labelledby="cp-econ-t"><header><span class="cp-kick">Vital signs</span><h2 id="cp-econ-t">Where the economy stands</h2></header><div class="cp-tiles" role="list">${tiles}</div><small class="cp-foot">National model, latest ${H.length} quarters. Green is a change in the direction people want; amber is a change they would not.</small></section>`;
+  return `<section class="cp cp-econ" aria-labelledby="cp-econ-t"><header><span class="cp-kick">Vital signs</span><h2 id="cp-econ-t">Where the economy stands</h2></header><div class="cp-tiles" role="list">${tiles}</div>${cpValMapH(k => G.S[k].u, v => f1(v) + "%", "Unemployment by state", "Unemployment rate by state.")}<small class="cp-foot">Latest ${H.length} quarters. Amber marks a change people would not want.</small></section>`;
 }
 // Executive: every department on one board: its head, and how well it is performing.
 function cpExecH() {
@@ -571,7 +594,7 @@ function cpLawsH() {
   const tot = Object.values(cnt).reduce((a, b) => a + b, 0) || 1, order = ["inforce", "sched", "susp", "struck", "repealed", "ended", "carried", "unres"].filter(k => cnt[k]);
   const bar = order.map(k => `<i class="cpl-st-${k}" style="flex:${cnt[k]}" data-t="${esc(LR_LABEL[k] + ": " + cnt[k])}"></i>`).join("");
   const leg = order.map(k => `<span><i class="cpl-st-${k}"></i>${cnt[k]} ${esc(LR_LABEL[k].toLowerCase())}</span>`).join("");
-  const newest = L.slice(-3).reverse().map(l => `<li><b>${esc(l.title)}</b><small>#${l.id} · ${l.ord ? "Executive order" : l.fed ? "Federal" : "State"} · ${esc(qlab(l.q))}</small></li>`).join("");
+  const newest = L.slice(-3).reverse().map(l => `<li>${lawSponsorH(l, 24)}<b>${esc(l.title)}</b><small>#${l.id} · ${l.ord ? "Executive order" : l.fed ? "Federal" : "State"} · ${esc(qlab(l.q))}</small></li>`).join("");
   const kinds = [["s", "State law"], ["f", "Federal law"], ["o", "Executive order"]];
   return `<section class="cp cp-laws" aria-label="The lawbook at a glance"><div class="cpl-chart"><h3>Laws enacted per year</h3><div class="cpl-cols" role="list">${cols}</div><div class="cpl-key">${kinds.map(([k, t]) => `<span><i class="cpl-${k}"></i>${t}</span>`).join("")}</div></div>
   <div class="cpl-side"><h3>What became of the ${tot} provisions</h3><div class="cpl-bar" role="img" aria-label="${esc(order.map(k => cnt[k] + " " + LR_LABEL[k].toLowerCase()).join(", "))}">${bar}</div><div class="cpl-leg">${leg}</div><h3>Newest</h3><ul class="cpl-new">${newest}</ul></div></section>`;
