@@ -11190,6 +11190,546 @@
    "source": "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
    "asOf": "2026-05-18",
    "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.AL",
+   "what": "AL governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"AL\"]",
+   "value": 131800,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.AK",
+   "what": "AK governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"AK\"]",
+   "value": 145000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.AZ",
+   "what": "AZ governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"AZ\"]",
+   "value": 95000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.AR",
+   "what": "AR governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"AR\"]",
+   "value": 158739,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.CA",
+   "what": "CA governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"CA\"]",
+   "value": 224020,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.CO",
+   "what": "CO governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"CO\"]",
+   "value": 90000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.CT",
+   "what": "CT governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"CT\"]",
+   "value": 226711,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.DE",
+   "what": "DE governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"DE\"]",
+   "value": 171000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.FL",
+   "what": "FL governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"FL\"]",
+   "value": 141400,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.GA",
+   "what": "GA governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"GA\"]",
+   "value": 180000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.HI",
+   "what": "HI governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"HI\"]",
+   "value": 184860,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.ID",
+   "what": "ID governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"ID\"]",
+   "value": 151400,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.IL",
+   "what": "IL governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"IL\"]",
+   "value": 205700,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.IN",
+   "what": "IN governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"IN\"]",
+   "value": 134051,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.IA",
+   "what": "IA governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"IA\"]",
+   "value": 130000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.KS",
+   "what": "KS governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"KS\"]",
+   "value": 110707,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.KY",
+   "what": "KY governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"KY\"]",
+   "value": 164355,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.LA",
+   "what": "LA governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"LA\"]",
+   "value": 125185,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.ME",
+   "what": "ME governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"ME\"]",
+   "value": 70000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.MD",
+   "what": "MD governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"MD\"]",
+   "value": 184000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.MA",
+   "what": "MA governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"MA\"]",
+   "value": 222185,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.MI",
+   "what": "MI governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"MI\"]",
+   "value": 159300,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.MN",
+   "what": "MN governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"MN\"]",
+   "value": 127629,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.MS",
+   "what": "MS governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"MS\"]",
+   "value": 122160,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.MO",
+   "what": "MO governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"MO\"]",
+   "value": 140596,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.MT",
+   "what": "MT governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"MT\"]",
+   "value": 118397,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.NE",
+   "what": "NE governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"NE\"]",
+   "value": 105000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.NV",
+   "what": "NV governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"NV\"]",
+   "value": 170062,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.NH",
+   "what": "NH governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"NH\"]",
+   "value": 146172,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.NJ",
+   "what": "NJ governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"NJ\"]",
+   "value": 175000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.NM",
+   "what": "NM governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"NM\"]",
+   "value": 110000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.NY",
+   "what": "NY governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"NY\"]",
+   "value": 250000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.NC",
+   "what": "NC governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"NC\"]",
+   "value": 165750,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.ND",
+   "what": "ND governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"ND\"]",
+   "value": 143646,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.OH",
+   "what": "OH governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"OH\"]",
+   "value": 171059,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.OK",
+   "what": "OK governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"OK\"]",
+   "value": 147000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.OR",
+   "what": "OR governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"OR\"]",
+   "value": 98600,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.PA",
+   "what": "PA governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"PA\"]",
+   "value": 229642,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.RI",
+   "what": "RI governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"RI\"]",
+   "value": 163295,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.SC",
+   "what": "SC governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"SC\"]",
+   "value": 106078,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.SD",
+   "what": "SD governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"SD\"]",
+   "value": 139100,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.TN",
+   "what": "TN governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"TN\"]",
+   "value": 204336,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.TX",
+   "what": "TX governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"TX\"]",
+   "value": 153750,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.UT",
+   "what": "UT governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"UT\"]",
+   "value": 182900,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.VT",
+   "what": "VT governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"VT\"]",
+   "value": 201136,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.VA",
+   "what": "VA governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"VA\"]",
+   "value": 175000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.WA",
+   "what": "WA governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"WA\"]",
+   "value": 198257,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.WV",
+   "what": "WV governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"WV\"]",
+   "value": 150000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.WI",
+   "what": "WI governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"WI\"]",
+   "value": 165568,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.gov.WY",
+   "what": "WY governor's salary, dollars a year (table 'Gubernatorial salaries as of 2023')",
+   "check": "GOVPAY[\"WY\"]",
+   "value": 140000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Governor_(United_States)",
+   "asOf": "2023-12-31",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.congress",
+   "what": "Annual base salary of a member of Congress, dollars",
+   "check": "offPay(4).amt",
+   "value": 174000,
+   "tol": 0,
+   "source": "https://clerk.house.gov/documents/Salary.pdf",
+   "asOf": "2026-01-21",
+   "reviewBy": "2027-12-01"
+  },
+  {
+   "id": "pay.president",
+   "what": "Annual salary of the President, dollars (3 U.S.C. 102; plus a $50,000 expense allowance)",
+   "check": "offPay(2).amt",
+   "value": 400000,
+   "tol": 0,
+   "source": "https://law.justia.com/codes/us/2019/title-3/chapter-2/sec-102/",
+   "asOf": "2026-03-30",
+   "reviewBy": "2028-12-01"
+  },
+  {
+   "id": "money.leg.WY.house",
+   "what": "Average Wyoming House candidate spending 2022, thousands of dollars ($12,791); the model is calibrated near it, FollowTheMoney medians for other states still to verify",
+   "check": "Math.round(mfac('seat','WY')*MNYG.seat*10)/10",
+   "value": 12.8,
+   "tol": 4,
+   "source": "https://www.aol.com/pay-play-wyoming-statehouse-campaigns-171253051.html",
+   "asOf": "2022-11-08",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "money.gov.FL.interim-UNCONFIRMED",
+   "what": "Florida governor race 2022: $106.8 million raised by all candidates through 31 March 2022, an interim Ballotpedia total, not final; the model's average winner is lower. Final governors' totals (FollowTheMoney or state filings) still to verify",
+   "check": "Math.round(mfac('gov','FL')*MNYG.gov*G.S.FL.pop/100)/10",
+   "value": 106.8,
+   "tol": 0,
+   "source": "https://news.ballotpedia.org/2022/06/23/24-4-million-raised-in-the-race-for-arizona-governor/",
+   "asOf": "2022-03-31",
+   "reviewBy": "2027-06-01"
   }
  ],
  "simplifications": [
@@ -11292,8 +11832,20 @@
    "id": "calendar.filing-split-states",
    "what": "Alabama uses 19 May (not the 11 August date for four districts), Louisiana its Senate dates (14 January, 16 May), Virginia its House deadline (26 May), and Nebraska and Oregon the incumbents' deadline (17 February, 3 March) rather than the later date for other candidates",
    "reason": "These are 2026 one-offs after redistricting or office-specific dates. They are not turned into permanent rules."
+  },
+  {
+   "id": "carryover.DE-PA",
+   "what": "Delaware and Pennsylvania are treated as bill carry-over states",
+   "reason": "The Book of the States 2023 table marks them as not carrying over (Pennsylvania's row is flagged as carried forward from an earlier survey), but both run two-year General Assemblies and a 2025 FiscalNote list names them as carry-over; kept as carry-over until read from the state rules."
+  },
+  {
+   "id": "office.pay-unsourced-legislators",
+   "what": "State legislators' pay is not shown",
+   "reason": "It runs from a few hundred dollars to six figures by state and the NCSL table was not readable; the Office screen shows pay only for Congress, governors and the President."
   }
  ],
- "knownGaps": [],
+ "knownGaps": [
+  "money.gov.FL.interim-UNCONFIRMED"
+ ],
  "knownGapsWhy": "unemp./minwage.: opening a state on its real unemployment or minimum wage makes the 'Your laws in practice' review less accurate (the sign was wrong in 4 of 6 Florida seeds with Florida's $15 minimum wage) because the economy starts away from its own equilibrium; it needs a calibrated starting equilibrium. Data table ECOSTART in economy.js holds the values; see docs/research/state-economy-2026.md."
 }
