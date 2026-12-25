@@ -37,3 +37,9 @@ test("low-income does not turn a sales-tax exemption into an income-tax one, and
   assert.match(one("Exempt low-income households from the sales tax.").d, /from the sales tax/);
   assert.match(one("Exempt people over 65 from the income tax.").d, /seniors/);
 });
+test("a start date and an end date in one sentence are both kept, in either order", () => {
+  for (const t of ["Spend $20 million on housing, which takes effect in 2 years and expires in 4 years.", "Spend $20 million on housing. It takes effect in 2 years and expires in 4 years.", "Spend $20 million on housing. This expires in 4 years and takes effect in 2 years.", "Spend $20 million on housing, expiring in 4 years and starting in 2 years.", "Spend $20 million on housing, starting in 2 years and expiring in 4 years."]) {
+    const p = one(t); assert.equal(p.dl, 8, "start lost: " + t); assert.equal(p.until, 16, "expiry lost: " + t);
+  }
+  const z = P("It takes effect in 2 years and expires in 4 years."); assert.equal(z.p.length, 0); assert.match(z.bad[0], /no earlier provision/);
+});

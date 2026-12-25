@@ -18,7 +18,7 @@ function takeExp(c){let m,len=null,until=null; // expiration: "for 3 years", "ex
  else if(m=c.match(/\b(?:until|through|expires?|sunsets?|ends?)\s+(?:(?:on|in|at the end of)\s+)?(?:q([1-4])\s+)?(20\d\d)\b/))until=qIndex(+m[2],m[1]?+m[1]:1)+(/through/.test(m[0])?(m[1]?1:4):0)-G.n.q;
  if(m)c=cut(c,m);return{c,len,until}}
 // words that only point back at an earlier provision ("this program", "the law will", "it"): a sentence made of these plus a time limit or date modifies what came before
-const ORPHW=new Set("this the that these those it its takes effect change program programs law act bill provision provisions section measure policy funding spending credit exemption tax change changes increase cut rule requirement benefit grant will shall would is are set to should then also appropriation expenditure legislation".split(" "));
+const ORPHW=new Set("which who and both this the that these those it its takes effect change program programs law act bill provision provisions section measure policy funding spending credit exemption tax change changes increase cut rule requirement benefit grant will shall would is are set to should then also appropriation expenditure legislation".split(" "));
 const ORPH=c=>{const w=c.replace(/[^a-z\s]/g," ").split(/\s+/).filter(Boolean);return w.length>0&&w.length<=6&&w.every(x=>ORPHW.has(x))};
 function takeDate(c){ // effective date -> {c:rest,dl}|{c,err}
  let m,dl=null;const cur=G.n.q;
@@ -130,7 +130,11 @@ function parse(t,s,fed){if(fed)s=natView(s);const bad=[],warn=[],all=[];let gdl=
     r.W.forEach(w=>warn.includes(w)||warn.push(w));if(r.bad){bad.push(r.bad);return}
     r.P.forEach(p=>{if(p.t!="repeal"||d.dl!=null)p.dl=d.dl;if(e.len!=null&&p.len==null)p.len=e.len;if(e.until!=null)p.until=e.until;if(p.dl==null&&cld.dl!=null)p.dl=cld.dl;if(p.len==null&&cld.len!=null)p.len=cld.len;if(p.until==null&&cld.until!=null)p.until=cld.until;if(isFund)p.f=1;
      if(p.dl==null&&gdl!=null)p.dl=gdl;const why=vld(p,x,s,all.length);if(why){bad.push({c:d.c,why});return}
-     const T=PROV[p.t];p.sup=T.sup;if(T.note)p.note=T.note;all.push(p)})})});
+     const T=PROV[p.t];p.sup=T.sup;if(T.note)p.note=T.note;all.push(p)})});
+   // "It takes effect in 2 years and expires in 4 years." has no provision of its own: both limits go to the sentence before.
+   if(all.length===mark&&(cld.len!=null||cld.until!=null||cld.dl!=null)){const pool=all.slice(prevStart,curStart);
+    if(cld.len!=null||cld.until!=null){if(!pool.length)bad.push({c:cl,why:"there is no earlier provision for this time limit to apply to; put it in the same sentence (“for 5 years”)"});else pool.forEach(p=>{if(cld.len!=null&&p.len==null)p.len=cld.len;if(cld.until!=null&&p.until==null)p.until=cld.until})}
+    if(cld.dl!=null){if(pool.length)pool.forEach(p=>{if(p.dl==null)p.dl=cld.dl});else gdl=cld.dl}}})
  };
  go(t,false);
  all.forEach(p=>{if(p.dl==null)p.dl=gdl==null?0:gdl});
