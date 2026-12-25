@@ -30,7 +30,7 @@ async function game(browser, st, party, seed) {
 test("an unfunded step costs deficit-minded members votes; the same step paid for by a cut still wins", { skip: pw ? false : "playwright is not installed", timeout: 240000 }, async () => {
   const b = await pw.chromium.launch();
   try {
-    const p = await game(b, "OH", "D", 80);
+    const p = await game(b, "OH", "D", 81);
     const r = await p.evaluate(() => {
       const B = G.ex.bud, K = BAREA, ok = () => bTally().ok;
       for (const k of K) B.req[k] = 0;

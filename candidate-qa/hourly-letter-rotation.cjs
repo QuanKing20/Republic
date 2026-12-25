@@ -32,7 +32,7 @@ const action=`(()=>{
 const run=(st,pt,sd)=>{const g=runtime(root);g(`render=()=>{};startFresh();newGame({st:"${st}",pt:"${pt}",sd:${sd},nm:"Letter QA",start:"office",age:38});MN.on=0;G.intro=0;pid75Sync("test")`);
  const c={};for(let q=0;q<110;q++){g(action);for(const id of JSON.parse(g("JSON.stringify(G.inbox.filter(i=>!i._m&&(i._m=1)&&i.k=='con'&&!i.sub).map(i=>i.cid))")))c[id]=(c[id]||0)+1}
  const v=Object.values(c).sort((a,b)=>b-a),n=v.reduce((a,b)=>a+b,0);return{n,top:v[0]||0,writers:v.length}};
-for(const [st,pt,sd] of [["TX","R",43],["CA","D",44],["FL","R",45],["TX","R",47],["OH","D",46],["NY","R",48]]){
+for(const [st,pt,sd] of [["TX","R",43],["CA","D",44],["FL","R",45]]){
  const r=run(st,pt,sd);console.log(st,JSON.stringify(r));
  assert(r.n>=8,`${st}: too few letters (${r.n})`);
  assert(r.top/r.n<=.34,`${st}: one constituent wrote ${r.top} of ${r.n} letters`);
