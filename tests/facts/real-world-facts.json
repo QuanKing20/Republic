@@ -3620,6 +3620,26 @@
    "source": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
    "asOf": "2026-01-01",
    "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "fed.deficit0",
+   "what": "Federal deficit at the start of a game, % of GDP (CBO Feb 2026, fiscal 2026)",
+   "check": "G.F.def0",
+   "value": 5.8,
+   "tol": 0.05,
+   "source": "https://www.crfb.org/blogs/cbo-releases-february-2026-budget-and-economic-outlook",
+   "asOf": "2026-02-11",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "fed.debt0",
+   "what": "Federal debt held by the public at the start, % of GDP (CBO Feb 2026, 2026)",
+   "check": "Math.round(100*G.F.debt/G.F.gdp)",
+   "value": 101,
+   "tol": 0.5,
+   "source": "https://www.crfb.org/blogs/cbo-releases-february-2026-budget-and-economic-outlook",
+   "asOf": "2026-02-11",
+   "reviewBy": "2028-01-01"
   }
  ],
  "simplifications": [

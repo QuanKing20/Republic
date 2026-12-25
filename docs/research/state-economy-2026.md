@@ -9,3 +9,8 @@
 - State sales tax (2026): https://taxfoundation.org/data/all/state/2026-sales-tax-rates/ (read; none: AK DE MT NH OR).
 - Top corporate income tax (2026): https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/ (read; gross receipts instead: NV OH TX WA; none: SD WY).
 - Property tax rates are still the generic 1.1 (not sourced yet). Balance check: 50 states, 20 idle years: reserves 0 to 75% of revenue, no arrears, unemployment 3.3 to 6.8 (preview: reserves 0 to 61%, unemployment 5.2 to 7.4).
+
+## National start and long-run drift (CBO, February 2026)
+- CBO Budget and Economic Outlook 2026 to 2036 (via CRFB summary https://www.crfb.org/blogs/cbo-releases-february-2026-budget-and-economic-outlook and a web summary; cbo.gov itself returned 403): deficit 5.8% of GDP in 2026 rising to 6.7% in 2036; debt held by the public 101% of GDP in 2026 rising to 120% in 2036; net interest 3.2% of GDP in 2025 rising to 4.6% in 2036.
+- The game now opens at deficit 5.8% (unchanged) and debt 101% (was 97%).
+- Idle drift measured (8 seeds, 10 years, nobody changes policy): average deficit 7.3% of GDP (6.2 to 9.7 by seed), debt 131% of GDP at year 10 (119 to 148) against CBO's 120%. The game has recessions and rate cycles that CBO's baseline leaves out, so some overshoot is expected; a single recession year reaches 9 to 10.5%. Seeds 2 and 5 (deficit averages 9.7% and 8.3%) are the high end. Not yet tuned; recorded as an open item in docs/COMPLETION.md terms: reduce the structural overshoot (about 1 point of GDP a year above the CBO path) without removing recessions.
