@@ -1922,11 +1922,7 @@
   "src/campaign.js": "934d405e91afd0c856b0072a191d7cb6b82b9f4d904eb41d3fa3cf36c2f68242",
   "src/candidacy.js": "546c7f944b7c7980c0647b54d95f57e0920506f8759e0bc21f09a5c476133e28",
   "src/capture.js": "ae2ab7c8684f29c14f4a464863b9e8da56e9402393c75e5bbd37d6455404df5c",
-<<<<<<< HEAD
-  "src/career.js": "997e8cd2f4a03bc3951bad94ca26e2465c50b290caf8ba6f96321253cbf4e266",
-=======
-  "src/career.js": "0c65a8b1c8d542fa265531dca4a569dc3fc023211e4b70058e76c5096aaa6957",
->>>>>>> origin/claude/fix-exec-first-day-1225
+  "src/career.js": "44d7420d6dae3f802075db6de7999883a71064e613de168d7e5df53c423e51ff",
   "src/ch101-visual.css": "fc0e8f7d45ca975484d22a068e114f34121986806a41e4e6e4f47e60e2548314",
   "src/ch102-art-catalog.js": "7dfc03c28748a520385433e03d0195cff76b8dbcdb1226cfbc80d815b30e0941",
   "src/ch102-visual.css": "981aafc86b35afb9c715672e131ebd47ff73d9a0de6e570843f88d70037173a2",
@@ -2010,11 +2006,11 @@
   "src/deskview.js": "561344e573a1248e556e1c22d7c61fa1727bf831f10aa7ac35a3a728ffe66371",
   "src/drafting.js": "df8c55e826e2cd60257717dda74148e588b26fc99d773c8a6e1fb8bae507c98d",
   "src/econ.js": "fa50b9ebdeefddba3cbb1a8b72ef5fbfb3fe2917ed0ebe49b68a39dcf00565ec",
-  "src/economy.js": "57d1ba51555e34eefde49b61b27041d612c897396ad271ea98c833087277e218",
-  "src/econui.js": "2eb267e007d0889524d4b403b1ce26a6ece48de25b14d879dd8a66fdf733a4c5",
+  "src/economy.js": "9e6a3ba65594e5fd73c36ca19880d8ee74f15f2e60049f4d1fd3211d0f97a108",
+  "src/econui.js": "5a08a2142bd74ab4501e9742116281415ed0076bee0fd1e2413672a36c1bf759",
   "src/elections.css": "cc783a3326ccd76b1f6b6bfd70ba9ae567647cf84e05466b5e0fb83178427806",
-  "src/elections.js": "629e4c78b58e3b103ccf1867e2efa69e04ae3e56f87b7868b2489230ebbf592d",
-  "src/encyc.js": "8c329ae203095ea76e11a9fe0835116a45e8293b18890652a8a8843fb35bea2b",
+  "src/elections.js": "e26113099796e9363b96dac61dd40d1c8a88c8021d57c0f2d197b4d0cf8539c7",
+  "src/encyc.js": "c6ba3c094bf5a1d2a20d7d38f45c57f72977c5dcfe5ec4f135e06a38a2557cd3",
   "src/energy.js": "49c26c37f75550aabc6d64381bb183c825b8ea7dad83a6db52324a6edd4c73c9",
   "src/energyui.js": "0e8b97f5ae86cfba6ed0db1a7340f90efda81fc1ad1a57f722bef8d16b532714",
   "src/exdesk.css": "612a564a08dbdf00e3c2dd8ac6410f213b2a5dfd71652911e06cdab55c941033",
@@ -2032,7 +2028,7 @@
   "src/graphics-office.js": "4c8ff64cd131347d59e88f3c62056911aa9aac95eeae9b33d6f2f11d22560bfa",
   "src/graphics-people.css": "5abc7f8dc951c8e7c2543e33f646beed4ec4de6535c800d527e24d82d0be2316",
   "src/grassroots.js": "f9ef81e85573c96cc19397c569b2da8ddd15fb0d3a2a09415d41e679adb72b1e",
-  "src/help.js": "34d3314176674be2b1ecab42fcb90f37bdd9138f58f664065800f401101b8165",
+  "src/help.js": "1f93ea2181e5026186b3a71cf82d705ac4e9ba42cdf64ef367ae1f2bb922e80f",
   "src/helpers.js": "3eadb1ba50ea86a6751efd03d0135f8505f411ef71da1750dc6e73ef933e89ce",
   "src/hq.js": "c9e7a8ab40ce50d6290c927c5cffa577509f2aef9855029c2a90364ae5ab1236",
   "src/install.js": "0e319c031a93931925d17f0270d46627a7314b24786e5923661e0a7044e514f5",
@@ -2080,13 +2076,8 @@
   "src/save-store.js": "eae6dc9a7073709779caacb215b9a22db58a94033c984aafe4ae96b8adf27d1f",
   "src/save-worker.js": "173838c4a8d05604b6f8f497cac5efbcf7ece040add598df20fa0ffa547dac18",
   "src/scenes.js": "214915620232e0a79bab693a3369b6497949635f8cf730627fac54e064ab59c8",
-<<<<<<< HEAD
-  "src/screens.js": "6a66cc72af93d8a7e65258a3d67938766f0bd82df2d99da1ec96d50afc5bc0bf",
+  "src/screens.js": "32c9f01aa8006eebbf1cd0abd8a5fbad3443601a84de7d9be9b82878b07721a0",
   "src/sim.js": "438407c8296b91589a878403707dcd989b1f3a817df26b19022155a08989786c",
-=======
-  "src/screens.js": "6bb517b9069af90f1f1aae82480435091e7055b09a31e93cf073a9e54b2f7ac9",
-  "src/sim.js": "a2e6734fd59b6e1d83e56beb1d179f1a09e7eb7c87b90e9c095bec970df3091f",
->>>>>>> origin/claude/fix-exec-first-day-1225
   "src/stories-laws.css": "bc3f39faef2b572a01637624c2a5c3a78c83be9d56b8435fa7944d879b150d56",
   "src/stories.js": "9fb6316a178c777df204505a929ef2050843dff39f766f923fe51ce5f1b90ae7",
   "src/story.js": "c55a3c70b6e35d39ddc03e5babcfe0ba52bc8f00e78d85fa9b446ac7556f1e26",
@@ -2095,7 +2086,7 @@
   "src/ui.js": "64a2a320ad91f65369f444938394d76be9fcc1a5f19f52c79d42081cfc2766e0",
   "src/ui2.css": "99854fd9249c94653ea8560c7898c87b359720a3a914ce33ef3eeaca4ac92788",
   "src/ui3.css": "4109ad9f883f068d28918236029a38ab45b723c1aec93a92ffe48dad698cbcf3",
-  "src/ui4.css": "bdbe657c0f6bb5700c7a37018962be679692d2283b429b0cbbc3819fcaf2bf61",
+  "src/ui4.css": "3afdd844d4244f478b327a32b96cb488c20db663c2357e87366e2ec9a1351870",
   "src/util.js": "c5c1e7874e9fb6b63f33cf16202f9075772bc22d342b6ba135731e65cc05a8ca",
   "src/vw-civic.css": "464031f7447349c494d200f89af974bf692ae4b4c59db28e13967230d339ccc6",
   "src/world.js": "7b418b4de9dc20bc09ddf75fab8776ed9b50e78b0125db3c59b84a7c0d0dd4a9"
