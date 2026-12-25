@@ -53,3 +53,23 @@ test("the first-in-line card names the vice president or lieutenant governor and
   assert.match(src, /xgSuccH/);
   assert.match(src, /aria-labelledby="xga-s"/, "without a label the office-graphics pass moves it into the side rail");
 });
+
+test("a long lawbook keeps the newest eight open to read and folds the earlier laws", () => {
+  const run = career("OH", 5, 1);
+  run(`const h=G.S[G.home];h.laws=[];for(let i=1;i<=14;i++)h.laws.push({id:900+i,title:"Test Act "+i,q:G.n.q,items:[]})`);
+  const html = run(`vLaws()`);
+  assert.match(html, /<details class="law-older"><summary>Earlier laws <b>6<\/b>/);
+  assert.equal((html.match(/class="doc law-record"/g) || []).length, 14);
+  const few = run(`G.S[G.home].laws=G.S[G.home].laws.slice(0,9);vLaws()`);
+  assert.doesNotMatch(few, /law-older/);
+});
+
+test("a sitting governor or president opens the Elections brief on their own office", () => {
+  const run = career("OH", 5, 1);
+  run(`G.run="none";G.off=2;CD.sel=null;cdView()`);
+  assert.equal(run(`CD.sel`), "pres");
+  run(`G.off=1;CD.sel=null;cdView()`);
+  assert.equal(run(`CD.sel`), "gov");
+  run(`G.off=0;CD.sel=null;cdView()`);
+  assert.equal(run(`CD.sel`), "seat");
+});

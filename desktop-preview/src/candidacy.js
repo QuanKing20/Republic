@@ -215,7 +215,7 @@ function filedH(nx){const C=G.camp,k=C?contestOffice(C):G.run&&OFC[G.run]?G.run:
  return `<div class="c"><h3>${ic("ballot",14)} On the ballot: ${esc(OFC[k].t)}</h3><p class="m" style="margin-top:0">You filed for the ${nx} election. ${C&&C.dead?"The race is over; your record and relationships carry forward.":"Filing is behind you; the campaign below decides the result."}</p>
  <p class="m" style="margin:0"><button class="s" onclick="cdOpen()">Exploring another office</button> ${C&&!C.dead?`<button class="s" onclick="cdAsk('none')">Withdraw from the race</button>`:""}</p>${C&&!C.dead?`<p class="m" style="margin:6px 0 0">Setting aside your filed campaign for the ${esc(kn(k))} ends this race; petition signatures and any filing fee are not returned.</p>`:""}</div>`}
 function cdOpen(){CD.open=!CD.open;render()}
-function cdView(){const nx=NEXTY();if(!CD.sel||!OFC[CD.sel])CD.sel=G.run&&G.run!="none"?G.run:"seat";
+function cdView(){const nx=NEXTY();if(!CD.sel||!OFC[CD.sel])CD.sel=G.run&&G.run!="none"?G.run:G.off==2?"pres":G.off==1?"gov":"seat";
  const dec=G.off>=0&&G.me.nr,C=G.camp&&!G.camp.dead?G.camp:null,
  // A campaign that ended in a lost primary has nothing left to withdraw, and a sit-out card would record a decision
  // about the *next* election that the player did not make. Neither card is offered once the race is over.

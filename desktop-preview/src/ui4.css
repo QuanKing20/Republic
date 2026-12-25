@@ -1062,3 +1062,6 @@ html body .xg-q .xg-nom{border-top:0;padding-top:0}
 html body .xg-q .xg-nom .cand{padding:6px 0}
 html body .xg-succ-b{display:flex;gap:14px;align-items:center;padding:10px 0}
 html body .xg-succ-b p{margin:6px 0 0;max-width:62ch}
+html body .law-older{margin:14px 0}
+html body .law-older>summary{cursor:pointer;padding:12px 16px;border:1px solid #c8a24a55;background:#101a25;color:#e9d9a8;font-weight:700;list-style:revert}
+html body .law-older>summary b{color:#f2c14e;margin:0 4px}
