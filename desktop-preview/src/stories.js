@@ -257,6 +257,16 @@ STY.chr={title:s=>`The ${s.d.cm} chair`,
 // marked rival (m.rv: the vote model's "their rivalry with you" term applies to every bill you sponsor and they refuse meetings while hostile) and spreads doubts to
 // colleagues; it replaces the old two-button rival notice in office.js; the player can mend it, answer it, work the colleagues, or let it harden. Nothing here is a flat bonus: it all goes through remember()/V().
 const rvlFd=(r,on)=>{r.rv=on?1:0};
+// A rival does more than gossip: when one of your bills reaches a stage where votes matter in their chamber and they oppose it, they line up a few
+// swing colleagues of their own party against it (a recorded "promise to oppose", the same term a negotiated commitment uses in reverse).
+// Deterministic (no random draw); at most three members per bill, once per bill; talking a colleague round (conversation "ask") replaces the pledge.
+function rivalWork(r,d){for(const b of G.bills){if(b.sp.id!=0||b.req||b.rw||b.ch!=d.ch||!(b.st=="calendar"||(b.st=="committee"&&(b.age||0)>=2)))continue;
+  const bb=bv(b,b.ver[b.ch]||b.p);if(V(r,bb)>=.2)continue;
+  const pool=members(b.ch).filter(x=>!x.P&&x.id!=r.id&&x.p==r.p&&!(b.cmt&&b.cmt[x.id])).map(x=>({x,v:V(x,bb)})).filter(e=>e.v>-.5&&e.v<.5).sort((a,c)=>a.v-c.v||a.x.id-c.x.id).slice(0,2+Math.min(1,d.esc||0));
+  if(!pool.length)continue;b.cmt=b.cmt||{};b.rw=r.id;b.rwl=pool.map(e=>e.x.id);for(const e of pool){b.cmt[e.x.id]=-1;remember(e.x,"slight",-.5,`${r.nm} asked them to oppose your ${b.t}`,b.id)}
+  log(b,b.ch,"whip",`${r.nm} (${r.p}), your rival, lined up ${pool.map(e=>e.x.nm).join(", ")} against the bill.`);d.hit=(d.hit||0)+pool.length;
+  post("chair",{key:"rw"+b.id,mid:pool[0].x.id,bill:b.id,ch:b.ch,t:`${r.nm} is working against “${b.t}”`,body:`Your rival ${r.nm} (${r.p}) has asked ${pool.map(e=>e.x.nm).join(", ")} to oppose your ${b.t}, and they have agreed. Each of them is a vote you were not counting as lost.`,why:"A pledge to oppose can be undone: talk to a colleague and win them back, or end the rivalry with their leader.",dl:3,opts:[{id:"talk",l:`Talk to ${pool[0].x.nm}`},{id:"ok",l:"Noted"}],pri:2})}}
+function rivalRelease(id){for(const b of G.bills)if(b.rw===id){for(const k of b.rwl||[])if(b.cmt&&b.cmt[k]==-1)delete b.cmt[k];b.rwl=[]}}
 STY.rvl={gap:8,title:s=>`${sxWho(s,"r").nm} has made opposing you personal`,
  scan(){if(!PLLEG()||!G.me||!G.me.P)return[];const ch=pch();if(!ch||sxOpen().some(s=>s.k=="rvl"))return[];const X=G.sx;X.rv=X.rv||{};
   return members(ch).filter(m=>!m.P&&(m.rel||0)<=-20&&(m.yrs>=2||m.bt||G.ld[ch].lead==m.id)&&G.n.q-(X.rv[m.id]==null?-99:X.rv[m.id])>=24).sort((a,b)=>a.rel-b.rel).slice(0,2).map(m=>({key:"rvl"+m.id,sc:G.home,w:.6+Math.min(1.6,-m.rel/30),cool:16,go:()=>STY.rvl.mk(m)}))},
@@ -267,8 +277,9 @@ STY.rvl={gap:8,title:s=>`${sxWho(s,"r").nm} has made opposing you personal`,
   rvlFd(m,1);chron(m,`Open rivalry with ${me.nm}`);sxLog(t,`${m.nm} began telling colleagues you cannot be trusted.`);return t},
  urgent:()=>false,
  step(s){const d=s.d,r=who(s.cast.r.id),age=G.n.q-s.t0;if(!r||!PLLEG()||!members(d.ch).includes(r)){if(r)rvlFd(r,0);sxEnd(s,"Your paths no longer cross.");return}
-  if(d.tr){if(age>=1){rvlFd(r,0);remember(r,"note",2,"agreed to a truce",0);sxEnd(s,`${r.nm} and you settle into an uneasy truce.`)}return}
+  if(d.tr){if(age>=1){rvlFd(r,0);rivalRelease(r.id);remember(r,"note",2,"agreed to a truce",0);sxEnd(s,`${r.nm} and you settle into an uneasy truce.`)}return}
   rvlFd(r,1);const pool=members(d.ch).filter(x=>!x.P&&x.id!=r.id&&x.p==r.p);for(let i=0;i<(d.cov?1:2+Math.min(2,d.esc));i++){const x=pick(pool);if(x){remember(x,"slight",-1,`${r.nm} warned them about you`,0);d.hit++}}
+  rivalWork(r,d);
   if(s.stg==0&&age>=2){sxStage(s,1);sxLog(s,`${r.nm} takes it public.`);sxCover(s,`${r.nm} goes after ${G.me.nm}`,`Colleagues say ${r.nm} (${PN(r.p)}) has been working the ${CHN[d.ch]} against ${G.me.nm}. ${d.pb?"The attack has been answered on the record.":"There has been no public reply."}`,"","");if(!d.pb)pub("press",-.4,`${r.nm} attacked you and you did not answer`)}
   else if(s.stg==1&&age>=2){rvlFd(r,0);remember(r,"slight",-2,"the rivalry hardened",0);sxEnd(s,`The rivalry with ${r.nm} settles into a cold war. Neither of you has forgotten.`)}},
  ask(s){const d=s.d,r=who(s.cast.r.id);if(!r||d.tr||G.off<0)return null;const hi=r.rel<-45,opts=[];
