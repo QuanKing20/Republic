@@ -1155,3 +1155,63 @@ html body .cp.cp-career .cp-tl li.cp-now{padding-top:0;justify-content:flex-star
 html body .cp.cp-career .cp-face{width:44px;height:44px}
 html body .cp.cp-career .cp-tl li.cp-now:before{top:20px}
 html body .cp.cp-career .cp-tl li.cp-now time,html body .cp.cp-career .cp-tl li.cp-now span:last-child{padding-left:0}
+/* centerpieces: economy, executive, courts */
+html body .cp h3{margin:0 0 8px;font:600 12px/1 var(--sans,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:#9fb0c0}
+html body .cp .cp-foot{display:block;margin-top:10px;font:12px/1.4 var(--sans,sans-serif);color:#9fb0c0}
+html body .cp .cp-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+html body .cp .cp-tile{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 14px;background:#0f1923;border:1px solid #2c3d4f;border-radius:5px;color:#8fa3b5}
+html body .cp .cp-tile .cp-tl-l{grid-column:1/3;font:600 11px/1 var(--sans,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:#9fb0c0}
+html body .cp .cp-tile b{font:600 30px/1.1 var(--serif,Georgia,serif);color:#f2eadb;grid-column:1}
+html body .cp .cp-tile svg{grid-column:2;grid-row:2/4;align-self:end}
+html body .cp .cp-tile .cp-tl-d{grid-column:1;font:12px/1.3 var(--sans,sans-serif);color:#b7c4d0}
+html body .cp .cp-tile.cp-t-g svg{color:#6fbf8a}html body .cp .cp-tile.cp-t-b svg{color:#e0a458}html body .cp .cp-tile.cp-t-n svg{color:#8fb4d9}
+@media (max-width:1100px){html body .cp .cp-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html body .cp .cp-ags{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 22px}
+html body .cp .cp-ag{display:grid;grid-template-columns:40px minmax(0,1fr) 90px 28px;gap:10px;align-items:center;padding:4px 0;border-bottom:1px solid #22313f}
+html body .cp .cp-ag-f{width:40px;height:40px;border-radius:50%;overflow:hidden;display:block;background:#1a2634}
+html body .cp .cp-ag-f svg,html body .cp .cp-ag-f img{width:100%;height:100%;object-fit:cover}
+html body .cp .cp-vac{display:flex;width:100%;height:100%;align-items:center;justify-content:center;border:2px dashed #6b7a8a;border-radius:50%;color:#9fb0c0;font-style:normal;box-sizing:border-box}
+html body .cp .cp-ag-t b{display:block;font:600 13px/1.2 var(--sans,sans-serif);color:#e5ebf1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .cp .cp-ag-t small{display:block;font:12px/1.3 var(--sans,sans-serif);color:#9fb0c0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .cp .cp-ag-bar{height:8px;border-radius:2px;background:#1a2634;overflow:hidden}
+html body .cp .cp-ag-bar i{display:block;height:100%}
+html body .cp .cp-ag-bar.cp-t-g i{background:#6fbf8a}html body .cp .cp-ag-bar.cp-t-w i{background:#d9b866}html body .cp .cp-ag-bar.cp-t-b i{background:#d0605e}
+html body .cp .cp-ag-n{font:600 13px/1 var(--sans,sans-serif);color:#e5ebf1;text-align:right}
+html body .cp .cp-court-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+@media (max-width:1000px){html body .cp .cp-court-grid{grid-template-columns:1fr}}
+html body .cp .cp-bench{display:flex;gap:3px;height:38px}
+html body .cp .cp-seg{display:flex;align-items:center;justify-content:center;gap:5px;font:12px/1 var(--sans,sans-serif);color:#0f1720;border-radius:3px;min-width:28px;white-space:nowrap;overflow:hidden}
+html body .cp .cp-seg b{font-size:15px}
+html body .cp .cp-lib{background:#7fa8d6}html body .cp .cp-mid{background:#b9b3a3}html body .cp .cp-con{background:#d28f80}
+html body .cp .cp-vac2{background:transparent;border:2px dashed #6b7a8a;color:#c4d1db}
+html body .cp .cp-stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+html body .cp .cp-stages li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;background:#0f1923;border:1px solid #2c3d4f;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%);font:12px/1.2 var(--sans,sans-serif);color:#9fb0c0;text-align:center}
+html body .cp .cp-stages li b{font:600 22px/1 var(--serif,Georgia,serif);color:#9fb0c0}
+html body .cp .cp-stages li.on{border-color:#d9b866}html body .cp .cp-stages li.on b{color:#f2eadb}
+html body .xg>.cp,html body .xg .cp.cp-exec{grid-column:1/-1;width:auto;margin:0 0 14px}
+html body .cp.cp-exec header{display:block}
+html body .xg .cp.cp-exec{display:block!important;flex:none!important}
+html body .xg .cp.cp-exec .cp-ag-t b{font:600 13px/1.2 var(--sans,sans-serif)!important;color:#e5ebf1!important;letter-spacing:0!important;text-transform:none!important}
+html body .xg .cp.cp-exec .cp-ags{display:grid!important}
+html body .xg .cp.cp-exec h2{font:600 24px/1.2 var(--serif,Georgia,serif)!important}
+/* centerpieces: people, chamber, record */
+html body .cp-circle svg,html body .cp-record svg{width:100%;height:auto;max-height:360px;display:block}
+html body .cp .cp-ring{fill:none;stroke:#26384a;stroke-dasharray:3 5}
+html body .cp .cp-me{fill:#d9b866;stroke:#f2eadb;stroke-width:2}
+html body .cp .cp-me-t{fill:#d9b866;font:700 12px var(--sans,sans-serif)}
+html body .cp .cp-n{cursor:pointer;outline:none}
+html body .cp .cp-n line{stroke:#33465a;stroke-width:1.4}
+html body .cp .cp-n.w circle{fill:#4fb3a9;stroke:#0f1923;stroke-width:2}
+html body .cp .cp-n.c circle{fill:#d0605e;stroke:#0f1923;stroke-width:2}
+html body .cp .cp-n.w line{stroke:#2f6b68}html body .cp .cp-n.c line{stroke:#7a3b3b}
+html body .cp .cp-n text{fill:#d7e0e8;font:12px var(--sans,sans-serif)}
+html body .cp .cp-n:hover circle,html body .cp .cp-n:focus circle{stroke:#f2eadb}
+html body .cp .cp-need{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed #f2eadb}
+html body .cp .cp-need em{position:absolute;top:-16px;left:-10px;font:700 12px/1 var(--sans,sans-serif);font-style:normal;color:#f2eadb}
+html body .cp .cp-ch-bar{margin-top:18px;height:42px}
+html body .cp-record .cp-g{stroke:#22313f}
+html body .cp-record svg text{fill:#8393a3;font:11px var(--sans,sans-serif)}
+html body .cp-record .cp-area{fill:rgba(79,179,169,.15)}
+html body .cp-record .cp-line{fill:none;stroke:#4fb3a9;stroke-width:2.5;stroke-linejoin:round}
+html body .cp-record .cp-m line{stroke:#d9b866;stroke-dasharray:2 3;opacity:.7}
+html body .cp-record .cp-m path{fill:#d9b866;stroke:#0f1923;stroke-width:1}
