@@ -1914,7 +1914,7 @@
   "assets/scenes/press-desk.webp": "358cb0f45861fde69fcda11741e9555e07dcd7f8fba2f007415259f8e55ea53e",
   "assets/scenes/senate-office.webp": "70dcafb663ba97c4695d1670516837b8df8abb9c05e6ea7ad7bea1cedea31532",
   "index.html": "63a052a003feecc8af44cadead7cbac3d125db965bf4053d6d6ba9e0b089b2aa",
-  "src/alliance.js": "a8c355c83e9a75b0054156dcf9dcf2854d7cb5cfa6986e7242a877e590701a43",
+  "src/alliance.js": "e33dc4aa425f179a892db077353206431a9615ebbc3c9992fe5f88623a4a400c",
   "src/almanac.js": "460aba1131f1fdeceb11b2b09ce066c23bca898bae202b130f90decfd019f7e5",
   "src/art.js": "1292ad58929e171f7651f2289db1c892f49a6c31c88a6eecb26df5c045a2fd74",
   "src/beliefs.js": "2a1359cd500858ffdf546874cd96f702347d2e0591fa61fa3fc7fe0c1db745e5",
@@ -1998,13 +1998,9 @@
   "src/chamber-v84-a11y.js": "1a812ad8296d6735b54c7e446087942b200f824d2559a242d52543bb34caffca",
   "src/chamber01.css": "86934cf4bb025cb690865cb400ccba365fc854c3d6606b5f6ad33037208092ba",
   "src/comparison-v8.css": "575f605af9a1d2d829353a278b96d8d73b55b9d7e33a6b1b36a75b092de2e3e2",
-  "src/congress.js": "50e19b71fb61ddd9e844f731293069bf77fef02092c4e75deca0418ad6f020e3",
+  "src/congress.js": "19a4033f54db12dd69092f72ba6fca91fcb801869d270a4d6453146115c3f870",
   "src/contest.js": "77cb25fa606d6f1586154b4880b788adafc90f563af3f5e8d86096f2a6cc8b80",
-<<<<<<< HEAD
-  "src/courts.js": "25b5087784c4d8af1765e91b13024256524b94047132f93f903ae273082369f4",
-=======
   "src/courts.js": "39d2664a5dc66dfb8b4f104534c289e44d5272e5f2539fec6d55ffd192f506ef",
->>>>>>> origin/claude/project-thread-8r6576
   "src/crew.js": "71ce29cf1009d4db5f3d3d30e3ba305875be8c5e07f2fab3f45492e537fea00e",
   "src/data.js": "81103e15a8523db6b67d11d80566af639def88cd00bfd48ea1c4f26a76d1ec12",
   "src/deskview.js": "561344e573a1248e556e1c22d7c61fa1727bf831f10aa7ac35a3a728ffe66371",
@@ -2013,23 +2009,13 @@
   "src/economy.js": "57d1ba51555e34eefde49b61b27041d612c897396ad271ea98c833087277e218",
   "src/econui.js": "2eb267e007d0889524d4b403b1ce26a6ece48de25b14d879dd8a66fdf733a4c5",
   "src/elections.css": "cc783a3326ccd76b1f6b6bfd70ba9ae567647cf84e05466b5e0fb83178427806",
-<<<<<<< HEAD
-  "src/elections.js": "d9371a6b0c0b17a168930a5f5b51b8d14576b44b559e1179aacca050bf8d3d16",
-  "src/encyc.js": "d157bf853ef5eb0112b4438c2e7fd5a94ae8d46e4ed5246b94fb10d68696b099",
-  "src/energy.js": "fc85a928ee1ea2c29e034fef4a13156d7d4bf4da9630310b77498b36940644e5",
-  "src/energyui.js": "0e8b97f5ae86cfba6ed0db1a7340f90efda81fc1ad1a57f722bef8d16b532714",
-  "src/exdesk.css": "612a564a08dbdf00e3c2dd8ac6410f213b2a5dfd71652911e06cdab55c941033",
-  "src/exdesk.js": "22565e3c3987351e8eae9e9bf2d600f6e292ddb28389eabfafaafc2e451ea40d",
-  "src/exec.js": "d7ccde946813535b6752604e16f5b3831f34da71983f19f347c4667c93993424",
-=======
-  "src/elections.js": "e78db3926c8a28db33504222dcf4270067652337e07e89ddc18d6a807120f5b2",
+  "src/elections.js": "ece64cb1288a411eeaafb21e7cb86ccc9b56ed8bcb0d81e626e22ea60a9ad956",
   "src/encyc.js": "d157bf853ef5eb0112b4438c2e7fd5a94ae8d46e4ed5246b94fb10d68696b099",
   "src/energy.js": "49c26c37f75550aabc6d64381bb183c825b8ea7dad83a6db52324a6edd4c73c9",
   "src/energyui.js": "0e8b97f5ae86cfba6ed0db1a7340f90efda81fc1ad1a57f722bef8d16b532714",
   "src/exdesk.css": "612a564a08dbdf00e3c2dd8ac6410f213b2a5dfd71652911e06cdab55c941033",
   "src/exdesk.js": "32ae548f4bbcd8c31ec958b2164a2d95f5d1fa3a68db42d91fd2c6682651bcaa",
-  "src/exec.js": "4329a99939883c3c3d45b4c0440ba89ad5ea9b953a522eaa4b00cca06de13973",
->>>>>>> origin/claude/project-thread-8r6576
+  "src/exec.js": "35a82be42bf1de27e4ee605e6a34a895c528a64ac0dc18b5359b28304e148d35",
   "src/exgov.css": "7c9168e984fb80e90cd0f4e0a98a69b35aa652ef6994f6fce4a30f70ff4304ad",
   "src/exgov.js": "7fda7a6a6c1500123f502ac15afea103e2bafaed18552d210c566f557728e98f",
   "src/exview.js": "cca1ceca210c0a23adf0aa118a4c358b9dc0561e916cd49e7b5743458f913efb",
@@ -2044,19 +2030,14 @@
   "src/grassroots.js": "f9ef81e85573c96cc19397c569b2da8ddd15fb0d3a2a09415d41e679adb72b1e",
   "src/help.js": "34d3314176674be2b1ecab42fcb90f37bdd9138f58f664065800f401101b8165",
   "src/helpers.js": "3eadb1ba50ea86a6751efd03d0135f8505f411ef71da1750dc6e73ef933e89ce",
-  "src/hq.js": "162a83929306207fd1e12ed21e043df2953786417aa4389ccddfa34427cf61a5",
+  "src/hq.js": "f5ad999a4b0411c0047d73323ad65c06d0acf1aa5ac6a068fc94e90d71ebe2dc",
   "src/install.js": "0e319c031a93931925d17f0270d46627a7314b24786e5923661e0a7044e514f5",
   "src/interface.css": "9d3e90b0ada190962e7363b501206b81e6c9b5e67c641f72f9a6b90323e5a72d",
   "src/justice.js": "2e9e76427553d7f348e726677eff8426f5c245a82499577a70cdd9346573025a",
   "src/justui.js": "f449c40d7af90ced440bdb8fb831fb72c976e67667175fa90c89caebe8bf7abc",
   "src/legislature.css": "d4fdfdf5e34c4132303a69215f7147f50ca3bfaef5a6d162c92b41ca8cbdd11a",
-<<<<<<< HEAD
   "src/legislature.js": "37ecabbad3ff79c26f5774df7feebfdf34df18e77a9d414251618632a290aa9f",
-  "src/legview.js": "fe7496072c9ab092415ef093965903638ebd5e804ee62832e4409c524d156b76",
-=======
-  "src/legislature.js": "edf265f692e9f299286bb37b30f0dfb26abd8dc45603cf55e3ccd715b01e3a34",
   "src/legview.js": "5d5b8d914b16f7e66f76ab917fafd9ef454691f62fd712390c07db58036655bf",
->>>>>>> origin/claude/project-thread-8r6576
   "src/lg-floor.css": "8aa3f7bb109e896096ac0418a01aff1133cbd749d1e6576ef797bd8fb9e53db3",
   "src/lg-paper.css": "0af3c0db7772dfdd462c935bfaeff774364256fd850f58dfa13ab16c7adfc7fa",
   "src/look.js": "a6dd630cf0dbb7b52199109f723cde33824df9d7b0997ce549ea12fb0dc7ddfb",
@@ -2071,15 +2052,7 @@
   "src/natview.js": "62f17ba5606fed6aef19e098cb92b71e8a67505d7dfbb3872f97732daad1239a",
   "src/night.css": "a91b2524c95b569b49e023806deea85ca0dddab7c2ad4ab9588fa23cb098a1a5",
   "src/nightview.js": "45cb6789670a016596450437dee0bf0f2c3cca164d7b118685f638f4229d919d",
-<<<<<<< HEAD
-<<<<<<< HEAD
-  "src/office.js": "db825caf851e0e652f4690ec7fad45d060e17e302c57cf4db504eec9de68be11",
-=======
-  "src/office.js": "d7f5807490a88dcd59817d2b28390d43114537d430881a1655c12ac5905e65be",
->>>>>>> origin/claude/ch153-shared-stories
-=======
-  "src/office.js": "5aef773f2a767d7d72974256cadb99b250fe52f003d832bf3a2827229116f616",
->>>>>>> origin/claude/project-thread-8r6576
+  "src/office.js": "7ff9a7d9f131101dbf88578d0c168ca7381c565b263528d933368f8e9065917d",
   "src/opening.css": "51db1bb84bf7e8a25b2554a647d0e077d5adf04d24e2cf0509376189c7daf920",
   "src/opening.js": "9793da2003dc070ba4af630c8795dabf3f25248aabb7ba0827ab6d24874c1c65",
   "src/pack.js": "7ff6203198ec325e922b591447c5447511ccdb32bd6d2044dec6d4405d8e778c",
@@ -2103,43 +2076,18 @@
   "src/save-store.js": "eae6dc9a7073709779caacb215b9a22db58a94033c984aafe4ae96b8adf27d1f",
   "src/save-worker.js": "173838c4a8d05604b6f8f497cac5efbcf7ece040add598df20fa0ffa547dac18",
   "src/scenes.js": "214915620232e0a79bab693a3369b6497949635f8cf730627fac54e064ab59c8",
-<<<<<<< HEAD
-  "src/screens.js": "e32a9144994c26ed391420f9e22232dfc4a0baebf32b09709038e2af02f947ce",
-  "src/sim.js": "b7de40f3c123a8d1be5d439bd2f2885e7b9d65e40cd9ab9a3fb51d8202dfbaae",
+  "src/screens.js": "4c5ae49101b9c7b2f94f8de9a205c21ec00d4d2a65d5a70696c70dbc5f5d9274",
+  "src/sim.js": "438407c8296b91589a878403707dcd989b1f3a817df26b19022155a08989786c",
   "src/stories-laws.css": "bc3f39faef2b572a01637624c2a5c3a78c83be9d56b8435fa7944d879b150d56",
-<<<<<<< HEAD
-  "src/stories.js": "ff2d06dae210645ff81c694dea19dabfc531208daef46449849159e91baa3211",
+  "src/stories.js": "c98ba85ca2faa4284e5709f0c615acb148f83a6437f466696d9ec97abfcb2bcc",
   "src/story.js": "c55a3c70b6e35d39ddc03e5babcfe0ba52bc8f00e78d85fa9b446ac7556f1e26",
   "src/storyui.js": "0dc285b117583ce1369ba75754a7db35298136406c0d1cf49bab9fe3d2830507",
-=======
-  "src/stories.js": "fe70de6617b57b901d98607c2cb25d7420af7236a6cd168ffffcba2e21939718",
-  "src/story.js": "1d564939b46346c6d7aaee098b8bfb1a55b49609a71998a040cf8d2f898f4f32",
-<<<<<<< HEAD
-  "src/storylines.js": "c10ce852d0134d51e590ecde2350cc06620307854eef8cd2383d6d3c33650153",
-=======
-  "src/storylines.js": "322f5d86677054fbaa7f12ce28f8dd07682364d0c536dbc1190543a326a116ce",
->>>>>>> origin/claude/ch153-governor-stories
-  "src/storyui.js": "fbd9a4a61d8b9487d3938c33442e46d19c49bd396e56cf736b353eade28b2a4b",
->>>>>>> origin/claude/ch153-shared-stories
-=======
-  "src/screens.js": "66abc9374f4296b5174f776cc3ece686b7ad39a8dd0b4023a1f83ed647ff8b87",
-  "src/sim.js": "ed2906b5c6c50820861b0a205ca977c7a29816d8da8022ef18620d215d435dcf",
-  "src/stories-laws.css": "bc3f39faef2b572a01637624c2a5c3a78c83be9d56b8435fa7944d879b150d56",
-  "src/stories.js": "20581fa6aaac8dcd722c175b5fd2b8d75a4f35368ee5ec212b415e2c2aa31ab8",
-  "src/story.js": "c55a3c70b6e35d39ddc03e5babcfe0ba52bc8f00e78d85fa9b446ac7556f1e26",
-  "src/storyui.js": "0dc285b117583ce1369ba75754a7db35298136406c0d1cf49bab9fe3d2830507",
->>>>>>> origin/claude/project-thread-8r6576
   "src/style.css": "066387d185afdfd9aea646e4995f631f51f59c9ce2280623a4ff50d9c55a90ef",
   "src/ui.js": "64a2a320ad91f65369f444938394d76be9fcc1a5f19f52c79d42081cfc2766e0",
   "src/ui2.css": "99854fd9249c94653ea8560c7898c87b359720a3a914ce33ef3eeaca4ac92788",
   "src/ui3.css": "4109ad9f883f068d28918236029a38ab45b723c1aec93a92ffe48dad698cbcf3",
-<<<<<<< HEAD
-  "src/ui4.css": "4431d68dfe3c16d6c91e2f23eb1a4688b2327d8212c101ffd96b0e0cb2a4669b",
-  "src/util.js": "bf05f87cb6c8f06f3b0c281615b491477cd8b9f0693ca2104007edc24194d308",
-=======
-  "src/ui4.css": "63bb47a8e1390fa40fd190fc0239046a8a85a0ecbe05fa52fbb0d575dbe86b08",
-  "src/util.js": "40197483a4facfa54794a143fc76c5a524bd6d18ad0e9d8f72fd947b23de9596",
->>>>>>> origin/claude/project-thread-8r6576
+  "src/ui4.css": "bdbe657c0f6bb5700c7a37018962be679692d2283b429b0cbbc3819fcaf2bf61",
+  "src/util.js": "33bca169c6aeb939ff10f8841d5c4fc89c2e4a88b23606dfaa8748aed714d636",
   "src/vw-civic.css": "464031f7447349c494d200f89af974bf692ae4b4c59db28e13967230d339ccc6",
   "src/world.js": "9e04ee838dd064701c52e7a53273a6829717f65c116cccea75ae25c0034a5c88"
 }
