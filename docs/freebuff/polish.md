@@ -123,3 +123,42 @@ Worst problem in this pass: **the state retirement rules contradicted the opened
 - Focused court suite: 112 tests, 109 pass, 0 fail, 3 skipped.
 - `node --test tests/launcher-inventory-pin.test.js` — passes (2/2).
 - Did not run the complete project test suite, and did not view the Court screen in a browser.
+
+## Pass 4 (2026-12-25)
+
+### What I checked
+
+- Re-read `desktop-preview/src/courts.js`, the Courts tab in `govui.js`, and the court nomination and confirmation paths in `exec.js`/`congress.js`. Listed the rules, numbers and choices: the `CTSEL` table, case stages, retirement hazards, precedent weights, argument fit, and nominations and confirmations.
+- Played 10 scripted careers in OH, TX, CA, AL, MA, NJ, VA, SC, GA and MI (both parties, all five selection methods), 100 quarters each: 0 runtime errors. The probe saw 4 retirement news items that called a voter-elected justice "appointed by a D/R governor" and 9 bench cards that said "appointed YYYY by the voters".
+- Checked the election rule against https://www.brennancenter.org/our-work/analysis-opinion/life-tenure-rarity-state-supreme-courts (updated 2 Oct 2024): most state supreme court justices serve fixed terms and are reselected by the voters, not appointed by a governor for life.
+
+### What I found
+
+Worst problem in this pass: **justices elected by the voters were described as appointed.**
+
+`ctBench()` built the retirement news with `j.p==ch.p ? "appointed by a "+j.apt.p+" governor" : "appointed by "+j.apt.by`. When an elected justice shared the governor's party, the news said a governor appointed them. When the parties differed, it said "appointed by the voters". The bench card always said "appointed YYYY by the voters" for elected justices.
+
+### The fix
+
+- `desktop-preview/src/courts.js`: the retirement news now says "elected by the voters" when `apt.by` is "the voters".
+- `desktop-preview/src/govui.js`: the bench card now says "elected YYYY" for those justices instead of "appointed YYYY by the voters".
+- Added `tests/court-elected-justice-text.test.js` (4 tests: OH, TX, GA retirement news and the bench card). All 4 failed before the fix and pass after.
+- Re-pinned `desktop-preview/tools/runtime-profile/inventory.json` (both `src/courts.js` and `src/govui.js`) and `INVENTORY_SHA` in `launch.cjs`. `tests/launcher-inventory-pin.test.js` passes (2 tests).
+
+### Tried and undone
+
+I tried a 50-state retirement-age table from Ballotpedia. It changed the seeded simulation and made the existing `tests/court-confirmation-balance.test.js` fail (34 failed votes of 134, over the 25% limit). I undid that change; it is not in this commit. Other states still use the generic age-72 hazard.
+
+### Still wrong (seen, not fixed)
+
+- Other states' mandatory retirement ages still use the generic age-72 hazard. Only MA, NH and RI have verified rules.
+- `cfWhy()` says "Senators objected" and the vacancy item says "Senate's middle" for state chambers, including the Nebraska Legislature.
+- Old `blk` entries on permanently void provisions keep pointing at case ids trimmed from `G.ct.cs`.
+- The bench card prints the philosophy label twice ("Age 64 · liberal" then "liberal · …"); the probe saw 73 such cards.
+
+### Tests run
+
+- New test: `node --test tests/court-elected-justice-text.test.js` — fails before the fix, passes after (4/4).
+- Focused court suite: 116 tests, 113 pass, 0 fail, 3 skipped.
+- `node --test tests/launcher-inventory-pin.test.js` — passes (2/2).
+- Did not run the complete project test suite, and did not view the Court screen in a browser.
