@@ -162,3 +162,42 @@ I tried a 50-state retirement-age table from Ballotpedia. It changed the seeded 
 - Focused court suite: 116 tests, 113 pass, 0 fail, 3 skipped.
 - `node --test tests/launcher-inventory-pin.test.js` — passes (2/2).
 - Did not run the complete project test suite, and did not view the Court screen in a browser.
+
+## Pass 5 (2026-12-25)
+
+### What I checked
+
+- Re-read `desktop-preview/src/courts.js`, the Courts tab in `desktop-preview/src/govui.js`, and the court nomination and confirmation helpers in `desktop-preview/src/exec.js`. Listed the `CTSEL` table, case stages, retirement hazards, precedent weights, arguments, and nominations.
+- Played 10 scripted careers in VA, SC, NE, OH, TX, CA, MA, NJ, GA and MI (both parties, all five selection methods), 80 quarters each: 0 runtime errors. In VA and SC (legislative election) the probe saw 962 bench cards say “appointed YYYY by Governor …” and initial history say “Appointed to the … by Governor …”. Replacement justices there had history “Confirmed to the …” while the news said “elected by the legislature”. In CA (merit selection) a governor's replacement appointee was marked “Confirmed to the …” although no confirmation vote is held.
+- Opened and saved https://www.brennancenter.org/our-work/research-reports/how-state-judges-are-selected (published 21 Apr 2026): “Two states, Virginia and South Carolina, provide for the direct selection of judges by the state legislature”; 14 merit-selection states have the governor choose from a nominating commission list, and 14 appointment states require confirmation by the legislature or another body.
+
+### What I found
+
+Worst problem in this pass: **justices chosen by the legislature were described as appointed by the governor.**
+
+The game uses legislative election for VA and SC (`lg`), but `ctInit()` built their initial benches with a governor as the appointer, so every bench card said “appointed YYYY by Governor …” and the history said “Appointed … by Governor …”. `ctSeat()` always set `apt.by` to a governor and wrote “Confirmed to the …” for every state seat, including legislative-election states and merit-selection states that hold no confirmation vote. Retirement news in VA and SC named the governor as the source of the seat and said the governor would name a successor.
+
+### The fix
+
+- `desktop-preview/src/courts.js`: initial benches in legislative-election states record `apt.by="the legislature"` with history “Elected to the … by the legislature”. `ctSeat()` records `apt.by="the legislature"` and history “Elected … by the legislature” for those states, records `apt.by="Governor …"` with “Appointed … by Governor …” for other non-confirmation state methods (pe, ne, mr), and keeps “Confirmed …” only for confirming states and the federal bench. Retirement news says “elected by the legislature” and “The legislature will elect a successor” in legislative-election states.
+- `desktop-preview/src/govui.js`: bench cards for those justices say “elected YYYY by the legislature”.
+- Added `tests/court-legislative-election-text.test.js` (7 tests: VA and SC initial bench, replacement justice, retirement news; CA merit-selection history). All 7 failed before the fix and pass after. Re-pinned `desktop-preview/tools/runtime-profile/inventory.json` and `INVENTORY_SHA` in `launch.cjs`.
+
+### Tests run
+
+- New test: `node --test tests/court-legislative-election-text.test.js` — fails before the fix (7/7), passes after (7/7).
+- Focused court suite (126 tests): 123 pass, 0 fail, 3 skipped.
+- `node --test tests/launcher-inventory-pin.test.js` — passes (2/2).
+- The same 10-career probe after the fix saw 0 “appointed … by Governor” bench cards in VA and SC (was 962) and 0 runtime errors.
+
+### Still wrong (seen, not fixed)
+
+- Other states' mandatory retirement ages still use the generic age-72 hazard. Only MA, NH and RI have verified rules.
+- `cfWhy()` says “Senators objected” and the vacancy item says “Senate’s middle” for state chambers, including the Nebraska Legislature.
+- Old `blk` entries on permanently void provisions keep pointing at case ids trimmed from `G.ct.cs`.
+- The bench card prints the philosophy label twice (“Age 64 · liberal” then “liberal · …”).
+- An interim appointee in an election state who later wins an election still shows “appointed … by Governor”.
+
+### What I did not check (this pass)
+
+- I did not run the complete project test suite, and I did not view the Court screen in a browser.
