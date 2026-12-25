@@ -36,7 +36,7 @@ const confirmationCh=l=>l==="S"&&G.home==="NE"?"SH":upperOf(l);
 const canConfirmationVote=l=>pch()===confirmationCh(l)&&members(confirmationCh(l)).some(m=>m.P);
 function cfV(n,l,jud,pv=n.pv){const C=members(confirmationCh(l)),r={y:0,n:0,opp:[],P:null};for(const m of C){let v;if(m.P)v=pv==null?(nomV({...m,ideo:G.me.ideo,p:G.me.p,rel:0,id:9999},n,l,jud).x>0?1:-1):pv?1:-1;else{const z=nomV(m,n,l,jud);v=z.x}
   if(v>0)r.y++;else{r.n++;if(!m.P&&r.opp.length<3)r.opp.push(m.id)}}r.ok=r.y>C.length/2;r.tot=C.length;return r}
-function vacate(l,a,how,why){const h=headOf(a);if(h){h.out={q:G.n.q,how};delete h.now;chron(h,`${how=="dismissed"?"Dismissed as":"Left as"} ${AGT[l][a.id]}${why?` (${why})`:""}`);if(how=="dismissed")remember(h,"slight",-9,"you dismissed them",0)}a.head=null;a.mor=Math.max(0,a.mor-8);IX=null;
+function vacate(l,a,how,why){const h=headOf(a);if(h){h.out={q:G.n.q,how};delete h.now;chron(h,`${how=="dismissed"?"Dismissed as":"Left as"} ${AGT[l][a.id]}${why?` (${why})`:""}`);if(how=="dismissed"){remember(h,"slight",-9,"you dismissed them",0);if(G.ex&&chief(l).P)G.ex.cr.push({k:"fired",due:G.n.q+2,hid:h.id,l,ag:a.id,why:why||""})}}a.head=null;a.mor=Math.max(0,a.mor-8);IX=null;
  const c=chief(l);if(c.P)openNom(l,a);else npcAppoint(l,a)}
 function npcAppoint(l,a){if(G.ex.nom.some(n=>!n.jud&&n.l===l&&n.ag===a.id&&n.st==="vote"))return;const c=chief(l),cs3=[0,1,2].map(i=>xcand(l,a.id,i==2&&rnd()<.3?(c.p=="D"?"R":"D"):c.p)),pf=m=>m.cmp*.6+m.int*.2-Math.abs(m.ideo-c.ideo)*.3;
  // A President (or governor) does not send up a name the chamber is sure to refuse: nominees are cleared with the confirming chamber first. When it is controlled by the other party, the third
@@ -171,6 +171,7 @@ function exAct(it,oid,exp){if(it.sub==="cvote"){const n=G.ex.nom.find(x=>x.id===
  if(sub=="dis")return exDisAct(it,oid,done);
  if(sub=="rec")return exRecAct(it,oid,done);
  if(sub=="fra")return exAidAct(it,oid,done);
+ if(sub=="frd")return exFiredAct(it,oid,done);
  if(sub=="fda")return exFedAid(it,oid,done);
  if(sub=="out")return exOutAct(it,oid,done);
  if(sub=="disp"){const o=E.ord.find(x=>x.id==it.oid);if(!o||o.st!=="active"||o.l!=="F")return done("The disputed order is no longer in force.");if(oid=="sue"){ctFile({lv:"F",src:"order",ord:o.id,t:o.nm,pl:"state",by:0,claim:"fed",P:null,doc:o.doc,au:o.au,par:chief("F").p,own:1});return done("Your attorney general filed suit in federal court.")}
@@ -222,6 +223,14 @@ function exAidAct(it,oid,done){const E=G.ex,d=E.dis.find(x=>x.id==it.did);if(!d|
  if(oid=="firm"){pub("crisis",-.9,`You stood by refusing aid to ${d.st}`);return done("You stood by the decision; the criticism continues.")}
  if(oid=="review"){if(G.cap<1){msg="Your schedule is full this quarter.";it.st="open";return}G.cap--;const a=agOf("F","jus");if(a)a.mor=Math.min(100,a.mor+2);pub("crisis",.4,`You ordered a review of ${d.st} disaster aid`);return done("You ordered a review; the committee noted the response.")}
  pub("crisis",-.8,`You defended spending the audit questioned in ${d.st}`);return done("You defended the spending; the story keeps running.")}
+// ---- a dismissed official's reaction arrives two quarters later
+function exFiredReport(c){const h=who(c.hid);if(!h||exLv()!==c.l||!chief(c.l).P)return;const q=G.n.q,pub_=hn(c.hid*13,q)<.2+.45*(1-(h.int==null?.5:h.int));
+ if(!pub_){news(`${h.nm}, dismissed ${agNm(c.l,c.ag)} head, takes a private-sector job`,`The former official declined to comment on the dismissal.`);return}
+ news(`Fired ${agNm(c.l,c.ag)} head ${h.nm} goes public`,`${h.nm} told reporters the dismissal${c.why?` over ${c.why}`:""} was political and that the ${chN(c.l).toLowerCase()} ignored the department’s warnings.`);
+ post("exec",{key:"fd"+c.hid+"_"+q,sub:"frd",hid:c.hid,l:c.l,ag:c.ag,t:`Follow-up to your dismissal of ${h.nm}: they are telling their side`,body:`${h.nm}, whom you dismissed from the ${agNm(c.l,c.ag)}${c.why?` over ${c.why}`:""}, is giving interviews. Reporters want to know whether the account is true.`,why:"Answering costs a schedule slot and works if you have a clear record; saying nothing lets the story run.",opts:[{id:"rebut",l:"Answer the charges publicly"},{id:"ignore",l:"Say nothing"}],dl:2,pri:9,fu:1})}
+function exFiredAct(it,oid,done){const h=who(it.hid);if(!h)return done("That matter is no longer available.");
+ if(oid=="rebut"){if(G.cap<1){msg="Your schedule is full this quarter.";it.st="open";return}G.cap--;const ok=hn(it.hid*7,G.n.q)<.5+(h.int==null?0:.25*(.5-h.int));pub("ethics",ok?.8:-.8,ok?`Your answer on the dismissal of ${h.nm} held up`:`${h.nm}’s account of the dismissal stuck`);return done(ok?"You answered; reporters accepted your account.":"You answered, but the former official’s account stuck.")}
+ pub("ethics",-.7,`You did not answer ${h.nm} after dismissing them`);return done("You said nothing; the story ran on.")}
 function exFedAid(it,oid,done){const E=G.ex,d=E.dis.find(x=>x.id==it.did);if(!d||!G.S[d.st])return done("That disaster request is no longer available.");const s=G.S[d.st],a=d.a;
  d.fresp=oid=="auto"?"part":oid;E.cr.push({k:"fra",due:G.n.q+3,did:d.id});
  if(oid=="deny"){pub("crisis",-.6,`You denied ${d.st} disaster aid`);news(`${chN("F")} denies ${d.st} request`,`The governor of ${d.st} said Washington had abandoned the state.`);return done("You denied the request.")}
@@ -248,6 +257,7 @@ function exCr(){const E=G.ex,q=G.n.q,keep=[];for(const c of E.cr){if(c.due>q){ke
   if(c.k=="ig"){const a=agOf(c.l,c.ag),hid=ethicsSubject(c),h=hid!=null?who(hid):null,same=!!(a&&hid!=null&&headOf(a)?.id===hid);if(c.bad){news("Inspector general finds misconduct",`The review found ${h?h.nm:"the official under investigation"} had accepted gifts.${same?" They resigned.":" The current department head was not implicated."}`);pub("ethics",1,"Your review caught misconduct");if(same)exLeave(c.l,a,"was found to have violated ethics rules")}else{if(h)remember(h,"help",4,"you ordered a fair review",0);if(same)a.mor=Math.min(100,a.mor+6);news("Inspector general clears official","The review found no wrongdoing.")}continue}
   if(c.k=="rec")exRecReport(c);
   if(c.k=="fra")exAidReport(c);
+  if(c.k=="fired")exFiredReport(c);
   if(c.k=="probe")exProbeStep(c)}E.cr=keep.concat(E.cr.filter(c=>c.due>q&&!keep.includes(c)))}
 // ---- oversight: an opposition-controlled chamber investigates agencies and orders that go wrong
 function exProbes(){const E=G.ex,q=G.n.q;for(const l of["F","S"]){const c=chief(l),maj=(G.ld[lowerOf(l)]||{}).maj;if(!maj||maj==c.p||E.pr.some(p=>p.l==l&&p.st!="done")||rnd()>.18)continue;
