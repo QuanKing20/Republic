@@ -503,8 +503,8 @@ function caseTick(){if(G.off<0)return;for(const c of G.con||[]){if(!c.cs||G.n.q<
  else{old();c.mood+=.2;delete c.cs;post("con",{key:"cr"+c.id+"q"+G.n.q,cid:c.id,sub:"res",t:`Case dropped: ${c.nm} of ${c.town}`,body:`The agency never moved on ${w}. Your office told ${c.nm} so plainly, which counts for something.`,why:"Not every case can be won.",dl:3,opts:[{id:"seen",l:"Noted"}]})}}}
 // A constituent who wrote in the last eight quarters is less likely to write again, so letters spread across the district.
 // A different law on their concern since the last letter is a new reason to write and costs far less.
-function conRecent(c){if(c.lq==null)return 0;const age=G.n.q-c.lq;if(age>=8)return 0;const L=conLaw(c),same=(L?L.s.id:null)===(c.ll==null?null:c.ll);return(same?1.6:.4)*(1-age/8)}
-function genCon(){if(G.off<0)return;if(G.inbox.filter(i=>i.k=="con"&&i.st=="open").length>=2)return;const h=h0();let best=null,bw=-1;for(const c of G.con){const w=rnd()*(.6+(G.sal[c.iss]||0)+(G.dl.some(d=>d.cid==c.id&&d.st=="open")?-.5:0))+(conLaw(c)?1.2:0)-conRecent(c)-Math.min(1.8,.07*(c.lc||0));if(w>bw){bw=w;best=c}}
+function conRecent(c){if(c.lq==null)return 0;const age=G.n.q-c.lq;if(age>=10)return 0;const L=conLaw(c),same=(L?L.s.id:null)===(c.ll==null?null:c.ll);return c.cs?0:(same?2.6:1.3)*(1-age/10)}
+function genCon(){if(G.off<0)return;if(G.inbox.filter(i=>i.k=="con"&&i.st=="open").length>=2)return;const h=h0();let best=null,bw=-1;for(const c of G.con){const w=rnd()*(.6+(G.sal[c.iss]||0)+(G.dl.some(d=>d.cid==c.id&&d.st=="open")?-.5:0))+(conLaw(c)?1.2:0)-conRecent(c)-Math.min(2.6,.12*(c.lc||0));if(w>bw){bw=w;best=c}}
  const c=best;if(!c)return;
  // A new officeholder hears from a resident within their first two quarters in office: the first letter is certain by the second.
  {const first=!G.inbox.some(i=>i.k=="con")&&!(G.con||[]).some(x=>x.cs);G.fc=first?(G.fc||0)+1:0;if(rnd()>.5&&!(first&&G.fc>=2))return}
