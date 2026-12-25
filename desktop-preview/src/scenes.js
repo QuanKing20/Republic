@@ -150,10 +150,10 @@ const sceneArt2b=sceneArt;sceneArt=function(kind,seed){return sceneArt3(kind,see
 // Optional original painted office assets. Never store art in a career save.
 // Missing or corrupt art falls back to a quiet CSS surface, never the rejected vector scenery.
 const OPTIONAL_SCENE_KEYS=["campaign-hq","legislative-chamber","judicial-chamber","news-room","archives","national-atlas","economic-office","power-grid","justice-institution","drafting-room","law-library"];
-const officeSceneKey=off=>off===2?"president-office":off===1?"governor-office":off<0?"citizen-office":"legislative-office";
+const officeSceneKey=off=>off===2?"president-office":off===1?"governor-office":off<0?"citizen-office":off===4?"house-office":off===5?"senate-office":"legislative-office";
 function scenePaintH(key,cls="scene-paint"){
  const asset=typeof SCENE_PAINT!=="undefined"&&SCENE_PAINT[key];
- if(!["citizen-office","legislative-office","governor-office","president-office",...OPTIONAL_SCENE_KEYS].includes(key)||!asset||asset.file!==key+".webp")return"";
+ if(!["citizen-office","legislative-office","house-office","senate-office","governor-office","president-office",...OPTIONAL_SCENE_KEYS].includes(key)||!asset||asset.file!==key+".webp")return"";
  // `--scene-w` is the picture's own width from the approved manifest. A plate never draws it wider than that, so the
  // browser does not enlarge an 830 px painting to fill a 1184 px column (see `.scene>.scene-paint` in ui3.css).
  const priority=["judicial-chamber","archives","power-grid"].includes(key)?' fetchpriority="high"':"";
