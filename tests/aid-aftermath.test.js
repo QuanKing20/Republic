@@ -17,9 +17,10 @@ test("standing firm costs approval", () => {
   const g = mk(24); request(g, "deny"); const it = next(g), n = g.run("G.pub.length"); g.run(`inboxAct(${it.id},'firm')`);
   assert.ok(g.run("G.pub.length") > n); assert.ok(g.run("G.pub[0].w") < 0);
 });
+// The audit draw depends on the disaster id and the quarter, not on the seed, so the probe starts in different quarters.
 test("approved aid is audited later: either praised quietly or it raises a decision", () => {
   const seen = { waste: 0, ok: 0 };
-  for (let seed = 24; seed < 40 && (!seen.waste || !seen.ok); seed++) { const g = mk(seed); request(g, "full"); for (let i = 0; i < 4; i++) g.run("tick(1)"); const it = g.run("openI().find(i=>i.sub=='fra')");
+  for (let seed = 24; seed < 64 && (!seen.waste || !seen.ok); seed++) { const g = mk(seed); for (let k = 0; k < seed - 24; k++) g.run("tick(1)"); request(g, "full"); for (let i = 0; i < 4; i++) g.run("tick(1)"); const it = g.run("openI().find(i=>i.sub=='fra')");
     if (it) { seen.waste++; assert.deepEqual(it.opts.map(o => o.id), ["review", "defend"]); } else seen.ok++; }
   assert.ok(seen.waste && seen.ok, "both outcomes occur across seeds: " + JSON.stringify(seen));
 });

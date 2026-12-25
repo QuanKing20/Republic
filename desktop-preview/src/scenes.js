@@ -151,7 +151,7 @@ const sceneArt2b=sceneArt;sceneArt=function(kind,seed){return sceneArt3(kind,see
 // Missing or corrupt art falls back to a quiet CSS surface, never the rejected vector scenery.
 const OPTIONAL_SCENE_KEYS=["campaign-hq","legislative-chamber","judicial-chamber","news-room","archives","national-atlas","economic-office","power-grid","justice-institution","press-desk","drafting-room","law-library","people-hall","situation-room"];
 // Banner strips crop a 16:9 painting to a wide band: say which band shows the subject.
-const SCENE_FOCUS={"people-hall":"50% 34%","situation-room":"50% 52%"};
+const SCENE_FOCUS={"people-hall":"50% 52%","situation-room":"50% 52%","justice-institution":"50% 80%"};
 const officeSceneKey=off=>off===2?"president-office":off===1?"governor-office":off<0?"citizen-office":off===4?"house-office":off===5?"senate-office":"legislative-office";
 function scenePaintH(key,cls="scene-paint"){
  const asset=typeof SCENE_PAINT!=="undefined"&&SCENE_PAINT[key];
@@ -159,7 +159,7 @@ function scenePaintH(key,cls="scene-paint"){
  // `--scene-w` is the picture's own width from the approved manifest. A plate never draws it wider than that, so the
  // browser does not enlarge an 830 px painting to fill a 1184 px column (see `.scene>.scene-paint` in ui3.css).
  const priority=["judicial-chamber","archives","power-grid"].includes(key)?' fetchpriority="high"':"";
- return `<img class="${cls}" data-scene="${key}"${priority} style="--scene-w:${asset.width}px${SCENE_FOCUS[key]?`;object-position:${SCENE_FOCUS[key]}`:""}" src="assets/scenes/${key}.webp" alt="" aria-hidden="true" decoding="async" draggable="false" onload="this.classList.add('is-ready')" onerror="this.remove()">`;
+ return `<img class="${cls}" data-scene="${key}"${priority} style="--scene-w:${asset.width}px${SCENE_FOCUS[key]?`;object-position:${SCENE_FOCUS[key]} !important`:""}" src="assets/scenes/${key}.webp" alt="" aria-hidden="true" decoding="async" draggable="false" onload="this.classList.add('is-ready')" onerror="this.remove()">`;
 }
 function officeSceneH(off,kind,seed){return scenePaintH(officeSceneKey(off))}
 // Keep the retired vector renderer available solely as a negative calibration fixture.

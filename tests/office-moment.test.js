@@ -19,7 +19,7 @@ function play(st, seed, office, effort = "strong") {
   }
   if (!run("!!G.en")) return null;
   const en = JSON.parse(run("JSON.stringify(G.en)")), mm = JSON.parse(run("JSON.stringify((G.mm||[]).filter(m=>/^office/.test(m.k)))"));
-  return { run, en, mm, me: run("G.me.nm"), off: run("G.off") };
+  return { run, en, mm, all: JSON.parse(run("JSON.stringify(G.mm||[])")), me: run("G.me.nm"), off: run("G.off") };
 }
 const find = (st, office, pred, effort) => { for (let s = 1; s <= 12; s++) { const r = play(st, s, office, effort); if (r && pred(r)) return r; } return null; };
 test("winning a governorship: 'Won the election' with the office, mandate, term and powers", () => {
@@ -51,4 +51,22 @@ test("the term on the card comes from the election calendar for every state offi
   assert.equal(run(`(()=>{G.home=${JSON.stringify(st)};return calTerm(G.home,${JSON.stringify(k)})})()`),want,st+" "+k);
  }
  assert.match(fs.readFileSync(path.join(ROOT,"src/career.js"),"utf8"),/calTerm\(G\.home,ok\)/);
+});
+
+test("losing: one 'Defeat' card whose facts agree with the result, no oath card", () => {
+  const r = find("OH", "seat", r => r.en.mine && r.en.w !== r.me && r.en.myShare != null, "none");
+  assert.ok(r, "a loss exists in seeds 1-12");
+  const lose = r.all.filter(m => /^lose/.test(m.k));
+  assert.equal(lose.length, 1, "exactly one defeat card");
+  const t = JSON.stringify(lose[0].lines);
+  assert.equal(lose[0].kicker, "Lost the election"); assert.equal(lose[0].title, "Defeat");
+  assert.ok(t.includes(r.en.w), "the card names the real winner");
+  assert.match(t, /You finished with \d+\.\d% of the vote/);
+  assert.match(t, /Your position/); assert.match(t, /What next/);
+  assert.equal(r.mm.length, 0, "no oath card after a loss");
+  assert.match(r.run("momentH()"), /data-mood="lose"/);
+});
+test("winning gives no defeat card", () => {
+  const r = find("VT", "gov", r => r.en.w === r.me);
+  assert.ok(r, "a win exists in seeds 1-12"); assert.equal(r.all.filter(m => /^lose/.test(m.k)).length, 0);
 });

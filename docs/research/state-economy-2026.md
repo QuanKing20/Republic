@@ -1,0 +1,11 @@
+# State economy baseline (data pass, Dec 2026)
+- Opening unemployment per state: BLS Local Area Unemployment Statistics state ranking, November 2026, preliminary (https://www.bls.gov/web/laus/laumstrk.htm, read for SD 2.0, ND 2.3, CA 5.0, OH 3.4, TX 4.3; the other states were read from the same release earlier in this audit). The game's national rate stays at its own start value.
+- Minimum wage: US Department of Labor state table, updated Nov 5, 2026 (https://www.dol.gov/agencies/whd/minimum-wage/state; read for AK, WA, OH, FL, MO, MI, WV, MT). Some states change on Jan 1, 2027 (for example Michigan to 15.00); the game starts in the 2026 state of the law.
+- Both replace random draws in `mk()` (`ECOSTART` in economy.js). The random draws still run in the same order, so other seeds keep their other random values.
+- Still random: wages, poverty, housing, tax rates (audit rows E2-E5). Income, sales and corporate tax levels need a source read before they are entered.
+
+## State tax rates (added)
+- Individual income tax (top marginal or flat rate, 2026): Tax Foundation, https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/ (read in full; no tax: AK FL NV NH SD TN TX WY; Washington taxes only capital gains).
+- State sales tax (2026): https://taxfoundation.org/data/all/state/2026-sales-tax-rates/ (read; none: AK DE MT NH OR).
+- Top corporate income tax (2026): https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/ (read; gross receipts instead: NV OH TX WA; none: SD WY).
+- Property tax rates are still the generic 1.1 (not sourced yet). Balance check: 50 states, 20 idle years: reserves 0 to 75% of revenue, no arrears, unemployment 3.3 to 6.8 (preview: reserves 0 to 61%, unemployment 5.2 to 7.4).

@@ -40,8 +40,8 @@ function sxCaseH(s,full){const c=SXC[s.k]||SXC.gen,st=sxStatus(s),a=st.a,last=s.
  ${last.t?`<div class="story-now"><small class="command-kicker">What happened</small><p><small class="m">${esc(last.d||qlab(G.n.q))}</small> ${esc(last.t)}</p></div>`:""}
  ${sxCastH(s)?`<div class="story-cast-row"><span class="story-label">People and institutions</span><div class="cast cast-strip">${sxCastH(s)}</div></div>`:""}
  ${a?`<div class="case-stakes"><small class="command-kicker">What is at stake</small><p>${esc(a.why)}</p></div>`:s.stakes?`<div class="case-stakes"><small class="command-kicker">Why it matters</small><p>${esc(s.stakes)}</p></div>`:""}
- ${full?sxDecH(s):""}${full?sxHomeH(s):""}${full&&s.open?storySceneH(s):""}
- <details class="case-record"${full?"":" open"}><summary>The record</summary>${sxPartH(s)}
+ ${full?sxDecH(s):""}${full?sxHomeH(s):""}${full&&s.open&&!storyArtH(s)?storySceneH(s):""}
+ <details class="case-record"${!full&&s.open?" open":""}><summary>The record</summary>${sxPartH(s)}
  <div class="story-label">How this started</div><p class="cause">${esc(s.why)}</p>
  ${s.prior?`<aside class="case-history"><small class="command-kicker">Earlier case involving the same participants</small><b>${esc(s.prior.t)}</b><small class="m">${esc(qlab(s.prior.end))} · ${esc(s.prior.out)}</small><p class="m">Related history, not necessarily the cause of this new development.</p></aside>`:""}
  <div class="story-label">Developments</div><ol class="tl">${s.log.map(e=>`<li class="${e.y?"you":""}"><small class="m">${esc(e.d)}</small> ${esc(e.t)}</li>`).join("")}</ol>
@@ -55,7 +55,7 @@ function vSt(){const X=G.sx,open=sxOpen(),home=open.filter(s=>s.sc==G.home),els=
  // title, and at 1440×900 a second introductory paragraph pushed the decision itself under
  // the fixed quarter bar. The counts stay because they are real state.
  // The banner above already carries the title, so repeating it here only pushed the files down.
- return`<header class="sxh story-command"><div><small class="command-kicker">Political situation room · ${esc(qlab(G.n.q))}</small><small class="story-command-sub">Built from what is really happening. The world moves without you; step in where you have authority.</small></div><div class="story-command-stats"><div><strong>${home.length}</strong><small>Local files</small></div><div><strong>${home.filter(s=>sxStatus(s).k==="decide").length}</strong><small>Need action</small></div><div><strong>${els.length}</strong><small>National files</small></div></div></header>
+ return`<header class="sxh story-command"><div><small class="command-kicker">Political briefing room · ${esc(qlab(G.n.q))}</small><small class="story-command-sub">Built from what is really happening. The world moves without you; step in where you have authority.</small></div><div class="story-command-stats"><div><strong>${home.length}</strong><small>Local files</small></div><div><strong>${home.filter(s=>sxStatus(s).k==="decide").length}</strong><small>Need action</small></div><div><strong>${els.length}</strong><small>National files</small></div></div></header>
  <div class="cols story-columns"><div>${home.length?home.slice().sort((a,b)=>Number(sxStatus(b).k==="decide")-Number(sxStatus(a).k==="decide")).map(s=>sxCaseH(s,1)).join(""):`<div class="c"><p class="m">No situation in your state is open right now. Advance time: developments arrive as the economy and institutions change.</p></div>`}${sel&&sel.sc!=G.home?sxCaseH(sel,1):""}
  ${closed.length?`<h3 class="sxs">Recently closed</h3>${closed.map(s=>sxCaseH(s,0)).join("")}`:""}</div>
  <div><div class="c"><h3>${ic("news",14)} In the papers</h3><div class="front">${front}</div></div>
