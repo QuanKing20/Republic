@@ -435,6 +435,7 @@ function raceStory(C,r,won,mine){
  const you=x=>mine&&x.m===G.me,nmx=x=>you(x)?"You":`${x.m.nm} (${pt(x.p)})`,nmo=x=>you(x)?"you":`${x.m.nm} (${pt(x.p)})`;
  const top=rows.reduce((a,b)=>b.pv>a.pv?b:a),split=C.k=="pres"&&top!==w;
  let t=rv&&w!==ld?`${nmx(w)} won the ${off} race on ranked-choice transfers. ${nmx(ld)} led the first count with ${f1(ld.pv)}% but fell short of a majority, and once the last-place candidate's ballots were redistributed, ${nmo(w)} finished ahead. First-round results: ${rwList(rows.map(x=>`${nmo(x)} ${f1(x.pv)}%`))}.`:split?`${nmx(w)} won the ${off} race with ${w.ev} electoral votes, despite finishing second in the popular vote: ${f1(w.pv)}% to ${f1(top.pv)}% for ${nmo(top)}.`+(rest.filter(x=>x!==top).length?` Also on the ballot: ${rwList(rest.filter(x=>x!==top).map(x=>`${nmo(x)} at ${f1(x.pv)}%`))}.`:""):`${nmx(w)} won the ${off} race with ${f1(w.pv)}% of the vote${C.k=="pres"?` and ${w.ev} electoral votes`:""}`+(rest.length?`, ahead of ${rwList(rest.map(x=>`${nmo(x)} at ${f1(x.pv)}%`))}.`:".");
+ if(r.tie)t+=" The count was exactly tied, and the winner was chosen by a drawing of lots, as the law of many states provides.";
  if(!mine)return t;
  const T=raceTerms(r.P,G.me.p=="D"?1:-1),pos=T.filter(x=>x[1]>0),neg=T.filter(x=>x[1]<0),nm=x=>RW_WORD[x[0]]||x[0].toLowerCase();
  if(won){if(pos.length)t+=` ${rwList(pos.slice(0,2).map(nm)).replace(/^./,m=>m.toUpperCase())} carried the campaign${neg.length?`, while ${nm(neg[0])} pulled the other way`:""}.`}

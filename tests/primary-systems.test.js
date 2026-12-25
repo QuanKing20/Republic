@@ -29,7 +29,7 @@ test("ranked-choice counting in November: the independent's voters go to the nea
   assert.equal(w(V, .15, "TX"), "D", "plurality elsewhere: the leader wins");
   assert.equal(w({ D: .55, R: .30, I: .15 }, .15, "ME"), "D", "a first-round majority wins");
 });
-test("election night says when ranked-choice transfers change the winner, and a tie between the major parties goes the same way in both counts", () => {
+test("election night says when ranked-choice transfers change the winner, and a tie after the count is drawn", () => {
   const run = game();
   const C = `{st:"ME",k:"uss",ch:"USS",yr:2030,nom:{D:{id:1,nm:"Dee Dunn",p:"D",ideo:-.5},R:{id:2,nm:"Ray Ames",p:"R",ideo:.5}},ind:{id:3,nm:"Ivy Lowe",p:"I",ideo:.2}}`;
   const flip = run(`raceStory(${C},{V:{D:.40,R:.38,I:.22},w:"R"},false,false)`);
@@ -39,5 +39,17 @@ test("election night says when ranked-choice transfers change the winner, and a 
   const plain = run(`raceStory(${C},{V:{D:.40,R:.38,I:.22},w:"D"},false,false)`);
   assert.doesNotMatch(plain, /ranked-choice/, "when the leader also wins the count, nothing is said about transfers");
   const tie = JSON.parse(run(`JSON.stringify((()=>{const V={D:.4,R:.4,I:.2},C=${C};return [rcvWin(V,{wD:.5},C),winP(V)]})())`));
-  assert.equal(tie[0], tie[1], "tied major parties: rcvWin agrees with winP");
+  assert.ok(["D", "R"].includes(tie[0]), "a tie after the count is settled between the two tied candidates, by the same fair draw");
+});
+test("an exact tie for first place is settled by a fair draw that uses no random numbers, and the result says so", () => {
+  const run = game();
+  const draw = (id, yr) => run(`tieDraw({id:${id},yr:${yr}},{D:.4,R:.4,I:.2})`);
+  const seen = new Set(); for (let id = 1; id <= 40; id++) seen.add(draw(id, 2030));
+  assert.deepEqual([...seen].sort(), ["D", "R"], "both tied candidates win some draws");
+  assert.equal(draw(7, 2030), draw(7, 2030), "the same race always draws the same name");
+  assert.equal(run("tieDraw({id:1,yr:2030},{D:.41,R:.4,I:.19})"), null, "no draw without an exact tie");
+  const before = run("JSON.stringify(R)"); run("tieDraw({id:3,yr:2030},{D:.4,R:.4,I:.2})");
+  assert.equal(run("JSON.stringify(R)"), before, "the draw consumes nothing from the random stream");
+  const story = run(`raceStory({st:"OH",k:"uss",ch:"USS",yr:2030,nom:{D:{id:1,nm:"Dee Dunn",p:"D"},R:{id:2,nm:"Ray Ames",p:"R"}}},{V:{D:.5,R:.5,I:0},w:"R",tie:1},false,false)`);
+  assert.match(story, /exactly tied, and the winner was chosen by a drawing of lots/);
 });
