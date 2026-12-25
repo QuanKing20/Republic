@@ -801,3 +801,5 @@
 body .view[data-screen="Stories"] .case>.case-art.case-art{order:0;position:relative;height:132px;margin:0 0 var(--ch-s3,14px);border-radius:4px;overflow:hidden}
 .view[data-screen="Stories"] .case>.case-art:after{background:linear-gradient(0deg,#0c141cd9 0%,#0c141c00 60%),linear-gradient(90deg,#0c141c55,#0c141c00 50%)}
 .view[data-screen="Stories"] .case .story-case-meta{margin-bottom:10px}
+/* On a short desktop window the first choice of a waiting story must stay above the quarter bar, so the art moves below the choices (1280x720: first choice 739 -> within the window). */
+@media(max-height:760px){body .view[data-screen="Stories"] .case>.case-art.case-art{order:9;margin:var(--ch-s3,14px) 0 0}}
