@@ -20,3 +20,9 @@ test("capFirst raises only the first letter", () => {
   assert.equal(run('capFirst("cut sales tax by 1 point; add funds")'), "Cut sales tax by 1 point; add funds");
   assert.equal(run('capFirst("")'), "");
 });
+
+test("per-person budget amounts carry thousands separators", () => {
+  const fs = require("fs"), path = require("path"), src = f => fs.readFileSync(path.join(__dirname, "..", "desktop-preview/src", f), "utf8");
+  assert.doesNotMatch(src("economy.js") + src("econui.js"), /\$\$\{Math\.round\((rv|tot|h\.rv|h\.tot)\)\}/, "state budget money is formatted with pdl()");
+  assert.match(src("economy.js"), /pdl=n=>Math\.round\(n\)\.toLocaleString\("en-US"\)/);
+});
