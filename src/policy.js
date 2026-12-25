@@ -84,7 +84,7 @@ PROV.housing={sup:"full",stat:(s,p)=>p.units/((p.len||16)/4)*p.cost/pp(s),lean:(
  msg:(p,s,A,B)=>`Construction runs ${(p.len)/4} years with a 1-year build lag; stricter regulation slows and raises the cost of building. Housing cost ratio ${sg(B.h-A.h)} over the window.`};
 PROV.bracket={sup:"partial",note:"income distribution approximated (lognormal); behavioral response works through investment",
  stat:(s,p)=>-p.d/100*y(s)*(s.$fed?FB.inc:RF.inc)*brSh(s,p),lean:p=>Math.sign(p.d)*.5,
- desc:p=>`${p.d>0?"raise":"cut"} income tax by ${nn(Math.abs(p.d),"point")} on incomes ${p.above&&p.below?"between "+usd(p.above)+" and "+usd(p.below):p.above?"over "+usd(p.above):p.below?"under "+usd(p.below):"of all levels"}`,
+ desc:p=>`${p.d>0?"raise":"cut"} income tax by ${Math.abs(p.d)} pts on incomes ${p.above&&p.below?"between "+usd(p.above)+" and "+usd(p.below):p.above?"over "+usd(p.above):p.below?"under "+usd(p.below):"of all levels"}`,
  val(p,x,s){if(p.above&&p.below&&p.above>=p.below)return"the lower income threshold must be below the upper one";if(p.above&&(p.above<1e4||p.above>5e6))return"income threshold must be $10,000–$5,000,000";if(p.below&&(p.below<5e3||p.below>5e6))return"income threshold must be $5,000–$5,000,000";
   const t=x.dbr+p.d;if(Math.abs(t)>LIM.taxStep)return`brackets in one bill may not change rates by more than ${LIM.taxStep} points in total`;{const[lo,hi]=LIMT(s,"inc");if(x.tx.inc+Math.max(0,t)>hi+1e-9||x.tx.inc+Math.min(0,t)<lo-1e-9)return`bracket rates would leave the allowed ${lo}–${hi}% range`};x.dbr=t;return null},
  tk(s,it,X,rat,P){const p=it.p,sh=brSh(s,p),r=p.d/100*(it.fed?FB.inc:RF.inc)*y(s)*sh;X.rev+=r;addRi(X,0,r,brW(s,p));X.inv+=.01*p.d*sh;X.adm+=Math.abs(r)*.005;rec(it,"revenue",r*P/4);it.out.incomeShare=+sh.toFixed(3)},
@@ -109,7 +109,7 @@ PROV.program={sup:"full",stat:(s,p)=>p.per!=null?p.per*elig(s,p)*MAXT:p.budget/p
   rec(it,"spent",cost*P/4);rec(it,"admin",ad2*P/4);rec(it,"improper",cost*lk*P/4);it.out.eligible=Math.round(el*P);it.out.enrolled=Math.round(en||el*P*ra*MAXT)},
  msg:(p,s)=>`${Math.round(elig(s,p)*100)}% of residents qualify; enrollment ramps toward ${Math.round(MAXT*100)}% take-up and administration costs about 8–12% of benefits.${p.area=="wel"?" Poverty relief counts only the share of recipients who are poor.":""}`};
 PROV.grant={sup:"partial",note:"capital benefit of grants is approximated by a slowly decaying asset stock",stat:(s,p)=>p.total/((p.len||4)/4)/pp(s),lean:()=>.2,
- desc:p=>`grant of ${usdM(p.total/1e6)} over ${nn((p.len||4)/4,"year")} for ${AREAN[p.area]}`,
+ desc:p=>`grant of ${usd(p.total/1e6)}M over ${(p.len||4)/4} yrs for ${AREAN[p.area]}`,
  val:p=>{p.len=p.len||4;return p.total<1e6?"grant is too small to matter":p.len>80?"grants may run at most 20 years":null},
  tk(s,it,X,rat,P){const p=it.p,c=p.total/(p.len/4)/P*rat;s.ast=s.ast||{};s.ast[p.area]=(s.ast[p.area]||0)+c*.25*(p.aud?1:.94);X.cost+=c;X.adm+=c*(p.aud?.05:.02);X.pe[p.area]=(X.pe[p.area]||0)+c*(p.aud?.99:.94);rec(it,"spent",c*P/4)},
  msg:(p,s)=>`One-off capital for ${AREAN[p.area]}: spending lasts ${p.len/4} years, and a decaying asset keeps helping afterwards.`};
