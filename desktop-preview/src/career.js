@@ -14,7 +14,18 @@ function ready(k){const n=NEED[k];if(!n)return{ok:1,items:[]};const s=standing()
  if(n.alt){const ok=s.hi>=1||(s.laws>=4&&s.fame>=40);add("Held higher office, or a statewide profile (4 laws, 40 recognition)",ok?"yes":"not yet",0,ok)}
  if(n.hi2){const ok=s.hi>=2||(s.hi>=1&&s.fame>=55);add("Governor or U.S. senator, or a national profile",ok?"yes":"not yet",0,ok);add("National name recognition",Math.round(s.fame),n.fame)}
  return{ok:it.every(x=>x.ok),items:it}}
-function theme(){const me=G.me,c={};(me.acc||[]).forEach(a=>a.iss.forEach(k=>c[k]=(c[k]||0)+1));const k=Object.keys(c).sort((a,b)=>c[b]-c[a]||(a<b?-1:a>b?1:0))[0];
+// What running on each issue would be worth, from facts already on screen. Pure: it reads the race and the player's record and writes nothing.
+function msgOpts(C){const me=G.me,s1=me.p=="D"?1:-1,iss=C.k=="pres"?issuesOf(G.home):C.iss,D=cand(C,"D"),R=cand(C,"R"),ks=[...new Set([...(iss||[]).map(x=>x.k),...Object.keys(ISSN).filter(k=>(me.acc||[]).some(a=>a.iss.includes(k)))])];
+ return ks.map(k=>{const sal=msgIssue(C,iss,k),n=(me.acc||[]).filter(a=>a.iss.includes(k)).length,e=(me.eff||{})[k]||0,opp=mainOpp(C),rec=opp?recT(C,opp,k):0,own=s1*ISSD[k];
+  const now=C.msg?s1*msgPts(C,D,R,iss,C.msg):0,pts=s1*msgPts(C,D,R,iss,k),flip=C.msg&&C.msg!=k?.4:0;
+  return{k,l:ISSN[k],sal,high:sal>=.8,n,e,rec,own,pts:+pts.toFixed(1),gain:+(pts-now-flip).toFixed(1),flip:!!flip,on:C.msg==k}}).sort((a,b)=>b.pts-a.pts)}
+function setMessage(k){const C=inC();if(!C)return;if(!ISSN[k]){msg="That is not an issue in this race.";return render()}if(C.msg==k){msg="You are already running on "+ISSN[k]+".";return render()}
+ if(C.msg)C.flip=(C.flip||0)+1;C.msg=k;const o=msgOpts(C).find(x=>x.k==k),th=theme();
+ msg=`You now run on ${ISSN[k]}. ${o.n?`You can point to ${o.n} law${o.n>1?"s":""} on it.`:o.e?"You can only point to effort, not results.":"You have nothing behind it yet, so ads on it persuade less."}${C.flip?" Changing your message cost you some credibility.":""}`;render()}
+function theme(){const me=G.me,c={},CM=G.camp,mk=CM&&!CM.dead&&G.run!="none"&&CM.msg&&ISSN[CM.msg]?CM.msg:null;
+ if(mk){const n=(me.acc||[]).filter(a=>a.iss.includes(mk)).length,e=(me.eff||{})[mk]||0;
+  if(n)return{k:mk,cred:Math.min(1.35,.85+.25*n),t:`your ${ISSN[mk]} law${n>1?"s":""}`,kind:"delivered"};if(e)return{k:mk,cred:.5,t:`your effort on ${ISSN[mk]}`,kind:"tried"};return{k:mk,cred:.3,t:`your case on ${ISSN[mk]}`,kind:"none"}}
+ (me.acc||[]).forEach(a=>a.iss.forEach(k=>c[k]=(c[k]||0)+1));const k=Object.keys(c).sort((a,b)=>c[b]-c[a]||(a<b?-1:a>b?1:0))[0];
  if(k)return{k,cred:Math.min(1.35,.85+.25*c[k]),t:`your ${ISSN[k]||k} law${c[k]>1?"s":""}`,kind:"delivered"};
  const e=Object.keys(me.eff||{}).sort((a,b)=>me.eff[b]-me.eff[a])[0];if(e)return{k:e,cred:.5,t:`your effort on ${ISSN[e]||e}`,kind:"tried"};return{k:null,cred:.3,t:"your promise to listen",kind:"none"}}
 function promises(){const me=G.me;return(G.plat||[]).map(k=>({k,st:(me.acc||[]).some(a=>a.iss.includes(k))?"delivered":(me.eff||{})[k]?"tried":"nothing"}))}
@@ -120,7 +131,14 @@ function debateRun(C){const me=G.me;C.debated=1;const pf=(c,s)=>(c.int-.5)*1.4+(
  const d=pf(D,cs(C,D)),r=pf(R,cs(C,R)),x=cl(d-r,-2.4,2.4);cs(C,D).deb=x/2;cs(C,R).deb=-x/2;const w=x>0?D:R,l=x>0?R:D,top=C.iss[0]?ISSN[C.iss[0].k]:"the economy";
  C.log.unshift({q:G.n.q,t:Math.abs(x)<.05?`debate: no clear winner; the exchange on ${top} was even`:`debate: ${w.nm} is judged the winner; the exchange on ${top} decided it`});
  if(inRace(C)){const won=(w===me);const dn=debateNote(x,w,l,won,C.nom[me.p]===me,top,cs(C,me).prep);post("camp",{key:"deb"+C.id,sub:"info",t:dn.t,body:dn.body,why:"Debates move undecided voters but rarely decide a race alone; preparation, your record and temperament matter.",opts:[{id:"ok",l:"Noted"}],dl:1});}}
-function campEvents(C){const me=G.me;if(!inRace(C)||rnd()>.38)return;const opp=mainOpp(C);if(!opp)return;
+// An issue moment: something happens in the district and an issue the player is not running on becomes the talk of the race. Chosen by hash, never by rnd(), so it changes
+// no other seed; it only happens to a player who has chosen a message (C.msg), and it raises that issue's salience for everyone in the race.
+function issueMoment(C){if(!C.msg||C.k=="pres"||C.ph!="gen"||!inRace(C)||(C.im||0)>=G.n.q-3||hn(C.hid.sd*13+C.id,G.n.q)>=.2)return;
+ const ks=Object.keys(ISSN).filter(k=>k!=C.msg),k=ks[Math.floor(hn(C.hid.sd+G.n.q*7,C.id)*ks.length)],x=(C.iss||[]).find(y=>y.k==k);
+ if(x)x.sal=Math.min(1.4,x.sal+.3);else C.iss.push({k,sal:.55});C.im=G.n.q;
+ const o=msgOpts(C).find(y=>y.k==k),owner=o.own>.1?"your party's ground":o.own<-.1?"the other party's ground":"open ground",rec=o.n?`you can point to ${o.n} law${o.n>1?"s":""}`:o.e?"you have only effort to show":"you have nothing behind it";
+ post("camp",{key:"iss"+C.id+":"+G.n.q,race:C.id,sub:"iss",k,t:`${ISSN[k].charAt(0).toUpperCase()+ISSN[k].slice(1)} becomes the story of the race`,body:`Events at home have put ${ISSN[k]} at the center of the race. It is ${owner}, and ${rec}. Your campaign is running on ${ISSN[C.msg]}. Switching now would cost some credibility (${o.gain>=0?"+":""}${f1(o.gain)} points net).`,why:"Voters weigh an issue by how much it matters in the race, who owns it and whose record backs it. A message you hold keeps its credibility; a pivot has to be worth the cost.",opts:[{id:"stay",l:"Stay on "+ISSN[C.msg]},{id:"pivot",l:"Pivot to "+ISSN[k]}],dl:1,pri:4})}
+function campEvents(C){const me=G.me;try{issueMoment(C)}catch(e){}if(!inRace(C)||rnd()>.38)return;const opp=mainOpp(C);if(!opp)return;
  if(C.atk&&C.abs>=2){C.atk=0;post("camp",{key:"atk"+C.id+":"+G.n.q,race:C.id,opp:opp.id,sub:"atk",t:"Attack ad: “Where is "+me.nm.split(" ")[0]+"?”",body:`${opp.nm}'s campaign is running an ad about your ${C.abs} days away from the ${CHN[pch()||"SH"]} to campaign. It is ${weak(C,me)[0]>.5?"landing":"getting some traction"}.`,why:"Campaigning costs schedule slots; opponents notice when you miss work.",opts:[{id:"ad",l:"Answer with an ad buy"},{id:"town",l:"Explain it at a town hall (1 slot)"},{id:"ign",l:"Ignore it"}],dl:1,pri:4})}
  else if(rnd()<.4&&C.ph=="gen"){const g=GROUPS.filter(g=>G.grp[g[0]].rel>=10&&!(C.eg||[]).includes(g[0]))[0];if(g)post("camp",{key:"eg"+C.id+":"+g[0],race:C.id,sub:"eg",g:g[0],t:`${g[1]} offers its endorsement`,body:`The ${g[1]} will back you publicly and turn out members, and will expect to be heard on its issues afterwards.`,why:"Endorsements help with their members and signal viability, but you become associated with their agenda.",opts:[{id:"yes",l:"Accept"},{id:"no",l:"Politely decline"}],dl:2})}
  else if(opp&&(opp.sc||opp.rsk>.7)&&rnd()<.5){post("camp",{key:"gaf"+C.id+":"+G.n.q,race:C.id,opp:opp.id,sub:"gaf",t:`${opp.nm} stumbles`,body:`${opp.nm} ${opp.sc?"is dogged by new questions about an ethics probe":"made an off-hand remark that a tracker filmed"}. Your staff asks whether to go after it.`,why:"A contrast ad lands only when the weakness is real; otherwise voters see a cheap shot.",opts:[{id:"ad",l:"Run a contrast ad"},{id:"high",l:"Stay above it"}],dl:1})}}
@@ -134,6 +152,7 @@ function campaignMessageOpponent(it,C){
 // Use the same eligibility rules for display, reply and deadline resolution.
 function campaignMessageClosed(it,C=G.camp){
  if(it.sub==="ind")return !C||C.dead||G.run==="none"||it.key!=="ind"+C.id||C.ph!=="gen"||C.out!=="primary";
+ if(it.sub==="iss")return !C||C.dead||G.run==="none"||!inRace(C)||it.race!==C.id||!C.msg;
  if(!["atk","eg","gaf"].includes(it.sub))return false;
  if(!C||G.run==="none"||!inRace(C))return true;
  if(it.race!=null){if(it.race!==C.id)return true}
@@ -151,7 +170,7 @@ function campaignAdCost(it,C){
 function campAct(it,oid){if(it.st!=="open")return;const C=G.camp,me=G.me,done=t=>{it.st="done";it.res=t;it.end=G.n.q};
  if(campaignMessageClosed(it,C)){
   done("This campaign message is no longer applicable. No campaign resources or standing changed.");return render()}
- const options={atk:["ad","town","ign"],eg:["yes","no"],gaf:["ad","high"],ind:["yes","no"]};
+ const options={atk:["ad","town","ign"],eg:["yes","no"],gaf:["ad","high"],ind:["yes","no"],iss:["stay","pivot"]};
  if(options[it.sub]&&!options[it.sub].includes(oid))return;
  const action=["atk","eg","gaf"].includes(it.sub);
  const ad=action&&oid==="ad"&&it.sub!=="eg"?campaignAdCost(it,C):0;
@@ -166,6 +185,7 @@ function campAct(it,oid){if(it.st!=="open")return;const C=G.camp,me=G.me,done=t=
   if(oid=="ad"){G.cash-=ad;buyAds(C,me,ad,"nat");s.fav=cl(s.fav+3,-60,60);done("You answered with an ad.")}
   else if(oid=="town"){G.cap--;s.fav=cl(s.fav+3.5,-60,60);C.abs=Math.max(0,C.abs-1);done("A town hall softened the attack.")}
   else{s.fav=cl(s.fav-4,-60,60);done("You ignored it; it stuck.")}}
+ else if(it.sub=="iss"&&C){if(oid=="pivot"){setMessage(it.k);done("You pivoted to "+ISSN[it.k]+".");return}done("You stayed on "+ISSN[C.msg]+"; voters saw a campaign that knows what it stands for.")}
  else if(it.sub=="eg"&&C){if(oid=="yes"){s.end=Math.min(3,s.end+.55);C.eg=(C.eg||[]).concat(it.g);G.grp[it.g].rel=cl(G.grp[it.g].rel+3,-100,100);done(`The ${GNAME(it.g)} endorsed you.`)}else done("You declined.")}
  else if(it.sub=="gaf"&&C){const opp=campaignMessageOpponent(it,C);if(oid=="ad"&&opp){G.cash-=ad;buyAds(C,me,ad,"nat");const r=hit(C,me,opp,.9*(1+.25*HQ().com));done(r.back?"The attack looked petty and cost you favorability.":"The ad landed.")}else{s.fav=cl(s.fav+1,-60,60);done("You stayed above it; voters noticed.")}}
    else if(it.sub=="info")done("Noted. The exchange is part of the campaign story now; its effect shows in the next poll.");

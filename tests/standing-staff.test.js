@@ -27,3 +27,10 @@ test("the top bar names an executive's figures for what they are, and leaves leg
   assert.match(g.run("staffTip()"), /Several hundred more staff work in the White House Office/); assert.match(g.run("budTip()"), /White House/);
   g.run("G.off=1;G.stf=2"); assert.match(g.run("staffTip()"), /governor’s office staff/); assert.equal(g.run("staffVal()"), "2 of 4");
 });
+test("the aides an office comes with add no schedule slots; hired aides still do", () => {
+  const g = load(); g.run(`newGame({st:"OH",pt:"D",sd:7,nm:"QA",start:"office",age:50});G.intro=0;MN.on=0`);
+  g.run("G.off=2;G.stf=3"); assert.equal(g.run("slotMax()"), 4); assert.equal(g.run("fileMax()"), 2);
+  g.run("G.stf=4"); assert.equal(g.run("slotMax()"), 5);
+  g.run("G.off=1;G.stf=2"); assert.equal(g.run("slotMax()"), 4);
+  g.run("G.off=4;G.stf=2"); assert.equal(g.run("slotMax()"), 6);
+});

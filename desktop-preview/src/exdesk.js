@@ -662,7 +662,7 @@
     // the desk and carries the flag. The queue itself is untouched — every matter keeps its id, its
     // full body, its reasons and every production option.
     const ordered = d.decisions.map((it, i) => ({ it, i }))
-      .sort((a, b) => (a.it.due - b.it.due) || (a.i - b.i));
+      .sort((a, b) => (a.it.due - b.it.due) || ((b.it.fu || 0) - (a.it.fu || 0)) || (a.i - b.i));
     const memo = (row, k) => {
       const it = row.it, first = k === 0 && ordered.length > 1;
       return `<article class="xp-L-memo${first ? " is-first" : ""}" id="xp-L-matter-${it.id}" data-matter="${it.id}">
@@ -791,7 +791,7 @@
   // A decision is still the only thing on the page that is a document: same memo, same full body, every
   // option, its reasons in the margin.
   function l2Memos(d) {
-    const ordered = d.decisions.map((it, i) => ({ it, i })).sort((a, b) => (a.it.due - b.it.due) || (a.i - b.i));
+    const ordered = d.decisions.map((it, i) => ({ it, i })).sort((a, b) => (a.it.due - b.it.due) || ((b.it.fu || 0) - (a.it.fu || 0)) || (a.i - b.i));
     if (!ordered.length) return `<p class="xp-L2-quiet">No department has brought a matter that needs a decision this quarter. What is in force below is doing the work.</p>`;
     return `<div class="xp-L2-stack">${ordered.map((row, k) => {
       const it = row.it, first = k === 0 && ordered.length > 1;
@@ -895,7 +895,7 @@
     if (!held) return X.LO();
     const l = held, d = dataL2(l), gov = l === "S";
     const band = scenePaintH(gov ? "governor-office" : "president-office", "xp-L2-plate");
-    const ordered = d.decisions.map((it, i) => ({ it, i })).sort((a, b) => (a.it.due - b.it.due) || (a.i - b.i));
+    const ordered = d.decisions.map((it, i) => ({ it, i })).sort((a, b) => (a.it.due - b.it.due) || ((b.it.fu || 0) - (a.it.fu || 0)) || (a.i - b.i));
     const budget = d.mine ? (dark(budH()) || `<p class="xp-L2-note">No budget desk is open this quarter.</p>`)
       : `<p class="xp-L2-note">The budget belongs to the ${gov ? "Governor" : "President"} and the legislature.</p>`;
     // Defined before the record row and the strip use it: a const read before its declaration is a dead desk.

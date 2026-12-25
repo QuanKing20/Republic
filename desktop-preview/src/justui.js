@@ -55,9 +55,9 @@ function jMine(s,J){const H=(J.h||[]).slice(-60),qs=H.map((x,i)=>qlab(G.n.q-H.le
  <div class="c"><h3>${ic("people",14)} Who runs it</h3>${jInst(s,J)}</div>
  <div class="c"><h3>${ic("laws",14)} Justice laws in force</h3>${act.length?act.map(a=>`<div class="n"><b>${esc(a[0])}</b><br><small class="m">${esc(PROV[a[1].p.t].desc(a[1].p,s))}${a[1].st=="pending"?" · starts later":a[1].st=="enj"?" · blocked by a court":""}</small></div>`).join(""):`<p class="m">Nothing yet. Your state’s justice system runs on its starting budgets, sentencing rules and courts.</p>`}
  <p class="m" style="margin-top:8px">Police, prosecutors, courts and prisons are state and local; federal drug and immigration law is not yours to change.</p></div>
+ </div></div>
  <div class="c just-draft"><h3>${ic("draft",14)} Draft a justice bill</h3><p class="m" style="margin:0 0 6px">Each button writes a ready bill on the Drafting tab, sized for your state. Read the analysis before you file it: every lever helps one thing and costs another.</p>
-  ${T.map((t,i)=>`<div class="n"><div class="row"><span><b>${esc(t[0])}</b><br><small class="m">${esc(t[3])}</small></span><button class="s sm" onclick="jDraft(${i})">Draft</button></div></div>`).join("")}</div>
- </div></div>`}
+  ${T.map((t,i)=>`<div class="n"><div class="row"><span><b>${esc(t[0])}</b><br><small class="m">${esc(t[3])}</small></span><button class="s sm" onclick="jDraft(${i})">Draft</button></div></div>`).join("")}</div>`}
 // CH109: view-only justice comparison; never modifies G or RNG.
 let J109SEL="",J109SORT="v";
 const j109On=()=>document.documentElement.dataset.ch109==="1";

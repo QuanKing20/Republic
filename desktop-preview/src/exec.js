@@ -36,7 +36,7 @@ const confirmationCh=l=>l==="S"&&G.home==="NE"?"SH":upperOf(l);
 const canConfirmationVote=l=>pch()===confirmationCh(l)&&members(confirmationCh(l)).some(m=>m.P);
 function cfV(n,l,jud,pv=n.pv){const C=members(confirmationCh(l)),r={y:0,n:0,opp:[],P:null};for(const m of C){let v;if(m.P)v=pv==null?(nomV({...m,ideo:G.me.ideo,p:G.me.p,rel:0,id:9999},n,l,jud).x>0?1:-1):pv?1:-1;else{const z=nomV(m,n,l,jud);v=z.x}
   if(v>0)r.y++;else{r.n++;if(!m.P&&r.opp.length<3)r.opp.push(m.id)}}r.ok=r.y>C.length/2;r.tot=C.length;return r}
-function vacate(l,a,how,why){const h=headOf(a);if(h){h.out={q:G.n.q,how};delete h.now;chron(h,`${how=="dismissed"?"Dismissed as":"Left as"} ${AGT[l][a.id]}${why?` (${why})`:""}`);if(how=="dismissed")remember(h,"slight",-9,"you dismissed them",0)}a.head=null;a.mor=Math.max(0,a.mor-8);IX=null;
+function vacate(l,a,how,why){const h=headOf(a);if(h){h.out={q:G.n.q,how};delete h.now;chron(h,`${how=="dismissed"?"Dismissed as":"Left as"} ${AGT[l][a.id]}${why?` (${why})`:""}`);if(how=="dismissed"){remember(h,"slight",-9,"you dismissed them",0);if(G.ex&&chief(l).P)G.ex.cr.push({k:"fired",due:G.n.q+2,hid:h.id,l,ag:a.id,why:why||""})}}a.head=null;a.mor=Math.max(0,a.mor-8);IX=null;
  const c=chief(l);if(c.P)openNom(l,a);else npcAppoint(l,a)}
 function npcAppoint(l,a){if(G.ex.nom.some(n=>!n.jud&&n.l===l&&n.ag===a.id&&n.st==="vote"))return;const c=chief(l),cs3=[0,1,2].map(i=>xcand(l,a.id,i==2&&rnd()<.3?(c.p=="D"?"R":"D"):c.p)),pf=m=>m.cmp*.6+m.int*.2-Math.abs(m.ideo-c.ideo)*.3;
  // A President (or governor) does not send up a name the chamber is sure to refuse: nominees are cleared with the confirming chamber first. When it is controlled by the other party, the third
@@ -103,7 +103,7 @@ function xOrder(k,a){const l=exLv();if(!l){exCan(null,"Signing an executive orde
  if(O.fed&&l!=="F"){msg="Only the Presidency can issue this federal trade order.";render();return false}
  if(ordInForce(k,a)){msg="That order is already in force. Revoke it before issuing it again.";render();return false}
  if(G.cap<1){msg="Your schedule is full this quarter.";render();return false}G.cap--;const ag=k=="surge"?a:"com",r=mkOrder(l,{nm:O.nm(a),doc:O.doc,key:O.key(a),P:s=>O.P(s,a),proc:O.proc,dir:O.dir(a),g:O.g(a),ag});
- G.me.eff=G.me.eff||{};for(const k of Object.keys(CATS))if(ordHas(r,k))G.me.eff[k]=(G.me.eff[k]||0)+1;
+ G.me.eff=G.me.eff||{};for(const k of Object.keys(CATS))if(ordHas(r,k))G.me.eff[k]=(G.me.eff[k]||0)+1;G.ex.cr.push({k:"ordr",due:G.n.q+2,oid:r.id});
  const c=chief(l);news(`${chN(l)} ${c.nm} signs an order: ${r.nm}`,`${r.bs.replace(/^./,x=>x.toUpperCase())}. ${r.au<.4?"Legal experts expect a challenge.":r.au<.7?"The administration says the order rests on firm ground.":"The order rests on explicit statutory authority."}`);digest(`You issued an order: ${r.nm}`);msg=`Order signed: ${r.nm}. Legal authority ${Math.round(r.au*100)}%.`;render();return true}
 function xRevoke(id){const E=G.ex,r=E.ord.find(x=>x.id==id);if(!r||r.st!="active")return;if(!exCan(r.l,"Revoking an executive order"))return;for(const[sid,lid]of r.refs)repealLaw(G.S[sid],lid);r.st="revoked";r.end=G.n.q;for(const g of r.g||[])G.grp[g[0]].rel=cl(G.grp[g[0]].rel-g[1]*.5,-100,100);
  news(`${chN(r.l)} revokes: ${r.nm}`,`The order issued in ${qlab(r.q)} is rescinded.`);if(typeof ctMoot=="function")ctMoot(r.id,"order");msg=`Revoked: ${r.nm}.`;render()}
@@ -132,7 +132,7 @@ function briefItem(l,k,a){const h=a&&headOf(a),c=chief(l),A=a?agNm(l,a.id):"";if
 // ---- acting on briefings
 function exMessageLevel(it){
  if(it.l)return it.l;
- if(["dis","disp"].includes(it.sub))return "S";
+ if(["dis","disp","rec"].includes(it.sub))return "S";
  if(["fda","dispF"].includes(it.sub))return "F";
  if(it.sub==="nom")return G.ex.nom.find(n=>n.id===it.nid)?.l;
  if(it.sub==="probe")return G.ex.pr.find(p=>p.id===it.pid)?.l;
@@ -169,6 +169,10 @@ function exAct(it,oid,exp){if(it.sub==="cvote"){const n=G.ex.nom.find(x=>x.id===
  if(sub=="fail"){if(oid=="fire"){const n=h.nm;vacate(l,a,"dismissed","performance");return done(`${n} was replaced.`)}if(oid=="man"){if(!slot())return;a.hx+=8;a.mor=Math.min(100,a.mor+10);return done("You gave the department a clear mandate; morale improves.")}return done("You kept them for now.")}
  if(sub=="res"){if(oid=="talk"){if(!slot())return;const ok=hn(h.id,q)<.45+.004*h.rel;if(ok){a.mor=Math.min(100,a.mor+14);remember(h,"help",4,"you listened when they wanted to quit",0);return done(`${h.nm} agreed to stay.`)}exLeave(l,a,"could not be saved");return done(`${h.nm} resigned anyway.`)}exLeave(l,a,"was lost");return done("You accepted the resignation.")}
  if(sub=="dis")return exDisAct(it,oid,done);
+ if(sub=="rec")return exRecAct(it,oid,done);
+ if(sub=="fra")return exAidAct(it,oid,done);
+ if(sub=="frd")return exFiredAct(it,oid,done);
+ if(sub=="ord2")return exOrdAct(it,oid,done);
  if(sub=="fda")return exFedAid(it,oid,done);
  if(sub=="out")return exOutAct(it,oid,done);
  if(sub=="disp"){const o=E.ord.find(x=>x.id==it.oid);if(!o||o.st!=="active"||o.l!=="F")return done("The disputed order is no longer in force.");if(oid=="sue"){ctFile({lv:"F",src:"order",ord:o.id,t:o.nm,pl:"state",by:0,claim:"fed",P:null,doc:o.doc,au:o.au,par:chief("F").p,own:1});return done("Your attorney general filed suit in federal court.")}
@@ -191,10 +195,54 @@ function exDisaster(id,kind,a){const E=G.ex,l=exLv(),s=G.S[id],d={id:E.did=(E.di
  else npcDisaster(d)}
 function npcDisaster(d){const s=G.S[d.st],decl=rnd()<.8,aid=rnd()<.7;if(decl){s.sh=Math.max(0,s.sh-d.a*.4);s.res-=rev(s)*.01*d.a}if(aid)s.sh=Math.max(0,s.sh-d.a*.25)}
 function exDisAct(it,oid,done){const E=G.ex,d=E.dis.find(x=>x.id==it.did);if(!d||d.st!==G.home||!G.S[d.st])return done("That disaster request is no longer available.");const s=G.S[d.st],a=d.a,q=G.n.q;
+ d.resp=oid=="auto"?"norm":oid;if(a>=2.6)E.cr.push({k:"rec",due:q+3,did:d.id});
  if(oid=="decl"){s.sh=Math.max(0,s.sh-a*.5);s.res-=rev(s)*.012*a;E.em.S={q0:q,q1:q+4,k:d.kind};pub("crisis",1.6,`You declared an emergency after the ${d.kind.toLowerCase()}`);news(`${G.gov.nm} declares a state of emergency`,`The Guard is mobilized and the reserve fund released after the ${d.kind.toLowerCase()}. Emergency powers last a year unless the legislature extends them.`);return done("You declared an emergency; relief began immediately and the reserve took the cost.")}
- if(oid=="fed"){const p=chief("F"),ok=hn(p.id||1,q+d.id)<(p.p==G.me.p?.9:.5);if(ok){s.sh=Math.max(0,s.sh-a*.35);news(`Washington approves disaster aid for ${d.st}`,`President ${p.nm} signed the declaration.`);return done("The President approved a federal disaster declaration; aid is arriving.")}pub("crisis",-.8,"Washington refused your disaster request");news(`Washington denies ${d.st} request`,`President ${p.nm} turned down the governor’s request for aid.`);return done("The President refused; the state is on its own.")}
+ if(oid=="fed"){const p=chief("F"),ok=hn(p.id||1,q+d.id)<(p.p==G.me.p?.9:.5);if(ok){d.fedOk=1;s.sh=Math.max(0,s.sh-a*.35);news(`Washington approves disaster aid for ${d.st}`,`President ${p.nm} signed the declaration.`);return done("The President approved a federal disaster declaration; aid is arriving.")}pub("crisis",-.8,"Washington refused your disaster request");news(`Washington denies ${d.st} request`,`President ${p.nm} turned down the governor’s request for aid.`);return done("The President refused; the state is on its own.")}
  pub("crisis",-1.4,`The state’s response to the ${d.kind.toLowerCase()} was seen as slow`);return done("Normal agencies handled it; critics called the response slow.")}
+// ---- disaster recovery: the response you chose comes back as a report three quarters later, with a second decision
+function exRecReport(c){const E=G.ex,d=E.dis.find(x=>x.id==c.did);if(!d||d.st!==G.home||exLv()!=="S"||!G.S[d.st])return;const ag=agOf("S","inf"),perf=ag?ag.perf:55,res=G.S[d.st].res,
+  ahead=d.resp=="decl"?.25:d.resp=="fed"&&d.fedOk?.2:d.resp=="fed"?-.15:-.2,sc=ahead+(perf-55)/160+(res>0?.1:-.1)+(hn(d.id*31,G.n.q)-.5)*.3;d.rec=sc>.12?"ahead":sc>-.12?"on":"behind";
+  const how=d.resp=="decl"?"the emergency declaration released money and the Guard at once":d.resp=="fed"?(d.fedOk?"federal aid arrived":"Washington turned you down and the state paid"):"normal agencies carried the load without extra authority",
+   st={ahead:"Rebuilding is ahead of schedule",on:"Rebuilding is on schedule",behind:"Rebuilding is behind schedule"}[d.rec];
+  news(`${st} after the ${d.kind.toLowerCase()} in ${d.st}`,`Three quarters on, ${how}. The ${agNm("S","inf")} says repairs are ${d.rec=="behind"?"stalled for want of money and crews":d.rec=="on"?"proceeding as planned":"finishing early"}.`);
+  post("exec",{key:"rc"+d.id,sub:"rec",did:d.id,t:`Follow-up to your ${d.resp=="decl"?"emergency declaration":d.resp=="fed"?"request to Washington":"decision to rely on agencies"}: ${d.kind.toLowerCase()} recovery is ${st.toLowerCase().replace("rebuilding is ","")}`,body:`${how.charAt(0).toUpperCase()+how.slice(1)}. ${d.rec=="behind"?"Mayors say families are still out of their homes and want a rebuilding program.":d.rec=="on"?"Mayors ask whether the state will finish the job or let local budgets carry the rest.":"Local officials say there is room to go further and rebuild safer than before."} The reserve fund stands at $${Math.round(res)}m.`,why:"A rebuilding program costs reserve money now and shortens the damage; leaving it to local budgets saves money and lets the damage linger. A federal block grant depends on the President.",opts:[{id:"fund",l:"Fund a state rebuilding program"},{id:"grant",l:"Ask Washington for a rebuilding grant"},{id:"local",l:"Leave the rest to local budgets"}],dl:2,pri:9,fu:1})}
+function exRecAct(it,oid,done){const E=G.ex,d=E.dis.find(x=>x.id==it.did);if(!d||d.st!==G.home||!G.S[d.st])return done("That recovery report is no longer available.");const s=G.S[d.st],a=d.a,q=G.n.q;
+ if(oid=="fund"){s.res-=rev(s)*.01*a;s.sh=Math.max(0,s.sh-a*.35);pub("crisis",d.rec=="behind"?1.4:.8,`You paid for rebuilding after the ${d.kind.toLowerCase()}`);news(`${G.gov.nm} funds rebuilding after the ${d.kind.toLowerCase()}`,`The state will pay for repairs from the reserve fund; mayors welcomed the program.`);return done("You funded rebuilding from the reserve; the damage will fade faster.")}
+ if(oid=="grant"){const p=chief("F"),ok=hn(p.id||1,q+d.id+7)<(p.p==G.me.p?.85:.4);if(ok){s.sh=Math.max(0,s.sh-a*.3);news(`Washington sends rebuilding grant to ${d.st}`,`President ${p.nm} approved block-grant money for repairs.`);pub("crisis",.6,"Washington sent rebuilding money");return done("Washington approved a rebuilding grant; repairs are funded.")}
+  pub("crisis",-.6,"Washington refused rebuilding money");news(`Washington refuses rebuilding grant to ${d.st}`,`President ${p.nm} said the state had enough resources.`);return done("The President refused; local budgets carry the rest.")}
+ s.sh+=a*(d.rec=="behind"?.15:.06);pub("crisis",d.rec=="behind"?-1.6:-.4,`You left rebuilding to local budgets after the ${d.kind.toLowerCase()}`);return done(d.rec=="behind"?"Local budgets could not cope; the damage lingers and critics blame you.":"Local budgets finished most of the work.")}
+// ---- federal disaster aid: the President's answer is judged three quarters later
+function exAidReport(c){const E=G.ex,d=E.dis.find(x=>x.id==c.did);if(!d||exLv()!=="F"||!G.S[d.st])return;const sn_=d.st,q=G.n.q,ch=chief("F");
+ if(d.fresp=="deny"){news(`${sn_} still recovering after the ${d.kind.toLowerCase()}`,`The governor says Washington left the state to cope alone and that families are still waiting for help.`);
+  post("exec",{key:"fr"+d.id,sub:"fra",did:d.id,t:`Follow-up to your refusal: ${sn_} is still recovering`,body:`Three quarters after the ${d.kind.toLowerCase()}, ${sn_}'s delegation says the state is still rebuilding without federal help. Reporters ask whether the White House will reconsider.`,why:"Sending late aid costs the emergency fund and earns some goodwill back; standing firm saves money and keeps the criticism coming.",opts:[{id:"late",l:"Send late aid"},{id:"firm",l:"Stand by the decision"}],dl:2,pri:9,fu:1});return}
+ const waste=hn(d.id*17+q,3)<(d.fresp=="full"?.42:.25);d.audit=waste?1:0;
+ if(waste){news(`Audit finds waste in ${sn_} disaster aid`,`Inspectors say some of the federal money for the ${d.kind.toLowerCase()} was spent without proper controls.`);
+  post("exec",{key:"fr"+d.id,sub:"fra",did:d.id,t:`Follow-up to your aid decision: audit of ${sn_} disaster aid`,body:`Inspectors found that part of the ${d.fresp=="full"?"full":"partial"} aid you approved for ${sn_} was spent without proper controls. The committee asks what you will do.`,why:"Ordering a review costs a schedule slot and limits the damage; defending the spending avoids the work but the story keeps running.",opts:[{id:"review",l:"Order a review"},{id:"defend",l:"Defend the spending"}],dl:2,pri:9,fu:1})}
+ else{news(`Disaster aid to ${sn_} is judged well spent`,`Inspectors found the federal money for the ${d.kind.toLowerCase()} reached the people it was meant for.`);pub("crisis",.5,`Your disaster aid to ${sn_} was judged well spent`)}}
+function exAidAct(it,oid,done){const E=G.ex,d=E.dis.find(x=>x.id==it.did);if(!d||!G.S[d.st])return done("That matter is no longer available.");const s=G.S[d.st],q=G.n.q;
+ if(oid=="late"){s.sh=Math.max(0,s.sh-d.a*.25);E.aid.y++;if(E.aid.y>3){for(const x of ags("F"))x.hx-=3;msg="The emergency fund is exhausted; aid is coming out of other departments."}pub("crisis",.7,`You sent late aid to ${d.st}`);news(`Washington sends late aid to ${d.st}`,`The White House reversed course and released disaster money.`);return done("You sent late aid; the criticism eased.")}
+ if(oid=="firm"){pub("crisis",-.9,`You stood by refusing aid to ${d.st}`);return done("You stood by the decision; the criticism continues.")}
+ if(oid=="review"){if(G.cap<1){msg="Your schedule is full this quarter.";it.st="open";return}G.cap--;const a=agOf("F","jus");if(a)a.mor=Math.min(100,a.mor+2);pub("crisis",.4,`You ordered a review of ${d.st} disaster aid`);return done("You ordered a review; the committee noted the response.")}
+ pub("crisis",-.8,`You defended spending the audit questioned in ${d.st}`);return done("You defended the spending; the story keeps running.")}
+// ---- a dismissed official's reaction arrives two quarters later
+function exFiredReport(c){const h=who(c.hid);if(!h||exLv()!==c.l||!chief(c.l).P)return;const q=G.n.q,pub_=hn(c.hid*13,q)<.2+.45*(1-(h.int==null?.5:h.int));
+ if(!pub_){news(`${h.nm}, dismissed ${agNm(c.l,c.ag)} head, takes a private-sector job`,`The former official declined to comment on the dismissal.`);return}
+ news(`Fired ${agNm(c.l,c.ag)} head ${h.nm} goes public`,`${h.nm} told reporters the dismissal${c.why?` over ${c.why}`:""} was political and that the ${chN(c.l).toLowerCase()} ignored the department’s warnings.`);
+ post("exec",{key:"fd"+c.hid+"_"+q,sub:"frd",hid:c.hid,l:c.l,ag:c.ag,t:`Follow-up to your dismissal of ${h.nm}: they are telling their side`,body:`${h.nm}, whom you dismissed from the ${agNm(c.l,c.ag)}${c.why?` over ${c.why}`:""}, is giving interviews. Reporters want to know whether the account is true.`,why:"Answering costs a schedule slot and works if you have a clear record; saying nothing lets the story run.",opts:[{id:"rebut",l:"Answer the charges publicly"},{id:"ignore",l:"Say nothing"}],dl:2,pri:9,fu:1})}
+function exFiredAct(it,oid,done){const h=who(it.hid);if(!h)return done("That matter is no longer available.");
+ if(oid=="rebut"){if(G.cap<1){msg="Your schedule is full this quarter.";it.st="open";return}G.cap--;const ok=hn(it.hid*7,G.n.q)<.5+(h.int==null?0:.25*(.5-h.int));pub("ethics",ok?.8:-.8,ok?`Your answer on the dismissal of ${h.nm} held up`:`${h.nm}’s account of the dismissal stuck`);return done(ok?"You answered; reporters accepted your account.":"You answered, but the former official’s account stuck.")}
+ pub("ethics",-.7,`You did not answer ${h.nm} after dismissing them`);return done("You said nothing; the story ran on.")}
+// ---- an executive order is reviewed two quarters after signing
+function exOrdReport(c){const r=G.ex.ord.find(x=>x.id==c.oid);if(!r||r.st!=="active"||exLv()!==r.l||r.by!==0)return;const a=r.ag?agOf(r.l,r.ag):null,perf=a?a.perf:60,sc=(perf-55)/100+(r.au-.5)*.5+(hn(r.id*29,G.n.q)-.5)*.4;
+ if(sc>=0){news(`Order is taking hold: ${r.nm}`,`Two quarters in, officials say the order is being carried out${a?` by the ${agNm(r.l,a.id)}`:""}.`);pub("order",.3,`Your order is being carried out: ${r.nm}`);return}
+ news(`Order is slow to take hold: ${r.nm}`,`Officials say the order is behind schedule${a?` at the ${agNm(r.l,a.id)}`:""}${r.au<.5?" and its legal footing is being questioned":""}.`);
+ post("exec",{key:"ox"+r.id,sub:"ord2",oid:r.id,t:`Follow-up to your order: “${r.nm}” is behind schedule`,body:`Two quarters after you signed it, ${a?`the ${agNm(r.l,a.id)} (at ${Math.round(perf)}/100) has not carried out the order`:"the order has not been carried out"} and the press is asking why.`,why:"Money and staff speed it up; revoking ends it cleanly; waiting leaves the delay on your record.",opts:[{id:"staff",l:"Give the department money and staff"},{id:"revoke",l:"Revoke the order"},{id:"wait",l:"Give it more time"}],dl:2,pri:9,fu:1})}
+function exOrdAct(it,oid,done){const r=G.ex.ord.find(x=>x.id==it.oid);if(!r||r.st!=="active")return done("That order is no longer in force.");const a=r.ag?agOf(r.l,r.ag):null;
+ if(oid=="staff"){const s=h0();s.res-=rev(s)*.004;if(a){a.hx+=12;a.mor=Math.min(100,a.mor+4)}pub("order",.5,`You backed your order with money: ${r.nm}`);return done("You funded the department; the order should now move.")}
+ if(oid=="revoke"){xRevoke(r.id);pub("order",-.4,`You revoked your own order: ${r.nm}`);return done("You revoked the order; the press noted the reversal.")}
+ pub("order",-.6,`Your order is still behind schedule: ${r.nm}`);return done("You gave it more time; critics say the delay is on you.")}
 function exFedAid(it,oid,done){const E=G.ex,d=E.dis.find(x=>x.id==it.did);if(!d||!G.S[d.st])return done("That disaster request is no longer available.");const s=G.S[d.st],a=d.a;
+ d.fresp=oid=="auto"?"part":oid;E.cr.push({k:"fra",due:G.n.q+3,did:d.id});
  if(oid=="deny"){pub("crisis",-.6,`You denied ${d.st} disaster aid`);news(`${chN("F")} denies ${d.st} request`,`The governor of ${d.st} said Washington had abandoned the state.`);return done("You denied the request.")}
  const f=oid=="full"?.4:.2;s.sh=Math.max(0,s.sh-a*f);E.aid.y++;if(E.aid.y>3){for(const x of ags("F"))x.hx-=3;msg="The emergency fund is exhausted; aid is coming out of other departments."}
  news(`Washington approves aid for ${d.st}`,`${oid=="full"?"Full":"Partial"} federal disaster aid was approved after the ${d.kind.toLowerCase()}.`);pub("crisis",.5,"You approved disaster aid");return done(`${oid=="full"?"Full":"Partial"} aid approved.`)}
@@ -217,6 +265,10 @@ function exCr(){const E=G.ex,q=G.n.q,keep=[];for(const c of E.cr){if(c.due>q){ke
   if(c.k=="leak"){if(chief(c.l).P){pub("enf",-2,"A closed investigation was revealed");news("Closed investigation revealed",`Documents show the file on ${c.off[0]} was closed after lobbying.`)}continue}
   if(c.k=="leak2"){if(chief(c.l).P){pub("ethics",-3,"You stood by an official who was guilty");news("Official’s ethics violations confirmed",`The ${agNm(c.l,c.ag)} head’s conflicts were confirmed. Critics say the ${chN(c.l).toLowerCase()} ignored warnings.`)}const a=agOf(c.l,c.ag),hid=ethicsSubject(c);if(a&&hid!=null&&headOf(a)?.id===hid)exLeave(c.l,a,"was embarrassed by an ethics scandal");continue}
   if(c.k=="ig"){const a=agOf(c.l,c.ag),hid=ethicsSubject(c),h=hid!=null?who(hid):null,same=!!(a&&hid!=null&&headOf(a)?.id===hid);if(c.bad){news("Inspector general finds misconduct",`The review found ${h?h.nm:"the official under investigation"} had accepted gifts.${same?" They resigned.":" The current department head was not implicated."}`);pub("ethics",1,"Your review caught misconduct");if(same)exLeave(c.l,a,"was found to have violated ethics rules")}else{if(h)remember(h,"help",4,"you ordered a fair review",0);if(same)a.mor=Math.min(100,a.mor+6);news("Inspector general clears official","The review found no wrongdoing.")}continue}
+  if(c.k=="rec")exRecReport(c);
+  if(c.k=="fra")exAidReport(c);
+  if(c.k=="fired")exFiredReport(c);
+  if(c.k=="ordr")exOrdReport(c);
   if(c.k=="probe")exProbeStep(c)}E.cr=keep.concat(E.cr.filter(c=>c.due>q&&!keep.includes(c)))}
 // ---- oversight: an opposition-controlled chamber investigates agencies and orders that go wrong
 function exProbes(){const E=G.ex,q=G.n.q;for(const l of["F","S"]){const c=chief(l),maj=(G.ld[lowerOf(l)]||{}).maj;if(!maj||maj==c.p||E.pr.some(p=>p.l==l&&p.st!="done")||rnd()>.18)continue;
