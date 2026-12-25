@@ -157,7 +157,6 @@ test("the reporting period sits in the title block, not on the picture", () => {
 test("the office brief does not call a barred candidate a contender", () => {
   const src = fs.readFileSync(path.join(ROOT, "src/elections.js"), "utf8");
   assert.match(src, /lg\.ok \? vv\.lbl : "cannot run yet"/);
-
 });
 
 test("an office that is not on the ballot says why before 'Nothing to declare'", () => {
@@ -181,4 +180,19 @@ test("large amounts read as billions, not $27038M (27038 is $27 billion)", () =>
   const d = run(`Dleg({t:"sp",k:"hou",d:1e5},G.S[G.home])`);
   assert.doesNotMatch(d, /\$\d{4,}M/, d);
   assert.match(d, /\$\d[\d.,]* (million|billion|trillion) a year/, d);
+});
+
+test("the gold nominate button never marks a candidate with ethics questions or a thin resume", () => {
+  const run = career("OH", 5, 1);
+  const html = run(`xgNomH({id:7,ag:"edu",cands:[{nm:"A One",p:"D",job:"x",cmp:.7,int:.3,ideo:0,id:1},{nm:"B Two",p:"D",job:"x",cmp:.3,int:.9,ideo:0,id:2}],proj:[{ok:true,y:60,n:30,nv:0},{ok:true,y:50,n:40,nv:0}]},"F",true)`);
+  const gold = [...html.matchAll(/<button class="([^"]*)" onclick="xNom\(7,(\d)\)"/g)].filter(m => m[1] === "");
+  assert.equal(gold.length, 0, "no candidate qualifies, so nobody is gold");
+  const ok = run(`xgNomH({id:7,ag:"edu",cands:[{nm:"A One",p:"D",job:"x",cmp:.7,int:.3,ideo:0,id:1},{nm:"B Two",p:"D",job:"x",cmp:.6,int:.9,ideo:0,id:2}],proj:[{ok:true,y:60,n:30,nv:0},{ok:true,y:50,n:40,nv:0}]},"F",true)`);
+  assert.match(ok, /<button class="" onclick="xNom\(7,1\)" title="Best chance of confirmation/);
+});
+
+test("a stacked bar names every segment and its value for screen readers", () => {
+  const run = runtime(ROOT);
+  const h = run(`stackBarH([[30,"#111","Rent"],[70,"#222","Food"]],{title:"Spending"})`);
+  assert.match(h, /aria-label="Spending: Rent 30%, Food 70%"/);
 });
