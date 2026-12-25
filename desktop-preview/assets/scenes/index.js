@@ -109,8 +109,8 @@ const SCENE_PAINT = {
     "file": "power-grid.webp",
     "width": 1024,
     "height": 576,
-    "bytes": 150554,
-    "sha256": "98f746dd717336dbe0b4a1b1dcea835089724198805e4f73531836397585e53a"
+    "bytes": 30496,
+    "sha256": "9cf38466945fdf45c790434e48f1a3b54c29dfc596b54db9bf5883cd346c08c2"
   },
   "drafting-room": {
     "file": "drafting-room.webp",

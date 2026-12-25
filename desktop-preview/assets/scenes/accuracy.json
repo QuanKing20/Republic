@@ -203,19 +203,22 @@
       "reason": "Not a depiction of a real place: a generic setting that makes no real-institution claim."
     },
     "power-grid": {
-      "real": "A power station and transmission lines",
+      "real": "A regional grid operator's control room (the layout described for PJM Interconnection)",
       "links": [
+        "https://spectrum.ieee.org/pjm-interconnection-model-of-a-smooth-operator",
+        "https://www.tdworld.com/smart-utility/article/20963419/pjm-implements-the-advanced-control-center",
+        "https://www.pjm.com/-/media/DotCom/library/whitepapers/compliance/cb006-pjm-control-room-interactions.ashx",
         "https://www.eia.gov/energyexplained/electricity/electricity-in-the-us-generation-capacity-and-sales.php"
       ],
       "matches": [
-        "Plant, pylons and lines"
+        "Windowless operations room with a flat office ceiling, a wall of network displays, rows of workstations with several monitors, operators in ordinary clothes; no readable text or flags"
       ],
       "gaps": [
-        "Shows fossil generation only; the Energy tab also covers nuclear, solar, wind and storage"
+        "Compared with written descriptions of a real control room, not a photograph (none could be opened); the display wall layout, furniture and room proportions are plausible, not measured",
+        "The displays are painted abstractions of network diagrams, not any real operator's screens"
       ],
-      "status": "repaint-queued",
-      "checked": "2026-12-25",
-      "queued": "painting-list.md item 8 (grid-control-room)"
+      "status": "simplified",
+      "checked": "2026-12-25"
     },
     "national-atlas": {
       "real": "A study with wall maps and a globe",
