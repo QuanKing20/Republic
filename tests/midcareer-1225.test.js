@@ -110,6 +110,58 @@ test("large amounts read as billions, not $27038M (27038 is $27 billion)", () =>
   assert.match(d, /\$\d[\d.,]* (million|billion|trillion) a year/, d);
 });
 
+test("a story shows the person it is about, not the first member in chamber order", () => {
+  const run = career("OH", 5, 1);
+  run(`G.pool[91001]={id:91001,nm:"Quentin Marlowe",p:"R"};G.pool[91002]={id:91002,nm:"Odessa Vance",p:"D"}`);
+  const a = run(`actorOf({h:"Odessa Vance (D) wins the governorship",b:"Quentin Marlowe (R) lost. Odessa Vance won."}).nm`);
+  assert.equal(a, "Odessa Vance");
+  assert.equal(run(`actorOf({h:"You win the Governor race",b:"Quentin Marlowe (R) 2.1% of the vote"})===G.me`), true);
+  assert.equal(run(`actorOf({h:"A quiet quarter",b:"Nothing named here"})`), null);
+});
+
+test("the gold nominate button marks the strongest likely-confirmed candidate, or nobody", () => {
+  const run = career("OH", 5, 1);
+  const mk = proj => `xgNomH({id:7,ag:"edu",cands:[{nm:"A One",p:"D",job:"x",cmp:.5,int:.5,ideo:0,id:1},{nm:"B Two",p:"D",job:"x",cmp:.5,int:.5,ideo:0,id:2},{nm:"C Three",p:"R",job:"x",cmp:.5,int:.5,ideo:0,id:3}],proj:${proj}},"F",true)`;
+  const gold = html => [...html.matchAll(/<button class="([^"]*)" onclick="xNom\(7,(\d)\)"/g)].filter(m => m[1] === "").map(m => m[2]);
+  assert.deepEqual(gold(run(mk(`[{y:46,n:54,ok:false},{y:60,n:40,ok:true},{y:70,n:30,ok:true}]`))), ["2"]);
+  assert.deepEqual(gold(run(mk(`[{y:46,n:54,ok:false},{y:40,n:60,ok:false},{y:30,n:70,ok:false}]`))), []);
+});
+
+test("the household chart leaves room for the tallest bar's value and uses one colour family", () => {
+  const run = runtime(ROOT);
+  const svg = run(`barsH([{l:"Low",v:10,t:"$10k",c:"#111111"},{l:"Top",v:100,t:"$100k",c:"#222222"}],{title:"t"})`);
+  const ys = [...svg.matchAll(/class="gv-val"/g)].length;
+  assert.equal(ys, 2);
+  const m = svg.match(/y="(-?\d+(?:\.\d+)?)" text-anchor="middle" class="gv-val">\$100k/);
+  assert.ok(m && +m[1] > 0, "the top bar's value label is inside the drawing: " + (m && m[1]));
+  const src = fs.readFileSync(path.join(ROOT, "src/econui.js"), "utf8");
+  assert.doesNotMatch(src, /c:EC\[c%6\],s:Math\.round\(z\.hd/);
+});
+
+test("the reporting period sits in the title block, not on the picture", () => {
+  const src = fs.readFileSync(path.join(ROOT, "src/econui.js"), "utf8");
+  assert.match(src, /<p>\$\{esc\(kind\[2\]\)\}<\/p><div class="report-issue">/);
+});
+
+test("the office brief does not call a barred candidate a contender", () => {
+  const src = fs.readFileSync(path.join(ROOT, "src/elections.js"), "utf8");
+  assert.match(src, /lg\.ok \? vv\.lbl : "cannot run yet"/);
+});
+
+test("the gold nominate button never marks a candidate with ethics questions or a thin resume", () => {
+  const run = career("OH", 5, 1);
+  const html = run(`xgNomH({id:7,ag:"edu",cands:[{nm:"A One",p:"D",job:"x",cmp:.7,int:.3,ideo:0,id:1},{nm:"B Two",p:"D",job:"x",cmp:.3,int:.9,ideo:0,id:2}],proj:[{ok:true,y:60,n:30,nv:0},{ok:true,y:50,n:40,nv:0}]},"F",true)`);
+  const gold = [...html.matchAll(/<button class="([^"]*)" onclick="xNom\(7,(\d)\)"/g)].filter(m => m[1] === "");
+  assert.equal(gold.length, 0, "no candidate qualifies, so nobody is gold");
+  const ok = run(`xgNomH({id:7,ag:"edu",cands:[{nm:"A One",p:"D",job:"x",cmp:.7,int:.3,ideo:0,id:1},{nm:"B Two",p:"D",job:"x",cmp:.6,int:.9,ideo:0,id:2}],proj:[{ok:true,y:60,n:30,nv:0},{ok:true,y:50,n:40,nv:0}]},"F",true)`);
+  assert.match(ok, /<button class="" onclick="xNom\(7,1\)" title="Best chance of confirmation/);
+});
+test("a stacked bar names every segment and its value for screen readers", () => {
+  const run = runtime(ROOT);
+  const h = run(`stackBarH([[30,"#111","Rent"],[70,"#222","Food"]],{title:"Spending"})`);
+  assert.match(h, /aria-label="Spending: Rent 30%, Food 70%"/);
+});
+
 test("an office that is not on the ballot says why before 'Nothing to declare'", () => {
   const src = fs.readFileSync(path.join(ROOT, "src/elections.js"), "utf8");
   assert.match(src, /\$\{esc\(a\.why\)\} Nothing to declare for this office this cycle\./);
