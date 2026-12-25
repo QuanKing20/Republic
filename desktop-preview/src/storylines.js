@@ -79,3 +79,85 @@ STY.bur={gap:99,title:s=>`The file you closed: ${s.d.off[0]}`,scan:()=>[],urgent
    if(oid==="stone")d.denied=1;return oid==="stone"?"You declined to comment.":"You said so."}
   d.res=oid;return oid==="priv"?"You asserted privilege over the memos.":"You handed the communications over."},
  auto:s=>"The deadline passed without an answer."};
+
+// ============================================================ legislators and presidents: a signature issue, a protégé, a Vice President
+// `slTick` runs once a quarter from `exTick` (after the story engine has been set up). It starts stories from the player's own record and relationships with `hn`, never `rnd()`.
+const PLLG=()=>[0,3,4,5].includes(G.off),
+ SIGK={hou:{nm:"housing costs",pol:"housing",g:s=>s.h,law:["rentcap","housing"],txt:()=>"Cap rent increases at 4 percent",lo:1},
+  cri:{nm:"violent crime",pol:"crime",g:s=>s.jx&&s.jx.O?s.jx.O.v:null,law:["jus","prison","sent","mand","decrim","divert"],txt:()=>(posOf(G.me)[POLX.crime]||0)>0?"Increase sentences for violent offenses by 20 percent":"Divert drug offenses to treatment and drug courts",lo:1},
+  job:{nm:"jobs and wages",pol:"reg",g:s=>s.u,law:["mw","cmw","tax","reg","credit","exempt"],txt:()=>(posOf(G.me)[POLX.reg]||0)>0?"Loosen business regulation by 2 points":"Raise the minimum wage by $1",lo:1}},
+ sigLaws=k=>(G.done||[]).filter(b=>b.sp&&b.sp.id===0&&b.st==="law"&&(b.p||[]).some(p=>SIGK[k].law.includes(p.t))).length,
+ sigVal=k=>{const v=SIGK[k].g(G.S[G.home]);return v==null?null:+v};
+function slTick(){if(!G.sx||!G.me||G.off<0)return;const q=G.n.q;
+ // signature issue: a legislator one year in whose beliefs point at an area the game can measure
+ if(PLLG()&&(G.yrs||0)>=1&&!sxOpen().some(s=>s.k==="sig")&&q-((G.me.sig&&G.me.sig.q)||-99)>=16&&hn(G.me.id||1,q+313)<.35){
+  const rk=signature(G.me,POLN).map(i=>POL[i][0]),ks=Object.keys(SIGK).filter(k=>rk.indexOf(SIGK[k].pol)>=0).sort((a,b)=>rk.indexOf(SIGK[a].pol)-rk.indexOf(SIGK[b].pol)).slice(0,3);
+  if(ks.length&&ks.every(k=>sigVal(k)!=null)){const s=sxMake("sig",G.home,{},{ks,k:null,v0:null,w:0,l0:0},"Colleagues, reporters and voters keep asking what you are about. A legislator becomes known for one issue by pushing it for years; the same issue becomes a liability if nothing comes of it.",{her:"A legislator is deciding what to be known for.",dis:"Critics say the member has no signature issue."});s.t=STY.sig.title(s)}}
+ // protégé: anyone the player has just taken on
+ const A=G.me.al;if(A&&A.pr){G.me.proSeen=G.me.proSeen||[];for(const id of A.pr){if(G.me.proSeen.includes(id))continue;G.me.proSeen.push(id);const m=who(id);if(m&&!m.P&&!sxOpen().some(s=>s.k==="pro"&&s.d.pid===id)){const s=sxMake("pro",G.home,{p:{k:"p",id}},{pid:id,w:0,q0:q,r0:relOf(m)},`${m.nm} (${m.p}) is the newest member you have taken under your wing.`,{her:`${m.nm} credits a mentor for a fast start.`,dis:"Critics call the pairing a patronage machine."});s.t=STY.pro.title(s)}}}
+ // the Vice President's own ambition
+ if(G.off===2&&q>=4&&!sxOpen().some(s=>s.k==="vpa")&&!(G.me.vpa&&G.me.vpa.q>=q-24)&&vpOf()&&hn(G.me.id||1,q+419)<.4){const v=vpOf(),s=sxMake("vpa",G.home,{v:{k:"p",id:v.id}},{vid:v.id,w:0,r0:relOf(v)},`Vice President ${v.nm} wants a role of their own, and the press has noticed.`,{her:`Vice President ${v.nm} is said to want more than ceremonies.`,dis:"Critics say the White House is hiding its Vice President."});s.t=STY.vpa.title(s)}}
+
+// ---- signature issue
+STY.sig={gap:99,title:s=>s.d.k?`Your signature issue: ${SIGK[s.d.k].nm}`:"What will you be known for?",scan:()=>[],urgent:()=>false,
+ step(s){const d=s.d,age=G.n.q-s.t0;if(!PLLG()){sxEnd(s,"You left the legislature; the issue stayed behind.");return}
+  if(s.stg===0&&d.k){sxStage(s,1);return}
+  if(s.stg===0&&age>=3){sxEnd(s,"You never picked one; colleagues went on describing you by your committee.");return}
+  if(s.stg===1&&age>=8){const k=d.k,v1=sigVal(k),lw=sigLaws(k)-d.l0,imp=v1!=null&&d.v0?(d.v0-v1)/d.v0:0,me=G.me;let end,kind;
+   if(lw>=1&&(imp>=-.02||d.w>=2)){kind="known";me.nid=cl((me.nid||0)+6,0,100);pub("record",1.4,`You are known for ${SIGK[k].nm}`);const g=k==="hou"?"rea":k==="cri"?"tpa":"cha";G.grp[g].rel=cl(G.grp[g].rel+2,-100,100);end=`A bill of yours on ${SIGK[k].nm} became law${imp>0?` and the numbers improved ${Math.round(imp*100)}%`:""}. Reporters now introduce you with it.`}
+   else if(lw===0&&d.w<1&&imp<=.02){kind="failure";const opp=members(pch()).filter(m=>m.p!==me.p&&!m.P).sort((a,b)=>a.id-b.id)[0];pub("record",-1.8,`You promised action on ${SIGK[k].nm} and delivered none`);if(opp)remember(opp,"note",-1,`they used your record on ${SIGK[k].nm} against you`,0);end=`Two years after you made ${SIGK[k].nm} your cause, nothing had passed and the numbers had not moved. ${opp?`${opp.nm} (${opp.p}) now cites it whenever your name comes up.`:"Your opponents cite it."}`}
+   else{kind="mixed";pub("record",.3,`Your work on ${SIGK[k].nm} had mixed results`);end=lw?`Your bill on ${SIGK[k].nm} passed, but ${imp>0?"credit went to others":"the numbers did not follow"}.`:`${imp>0?`The numbers on ${SIGK[k].nm} improved, but no law of yours was behind it.`:`The numbers on ${SIGK[k].nm} did not improve, and no law of yours was behind it.`}`}
+   me.sig={k,q:G.n.q,out:kind};moment("sig"+G.n.q,"Signature issue",kind==="known"?`Known for ${SIGK[k].nm}`:kind==="failure"?`${SIGK[k].nm}: the record against you`:`${SIGK[k].nm}: a mixed record`,[["What happened:",end]]);sxEnd(s,end)}},
+ ask(s){const d=s.d;if(!PLLG())return null;
+  if(s.stg===0&&!d.k)return{t:"What will you be known for?",body:s.why,why:"A signature issue is a public commitment: it focuses your work and colleagues’ expectations. If it works you are known for it; if it does not, your opponents will say so. You can only pick one at a time.",dl:4,opts:d.ks.map(k=>({id:"k_"+k,l:`Make ${SIGK[k].nm} your cause`})).concat([{id:"ign",l:"Stay a generalist for now"}])};
+  if(s.stg===1)return{t:`Your cause: ${SIGK[d.k].nm}`,body:`You made ${SIGK[d.k].nm} your issue. ${sigLaws(d.k)-d.l0?"A bill of yours on it has become law. ":""}Each step you take is remembered, and so is each one you skip. In about two years the record will be judged.`,why:"A bill is the only step that can change the numbers. A hearing, coalition or tour builds standing and presses others. Each can be done once per stage.",dl:3,opts:[
+   {id:"bill",l:"Draft a bill on it"},{id:"hear",l:"Hold a hearing or a press event (1 slot)"},{id:"coal",l:"Build a coalition of members who share it (1 slot)"},{id:"tour",l:"Take the cause to your district (1 slot)"}]};
+  return null},
+ act(s,oid){const d=s.d;
+  if(s.stg===0){if(oid.startsWith("k_")){const k=oid.slice(2);d.k=k;d.v0=sigVal(k);d.l0=sigLaws(k);pub("record",.3,`You made ${SIGK[k].nm} your cause`);G.me.sig={k,q:G.n.q,out:"open"};return`You told colleagues and the press that ${SIGK[k].nm} is your cause.`}return""}
+  const k=d.k;
+  if(oid==="bill")return sxDraft(SIGK[k].txt());
+  if(oid==="hear"){if(!sxSlot())return false;d.w++;pub("record",.3,`You held an event on ${SIGK[k].nm}`);G.me.nid=cl((G.me.nid||0)+1,0,100);return"The event drew coverage and a few allies."}
+  if(oid==="coal"){if(!sxSlot())return false;d.w++;const m=members(pch()).filter(x=>!x.P&&Math.sign(posOf(x)[POLX[SIGK[k].pol]]||0)===Math.sign(posOf(G.me)[POLX[SIGK[k].pol]]||0)).sort((a,b)=>a.id-b.id).slice(0,3);for(const x of m)remember(x,"help",2,`you brought them into your coalition on ${SIGK[k].nm}`,0);return m.length?`${m.map(x=>x.nm).join(", ")} agreed to work with you on it.`:"No one else cared enough to join you."}
+  if(oid==="tour"){if(!sxSlot())return false;d.w++;G.me.nid=cl((G.me.nid||0)+2,0,100);return"People at home saw you working on their problem."}
+  return""},auto:s=>"You did not answer; the offer lapsed."};
+
+// ---- the protégé
+const PROP=m=>{const a=POL.map((p,i)=>[i,Math.abs((posOf(m)[i]||0)-(posOf(G.me)[i]||0))]).sort((x,y)=>y[1]-x[1])[0];return POL[a[0]][1].toLowerCase()};
+STY.pro={gap:99,title:s=>{const m=who(s.cast.p.id);return`Your protégé ${m?m.nm:""}`},scan:()=>[],urgent:()=>false,
+ step(s){const d=s.d,m=who(d.pid),q=G.n.q,age=q-s.t0,A=G.me.al;if(!m||G.off<0||!(A&&(A.pr||[]).includes(d.pid))){sxEnd(s,"The mentoring ended.");return}
+  if(m.out&&m.out.how==="died"){sxEnd(s,`${m.nm} died, and the mentoring ended with them.`);return}
+  if(s.stg===0&&age>=2){sxStage(s,1)}
+  else if(s.stg===1&&d.w&&age>=6){sxStage(s,2)}
+  else if(s.stg===2&&age>=8&&d.w2){const r=relOf(m)-(d.r0||0),up=(m.hi||0)>=1;let end;
+   if(r>=6){remember(m,"help",3,"you backed them when it counted",0);pub("press",.6,`${m.nm}, whom you mentored, speaks for you`);end=up?`${m.nm} now holds higher office and counts you as the person who gave them their start.`:`${m.nm} is rising on your word and will speak for you when you need it.`}
+   else if(r<=-4){remember(m,"betray",-4,"you let them down",0);pub("press",-.6,`${m.nm}, whom you mentored, broke with you`);end=`${m.nm} says you never really backed them, and now runs apart from you${up?" from higher office":""}.`}
+   else end=`${m.nm} and you remain on good terms without being close.`;
+   sxEnd(s,end)}},
+ ask(s){const d=s.d,m=who(d.pid);if(!m)return null;
+  if(s.stg===1&&!d.w)return{t:`${m.nm} has their first big test`,body:`${m.nm} is about to introduce a first bill that will be judged on whether you stood behind it.`,why:"A protégé remembers whether you were there the first time. Sponsoring costs a slot; advice costs only time; telling them to wait costs the relationship.",dl:3,opts:[{id:"spon",l:"Cosponsor it with them (1 slot)"},{id:"adv",l:"Advise them privately"},{id:"wait",l:"Tell them to wait their turn"}]};
+  if(s.stg===2&&!d.w2)return{t:`${m.nm} breaks with you on ${PROP(m)}`,body:`${m.nm} has taken a public position against yours on ${PROP(m)} and the press wants to know whether the mentor will punish them.`,why:"Letting a protégé disagree builds a colleague who will stand up for you later. Pressure keeps them in line today.",dl:3,opts:[{id:"free",l:"Say publicly that you taught them to think for themselves"},{id:"press",l:"Press them to fall in line"},{id:"quiet",l:"Say nothing"}]};
+  return null},
+ act(s,oid){const d=s.d,m=who(d.pid);
+  if(s.stg===1){d.w=oid;if(oid==="spon"){if(!sxSlot())return false;remember(m,"help",6,"you stood with them on their first bill",0);return`You cosponsored ${m.nm}’s first bill.`}
+   if(oid==="adv"){remember(m,"help",3,"you advised them before their first bill",0);return"Your advice shaped the bill."}remember(m,"slight",-4,"you told them to wait their turn",0);return`${m.nm} did not forget being told to wait.`}
+  d.w2=oid;if(oid==="free"){remember(m,"help",5,"you defended their independence",0);return"The press wrote that you let them disagree."}if(oid==="press"){remember(m,"slight",-6,"you pressed them to drop their position",0);return`${m.nm} gave in, and resented it.`}return"You said nothing; they took it as indifference."},
+ auto:s=>s.stg===1?(s.d.w="none",remember(who(s.d.pid),"slight",-2,"you were not there for their first bill",0),"You missed their first bill."):(s.d.w2="none","You said nothing.")};
+
+// ---- the Vice President
+STY.vpa={gap:99,title:s=>{const v=who(s.cast.v.id);return`Vice President ${v?v.nm:""}’s ambition`},scan:()=>[],urgent:()=>false,
+ step(s){const d=s.d,v=who(d.vid),age=G.n.q-s.t0;if(G.off!==2||!v||vpOf()===null||vpOf().id!==d.vid){sxEnd(s,"The vice presidency changed hands.");return}
+  if(s.stg===0&&d.w&&age>=2)sxStage(s,1);else if(s.stg===1&&d.w2&&age>=2){const r=relOf(v)-(d.r0||0);let end;
+   if(r>=6){end=`${v.nm} campaigns for you and is treated as heir apparent.`;remember(v,"help",3,"you made them a partner",0);pub("press",.6,"The Vice President is your partner")}
+   else if(r<=-4){end=`${v.nm}’s allies brief against you and talk of the next race.`;pub("press",-1.2,"The Vice President’s allies are briefing against the White House")}
+   else end=`${v.nm} serves loyally and quietly.`;G.me.vpa={q:G.n.q,out:r>=6?"partner":r<=-4?"rival":"loyal"};sxEnd(s,end)}},
+ ask(s){const d=s.d,v=who(d.vid);if(!v||G.off!==2)return null;const ar=POL[signature(v,1)[0]][1].toLowerCase();
+  if(s.stg===0&&!d.w)return{t:`${v.nm} wants a role`,body:`${s.why} They have asked to lead the administration’s work on ${ar}.`,why:"A real portfolio makes a partner and a rival at once: credit follows the work. Ceremony keeps control and breeds resentment.",dl:3,opts:[{id:"port",l:`Give them the lead on ${ar} (1 slot)`},{id:"cer",l:"Keep them to ceremonies"},{id:"trips",l:"Send them abroad for a few months"}]};
+  if(s.stg===1&&!d.w2)return{t:`${v.nm}’s people are polling the next race`,body:`Reporters report that ${v.nm}’s advisers have tested their standing for the next presidential race.`,why:"Backing them early makes you a lame duck; refusing makes a rival. Silence lets the story grow.",dl:3,opts:[{id:"back",l:"Say you will support them"},{id:"say",l:"Say nothing"},{id:"rem",l:"Remind them who picks the ticket"}]};
+  return null},
+ act(s,oid){const d=s.d,v=who(d.vid);
+  if(s.stg===0){d.w=oid;if(oid==="port"){if(!sxSlot())return false;remember(v,"help",6,"you gave them a real portfolio",0);return`${v.nm} now leads the work; you share the credit and the blame.`}
+   if(oid==="cer"){remember(v,"slight",-4,"you kept them to ceremonies",0);return"You kept them in the ceremonial role."}remember(v,"slight",-2,"you sent them away for months",0);return"They went abroad; the press called it exile."}
+  d.w2=oid;if(oid==="back"){remember(v,"help",6,"you said you would back them",0);pub("press",-.4,"You are seen as a lame duck");return"You said you would support them; reporters asked whether you were leaving."}
+  if(oid==="rem"){remember(v,"slight",-5,"you reminded them who picks the ticket",0);return"They understood; their staff leaked that they did not like it."}return"You stayed silent and the story grew."},
+ auto:s=>s.stg===0?(s.d.w="none","The decision was left to your staff."):(s.d.w2="none","You let the story run.")};

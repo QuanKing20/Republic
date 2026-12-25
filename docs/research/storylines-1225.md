@@ -19,3 +19,13 @@ Simplification: probe powers and executive privilege follow no state's actual la
 
 ## Measurement
 Before / after (same six careers): disaster-kind overlap 1.00 / 0.48; story-kind overlap 0.78 / 0.65; news-template overlap 0.14 / 0.10. Tests: `tests/storylines.test.js` (10), including no draw from either random stream, branches that end differently, and save/load.
+
+## Legislators, members of Congress and the President (second batch)
+
+Design sources: the game's own belief model (`signature`, `posOf`), the existing protégé list (`G.me.al.pr`) and the Vice President office (`vpOf`). No new institutional rules are imitated; the stories sit on top of existing systems.
+
+- **Signature issue (`sig`)**: offered to a state legislator or member of Congress after one year in office (deterministic `hn` chance, 16-quarter cooldown, no `rnd()` and no story-stream draw). The player picks one of the three areas their own beliefs weight most (housing, violent crime, jobs and wages; each reads a real model value: housing cost ratio, violent crime rate, unemployment) or stays a generalist. For about two years each step is a real move: a drafted bill (which must pass and is counted as a law of that type), an event, a coalition, a tour. At the end the record is judged against the value taken at the start: known for it (a law passed and numbers did not worsen, or sustained work), failure (nothing done and no improvement; an opponent remembers it), or mixed. The ending feeds name recognition, group standing and the `record` opinion measure, and is written to the History/almanac.
+- **Protégé (`pro`)**: starts for each newly adopted protégé. First test (cosponsor, advise, tell them to wait), then a public break with the mentor on the area where their beliefs differ most (defend, press, say nothing). Ending is judged by the *change* in the protégé's regard for the player since the story began (a protégé's baseline regard is often negative, so an absolute threshold would be unreachable): ally, rival or merely cordial. Allies and rivals carry on in the existing memory and `V()` terms.
+- **Vice President (`vpa`)**: President only. The Vice President asks for a real portfolio (give it, keep to ceremony, send abroad), then their advisers test the next race (back them, say nothing, remind them who picks the ticket). Ending by change in regard: partner, rival or loyal.
+
+Verification status: behaviour tests in `tests/storylines.test.js` (16 total). Hazard table `HAZ` is still "to verify": FEMA's National Risk Index state table and NOAA data could not be fetched from the build environment (ArcGIS "token required", HTML instead of data). A person with access should compare `HAZ` against the FEMA NRI state-level expected-annual-loss rank.
