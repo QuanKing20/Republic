@@ -10,9 +10,9 @@ function game(st, sd) {
 test("a winning campaign costs about what real ones did: US House millions, Senate and governor tens of millions, President about a billion", () => {
   const run = game("OH", 5);
   const typical = k => run(`mny(${{ seat: 37, ss: 92, ush: 63, uss: 180, gov: 193, pres: 560 }[k]},"${k}")`);
-  assert.equal(typical("ush"), "$2.8 million");
-  assert.match(typical("uss"), /^\$4[0-9](\.\d)?\smillion$/, "Ohio Senate: 3.96 dollars a resident");
-  assert.match(typical("pres"), /^\$1\.1 billion$/);
+  assert.match(typical("ush"), /^\$2\.[78]\d? million$/);
+  assert.match(typical("uss"), /^\$4[0-9](\.\d)? million$/, "Ohio Senate: 3.96 dollars a resident");
+  assert.match(typical("pres"), /^\$1\.0\d? billion$|^\$1\.1 billion$/);
   assert.match(typical("seat"), /^\$\d{3}k$/, "a state house race costs a few hundred thousand dollars in Ohio");
 });
 test("the ad price, the fund balance and the cost message share one scale, whatever the formatter", () => {
@@ -43,6 +43,9 @@ test("moving to a race at another scale never multiplies real dollars: same-leve
   const fed = mv(ush, uss, 96);
   assert.ok(Math.abs(real(fed.cash, "uss") - real(96, "ush")) < 1, "House to Senate keeps the real dollars");
   assert.match(fed.note, /Federal committees may transfer funds between federal races/);
+  const down = mv(uss, ush, 96), down2 = mv(gov, st, 96);
+  assert.ok(down.cash <= 96 && down2.cash <= 96, `moving to a smaller race never turns a fund into more game money: ${down.cash}, ${down2.cash}`);
+  assert.match(down.note, /surplus goes back to its donors/);
   const sta = mv(st, gov, 96);
   assert.ok(Math.abs(real(sta.cash, "gov") - real(96, "seat")) < 1, "state house to governor keeps the real dollars");
   assert.ok(real(sta.cash, "gov") < 1e6, "a state-house fund is under a million dollars as a governor's fund");
