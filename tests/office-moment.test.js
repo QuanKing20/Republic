@@ -1,7 +1,8 @@
 "use strict";
-// Taking office: winning the race you ran in gives one "Sworn in" (a new office) or "Re-elected" (the same office) card with
+// Taking office: winning the race you ran in gives one "Won the election" (a new office) or "Re-elected" (the same office) card with
 // real content; losing gives none. Real campaigns on the shipped runtime, no forced state.
 const test = require("node:test"), assert = require("node:assert/strict");
+const fs = require("fs"), path = require("path");
 const { runtime, ROOT } = require("./lib/desktop-runtime.js");
 function earn(run) { run(`(()=>{const me=G.me;me.acc=[1,2,3,4,5].map(i=>({q:0,t:"Law "+i,iss:["edu"],ch:"SH"}));G.yrs=12;me.hi=2;me.nid=60;
   CHALL.flatMap(members).filter(m=>!m.P&&m.p==me.p).slice(0,20).forEach(m=>remember(m,"help",90,"t",0));
@@ -21,14 +22,15 @@ function play(st, seed, office, effort = "strong") {
   return { run, en, mm, me: run("G.me.nm"), off: run("G.off") };
 }
 const find = (st, office, pred, effort) => { for (let s = 1; s <= 12; s++) { const r = play(st, s, office, effort); if (r && pred(r)) return r; } return null; };
-test("winning a governorship: 'Sworn in' with the office, mandate, term and powers", () => {
+test("winning a governorship: 'Won the election' with the office, mandate, term and powers", () => {
   const r = find("VT", "gov", r => r.en.mine && r.en.w === r.me);
   assert.ok(r, "a governor win exists in seeds 1-8");
   assert.equal(r.mm.length, 1, "exactly one office moment");
   const m = r.mm[0];
-  assert.equal(m.kicker, "Sworn in"); assert.equal(m.title, "Governor"); assert.equal(r.off, 1);
+  assert.equal(m.kicker, "Won the election"); assert.equal(m.title, "Governor"); assert.equal(r.off, 1);
   const t = JSON.stringify(m.lines);
-  assert.match(t, /Governor: the whole state/); assert.match(t, /Four-year term/); assert.match(t, /Sign or veto state bills/); assert.match(t, /You won with \d+\.\d% of the vote/);
+  assert.match(t, /"The oath:","Most officials take the oath in January; the game starts your term at the turn of the year\."/);
+  assert.match(t, /Governor: the whole state/); assert.match(t, /Two-year term/); assert.match(t, /Sign or veto state bills/); assert.match(t, /You won with \d+\.\d% of the vote/);
   assert.match(r.run("momentH()"), /data-mood="office"/);
 });
 test("winning the seat you hold: 'Re-elected'", () => {
@@ -39,4 +41,14 @@ test("winning the seat you hold: 'Re-elected'", () => {
 test("losing a race gives no office moment", () => {
   const r = find("OH", "seat", r => r.en.mine && r.en.w !== r.me && r.en.myShare != null, "none");
   assert.ok(r, "a loss exists in seeds 1-12"); assert.equal(r.mm.length, 0);
+});
+
+test("the term on the card comes from the election calendar for every state office",()=>{
+ const run=runtime(ROOT);
+ const cases=[["VT","gov","Two-year term"],["NH","gov","Two-year term"],["OH","gov","Four-year term"],["VT","ss","Two-year term"],["NH","ss","Two-year term"],["OH","ss","Four-year term"],["OH","seat","Two-year term"],["VA","seat","Two-year term"],["AL","seat","Four-year term"],["MD","seat","Four-year term"],["VA","ss","Four-year term"]];
+ run(`render=()=>{};startFresh();newGame({st:"VT",pt:"D",sd:1,nm:"Dana Whitfield",start:"office",age:40,se:"comp"});G.intro=0;MN.on=0`);
+ for(const [st,k,want] of cases){
+  assert.equal(run(`(()=>{G.home=${JSON.stringify(st)};return calTerm(G.home,${JSON.stringify(k)})})()`),want,st+" "+k);
+ }
+ assert.match(fs.readFileSync(path.join(ROOT,"src/career.js"),"utf8"),/calTerm\(G\.home,ok\)/);
 });
