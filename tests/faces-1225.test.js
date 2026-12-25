@@ -38,3 +38,33 @@ test("the map frames the home state and says what it shows", () => {
   assert.match(road, /class="cp-map"/);
   assert.equal(run("JSON.stringify(G)"), before);
 });
+test("roll-out: the bench shows every seat, the circle puts a face on every node, a story card shows the person in its cast", () => {
+  const run = game(5, 20);
+  run(`(()=>{const M=members(pch()).filter(m=>!m.P);M.slice(0,6).forEach((m,i)=>m.rel=6+i);M[7].rel=-5})()`);
+  const before = run("JSON.stringify(G)");
+  const lv = run("(typeof CTV!=='undefined'&&CTV)||(G.off==0||G.off==1?'S':'F')"), seats = run(`G.ct.sc[${JSON.stringify(lv)}].length`);
+  const bench = run("cpBenchFaces((typeof CTV!=='undefined'&&CTV)||(G.off==0||G.off==1?'S':'F'))");
+  assert.equal((bench.match(/class="cp-bf"/g) || []).length, seats);
+  const filled = run(`G.ct.sc[${JSON.stringify(lv)}].filter(Boolean).length`);
+  assert.equal((bench.match(/data-pid=/g) || []).length, filled, "one real face per seated justice");
+  assert.equal((bench.match(/cpf-vac/g) || []).length, seats - filled, "a vacancy is an empty seat, not a face");
+  const circle = run("cpCircleH()");
+  const nodes = (circle.match(/class="cp-n /g) || []).length;
+  assert.ok(nodes >= 3, "the circle is drawn with the ties set above (got " + nodes + ")");
+  assert.equal((circle.match(/<foreignObject/g) || []).length, nodes);
+  const board = run("cpStoriesH()");
+  const withPerson = run("sxOpen().filter(s=>(s.sc==G.home||s.k==='frc')&&Object.values(s.cast||{}).some(x=>x&&x.k=='p')).length");
+  assert.ok(withPerson > 0, "an open story has a person in its cast");
+  assert.ok((board.match(/data-pid=/g) || []).length >= 1, "the board shows that person's face");
+  assert.equal(run("JSON.stringify(G)"), before);
+});
+test("another member's bill on the Chamber list offers whatever co-sign control the game provides, and nothing when there is none", () => {
+  const run = game(5, 6);
+  run(`(()=>{const sp=members(pch()).find(m=>!m.P&&m.p!=G.me.p);const b=mkB("Rival Act",[{t:"sp",k:"inf",d:20,o:1}],sp,h0(),G.bid++);fileBill(b,pch(),false);G.bills.push(b)})()`);
+  const has = () => run(`(()=>{const h=LGX.render("A");LGX.reset();return /<i id="cosign-probe"/.test(h)})()`);
+  assert.match(run(`(()=>{const h=LGX.render("A");LGX.reset();return h})()`), /Project vote/, "another member bill is listed");
+  assert.equal(run("typeof coSignBtn"), "undefined", "no co-sign control is defined on this build");
+  assert.equal(has(), false);
+  run(`coSignBtn=b=>'<i id="cosign-probe"></i>'`);
+  assert.equal(has(), true, "the button the game provides appears beside Project vote");
+});

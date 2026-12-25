@@ -1359,3 +1359,8 @@ html body .cp-map figcaption{font-size:.7rem;opacity:.75;margin-top:2px}
 html body .lgx-path-faces{display:flex;align-items:center;gap:4px;margin-top:6px;flex-wrap:wrap}
 html body .lgx-path-faces .cpf{margin-left:-6px}html body .lgx-path-faces .cpf:first-child{margin-left:0}
 html body .lgx-path-faces small{margin-left:8px;font-size:.7rem;opacity:.8;text-transform:none;letter-spacing:0}
+html body .cp-bench-faces{display:flex;flex-wrap:wrap;gap:8px 14px;margin:4px 0 14px}
+html body .cp-bf{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:56px}
+html body .cp-bf small{font-size:.68rem;opacity:.8}
+html body .cp-circle foreignObject .cpf{display:flex}
+html body .cps-ic .cpf{width:34px;height:34px}

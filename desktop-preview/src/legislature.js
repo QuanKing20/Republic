@@ -401,7 +401,7 @@ const LGX = (() => {
         <div class="lgx-biz-main"><b>${E(b.t)}</b><small>${E(sponsor(b))}${b.cm ? " · " + E(cmLabel(b)) : ""}</small></div>
         <span class="lgx-stage s-${E(b.st)}">${E(stageName(b))}</span>
         <div class="lgx-biz-proj">${p ? `<b>${p.y}</b><small>of ${p.tot} likely yea</small>` : `<small>${E(b.st === "committee" ? "in committee" : "in conference")}</small>`}</div>
-        <button type="button" class="lgx-btn secondary small" onclick="HM='b${b.id}';render()" aria-label="Color the seating plan by likely vote on ${E(b.t)}">Project vote</button>
+        <button type="button" class="lgx-btn secondary small" onclick="HM='b${b.id}';render()" aria-label="Color the seating plan by likely vote on ${E(b.t)}">Project vote</button>${typeof coSignBtn === "function" ? coSignBtn(b) : ""}
       </article>`;
     }).join("")}</div>`;
   }
