@@ -151,7 +151,7 @@ const sceneArt2b=sceneArt;sceneArt=function(kind,seed){return sceneArt3(kind,see
 // Missing or corrupt art falls back to a quiet CSS surface, never the rejected vector scenery.
 const OPTIONAL_SCENE_KEYS=["campaign-hq","legislative-chamber","judicial-chamber","news-room","archives","national-atlas","economic-office","power-grid","justice-institution","press-desk","drafting-room","law-library","people-hall","situation-room"];
 // Banner strips crop a 16:9 painting to a wide band: say which band shows the subject.
-const SCENE_FOCUS={"people-hall":"50% 34%","situation-room":"50% 52%","justice-institution":"50% 80%"};
+const SCENE_FOCUS={"people-hall":"50% 52%","situation-room":"50% 52%","justice-institution":"50% 80%"};
 const officeSceneKey=off=>off===2?"president-office":off===1?"governor-office":off<0?"citizen-office":off===4?"house-office":off===5?"senate-office":"legislative-office";
 function scenePaintH(key,cls="scene-paint"){
  const asset=typeof SCENE_PAINT!=="undefined"&&SCENE_PAINT[key];

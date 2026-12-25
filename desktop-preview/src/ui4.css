@@ -1004,3 +1004,7 @@ html body .mm[data-mood="office"] .mmc::after{content:"\2605";position:absolute;
 html body .mm[data-mood="lose"] .mmc{border-top:5px solid #8a7b84;box-shadow:0 0 0 1px #8a7b8466,0 24px 70px #000a}
 html body .mm[data-mood="lose"] .mmc h2{color:#e4dce0}
 html body .mm[data-mood="lose"] .mmc .kick{color:#bfb1b8}
+
+/* Executive: the governor's/president's hero below already carries the painting, so the title strip above it is a plain bar (no second picture). */
+html body .shell main.view[data-screen="Executive"]:has(.xg.cir-exec) > header.scene{background:linear-gradient(90deg,#101a24,#16222d)!important;min-height:0!important}
+html body .shell main.view[data-screen="Executive"]:has(.xg.cir-exec) > header.scene :is(.scene-paint,img,svg.scene-art){display:none!important}
