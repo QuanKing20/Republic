@@ -831,3 +831,4 @@ body .night{display:grid;place-items:center;align-content:center;background:line
 body .night>.nbox{margin:auto;max-height:calc(100vh - 40px);box-shadow:0 24px 80px #000c,0 0 0 1px #b89a6655}
 body .night.nv-a,body .night.nv-b{align-items:center}
 body .night.nv-a,body .night.nv-b{background:radial-gradient(ellipse at 50% 42%,#0b111980 0%,#05080cf0 85%),url(../assets/scenes/legislative-chamber.webp) center/cover no-repeat,#05080c!important}
+.gv-card .viz-chart,html body .shell .view .gv-card .viz-chart{background:transparent!important;border:0!important;padding:0!important;margin:0!important}
