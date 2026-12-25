@@ -38,8 +38,8 @@ test("the forecast equals what the purchase then does, fades by election day, an
 test("the ad and organizer buttons say what the money is expected to do", () => {
   const run = race();
   const h = run('campaignAdButton(G.camp,"rec",1,mainOpp(G.camp))') + run('fieldOfferButton(G.camp,cs(G.camp,G.me),1)');
-  assert.equal((h.match(/\$[0-9]+k(?: · \+[0-9.]+)? · \+[0-9.]+ → \+[0-9.]+ pts/g) || []).length, 2, "the short gain is on the button: " + h);
-  assert.equal((h.match(/Expected gain: \+[0-9.]+ pts now, \+[0-9.]+ by election day; each further buy adds less\./g) || []).length, 2, h);
+  assert.equal((h.match(/\$[0-9]+k(?: · [+−][0-9.]+)? · [+−][0-9.]+ → [+−][0-9.]+ points/g) || []).length, 2, "the short gain is on the button: " + h);
+  assert.equal((h.match(/Expected gain: [+−][0-9.]+ points now, [+−][0-9.]+ by election day; each further buy adds less\./g) || []).length, 2, h);
 });
 
 test("a race with no money still forecasts, and a forecast cannot be asked of a missing campaign", () => {
@@ -69,5 +69,5 @@ test("field buttons show the price and poll points, never the bare ground-game s
   run('G.cash=200;setRun("seat")');
   for (let q = 0; q < 6 && !run('G.camp&&G.camp.ph=="gen"'); q++) run("tick(1)");
   const b = JSON.parse(run('(()=>{const C=G.camp,s=cs(C,G.me),t=h=>h.replace(/<[^>]+>/g,"");return JSON.stringify([0,1,2].map(i=>t(fieldOfferButton(C,s,i))).concat([t(fieldOfferButton(C,s,0)).length]))})()'));
-  for (const x of b.slice(0, 3)) assert.match(x, /^\$\d+k · [+-][0-9.]+ → [+-][0-9.]+ pts$/, x);
+  for (const x of b.slice(0, 3)) assert.match(x, /^\$\d+k · [+−][0-9.]+ → [+−][0-9.]+ points$/, x);
 });

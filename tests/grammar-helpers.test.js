@@ -3,7 +3,7 @@ const test = require("node:test"), assert = require("node:assert/strict"), fs = 
 const src = fs.readFileSync(path.join(__dirname, "..", "desktop-preview/src/util.js"), "utf8");
 const grab = name => { const m = new RegExp("^(?:const " + name + "=.*|\\/\\*[^\\n]*\\*\\/\\nconst " + name + "=.*)$", "m").exec(src); assert.ok(m, name + " not found"); return m[0]; };
 const ctx = vm.createContext({});
-vm.runInContext([grab("nn"), grab("capFirst"), grab("aAn")].join("\n"), ctx);
+vm.runInContext([grab("nn"), grab("capFirst"), grab("aAn"), grab("msign"), grab("sg")].join("\n"), ctx);
 const run = c => vm.runInContext(c, ctx);
 test("nn agrees a noun with its number", () => {
   assert.equal(run('nn(1,"seat")'), "1 seat");
@@ -25,4 +25,14 @@ test("per-person budget amounts carry thousands separators", () => {
   const fs = require("fs"), path = require("path"), src = f => fs.readFileSync(path.join(__dirname, "..", "desktop-preview/src", f), "utf8");
   assert.doesNotMatch(src("economy.js") + src("econui.js"), /\$\$\{Math\.round\((rv|tot|h\.rv|h\.tot)\)\}/, "state budget money is formatted with pdl()");
   assert.match(src("economy.js"), /pdl=n=>Math\.round\(n\)\.toLocaleString\("en-US"\)/);
+});
+
+test("sg signs numbers with a true minus and never shows negative zero", () => {
+  assert.equal(run('sg(1.2)'), "+1.2");
+  assert.equal(run('sg(-0.4)'), "−0.4");
+  assert.equal(run('sg(0)'), "0.0");
+  assert.equal(run('sg(-0.04)'), "0.0");
+  assert.equal(run('sg(0.04)'), "0.0");
+  assert.equal(run('sg(1.2,0)'), "+1");
+  assert.equal(run('sg(-0.4,0)'), "0");
 });

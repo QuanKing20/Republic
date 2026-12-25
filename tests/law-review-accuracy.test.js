@@ -43,6 +43,6 @@ test("a measure smaller than half the normal swing between states is shown as wi
   const html = JSON.parse(g.run(`JSON.stringify((()=>{const mk=(du,dp)=>({id:9001,t:"Probe Act",q:G.n.q,scope:"S",state:G.home,lg:{2:{q:2,du,dp,dh:0.01,raw:{u:du,p:dp,h:0},bd:{u:.5,p:.5,h:.2},ev:{n:2,why:[]}}}});
     return policyOutcomeH(mk(.1,.9)).replace(/<[^>]+>/g," ")})())`));
   assert.match(html, /Unemployment\s+within normal swing/);
-  assert.match(html, /Poverty\s+\+?0\.9 pts|Poverty\s+\+0\.9/);
+  assert.match(html, /Poverty\s+\+?0\.9 points|Poverty\s+\+0\.9/);
   assert.match(html, /Housing cost \/ income\s+within normal swing/);
 });

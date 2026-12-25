@@ -148,7 +148,7 @@ function issueMoment(C){if(!C.msg||C.k=="pres"||C.ph!="gen"||!inRace(C)||(C.im||
  const ks=Object.keys(ISSN).filter(k=>k!=C.msg),k=ks[Math.floor(hn(C.hid.sd+G.n.q*7,C.id)*ks.length)],x=(C.iss||[]).find(y=>y.k==k);
  if(x)x.sal=Math.min(1.4,x.sal+.3);else C.iss.push({k,sal:.55});C.im=G.n.q;
  const o=msgOpts(C).find(y=>y.k==k),owner=o.own>.1?"your party's ground":o.own<-.1?"the other party's ground":"open ground",rec=o.n?`you can point to ${o.n} law${o.n>1?"s":""}`:o.e?"you have only effort to show":"you have nothing behind it";
- post("camp",{key:"iss"+C.id+":"+G.n.q,race:C.id,sub:"iss",k,t:`${ISSN[k].charAt(0).toUpperCase()+ISSN[k].slice(1)} becomes the story of the race`,body:`Events at home have put ${ISSN[k]} at the center of the race. It is ${owner}, and ${rec}. Your campaign is running on ${ISSN[C.msg]}. Switching now would cost some credibility (${o.gain>=0?"+":""}${f1(o.gain)} points net).`,why:"Voters weigh an issue by how much it matters in the race, who owns it and whose record backs it. A message you hold keeps its credibility; a pivot has to be worth the cost.",opts:[{id:"stay",l:"Stay on "+ISSN[C.msg]},{id:"pivot",l:"Pivot to "+ISSN[k]}],dl:1,pri:4})}
+ post("camp",{key:"iss"+C.id+":"+G.n.q,race:C.id,sub:"iss",k,t:`${ISSN[k].charAt(0).toUpperCase()+ISSN[k].slice(1)} becomes the story of the race`,body:`Events at home have put ${ISSN[k]} at the center of the race. It is ${owner}, and ${rec}. Your campaign is running on ${ISSN[C.msg]}. Switching now would cost some credibility (${sg(o.gain)} points net).`,why:"Voters weigh an issue by how much it matters in the race, who owns it and whose record backs it. A message you hold keeps its credibility; a pivot has to be worth the cost.",opts:[{id:"stay",l:"Stay on "+ISSN[C.msg]},{id:"pivot",l:"Pivot to "+ISSN[k]}],dl:1,pri:4})}
 function campEvents(C){const me=G.me;try{issueMoment(C)}catch(e){}if(!inRace(C)||rnd()>.38)return;const opp=mainOpp(C);if(!opp)return;
  if(C.atk&&C.abs>=2){C.atk=0;post("camp",{key:"atk"+C.id+":"+G.n.q,race:C.id,opp:opp.id,sub:"atk",t:"Attack ad: “Where is "+me.nm.split(" ")[0]+"?”",body:`${opp.nm}'s campaign is running an ad about your ${C.abs} days away from the ${CHN[pch()||"SH"]} to campaign. It is ${weak(C,me)[0]>.5?"landing":"getting some traction"}.`,why:"Campaigning costs schedule slots; opponents notice when you miss work.",opts:[{id:"ad",l:"Answer with an ad buy"},{id:"town",l:"Explain it at a town hall (1 slot)"},{id:"ign",l:"Ignore it"}],dl:1,pri:4})}
  else if(rnd()<.4&&C.ph=="gen"){const g=GROUPS.filter(g=>G.grp[g[0]].rel>=10&&!(C.eg||[]).includes(g[0]))[0];if(g)post("camp",{key:"eg"+C.id+":"+g[0],race:C.id,sub:"eg",g:g[0],t:`${g[1]} offers its endorsement`,body:`The ${g[1]} will back you publicly and turn out members, and will expect to be heard on its issues afterwards.`,why:"Endorsements help with their members and signal viability, but you become associated with their agenda.",opts:[{id:"yes",l:"Accept"},{id:"no",l:"Politely decline"}],dl:2})}
@@ -243,8 +243,8 @@ function campaignOutlook(C,buy){
 function adOutlook(C,kind,t,scope,target){const q=campaignAdQuote(C,kind,t,scope,target);if(q.reason&&!/fundraise first/i.test(q.reason))return null;
  return campaignOutlook(C,X=>adEffect(X,kind,q.cost,scope,target))}
 function fieldOutlook(C,t){const p=fieldOffer(C,cs(C,G.me),t);if(!(p.cost>0))return null;return campaignOutlook(C,X=>buyField(X,G.me,p.cost,HQ().fld?.4:0))}
-const outlookShort=o=>o?`${o.now>=0?"+":""}${f1(o.now)} → ${o.fin>=0?"+":""}${f1(o.fin)}`:"";
-const outlookTip=o=>o?` · Expected gain: ${o.now>=0?"+":""}${f1(o.now)} pts ${o.prim?"of the primary vote ":""}now, ${o.fin>=0?"+":""}${f1(o.fin)} by ${o.prim?"the primary":"election day"}; each further buy adds less.`:"";
+const outlookShort=o=>o?`${sg(o.now)} → ${sg(o.fin)}`:"";
+const outlookTip=o=>o?` · Expected gain: ${sg(o.now)} points ${o.prim?"of the primary vote ":""}now, ${sg(o.fin)} by ${o.prim?"the primary":"election day"}; each further buy adds less.`:"";
 // Read-only quote: marginal gain of buyField, including director and 100-point ceiling.
 function fieldOffer(C,s,t){
  if(!s||!Number.isInteger(t)||t<0||t>=TIERS.length)return {cost:0,gain:0,after:s?.gnd||0,reason:"Invalid field purchase."};
@@ -254,7 +254,7 @@ function fieldOffer(C,s,t){
  return {cost,gain,after,reason}
 }
 // The label gives the price and the forecast in poll points, the unit the player cares about; the ground-game score (out of 100) is in the tooltip.
-const fieldOfferLabel=(p,o)=>mny(p.cost)+(o&&!p.reason?" · "+outlookShort(o)+" pts":"");
+const fieldOfferLabel=(p,o)=>mny(p.cost)+(o&&!p.reason?" · "+outlookShort(o)+" points":"");
 function fieldOfferButton(C,s,t){const p=fieldOffer(C,s,t);return `<button type="button" class="s" onclick="fieldBuy(${t})" ${p.reason?"disabled":""} title="${esc((p.reason||"Organization score +"+f1(p.gain)+", to "+f1(p.after)+" / 100")+(p.reason?"":outlookTip(fieldOutlook(C,t))))}">${fieldOfferLabel(p,fieldOutlook(C,t))}</button>`}
 function fieldBuy(t){const C=inC();if(!C)return;const s=cs(C,G.me),p=fieldOffer(C,s,t);if(p.reason){msg=p.reason;return render()}G.cash-=p.cost;buyField(C,G.me,p.cost,HQ().fld?.4:0);msg=`Paid organizers (${mny(p.cost)}): +${f1(p.gain)} ground, now ${f1(s.gnd)} / 100. Organization decays each quarter.`;render()}
 // A field shift trades exposure for reliable organizing. No extra save fields.
