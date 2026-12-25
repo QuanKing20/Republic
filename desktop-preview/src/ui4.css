@@ -943,3 +943,32 @@ html body .shell .view[data-screen="Justice"] .economic-report>.c.just-draft .n>
 html body .shell .view .lgx-a-grid:has(.lgx-caucus){align-items:stretch}
 html body .shell .view .lgx-a-grid>.lgx-record-all{padding:14px 16px;background:#0f1a24;border:1px solid #223240;border-radius:8px;align-self:stretch}
 html body .shell .view .lgx-a-grid>.lgx-record-all>summary{font-size:15px;color:#f3ecd6;cursor:pointer}
+
+/* Election night: the call. The result panel takes the winner's party light, the player's own win or loss colours the
+   headline, and (only when motion is allowed) the panel rises, the bars grow and the FINAL stamp lands. */
+html body .night.nv-a .nva-result{position:relative;overflow:hidden;isolation:isolate}
+html body .night.nv-a .nva-result::before{content:"";position:absolute;inset:0 0 auto 0;height:210px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 100% at 18% 0%,var(--nva-wash,#d3b36c33),transparent 70%)}
+html body .night.nv-a .nva-w-d{--nva-wash:#4f86d63d}
+html body .night.nv-a .nva-w-r{--nva-wash:#d4605a38}
+html body .night.nv-a .nva-w-i{--nva-wash:#d3b36c38}
+html body .night.nv-a .nva-k-win{border-color:#d9b765;box-shadow:inset 0 2px 0 #d9b765,0 0 0 1px #d9b76555,0 18px 60px #d9b7651f}
+html body .night.nv-a .nva-k-win .nva-result-head h3{color:#ffe9b0;text-shadow:0 0 28px #d9b76566}
+html body .night.nv-a .nva-k-win .nva-personal{color:#f2dca0}
+html body .night.nv-a .nva-k-win .nva-final-stamp{background:#d9b76526;border-color:#d9b765;color:#ffe9b0}
+html body .night.nv-a .nva-k-loss .nva-personal{color:#e7b9b0}
+html body .night.nv-a .nva-k-loss .nva-result-head h3{color:#eadfca}
+html body .night.nv-a .nva-row.is-winner{background:linear-gradient(90deg,#d9b76526,transparent 70%)}
+html body .night.nv-a .nva-row-bar i{transform-origin:left center}
+@media (prefers-reduced-motion:no-preference){
+  html body .night.nv-a .nva-result{animation:nva-rise .55s cubic-bezier(.2,.8,.2,1) both}
+  html body .night.nv-a .nva-row-bar i{animation:nva-grow .9s cubic-bezier(.2,.8,.2,1) .25s both}
+  html body .night.nv-a .nva-row:nth-child(2) .nva-row-bar i{animation-delay:.4s}
+  html body .night.nv-a .nva-row:nth-child(3) .nva-row-bar i{animation-delay:.55s}
+  html body .night.nv-a .nva-final-stamp{animation:nva-stamp .42s cubic-bezier(.2,1.6,.4,1) .85s both}
+  html body .night.nv-a .nva-result-head h3{animation:nva-rise .6s ease .15s both}
+  html body .night.nv-a .nva-k-win .nva-result-head h3{animation:nva-rise .6s ease .15s both,nva-glow 2.4s ease-in-out 1s 2}
+  @keyframes nva-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes nva-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes nva-stamp{from{opacity:0;transform:scale(1.7) rotate(-5deg)}to{opacity:1;transform:none}}
+  @keyframes nva-glow{50%{text-shadow:0 0 44px #d9b765aa}}
+}
