@@ -338,12 +338,22 @@ function initOffice(){G.me=G.me||G.leg.find(m=>m.P)||G.leg[0];Object.assign(G,{p
 const OFFK=["ask","grp","obj","vote","hear","floor","fail","sto","carry","sign","chair","vetow"];
 function post(k,o){if(G.off<0&&OFFK.includes(k))return null;if(o.key&&G.inbox.some(i=>i.key==o.key&&i.st=="open"))return null;const it={id:G.iid++,k,q:G.n.q,due:G.n.q+(o.dl||2),st:"open",...o};if(k==="exec"&&it.l==null&&it.sub!=="cvote"&&it.sub!=="ctarg"&&typeof exLv==="function")it.l=exLv();if(!Array.isArray(it.opts)||!it.opts.length)it.opts=[{id:"ok",l:"Noted"}];if(it.why==null)it.why="";G.inbox.push(it);if(G.inbox.length>60)G.inbox=G.inbox.filter(i=>i.st=="open").concat(G.inbox.filter(i=>i.st!="open").slice(-20));return it}
 const visibleOpenItem=i=>i.st=="open"&&!(G.off<0&&OFFK.includes(i.k));
-const inboxOrder=(a,b)=>(b.pri||0)-(a.pri||0)||a.due-b.due;
-const officeInboxItem=i=>visibleOpenItem(i)&&i.k!="sx"&&!(i.k=="vote"&&!pch())&&!(i.ch&&i.ch!==pch()&&i.k!=="carry")&&!(i.k=="run"&&G.off>=0)&&!(i.off!=null&&i.off!==G.off);
+// What the player should see first: a decision that closes this quarter and costs something to miss (a signature, a vote, a Senate appointment) comes before a request, a story or a constituent letter.
+// Pure; no random numbers. The same ranks order the Office decision queue (deskview.js dkQueue).
+const DKRANK={exec:70,vote:65,floor:65,hear:55,obj:55,chair:50,camp:45,ask:40,run:40,sto:35,grp:30,ecn:30,carry:30,fail:25,con:10},
+ deskRank=it=>(it.sub=="senapp"?78:(DKRANK[it.k]??20))+5*(it.pri||0)+((it.due-G.n.q)<=1?25:0),
+ inboxOrder=(a,b)=>deskRank(b)-deskRank(a)||(b.fu||0)-(a.fu||0)||a.due-b.due;
+// A whip story about a bill nobody can vote on yet is noise: once the chair has declined a hearing, or the bill has left the floor stages, there is nothing left to whip.
+const whipDead=i=>{if(!(i.k=="sto"&&/^wh/.test(i.key||"")))return false;const b=G.bills.find(x=>x.id==i.bill);return!b||!["committee","calendar"].includes(b.st)||(b.st=="committee"&&!b.hn&&!!b.hs)};
+const officeInboxItem=i=>visibleOpenItem(i)&&i.k!="sx"&&!whipDead(i)&&!(i.k=="vote"&&!pch())&&!(i.ch&&i.ch!==pch()&&i.k!=="carry")&&!(i.k=="run"&&G.off>=0)&&!(i.off!=null&&i.off!==G.off);
 const openI=()=>G.inbox.filter(visibleOpenItem).sort(inboxOrder);
 function expiredInvitation(it,m){
  return it.k==="ask"&&["mentee","stump","endorse"].includes(it.sub)&&(!m||m.P||m.out?.how==="died");
 }
+// The price of a response in schedule slots, printed on the button. "Meet the chair" is free once the chair already trusts you (talk() charges below 30).
+function optL(it,o){const l=String(o.l);if(/slot\)/i.test(l))return l;
+ if(o.id==="talk"&&it.k!=="exec"&&it.mid&&it.bill){const m=who(it.mid);if(m&&!m.P&&m.rel<30&&(G.met||{})[m.id]!==G.n.q)return l+" (1 slot)"}
+ return l}
 function slotInvitation(it){
  return it.k==="ask"&&["mentee","stump","summit","deleg"].includes(it.sub);
 }
@@ -742,7 +752,7 @@ function npcLawReview(){
    why=dir?`the first sign is ${dir>0?"favorable":"unfavorable"}, but ${broad}`:kk=="mixed"?"the measures went in both directions":kk=="flat"?"no measure moved beyond the normal swing of the other states":broad;
    if(sp&&!sp.P)remember(sp,"note",0,`the record could not show what their ${r.t} did`,r.id||0);
    if(typeof alog=="function")alog("state",`${sn(G.home)}: six quarters on, the record cannot yet say what the ${r.t} did: ${why}. Its sponsor is ${nm}.`,{w:1,st:G.home,ids:sp&&!sp.P?[sp.id]:[]});
-   news(`${r.t} six quarters on`,kk=="flat"?`No measure moved beyond the normal swing of the other states. Its sponsor was ${nm}.`:`Conditions were measured against the other states: ${why}. Nothing here shows the law failed; it shows that the record cannot yet say. Its sponsor is ${nm}.`);
+   news(`${sn(G.home)}’s ${r.t} six quarters on: ${kk=="flat"?"no clear effect":dir?(dir>0?"early signs are good":"early signs are poor"):kk=="mixed"?"the record is mixed":"the record is too thin to judge"}`,kk=="flat"?`No measure moved beyond the normal swing of the other states. Its sponsor was ${nm}.`:`Conditions were measured against the other states: ${why}. Nothing here shows the law failed; it shows that the record cannot yet say. Its sponsor is ${nm}.`);
    digest(`The ${r.t}: six quarters on, ${why}. No verdict.`);continue}
   // a clear verdict, or one signal with nothing contradicting it: the second moves the sponsor at less than half
   // weight and is described as an early sign, never as a result
@@ -756,7 +766,7 @@ function npcLawReview(){
   if(my){const w=+(my*v*1.2*cf).toFixed(1);if(w){pub("review",w,`Voters weigh how you ${my>0?"voted for":"voted against"} the ${r.t}: it ${v>0?"worked":"backfired"}`);digest(`Your ${my>0?"Yea":"Nay"} on the ${r.t}: it ${v>0?"worked":"backfired"} six quarters later (${fig}).`)}if(my>0&&r.gs)grpJudge(r,{du:e.du,dp:e.dp,dh:e.dh})}
   // an issue a law visibly failed on stays on the public's mind
   if(clear&&v<0)for(const k of r.iss||[])if(CATS[k])G.sal[k]=cl((G.sal[k]||0)+.7,0,3);
-  news(`${r.t} six quarters on`,`Its sponsor was ${sp?sp.nm+" ("+sp.p+")":"a member who has since left"}. ${fig.charAt(0).toUpperCase()+fig.slice(1)}.`);
+  news(`${sn(G.home)}’s ${r.t} six quarters on: ${clear?(v>0?"it is working":"it is backfiring"):(v>0?"early signs are good":"early signs are poor")}`,`Its sponsor was ${sp?sp.nm+" ("+sp.p+")":"a member who has since left"}. ${fig.charAt(0).toUpperCase()+fig.slice(1)}.`);
  }}
 // Twelve quarters on, the same record is read again. Only an early result can be confirmed or fade, so a review that
 // ended without a verdict is not reopened. A result that holds moves the sponsor again at half weight; one that reverses
@@ -873,7 +883,7 @@ function vetoNote(b,ch){if(G.off<0||b.sp.id!=0||b.req)return null;const f=b.lvl=
  const P=b.ver[ch]||b.p,bb=bv(b,P);if(!vetoes(x,b,bb))return null;const gap=xgap(x,bb),ex=f?"President":"Governor";
  return post("vetow",{key:"vw"+b.id,bill:b.id,t:`${ex} ${x.nm} is likely to veto “${b.t}”`,
   body:`${x.nm} (${x.p}) would not sign “${b.t}” as it stands: it sits ${f2(gap)} ${bb.iz<0?"to the left":"to the right"} of where the ${ex.toLowerCase()} is willing to go. A veto can be overridden only by ${ovLab(chs(f)[0])} in each chamber. ${ovHint(b,b.org,ex)}`,
-  why:"A signature is paid for in policy before the final vote. Asking costs one schedule slot and names an amendment that would earn it, or says that none would.",dl:3,opts:[{id:"signask",l:"Ask what it would take"},{id:"ok",l:"Noted"}]})}
+  why:"A signature is paid for in policy before the final vote. Asking costs one schedule slot and names an amendment that would earn it, or says that none would.",dl:3,opts:[{id:"signask",l:"Ask what it would take (1 slot)"},{id:"ok",l:"Noted"}]})}
 function signAsk(bid){const b=myBill(bid);if(!b||b.req)return;
  const f=b.lvl=="F",x=f?G.prs:G.gov;if(!x){msg="There is no executive to ask.";return render()}
  if(G.off==(f?2:1)){msg="It is your own signature to give or refuse.";return render()}

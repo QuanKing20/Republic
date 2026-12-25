@@ -136,7 +136,7 @@
       ? d.decisions.map((it, i) => `<article class="xp-B-memo"><h4>Memorandum ${String(i + 1).padStart(2, "0")} — ${esc(it.t)}</h4>
           <p class="xp-B-due">Decision ${it.due - G.n.q <= 0 ? "due this quarter" : "due in " + (it.due - G.n.q) + " quarter" + (it.due - G.n.q === 1 ? "" : "s")}</p>
           <p>${esc(it.body)}</p>${it.why ? `<p class="xp-B-why">${esc(it.why)}</p>` : ""}
-          <div class="xp-B-actions">${it.opts.map((o, k) => `<button class="${k ? "s" : ""}" onclick="inboxAct(${it.id},'${o.id}')">${esc(o.l)}</button>`).join(" ")}</div></article>`).join("")
+          <div class="xp-B-actions">${it.opts.map((o, k) => `<button class="${k ? "s" : ""}" onclick="inboxAct(${it.id},'${o.id}')">${esc(optL(it,o))}</button>`).join(" ")}</div></article>`).join("")
       : `<p class="xp-empty">Nothing requires your decision. The departments are running.</p>`;
     const roster = d.A.map(a => {
       const r = agencyRow(a);
@@ -242,7 +242,7 @@
   const decisionList = (d, cls) => d.decisions.length
     ? d.decisions.map(it => `<article class="${cls}"><header><h4>${esc(it.t)}</h4><small>${it.due - G.n.q <= 0 ? "due this quarter" : "due in " + (it.due - G.n.q) + " quarter" + (it.due - G.n.q === 1 ? "" : "s")}</small></header>
         <p>${esc(it.body)}</p>${it.why ? `<p class="xq-why">${esc(it.why)}</p>` : ""}
-        <div class="xq-acts">${it.opts.map((o, k) => `<button class="${k ? "s" : ""}" onclick="inboxAct(${it.id},'${o.id}')">${esc(o.l)}</button>`).join(" ")}</div></article>`).join("")
+        <div class="xq-acts">${it.opts.map((o, k) => `<button class="${k ? "s" : ""}" onclick="inboxAct(${it.id},'${o.id}')">${esc(optL(it,o))}</button>`).join(" ")}</div></article>`).join("")
     : `<p class="xq-note">Nothing is waiting for a decision.</p>`;
 
   // =====================================================================================
@@ -256,7 +256,7 @@
       ? `<article class="xp-D-lead"><p class="xp-D-kicker">From the president’s desk</p><h3>${esc(lead.t)}</h3>
           <p class="xp-D-deck">${esc(lead.body)}</p>${lead.why ? `<p class="xp-D-why">${esc(lead.why)}</p>` : ""}
           <p class="xp-D-deadline">${lead.due - G.n.q <= 0 ? "The decision falls this quarter" : "The decision falls in " + (lead.due - G.n.q) + " quarter" + (lead.due - G.n.q === 1 ? "" : "s")}</p>
-          <div class="xp-D-choices">${lead.opts.map((o, k) => `<button class="${k ? "s" : ""}" onclick="inboxAct(${lead.id},'${o.id}')">${esc(o.l)}</button>`).join(" ")}</div></article>`
+          <div class="xp-D-choices">${lead.opts.map((o, k) => `<button class="${k ? "s" : ""}" onclick="inboxAct(${lead.id},'${o.id}')">${esc(optL(it,o))}</button>`).join(" ")}</div></article>`
       : `<article class="xp-D-lead"><p class="xp-D-kicker">From the president’s desk</p><h3>A quiet desk, a government still moving</h3>
           <p class="xp-D-deck">No department has brought the president a matter that needs a decision this quarter. What is in force below is doing the work.</p></article>`;
     const also = rest.length ? `<section class="xp-D-also"><h4>Also on the desk</h4>${rest.map(it => `<div><b>${esc(it.t)}</b><small>${it.due - G.n.q <= 0 ? "due now" : "due in " + (it.due - G.n.q) + "q"}</small></div>`).join("")}</section>` : "";
@@ -491,7 +491,7 @@
       <div class="xp-J-memo-body"><h4>${esc(it.t)}</h4>
         <p class="xp-J-due">${it.due - G.n.q <= 0 ? "Decision due this quarter" : "Decision due in " + (it.due - G.n.q) + " quarter" + (it.due - G.n.q === 1 ? "" : "s")}</p>
         <p class="xp-J-copy">${esc(String(it.body || "").slice(0, 180))}${String(it.body || "").length > 180 ? "…" : ""}</p>
-        <div class="xp-J-act">${it.opts.map((o, k) => `<button class="${k ? "s" : ""}" onclick="inboxAct(${it.id},'${o.id}')">${esc(o.l)}</button>`).join("")}</div>
+        <div class="xp-J-act">${it.opts.map((o, k) => `<button class="${k ? "s" : ""}" onclick="inboxAct(${it.id},'${o.id}')">${esc(optL(it, o))}</button>`).join("")}</div>
       </div></article>`).join("");
     // The third matter is one line, not another full memo: the brief stays within one screen, and the queue beyond is
     // named rather than hidden. Its first choice is still the real handler.
@@ -562,7 +562,7 @@
       <p class="xp-K-copy">${esc(it.body)}</p>
       ${it.why ? `<p class="xp-K-why"><span>Why it matters</span>${esc(it.why)}</p>` : ""}
       <div class="xp-K-choice" role="group" aria-label="Decision: ${esc(it.t)}">
-        ${it.opts.map(o => `<button type="button" class="xp-K-opt" onclick="inboxAct(${it.id},'${o.id}')">${esc(o.l)}</button>`).join("")}
+        ${it.opts.map(o => `<button type="button" class="xp-K-opt" onclick="inboxAct(${it.id},'${o.id}')">${esc(optL(it, o))}</button>`).join("")}
       </div></article>`;
     const matters = d.decisions.length
       ? d.decisions.map(matter).join("")
@@ -672,7 +672,7 @@
         <div class="xp-L-doc${it.why ? "" : " solo"}">
           <div class="xp-L-briefcol"><p class="xp-L-copy">${esc(it.body)}</p>
             <div class="xp-L-choice" role="group" aria-label="Decision: ${esc(it.t)}">
-              ${it.opts.map(o => `<button type="button" class="xp-L-opt" onclick="inboxAct(${it.id},'${o.id}')">${esc(o.l)}</button>`).join("")}
+              ${it.opts.map(o => `<button type="button" class="xp-L-opt" onclick="inboxAct(${it.id},'${o.id}')">${esc(optL(it, o))}</button>`).join("")}
             </div></div>
           ${it.why ? `<aside class="xp-L-why"><span>Why it matters</span>${esc(it.why)}</aside>` : ""}
         </div></article>`;
@@ -801,7 +801,7 @@
         <div class="xp-L2-doc${it.why ? "" : " solo"}">
           <div class="xp-L2-briefcol"><p class="xp-L2-copy">${esc(it.body)}</p>
             <div class="xp-L2-choice" role="group" aria-label="Decision: ${esc(it.t)}">
-              ${it.opts.map(o => `<button type="button" class="xp-L2-opt" onclick="inboxAct(${it.id},'${o.id}')">${esc(o.l)}</button>`).join("")}
+              ${it.opts.map(o => `<button type="button" class="xp-L2-opt" onclick="inboxAct(${it.id},'${o.id}')">${esc(optL(it, o))}</button>`).join("")}
             </div></div>
           ${it.why ? `<aside class="xp-L2-why"><span>Why it matters</span>${esc(it.why)}</aside>` : ""}
         </div></article>`;

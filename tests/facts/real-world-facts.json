@@ -10140,6 +10140,36 @@
    "source": "https://en.wikipedia.org/wiki/2024_United_States_presidential_election_in_Nebraska",
    "asOf": "2024-11-05",
    "reviewBy": "2028-06-01"
+  },
+  {
+   "id": "primary.NE.legislature",
+   "what": "Nebraska Legislature uses one nonpartisan primary, top two advance",
+   "check": "psys({st:\"NE\",k:\"seat\",ch:\"SH\"})==\"t2\"?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://ballotpedia.org/Primary_elections_in_Nebraska",
+   "asOf": "2026-12-25",
+   "reviewBy": "2028-01-01"
+  },
+  {
+   "id": "primary.LA.congress-UNCONFIRMED",
+   "what": "Louisiana U.S. Congress primaries are modelled as ordinary party primaries (closed for U.S. Senate under Act 1 of 2024). Act 7 of 2026 (HB 842, signed 14 May 2026, reported by Louisiana TV news and a federal court filing) cancelled the 2026 U.S. House party primaries for an open primary on 3 Nov and runoff on 12 Dec 2026 after Louisiana v. Callais; whether this lasts beyond 2026 was not shown and the act text was not read",
+   "check": "psys({st:\"LA\",k:\"ush\",ch:\"USH\"})?1:0",
+   "value": 0,
+   "tol": 0,
+   "source": "https://www.fox8live.com/2026/05/14/date-set-louisianas-2026-us-house-races/",
+   "asOf": "2026-05-14",
+   "reviewBy": "2027-02-01"
+  },
+  {
+   "id": "primary.AK.rcv-UNCONFIRMED",
+   "what": "Alaska keeps top-four primaries and ranked-choice November counting after the 2026 repeal vote (election night: failing at 51-52% No); certified result not read",
+   "check": "rcvOn({st:\"AK\",k:\"gov\"},\"AK\")?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://alaskapublic.org/news/politics/elections/2026-11-03/early-results-show-alaskans-rejecting-ranked-choice-voting-repeal",
+   "asOf": "2026-11-03",
+   "reviewBy": "2027-02-01"
   }
  ],
  "simplifications": [

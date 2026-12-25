@@ -128,8 +128,11 @@ function indT(C,x,D,R,st=C.st){const I=C.ind,i=cs(C,I),sa=C.k==="pres"?(C.sa?.[s
 const CORE=.4;
 function indV(a,z){const wD=z.wD,wa=wD*a,wr=(1-wD)*(1-a),sD=wa/Math.max(1e-9,wa+wr);let lD=Math.min(z.t*sD,a*(1-CORE)),lR=Math.min(z.t*(1-sD),(1-a)*(1-CORE));return{D:a-lD,R:1-a-lR,I:lD+lR}}
 function shareOf(C,o={}){const T=termsOf(C,o),d=cl(T.x.sh,.5,99.5),P=T.x.P.filter(p=>p[0]!="Campaign money"&&Math.abs(p[1])>.001);let V={D:d/100,R:1-d/100,I:0};
- if(C.ind){const z=indT(C,T.x,T.D,T.R,o.st),a=cl(d/100,.005,.995),V0=indV(a,z);V=V0}return{sh:d,P,V,D:T.D,R:T.R}}
-const winP=V=>V.I>V.D&&V.I>V.R?"I":V.D>V.R?"D":"R";
+ if(C.ind){const z=indT(C,T.x,T.D,T.R,o.st),a=cl(d/100,.005,.995),V0=indV(a,z);V=V0;if(V.I>0&&rcvOn(C,o.st||C.st)&&C.nom.D&&C.nom.R&&C.ind)V.w=rcvWin(V,z,C)}return{sh:d,P,V,D:T.D,R:T.R}}
+const winP=V=>V.w?V.w:V.I>V.D&&V.I>V.R?"I":V.D>V.R?"D":"R";
+// An exact tie for first place is settled by a fair draw, as the law of most states provides (NCSL, "Resolving Tied Elections for Legislative Offices": drawing lots or a coin toss in many states, a recount first in some).
+// The draw is a fixed hash of the race, so it never consumes the random stream and a reloaded game draws the same name.
+function tieDraw(C,V){if(!V||V.w)return null;const e=["D","R","I"].filter(p=>V[p]>0).sort((a,b)=>V[b]-V[a]);if(e.length<2||V[e[0]]-V[e[1]]>1e-9)return null;const t=e.filter(p=>V[e[0]]-V[p]<=1e-9);return t[Math.floor(hn(C.id||1,(C.yr||0)*31+7)*t.length)]}
 function pollOf(C,o={}){const x=shareOf(C,{...o,poll:1}),moe=cl(6-(G.hq&&G.hq.pol?2.2:0)-Math.min(2,C.rev)*.5,2.2,7),sd=o.st?o.st.charCodeAt(0)+o.st.charCodeAt(1):0,noise=(hn(C.hid.sd*3+sd,G.n.q)-.5)*2*moe*.5;return{...x,sh:x.sh+noise,moe}}
 // ---- primaries and nominations
 // What holding the seat is worth inside the party: a clean freshman is a wall; a scandal-hit, long-serving member in a
@@ -141,11 +144,11 @@ function incHold(c){const v=cl(typeof mdVuln=="function"?mdVuln(c):0,-1,1);retur
 const STDK={gov:2.5,uss:5,pres:5};
 function stdTerm(C){const k=C&&contestOffice(C),w=STDK[k];if(!w||typeof ready!="function"||typeof viab!="function"||!G||!G.me)return 0;
  let v=0;try{v=cl((viab(k).s-.85)*w,-4,1);if((G.me.hi||0)>=2)v=Math.max(v,0)/* a governor, senator or president who has held office is already a recognised figure in the party */}catch(e){v=0}return v}
-function pScore(C,c,p){const s=cs(C,c);return primScore(c,p)*.8+s.nid/100*1.4+s.fav/50+Math.log10(1+s.ad)*1.2+s.gnd/100*1.3+s.end*.5+(C.seat===c?incHold(c):0)+(c.P?(appr()-50)/40+(G.me.acc||[]).length*.15+stdTerm(C):0)+(c.mo||0)-ageDoubt(c)*.4}
+function pScore(C,c,p){const s=cs(C,c);return primScore(c,p)*.8+s.nid/100*1.4+s.fav/50+Math.log10(1+s.ad)*1.2+s.gnd/100*1.3+s.end*.5+(C.seat===c?incHold(c):0)+(c.P?(appr()-50)/40+(G.me.acc||[]).length*.15+stdTerm(C):0)+(c.mo||0)-ageDoubt(c)*.4-(psys(C)?1.2*Math.abs(c.ideo+C.dl/40*.6):0)}
 // The primary, explained: the same factors pScore weighs, without the quarterly noise, so a player can see what to change.
 // A row's `gain` is a counterfactual on the real model: the player's share if they were level with the leader on that measure today.
-const PTERM={nid:["Name recognition","Town halls and appearances put your name in front of voters."],fav:["Favorability","Voters who like you turn out for you."],ad:["Advertising","Ads buy exposure, and it fades each quarter."],gnd:["Organization","Field work and volunteer leaders build a ground game."],end:["Endorsements","Officials and groups who back you lend their people."],party:["Party standing","Your votes and your platform decide how the party sees you."],inc:["Holding the seat","An incumbent starts with the party's advantage."],rec:["Record in office","Your approval and enacted laws are your record."],age:["Age","Past 72, party leaders doubt a nominee's stamina; the doubt grows each year."],std:["Qualifications","Party leaders weigh the offices you have held, your laws, your allies, your standing with leaders and your national profile: the checklist on the candidacy screen."],mo:["Momentum","A won round or a good headline carries into the next."]};
-function pTerms(C,c,p){const s=cs(C,c);return{nid:s.nid/100*1.4,fav:s.fav/50,ad:Math.log10(1+s.ad)*1.2,gnd:s.gnd/100*1.3,end:s.end*.5,party:(primScore(c,p)-hn(c.id,G.n.q)*.7)*.8,inc:C.seat===c?incHold(c):0,rec:c.P?(appr()-50)/40+(G.me.acc||[]).length*.15:0,std:c.P?stdTerm(C):0,age:-ageDoubt(c)*.4,mo:c.mo||0}}
+const PTERM={fit:["Fit with the whole electorate","In a top-two or top-four primary every voter chooses, so a candidate close to the district's center does better than the party's base favorite."],nid:["Name recognition","Town halls and appearances put your name in front of voters."],fav:["Favorability","Voters who like you turn out for you."],ad:["Advertising","Ads buy exposure, and it fades each quarter."],gnd:["Organization","Field work and volunteer leaders build a ground game."],end:["Endorsements","Officials and groups who back you lend their people."],party:["Party standing","Your votes and your platform decide how the party sees you."],inc:["Holding the seat","An incumbent starts with the party's advantage."],rec:["Record in office","Your approval and enacted laws are your record."],age:["Age","Past 72, party leaders doubt a nominee's stamina; the doubt grows each year."],std:["Qualifications","Party leaders weigh the offices you have held, your laws, your allies, your standing with leaders and your national profile: the checklist on the candidacy screen."],mo:["Momentum","A won round or a good headline carries into the next."]};
+function pTerms(C,c,p){const s=cs(C,c);return{nid:s.nid/100*1.4,fav:s.fav/50,ad:Math.log10(1+s.ad)*1.2,gnd:s.gnd/100*1.3,end:s.end*.5,party:(primScore(c,p)-hn(c.id,G.n.q)*.7)*.8,inc:C.seat===c?incHold(c):0,rec:c.P?(appr()-50)/40+(G.me.acc||[]).length*.15:0,std:c.P?stdTerm(C):0,age:-ageDoubt(c)*.4,fit:-(psys(C)?1.2*Math.abs(c.ideo+C.dl/40*.6):0),mo:c.mo||0}}
 function primShares(C,L,p){const sc=L.map(c=>[c,pScore(C,c,p)]),T=sc.reduce((a,x)=>a+Math.exp(x[1]/1.5),0);return Object.fromEntries(sc.map(x=>[x[0].id,100*Math.exp(x[1]/1.5)/T]))}
 function whyPrimary(C,p){const me=G.me,L=(C.hop[p]||[]).filter(x=>x!==me);if(!L.length)return null;
  const lead=L.slice().sort((a,b)=>pScore(C,b,p)-pScore(C,a,p))[0],base=primShares(C,C.hop[p],p)[me.id]||0,mine=pTerms(C,me,p),theirs=pTerms(C,lead,p),rows=[];
@@ -158,11 +161,22 @@ function primLoss(C,p,w){const me=G.me;if(!w||w===me)return"";let a,b;try{a=pTer
  const rows=Object.keys(a).filter(k=>k!=="mo"&&PTERM[k]&&b[k]-a[k]>.15).sort((x,y)=>(b[y]-a[y])-(b[x]-a[x])).slice(0,2).map(k=>PTERM[k][0].toLowerCase());
  return rows.length?` The measures that separated you were ${rows.join(" and ")}; part of any primary result cannot be measured in advance.`:` No measured advantage separated you from ${w.nm}; the margin came from what cannot be measured in advance.`}
 // Share of the vote a primary winner needs to avoid a runoff, by state (Alabama, Arkansas, Georgia, Mississippi, Oklahoma, South Carolina and Texas: a majority; North Carolina 30%; South Dakota 35% for its federal and governor primaries). Source: The Downballot's 2026 election calendar; docs/research/primary-rules.md
+// Primary and general-election systems (docs/research/primary-rules.md). In a top-two or top-four primary every voter chooses from one ballot of all candidates, so a candidate close to the whole
+// electorate does better than the party's pure base choice; the game still ends with one nominee per party (the real November pair can be two of one party, a documented simplification).
+// Alaska counts ranked choices in November, and Maine in November federal races. Louisiana's governor and legislature are marked "to verify" in the research note.
+const PSYS={CA:{k:"t2",no:["pres"]},WA:{k:"t2",no:["pres"]},AK:{k:"t4",no:["pres"]},LA:{k:"t2",only:["gov","seat","ss"]},NE:{k:"t2",only:["seat","ss"]}};
+const RCVG={AK:["seat","ss","ush","uss","gov","pres"],ME:["ush","uss","pres"]};
+function psys(C){const e=PSYS[C&&C.st];if(!e||!C)return null;const k=contestOffice(C);if(e.no&&e.no.includes(k))return null;if(e.only&&!e.only.includes(k))return null;return e.k}
+function rcvOn(C,st){const l=RCVG[st||C.st];return !!l&&l.includes(contestOffice(C))}
+// Instant runoff among three candidates: with no majority the weakest is eliminated and its voters go to the other two in proportion to how close each stands to them (ideology; the independent's own pull on both parties is z.wD).
+function rcvWin(V,z,C){const m=["R","D","I"].sort((a,b)=>V[b]-V[a]);/* an exact tie after the transfers is drawn by lot (tieDraw) */if(V[m[0]]>.5)return m[0];const lo=m[2],a=m[0],b=m[1],id=x=>x=="I"?C.ind.ideo:C.nom[x].ideo;
+ let w;if(lo=="I"){w=a=="D"?z.wD:1-z.wD}else{const pa=1/(.2+Math.abs(id(lo)-id(a))),pb=1/(.2+Math.abs(id(lo)-id(b)));w=pa/(pa+pb)}
+ const x=V[a]+V[lo]*w,y=V[b]+V[lo]*(1-w);return Math.abs(x-y)<1e-9?tieDraw(C,{[a]:1,[b]:1}):x>y?a:b}
 const RUNOFF={AL:50,AR:50,GA:50,MS:50,NC:30,OK:50,SC:50,SD:35,TX:50};
 function primStage(C){C.prim={};for(const p of["D","R"]){const L=C.hop[p];if(!L.length)continue;if(L.length==1){C.nom[p]=L[0];continue}
   let alive=L.slice();const rounds=[],nR=C.k=="pres"?3:1;
   for(let r=0;r<nR;r++){const sc=alive.map(c=>[c,pScore(C,c,p)+(hn(c.id,C.hid.sd+r*7)-.5)*2.2]),T=sc.reduce((a,x)=>a+Math.exp(x[1]/1.5),0),res=sc.map(x=>({id:x[0].id,sh:100*Math.exp(x[1]/1.5)/T})).sort((a,b)=>b.sh-a.sh);
-   rounds.push({n:nR>1?["Early states","Super Tuesday","Convention"][r]:"Primary",res});const w=alive.find(c=>c.id==res[0].id);w.mo=(w.mo||0)+.7;cs(C,w).nid=cl(cs(C,w).nid+6,0,100);
+   rounds.push({n:nR>1?["Early states","Super Tuesday","Convention"][r]:psys(C)=="t2"?"Top-two primary":psys(C)=="t4"?"Top-four primary":"Primary",res});const w=alive.find(c=>c.id==res[0].id);w.mo=(w.mo||0)+.7;cs(C,w).nid=cl(cs(C,w).nid+6,0,100);
    if(r<nR-1&&alive.length>2){const drop=alive.filter(c=>c.id==res[res.length-1].id)[0];alive=alive.filter(c=>c!==drop);rounds[r].drop=[drop.id]}}
   // Runoff states: without a majority (or the state's lower threshold) on the first ballot the top two meet again. docs/research/primary-rules.md
   if(nR==1&&alive.length>2&&C.k!="pres"){const th=RUNOFF[C.st],r0=rounds[0].res;if(th&&r0[0].sh<th){const two=r0.slice(0,2).map(x=>alive.find(c=>c.id==x.id)),sc2=two.map(c=>[c,pScore(C,c,p)+(hn(c.id,C.hid.sd+31)-.5)*2.2]),T2=sc2.reduce((a,x)=>a+Math.exp(x[1]/1.5),0),res2=sc2.map(x=>({id:x[0].id,sh:100*Math.exp(x[1]/1.5)/T2})).sort((a,b)=>b.sh-a.sh);
@@ -228,7 +242,7 @@ function resolve(C){const res={k:contestOffice(C),yr:C.yr,D:C.nom.D,R:C.nom.R,I:
  if(C.k=="pres"){const ev={D:0,R:0,I:0},ids=Object.keys(G.S);for(const id of ids){const r=stRes(C,id,G.S[id].lean);res.st[id]={V:r.V,sh:r.sh,w:r.w};if(EVSPLIT[id]){res.st[id].ev=stEV(id,G.S[id].lean,r.w,dl=>stRes(C,id,dl).w)}evAdd(ev,res.st[id],id);if(id==G.home)res.P=r.P}
   const r=stRes(C,"DC",78);ev[r.w]+=3;res.st.DC={V:r.V,sh:r.sh,w:r.w};res.ev=ev;const tot=ev.D+ev.R+ev.I,maj=ecMaj(tot),lead=ecWin(ev,maj);res.maj=maj;
   if(lead)res.w=lead;else{const ct=contingent(C,ev,res.st);res.cont=ct;res.w=ct.w}res.close=Object.entries(res.st).sort((a,b)=>Math.abs(a[1].sh-50)-Math.abs(b[1].sh-50)).slice(0,3).map(x=>x[0]+" "+f1(x[1].sh))}
- else{const r=shareOf(C,{});res.V=r.V;res.sh=r.sh;res.P=r.P;res.w=winP(r.V);res.bl=blocRes(C,r)}
+ else{const r=shareOf(C,{});res.V=r.V;res.sh=r.sh;res.P=r.P;const td=tieDraw(C,r.V);res.w=td||winP(r.V);if(td)res.tie=1;res.bl=blocRes(C,r)}
  res.winner=res.w=="I"?C.ind:C.nom[res.w];C.res=res;return res}
 // Electoral College: a majority of ALL electors is required; otherwise the House chooses among the top three, one vote per state delegation.
 const ecMaj=tot=>Math.floor(tot/2)+1,ecWin=(ev,maj)=>["D","R","I"].find(p=>ev[p]>=maj)||null;

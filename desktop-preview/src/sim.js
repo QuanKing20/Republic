@@ -3,7 +3,7 @@ function tick(sim){const n=G.n,S=G.S,h=S[G.home];
  n.q++;if(G.off>=0){G.yrs+=.25;const hy=G.me.hy||(G.me.hy={});hy[G.off]=(hy[G.off]||0)+.25}distSync();svTick();wrTick();
  natStep(n);
  for(const id in S){const s=S[id];
-  if(rnd()<rPower(s.risk,3)*.02){const da=2+2*rnd(),dk=pick(["Hurricane","Wildfire","Flood","Tornado outbreak"]);s.sh+=da;if(G.ex)exDisaster(id,dk,da);news(`${dk} hits ${sn(id)}`,`Business closures lift joblessness about ${f1(s.sh)} points until rebuilding catches up; repair costs strain the state budget.`)}
+  if(rnd()<rPower(s.risk,3)*.02){const da=2+2*rnd(),dk=pick(typeof hazOf=="function"?hazOf(id):["Hurricane","Wildfire","Flood","Tornado outbreak"]);s.sh+=da;if(G.ex)exDisaster(id,dk,da);news(`${dk} hits ${sn(id)}`,`Business closures lift joblessness about ${f1(s.sh)} points until rebuilding catches up; repair costs strain the state budget.`)}
   s.pend=s.pend.filter(x=>x.due>n.q||(ap(s,x.p),false));if(s.laws)sched(s,n.q);stepS(s,n);s.hist.push([s.u,s.w,s.pop,s.pov,s.h,s.res,s.rv,s.tot]);if(s.hist.length>60)s.hist.shift()}
  agg();fedPolitics();fedStep();natAgg();procTick();officeTick();econEvents();worldTick();exTick();ctTick();sxTick();
  if(h.cutq>.01){h.cutn=(h.cutn||0)+1;const k=h.cutn,pc=f1(h.cutq*100);
@@ -222,7 +222,7 @@ function swp(){const me=G.me;me.p=me.p=="D"?"R":"D";CHALL.flatMap(members).forEa
 function res(){if(G.off==1)gzMark(G.me);G.off=-1;G.bud=0;G.stf=0;syncSeat();news(G.me.nm+" resigns","You leave office. You can run for a seat again at the next election.");render()}
 function an(){const h=G.S[G.home],ch=draftCh(),fed=FEDQ(ch),txt=curDraft(),r=parse(txt,h,fed);
  if(!fed){const FO=["tariff","immig","defense"],t=r.P.filter(p=>FO.includes(p.t));if(t.length){r.P=r.P.filter(p=>!FO.includes(p.t));for(const p of t)r.bad.push({c:D(p,h),why:p.t=="immig"?"only Congress can set immigration levels; a state legislature cannot":p.t=="defense"?"only Congress and the President set defense spending; a state legislature cannot":"only Congress and the President can set tariffs; a state legislature cannot"})}}
- const{A,B}=proj(h,r.P,r.dl,r.title,fed);let rng=null;if(r.P.length){try{rng={lo:proj(h,r.P,r.dl,r.title,fed,.6).B,hi:proj(h,r.P,r.dl,r.title,fed,1.5).B}}catch(e){}}const lines=r.P.map(p=>D(p,h,fed)),net=provFin(r.P,h,fed).reduce((a,x)=>a+x.v,0),prev=DR&&DR.lines?{lines:DR.lines,net:DR.net,title:DR.title}:null;DR={...r,A,B,fed,rng,bid:G.bid,ch,sig:draftSig(),ctx:dfCtx(),txt,lines,net,prev};DRC=0;render()}
+ const{A,B}=proj(h,r.P,r.dl,r.title,fed);let rng=null;if(r.P.length){try{rng={lo:proj(h,r.P,r.dl,r.title,fed,.6).B,hi:proj(h,r.P,r.dl,r.title,fed,1.5).B}}catch(e){}}const lines=r.P.map(p=>D(p,h,fed)),net=provFin(r.P,h,fed).reduce((a,x)=>a+x.v,0),prev=DR&&DR.lines?{lines:DR.lines,net:DR.net,title:DR.title}:null;DR={...r,A,B,fed,rng,bid:G.bid,ch,sig:draftSig(),ctx:dfCtx(),txt,lines,net,prev};DRC=0;render();if(typeof document!=="undefined")setTimeout(()=>{const e=document.querySelector(".cp-draft");if(e&&e.scrollIntoView)e.scrollIntoView({block:"start"})},30)}
 // A bill's complete normalized provisions (every field that changes what the law does: amounts, levels, groups, start delay, duration), order-independent.
 // Two drafts are duplicates only when this is identical; runtime flags are ignored.
 const PROVSKIP={o:1,sup:1,st:1,at:1,ver:1,note:1},provSig=P=>P.map(p=>JSON.stringify(Object.keys(p).filter(k=>!PROVSKIP[k]).sort().map(k=>[k,typeof p[k]=="number"?+p[k].toFixed(4):p[k]]))).sort().join("|");

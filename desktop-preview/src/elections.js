@@ -388,19 +388,19 @@ function cpRoadH() {
     let o, lg, ups;
     try { o = officeFor(k); lg = legal(k); ups = ys.map(y => calNext(k, null, y) === y); } catch (e) { continue; }
     if (!o || !ups.some(Boolean)) continue;
-    const st = k === held ? "held" : lg.ok ? "open" : lg.perm ? "barred" : "wait";
+    const fixable = !lg.ok && !lg.perm && /^you need /.test(lg.bar || ""), st = k === held ? "held" : lg.ok ? "open" : lg.perm ? "barred" : fixable ? "fix" : "wait";
     const own = k == "seat" && G.off == 0 && pch() == "SH" ? "SH" : k == "ss" && G.off == 3 ? "SS" : "", tl = st == "held" && own ? tlimOf(G.home, own) : 0;
     // years in office at each election (the same rule eligP uses): past the limit, the seat can no longer be run for
     const capped = ys.map(y => !!tl && (((G.me.hy || {})[G.off] || 0) + Math.max(0, y + .85 - yNow())) >= tl - .01);
     const lim = st == "held" && (lg.perm || capped[0]);
-    rows.push({ k, t: o.t, ups, st, lim, capped, tl, why: st == "held" ? (lim ? "You hold this office; the law bars another term" : tl && capped.some(Boolean) ? `You hold this office; ${sn(G.home)} limits members to ${nn(tl,"year")}` : "You hold this office") : st == "open" ? "Open to you" : st == "barred" ? "Barred by law" : "Cannot run yet" });
+    rows.push({ k, t: o.t, ups, st, lim, capped, tl, why: st == "held" ? (lim ? "You hold this office; the law bars another term" : tl && capped.some(Boolean) ? `You hold this office; ${sn(G.home)} limits members to ${nn(tl,"year")}` : "You hold this office") : st == "open" ? "Open to you" : st == "barred" ? "Barred by law" : st == "fix" ? esc("Open once you have it: " + lg.bar.split(" (")[0]) : lg.bar ? esc("Cannot run yet: " + lg.bar.split(" (")[0]) : "Cannot run yet", full: lg.bar ? esc((st == "fix" ? "Open once you have it: " : "Cannot run yet: ") + lg.bar) : "" });
   }
   if (!rows.length) return "";
-  const first = rows.filter(r => r.st == "open" || (r.st == "held" && !r.lim)).map(r => ({ r, y: ys[r.ups.findIndex((u, i) => u && !(r.capped && r.capped[i]))] })).filter(x => x.y).sort((a, b) => a.y - b.y)[0];
+  const first = rows.filter(r => r.st == "open" || r.st == "fix" || (r.st == "held" && !r.lim)).map(r => ({ r, y: ys[r.ups.findIndex((u, i) => u && !(r.capped && r.capped[i]))] })).filter(x => x.y).sort((a, b) => a.y - b.y || ({ held: 0, open: 1, fix: 2 }[a.r.st] - { held: 0, open: 1, fix: 2 }[b.r.st]))[0];
   const head = first ? `Your next chance: ${first.r.t}, ${first.y}` : "No race is open to you in the next ten years";
   const th = ys.map((y, i) => `<th scope="col" class="${i == 0 ? "now" : ""}">${y}</th>`).join("");
-  const body = rows.map(r => `<tr class="cpr-${r.st}"><th scope="row">${esc(r.t)}<small>${r.why}</small></th>${r.ups.map((u, i) => `<td class="${i == 0 ? "now" : ""}">${u ? `<i class="cp-dot cp-${r.capped && r.capped[i] ? "barred" : r.st}" title="${esc(r.t)}, ${ys[i]}: ${r.capped && r.capped[i] ? "term limit reached" : r.why}"></i><span class="cp-sr">${r.why}</span>` : ""}</td>`).join("")}</tr>`).join("");
-  return `<section class="cp cp-road" aria-labelledby="cp-road-t"><header><span class="cp-kick">The road ahead</span><h2 id="cp-road-t">${esc(head)}</h2></header><div class="cp-scroll"><table><caption class="cp-sr">Election years for each office over the next ten years. A dot is a general election.</caption><thead><tr><td></td>${th}</tr></thead><tbody>${body}</tbody></table></div><footer class="cp-leg"><span><i class="cp-dot cp-held"></i>You hold it</span><span><i class="cp-dot cp-open"></i>Open to you</span><span><i class="cp-dot cp-wait"></i>Cannot run yet</span><span><i class="cp-dot cp-barred"></i>Barred by law</span><small>Eligibility is shown as of today.</small></footer></section>`;
+  const body = rows.map(r => `<tr class="cpr-${r.st}"><th scope="row">${esc(r.t)}<small>${r.why}</small></th>${r.ups.map((u, i) => `<td class="${i == 0 ? "now" : ""}">${u ? `<i class="cp-dot cp-${r.capped && r.capped[i] ? "barred" : r.st}" title="${esc(r.t)}, ${ys[i]}: ${r.capped && r.capped[i] ? "term limit reached" : r.full || r.why}"></i><span class="cp-sr">${r.why}</span>` : ""}</td>`).join("")}</tr>`).join("");
+  return `<section class="cp cp-road" aria-labelledby="cp-road-t"><header><span class="cp-kick">The road ahead</span><h2 id="cp-road-t">${esc(head)}</h2></header><div class="cp-scroll"><table><caption class="cp-sr">Election years for each office over the next ten years. A dot is a general election.</caption><thead><tr><td></td>${th}</tr></thead><tbody>${body}</tbody></table></div><footer class="cp-leg"><span><i class="cp-dot cp-held"></i>You hold it</span><span><i class="cp-dot cp-open"></i>Open to you</span><span><i class="cp-dot cp-fix"></i>Open once you pay or collect signatures</span><span><i class="cp-dot cp-wait"></i>Cannot run yet</span><span><i class="cp-dot cp-barred"></i>Barred by law</span><small>Eligibility is shown as of today.</small></footer></section>`;
 }
 function cpCareerH() {
   const ms = G.ms || [], held = cpHeld(), me = G.me, yr = x => (String(x.q).match(/\d{4}/) || [""])[0];
@@ -416,10 +416,186 @@ function cpCareerH() {
   else { const y = ["seat", "gov", "ush", "uss", "pres"].map(k => { try { return calNext(k, null, NEXTY()); } catch (e) { return null; } }).filter(Boolean).sort()[0]; if (y) nx = `<li class="cp-next"><i class="cp-dot cp-open"></i><time>${y}</time><span>The next general election</span></li>`; }
   return `<section class="cp cp-career" aria-label="Your career"><ol class="cp-tl">${nodes.join("")}${nx}</ol></section>`;
 }
+
+// ---- Energy: capacity by source with what is coming, the reserve margin against the planners' band, and the pipeline on a clock.
+function cpEnergyH() {
+  if (typeof ENSUB != "undefined" && ENSUB !== "st") return "";
+  const st = G.S[G.home], E = st && st.en; if (!E || !E.c) return "";
+  const pj = (E.pj || []).filter(j => j.st == "permit" || j.st == "build");
+  const have = ENS.map(k => [k, E.c[k] || 0]).filter(x => x[1] > .005), add = {}; pj.forEach(j => { add[j.src] = (add[j.src] || 0) + j.gw; });
+  const tot = have.reduce((a, x) => a + x[1], 0) + Object.values(add).reduce((a, b) => a + b, 0) || 1;
+  const seg = have.map(([k, v]) => `<i style="flex:${v};background:${ENC[k]}" data-t="${esc(ENN[k] + ": " + f1(v) + " GW")}"></i>`).join("") + Object.entries(add).map(([k, v]) => `<i class="cpe-new" style="flex:${v};--c:${ENC[k]}" data-t="${esc("Coming: " + ENN[k] + " " + f1(v) + " GW")}"></i>`).join("");
+  const leg = have.map(([k, v]) => `<span><i style="background:${ENC[k]}"></i>${esc(ENN[k])} ${f1(v)} GW</span>`).join("") + (pj.length ? `<span><i class="cpe-new" style="--c:#aaa"></i>hatched = coming</span>` : "");
+  const rm = Math.round(E.rm * 100), pos = Math.max(0, Math.min(100, E.rm / .3 * 100)), tone = E.rm < .08 ? "bad" : E.rm < .15 ? "thin" : "ok";
+  const gauge = `<div class="cpe-gauge" role="img" aria-label="Spare capacity ${rm} percent of the summer peak; planners want 15 to 20 percent"><div class="cpe-band" style="left:50%;width:16.7%"></div><div class="cpe-mark cpe-${tone}" style="left:${pos}%"><b>${rm}%</b></div></div><div class="cpe-ticks"><span>0</span><span>15–20% wanted</span><span>30%</span></div>`;
+  const mx = Math.max(4, ...pj.map(j => (j.st == "permit" ? j.tp + (j.tb || 0) : j.tb) / 4));
+  const rows = pj.slice(0, 6).map(j => { const q = (j.st == "permit" ? j.tp + (j.tb || 0) : j.tb), y = Math.max(.5, Math.round(q / 4 * 10) / 10), pp = j.st == "permit" ? Math.round(j.tp / Math.max(1, q) * 100) : 0;
+    return `<li><span class="cpe-nm"><i style="background:${ENC[j.src]}"></i>${esc(j.nm)}</span><span class="cpe-track"><b style="width:${Math.round(y / mx * 100)}%"><u style="width:${pp}%"></u></b></span><span class="cpe-y">${y} yr${y == 1 ? "" : "s"}</span><small>${f1(j.gw)} GW · ${j.st == "permit" ? (j.lit > 0 ? "in court" : "permitting") : "building"}</small></li>`; }).join("");
+  return `<section class="cp cp-energy" aria-label="The grid at a glance"><div><h3>Capacity by source · ${f1(tot)} GW with what is coming</h3><div class="cpe-cap" role="img" aria-label="${esc(have.map(([k, v]) => ENN[k] + " " + f1(v) + " GW").join(", "))}">${seg}</div><div class="cpe-leg">${leg}</div></div>
+  <div><h3>Spare capacity at the summer peak</h3>${gauge}</div>
+  <div class="cpe-pipe"><h3>${pj.length ? "When new plants come online" : "No plant is being permitted or built"}</h3>${pj.length ? `<ul>${rows}</ul><p class="cpe-note">Gold is time in permitting; blue is construction.</p>` : ""}</div></section>`;
+}
+// ---- Drafting: the verdict on an analysed bill before you file it: what it costs, who wins and loses, who would vote for it.
+function cpDraftH() {
+  if (typeof DR == "undefined" || !DR || !DR.P || !DR.P.length || !dfFresh() || !DR.A || !DR.B) return "";
+  const A = DR.A, B = DR.B, h = G.S[G.home], fed = DR.fed;
+  const net = provFin(DR.P, h, fed).reduce((a, x) => a + x.v, 0);
+  const grp = (A.ec && B.ec) ? B.ec.hh.map((z, c) => [QN5[c], (z.disp / Math.max(1, A.ec.hh[c].disp) - 1) * 100]) : [];
+  const mx = Math.max(.5, ...grp.map(x => Math.abs(x[1])));
+  const bars = grp.map(([n, v]) => { const w = Math.round(Math.abs(v) / mx * 50), up = v >= 0;
+    return `<li><span>${esc(n)}</span><span class="cpd-axis"><b class="${up ? "up" : "dn"}" style="${up ? "left:50%" : "right:50%"};width:${w}%"></b></span><span class="${up ? "up" : "dn"}">${sg(+v.toFixed(1))}%</span></li>`; }).join("");
+  const V = [["Unemployment", "u", "pts", 1, -1], ["Average pay", "w", "k", 1, 1], ["Poverty", "pov", "pts", 1, -1]].map(([l, k, u, d, g]) => { const v = B[k] - A[k], ok = Math.abs(v) < .05 ? "n" : (v * g > 0 ? "g" : "b");
+    return `<div class="cpd-v cpd-${ok}"><small>${l}</small><b>${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(d)}${u == "k" ? "k" : ""}</b><small>${u == "pts" ? "points" : "a year"} in two years</small></div>`; }).join("");
+  const o = introOpts().length > 0, ch = DR.ch, mem = o && ch;
+  let vote = "";
+  if (mem) { const VER = {}; VER[ch] = DR.P; const b = { id: DR.bid, p: DR.P, sp: { id: 0, p: G.me.p }, i: bi(DR.P), def: fed ? 0 : stat(h, DR.P) / rev(h), ver: VER }, w = whip(b, ch), pc = Math.round(w.yy / Math.max(1, w.tot) * 100);
+    vote = `<div class="cpd-vote"><small>If it came to a vote today</small><div class="cpd-bar" role="img" aria-label="${w.yy} of ${w.tot} would vote Yea"><i style="width:${pc}%"></i><u></u></div><b>${w.yy} of ${w.tot} would vote Yea</b><small>${w.yy * 2 > w.tot ? "A majority, on today’s members." : "Short of a majority, on today’s members."} A practice count, not a promise.</small></div>`; }
+  return `<section class="cp cp-draft" aria-label="What this bill would do"><div class="cpd-cost ${net > 0 ? "dn" : "up"}"><small>${fed ? "Federal" : "State"} budget, each year</small><b>${net > 0 ? "Costs " : net < 0 ? "Raises " : "Neutral "}${net ? usdM(Math.abs(net)) : ""}</b>${B.cutT > A.cutT + .005 ? `<small class="dn">Unfunded: forces ${f1((B.cutT - A.cutT) * 100)}% program cuts</small>` : `<small>${DR.fund && DR.fund.reserve ? "Paid from the reserve" : "Funded as written"}</small>`}</div>
+  <div class="cpd-win"><small>Who gains and who pays (disposable income, two years on)</small>${bars ? `<ul>${bars}</ul>` : `<p class="m">No household breakdown for this bill.</p>`}</div>
+  <div class="cpd-side"><div class="cpd-vitals">${V}</div>${vote}</div></section>`;
+}
+function cpSpark(vals, w, h) {
+  const v = vals.filter(Number.isFinite); if (v.length < 2) return "";
+  const lo = Math.min(...v), hi = Math.max(...v), sp = hi - lo || 1;
+  const pts = v.map((x, i) => `${(i / (v.length - 1) * w).toFixed(1)},${(h - 2 - (x - lo) / sp * (h - 4)).toFixed(1)}`).join(" ");
+  const last = pts.split(" ").pop().split(",");
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${last[0]}" cy="${last[1]}" r="3" fill="currentColor"/></svg>`;
+}
+// Economy: four vital signs from the model's own quarterly history, each with its direction since last quarter.
+function cpEconH() {
+  const H = (G.n.hist || []).slice(-12); if (H.length < 2) return "";
+  const T = [["Real growth", 2, 1, "A quarter earlier"], ["Inflation", 3, 0, ""], ["Unemployment", 4, -1, ""], ["Federal policy rate", 5, 0, ""]];
+  const tiles = T.map(([l, i, good]) => {
+    const v = H.map(r => r[i]), now = v[v.length - 1], d = now - v[v.length - 2];
+    const dir = Math.abs(d) < 0.05 ? "flat" : d > 0 ? "up" : "down", tone = !good || dir == "flat" ? "n" : (d * good > 0 ? "g" : "b");
+    return `<div class="cp-tile cp-t-${tone}" role="listitem"><span class="cp-tl-l">${l}</span><b>${f1(now)}%</b><span class="cp-tl-d">${dir == "flat" ? "Unchanged" : (dir == "up" ? "Up " : "Down ") + f1(Math.abs(d)) + " points"} since last quarter</span>${cpSpark(v, 150, 36)}</div>`;
+  }).join("");
+  return `<section class="cp cp-econ" aria-labelledby="cp-econ-t"><header><span class="cp-kick">Vital signs</span><h2 id="cp-econ-t">Where the economy stands</h2></header><div class="cp-tiles" role="list">${tiles}</div><small class="cp-foot">National model, latest ${H.length} quarters. Green is a change in the direction people want; amber is a change they would not.</small></section>`;
+}
+// Executive: every department on one board: its head, and how well it is performing.
+function cpExecH() {
+  if (!G.ex) return ""; const l = exLv() || "S", L = ags(l) || []; if (!L.length) return "";
+  const avg = Math.round(L.reduce((s, a) => s + (a.perf || 0), 0) / L.length);
+  const cells = L.map(a => {
+    const h = headOf(a), p = Math.round(a.perf || 0), tone = p < 40 ? "b" : p < 60 ? "w" : "g", nm = agNm(l, a.id).replace("State Department of ", "").replace("Department of ", "");
+    return `<div class="cp-ag" role="listitem"><span class="cp-ag-f">${h ? portrait(h, 40) : `<i class="cp-vac" title="No confirmed head">?</i>`}</span><span class="cp-ag-t"><b>${esc(nm)}</b><small>${h ? esc(h.nm) : "Acting head only"}</small></span><span class="cp-ag-bar cp-t-${tone}" role="img" aria-label="Performance ${p} of 100"><i style="width:${p}%"></i></span><span class="cp-ag-n">${p}</span></div>`;
+  }).join("");
+  return `<section class="cp cp-exec" aria-labelledby="cp-exec-t"><header><span class="cp-kick">The administration</span><h2 id="cp-exec-t">How the departments are performing: ${avg} of 100 on average</h2></header><div class="cp-ags" role="list">${cells}</div></section>`;
+}
+// Courts: the bench's balance and where the docket stands, for the level the Courts tab is showing.
+function cpCourtsH() {
+  if (!G.ct) return ""; const lv = (typeof CTV !== "undefined" && CTV) || (G.off == 0 || G.off == 1 ? "S" : "F"), cs = (G.ct.cs || []).filter(c => c.lv == lv);
+  let m; try { m = benchMix(lv); } catch (e) { return ""; }
+  const seats = (G.ct.sc[lv] || []).length, tot = Math.max(1, seats), seg = (n, c, t) => n ? `<span class="cp-seg cp-${c}" style="flex:${n}" title="${t}: ${n}"><b>${n}</b> ${t}</span>` : "";
+  const vac = seats - m.n, ST = [["inj", "Injunction"], ["trial", "Trial"], ["appeal", "Appeal"], ["sc", "Supreme Court"]];
+  const stages = ST.map(([k, t]) => { const n = cs.filter(c => c.st == k).length; return `<li class="${n ? "on" : ""}"><b>${n}</b><span>${t}</span></li>`; }).join("");
+  const closed = cs.filter(c => c.st == "closed").length;
+  return `<section class="cp cp-courts" aria-labelledby="cp-courts-t"><header><span class="cp-kick">The judiciary</span><h2 id="cp-courts-t">${lv == "F" ? "The Supreme Court" : "The state’s high court"}: ${m.n} of ${seats} seats filled</h2></header><div class="cp-court-grid"><div><h3>The bench</h3><div class="cp-bench" role="img" aria-label="${m.lib} liberal, ${m.mid} moderate, ${m.con} conservative, ${vac} vacant">${seg(m.lib, "lib", "liberal")}${seg(m.mid, "mid", "moderate")}${seg(m.con, "con", "conservative")}${vac ? `<span class="cp-seg cp-vac2" style="flex:${vac}" title="Vacant: ${vac}"><b>${vac}</b> vacant</span>` : ""}</div><small class="cp-foot">Alignment of sitting justices, not predicted votes.</small></div><div><h3>The docket</h3><ol class="cp-stages">${stages}</ol><small class="cp-foot">${cs.filter(c => c.st != "closed").length} case${cs.filter(c => c.st != "closed").length == 1 ? "" : "s"} pending${closed ? `, ${closed} decided` : ""}. Each case moves left to right.</small></div></div></section>`;
+}
+// People: a constellation. You are the centre; the closer someone sits, the stronger the tie. Warm ties are teal, cold ones red.
+function cpCircleH() {
+  const all = []; for (const c of CHALL) for (const m of members(c)) if (m && m.id && !m.P && Number.isFinite(m.rel)) all.push(m);
+  const close = all.filter(m => m.rel >= 5).sort((a, b) => b.rel - a.rel || a.id - b.id), strained = all.filter(m => m.rel <= -3).sort((a, b) => a.rel - b.rel || a.id - b.id);
+  if (close.length + strained.length < 3) return "";
+  const step = Math.max(1, Math.floor(close.length / 8)), pick = [...strained.slice(0, 6), ...close.filter((_, i) => i % step === 0).slice(0, 8)].sort((a, b) => b.rel - a.rel || a.id - b.id);
+  const W = 760, H = 300, cx = W / 2, cy = H / 2;
+  const dots = pick.map((m, i) => {
+    const wi = pick.filter(z => z.rel > 0), k = wi.indexOf(m), r = m.rel > 0 ? 58 + (wi.length > 1 ? k / (wi.length - 1) : 0) * 62 : 150 + Math.min(10, -m.rel) * 1.2, ang = i * 2.399963 + 0.4, x = cx + Math.cos(ang) * r * 2.1, y = cy + Math.sin(ang) * r * .98, warm = m.rel > 0;
+    const last = String(m.nm || "").split(" ").pop();
+    return `<g class="cp-n ${warm ? "w" : "c"}" tabindex="0" role="button" aria-label="${esc(m.nm)}, ${warm ? "close" : "strained"} tie ${m.rel > 0 ? "+" : "−"}${Math.abs(Math.round(m.rel))}" onclick="openPro(${m.id})" onkeydown="if(event.key==='Enter')openPro(${m.id})"><line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/><text x="${x.toFixed(1)}" y="${(y + 23).toFixed(1)}" text-anchor="middle">${esc(last)}</text><title>${esc(m.nm)} (${m.p}): ${warm ? "close" : "strained"} tie, ${Math.abs(Math.round(m.rel))} of 10</title></g>`;
+  }).join("");
+  return `<section class="cp cp-circle" aria-labelledby="cp-circle-t"><header><span class="cp-kick">Your circle</span><h2 id="cp-circle-t">${close.length} close ties and ${strained.length} strained. The warmer the tie, the nearer to you.</h2></header><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Relationship map"><ellipse cx="${cx}" cy="${cy}" rx="340" ry="138" class="cp-ring"/><ellipse cx="${cx}" cy="${cy}" rx="250" ry="102" class="cp-ring"/><ellipse cx="${cx}" cy="${cy}" rx="140" ry="58" class="cp-ring"/>${dots}<circle cx="${cx}" cy="${cy}" r="14" class="cp-me"/><text x="${cx}" y="${cy + 32}" text-anchor="middle" class="cp-me-t">You</text></svg><small class="cp-foot">The ${pick.length} people who stand out among legislators: the closest and the most strained. Select a name to open their profile. Teal is close; red is strained.</small></section>`;
+}
+// History: how you have been rated, with your milestones planted on the line.
+function cpRecordH() {
+  const A = (G.apH || []).slice(-28); if (A.length < 3) return "";
+  const W = 760, H = 190, L = 34, R = 12, T = 14, B = 26, q0 = G.n.q - (A.length - 1), X = i => L + i / (A.length - 1) * (W - L - R), LO = Math.max(0, Math.floor((Math.min(...A) - 5) / 5) * 5), HI = Math.min(100, Math.max(LO + 20, Math.ceil((Math.max(...A) + 5) / 5) * 5)), Y = v => T + (1 - (v - LO) / (HI - LO)) * (H - T - B);
+  const qOf = s => { const m = /^Q(\d) (\d{4})$/.exec(String(s)); return m ? (+m[2] - 2027) * 4 + (+m[1] - 1) : null; };
+  const pts = A.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" "), area = `${L},${H - B} ${pts} ${X(A.length - 1).toFixed(1)},${H - B}`;
+  const marks = (G.ms || []).map(m => ({ i: qOf(m.q) - q0, t: m.t, q: m.q })).filter(m => m.i >= 0 && m.i < A.length);
+  const mk = marks.map(m => { const x = X(m.i).toFixed(1), y = Y(A[m.i]).toFixed(1); return `<g class="cp-m"><line x1="${x}" y1="${y}" x2="${x}" y2="${H - B}"/><path d="M${x} ${(+y - 7).toFixed(1)} l6 7 l-6 7 l-6 -7z"/><title>${esc(m.q)}: ${esc(m.t)}</title></g>`; }).join("");
+  const grid = [0, 1, 2, 3, 4].map(k => LO + (HI - LO) * k / 4).map(v => `<line class="cp-g" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${Math.round(v)}</text>`).join("");
+  const now = A[A.length - 1], lo = Math.min(...A), hi = Math.max(...A);
+  return `<section class="cp cp-record" aria-labelledby="cp-rec-t"><header><span class="cp-kick">Your record</span><h2 id="cp-rec-t">Job approval is ${Math.round(now)}%, between ${Math.round(lo)}% and ${Math.round(hi)}% over these ${A.length} quarters</h2></header><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Job approval over ${A.length} quarters, from ${Math.round(A[0])} to ${Math.round(now)} percent, with ${marks.length} milestones marked">${grid}<polygon points="${area}" class="cp-area"/><polyline points="${pts}" class="cp-line"/>${mk}</svg><small class="cp-foot">Diamonds are milestones in your career; hover one to read it.${marks.length ? "" : " None fall in this window."}</small></section>`;
+}
+function cpAfterFirst(html, add, tag) { tag = tag || "</section>"; const i = html.indexOf(tag); return i < 0 ? add + html : html.slice(0, i + tag.length) + add + html.slice(i + tag.length); }
+
+// ---- Laws: the lawbook as a picture (laws per year by kind, what state they are in, the newest three). Pure reading of h.laws.
+function cpLawsH() {
+  const h = G.S[G.home], L = (h && h.laws) || []; if (!L.length) return "";
+  const yr = q => { const m = /(\d{4})/.exec(qlab(q)); return m ? +m[1] : 0; };
+  const by = {}; for (const l of L) { const y = yr(l.q), k = l.ord ? "o" : l.fed ? "f" : "s"; (by[y] = by[y] || { s: 0, f: 0, o: 0 })[k]++; }
+  const ys = Object.keys(by).map(Number).sort((a, b) => a - b).slice(-10), mx = Math.max(...ys.map(y => by[y].s + by[y].f + by[y].o));
+  const cols = ys.map(y => { const r = by[y], n = r.s + r.f + r.o;
+    return `<div class="cpl-col" role="listitem" aria-label="${y}: ${r.s} state, ${r.f} federal, ${r.o} executive orders"><span class="cpl-n">${n}</span><div class="cpl-stack" style="height:${Math.round(n / mx * 100)}%">${["o", "f", "s"].map(k => r[k] ? `<i class="cpl-${k}" style="flex:${r[k]}"></i>` : "").join("")}</div><span class="cpl-y">${String(y).slice(2) == "" ? y : "’" + String(y).slice(2)}</span></div>`; }).join("");
+  const cnt = {}; for (const l of L) for (const [k, n] of Object.entries(lawRecordCounts(l))) cnt[k] = (cnt[k] || 0) + n;
+  const tot = Object.values(cnt).reduce((a, b) => a + b, 0) || 1, order = ["inforce", "sched", "susp", "struck", "repealed", "ended", "carried", "unres"].filter(k => cnt[k]);
+  const bar = order.map(k => `<i class="cpl-st-${k}" style="flex:${cnt[k]}" data-t="${esc(LR_LABEL[k] + ": " + cnt[k])}"></i>`).join("");
+  const leg = order.map(k => `<span><i class="cpl-st-${k}"></i>${cnt[k]} ${esc(LR_LABEL[k].toLowerCase())}</span>`).join("");
+  const newest = L.slice(-3).reverse().map(l => `<li><b>${esc(l.title)}</b><small>#${l.id} · ${l.ord ? "Executive order" : l.fed ? "Federal" : "State"} · ${esc(qlab(l.q))}</small></li>`).join("");
+  const kinds = [["s", "State law"], ["f", "Federal law"], ["o", "Executive order"]];
+  return `<section class="cp cp-laws" aria-label="The lawbook at a glance"><div class="cpl-chart"><h3>Laws enacted per year</h3><div class="cpl-cols" role="list">${cols}</div><div class="cpl-key">${kinds.map(([k, t]) => `<span><i class="cpl-${k}"></i>${t}</span>`).join("")}</div></div>
+  <div class="cpl-side"><h3>What became of the ${tot} provisions</h3><div class="cpl-bar" role="img" aria-label="${esc(order.map(k => cnt[k] + " " + LR_LABEL[k].toLowerCase()).join(", "))}">${bar}</div><div class="cpl-leg">${leg}</div><h3>Newest</h3><ul class="cpl-new">${newest}</ul></div></section>`;
+}
+// ---- Stories: every open file as a card with its kind and a clock; the ones that need you come first.
+function cpStoriesH() {
+  if (!G.sx || typeof sxOpen != "function") return "";
+  const ST = sxOpen().filter(s => s.sc == G.home || s.k === "frc"); if (!ST.length) return "";
+  const rank = s => { const k = sxStatus(s).k; return k == "decide" ? 0 : k == "wait" ? 2 : 1; };
+  const L = ST.slice().sort((a, b) => rank(a) - rank(b) || (a.due || 99) - (b.due || 99)).slice(0, 8);
+  const cards = L.map(s => { const c = SXC[s.k] || SXC.gen, st = sxStatus(s), left = st.k == "decide" ? Math.max(0, st.left) : null;
+    const clock = left == null ? `<span class="cps-wait">${st.k == "wait" ? "Awaiting response" : "Watching"}</span>` : `<span class="cps-pips" aria-label="${left} quarter${left == 1 ? "" : "s"} left">${[0, 1, 2, 3].map(i => `<i class="${i < left ? "on" : ""}"></i>`).join("")}</span><span class="cps-left">${left <= 0 ? "Decide now" : left + (left == 1 ? " quarter" : " quarters") + " left"}</span>`;
+    return `<li class="cps-card cps-${st.k}" style="--k:${c[0]}"><span class="cps-ic">${ic(c[1], 16)}</span><span class="cps-kind">${esc(c[2])}</span><b>${esc(s.t || "")}</b><div class="cps-clock">${clock}</div></li>`; }).join("");
+  const need = ST.filter(s => sxStatus(s).k == "decide").length;
+  return `<section class="cp cp-stories" aria-label="Open files"><h3>${need ? `${need} file${need == 1 ? "" : "s"} need${need == 1 ? "s" : ""} you` : "Nothing is waiting on you"}<small>${ST.length} open</small></h3><ul class="cps-list">${cards}</ul></section>`;
+}
+
+// ---- Justice: one violent offence's path through the system, stage by stage, from the model's own rates.
+function cpJusticeH() {
+  if (typeof JSUB != "undefined" && JSUB !== "st") return "";
+  const st = G.S[G.home], J = st && st.jx; if (!J || !J.clr) return "";
+  const cf = J.cf != null ? J.cf : J.cr, inm = jsum(J.inm), occ = J.oc, clr = J.clr.v;
+  const H = (J.h || []).slice(-40), sp = (i, mul, col) => typeof jSpark == "function" ? jSpark(H.map(x => x[i] != null ? x[i] * mul : null), col) : "";
+  const stg = [
+    ["Offenses", f1(J.O.v), "violent, per 100,000 residents", Math.min(100, J.O.v / Math.max(1, J.V0) * 50), J.O.v > J.V0 * 1.1 ? "bad" : "ok", `${J.O.v > J.V0 ? "Up" : "Down"} ${Math.abs(Math.round((J.O.v / J.V0 - 1) * 100))}% since the start · property crime ${Math.round(J.O.p)}`, sp(0, 1, "#e0796f")],
+    ["Cleared by police", Math.round(clr * 100) + "%", "of violent offenses", clr * 100, clr < .4 ? "bad" : "ok", f1(J.po) + " officers per 1,000 residents"],
+    ["Convicted", Math.round(cf * 100) + "%", "of cases filed", cf * 100, J.bl > .25 ? "bad" : "ok", J.bl > .25 ? "Courts are backlogged" : "Courts are keeping up", sp(9, 100, "#c9a24e")],
+    ["In prison", Math.round(occ * 100) + "% full", Math.round(inm).toLocaleString("en-US") + " of " + Math.round(J.cap).toLocaleString("en-US") + " beds", Math.min(100, occ * 100), occ > 1.05 ? "bad" : occ > .92 ? "warn" : "ok", occ > 1 ? "Over capacity" : "Room to spare: " + Math.round((1 - occ) * 100) + "%", sp(4, 100, "#7fc79b")],
+    ["Back within 3 years", Math.round(J.rr * 100) + "%", "of those released are re-arrested", J.rr * 100, J.rr > .5 ? "bad" : "ok", "Rehabilitation spending drives this", sp(5, 100, "#e0796f")]];
+  const cells = stg.map((x, i) => `<li class="cpj-s cpj-${x[4]}"><small>${esc(x[0])}</small><b>${esc(x[1])}</b><span>${esc(x[2])}</span><div class="cpj-bar" aria-hidden="true"><i style="width:${Math.max(3, Math.min(100, x[3]))}%"></i></div><em>${esc(x[5])}</em>${x[6] || ""}</li>${i < stg.length - 1 ? '<li class="cpj-arr" aria-hidden="true">›</li>' : ""}`).join("");
+  return `<section class="cp cp-justice" aria-label="How the justice system is working"><h3>Where the system holds and where it strains</h3><ol class="cpj-row">${cells}</ol></section>`;
+}
+// ---- Nation: the home state against the other forty-nine on six measures (rank and spread), pure reading of G.S.
+function cpNationH() {
+  const ids = Object.keys(G.S).filter(k => G.S[k] && Number.isFinite(G.S[k].u)); if (ids.length < 10 || !G.S[G.home]) return "";
+  const M = [["Unemployment", "u", v => f1(v) + "%", -1], ["Average pay", "w", v => "$" + f1(v) + "k", 1], ["Poverty", "pov", v => f1(v) + "%", -1], ["Housing costs", "h", v => f2(v), -1], ["Voter mood", "mood", v => f1(v), 1], ["Net migration", "mig", v => sg(+v.toFixed(2)) + "%", 1]];
+  const rows = M.map(([l, k, fm, good]) => { const v = ids.map(i => G.S[i][k]).filter(Number.isFinite), lo = Math.min(...v), hi = Math.max(...v), sp = hi - lo || 1, me = G.S[G.home][k], avg = v.reduce((a, b) => a + b, 0) / v.length;
+    const rank = v.filter(x => x > me).length + 1, pos = x => ((x - lo) / sp * 100).toFixed(1), better = (me - avg) * good > 0, near = Math.abs(me - avg) < sp * .06;
+    return `<li><span class="cpn-l">${l}</span><span class="cpn-track" role="img" aria-label="${esc(l + ": " + sn(G.home) + " " + fm(me) + ", ranked " + rank + " of " + v.length + " from the top; fifty-state average " + fm(avg))}"><i class="cpn-avg" style="left:${pos(avg)}%"></i><i class="cpn-me ${near ? "n" : better ? "g" : "b"}" style="left:${pos(me)}%"></i></span><b>${fm(me)}</b><small>${rank}${rank % 10 == 1 && rank != 11 ? "st" : rank % 10 == 2 && rank != 12 ? "nd" : rank % 10 == 3 && rank != 13 ? "rd" : "th"} of ${v.length} · avg ${fm(avg)}</small></li>`; }).join("");
+  return `<section class="cp cp-nation" aria-label="${esc(sn(G.home))} against the nation"><h3>${esc(sn(G.home))} against the other states</h3><ul>${rows}</ul><p class="cpn-key"><i class="cpn-avg"></i> fifty-state average <i class="cpn-me g"></i> better than average <i class="cpn-me b"></i> worse <i class="cpn-me n"></i> about average · rank 1 is the highest value</p></section>`;
+}
+// ---- Press: what the papers have been covering, by kind and quarter (G.news only; reading creates nothing).
+function cpPressH() {
+  const N = (G.news || []).filter(x => x && x.q && x.h); if (N.length < 6) return "";
+  const K = [["law", "Laws"], ["fail", "Bills that failed"], ["politics", "Elections and parties"], ["econ", "Economy and budget"], ["scandal", "Scandals"], ["disaster", "Disasters"]];
+  const qs = [...new Set(N.map(x => x.q))].slice(0, 8).reverse(); if (qs.length < 2) return "";
+  const cnt = {}; for (const x of N) { const k = nkind(x), key = k + "|" + x.q; cnt[key] = (cnt[key] || 0) + 1; }
+  const mx = Math.max(1, ...Object.values(cnt)), tot = k => qs.reduce((a, q) => a + (cnt[k + "|" + q] || 0), 0);
+  const rows = K.filter(([k]) => tot(k)).map(([k, l]) => `<li><span class="cpp-l">${l}</span><span class="cpp-cells">${qs.map(q => { const n = cnt[k + "|" + q] || 0; return `<i class="cpp-c" style="--a:${(n / mx).toFixed(2)}" data-t="${esc(l + ", " + q + ": " + n)}">${n || ""}</i>`; }).join("")}</span><b>${tot(k)}</b></li>`).join("");
+  if (!rows) return "";
+  return `<section class="cp cp-press" aria-label="What the papers covered"><h3>What the papers have covered</h3><div class="cpp-grid"><span></span><span class="cpp-qs">${qs.map(q => `<small>${esc(q.replace(/ 20(\d\d)$/, " ’$1"))}</small>`).join("")}</span><span></span></div><ul>${rows}</ul></section>`;
+}
 function cpInsert(tab, html) {
+  if (tab == "Justice") { let e = ""; try { e = cpJusticeH(); } catch (x) { e = ""; } const j = html.indexOf('<div class="kpis justice-kpis">'); return e && j >= 0 ? html.slice(0, j) + e + html.slice(j) : html; }
+  if (tab == "State") { let e = ""; try { e = cpNationH(); } catch (x) { e = ""; } const j = html.indexOf('<div class="nv-metrics"'); return !e ? html : j >= 0 ? html.slice(0, j) + e + html.slice(j) : e + html; }
+  if (tab == "News") { let e = ""; try { e = cpPressH(); } catch (x) { e = ""; } const j = html.indexOf('<div class="mp-spread"'); return e && j >= 0 ? html.slice(0, j) + e + html.slice(j) : html; }
+  if (tab == "Energy") { let e = ""; try { e = cpEnergyH(); } catch (x) { e = ""; } const j = html.indexOf('<div class="kpis">'); return e && j >= 0 ? html.slice(0, j) + e + html.slice(j) : html; }
   let add = "";
-  try { add = tab == "Elections" ? cpRoadH() : tab == "Office" ? cpCareerH() : ""; } catch (e) { add = ""; }
+  try { add = tab == "Elections" ? cpRoadH() : tab == "Office" ? cpCareerH() : tab == "Economy" ? cpEconH() : tab == "Executive" ? cpExecH() : tab == "Courts" ? cpCourtsH() : tab == "People" ? cpCircleH() : tab == "History" ? cpRecordH() : tab == "Laws" ? cpLawsH() : tab == "Stories" ? cpStoriesH() : ""; } catch (e) { add = ""; }
   if (!add) return html;
+  if (tab == "Economy" || tab == "People" || tab == "History" || tab == "Stories") return cpAfterFirst(html, add, "</header>");
+  if (tab == "Executive") { const j = html.indexOf('<div class="xg-wrap'); if (j >= 0) return html.slice(0, j) + add + html.slice(j); }
+  if (tab == "Courts" || tab == "Executive") return cpAfterFirst(html, add);
   const m = tab == "Office" ? html.match(/<div class="office-front"/) : html.match(/<div class="(?:el-[abc]-grid)"|<section class="el-/);
   return m ? html.slice(0, m.index) + add + html.slice(m.index) : add + html;
 }
