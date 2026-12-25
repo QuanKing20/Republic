@@ -811,3 +811,19 @@ body .view[data-screen="Stories"] .case>.case-art.case-art{order:0;position:rela
 html body .shell .view[data-screen="Executive"] .xg .xhero{min-height:176px!important}
 html body .shell .view[data-screen="Executive"] .xg .xhero>.scene-paint{filter:brightness(1.5) saturate(1.12)}
 html body .shell .view[data-screen="Executive"] .xg .xhero:after{background:linear-gradient(90deg,#0b1a25d9,#10202c55 55%,#0c192310)!important}
+
+/* Round 7: executive levers alignment and legible hero facts */
+html body .shell .view[data-screen="Executive"] .xg .xg-acc-off .xg-acc-s{padding-left:4px!important}
+html body .shell .view[data-screen="Executive"] .xg .xg-acc-off .xg-acc-s>span:before{content:"▸";color:transparent;margin-right:8px}
+html body .shell .view[data-screen="Executive"] .xg .xg-acc>summary{padding-left:4px!important;justify-content:flex-start!important}
+html body .shell .view[data-screen="Executive"] .xg .xhero .ht .m{display:inline-block;align-self:flex-end;color:#f3ecd6!important;background:rgba(8,14,20,.72);padding:6px 12px;border-radius:6px;text-shadow:0 1px 2px #000;backdrop-filter:blur(2px)}
+/* Elections header: soft radial painting, stat row stays clear */
+.el-head-c>.el-head-art{width:min(44%,540px)!important;height:62%!important;inset:0 0 auto auto!important;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 28%,transparent 75%)!important;mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 28%,transparent 75%)!important;-webkit-mask-composite:source-over!important;mask-composite:add!important}
+.el-head-c>*:not(.el-head-art){position:relative;z-index:1}
+.el-head-c .m,.el-head-c small{text-shadow:0 1px 2px rgba(0,0,0,.85)}
+html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc>summary,html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc-s{display:grid!important;grid-template-columns:18px 1fr;column-gap:0;align-items:baseline}
+html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc>summary:before{grid-row:1;grid-column:1;margin:0!important}
+html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc>summary>span,html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc-s>span{grid-column:2;grid-row:1}
+html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc>summary>small,html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc-s>small{grid-column:2;grid-row:2;margin:2px 0 0!important;text-align:left!important}
+html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc-off .xg-acc-s>span:before{content:none}
+html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc-off .xg-acc-s{margin-left:-8px}
