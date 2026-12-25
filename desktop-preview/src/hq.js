@@ -24,7 +24,7 @@ function campaignBriefH(C,pwhy){
  const cost=adAmt(C,0,"nat"),gap=pwhy?.rows?.find(r=>["nid","fav","ad","gnd","end","party"].includes(r.k));
  const choices=[],add=(t,d,action,disabled=false)=>choices.push({t,d,action,disabled});
  if(G.cap>0&&G.cash<cost+ hqPayroll(C))add("Raise campaign funds","Reserve enough money for field work and staff payroll.","fund()");
- if(primary&&gap?.k==="gnd"||s.gnd<20){const p=fieldOffer(C,s,0);add("Strengthen field organization",fieldOfferLabel(p)+" ground points now; 35% fades each quarter.","fieldBuy(0)",!!p.reason)}
+ if(primary&&gap?.k==="gnd"||s.gnd<20){const p=fieldOffer(C,s,0);add("Strengthen field organization",`$${p.cost}k of paid organizers adds ${f1(p.gain)} points to your ground game now; 35% fades each quarter.`,"fieldBuy(0)",!!p.reason)}
  if(primary&&gap?.k==="end")add("Pursue endorsements","Open campaign activities to ask available political and community backers.","jumpCamp()");
  if(primary&&gap?.k==="ad")add("Buy record advertising","Exposure can improve recognition; it fades each quarter.","adBuy('rec',0)",G.cash<cost);
  if(!C.debated&&q<=b+2&&q>=b&&s.prep<2)add("Prepare for the debate","Each preparation session costs one schedule slot.","prepDebate()",G.cap<1);
@@ -65,9 +65,9 @@ function vE(){const C=G.camp,me=G.me,nx=NEXTY(),o=runOpts(nx),ap=(G.apH||[]).sli
  <p class="m">Money buys exposure that fades each quarter; time in the field builds lasting standing but takes you away from your office${C.abs?` (${C.abs} campaign day${C.abs>1?"s":""} so far)`:""}. Your message: <b>${esc(tr.t)}</b> <small>(${tr.kind=="delivered"?"you delivered it":tr.kind=="tried"?"you only tried":"nothing behind it"})</small>.</p>
  <div class="g" style="grid-template-columns:repeat(auto-fill,minmax(215px,1fr))">
  <div class="k"><b>Fundraise</b><small class="m" style="display:block">A slot of calls and dinners. ${rushHint()}</small><button onclick="fund()"${locks.slot}>Raise money</button></div>
- <div class="k"><b>Record ads</b><small class="m" style="display:block">Build favorability on your record.</small>${[0,1,2].map(t=>campaignAdButton(C,"rec",t,opp)).join(" ")}</div>
+ <div class="k"><b>Record ads</b><small class="m" style="display:block">Build favorability on your record. Half of the exposure fades each quarter. Buttons show points gained now → on election day.</small>${[0,1,2].map(t=>campaignAdButton(C,"rec",t,opp)).join(" ")}</div>
  <div class="k"><b>Contrast ads</b><small class="m" style="display:block">Hit ${opp?esc(opp.nm.split(" ")[1]||opp.nm):"your opponent"}’s weak point; backfires if there is none.</small>${[0,1,2].map(t=>campaignAdButton(C,"att",t,opp)).join(" ")}</div>
- <div class="k"><b>Field organization</b><small class="m" style="display:block">Immediate ground points; 35% fades each quarter.</small>${[0,1,2].map(t=>fieldOfferButton(C,s,t)).join(" ")}</div>
+ <div class="k"><b>Field organization</b><small class="m" style="display:block">Immediate ground points; 35% fades each quarter, so late money counts most.</small>${[0,1,2].map(t=>fieldOfferButton(C,s,t)).join(" ")}</div>
  <div class="k"><b>Appearances</b><small class="m" style="display:block">A day on the trail (1 slot).</small>${["u","s","r"].map(b=>`<button class="s" onclick="appear('${b}')"${locks.slot}>${b=="u"?"City":b=="s"?"Suburbs":"Rural"} <span class="trail-coverage">${Math.round(s.pr[b]*100)}%</span></button>`).join(" ")}</div>
  <div class="k"><b>Town halls</b><small class="m" style="display:block">${esc(outreachDesc(C))}</small><button class="s" onclick="outreach()"${locks.slot}>Hold town halls</button></div>
  <div class="k"><b>Debate preparation</b><small class="m" style="display:block">${s.prep}/2 sessions (1 slot each).</small><button class="s" onclick="prepDebate()"${locks.debate}>Prepare</button></div></div>
@@ -113,8 +113,8 @@ function campaignAdButton(C,kind,t,opp,scope="nat",label=""){
  const q=campaignAdQuote(C,kind,t,scope,opp);
  const stateArg=scope==="nat"?"":",'"+scope+"'";
  const after=G.cash-q.cost;
- const tip=q.reason||`Funds after purchase: ${hqMoney(after)}`+(after+1e-9<hqPayroll(C)?" · Below quarterly payroll":"");
- return `<button type="button" class="s" onclick="adBuy('${kind}',${t}${stateArg})" title="${esc(tip)}" ${q.reason?"disabled":""}>${label}$${q.cost}k</button>`;
+ const tip=(q.reason||`Funds after purchase: ${hqMoney(after)}`+(after+1e-9<hqPayroll(C)?" · Below quarterly payroll":""))+outlookTip(adOutlook(C,kind,t,scope,opp));
+ return `<button type="button" class="s" onclick="adBuy('${kind}',${t}${stateArg})" title="${esc(tip)}" ${q.reason?"disabled":""}>${label}$${q.cost}k${q.reason?"":" · "+outlookShort(adOutlook(C,kind,t,scope,opp))+" pts"}</button>`;
 }
 function campaignSchedule(C,s){
  const full=G.cap<1?"No schedule slots left this quarter.":"";
