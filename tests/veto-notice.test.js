@@ -43,8 +43,12 @@ test("'Ask what it would take' closes the warning and puts the bill's executive 
 });
 test("when the first chamber already passed the bill by more than an override needs, the warning and the price say so", () => {
   const g = setup();
-  const r = J(g, `(()=>{${PREP}x.ideo=bb.i+3;const n=members(c).length;b.rc=[{q:dt(),ch:c,kind:"passage",y:Math.ceil(n*.85),n:Math.floor(n*.15),p:0,nv:0}];
-    afterPass(b,c,b.ver[c]);const w=G.inbox.find(i=>i.k=="vetow");b.st="calendar";b.ch=chs(false).find(z=>z!=c);G.cap=9;signAsk(b.id);const s=G.inbox.find(i=>i.k=="sign"&&i.bill==b.id);return {w:w&&w.body,s:s&&s.body}})()`);
+  // Which sample bill the governor can be bargained with depends on the world, so try each candidate until one has a price.
+  const r = J(g, `(()=>{let out=null;const c=pch();const srcs=G.bills.filter(x=>x.ch==c&&x.sp.id!=0&&x.p&&x.p.length);
+    for(const src of srcs){const b=mkB("Veto Act",JSON.parse(JSON.stringify(src.p)),{id:0,p:G.me.p},h0(),G.bid++);fileBill(b,c,false);b.ver[c]=b.p.map(p=>({...p}));
+    G.inbox=[];const bb=bv(b,b.ver[c]),x=G.gov;x.ideo=bb.i+3;const n=members(c).length;b.rc=[{q:dt(),ch:c,kind:"passage",y:Math.ceil(n*.85),n:Math.floor(n*.15),p:0,nv:0}];
+    afterPass(b,c,b.ver[c]);const w=G.inbox.find(i=>i.k=="vetow");b.st="calendar";b.ch=chs(false).find(z=>z!=c);G.cap=9;signAsk(b.id);const s=G.inbox.find(i=>i.k=="sign"&&i.bill==b.id);out={w:w&&w.body,s:s&&s.body,tried:srcs.length};if(s)break}
+    return out})()`);
   assert.match(r.w, /already passed it by more than that, with votes to spare/);
-  assert.match(r.s || "", /already passed it by more than that/);
+  assert.match(r.s || "", /already passed it by more than that/, "no candidate bill produced a price out of " + r.tried);
 });
