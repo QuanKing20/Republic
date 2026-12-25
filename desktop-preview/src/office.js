@@ -775,6 +775,13 @@ function objTick(){if(G.n.q%4)return;for(const c of CHALL)for(const m of members
 const OFFB={0:8,3:10,4:18,5:28,1:40,2:60},SAL=5,STAFFMAX=4;
 // A governor or President inherits a standing office (the White House Office is roughly 400 people; a governor's office is a standing staff too), so a newly sworn executive starts with part of the staff already on the payroll. Legislators build their offices themselves.
 const OFFSTF={1:2,2:3};
+// What the top-bar figures are called. For a governor or President the money is the pot they direct themselves and the staff are their closest aides; the standing office of the White House or a governor's mansion is far larger and runs on its own budget.
+const execOff=()=>G.off===1||G.off===2,
+ budLabel=()=>execOff()?"Discretionary fund":"Office budget",
+ budTip=()=>execOff()?"The money you direct yourself. The ordinary cost of running the "+(G.off===2?"White House":"governor’s office")+" is paid from its own budget and is not drawn from this fund.":"Public office funds",
+ staffLabel=()=>execOff()?"Senior aides":"Office staff",
+ staffVal=()=>execOff()?(G.stf||0)+" of "+STAFFMAX:String(G.stf||0),
+ staffTip=()=>execOff()?"Your closest aides. "+(G.off===2?"Several hundred more staff work in the White House Office behind them.":"The governor’s office staff work behind them.")+" More senior aides give you more schedule slots.":"Staff on payroll";
 const slotMax=()=>4+(G.stf||0),fileMax=()=>2+(G.stf||0);
 function canFile(){if((G.fl||0)>=fileMax()){msg=`Your staff can prepare only ${fileMax()} bill${fileMax()==1?"":"s"} a quarter${G.stf<STAFFMAX&&OFFB[G.off]?"; hiring another staffer raises that":""}.`;return false}return true}
 function hire(){if(!OFFB[G.off]){msg="Without an office there is no payroll to put staff on.";return render()}if(G.stf>=STAFFMAX){msg="The office has no room for more staff.";return render()}G.stf++;msg=`You hired a staffer. Salaries cost $${SAL}k a quarter from your office budget.`;render()}

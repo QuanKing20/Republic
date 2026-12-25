@@ -20,3 +20,10 @@ test("being sworn in as governor or president puts the standing staff on the pay
     g.run("G.off=-1;officeStaffing()"); assert.equal(g.run("G.stf"), 0); assert.equal(g.run("G.bud"), 0);
   }
 });
+test("the top bar names an executive's figures for what they are, and leaves legislators' unchanged", () => {
+  const g = load(); g.run(`newGame({st:"OH",pt:"D",sd:301,nm:"QA",start:"office",age:50});G.intro=0;MN.on=0;render=function(){}`);
+  assert.equal(g.run("budLabel()"), "Office budget"); assert.equal(g.run("staffLabel()"), "Office staff"); assert.equal(g.run("staffVal()"), "0");
+  g.run("G.off=2;G.stf=3;G.bud=60"); assert.equal(g.run("budLabel()"), "Discretionary fund"); assert.equal(g.run("staffLabel()"), "Senior aides"); assert.equal(g.run("staffVal()"), "3 of 4");
+  assert.match(g.run("staffTip()"), /Several hundred more staff work in the White House Office/); assert.match(g.run("budTip()"), /White House/);
+  g.run("G.off=1;G.stf=2"); assert.match(g.run("staffTip()"), /governor’s office staff/); assert.equal(g.run("staffVal()"), "2 of 4");
+});
