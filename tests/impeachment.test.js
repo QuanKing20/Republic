@@ -43,3 +43,13 @@ test("Nebraska's single chamber impeaches and tries the case itself", () => {
   taint(g, -3); g.run("impVote=function(l,ch,s,d,conv){return conv?{y:30,n:10,ok:true}:{y:30,n:10,ok:true}}"); const I = run(g, 40); assert.ok(I && I.st == "trial");
   g.run("G.n.q+=1;exImpeachTick()"); assert.equal(g.run("G.off"), -1);
 });
+test("after removal the old office's pending decisions are closed and the removal notice is open", () => {
+  const g = mk("pres", 24); taint(g, -3); g.run("impVote=function(l,ch,s,d,conv){return conv?{y:70,n:30,ok:true}:{y:230,n:200,ok:true}}"); run(g, 40);
+  g.run("G.n.q+=1;exImpeachTick()"); const open = JSON.parse(g.run("JSON.stringify(openI().filter(i=>i.k=='exec').map(i=>i.sub))"));
+  assert.deepEqual(open, ["imx"]);
+});
+test("removal shows a big-moment card with the real vote and successor", () => {
+  const g = mk("pres", 24); taint(g, -3); g.run("impVote=function(l,ch,s,d,conv){return conv?{y:70,n:30,ok:true}:{y:230,n:200,ok:true}}"); run(g, 40);
+  g.run("G.n.q+=1;exImpeachTick()"); const m = JSON.parse(g.run("JSON.stringify(G.mm[0])")); assert.ok(/^removed\d/.test(m.k)); const t = JSON.stringify(m.lines);
+  assert.ok(t.includes("70 to convict, 30 to acquit")); assert.ok(t.includes(g.run("G.prs.nm"))); assert.ok(g.run("momentH()").includes('You were removed from office'));
+});

@@ -141,7 +141,9 @@ function sxSpawn(){const X=G.sx,q=G.n.q,early=q<12,mine=sxCount("home"),other=sx
  if(!cand.length)return;const tot=cand.reduce((a,x)=>a+x.w,0);let n=0,left=q<2||(early&&mine==0)?2:1;
  // pacing: the first years always have something in the district; a crowded desk gets nothing new
  for(let i=0;i<left&&cand.length;i++){const lim=(c)=>c.sc==G.home?mine+n<(early?2:3):other+n<4;const okc=cand.filter(lim);if(!okc.length)break;
-  const hm=okc.filter(c=>c.sc==G.home),oc=G.off<0?okc.filter(c=>OUTK.includes(c.k)):[];const pool=oc.length?oc:(early&&mine+n==0&&hm.length)?hm:okc;let r=rnd()*pool.reduce((a,x)=>a+x.w,0),c=pool[0];for(const x of pool){r-=x.w;if(r<=0){c=x;break}}
+  const hm=okc.filter(c=>c.sc==G.home),oc=G.off<0?okc.filter(c=>OUTK.includes(c.k)):[];// a grievance that has grown into a rivalry surfaces within a couple of quarters instead of waiting its turn behind routine stories; the quarter and the person decide it (no rnd draw)
+  const rvc=(G.off<0&&!OUTK.includes("rvl"))?null:okc.find(x=>x.k=="rvl"&&hn(+String(x.key).slice(3)||1,q)<.55);if(rvc){X.cl[rvc.key]=q;X.cl["k:rvl"]=q;const s=rvc.go();if(s){n++;s.t=s.t||STY[s.k].title(s)}cand=cand.filter(x=>x.k!="rvl");continue}
+  const pool=oc.length?oc:(early&&mine+n==0&&hm.length)?hm:okc;let r=rnd()*pool.reduce((a,x)=>a+x.w,0),c=pool[0];for(const x of pool){r-=x.w;if(r<=0){c=x;break}}
   if(!OUTK.includes(c.k)&&!(early&&mine+n==0)&&rnd()>.5+.09*c.w&&q>=2)continue;
   X.cl[c.key]=q;X.cl["k:"+c.k]=q;const s=c.go();if(s){n++;s.t=s.t||STY[s.k].title(s)}cand=cand.filter(x=>x!==c)}}
 // ---- businesses: independent objectives. A firm's mood toward a state tracks how it is treated; firms expand where conditions are good.

@@ -21,6 +21,22 @@ function contestOffice(C){
  if(C.k!=="seat")return C.k;
  switch(C.ch){case "SS":return "ss";case "USH":return "ush";case "USS":return "uss";default:return "seat"}
 }
+// Real-dollar display of campaign money. The game keeps its internal units (so win odds, difficulty and saves are unchanged); every campaign dollar on screen is shown at the real scale of the office
+// being run for. Real winning-campaign anchors: U.S. House $2.79M (2022 average winner, Wikipedia "Campaign finance in the United States"); Senate about $3.96 per resident ($26.53M over the average
+// state of 6.7M); President $1.175B (Harris campaign, FEC 2024); statehouse $1.7 and state senate $1.4 per resident of the district and governor $4 per resident are documented ESTIMATES
+// (Michigan incumbents $173k and $337k, Wyoming $13k and $18k, Nebraska over $100k; Wisconsin's record 2022 governor race cost $164M). Game winner baselines (thousand game dollars, Ohio): see docs/research/campaign-money.md.
+const MNYG={seat:37,ss:92,ush:63,uss:180/11.8,gov:193/11.8,pres:560};
+function mfac(k,st){const h=G.S[st||G.home],P=h.pop*1e6,z=SIZES[h.id]||[100,40];
+ const real=k=="seat"?1.7*P/z[0]/1000:k=="ss"?1.4*P/z[1]/1000:k=="ush"?2790:k=="uss"?3.96*h.pop*1000:k=="gov"?4*h.pop*1000:1074000;
+ const game=k=="uss"||k=="gov"?MNYG[k]*h.pop:MNYG[k];return real/game}
+function moneyK(){if(G.camp)return contestOffice(G.camp);return MNYG[G.run]!=null?G.run:"seat"}
+// One money format for the whole game: usdM (util.js, takes millions) when it exists; the older local spelling is only the fallback for a build without it.
+function mnyF(d){if(typeof usdM==="function"&&Math.abs(d)>=1e6)return usdM(d/1e6);const a=Math.abs(d),t=(v,n)=>String(+v.toFixed(n));return a>=1e9?"$"+t(d/1e9,2)+" billion":a>=1e6?"$"+t(d/1e6,a>=1e7?1:2)+" million":a>=1e3?"$"+Math.round(d/1e3)+"k":"$"+Math.round(d)}
+// Office funds, salaries and the staff budget are shown in dollars too. The game's quarterly figures are "funds you direct", the part of a real office allowance a member
+// controls beyond the standing staff, so they sit at the scale of a congressional staff salary: one staffer-quarter (SAL = 5 game thousands) is about $19k, a staffer paid about $75k a year (ESTIMATE; a congressional staff pay source is still to verify).
+const OFS=3.8;
+function omny(x){return mnyF(x*1000*OFS)}
+function mny(x,k,st){const h=typeof G!=="undefined"&&G&&G.S&&G.S[st||G.home];return h?mnyF(x*1000*mfac(k||moneyK(),st)):"$"+Math.round(x)+"k"}
 const UNT=(k,st)=>k=="seat"?18:k=="ss"?30:k=="ush"?60:k=="pres"?2.5*(G.S[st||G.home].pop):4*(G.S[st||G.home].pop);
 function issuesOf(st){const s=G.S[st]||h0(),v={hou:(s.h-5)*.9,wel:(s.pov-11)/3,edu:.2,hlt:.3,inf:.15,jobs:(s.u-4.5)*.8,tax:.35};
  return Object.keys(v).map(k=>[k,v[k]+hn(st.charCodeAt(0)+st.charCodeAt(1)*7,k.charCodeAt(0))*.9]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>({k:x[0],sal:cl(.5+x[1]*.25,.35,1.4)}))}
@@ -105,9 +121,14 @@ function termsOf(C,o={}){const k=contestOffice(C),st=o.st||C.st,S=G.S[st]||h0(),
  if(!o.poll){ex.push(["Late deciders",C.hid.ld],["Turnout",C.hid.tu*(d.gnd-r.gnd)/60])}
  const nz=o.poll?0:(k=="pres"?C.hid.sw+(hn(st.charCodeAt(0)*31+st.charCodeAt(1),C.hid.sd)-.5)*3.4:C.hid.nz);
  return{D,R,x:vs({dl,ci:D.ideo,oi:R.ideo,mood,ps,iD:C.seat===D,iR:C.seat===R,sD:0,sR:0,ex,nz})}}
-function indT(C,x,D,R,st=C.st){const I=C.ind,i=cs(C,I),sa=C.k==="pres"?(C.sa?.[st]?.I||0):0,dis=cl(-(cs(C,D).fav+cs(C,R).fav)/60,0,1),t=cl(.012+.0011*i.nid+.0006*i.gnd+.012*A_(i.ad+sa)+.025*dis+.2*dis*i.nid/100*(i.gnd/100+.4)+(I.P?.015:0)+(C.seat===I?.1:0),.01,.62),pD=1/(.2+Math.abs(I.ideo-D.ideo)),pR=1/(.2+Math.abs(I.ideo-R.ideo));return{t,wD:pD/(pD+pR)}}
+function indT(C,x,D,R,st=C.st){const I=C.ind,i=cs(C,I),sa=C.k==="pres"?(C.sa?.[st]?.I||0):0,dis=cl(-(cs(C,D).fav+cs(C,R).fav)/60,0,1),t=cl(.012+.0011*i.nid+.0006*i.gnd+.012*A_(i.ad+sa)+.025*dis+.2*dis*i.nid/100*(i.gnd/100+.4)+(I.P?.015:0)+(C.seat===I?.1:0),.01,I.P||I===G.me?.62:.42),pD=1/(.2+Math.abs(I.ideo-D.ideo)),pR=1/(.2+Math.abs(I.ideo-R.ideo));return{t:I.mnr?cl(t*.25,.004,.03):t,wD:pD/(pD+pR)}}
+// An independent or minor-party candidate draws from each party's voters in proportion to the votes that party would have had and to how close
+// the candidate stands to it, and a party's nominee always keeps a core of its own voters (partisans who vote the party line): real
+// governor races show it. Colorado 2010: the Republican nominee kept 11% against a 36% independent; no nominee has finished near 2% in a statewide race.
+const CORE=.4;
+function indV(a,z){const wD=z.wD,wa=wD*a,wr=(1-wD)*(1-a),sD=wa/Math.max(1e-9,wa+wr);let lD=Math.min(z.t*sD,a*(1-CORE)),lR=Math.min(z.t*(1-sD),(1-a)*(1-CORE));return{D:a-lD,R:1-a-lR,I:lD+lR}}
 function shareOf(C,o={}){const T=termsOf(C,o),d=cl(T.x.sh,.5,99.5),P=T.x.P.filter(p=>p[0]!="Campaign money"&&Math.abs(p[1])>.001);let V={D:d/100,R:1-d/100,I:0};
- if(C.ind){const z=indT(C,T.x,T.D,T.R,o.st),a=cl(d/100,.005,.995),D0=Math.max(.001,a-z.t*z.wD),R0=Math.max(.001,1-a-z.t*(1-z.wD)),k=(1-z.t)/(D0+R0);V={D:D0*k,R:R0*k,I:z.t}}return{sh:d,P,V,D:T.D,R:T.R}}
+ if(C.ind){const z=indT(C,T.x,T.D,T.R,o.st),a=cl(d/100,.005,.995),V0=indV(a,z);V=V0}return{sh:d,P,V,D:T.D,R:T.R}}
 const winP=V=>V.I>V.D&&V.I>V.R?"I":V.D>V.R?"D":"R";
 function pollOf(C,o={}){const x=shareOf(C,{...o,poll:1}),moe=cl(6-(G.hq&&G.hq.pol?2.2:0)-Math.min(2,C.rev)*.5,2.2,7),sd=o.st?o.st.charCodeAt(0)+o.st.charCodeAt(1):0,noise=(hn(C.hid.sd*3+sd,G.n.q)-.5)*2*moe*.5;return{...x,sh:x.sh+noise,moe}}
 // ---- primaries and nominations
@@ -147,8 +168,8 @@ function primStage(C){C.prim={};for(const p of["D","R"]){const L=C.hop[p];if(!L.
   if(nR==1&&alive.length>2&&C.k!="pres"){const th=RUNOFF[C.st],r0=rounds[0].res;if(th&&r0[0].sh<th){const two=r0.slice(0,2).map(x=>alive.find(c=>c.id==x.id)),sc2=two.map(c=>[c,pScore(C,c,p)+(hn(c.id,C.hid.sd+31)-.5)*2.2]),T2=sc2.reduce((a,x)=>a+Math.exp(x[1]/1.5),0),res2=sc2.map(x=>({id:x[0].id,sh:100*Math.exp(x[1]/1.5)/T2})).sort((a,b)=>b.sh-a.sh);
    rounds[0].drop=r0.slice(2).map(x=>x.id);rounds[0].n="First ballot";rounds.push({n:"Runoff",res:res2});const rw=two.find(c=>c.id==res2[0].id);rw.mo=(rw.mo||0)+.4}}
   const w=alive.find(c=>c.id==rounds[rounds.length-1].res[0].id);C.nom[p]=w;C.prim[p]={rounds,win:w.id};
-  for(const c of L)if(c!==w){if(!c.P){chron(c,`Lost the ${PN(p)} nomination for ${kn(contestOffice(C))}`);if(c.rsk>.8&&c.amb>.7&&!C.ind&&C.k!="seat"&&rnd()<.18){C.ind=c;C.indN="Independent"}}else C.out="primary"}}
- if(!C.ind&&C.k!="seat"&&C.k!="ss"&&rnd()<(C.k=="pres"?.45:.3)){const o=Object.assign(freshFor(C.ch,0,rnd()<.5?"D":"R"),{p:"I",ideo:gs()*.55,amb:.5,yrs:1,q:.3});o.pl=pick(["Libertarian","Green","Forward Alliance","Reform"]);o.nm=o.nm;C.ind=regCand(C,o);C.indN=o.pl}
+  for(const c of L)if(c!==w){if(!c.P){chron(c,`Lost the ${PN(p)} nomination for ${kn(contestOffice(C))}`);if(c.rsk>.8&&c.amb>.7&&!C.ind&&C.k!="seat"&&rnd()<.04){C.ind=c;C.indN="Independent";c.mnr=0}}else C.out="primary"}}
+ if(!C.ind&&C.k!="seat"&&C.k!="ss"&&rnd()<(C.k=="pres"?.45:.3)){const o=Object.assign(freshFor(C.ch,0,rnd()<.5?"D":"R"),{p:"I",ideo:gs()*.55,amb:.5,yrs:1,q:.3});o.mnr=hn(o.id||0,C.yr+7)<(C.k=="pres"?.7:.92)?1:0;o.pl=pick(["Libertarian","Green","Forward Alliance","Reform"]);o.nm=o.nm;C.ind=regCand(C,o);C.indN=o.pl}
  if(C.ind)cs(C,C.ind);C.ph="gen";C.log.unshift({q:G.n.q,t:"nominations settled: "+["D","R"].map(p=>C.nom[p]?`${C.nom[p].nm} (${p})`:"").join(" vs ")})}
 // The ledger is read-only on screen render, seeded from older saves on an
 // action or quarter. A previously banked endorsement is never credited twice.
@@ -171,7 +192,7 @@ function endMarket(C){endLedger(C);if(C.depth!==1||C.ph!=="prim")return;
 function endSettle(C,w){if(!C.player||C.endSettled)return;endLedger(C);C.endSettled=1;
  for(const id of Object.keys(C.en)){const m=who(+id),cid=C.en[id];if(!m||m.P)continue;
   if(String(cid)===String(G.me.id))remember(m,w===G.me?"help":"note",w===G.me?2:-1.5,w===G.me?"your win vindicated their endorsement":"they spent their endorsement on you and you lost",0);
-  else if(w===G.me)remember(m,"rival",-1.5,"you beat the candidate they endorsed",0)}}
+  else if(w===G.me)remember(m,"rival",-3,"you beat the candidate they endorsed",0)}}
 // ---- opposing campaigns act on their own
 function buyAds(C,c,amt,scope,att){const s=cs(C,c),side=c===C.ind?"I":c.p,u0=C.k=="pres"?amt/(2.5*totPop()):amt/UNT(contestOffice(C),C.st);s.sp+=amt;s.cash-=c.P?0:amt;
  let u=u0;if(C.k=="pres"&&scope&&scope!="nat"){u=amt/UNT("pres",scope);const a=C.sa[scope]||(C.sa[scope]={D:0,R:0,I:0});a[side]=(a[side]||0)+u}else s.ad+=u0;
@@ -196,9 +217,15 @@ function aiAct(C,f){const gen=C.ph=="gen",all=gen?[C.nom.D,C.nom.R,C.ind]:[...C.
   if(s.st=="attack"&&opp&&gen){const r=hit(C,c,opp,amt/UNT(contestOffice(C),C.st)/(C.k=="pres"?totPop()*.4:1));if(opp.P&&rnd()<.5)C.atk=(C.atk||0)+1}
   if(inc&&rnd()<.5)s.end=Math.min(3,s.end+.15)}}
 // ---- resolution
+// Maine and Nebraska give two electoral votes to the statewide winner and one to the winner of each congressional district. Offsets are each district's 2024 presidential
+// margin minus its state's (points, Democratic minus Republican), from Wikipedia's 2024 results pages: ME-1 +21.60 and ME-2 -9.04 against Maine +6.94; NE-1 -12.97, NE-2 +4.59 and
+// NE-3 -53.59 against Nebraska -20.46. docs/research/state-lean-2024.md
+const EVSPLIT={ME:[14.66,-15.98],NE:[7.49,25.05,-33.13]};
+function stEV(id,lean,statewide,winOf){const v={D:0,R:0,I:0};v[statewide]+=2;for(const off of EVSPLIT[id])v[winOf(lean+off)]+=1;return v}
+function evAdd(ev,e,id){if(e.ev){for(const k in e.ev)ev[k]+=e.ev[k]}else ev[e.w]+=id=="DC"?3:ev_(G.S[id])}
 function stRes(C,id,dl){const x=shareOf(C,{st:id,dl}),w=winP(x.V);return{...x,w}}
 function resolve(C){const res={k:contestOffice(C),yr:C.yr,D:C.nom.D,R:C.nom.R,I:C.ind,st:{}};
- if(C.k=="pres"){const ev={D:0,R:0,I:0},ids=Object.keys(G.S);for(const id of ids){const r=stRes(C,id,G.S[id].lean);ev[r.w]+=ev_(G.S[id]);res.st[id]={V:r.V,sh:r.sh,w:r.w};if(id==G.home)res.P=r.P}
+ if(C.k=="pres"){const ev={D:0,R:0,I:0},ids=Object.keys(G.S);for(const id of ids){const r=stRes(C,id,G.S[id].lean);res.st[id]={V:r.V,sh:r.sh,w:r.w};if(EVSPLIT[id]){res.st[id].ev=stEV(id,G.S[id].lean,r.w,dl=>stRes(C,id,dl).w)}evAdd(ev,res.st[id],id);if(id==G.home)res.P=r.P}
   const r=stRes(C,"DC",78);ev[r.w]+=3;res.st.DC={V:r.V,sh:r.sh,w:r.w};res.ev=ev;const tot=ev.D+ev.R+ev.I,maj=ecMaj(tot),lead=ecWin(ev,maj);res.maj=maj;
   if(lead)res.w=lead;else{const ct=contingent(C,ev,res.st);res.cont=ct;res.w=ct.w}res.close=Object.entries(res.st).sort((a,b)=>Math.abs(a[1].sh-50)-Math.abs(b[1].sh-50)).slice(0,3).map(x=>x[0]+" "+f1(x[1].sh))}
  else{const r=shareOf(C,{});res.V=r.V;res.sh=r.sh;res.P=r.P;res.w=winP(r.V);res.bl=blocRes(C,r)}

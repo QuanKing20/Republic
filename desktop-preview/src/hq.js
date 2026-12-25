@@ -14,7 +14,7 @@ function primH(C,me,pst,pwhy){const p=me.p,field=(C.hop[p]||[]).slice().sort((a,
  const lead=field[0],gaps=pwhy&&pwhy.rows.length?pwhy.rows.map(r=>`<div class="prw"><span><b>${esc(r.label)}</b><small>${esc(r.help)}</small></span><b class="up">+${f1(r.gain)} pts</b></div>`).join(""):"";
  return `<div class="c pcard"><h3>${ic("people",14)} The primary <small class="m">— ${PN(p)} nomination, ${C.yr}</small></h3>
  <p class="m" style="margin-top:0">Your standing among ${PN(p)} primary voters. ${C.k=="pres"?"Delegates are decided round by round; ":"The nomination is decided in one round; "}this standing, not the general-election poll, is what you have to move.</p>
- ${rows}${lead?lead!==me?`<p class="m" style="margin:6px 0 0">${esc(lead.nm)} leads the field with ${pc(pst[lead.id]||0)}.${my>0&&my<1?" You are on the board, but not yet a threat.":""}</p>`:`<p class="m" style="margin:6px 0 0">You lead the field. Front-runners lose primaries when they stop working the party.</p>`:""}
+ ${rows}${lead?lead!==me?`<p class="m" style="margin:6px 0 0">${esc(lead.nm)} leads the field with ${pc(pst[lead.id]||0)}.${my>0&&my<1?" You are on the board, but not yet a threat.":""}</p>`:`<p class="m" style="margin:6px 0 0">${field.length<2?`No other candidate has filed in this primary. Nothing is decided until the votes are counted, so keep working the party.`:"You lead the field. Front-runners lose primaries when they stop working the party."}</p>`:""}
  ${gaps?`<h3 class="ch" style="margin-top:12px">Where the primary is decided</h3><p class="m" style="margin:2px 0 4px">Against <b>${esc(pwhy.lead.nm)}</b>, these are the largest differences the party weighs. Each figure is the share you would gain if you were level with them on that measure today.</p>${gaps}`:""}
  ${my<1?`<p class="m" style="margin-top:8px">Nothing here can be bought in a single quarter: recognition, organization and endorsements are built over several, and a challenger who does that becomes credible.</p>`:""}</div>`}
 // Campaign strategy is a briefing, not a hidden difficulty adjustment. All actions use existing handlers.
@@ -24,7 +24,7 @@ function campaignBriefH(C,pwhy){
  const cost=adAmt(C,0,"nat"),gap=pwhy?.rows?.find(r=>["nid","fav","ad","gnd","end","party"].includes(r.k));
  const choices=[],add=(t,d,action,disabled=false)=>choices.push({t,d,action,disabled});
  if(G.cap>0&&G.cash<cost+ hqPayroll(C))add("Raise campaign funds","Reserve enough money for field work and staff payroll.","fund()");
- if(primary&&gap?.k==="gnd"||s.gnd<20){const p=fieldOffer(C,s,0);add("Strengthen field organization",`$${p.cost}k of paid organizers adds ${f1(p.gain)} points to your ground game now; 35% fades each quarter.`,"fieldBuy(0)",!!p.reason)}
+ if(primary&&gap?.k==="gnd"||s.gnd<20){const p=fieldOffer(C,s,0);add("Strengthen field organization",`${mny(p.cost)} of paid organizers adds ${f1(p.gain)} points to your ground game now; 35% fades each quarter.`,"fieldBuy(0)",!!p.reason)}
  if(primary&&gap?.k==="end")add("Pursue endorsements","Open campaign activities to ask available political and community backers.","jumpCamp()");
  if(primary&&gap?.k==="ad")add("Buy record advertising","Exposure can improve recognition; it fades each quarter.","adBuy('rec',0)",G.cash<cost);
  if(!C.debated&&q<=b+2&&q>=b&&s.prep<2)add("Prepare for the debate","Each preparation session costs one schedule slot.","prepDebate()",G.cap<1);
@@ -61,7 +61,7 @@ function vE(){const C=G.camp,me=G.me,nx=NEXTY(),o=runOpts(nx),ap=(G.apH||[]).sli
  ${C.ind&&C.ind!==me?`<div class="c"><h3>Third-party candidate</h3>${candH(C,C.ind)}<small class="m">An independent splits the vote${C.ind.ideo*(me.p=="D"?-1:1)>0?" against your party’s side":""}.</small></div>`:""}
  ${C.prim&&C.prim[me.p]?`<div class="c"><h3>${PN(me.p)} primary result</h3>${C.prim[me.p].rounds.map(r=>`<div class="n"><small class="m">${esc(r.n)}</small> ${r.res.map(x=>`${esc((who(x.id)||{nm:"?"}).nm)} ${f1(x.sh)}%`).join(" · ")}${r.drop?` <small class="m">(${esc((who(r.drop[0])||{nm:""}).nm)} withdraws)</small>`:""}</div>`).join("")}</div>`:""}
  <div class="c"><h3>${ic("people",14)} ${pr&&!pe?"Your rivals for the nomination":"Your opponents"}</h3>${riv.length?riv.map(c=>candH(C,c,{prim:pr&&Number.isFinite(pst[c.id])?f1(pst[c.id])+"%":""})).join(""):`<p class="m">No named opponent yet; the field settles after the primary.</p>`}</div>
- ${inR?`<div class="c" id="campaign"><h3>${ic("coin",14)} Campaign activities <small class="m">— $${Math.round(G.cash)}k in hand · ${G.cap} slot${G.cap==1?"":"s"} left</small></h3>
+ ${inR?`<div class="c" id="campaign"><h3>${ic("coin",14)} Campaign activities <small class="m">— ${mny(Math.round(G.cash))} in hand · ${G.cap} slot${G.cap==1?"":"s"} left</small></h3>
  <p class="m">Money buys exposure that fades each quarter; time in the field builds lasting standing but takes you away from your office${C.abs?` (${C.abs} campaign day${C.abs>1?"s":""} so far)`:""}. Your message: <b>${esc(tr.t)}</b> <small>(${tr.kind=="delivered"?"you delivered it":tr.kind=="tried"?"you only tried":"nothing behind it"})</small>.</p>
  <div class="g" style="grid-template-columns:repeat(auto-fill,minmax(215px,1fr))">
  <div class="k"><b>Fundraise</b><small class="m" style="display:block">A slot of calls and dinners. ${rushHint()}</small><button onclick="fund()"${locks.slot}>Raise money</button></div>
@@ -114,7 +114,7 @@ function campaignAdButton(C,kind,t,opp,scope="nat",label=""){
  const stateArg=scope==="nat"?"":",'"+scope+"'";
  const after=G.cash-q.cost;
  const tip=(q.reason||`Funds after purchase: ${hqMoney(after)}`+(after+1e-9<hqPayroll(C)?" · Below quarterly payroll":""))+outlookTip(adOutlook(C,kind,t,scope,opp));
- return `<button type="button" class="s" onclick="adBuy('${kind}',${t}${stateArg})" title="${esc(tip)}" ${q.reason?"disabled":""}>${label}$${q.cost}k${q.reason?"":" · "+outlookShort(adOutlook(C,kind,t,scope,opp))+" pts"}</button>`;
+ return `<button type="button" class="s" onclick="adBuy('${kind}',${t}${stateArg})" title="${esc(tip)}" ${q.reason?"disabled":""}>${label}${mny(q.cost)}${q.reason?"":" · "+outlookShort(adOutlook(C,kind,t,scope,opp))+" pts"}</button>`;
 }
 function campaignSchedule(C,s){
  const full=G.cap<1?"No schedule slots left this quarter.":"";

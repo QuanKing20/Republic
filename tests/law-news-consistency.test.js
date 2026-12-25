@@ -14,10 +14,10 @@ function play(sd) {
   const r = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap[0],e=s.lg[6],raw={dp:h0().pov-s.pov};return {res:s.res,e:{du:e.du,dp:e.dp,dh:e.dh},bd:e.bd,rawdp:+raw.dp.toFixed(2),done:!!s.done,dig:(G.dig||[]).map(d=>typeof d=="string"?d:(d.t||d.x||JSON.stringify(d))).filter(t=>/6 quarters on/.test(t))}})())`));
   return r;
 }
-function scenario() { for (const sd of [7, 8, 9, 10, 11, 12]) { const r = play(sd); if (r.done && Math.abs(r.rawdp - r.e.dp) > .5) return { ...r, sd }; } return null; }
+function scenario() { for (const sd of [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) { const r = play(sd); if (r.done && Math.abs(r.rawdp - r.e.dp) > .5) return { ...r, sd }; } return null; }
 test("OH, income tax +1 enacted after 6 quarters: the six-quarter record equals the review and the digest quotes it", () => {
   const r = scenario();
-  assert.ok(r, "scenario: the raw before-and-after poverty change differs from the review by more than 0.5 in one of six seeds");
+  assert.ok(r, "scenario: the raw before-and-after poverty change differs from the review by more than 0.5 in one of fourteen seeds");
   assert.deepEqual(r.res, r.e, "the record the career page quotes is the review's figure");
   assert.equal(r.dig.length, 1);
   const q = r.bd && Math.abs(r.e.dp) < .5 * r.bd.p;

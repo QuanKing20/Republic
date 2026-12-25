@@ -149,7 +149,7 @@ function lawRecordHead(L,h,overlay){
  <p class="m">For an active statute, draft “Repeal law #123” or “Amend law #123 to …” using the actual number shown below. ● fully supported · ◐ partially supported.</p></div>${L.length?`<div class="c law-record-no-match" ${shown?"hidden":""}>No records match the selected filters.</div>`:""}`;
 }
 function lawBaselineH(h){
- const tm=k=>typeof calTerm==="function"&&calTerm(G.home,k)?calTerm(G.home,k).replace(" term",""):null,rows=[["Income tax",f1(h.tx.inc)+"%"],["Sales tax",f1(h.tx.sal)+"%"],["Corporate tax",f1(h.tx.corp)+"%"],["Property tax",f1(h.tx.prop)+"%"],["Minimum wage","$"+f2(h.mw)+" an hour"],["Regulation",f1(h.reg)+" on a 0 to 10 scale (5 is typical)"],["State House term",tm("seat")],["State Senate term",tm("ss")],["Governor’s term",tm("gov")]].filter(r=>r[1]);
+ const tm=k=>typeof calTerm==="function"&&calTerm(G.home,k)?calTerm(G.home,k).replace(" term",""):null,rows=[["Income tax, top rate",f1(h.tx.inc)+"%"],["Sales tax, state rate",f1(h.tx.sal)+"%"],["Corporate tax, top rate",f1(h.tx.corp)+"%"],["Property tax",f1(h.tx.prop)+"%"],["Minimum wage","$"+f2(h.mw)+" an hour"],["Regulation",f1(h.reg)+" on a 0 to 10 scale (5 is typical)"],["State House term",tm("seat")],["State Senate term",tm("ss")],["Governor’s term",tm("gov")]].filter(r=>r[1]);
  return `<div class="c law-baseline"><h3>Rules in force today in ${esc(sn(G.home))}</h3><p class="m">The framework the state already has. This is not a law you passed: it is the state’s current tax rates, wage floor and terms of office, and it changes only when a law above, a court or a later election changes it.</p><div class="law-register-summary" style="grid-template-columns:repeat(3,1fr)">${rows.map(r=>`<div><b>${esc(r[1])}</b><small>${esc(r[0])}</small></div>`).join("")}</div></div>`}
 function vLaws(){const h=G.S[G.home],qn=q=>qlab(q),big=n=>n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?Math.round(n/1e3)+"k":String(Math.round(n*100)/100);
  const L=[...(h.laws||[])].reverse(),overlay=typeof CH52!=="undefined"&&CH52.on(),head=lawRecordHead(L,h,overlay);
@@ -197,10 +197,10 @@ function dossierRibbonH(ap){
  ${ribbonMetric(job?"appr":"nid",job?"Job approval":"Name recognition",rating+"%",job?"Public job rating":"Voters who know you",meter)}
  ${ribbonMetric("slots","Quarter schedule",open+" / "+mx,"Actions available",slots)}
  ${job?`<div class="dossier-group" role="group" aria-label="Office resources">
- ${ribbonMetric("bud",budLabel(),"$"+Math.round(G.bud||0)+"k",budTip())}
+ ${ribbonMetric("bud",budLabel(),omny(G.bud||0),budTip())}
  ${ribbonMetric("staff",staffLabel(),staffVal(),staffTip())}
  </div>`:`${ribbonMetric("org","Volunteers",String(Math.round(G.me.oo?.org||0)),"Your volunteer network")}${ribbonMetric("allies","Party allies",String(CHALL.flatMap(members).filter(m=>!m.P&&m.p===G.me.p&&m.rel>=8).length),"Support in your party")}`}
- ${ribbonMetric("funds","Campaign funds","$"+Math.round(G.cash)+"k","Campaign cash on hand")}
+ ${ribbonMetric("funds","Campaign funds",mny(Math.round(G.cash)),"Campaign cash on hand")}
  </div><button class="s dossier-guide" onclick="openGuide()" data-t="Open the guide to this screen. Shortcut: H" aria-label="Guide to this screen">${ic("help",18)}<span>Guide</span></button></header>`;
 }
 const dKey=()=>PRO+"|"+HLP+"|"+MNU;

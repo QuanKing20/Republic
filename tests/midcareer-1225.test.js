@@ -10,6 +10,7 @@ function career(st, seed, quarters) {
   for (let i = 0; i < quarters; i++) run("try{G.mm=[];if(G.en)enClose();G.inbox=[];tick(1);G.mm=[];if(G.en)enClose()}catch(e){}");
   return run;
 }
+
 test("a long lawbook folds each record to one line and opens only the two newest", () => {
   const run = career("OH", 5, 20);
   const n = run("(G.S[G.home].laws||[]).length");
@@ -21,10 +22,12 @@ test("a long lawbook folds each record to one line and opens only the two newest
   assert.match(html, /<span class="law-fold-n">\d+ provisions?<\/span>/);
   assert.match(html, /Rules in force today/);
 });
+
 test("the closed-story fold rule exists in the markup source", () => {
   const src = require("fs").readFileSync(require("path").join(ROOT, "src/storyui.js"), "utf8");
   assert.match(src, /<details class="case-record"\$\{!full&&s\.open\?" open":""\}>/);
 });
+
 test("the federal budget panel says so when nothing is requested", () => {
   const run = runtime(ROOT);
   run(`render=()=>{};startFresh();newGame({st:"OH",pt:"D",sd:3,nm:"Dana Whitfield",start:"office",age:40,se:"comp"});G.intro=0;MN.on=0`);
@@ -53,6 +56,15 @@ test("the first-in-line card names the vice president or lieutenant governor and
   const src = fs.readFileSync(path.join(ROOT, "src/exgov.js"), "utf8");
   assert.match(src, /xgSuccH/);
   assert.match(src, /aria-labelledby="xga-s"/, "without a label the office-graphics pass moves it into the side rail");
+});
+
+test("a removal from office has its own big-moment mood and ceremony scene", () => {
+  const run = runtime(ROOT);
+  run(`render=()=>{};startFresh();newGame({st:"OH",pt:"D",sd:3,nm:"Dana Whitfield",start:"office",age:40,se:"comp"});G.intro=0;MN.on=0;G.mm=[];
+    moment("removed12","Convicted and removed","You were removed from office",[["The vote:","80 to convict, 20 to acquit; two thirds were needed."],["Who takes the oath:","Cliff Hughes (D) takes the oath as President."]])`);
+  assert.equal(run(`momentH().match(/data-mood="([a-z]+)"/)[1]`), "removed");
+  assert.match(run(`momentH()`), /80 to convict, 20 to acquit; two thirds were needed\./);
+  assert.equal(run(`momentScene(G.mm[0])`).length > 0, true);
 });
 
 test("a long lawbook keeps the newest eight open to read and folds the earlier laws", () => {
@@ -92,24 +104,6 @@ test("at 1600 px and wider the candidates sit side by side and the story pairs w
   assert.match(src, /case-pair[^]*story-now[^]*case-stakes/);
 });
 
-test("large amounts read as billions, not $27038M (27038 is $27 billion)", () => {
-  const run = runtime(ROOT);
-  run(`render=()=>{}`);
-  const eq = (code, want) => assert.equal(run(code), want, code);
-  eq("usdM(27038)", "$27 billion"); eq("usdM(12500)", "$12.5 billion"); eq("usdM(1000)", "$1 billion"); eq("usdM(9500)", "$9.5 billion");
-  eq("usdM(840)", "$840 million"); eq("usdM(12.46)", "$12.5 million"); eq("usdM(0.526)", "$526,000"); eq("usdM(-2500)", "\u2212$2.5 billion");
-  eq("usdM(999.6)", "$1 billion"); eq("usdM(999.4)", "$999 million"); eq("usdM(99.96)", "$100 million"); eq("usdM(1250000)", "$1.3 trillion");
-  eq("usdM(0.0004)", "$400"); eq("usdM(0.9996)", "$1 million"); eq("usdM(NaN)", "$0");
-  eq("usdMs(27038)", "$27B"); eq("usdMs(840)", "$840M"); eq("usdMs(0.526)", "$526k");
-  // every older writer goes through it
-  eq("moneyM(1500)", "$1.5 billion"); eq("sxM(840)", "$840 million"); eq("enUsd(12500)", "$12.5 billion");
-  eq("fiscalMoney(27038)", "$27 trillion");
-  run(`startFresh();newGame({st:"OH",pt:"D",sd:3,nm:"Dana Whitfield",start:"office",age:40,se:"comp"})`);
-  const d = run(`Dleg({t:"sp",k:"hou",d:1e5},G.S[G.home])`);
-  assert.doesNotMatch(d, /\$\d{4,}M/, d);
-  assert.match(d, /\$\d[\d.,]* (million|billion|trillion) a year/, d);
-});
-
 test("a story shows the person it is about, not the first member in chamber order", () => {
   const run = career("OH", 5, 1);
   run(`G.pool[91001]={id:91001,nm:"Quentin Marlowe",p:"R"};G.pool[91002]={id:91002,nm:"Odessa Vance",p:"D"}`);
@@ -146,6 +140,44 @@ test("the reporting period sits in the title block, not on the picture", () => {
 test("the office brief does not call a barred candidate a contender", () => {
   const src = fs.readFileSync(path.join(ROOT, "src/elections.js"), "utf8");
   assert.match(src, /lg\.ok \? vv\.lbl : \(lg\.perm \? "barred by law" : "cannot run yet"\)/);
+});
+
+test("an office that is not on the ballot says why before 'Nothing to declare'", () => {
+  const src = fs.readFileSync(path.join(ROOT, "src/elections.js"), "utf8");
+  assert.match(src, /\$\{esc\(a\.why\)\} Nothing to declare for this office this cycle\./);
+});
+
+test("large amounts read as billions, not $27038M (27038 is $27 billion)", () => {
+  const run = runtime(ROOT);
+  run(`render=()=>{}`);
+  const eq = (code, want) => assert.equal(run(code), want, code);
+  eq("usdM(27038)", "$27 billion"); eq("usdM(12500)", "$12.5 billion"); eq("usdM(1000)", "$1 billion"); eq("usdM(9500)", "$9.5 billion");
+  eq("usdM(840)", "$840 million"); eq("usdM(12.46)", "$12.5 million"); eq("usdM(0.526)", "$526,000"); eq("usdM(-2500)", "\u2212$2.5 billion");
+  eq("usdM(999.6)", "$1 billion"); eq("usdM(999.4)", "$999 million"); eq("usdM(99.96)", "$100 million"); eq("usdM(1250000)", "$1.3 trillion");
+  eq("usdM(0.0004)", "$400"); eq("usdM(0.9996)", "$1 million"); eq("usdM(NaN)", "$0");
+  eq("usdMs(27038)", "$27B"); eq("usdMs(840)", "$840M"); eq("usdMs(0.526)", "$526k");
+  // every older writer goes through it
+  eq("moneyM(1500)", "$1.5 billion"); eq("sxM(840)", "$840 million"); eq("enUsd(12500)", "$12.5 billion");
+  eq("fiscalMoney(27038)", "$27 trillion");
+  run(`startFresh();newGame({st:"OH",pt:"D",sd:3,nm:"Dana Whitfield",start:"office",age:40,se:"comp"})`);
+  const d = run(`Dleg({t:"sp",k:"hou",d:1e5},G.S[G.home])`);
+  assert.doesNotMatch(d, /\$\d{4,}M/, d);
+  assert.match(d, /\$\d[\d.,]* (million|billion|trillion) a year/, d);
+});
+
+test("the gold nominate button never marks a candidate with ethics questions or a thin resume", () => {
+  const run = career("OH", 5, 1);
+  const html = run(`xgNomH({id:7,ag:"edu",cands:[{nm:"A One",p:"D",job:"x",cmp:.7,int:.3,ideo:0,id:1},{nm:"B Two",p:"D",job:"x",cmp:.3,int:.9,ideo:0,id:2}],proj:[{ok:true,y:60,n:30,nv:0},{ok:true,y:50,n:40,nv:0}]},"F",true)`);
+  const gold = [...html.matchAll(/<button class="([^"]*)" onclick="xNom\(7,(\d)\)"/g)].filter(m => m[1] === "");
+  assert.equal(gold.length, 0, "no candidate qualifies, so nobody is gold");
+  const ok = run(`xgNomH({id:7,ag:"edu",cands:[{nm:"A One",p:"D",job:"x",cmp:.7,int:.3,ideo:0,id:1},{nm:"B Two",p:"D",job:"x",cmp:.6,int:.9,ideo:0,id:2}],proj:[{ok:true,y:60,n:30,nv:0},{ok:true,y:50,n:40,nv:0}]},"F",true)`);
+  assert.match(ok, /<button class="" onclick="xNom\(7,1\)" title="Best chance of confirmation/);
+});
+
+test("a stacked bar names every segment and its value for screen readers", () => {
+  const run = runtime(ROOT);
+  const h = run(`stackBarH([[30,"#111","Rent"],[70,"#222","Food"]],{title:"Spending"})`);
+  assert.match(h, /aria-label="Spending: Rent 30%, Food 70%"/);
 });
 
 test("a bar that waiting cannot lift is a flag on the eligibility result, not a reading of its wording", () => {
@@ -196,25 +228,6 @@ test("the editors' note on an election gives a view tied to the paper, and the r
   const road = run(`(G.off=0,cpRoadH())`);
   assert.match(road, /limits members to \d+ years/);
   assert.match(road, /class="cp-dot cp-barred"/);
-});
-
-test("the gold nominate button never marks a candidate with ethics questions or a thin resume", () => {
-  const run = career("OH", 5, 1);
-  const html = run(`xgNomH({id:7,ag:"edu",cands:[{nm:"A One",p:"D",job:"x",cmp:.7,int:.3,ideo:0,id:1},{nm:"B Two",p:"D",job:"x",cmp:.3,int:.9,ideo:0,id:2}],proj:[{ok:true,y:60,n:30,nv:0},{ok:true,y:50,n:40,nv:0}]},"F",true)`);
-  const gold = [...html.matchAll(/<button class="([^"]*)" onclick="xNom\(7,(\d)\)"/g)].filter(m => m[1] === "");
-  assert.equal(gold.length, 0, "no candidate qualifies, so nobody is gold");
-  const ok = run(`xgNomH({id:7,ag:"edu",cands:[{nm:"A One",p:"D",job:"x",cmp:.7,int:.3,ideo:0,id:1},{nm:"B Two",p:"D",job:"x",cmp:.6,int:.9,ideo:0,id:2}],proj:[{ok:true,y:60,n:30,nv:0},{ok:true,y:50,n:40,nv:0}]},"F",true)`);
-  assert.match(ok, /<button class="" onclick="xNom\(7,1\)" title="Best chance of confirmation/);
-});
-test("a stacked bar names every segment and its value for screen readers", () => {
-  const run = runtime(ROOT);
-  const h = run(`stackBarH([[30,"#111","Rent"],[70,"#222","Food"]],{title:"Spending"})`);
-  assert.match(h, /aria-label="Spending: Rent 30%, Food 70%"/);
-});
-
-test("an office that is not on the ballot says why before 'Nothing to declare'", () => {
-  const src = fs.readFileSync(path.join(ROOT, "src/elections.js"), "utf8");
-  assert.match(src, /\$\{esc\(a\.why\)\} Nothing to declare for this office this cycle\./);
 });
 
 test("two results with the same headline keep separate charts, and a split presidential result says so", () => {

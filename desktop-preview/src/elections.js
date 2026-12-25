@@ -219,7 +219,7 @@ function elActionsH(v, C) {
   const tr = theme(), blocks = elActionBlocks(C);
   const trKind = tr.kind === "delivered" ? "you delivered it" : tr.kind === "tried" ? "you only tried" : "nothing behind it";
   const intro = `<p class="el-note el-action-note">Money fades; field builds standing; trail days take you from your office${C.abs ? ` (${C.abs} day${C.abs > 1 ? "s" : ""} so far)` : ""}. Message: <b>${esc(tr.t)}</b> <small>(${trKind})</small>.</p>${elMsgH(C)}`;
-  const meta = `$${Math.round(G.cash)}k in hand · ${G.cap} slot${G.cap == 1 ? "" : "s"} left`;
+  const meta = `${mny(Math.round(G.cash))} in hand · ${G.cap} slot${G.cap == 1 ? "" : "s"} left`;
   if (v === "C") {
     const groups = ["Money", "Persuasion", "Field", "Schedule"];
     return `<section id="campaign" class="el-panel el-c-ops el-actions el-v-c" aria-labelledby="campaign-title"><header class="el-ph"><div class="el-ph-t"><span class="el-kicker">Deployment console</span><h2 id="campaign-title">Campaign operations</h2></div><span class="el-ph-meta">${esc(meta)}</span></header>${intro}<div class="el-ops-groups">${groups.map(g => `<div class="el-ops-group"><h3 class="el-subhead">${g}</h3><div class="el-ops-rows">${blocks.filter(b => b.group === g).map(b => `<div class="el-op-row"><div class="el-op-copy"><b>${esc(b.title)}</b><small>${esc(b.copy)}</small></div><div class="el-op-ctl">${b.buttons}</div><small class="el-op-meta">${esc(b.meta)}</small></div>`).join("")}</div></div>`).join("")}</div></section>`;
@@ -295,7 +295,7 @@ function elContextNoCampH(v) {
 function elOfficialTop() { const h = typeof officialH === "function" ? officialH() : ""; return h ? `<div class="el-official">${h}</div>` : ""; }
 function elFinanceC(C) {
   const live = elLive(C), payroll = C && !C.dead ? hqPayroll(C) : 0, funds = G.cash, runway = payroll > 0 ? Math.floor(funds / payroll) : null;
-  return `<section class="el-panel el-c-finance el-v-c" aria-labelledby="el-finance-title"><header class="el-ph"><div class="el-ph-t"><span class="el-kicker">Resource picture</span><h2 id="el-finance-title">Finances</h2></div></header><dl class="el-c-fin"><div><dt>Cash on hand</dt><dd>${elMoney(funds)}</dd></div><div><dt>Quarterly payroll</dt><dd>${live || payroll ? elMoney(payroll) : "—"}</dd></div><div><dt>Payroll runway</dt><dd>${runway == null ? "No staff cost" : runway + " quarter" + (runway === 1 ? "" : "s")}</dd></div><div><dt>Schedule slots</dt><dd>${G.cap} / ${slotMax()}</dd></div></dl><p class="el-note">${live ? "Staff and advertising draw on campaign funds. A paid ad buy costs from " + `$${adAmt(C, 0, "nat")}k.` : payroll ? "Retained staff are still paid. Release them below to reduce costs." : "Fundraising builds the campaign account before filing."}</p></section>`;
+  return `<section class="el-panel el-c-finance el-v-c" aria-labelledby="el-finance-title"><header class="el-ph"><div class="el-ph-t"><span class="el-kicker">Resource picture</span><h2 id="el-finance-title">Finances</h2></div></header><dl class="el-c-fin"><div><dt>Cash on hand</dt><dd>${elMoney(funds)}</dd></div><div><dt>Quarterly payroll</dt><dd>${live || payroll ? elMoney(payroll) : "—"}</dd></div><div><dt>Payroll runway</dt><dd>${runway == null ? "No staff cost" : runway + " quarter" + (runway === 1 ? "" : "s")}</dd></div><div><dt>Schedule slots</dt><dd>${G.cap} / ${slotMax()}</dd></div></dl><p class="el-note">${live ? "Staff and advertising draw on campaign funds. A paid ad buy costs from " + `${mny(adAmt(C, 0, "nat"))}.` : payroll ? "Retained staff are still paid. Release them below to reduce costs." : "Fundraising builds the campaign account before filing."}</p></section>`;
 }
 // ---------------------------------------------------------------------------------------------------- three compositions
 function elDesignA() {
@@ -388,19 +388,19 @@ function cpRoadH() {
     let o, lg, ups;
     try { o = officeFor(k); lg = legal(k); ups = ys.map(y => calNext(k, null, y) === y); } catch (e) { continue; }
     if (!o || !ups.some(Boolean)) continue;
-    const st = k === held ? "held" : lg.ok ? "open" : lg.perm ? "barred" : "wait";
+    const fixable = !lg.ok && !lg.perm && /^you need /.test(lg.bar || ""), st = k === held ? "held" : lg.ok ? "open" : lg.perm ? "barred" : fixable ? "fix" : "wait";
     const own = k == "seat" && G.off == 0 && pch() == "SH" ? "SH" : k == "ss" && G.off == 3 ? "SS" : "", tl = st == "held" && own ? tlimOf(G.home, own) : 0;
     // years in office at each election (the same rule eligP uses): past the limit, the seat can no longer be run for
     const capped = ys.map(y => !!tl && (((G.me.hy || {})[G.off] || 0) + Math.max(0, y + .85 - yNow())) >= tl - .01);
     const lim = st == "held" && (lg.perm || capped[0]);
-    rows.push({ k, t: o.t, ups, st, lim, capped, tl, why: st == "held" ? (lim ? "You hold this office; the law bars another term" : tl && capped.some(Boolean) ? `You hold this office; ${sn(G.home)} limits members to ${tl} years` : "You hold this office") : st == "open" ? "Open to you" : st == "barred" ? "Barred by law" : "Cannot run yet" });
+    rows.push({ k, t: o.t, ups, st, lim, capped, tl, why: st == "held" ? (lim ? "You hold this office; the law bars another term" : tl && capped.some(Boolean) ? `You hold this office; ${sn(G.home)} limits members to ${tl} years` : "You hold this office") : st == "open" ? "Open to you" : st == "barred" ? "Barred by law" : st == "fix" ? esc("Open once you have it: " + lg.bar.split(" (")[0]) : lg.bar ? esc("Cannot run yet: " + lg.bar.split(" (")[0]) : "Cannot run yet", full: lg.bar ? esc((st == "fix" ? "Open once you have it: " : "Cannot run yet: ") + lg.bar) : "" });
   }
   if (!rows.length) return "";
-  const first = rows.filter(r => r.st == "open" || (r.st == "held" && !r.lim)).map(r => ({ r, y: ys[r.ups.findIndex((u, i) => u && !(r.capped && r.capped[i]))] })).filter(x => x.y).sort((a, b) => a.y - b.y)[0];
+  const first = rows.filter(r => r.st == "open" || r.st == "fix" || (r.st == "held" && !r.lim)).map(r => ({ r, y: ys[r.ups.findIndex((u, i) => u && !(r.capped && r.capped[i]))] })).filter(x => x.y).sort((a, b) => a.y - b.y || ({ held: 0, open: 1, fix: 2 }[a.r.st] - { held: 0, open: 1, fix: 2 }[b.r.st]))[0];
   const head = first ? `Your next chance: ${first.r.t}, ${first.y}` : "No race is open to you in the next ten years";
   const th = ys.map((y, i) => `<th scope="col" class="${i == 0 ? "now" : ""}">${y}</th>`).join("");
-  const body = rows.map(r => `<tr class="cpr-${r.st}"><th scope="row">${esc(r.t)}<small>${r.why}</small></th>${r.ups.map((u, i) => `<td class="${i == 0 ? "now" : ""}">${u ? `<i class="cp-dot cp-${r.capped && r.capped[i] ? "barred" : r.st}" title="${esc(r.t)}, ${ys[i]}: ${r.capped && r.capped[i] ? "term limit reached" : r.why}"></i><span class="cp-sr">${r.why}</span>` : ""}</td>`).join("")}</tr>`).join("");
-  return `<section class="cp cp-road" aria-labelledby="cp-road-t"><header><span class="cp-kick">The road ahead</span><h2 id="cp-road-t">${esc(head)}</h2></header><div class="cp-scroll"><table><caption class="cp-sr">Election years for each office over the next ten years. A dot is a general election.</caption><thead><tr><td></td>${th}</tr></thead><tbody>${body}</tbody></table></div><footer class="cp-leg"><span><i class="cp-dot cp-held"></i>You hold it</span><span><i class="cp-dot cp-open"></i>Open to you</span><span><i class="cp-dot cp-wait"></i>Cannot run yet</span><span><i class="cp-dot cp-barred"></i>Barred by law</span><small>Eligibility is shown as of today.</small></footer></section>`;
+  const body = rows.map(r => `<tr class="cpr-${r.st}"><th scope="row">${esc(r.t)}<small>${r.why}</small></th>${r.ups.map((u, i) => `<td class="${i == 0 ? "now" : ""}">${u ? `<i class="cp-dot cp-${r.capped && r.capped[i] ? "barred" : r.st}" title="${esc(r.t)}, ${ys[i]}: ${r.capped && r.capped[i] ? "term limit reached" : r.full || r.why}"></i><span class="cp-sr">${r.why}</span>` : ""}</td>`).join("")}</tr>`).join("");
+  return `<section class="cp cp-road" aria-labelledby="cp-road-t"><header><span class="cp-kick">The road ahead</span><h2 id="cp-road-t">${esc(head)}</h2></header><div class="cp-scroll"><table><caption class="cp-sr">Election years for each office over the next ten years. A dot is a general election.</caption><thead><tr><td></td>${th}</tr></thead><tbody>${body}</tbody></table></div><footer class="cp-leg"><span><i class="cp-dot cp-held"></i>You hold it</span><span><i class="cp-dot cp-open"></i>Open to you</span><span><i class="cp-dot cp-fix"></i>Open once you pay or collect signatures</span><span><i class="cp-dot cp-wait"></i>Cannot run yet</span><span><i class="cp-dot cp-barred"></i>Barred by law</span><small>Eligibility is shown as of today.</small></footer></section>`;
 }
 function cpCareerH() {
   const ms = G.ms || [], held = cpHeld(), me = G.me, yr = x => (String(x.q).match(/\d{4}/) || [""])[0];
@@ -415,6 +415,44 @@ function cpCareerH() {
   if (held) { const y = calNext(held, null, NEXTY()); if (y) nx = `<li class="cp-next"><i class="cp-dot cp-open"></i><time>Election Day ${y}</time><span>${esc(officeFor(held).t)}</span></li>`; }
   else { const y = ["seat", "gov", "ush", "uss", "pres"].map(k => { try { return calNext(k, null, NEXTY()); } catch (e) { return null; } }).filter(Boolean).sort()[0]; if (y) nx = `<li class="cp-next"><i class="cp-dot cp-open"></i><time>${y}</time><span>The next general election</span></li>`; }
   return `<section class="cp cp-career" aria-label="Your career"><ol class="cp-tl">${nodes.join("")}${nx}</ol></section>`;
+}
+
+// ---- Energy: capacity by source with what is coming, the reserve margin against the planners' band, and the pipeline on a clock.
+function cpEnergyH() {
+  if (typeof ENSUB != "undefined" && ENSUB !== "st") return "";
+  const st = G.S[G.home], E = st && st.en; if (!E || !E.c) return "";
+  const pj = (E.pj || []).filter(j => j.st == "permit" || j.st == "build");
+  const have = ENS.map(k => [k, E.c[k] || 0]).filter(x => x[1] > .005), add = {}; pj.forEach(j => { add[j.src] = (add[j.src] || 0) + j.gw; });
+  const tot = have.reduce((a, x) => a + x[1], 0) + Object.values(add).reduce((a, b) => a + b, 0) || 1;
+  const seg = have.map(([k, v]) => `<i style="flex:${v};background:${ENC[k]}" data-t="${esc(ENN[k] + ": " + f1(v) + " GW")}"></i>`).join("") + Object.entries(add).map(([k, v]) => `<i class="cpe-new" style="flex:${v};--c:${ENC[k]}" data-t="${esc("Coming: " + ENN[k] + " " + f1(v) + " GW")}"></i>`).join("");
+  const leg = have.map(([k, v]) => `<span><i style="background:${ENC[k]}"></i>${esc(ENN[k])} ${f1(v)} GW</span>`).join("") + (pj.length ? `<span><i class="cpe-new" style="--c:#aaa"></i>hatched = coming</span>` : "");
+  const rm = Math.round(E.rm * 100), pos = Math.max(0, Math.min(100, E.rm / .3 * 100)), tone = E.rm < .08 ? "bad" : E.rm < .15 ? "thin" : "ok";
+  const gauge = `<div class="cpe-gauge" role="img" aria-label="Spare capacity ${rm} percent of the summer peak; planners want 15 to 20 percent"><div class="cpe-band" style="left:50%;width:16.7%"></div><div class="cpe-mark cpe-${tone}" style="left:${pos}%"><b>${rm}%</b></div></div><div class="cpe-ticks"><span>0</span><span>15–20% wanted</span><span>30%</span></div>`;
+  const mx = Math.max(4, ...pj.map(j => (j.st == "permit" ? j.tp + (j.tb || 0) : j.tb) / 4));
+  const rows = pj.slice(0, 6).map(j => { const q = (j.st == "permit" ? j.tp + (j.tb || 0) : j.tb), y = Math.max(.5, Math.round(q / 4 * 10) / 10), pp = j.st == "permit" ? Math.round(j.tp / Math.max(1, q) * 100) : 0;
+    return `<li><span class="cpe-nm"><i style="background:${ENC[j.src]}"></i>${esc(j.nm)}</span><span class="cpe-track"><b style="width:${Math.round(y / mx * 100)}%"><u style="width:${pp}%"></u></b></span><span class="cpe-y">${y} yr${y == 1 ? "" : "s"}</span><small>${f1(j.gw)} GW · ${j.st == "permit" ? (j.lit > 0 ? "in court" : "permitting") : "building"}</small></li>`; }).join("");
+  return `<section class="cp cp-energy" aria-label="The grid at a glance"><div><h3>Capacity by source · ${f1(tot)} GW with what is coming</h3><div class="cpe-cap" role="img" aria-label="${esc(have.map(([k, v]) => ENN[k] + " " + f1(v) + " GW").join(", "))}">${seg}</div><div class="cpe-leg">${leg}</div></div>
+  <div><h3>Spare capacity at the summer peak</h3>${gauge}</div>
+  <div class="cpe-pipe"><h3>${pj.length ? "When new plants come online" : "No plant is being permitted or built"}</h3>${pj.length ? `<ul>${rows}</ul><p class="cpe-note">Gold is time in permitting; blue is construction.</p>` : ""}</div></section>`;
+}
+// ---- Drafting: the verdict on an analysed bill before you file it: what it costs, who wins and loses, who would vote for it.
+function cpDraftH() {
+  if (typeof DR == "undefined" || !DR || !DR.P || !DR.P.length || !dfFresh() || !DR.A || !DR.B) return "";
+  const A = DR.A, B = DR.B, h = G.S[G.home], fed = DR.fed;
+  const net = provFin(DR.P, h, fed).reduce((a, x) => a + x.v, 0);
+  const grp = (A.ec && B.ec) ? B.ec.hh.map((z, c) => [QN5[c], (z.disp / Math.max(1, A.ec.hh[c].disp) - 1) * 100]) : [];
+  const mx = Math.max(.5, ...grp.map(x => Math.abs(x[1])));
+  const bars = grp.map(([n, v]) => { const w = Math.round(Math.abs(v) / mx * 50), up = v >= 0;
+    return `<li><span>${esc(n)}</span><span class="cpd-axis"><b class="${up ? "up" : "dn"}" style="${up ? "left:50%" : "right:50%"};width:${w}%"></b></span><span class="${up ? "up" : "dn"}">${sg(+v.toFixed(1))}%</span></li>`; }).join("");
+  const V = [["Unemployment", "u", "pts", 1, -1], ["Average pay", "w", "k", 1, 1], ["Poverty", "pov", "pts", 1, -1]].map(([l, k, u, d, g]) => { const v = B[k] - A[k], ok = Math.abs(v) < .05 ? "n" : (v * g > 0 ? "g" : "b");
+    return `<div class="cpd-v cpd-${ok}"><small>${l}</small><b>${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(d)}${u == "k" ? "k" : ""}</b><small>${u == "pts" ? "points" : "a year"} in two years</small></div>`; }).join("");
+  const o = introOpts().length > 0, ch = DR.ch, mem = o && ch;
+  let vote = "";
+  if (mem) { const VER = {}; VER[ch] = DR.P; const b = { id: DR.bid, p: DR.P, sp: { id: 0, p: G.me.p }, i: bi(DR.P), def: fed ? 0 : stat(h, DR.P) / rev(h), ver: VER }, w = whip(b, ch), pc = Math.round(w.yy / Math.max(1, w.tot) * 100);
+    vote = `<div class="cpd-vote"><small>If it came to a vote today</small><div class="cpd-bar" role="img" aria-label="${w.yy} of ${w.tot} would vote Yea"><i style="width:${pc}%"></i><u></u></div><b>${w.yy} of ${w.tot} would vote Yea</b><small>${w.yy * 2 > w.tot ? "A majority, on today’s members." : "Short of a majority, on today’s members."} A practice count, not a promise.</small></div>`; }
+  return `<section class="cp cp-draft" aria-label="What this bill would do"><div class="cpd-cost ${net > 0 ? "dn" : "up"}"><small>${fed ? "Federal" : "State"} budget, each year</small><b>${net > 0 ? "Costs " : net < 0 ? "Raises " : "Neutral "}${net ? usdM(Math.abs(net)) : ""}</b>${B.cutT > A.cutT + .005 ? `<small class="dn">Unfunded: forces ${f1((B.cutT - A.cutT) * 100)}% program cuts</small>` : `<small>${DR.fund && DR.fund.reserve ? "Paid from the reserve" : "Funded as written"}</small>`}</div>
+  <div class="cpd-win"><small>Who gains and who pays (disposable income, two years on)</small>${bars ? `<ul>${bars}</ul>` : `<p class="m">No household breakdown for this bill.</p>`}</div>
+  <div class="cpd-side"><div class="cpd-vitals">${V}</div>${vote}</div></section>`;
 }
 function cpSpark(vals, w, h) {
   const v = vals.filter(Number.isFinite); if (v.length < 2) return "";
@@ -512,6 +550,7 @@ function cpStoriesH() {
   return `<section class="cp cp-stories" aria-label="Open files"><h3>${need ? `${need} file${need == 1 ? "" : "s"} need${need == 1 ? "s" : ""} you` : "Nothing is waiting on you"}<small>${ST.length} open</small></h3><ul class="cps-list">${cards}</ul></section>`;
 }
 function cpInsert(tab, html) {
+  if (tab == "Energy") { let e = ""; try { e = cpEnergyH(); } catch (x) { e = ""; } const j = html.indexOf('<div class="kpis">'); return e && j >= 0 ? html.slice(0, j) + e + html.slice(j) : html; }
   let add = "";
   try { add = tab == "Elections" ? cpRoadH() : tab == "Office" ? cpCareerH() : tab == "Economy" ? cpEconH() : tab == "Executive" ? cpExecH() : tab == "Courts" ? cpCourtsH() : tab == "People" ? cpCircleH() : tab == "History" ? cpRecordH() : tab == "Laws" ? cpLawsH() : tab == "Stories" ? cpStoriesH() : ""; } catch (e) { add = ""; }
   if (!add) return html;

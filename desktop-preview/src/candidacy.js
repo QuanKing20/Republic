@@ -132,7 +132,7 @@ function consequences(k){const nx=NEXTY(),o=[],c=pch(),C=G.camp,up=G.off>=0&&sea
  if(k!="seat"&&(G.off==1||G.off==2)&&k!=G.run)o.push("You keep your current office until the election is decided.");
  if(r.s<.65&&k!="seat")o.push(`Voters and party leaders will see a ${r.lbl.toLowerCase()}. You can still win, but the race will be uphill until you build recognition, money and endorsements.`);
  {const ba=balRoute(k);if(ba.route=="fee")o.push(`Filing fee: ${balMon(ba.fee)}, paid from your campaign funds the moment you file${ba.short>0?` (you have ${balMon(Math.max(0,G.cash))}, so your party committee covers ${balMon(ba.short)})`:""}. It is not refunded if you withdraw.`);else if(ba.route=="petition")o.push("Your candidate petition qualifies you; no filing fee is due.")}
- o.push(`Campaigning takes schedule slots away from your office${k=="seat"?"":"; absences are noticed at home"}.`);if(k!="seat")o.push(`Money matters: a modest advertising buy for this race costs about $${Math.round(TIERS[0]*UNT(k,G.home))}k.`);
+ o.push(`Campaigning takes schedule slots away from your office${k=="seat"?"":"; absences are noticed at home"}.`);if(k!="seat")o.push(`Money matters: a modest advertising buy for this race costs about ${mny(Math.round(TIERS[0]*UNT(k,G.home)),k)}.`);
  return o}
 // The office brief (and the declare/confirm step) is rendered below the race cards, often a screen or more below the card just clicked.
 // Bring it into view so the click visibly does something, and give keyboard focus back: the re-render replaces the clicked button, which

@@ -6,6 +6,8 @@ const PB=p=>`<span class="pb p${p}">${p}</span>`;
 const trustValue=r=>`Trust ${r>0?"+":""}${Math.round(r)}`;
 const trustLabel=r=>`${trustValue(r)} on a scale from −100 to +100`;
 const trustTip=r=>`${trustValue(r)} on a scale from −100 (hostile) to +100 (close ally). A bar to the right of the center mark means they trust you; to the left means they do not.`;
+// Standing guidance is shown in full for a player's first two quarters in an office, then folds under "How this works" so returning players see their own news first.
+const howH=t=>(G.yrs||0)>=.5?`<details class="office-work-foot how"><summary class="m">How this works</summary><p class="m">${t}</p></details>`:`<p class="m office-work-foot">${t}</p>`;
 function rbar(r, standalone=true){
  const access=standalone?`tabindex="0" role="img" aria-label="${trustLabel(r)}" data-t="${trustTip(r)}"`:'aria-hidden="true"';
  return `<span class="rb2" ${access}><u></u><i style="${r>=0?`left:50%;width:${r/2}%`:`right:50%;width:${-r/2}%`};background:${r>=15?"var(--ok)":r<=-15?"var(--no)":"#7b8ca6"}"></i></span>`;
@@ -350,7 +352,7 @@ function officeBillsH(mine,cta){
  const follow=lastLaw?`<div class="office-row office-law"><div><small class="tag">Enacted law</small><b>${esc(lastLaw.t)}</b><p>Enacted ${esc(qlab(lastLaw.q))}. Its results are measured against other states; follow the outcome reviews.</p></div><button class="s" onclick="tab='Laws';render()">Review law outcomes</button></div>`:"";
  return`<section class="c office-work"><header class="office-sec-head"><div><small class="command-kicker">Responsibilities</small><h2>Your legislation</h2></div>${cta===false?"":`<button class="s" onclick="tab='Draft';render()">Draft a bill</button>`}</header>
   ${rows||'<p class="m">No bill of yours is in motion. Drafting one is the work that builds a record; the Chamber is where it has to pass.</p>'}${follow}
-  <p class="m office-work-foot">Your bills move only when you work them: talk to the chair, count the votes, answer objections.</p></section>`}
+  ${howH(`Your bills move only when you work them: talk to the chair, count the votes, answer objections.`)}</section>`}
 function officeExecH(){
  const l=exLv();if(!l)return"";
  const A=ags(l),vac=A.filter(a=>!headOf(a)),cs=G.ct.cs.filter(x=>x.st!="closed"),ord=(G.ex?G.ex.ord:[]).filter(o=>o.l==l&&o.st=="active"),low=A.slice().sort((a,b)=>a.perf-b.perf)[0];
@@ -419,7 +421,7 @@ function officePeopleH(){
  const mem=m=>{const e=(m.mem||[]).slice().reverse().find(x=>x&&x.t);return e?e.t:""};
  return`<section class="c office-people" aria-label="Relationships that matter"><header class="office-sec-head"><div><small class="command-kicker">Relationships</small><h3>The people who matter</h3></div><button class="s" onclick="tab='People';render()">Everyone</button></header>
   ${rows.map(({m,why})=>`<div class="office-person">${portrait(m,34,"office-person-face")}<div class="office-person-body"><b><button class="lnk" onclick="openPro(${m.id})" aria-label="Open dossier for ${esc(role(m)||"Member")} · ${esc(m.nm)}">${esc(role(m)||"Member")} · ${esc(m.nm)}</button></b> <span class="office-person-party">${PB(m.p)}</span><p>${esc(why)}. ${esc(relLbl(m))}${mem(m)?` — ${esc(mem(m))}`:""}</p></div></div>`).join("")}
-  <p class="m office-work-foot">Trust is built in the Chamber and remembered. A leader who will not schedule a bill cannot be argued with from the Office.</p></section>`}
+  ${howH(`Trust is built in the Chamber and remembered. A leader who will not schedule a bill cannot be argued with from the Office.`)}</section>`}
 // Constituent casework is real state: every letter is a named resident with a mood.
 // This panel counts what the office has actually done, never an invented approval bonus.
 function officeCaseH(){
@@ -431,7 +433,7 @@ function officeCaseH(){
  const top=Object.entries(iss).sort((a,b)=>b[1]-a[1])[0];
  return`<section class="c office-casework" aria-label="Constituency casework"><h3>Casework</h3>
   <p class="m">${helped?`${helped} resident${helped===1?"":"s"} helped`:"No case taken up yet"}${working?` · ${working} in progress`:""}${waiting?` · ${waiting} still waiting`:""}${upset?` · ${upset} disappointed`:""}.${top?` Most letters concern ${CATS[top[0]]}.`:""}</p>
-  <p class="m office-work-foot">Taking a case is a favor a resident remembers; a pledge is binding for six quarters. Letters that go unanswered are noticed.</p></section>`}
+  ${howH(`Taking a case is a favor a resident remembers; a pledge is binding for six quarters. Letters that go unanswered are noticed.`)}</section>`}
 function officeStandingH(ap,w){
  const dr={};for(const e of G.pub)dr[e.k]=(dr[e.k]||0)+wt(e);
  const drv=Object.entries(dr).filter(x=>Math.abs(x[1])>.4).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3);
@@ -448,7 +450,7 @@ function officePlatformH(){
  return`<details class="c office-platform"><summary><span>Your platform</span><b>${G.plat.length} of 3</b></summary><p class="m">Choose up to three issues you promised to work on. Voters hold you to them.</p>${platChips()}</details>`}
 function officeStaffH(){
  const inc=OFFB[G.off]||0,pay=SAL*(G.stf||0),run=G.stf?Math.floor((G.bud||0)/pay):0;
- return`<section class="c office-staff"><h3>Staff and budget</h3><div class="row"><span>${G.stf||0} of ${STAFFMAX} staff ${hp("stf")}<br><small class="m">+${inc}k a quarter · salaries ${pay}k${G.stf?` · ${run} quarter${run===1?"":"s"} of payroll in the bank`:" · no payroll yet"}</small></span></div><p class="m office-staff-note">Each staffer adds a schedule slot and room to prepare one more bill a quarter — ${slotMax()} slots and ${fileMax()} bills at present.${G.stf?" The chief of staff writes your briefing; the district office answers letters while you are on the floor.":" Without staff you write your own briefing and answer every letter yourself."}</p><button class="s" onclick="hire()" ${G.stf>=STAFFMAX||!inc?"disabled":""} title="${G.stf>=STAFFMAX?"Your office is fully staffed.":!inc?"You hold no office, so there is no payroll.":""}">Hire a staffer (${SAL}k/qtr)</button> <button class="s" onclick="letGo()" ${G.stf?"":"disabled"} title="${G.stf?"":"You have no staff to let go."}">Let one go</button></section>`}
+ return`<section class="c office-staff"><h3>Staff and budget</h3><div class="row"><span>${G.stf||0} of ${STAFFMAX} staff ${hp("stf")}<br><small class="m">+${omny(inc)} a quarter · salaries ${omny(pay)}${G.stf?` · ${run} quarter${run===1?"":"s"} of payroll in the bank`:" · no payroll yet"}</small></span></div><p class="m office-staff-note">Each staffer adds a schedule slot and room to prepare one more bill a quarter — ${slotMax()} slots and ${fileMax()} bills at present.${G.stf?" The chief of staff writes your briefing; the district office answers letters while you are on the floor.":" Without staff you write your own briefing and answer every letter yourself."}</p><button class="s" onclick="hire()" ${G.stf>=STAFFMAX||!inc?"disabled":""} title="${G.stf>=STAFFMAX?"Your office is fully staffed.":!inc?"You hold no office, so there is no payroll.":""}">Hire a staffer (${omny(SAL)}/qtr)</button> <button class="s" onclick="letGo()" ${G.stf?"":"disabled"} title="${G.stf?"":"You have no staff to let go."}">Let one go</button></section>`}
 
 const officeMeNm=()=>G.me&&G.me.nm?G.me.nm:"";
 function officePressH(){

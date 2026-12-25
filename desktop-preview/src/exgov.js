@@ -130,10 +130,17 @@ function xgNomH(n, l, bare) {
 const xgOpts = it => `<div class="xg-act">${it.opts.map((o, i) => `<button class="${i ? "s" : ""}" onclick="${it.sub === "bud" && o.id === "go" ? `xgBudgetGo(${it.id})` : `inboxAct(${it.id},'${o.id}')`}">${xgE(o.l)}</button>`).join("")}</div>`;
 // "Open the budget desk": resolve the decision, open the Budget section and bring it into view.
 function xgBudgetGo(id) { XGV.open.bud = true; inboxAct(id, "go"); setTimeout(() => { const e = document.querySelector(".xg-levers .xg-acc[open]") || document.querySelector(".xg-levers"); if (e && e.scrollIntoView) e.scrollIntoView({ block: "start" }); }, 60); }
+// Line-item veto (44 states): the governor may strike spending items; the legislature votes on putting them back. A choice here also means signing the rest.
+const ilvSet = (id, i) => { const k = "i" + id, a = G.act[k] || [], j = a.indexOf(i); G.act[k] = j >= 0 ? a.filter(z => z !== i) : [...a, i].sort((p, q) => p - q); if (G.act[k].length && G.act["x" + id] === undefined) G.act["x" + id] = 1; msg = G.act[k].length ? "You will sign the bill and strike the items marked. The legislature can vote to restore them." : "No items marked: the bill will be signed as passed."; render() };
+function xgIlv(b) {
+  const idx = typeof ilvItems === "function" ? ilvItems(b) : []; if (!idx.length) return "";
+  const sel = G.act["i" + b.id] || [], x = G.gov, nm = "Line-item veto (" + G.home + " governors may strike spending items)";
+  return `<div class="xg-ilv"><small class="xg-tag">${xgE(nm)}</small>${idx.map(i => `<label class="xg-ilv-i"><input type="checkbox" ${sel.includes(i) ? "checked" : ""} onchange="ilvSet(${b.id},${i})"> Strike: ${xgE(D(b.fin[i], h0()))}</label>`).join("")}${sel.length ? `<small class="m">Signing strikes ${sel.length} item${sel.length > 1 ? "s" : ""}; the legislature votes on restoring ${sel.length > 1 ? "them" : "it"} (${xgE(ovLab(chs(false)[0]))} in each chamber).</small>` : ""}</div>`;
+}
 function xgBillRow(X, b) {
   const ch = G.act["x" + b.id], sp = b.sp && b.sp.id ? who(b.sp.id) : null;
   return `<li class="xg-q xg-bill hot"><div class="xg-q-h">${sp ? xgPf(sp, 40) : ""}<div><small class="xg-tag">Bill awaiting your signature${sp ? " · carried by " + xgE(sp.nm) : ""}</small><b>${xgE(b.t)}</b></div><span class="xg-due hot">This quarter</span></div>
-    <div class="xg-act"><button class="${ch === 0 ? "s" : ""}" aria-pressed="${ch === 1}" onclick="setAct('x${b.id}',1)">Sign${ch === 1 ? " (chosen)" : ""}</button><button class="s" aria-pressed="${ch === 0}" onclick="setAct('x${b.id}',0)">Veto${ch === 0 ? " (chosen)" : ""}</button>${ch === undefined ? '<small class="m">Unchosen, the bill is decided on your record when the quarter ends.</small>' : ""}</div>${xgSafe("The bill’s desk notes", () => deskH(b))}</li>`;
+    ${xgIlv(b)}<div class="xg-act"><button class="${ch === 0 ? "s" : ""}" aria-pressed="${ch === 1}" onclick="setAct('x${b.id}',1)">Sign${ch === 1 ? " (chosen)" : ""}</button><button class="s" aria-pressed="${ch === 0}" onclick="setAct('x${b.id}',0)">Veto${ch === 0 ? " (chosen)" : ""}</button>${ch === undefined ? '<small class="m">Unchosen, the bill is decided on your record when the quarter ends.</small>' : ""}</div>${xgSafe("The bill’s desk notes", () => deskH(b))}</li>`;
 }
 function xgItem(X, r, compact) {
   const it = r.it, m = it.mid ? who(it.mid) : null, hot = r.left <= 0, l = X.l;
@@ -177,12 +184,14 @@ function xgCabTable(X) {
       ${l ? `<td>${r.h ? `<button class="s" onclick="xFire('${show}','${r.id}')" aria-label="Replace ${xgE(r.h.nm)}">Replace</button>` : ""}</td>` : ""}</tr>`).join("")}
     </tbody></table>${anyHist ? "" : '<p class="xg-foot">You have not dealt with these officials yet; their standing with you appears here once you do.</p>'}`;
 }
+// What a legislator's desk really covers: state legislators pass the state budget; the Senate alone confirms federal nominees; the House does not.
+function xgRole() { const o = G.off; return o == 4 ? "As a member of the House you pass the federal budget, can investigate and can impeach; the Senate confirms nominees." : o == 5 ? "As a senator you confirm nominees, pass the federal budget and can investigate." : "As a legislator you pass budgets and can investigate; confirmations depend on the state." }
 function xgA(X) {
   const { l, show, rows } = X, E = X.E;
   const avg = Math.round(rows.reduce((s, r) => s + r.a.perf, 0) / rows.length), acting = rows.filter(r => !r.h).length;
   const queue = l ? `<section class="xg-sec" aria-labelledby="xga-q"><div class="xg-sh"><h3 id="xga-q">${X.queue.length ? `Needs your decision <b>${X.queue.length}</b>` : "Nothing is waiting"}</h3></div>
     ${X.queue.length ? `<ol class="xg-list">${X.queue.map(r => xgRowH(X, r, false)).join("")}</ol>` : `<p class="xg-none">Department heads bring matters to you when they need a decision. Use the quarter on the levers.</p>`}</section>`
-    : `<section class="xg-sec"><div class="xg-sh"><h3>Your role</h3></div><p class="xg-none">${chN(show)} ${xgE(X.chief.nm)} (${X.chief.p}) runs the ${lvN(show)} government. As a legislator you confirm nominees, pass budgets and can investigate. Higher office puts these decisions on your desk.</p></section>`;
+    : `<section class="xg-sec"><div class="xg-sh"><h3>Your role</h3></div><p class="xg-none">${chN(show)} ${xgE(X.chief.nm)} (${X.chief.p}) runs the ${lvN(show)} government. ${xgRole()} Higher office puts these decisions on your desk.</p></section>`;
   const cab = `<section class="xg-sec" aria-labelledby="xga-c"><div class="xg-sh"><h3 id="xga-c">${l ? "Your cabinet" : "The cabinet"}</h3><small>Average performance ${avg} · ${acting} acting head${acting === 1 ? "" : "s"}</small></div>${xgCabTable(X)}</section>${l ? xgSafe("First in line", () => xgSuccH(l)) : ""}`;
   const nOrd = xgOrdersActive(X), nPr = X.probes.length;
   const forceBuild = () => ordsH(), prBuild = () => probesH();
