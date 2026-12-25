@@ -59,3 +59,10 @@ test("where the real-scale money layer exists the card prints this state's dolla
   assert.match(h, /You have R\$0seatOH/); assert.match(h, /At about R\$21seatOH a fundraising slot/);
   assert.doesNotMatch(h, /\$144,000/);
 });
+test("with the real money layer the card names the average winning campaign, not a flat well-funded figure", () => {
+  const run = fresh(); run("G.n.q=1");
+  run(`globalThis.mny=(x,k,st)=>"R$"+Math.round(x)+k+st;globalThis.mreal=(k,st)=>789`);
+  const h = text(run("officeElectionH()"));
+  assert.match(h, /The average winning campaign for .* costs about \$789,000/); assert.doesNotMatch(h, /well-funded/);
+  assert.match(h, /You have R\$0seatOH/, "the player's cash still goes through mny");
+});
