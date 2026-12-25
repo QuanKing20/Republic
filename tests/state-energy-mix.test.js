@@ -11,3 +11,16 @@ test("all 50 states have a sourced mix that sums to one, and Vermont has no coal
   assert.equal(vt[0], 0, "Vermont coal"); assert.equal(vt[2], 0, "Vermont nuclear");
   assert.ok(vt[5] > .6, "Vermont is mostly hydro");
 });
+test("every mix is recomputed from the raw EIA values kept in the repo (Hawaii's oil rides on the gas slot)", () => {
+  const fs = require("node:fs"), path = require("node:path");
+  const run = runtime(ROOT);
+  const rows = fs.readFileSync(path.join(ROOT, "..", "docs", "research", "data", "eia-2024-state-generation.csv"), "utf8").trim().split("\n").slice(1).map(l => l.split(","));
+  assert.equal(rows.length, 50);
+  for (const [st, all, cow, ng, nuc, wnd, sun, hyc] of rows) {
+    let v = [cow, ng, nuc, wnd, sun, hyc].map(Number);
+    const t = v.reduce((a, b) => a + b, 0);
+    if (st === "HI") v = [0, Number(all) - Number(wnd) - Number(sun) - Number(hyc), 0, Number(wnd), Number(sun), Number(hyc)];
+    const tt = v.reduce((a, b) => a + b, 0), got = JSON.parse(run(`JSON.stringify(EMIX.${st})`));
+    v.forEach((x, i) => assert.ok(Math.abs(x / (st === "HI" ? tt : t) - got[i]) < .0015, `${st} source ${i}: ${x / t} vs ${got[i]}`));
+  }
+});
