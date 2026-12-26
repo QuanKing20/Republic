@@ -444,7 +444,12 @@ const pageHelpers = () => {
         ["Help", () => openGuide("welcome", 0)],
         ["Designs", () => Preview.open()],
         ["Menu", () => { MNU = 1; PRO = null; HLP = 0; render(); }],
-        ["Main menu", () => mnGo("main")],
+        ["Main menu", () => {
+          // Exercise a scrolled report instead of testing only from the top.
+          const m = appMain();
+          if (m) m.scrollTop = 300;
+          mnGo("main");
+        }],
       ]) {
         await p.evaluate(() => window.scrollTo(0, 0));
         await p.evaluate(open);
