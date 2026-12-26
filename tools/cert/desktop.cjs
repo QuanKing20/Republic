@@ -28,20 +28,32 @@ async function main(){
   const rows=await p.evaluate(async()=>{
    const frame=()=>new Promise(requestAnimationFrame),samples=[];
    const labels=[...document.querySelectorAll("nav .nv[aria-label]")].map(e=>e.ariaLabel);
-   if(labels.length<15)throw Error("missing tabs");
+   if(labels.length<15||labels.length!==TABS.length||!TF_UI_ON)throw Error("missing tabs or retained renderer disabled");
+   let scrolled=0;
    for(let pass=0;pass<6;pass++)for(const label of labels.slice(1).concat(labels[0])){
-    const button=[...document.querySelectorAll("nav .nv")].find(e=>e.ariaLabel===label);
+
     const old=tab,main=document.querySelector(".shell > .main");
-    if(pass===0){main.scrollTop=250;await frame()}
+    if(pass===0){
+     main.scrollTop=250;await frame();
+     const y=main.scrollTop;
+     if(y>1){
+      scrolled++;
+      render();await frame();await frame();
+      if(Math.abs(main.scrollTop-y)>1)throw Error("same-tab position lost: "+old);
+     }
+    }
+    const patches=TF_UI_STATS.patch,expected=TABS.find(t=>t[2]===label)?.[0];
+    const button=[...document.querySelectorAll("nav .nv")].find(e=>e.ariaLabel===label);
     await frame();
     const start=performance.now();button.click();
     const handler=performance.now()-start;
     await frame();await frame();
     const twoFrames=performance.now()-start;
-    if(tab===old||document.querySelector("main.view")?.dataset.screen!==tab||document.querySelector(".shell > .main").scrollTop>1)throw Error("navigation or scroll: "+label);
+    if(tab!==expected||TF_UI_STATS.patch<=patches||main!==document.querySelector(".shell > .main")||tab===old||document.querySelector("main.view")?.dataset.screen!==tab||document.querySelector(".shell > .main").scrollTop>1)throw Error("navigation or scroll: "+label);
     if(pass)samples.push({label,handler,twoFrames});
     await new Promise(r=>setTimeout(r,65));
    }
+   if(!scrolled)throw Error("scroll reset was never exercised");
    return samples;
   });
   await H.advance1(p);

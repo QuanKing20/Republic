@@ -234,7 +234,23 @@ function render(){
    }
   }
  }
- restore(s);hdrPad()
+ restore(s);hdrPad();
+ // The roster mounts rows asynchronously. Report decorators can also
+ // change panel height after restore() clamps the saved offset.
+ if(s?.shell&&s.win>0&&s.prev===s.tab&&tab===s.tab&&!s.dw&&!s.k&&
+    ["People","Justice","State","Legislature"].includes(tab)&&TF_UI_ON){
+  const main=appMain(),mark=TF_UI_PREV;
+  if(!main||!mark||document.querySelector(MODAL))return;
+  let cancelled=false;
+  const cancel=()=>{cancelled=true};
+  const events=["wheel","pointerdown","keydown","touchstart"];
+  for(const event of events)document.addEventListener(event,cancel,true);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   for(const event of events)document.removeEventListener(event,cancel,true);
+   if(!cancelled&&TF_UI_PREV===mark&&tab===s.tab&&main.isConnected&&
+      document.activeElement===document.body&&!document.querySelector(MODAL))main.scrollTop=s.win;
+  }));
+ }
 }
 // TECH-FIVE: keep only unchanged shell regions; always regenerate view and dialogs.
 // Fallback on unexpected shell structure, menu/transition or disabled flag.
