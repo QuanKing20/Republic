@@ -449,8 +449,10 @@ function cpRoadSchedule(k, ys, held) {
   }
   if (k === "ss") {
     if (executive || !G.sen.length || (chamber && !["SH", "SS"].includes(chamber))) return [];
-    const seat = held === "ss" ? G.me : calSeatM("ss",ys[0]);
-    return ys.map(y => seatUpC(home,"SS",y,seat));
+    // A held Senate seat stays on its own class. A challenger follows the
+    // district actually on the ballot for each year, never a cached first year.
+    if (held === "ss") return ys.map(y => seatUpC(home,"SS",y,G.me));
+    return ys.map(y => G.sen.some(m => !m.P && seatUpC(home,"SS",y,m)));
   }
   if (k === "ush") return executive || chamber === "USS" ? [] : ys.map(y => y % 2 === 0);
   if (k === "uss") {
