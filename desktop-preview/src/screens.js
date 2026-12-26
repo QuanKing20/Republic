@@ -594,17 +594,20 @@ function peopleResults(){const all=CHALL.filter(c=>members(c).length),ch=PCH&&al
  const role=m=>m.id==ld.lead?LEADN[ch]:m.id==ld.min?"Minority leader":(cats.find(c=>c.chair==m.id)?"Chair, "+esc(cats.find(c=>c.chair==m.id).nm):"");
  const chamber=members(ch).filter(m=>!m.P),matches=chamber.filter(m=>(PPF==="all"||(m.aff==="I"?"I":m.p)===PPF)&&(PRF==="all"||personTrust(m)===PRF)&&(!q||m.nm.toLowerCase().includes(q)||(m.job||"").toLowerCase().includes(q)||FNAME(m.fac).toLowerCase().includes(q)));
  const compare=(a,b)=>PSORT==="trust"?b.rel-a.rel:PSORT==="seniority"?b.yrs-a.yrs:PSORT==="name"?a.nm.localeCompare(b.nm):(b.id==ld.lead)-(a.id==ld.lead)||(!!role(b)-!!role(a))||Math.abs(b.rel)-Math.abs(a.rel)||b.yrs-a.yrs;
- const M=matches.slice().sort(compare).slice(0,q?60:36);return {all,ch,chamber,matches,M,role};}
+ const M=matches.slice().sort(compare).slice(0,PALL?matches.length:q?60:36);return {all,ch,chamber,matches,M,role};}
+let PALL=false;
+// The grid shows the top of the list first; one button shows everyone (or goes back), so no colleague is out of reach.
+function peopleMoreH(r){const cap=PQ.trim()?60:36;return r.matches.length>r.M.length?`<button class="s" onclick="PALL=true;peopleRefresh()">Show all ${r.matches.length}</button>`:PALL&&r.matches.length>cap?`<button class="s" onclick="PALL=false;peopleRefresh()">Show fewer</button>`:""}
 function peopleCountH(r){return `Showing ${r.M.length} of ${r.matches.length} matching colleagues. Select a portrait to open their dossier.`}
 function peopleGridH(r){return r.M.map((m,i)=>personCardH(m,r.role(m)||FNAME(m.fac),false,i<6)).join("")||"<p class='m'>No one matches.</p>"}
 // Recompute the full chamber, not just the previously rendered shortlist.
 // Only replace results; preserve input focus, shell, scroll and current dossier.
-function peopleRefresh(){if(!G||tab!=="People")return;const box=$("people-cards"),count=$("people-count");if(!box||!count||typeof box.querySelectorAll!=="function")return;const r=peopleResults();box.innerHTML=peopleGridH(r);count.textContent=peopleCountH(r)}
+function peopleRefresh(){if(!G||tab!=="People")return;const box=$("people-cards"),count=$("people-count");if(!box||!count||typeof box.querySelectorAll!=="function")return;const r=peopleResults();box.innerHTML=peopleGridH(r);count.textContent=peopleCountH(r);const more=$("people-more");if(more)more.innerHTML=peopleMoreH(r)}
 function vPc(){const r=peopleResults(),{all,ch,chamber}=r;
  const select=(label,id,val,opts,handler)=>`<label class="people-filter"><span>${label}</span><select id="${id}" aria-label="${label}" onchange="${handler}=this.value;peopleRefresh()">${opts.map(([v,t])=>`<option value="${v}" ${val===v?"selected":""}>${t}</option>`).join("")}</select></label>`;
  return `<div class="people-directory">${peopleSummaryH(chamber,ch)}<div class="tabs people-tabs">${all.map(c=>`<button class="${c==ch?"on":""}" onclick="PCH='${c}';render()">${CHN[c]}</button>`).join("")}<input placeholder="Search name, job or wing" id="people-search" aria-label="Search people" value="${esc(PQ)}" oninput="PQ=this.value;peopleRefresh()"></div>
  <div class="people-filters">${select("Party","people-party",PPF,[["all","All parties"],["D","Democratic"],["R","Republican"],["I","Independent"]],"PPF")}${select("Relationship","people-trust",PRF,[["all","All relationships"],["friendly","Friendly"],["neutral","Neutral"],["wary","Wary"]],"PRF")}${select("Sort by","people-sort",PSORT,[["role","Leadership first"],["trust","Trust"],["seniority","Seniority"],["name","Name"]],"PSORT")}<button class="s" onclick="PPF='all';PRF='all';PSORT='role';PQ='';render()">Clear filters</button></div>
- <div class="cols people-layout"><div><p class="m people-count" id="people-count" role="status">${peopleCountH(r)}</p><div class="g people-grid" id="people-cards">${peopleGridH(r)}</div></div>
+ <div class="cols people-layout"><div><p class="m people-count" id="people-count" role="status">${peopleCountH(r)}</p><div class="g people-grid" id="people-cards">${peopleGridH(r)}</div><p class="m" id="people-more">${peopleMoreH(r)}</p></div>
  <div>${peopleCoalitionH(chamber)}${wrCard()}<div class="c"><h3>Interest groups</h3>${GROUPS.map(g=>`<div class="row n"><span><b>${g[1]}</b> <small class="m">${rbar(G.grp[g[0]].rel)}</small></span><small class="m">${G.grp[g[0]].rel>=20?"supports you":G.grp[g[0]].rel<=-20?"opposes you":"neutral"}</small></div>`).join("")}</div>
  <div class="c"><h3>Constituents who wrote</h3>${G.con.map(c=>`<div class="row n"><span>${esc(c.nm)} <small class="m">${esc(c.job)}, ${esc(c.town)} · cares about ${CATS[c.iss]}</small></span><small class="m">${c.mood>=1?"satisfied":c.mood<=-1?"disappointed":"waiting"}</small></div>`).join("")}</div></div></div></div>`}
 
