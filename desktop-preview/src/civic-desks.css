@@ -9,6 +9,9 @@
  }
  html[data-graphics-sprint] body main.view {
   background:radial-gradient(ellipse 95% 470px at 65% 0,#192e40 0%,transparent 90%),#09131e;
+  /* The glow ends at 423px. Keep its raster independent of the document height. */
+  background-size:100% 470px;
+  background-repeat:no-repeat;
  }
  html[data-graphics-sprint] body .shell nav .nv[aria-current="page"] {
   color:#fff2cd!important; background:linear-gradient(100deg,#55452e,#2e302d 74%,#252d30)!important;
