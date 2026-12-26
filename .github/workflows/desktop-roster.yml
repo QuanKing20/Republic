@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/desktop-roster.yml'
       - 'desktop-preview/src/ch80.*'
+      - 'desktop-preview/src/civic-desks.css'
       - 'desktop-preview/src/ch79-editorial.*'
       - 'desktop-preview/src/ch92-people.css'
       - 'candidate-qa/ch153-ch79-incremental.cjs'
