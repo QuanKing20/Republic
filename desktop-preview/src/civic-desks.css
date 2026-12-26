@@ -307,8 +307,10 @@
 /* The brief moves from a centered side button to a line below the eligibility
    text. Never tween its previous vertical offset across that layout change. */
 html body main.view[data-screen="Elections"] .cp.cp-road .road-brief {
+ transform:none!important;
  transition-property:background-color,border-color,color,box-shadow;
 }
 @media (min-width:1200px) {
+ html body main.view[data-screen="Elections"] .cp.cp-road .road-brief {top:0;bottom:0;margin-block:auto;height:fit-content}
  html[data-graphics-sprint] body main.view[data-screen="Elections"] .cp.cp-road tbody th:has(.road-brief) {padding-right:79px}
 }
