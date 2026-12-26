@@ -82,12 +82,17 @@ test("CH160A packaged QA covers all 15 real screen keys, 125% scaling, 200% zoom
   assert.doesNotMatch(s, /readFileSync\([^)]*tools\/runtime-profile[^)]*\)[^;]*writeFileSync\(path\.join\(prof/, "QA must build a temp inventory copy only");
 });
 
-test("CH160A changes do not rewrite the shared runtime inventory or launcher", () => {
+test("CH160A owner repin covers exact changed resources and launcher inventory hash", () => {
   const launcher = read("desktop-preview/tools/runtime-profile/launch.cjs");
   assert.match(launcher, /INVENTORY_SHA=/, "shared runtime launcher remains the single launcher");
-  const inv = JSON.parse(read("desktop-preview/tools/runtime-profile/inventory.json"));
+  const raw = fs.readFileSync(path.join(root,"desktop-preview/tools/runtime-profile/inventory.json"));
+  const hash = b => require("node:crypto").createHash("sha256").update(b).digest("hex");
+  assert.equal(launcher.match(/INVENTORY_SHA="([a-f0-9]{64})"/)[1], hash(raw));
+  const inv = JSON.parse(raw);
   assert.ok(inv && typeof inv === "object", "inventory is a hash map");
-  assert.ok(!("src/ch160a-desktop-polish.css" in inv), "new CH160A stylesheet stays out of the shared inventory until the owner repins it");
+  for (const k of ["index.html", "src/ch160a-desktop-polish.css", "src/elections.js", "src/raceview.js"]) {
+    assert.equal(inv[k], hash(fs.readFileSync(path.join(root,"desktop-preview",k))), "strict resource hash for " + k);
+  }
   for (const [k, v] of Object.entries(inv)) {
     assert.equal(typeof v, "string", "inventory hash for " + k);
     assert.match(v, /^[a-f0-9]{64}$/, "inventory hash is sha256 for " + k);
