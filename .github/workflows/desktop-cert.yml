@@ -1,0 +1,67 @@
+name: desktop-cert
+on:
+  pull_request:
+    paths:
+      - 'desktop-preview/**'
+      - 'tools/cert/**'
+      - 'candidate-qa/ch151-*.cjs'
+      - '.github/workflows/desktop-cert.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      REV: ${{ github.event.pull_request.head.sha }}
+      BASE: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: prior
+          persist-credentials: false
+          sparse-checkout: desktop-preview
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare browser on disposable runner
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.49.1
+          if ($LASTEXITCODE) { exit 1 }
+          node node_modules/playwright/cli.js install chromium
+      - name: Build and independently inspect ZIP entries
+        run: |
+          if ((git rev-parse HEAD) -ne $env:REV) { throw 'candidate revision' }
+          if ((git -C prior rev-parse HEAD) -ne $env:BASE) { throw 'baseline revision' }
+          python tools/cert/package.py $env:REV receipts
+      - name: Offline launch and navigation
+        run: node tools/cert/desktop.cjs "receipts/Republic QA – Québec" receipts/navigation.json
+      - name: Fault injection and recovery on extracted package
+        if: always() && hashFiles('receipts/manifest.json') != ''
+        run: |
+          $failed = 0
+          foreach ($suite in 'backup-transfer','interrupted-saves','save-upgrades','two-tab-slots') {
+            node "candidate-qa/ch151-$suite.cjs" "receipts/Republic QA – Québec" "--out=receipts/$suite.json" > $null
+            if ($LASTEXITCODE) { $failed++ }
+          }
+          if ($failed) { throw "$failed recovery suites failed" }
+      - name: Matched simulation time, continuation and peak memory
+        if: always() && hashFiles('receipts/manifest.json') != ''
+        run: |
+          $env:BASE | Set-Content receipts/baseline.txt
+          node tools/cert/endurance.cjs prior/desktop-preview "receipts/Republic QA – Québec" receipts/endurance.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desktop-cert-${{ github.event.pull_request.head.sha }}
+          path: |
+            receipts/*.json
+            receipts/baseline.txt
+          if-no-files-found: error
+          retention-days: 7
