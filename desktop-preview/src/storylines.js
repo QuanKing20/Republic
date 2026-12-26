@@ -128,6 +128,8 @@ STY.sig={gap:99,title:s=>s.d.k?`Your signature issue: ${SIGK[s.d.k].nm}`:"What w
 
 // ---- the protégé
 const PROP=m=>{const a=POL.map((p,i)=>[i,Math.abs((posOf(m)[i]||0)-(posOf(G.me)[i]||0))]).sort((x,y)=>y[1]-x[1])[0];return POL[a[0]][1].toLowerCase()};
+// The historical pool retains deceased and former contacts. Revalidate the active tie at decision time, not only on the next story tick.
+function proContact(s){const m=who(s.d.pid),A=G.me.al;return G.off>=0&&m&&!m.P&&m.out?.how!=="died"&&A&&(A.pr||[]).includes(s.d.pid)?m:null}
 STY.pro={gap:99,title:s=>{const m=who(s.cast.p.id);return`Your protégé ${m?m.nm:""}`},scan:()=>[],urgent:()=>false,
  step(s){const d=s.d,m=who(d.pid),q=G.n.q,age=q-s.t0,A=G.me.al;if(!m||G.off<0||!(A&&(A.pr||[]).includes(d.pid))){sxEnd(s,"The mentoring ended.");return}
   if(m.out&&m.out.how==="died"){sxEnd(s,`${m.nm} died, and the mentoring ended with them.`);return}
@@ -138,15 +140,15 @@ STY.pro={gap:99,title:s=>{const m=who(s.cast.p.id);return`Your protégé ${m?m.n
    else if(r<=-4){remember(m,"betray",-4,"you let them down",0);pub("press",-.6,`${m.nm}, whom you mentored, broke with you`);end=`${m.nm} says you never really backed them, and now runs apart from you${up?" from higher office":""}.`}
    else end=`${m.nm} and you remain on good terms without being close.`;
    sxEnd(s,end)}},
- ask(s){const d=s.d,m=who(d.pid);if(!m)return null;
+ ask(s){const d=s.d,m=proContact(s);if(!m)return null;
   if(s.stg===1&&!d.w)return{t:`${m.nm} has their first big test`,body:`${m.nm} is about to introduce a first bill that will be judged on whether you stood behind it.`,why:"A protégé remembers whether you were there the first time. Sponsoring costs a slot; advice costs only time; telling them to wait costs the relationship.",dl:3,opts:[{id:"spon",l:"Cosponsor it with them (1 slot)"},{id:"adv",l:"Advise them privately"},{id:"wait",l:"Tell them to wait their turn"}]};
   if(s.stg===2&&!d.w2)return{t:`${m.nm} breaks with you on ${PROP(m)}`,body:`${m.nm} has taken a public position against yours on ${PROP(m)} and the press wants to know whether the mentor will punish them.`,why:"Letting a protégé disagree builds a colleague who will stand up for you later. Pressure keeps them in line today.",dl:3,opts:[{id:"free",l:"Say publicly that you taught them to think for themselves"},{id:"press",l:"Press them to fall in line"},{id:"quiet",l:"Say nothing"}]};
   return null},
- act(s,oid){const d=s.d,m=who(d.pid);
+ act(s,oid){const d=s.d,m=proContact(s);if(!m)return false;
   if(s.stg===1){d.w=oid;if(oid==="spon"){if(!sxSlot())return false;remember(m,"help",6,"you stood with them on their first bill",0);return`You cosponsored ${m.nm}’s first bill.`}
    if(oid==="adv"){remember(m,"help",3,"you advised them before their first bill",0);return"Your advice shaped the bill."}remember(m,"slight",-4,"you told them to wait their turn",0);return`${m.nm} did not forget being told to wait.`}
   d.w2=oid;if(oid==="free"){remember(m,"help",5,"you defended their independence",0);return"The press wrote that you let them disagree."}if(oid==="press"){remember(m,"slight",-6,"you pressed them to drop their position",0);return`${m.nm} gave in, and resented it.`}return"You said nothing; they took it as indifference."},
- auto:s=>s.stg===1?(s.d.w="none",remember(who(s.d.pid),"slight",-2,"you were not there for their first bill",0),"You missed their first bill."):(s.d.w2="none","You said nothing.")};
+ auto(s){const m=proContact(s);if(!m)return "The mentoring is no longer active.";return s.stg===1?(s.d.w="none",remember(m,"slight",-2,"you were not there for their first bill",0),"You missed their first bill."):(s.d.w2="none","You said nothing.")}};
 
 // ---- the Vice President
 STY.vpa={gap:99,title:s=>{const v=who(s.cast.v.id);return`Vice President ${v?v.nm:""}’s ambition`},scan:()=>[],urgent:()=>false,
