@@ -379,7 +379,7 @@ function elDesignC() {
 }
 
 // ---- Centerpiece visuals (pure rendering from real state: no G changes, no rnd(), no new people) ----
-function cpHeld() { return G.off == 1 ? "gov" : G.off == 2 ? "pres" : G.off == 0 ? ({ SS: "ss", USH: "ush", USS: "uss" }[pch()] || "seat") : null; }
+function cpHeld() { return G.off == 1 ? "gov" : G.off == 2 ? "pres" : pch() ? ({ SS: "ss", USH: "ush", USS: "uss" }[pch()] || "seat") : null; }
 // ---- Shared face and place pieces (round 12). One face per person everywhere: portrait() is derived from the person's id and look,
 // never from the tab. cpFace rings it with a tone; cpMapH draws the real map with the home state and the states in play marked.
 // The person a line of text names, if it names anyone (earliest full name in the text); never a guess from context.
@@ -435,27 +435,72 @@ function lawSponsorH(l, sz) {
   const nm = o.you ? "You" : o.m ? o.m.nm : o.nm; if (!nm) return "";
   return `<span class="law-sponsor">${o.m ? cpFace(o.m, sz || 26, o.you ? "g" : "", nm) : ""}<small>${o.you ? "Your bill" : "Sponsored by " + esc(nm)}</small></span>`;
 }
+// The roadmap describes a calendar, not a second candidacy simulator.
+// Reuse the player's office and the game's calendar predicates. In particular
+// raceSeat("uss") excludes the player and therefore cannot date a re-election.
+function cpRoadSchedule(k, ys, held) {
+  const home = G.home, chamber = pch(), executive = G.off === 1 || G.off === 2;
+  if (k === "seat") {
+    if (executive || (chamber && chamber !== "SH")) return [];
+    if (chamber === "SH") return ys.map(y => seatUpC(home, "SH", y, G.me));
+    // recruitSeat ranks on-cycle vacancies before all other districts.
+    // Existence is enough here. Do not sort the whole chamber for each year.
+    return ys.map(y => chUpC(home,"SH",y) && G.leg.some(m => !m.P && seatUpC(home, "SH", y, m)));
+  }
+  if (k === "ss") {
+    if (executive || !G.sen.length || (chamber && !["SH", "SS"].includes(chamber))) return [];
+    const seat = held === "ss" ? G.me : calSeatM("ss",ys[0]);
+    return ys.map(y => seatUpC(home,"SS",y,seat));
+  }
+  if (k === "ush") return executive || chamber === "USS" ? [] : ys.map(y => y % 2 === 0);
+  if (k === "uss") {
+    if (G.off === 2) return [];
+    const classes = new Set(G.USS.filter(m => m.st === home && !!m.P === (held === "uss")).map(m => m.cls));
+    return ys.map(y => y % 2 === 0 && classes.has(clsOf(y)));
+  }
+  return ys.map(y => k === "gov" ? govUpC(home,y) : y % 4 === 0);
+}
+// The calendar uses only a home-state or national map. Retain one static
+// figure, never the live eligibility, year or district information.
+let cpRoadFigure;
+function cpRoadMap(first) {
+  const national = first?.r.k === "pres";
+  const cap = national ? "A presidential race is national" : sn(G.home) + (first ? " is where you would run" : "");
+  if (cpRoadFigure?.home !== G.home || cpRoadFigure.cap !== cap) {
+    const html = cpMapH(national ? "all" : [], {zoom: !national, label: "Where your next race is held", cap});
+    cpRoadFigure = {home:G.home,cap,html};
+  }
+  return cpRoadFigure.html;
+}
 function cpRoadH() {
   const y0 = NEXTY(), ys = Array.from({ length: 10 }, (_, i) => y0 + i), held = cpHeld(), rows = [];
   for (const k of ["seat", "ss", "ush", "uss", "gov", "pres"]) {
-    if (k == "ss" && pch() != "SS" && held != "ss") continue;
-    if (k == "seat" && ["SS", "USH", "USS"].includes(pch())) continue;
-    let o, lg, ups;
-    try { o = officeFor(k); lg = legal(k); ups = ys.map(y => calNext(k, null, y) === y); } catch (e) { continue; }
-    if (!o || !ups.some(Boolean)) continue;
+    const ups = cpRoadSchedule(k,ys,held);
+    if (!ups.some(Boolean)) continue;
+    const o = officeFor(k), lg = legal(k);
+    if (!o) continue;
     const fixable = !lg.ok && !lg.perm && /^you need /.test(lg.bar || ""), st = k === held ? "held" : lg.ok ? "open" : lg.perm ? "barred" : fixable ? "fix" : "wait";
     const own = k == "seat" && G.off == 0 && pch() == "SH" ? "SH" : k == "ss" && G.off == 3 ? "SS" : "", tl = st == "held" && own ? tlimOf(G.home, own) : 0;
     // years in office at each election (the same rule eligP uses): past the limit, the seat can no longer be run for
     const capped = ys.map(y => !!tl && (((G.me.hy || {})[G.off] || 0) + Math.max(0, y + .85 - yNow())) >= tl - .01);
-    const lim = st == "held" && (lg.perm || capped[0]);
-    rows.push({ k, t: o.t, ups, st, lim, capped, tl, why: st == "held" ? (lim ? "You hold this office; the law bars another term" : tl && capped.some(Boolean) ? `You hold this office; ${sn(G.home)} limits members to ${nn(tl,"year")}` : "You hold this office") : st == "open" ? "Open to you" : st == "barred" ? "Barred by law" : st == "fix" ? esc("Open once you have it: " + lg.bar.split(" (")[0]) : lg.bar ? esc("Cannot run yet: " + lg.bar.split(" (")[0]) : "Cannot run yet", full: lg.bar ? esc((st == "fix" ? "Open once you have it: " : "Cannot run yet: ") + lg.bar) : "" });
+    const lim = st == "held" && (lg.perm || capped[ups.indexOf(true)]);
+    rows.push({ k, t: o.t, ups, st, lim, capped, tl, why: st == "held" ? (lim ? "You hold this office; the law bars another term" : tl && capped.some(Boolean) ? `You hold this office; ${sn(G.home)} limits members to ${nn(tl,"year")}` : "You hold this office") : st == "open" ? "Open to you" : st == "barred" ? "Barred by law" : st == "fix" ? esc("Open once you have it: " + lg.bar.split(" (")[0]) : lg.bar ? esc("Cannot run yet: " + lg.bar.split(" (")[0]) : "Cannot run yet", full: lg.bar ? esc((st == "fix" ? (lg.sig ? "Petition required: " : "Open once you have it: ") : "Cannot run yet: ") + lg.bar) : "" });
   }
   if (!rows.length) return "";
   const first = rows.filter(r => r.st == "open" || r.st == "fix" || (r.st == "held" && !r.lim)).map(r => ({ r, y: ys[r.ups.findIndex((u, i) => u && !(r.capped && r.capped[i]))] })).filter(x => x.y).sort((a, b) => a.y - b.y || ({ held: 0, open: 1, fix: 2 }[a.r.st] - { held: 0, open: 1, fix: 2 }[b.r.st]))[0];
   const head = first ? `Your next chance: ${first.r.t}, ${first.y}` : "No race is open to you in the next ten years";
   const th = ys.map((y, i) => `<th scope="col" class="${i == 0 ? "now" : ""}">${y}</th>`).join("");
-  const body = rows.map(r => `<tr class="cpr-${r.st}"><th scope="row">${esc(r.t)}<small>${r.why}</small></th>${r.ups.map((u, i) => `<td class="${i == 0 ? "now" : ""}">${u ? `<i class="cp-dot cp-${r.capped && r.capped[i] ? "barred" : r.st}" title="${esc(r.t)}, ${ys[i]}: ${r.capped && r.capped[i] ? "term limit reached" : r.full || r.why}"></i><span class="cp-sr">${r.why}</span>` : ""}</td>`).join("")}</tr>`).join("");
-  return `<section class="cp cp-road" aria-labelledby="cp-road-t"><header class="cp-road-h"><div><span class="cp-kick">The road ahead</span><h2 id="cp-road-t">${esc(head)}</h2></div>${cpMapH(first && first.r.k == "pres" ? "all" : [], { zoom: !(first && first.r.k == "pres"), label: "Where your next race is held", cap: first ? (first.r.k == "pres" ? "A presidential race is national" : sn(G.home) + " is where you would run") : sn(G.home) })}</header><div class="cp-scroll"><table><caption class="cp-sr">Election years for each office over the next ten years. A dot is a general election.</caption><thead><tr><td></td>${th}</tr></thead><tbody>${body}</tbody></table></div><footer class="cp-leg"><span><i class="cp-dot cp-held"></i>You hold it</span><span><i class="cp-dot cp-open"></i>Open to you</span><span><i class="cp-dot cp-fix"></i>Open once you pay or collect signatures</span><span><i class="cp-dot cp-wait"></i>Cannot run yet</span><span><i class="cp-dot cp-barred"></i>Barred by law</span><small>Eligibility is shown as of today.</small></footer></section>`;
+  const body = rows.map(r => {
+    const cells = r.ups.map((up,i) => {
+      const capped = r.capped[i] || r.lim;
+      const label = capped ? "term limit reached" : r.full || r.why;
+      const mark = up ? `<i class="cp-dot cp-${capped ? "barred" : r.st}" title="${esc(r.t)}, ${ys[i]}: ${label}"></i><span class="cp-sr">${label}</span>` : "";
+      return `<td class="${i === 0 ? "now" : ""}">${mark}</td>`;
+    }).join("");
+    const note = r.st === "fix" ? r.why.replace("Open once you have it: you need ", "Requires ") : r.why;
+    return `<tr class="cpr-${r.st}"><th scope="row">${esc(r.t)}<small>${note}</small></th>${cells}</tr>`;
+  }).join("");
+  return `<section class="cp cp-road" aria-labelledby="cp-road-t"><header class="cp-road-h"><div><span class="cp-kick">The road ahead</span><h2 id="cp-road-t">${esc(head)}</h2></div>${cpRoadMap(first)}</header><div class="cp-scroll" tabindex="0" role="region" aria-label="Ten-year election calendar"><table><caption class="cp-sr">Election years for each office over the next ten years. A dot is a general election.</caption><thead><tr><td></td>${th}</tr></thead><tbody>${body}</tbody></table></div><footer class="cp-leg"><span><i class="cp-dot cp-held"></i>You hold it</span><span><i class="cp-dot cp-open"></i>Open to you</span><span><i class="cp-dot cp-fix"></i>Open once you pay or collect signatures</span><span><i class="cp-dot cp-wait"></i>Cannot run yet</span><span><i class="cp-dot cp-barred"></i>Barred by law</span><small>Eligibility is shown as of today.</small></footer></section>`;
 }
 function cpCareerH() {
   const ms = G.ms || [], held = cpHeld(), me = G.me, yr = x => (String(x.q).match(/\d{4}/) || [""])[0];
