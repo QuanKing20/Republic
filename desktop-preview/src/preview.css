@@ -56,3 +56,7 @@ html.proto .top.dossier-ribbon .who .pt{width:36px;height:36px;min-width:36px}
 #stp .rp-promises #platform-limit{flex-basis:100%;color:#ffe0a1;font-size:15px;line-height:1.45}
 #stp .rp-promises #platform-limit:empty{position:absolute;width:1px;height:1px;overflow:hidden}
 .op #stp .rp-promises.chips2 button.cp[aria-pressed=true]{color:#ffe3a5!important}
+
+/* Match the shortlisted states even where the opening theme resets stat colors. */
+#stp .stat3 b[data-lean="D"]{color:#add4ff!important}
+#stp .stat3 b[data-lean="R"]{color:#ffbfb2!important}
