@@ -35,7 +35,7 @@
   }
   // Same rounded shares and source colors as the adjacent accessible bars.
   // Omit the ring if the inherited grid is incomplete or has no output.
-  function generationRing(rows) {
+  function generationRing(rows, generation) {
     if (!rows.length || rows.some(r=>!finite(r[1]) || r[1]<0) ||
         rows.reduce((sum,r)=>sum+r[1],0)!==100) return "";
     let start=0;
@@ -44,9 +44,17 @@
       start=end;
       return arc;
     });
-    const largest=rows.reduce((a,b)=>a[1]>=b[1]?a:b);
-    const tied=rows.filter(r=>r[1]===largest[1]).length>1;
-    return '<div class="grid-ring" aria-hidden="true" style="background:conic-gradient('+stops.join(",")+')"><div><b>'+largest[1]+'%</b><span>'+e(tied?"Joint leaders":largest[0])+'</span></div></div>';
+    // Whole-point allocations can split true ties or erase a narrow lead.
+    // The inherited table has no exact output, so label the whole mix there.
+    let label="Grid mix", share=100;
+    if(generation){
+      const values=ENS.map(k=>Math.max(0,Number(generation[k])||0));
+      const total=values.reduce((n,v)=>n+v,0), high=Math.max(...values);
+      if(!finite(total)||!total)return "";
+      label=values.filter(v=>v===high).length>1?"Joint leaders":ENN[ENS[values.indexOf(high)]];
+      share=Math.round(high/total*1000)/10;
+    }
+    return '<div class="grid-ring" aria-hidden="true" style="background:conic-gradient('+stops.join(",")+')"><div><b>'+share+'%</b><span>'+e(label)+'</span></div></div>';
   }
   function energy(sec){
     if(ENSUB!=="st")return "";
@@ -55,7 +63,7 @@
     const shares=E&&enDisplayMix(E.g||{});
     const mix=E?(shares?ENS.map(k=>[ENN[k],shares[k]]):[]):Array.from(sec.querySelectorAll("table.tb tbody tr")).map(r=>[r.cells[0]?.textContent.trim(),Number.parseFloat(r.cells[2]?.textContent)]).filter(r=>r[0]&&finite(r[1]));
     const H=E?(E.h||[]).slice(-12).map((r,i,a)=>[G.n.q-a.length+1+i,...r]):[];
-    return group("Grid performance",E?"Recorded quarterly measurements · latest 12":"Inherited modeled grid • not a recorded quarter",grid([bars("Power generation mix",mix,v=>v+"%",100,mix.length?"Rounded shares of modeled generation.":"No generation to compare.",generationRing(mix)),series("Retail electricity price",H,7,v=>num(v)+"¢/kWh","¢",color[0]),series("Spare capacity",H,8,pct,"pp",color[1]),series("Carbon emissions",H,9,v=>num(v)+" Mt","Mt",color[2])],"ch76-energy"));
+    return group("Grid performance",E?"Recorded quarterly measurements · latest 12":"Inherited modeled grid • not a recorded quarter",grid([bars("Power generation mix",mix,v=>v+"%",100,mix.length?"Rounded shares of modeled generation.":"No generation to compare.",generationRing(mix,E?.g)),series("Retail electricity price",H,7,v=>num(v)+"¢/kWh","¢",color[0]),series("Spare capacity",H,8,pct,"pp",color[1]),series("Carbon emissions",H,9,v=>num(v)+" Mt","Mt",color[2])],"ch76-energy"));
   }
   let scheduled=false;
   function apply(){
