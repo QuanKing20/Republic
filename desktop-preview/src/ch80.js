@@ -82,14 +82,24 @@
     // so a location flag made the next tick see a new signature and rebuild the roster a second time.
     return JSON.stringify([d.ch, PQ, PPF, PRF, PSORT, S.hist, S.grp, sel, G.q == null ? "" : G.q, d.L.map(m => m.id + ":" + (m.rel || 0) + ":" + history(m)).join(","), sel != null ? 1 : 0]);
   }
-  function rowHtml(m, ch, sel, i) {
-    const ro = roleOf(m, ch), st = seatsOf(m, ch), p = party(m);
+  function rowHtml(m, ch, sel, i, deferDetails=false) {
+    const ro = roleOf(m, ch), p = party(m);
     return `<li><button type="button" class="r80-row${sel === m.id ? " on" : ""}${ro ? " r80-lead-" + ro.k : ""}" data-r80-row="${m.id}" data-person="${m.id}" data-party="${p}" data-trust="${m.rv ? "rival" : personTrust(m)}" aria-pressed="${sel === m.id}" tabindex="${i === 0 ? 0 : -1}" onclick="S80open(${Number(m.id)})">` +
-      `${face(m, 40)}<span class="r80-who"><b>${safe(m.nm)}</b><small>${safe(m.job || "Public life")} · ${Number(m.yrs || 0)} yr${(m.yrs || 0) == 1 ? "" : "s"}</small></span>` +
+      rowContent(m,ch,deferDetails,ro) + "</button></li>";
+  }
+  function rowContent(m,ch,deferDetails,ro=roleOf(m,ch)) {
+    const name = `<span class="r80-who"><b>${safe(m.nm)}</b><small>${safe(m.job || "Public life")} · ${Number(m.yrs || 0)} yr${(m.yrs || 0) == 1 ? "" : "s"}</small></span>`;
+    const p = party(m);
+    if (deferDetails) {
+      const role = ro ? ro.t : seatsOf(m,ch).join(", ");
+      return `<span class="r80-face" data-r80-lazy></span>${name}<span class="sr-only">${safe([partyWord(p),role,facName(m),m.rv?"Rival":personTrust(m),m.rel||0].join(" · "))}</span>`;
+    }
+    const st = seatsOf(m,ch);
+    return face(m,40) + name +
       `<span class="r80-party" data-party="${p}"><i>${p}</i>${partyWord(p)}</span>` +
       `<span class="r80-role">${ro ? `<em class="r80-badge r80-b-${ro.k}">${safe(ro.t)}</em>` : `<span class="r80-dim">${st.length ? st.length + " committee" + (st.length === 1 ? "" : "s") : "No committee seat"}</span>`}</span>` +
       `<span class="r80-fac" title="${safe(st.join(", "))}"><i class="r80-dot" style="--h:${(Number(facKey(m).replace(/\D/g, "")) * 47 + 20) % 360}"></i>${safe(facName(m))}</span>` +
-      `${relCell(m)}</button></li>`;
+      `${relCell(m)}`;
   }
   const cnt = list => { const c = { D: 0, R: 0, I: 0 }; list.forEach(m => c[party(m)]++); return c; };
   function splitBar(c) { const n = (c.D + c.R + c.I) || 1; return `<span class="r80-split" role="img" aria-label="Democratic ${c.D}, Republican ${c.R}, Independent ${c.I}"><i class="d" style="width:${c.D / n * 100}%"></i><i class="i" style="width:${c.I / n * 100}%"></i><i class="r" style="width:${c.R / n * 100}%"></i></span>`; }
@@ -194,10 +204,10 @@
       if (!c) return;
       e.preventDefault(); e.stopPropagation();
       if (PCH === c) return;
+      const am = typeof appMain === "function" ? appMain() : document.querySelector(".shell > .main");
+      if (am && am.scrollTop) am.scrollTop = 0;
       PCH = c;
       tick(true);
-      const am = typeof appMain === "function" ? appMain() : document.querySelector(".shell > .main");
-      if (am) am.scrollTop = 0;
     }, true);
     ws.addEventListener("click", e => {
       const g = e.target.closest && e.target.closest("[data-r80-grp]");
@@ -207,8 +217,12 @@
       const c = e.target.closest && e.target.closest("[data-r80-col]");
       if (c) { PSORT = c.dataset.r80Col; const s = ws.querySelector("#people-sort"); if (s) s.value = PSORT; return tick(true); }
     });
+    ws.addEventListener("focusin", e => {
+      if (ws._details && e.target.matches(".r80-row")) ws._details.reveal(e.target);
+    });
     ws.addEventListener("keydown", e => {
       const row = e.target.closest && e.target.closest(".r80-row"); if (!row) return;
+      if (ws._finishRows && (e.key === "End" || (e.key === "ArrowDown" && !row.parentElement.nextElementSibling))) ws._finishRows();
       const rows = [...ws.querySelectorAll(".r80-row")], i = rows.indexOf(row); let n = -1;
       if (e.key === "ArrowDown") n = Math.min(rows.length - 1, i + 1); else if (e.key === "ArrowUp") n = Math.max(0, i - 1); else if (e.key === "Home") n = 0; else if (e.key === "End") n = rows.length - 1;
       if (n < 0) return; e.preventDefault(); rows.forEach(r => r.tabIndex = -1); rows[n].tabIndex = 0; rows[n].focus();
@@ -219,9 +233,26 @@
   /* Interactive rebuilds (filter, sort, clear, search result) on a long roster show the first rows
      at once and append the rest over the next frames, so the click paints before the whole list is
      built. A fresh mount still renders in one pass (the off-screen skip in ch80.css handles it). */
-  const FIRST_ROWS = 40, NEXT_ROWS = 200;
-  let fillSeq = 0, fillRaf = 0, fillTimer = 0;
-  function stopFill() { fillSeq++; if (fillRaf) cancelAnimationFrame(fillRaf); fillRaf = 0; clearTimeout(fillTimer); fillTimer = 0; }
+  const FIRST_ROWS = 12, NEXT_ROWS = 435;
+  function detailObserver(rows, list, ch) {
+    if (list.length < 140 || typeof IntersectionObserver !== "function") return null;
+    const people = new Map(list.map(m => [String(m.id),m]));
+    // Preserve every name and accessible description in the list. Materialize
+    // the full visual columns a screen ahead, or immediately on keyboard focus.
+    const reveal = row => {
+      if (!rows.contains(row) || !row.querySelector("[data-r80-lazy]")) return;
+      const m = people.get(row.dataset.r80Row);
+      if (!m) return;
+      observer.unobserve(row);
+      row.innerHTML = rowContent(m,ch,false);
+    };
+    const observer = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) reveal(e.target);
+    }, {rootMargin:"900px 0px"});
+    return {observer, reveal};
+  }
+  let fillSeq = 0, fillRaf = 0;
+  function stopFill() { fillSeq++; if (fillRaf) cancelAnimationFrame(fillRaf); fillRaf = 0; }
   function update(dir, ws) {
     const d = results(), sel = typeof PRO !== "undefined" && PRO != null && who(PRO) && !who(PRO).P ? PRO : null;
     // Use the selected person, not the transient drawer location: update() moves the drawer out of #app,
@@ -251,24 +282,37 @@
     const rows = ws.querySelector('[data-r80-dyn="rows"]');
     const focusRow = b => { ws.querySelectorAll(".r80-row").forEach(r => r.tabIndex = -1); b.tabIndex = 0; b.focus({ preventScroll: true }); };
     stopFill(); const tok = fillSeq;
+    ws._finishRows = null;
+    if (ws._details) ws._details.observer.disconnect();
+    ws._details = detailObserver(rows,d.L,d.ch);
+    const observer = ws._details && ws._details.observer;
+    const observeDetails = () => {
+      if (observer) for (const slot of rows.querySelectorAll("[data-r80-lazy]")) observer.observe(slot.parentElement);
+    };
     let pendingFocus = null;
     if (!d.L.length) { rows.innerHTML = `<li>${emptyHtml(d)}</li>`; }
-    else if (fresh) { rows.innerHTML = d.L.map((m, i) => rowHtml(m, d.ch, sel, i)).join(""); }
+    else if (fresh) { rows.innerHTML = d.L.map((m, i) => rowHtml(m, d.ch, sel, i, !!observer && i>=FIRST_ROWS)).join(""); observeDetails(); }
     else {
-      const L = d.L, make = (from, to) => { let h = ""; for (let i = from; i < to; i++) h += rowHtml(L[i], d.ch, sel, i); return h; };
+      const L = d.L, make = (from, to) => { let h = ""; for (let i = from; i < to; i++) h += rowHtml(L[i], d.ch, sel, i, !!observer && i>=FIRST_ROWS); return h; };
       if (L.length <= FIRST_ROWS) { rows.innerHTML = make(0, L.length); }
       else {
         rows.innerHTML = make(0, FIRST_ROWS);
         let next = FIRST_ROWS;
         // Append the rest after the first painted frame so the first rows show at once.
-        const later = () => { fillRaf = 0; fillTimer = setTimeout(more, 0); };
+        const later = () => { fillRaf = requestAnimationFrame(more); };
         const more = () => {
-          fillTimer = 0; if (tok !== fillSeq || !rows.isConnected) return;
+          fillRaf = 0; if (tok !== fillSeq || !rows.isConnected) return;
           const end = Math.min(L.length, next + NEXT_ROWS);
           rows.insertAdjacentHTML("beforeend", make(next, end));
+          observeDetails();
           next = end;
           if (pendingFocus) { const f = rows.querySelector(pendingFocus); if (f) { focusRow(f); pendingFocus = null; } }
           if (next < L.length) fillRaf = requestAnimationFrame(later);
+          else ws._finishRows = null;
+        };
+        ws._finishRows = () => {
+          if (fillRaf) cancelAnimationFrame(fillRaf);
+          more();
         };
         fillRaf = requestAnimationFrame(later);
       }
