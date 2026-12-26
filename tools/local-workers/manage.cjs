@@ -55,7 +55,7 @@ function main(){
     if(fs.existsSync(path.join(state,'running.lock'))&&Date.now()-fs.statSync(path.join(state,'running.lock')).mtimeMs<2100000)throw Error('Worker is active. Retry when the cycle finishes.');
   }
   fs.mkdirSync(state,{recursive:true});
-  for(const f of ['tools/republic-inbox.cjs','tools/local-workers/run.cjs','tools/local-workers/core.cjs','tools/local-workers/studio.cjs','tools/local-workers/worker.cjs','tools/local-workers/manage.cjs','candidate-qa/local-workers.cjs','candidate-qa/studio.cjs']){
+  for(const f of ['tools/republic-inbox.cjs','tools/local-workers/run.cjs','tools/local-workers/core.cjs','tools/local-workers/studio.cjs','tools/local-workers/sweep.cjs','tools/republic-review.cjs','candidate-qa/republic-review.cjs','candidate-qa/layout-sweep.cjs','candidate-qa/sweep-cycle.cjs','tools/local-workers/worker.cjs','tools/local-workers/manage.cjs','candidate-qa/local-workers.cjs','candidate-qa/studio.cjs']){
     const out=path.join(dest,f);
     fs.mkdirSync(path.dirname(out),{recursive:true});
     if(path.join(root,f)!==out)fs.copyFileSync(path.join(root,f),out);
@@ -63,6 +63,8 @@ function main(){
   console.log('Checking browser and worker prerequisites...');
   run(path.join(system,'cmd.exe'),['/d','/c','npm.cmd','install','--ignore-scripts','--no-audit','--no-fund','--no-save','playwright-core@1.57.0'],true,dest);
   run(node,[path.join(dest,'candidate-qa/local-workers.cjs'),'--browser',...(check?['--preview']:[])],true,check?root:dest);
+  run(node,[path.join(dest,'candidate-qa/republic-review.cjs')],true,dest);
+  run(node,[path.join(dest,'candidate-qa/layout-sweep.cjs')],true,dest);
   if(check)run(node,[path.join(dest,'candidate-qa/studio.cjs')],true,root);
   const file=path.join(dest,'schedule.xml');
   fs.writeFileSync(file,'\ufeff'+definition(dest,sid),'utf16le');

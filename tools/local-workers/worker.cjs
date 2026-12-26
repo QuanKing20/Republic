@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
 const board=require('../republic-inbox.cjs'),core=require('./core.cjs');
+const sweep=require('./sweep.cjs');
 const studio=require('./studio.cjs');
 const repo='QuanKing20/Republic', api='repos/'+repo;
 const data=path.resolve(__dirname,'../../worker-data');
@@ -81,7 +82,7 @@ const live={
   pull:n=>board.gh([api+'/pulls/'+n]),
   recent:()=>board.gh([api+'/pulls?state=open&sort=updated&direction=desc&per_page=15']),
   files:n=>board.gh([api+'/pulls/'+n+'/files?per_page=100']),
-  snapshot,suggest,browser,
+  snapshot,suggest,browser,sweep:sweep.run,
   receipt(key,msg){
     const tag='[Republic local '+key+']';
     const endpoint=api+'/issues/63/comments';
@@ -98,6 +99,19 @@ const live={
 };
 function summary(r){
   return [r.files+' files',r.stale.length+' stale',r.omitted.length+' omitted',r.missing.length+' absent',r.syntax.length+' syntax errors','pin '+(r.pinOK?'matches':'differs')].join(', ');
+}
+async function layoutCheck(io,root,out){
+  try{
+    const trial=await io.sweep(root,out,io.browser());
+    const totals=rows=>rows.reduce((sum,r)=>sum+r.count,0);
+    return {screens:trial.before.length,original:totals(trial.before),
+      overflow:trial.before.filter(r=>r.overflow>1).length,
+      trial:trial.verified?totals(trial.after):null,digest:trial.digest};
+  }catch(e){
+    fs.mkdirSync(out,{recursive:true});
+    fs.writeFileSync(path.join(out,'layout-error.log'),String(e).slice(0,700));
+    return {error:true};
+  }
 }
 async function cycle(role,io=live,dir=data){
   if(!['localdev','localqa'].includes(role))throw Error('Unknown role');
@@ -145,9 +159,10 @@ async function cycle(role,io=live,dir=data){
         if(draft)record.developer=draft.files;
       }catch{record.change='Incompatible menu, no proposal'}
     }
+    if(io.sweep&&result.ok)record.layout=await layoutCheck(io,root,path.join(out,'dev-layout'));
     save(path.join(out,'development.json'),record);
     if(!valid())return 'moved';
-    if(!tasks.has(key))await io.send([role,'REQUEST','localqa',key,'CHECK #'+n+' '+sha]);
+    if(!tasks.has(key)&&!board.inbox(tasks,'localqa').some(t=>t.status!=='BLOCKED'&&t.request==='CHECK #'+n+' '+sha))await io.send([role,'REQUEST','localqa',key,'CHECK #'+n+' '+sha]);
   }else{
     record=await core.verify(root,out,io.browser());
     if((record.before.ok||record.before.omitted.length)&&record.browser==='passed'&&record.after.ok){
@@ -168,6 +183,16 @@ async function cycle(role,io=live,dir=data){
         if(check.browser!=='passed'||!check.after.ok||check.http!==check.after.refs)record.browser='failed';
       }
     }
+    if(io.sweep&&record.before.ok&&record.browser==='passed'){
+      record.layout=await layoutCheck(io,root,path.join(out,'layout'));
+      const prior=path.join(out,'development.json');
+      if(fs.existsSync(prior)){
+        const candidate=JSON.parse(fs.readFileSync(prior,'utf8')).layout;
+        if(candidate)record.layout.agrees=!candidate.error&&!record.layout.error&&
+          candidate.original===record.layout.original&&candidate.overflow===record.layout.overflow&&
+          candidate.digest===record.layout.digest;
+      }
+    }
     save(path.join(out,'qa.json'),record);
   }
   if(!valid())return 'moved';
@@ -178,11 +203,22 @@ async function cycle(role,io=live,dir=data){
       ' dependencies. Browser '+record.browser+'. Diagnostic only, no release approval.');
     if(record.studio)msg+=' Career candidate '+record.studio.applied.join('+')+' browser '+record.studio.check.browser+' inventory '+record.studio.files[core.inventory]+(record.studio.applied[0]==='existing'?'. Already on this head.':'. Reproduce with #864 worker v3: node tools/local-workers/studio.cjs desktop-preview new-output');
     else if(record.change)msg+=' '+record.change;
+    const layout=record.layout;
+    if(layout)msg+=layout.error?' Layout sweep failed.':
+      ' Layout '+layout.screens+'/30, page overflow '+layout.overflow+', clipped buttons '+layout.original+
+      (layout.digest?' to '+layout.trial+' in separate local CSS trial '+layout.digest+'. Independent review required.':'.');
+
+    if(layout?.agrees===false)msg+=' Development and QA observations differ.';
+    const concern=layout&&(layout.agrees===false||layout.error||layout.screens!==30||layout.overflow||layout.original);
     const url=io.receipt(role+'-'+task.key,msg);
     if(record.studio&&record.browser==='passed'&&valid()){
       await studio.route(io,id,url,core.sha(record.studio.files['src/menu.js']+record.studio.files['src/preview.css']));
     }
-    if(!dev&&(!record.after.ok||record.browser!=='passed')){
+    if(concern&&valid()){
+      const k='LAYOUT-'+id;
+      if(!io.read().has(k))await io.send([role,'REQUEST','chatgpt',k,'Check desktop layout evidence '+url+' on #'+n+' '+sha+'. No automatic acceptance.']);
+    }
+    if(concern||(!dev&&(!record.after.ok||record.browser!=='passed'))){
       await io.send([role,'BLOCKED',task.key,'See '+url+' for unresolved checks.']);
     }else await io.send([role,'DONE',task.key,msg+' '+url]);
     if(!dev&&(!record.before.ok||record.browser!=='passed')){
