@@ -84,7 +84,7 @@ function pkUn15(s) {
   return out.subarray(0, o);
 }
 // FNV-1a over the bytes: a damaged payload must be refused, never decoded into a half-read game.
-function pkSum(b) { let h = 0x811c9dc5; for (let i = 0; i < b.length; i++) { h ^= b[i]; h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+function pkSum(b) { const mul = Math.imul, n = b.length; let h = 0x811c9dc5; for (let i = 0; i < n; i++) h = mul(h ^ b[i], 0x01000193); return h >>> 0; }
 function pkLz(src) {
   const n = src.length;
   const need = (n >> 1) + 72;
