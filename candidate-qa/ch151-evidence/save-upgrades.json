@@ -1,0 +1,179 @@
+{
+  "schema": "republic.ch151.save-upgrades/1",
+  "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch151-save-regression\\desktop-preview",
+  "generatedAt": "2026-12-23T14:09:16.435Z",
+  "platform": "win32",
+  "node": "v26.14.0",
+  "package": {
+    "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch151-save-regression\\desktop-preview",
+    "inventoryPin": "23712515e142628a7cd6d8cd8adf8cf71be6d6717ae949ea72989d29fc58b58c",
+    "inventoryPinValid": true,
+    "inventoryEntries": 2086,
+    "staleInventoryEntries": [],
+    "files": {
+      "index.html": "6f3841e1d74b9ef437eddb36a3494e8209fad080ccef197562bc41c754b9a0d7",
+      "src/sim.js": "2bcb95fe6156858be35011e6900ae9cfe4edc6f73710dffce1e8abbfe0390f5e",
+      "src/save-store.js": "eae6dc9a7073709779caacb215b9a22db58a94033c984aafe4ae96b8adf27d1f",
+      "src/save-browser.js": "64419b60f9f3e80b9e5c1ae08e33bdca2143d56b544c1c86c9868922465ec857",
+      "src/save-worker.js": "173838c4a8d05604b6f8f497cac5efbcf7ece040add598df20fa0ffa547dac18",
+      "src/pack.js": "7ff6203198ec325e922b591447c5447511ccdb32bd6d2044dec6d4405d8e778c",
+      "src/menu.js": "947bb0daea01092af2b317b68b1dec55344f26c6e7794652c8a80f57abdc147a",
+      "src/main.js": "355cb835ad92c074a614ed08872931127b2b0d1c23f21feb658e37d6a4fca903"
+    }
+  },
+  "scenarios": {
+    "legacyVersionedSlotsUpgrade": {
+      "ok": true,
+      "result": {
+        "v10LoadedR": 1,
+        "v8PackedLoadedR": 1,
+        "legacyPreserved": true,
+        "reloadExact": true
+      },
+      "ms": 2259
+    },
+    "legacyPackedAutosaveUpgrade": {
+      "ok": true,
+      "result": {
+        "loadedQ": 1,
+        "shadowRevision": 1,
+        "legacyPreserved": true,
+        "reloadExact": true
+      },
+      "ms": 2106
+    },
+    "olderVersions1to10LoadAndAdvance": {
+      "ok": true,
+      "result": {
+        "versions": [
+          {
+            "v": 1,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": false,
+            "sameR": true,
+            "sameText": true
+          },
+          {
+            "v": 2,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": false,
+            "sameR": true,
+            "sameText": true
+          },
+          {
+            "v": 3,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": false,
+            "sameR": true,
+            "sameText": true
+          },
+          {
+            "v": 4,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": false,
+            "sameR": true,
+            "sameText": true
+          },
+          {
+            "v": 5,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": false,
+            "sameR": true,
+            "sameText": true
+          },
+          {
+            "v": 6,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": false,
+            "sameR": true,
+            "sameText": true
+          },
+          {
+            "v": 7,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": false,
+            "sameR": true,
+            "sameText": true
+          },
+          {
+            "v": 8,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": true,
+            "sameR": true,
+            "sameText": true
+          },
+          {
+            "v": 9,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": true,
+            "sameR": true,
+            "sameText": true
+          },
+          {
+            "v": 10,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": true,
+            "sameR": true,
+            "sameText": true
+          }
+        ],
+        "migrationDeterministic": true
+      },
+      "ms": 1991
+    },
+    "oldIdbRevisionlessRecordUpgrade": {
+      "ok": true,
+      "result": {
+        "displayedRevision": 0,
+        "upgradedRevision": 1,
+        "reloadExact": true
+      },
+      "ms": 1826
+    },
+    "corruptLegacyPackedSlotRejected": {
+      "ok": true,
+      "result": {
+        "badMeta": {
+          "bad": 1
+        },
+        "error": "Storage could not be read. Your previous data has not been overwritten.",
+        "loadRefused": true,
+        "payloadPreserved": true,
+        "activeCareerKept": true,
+        "loadActionOffered": false
+      },
+      "ms": 1390
+    },
+    "zeroRngRoundTripReload": {
+      "ok": false,
+      "error": "RNG state 0 must survive reload\n\n1 !== 0\n",
+      "ms": 873
+    },
+    "zeroRngLegacySlotUpgrade": {
+      "ok": false,
+      "error": "legacy v11 save with R=0 must keep RNG state 0\n\n1 !== 0\n",
+      "ms": 1271
+    }
+  },
+  "ok": false
+}

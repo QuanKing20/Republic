@@ -28,8 +28,9 @@
   const slotsTxt = () => { const e = document.querySelector(".dossier-slots"), m = e && /(\d+)\s*\/\s*(\d+)/.exec(e.textContent); return m ? m[1] + " of " + m[2] : String(G.cap); };
   function groups() {
     const open = sxOpen(), home = open.filter(s => s.sc === G.home), els = open.filter(s => s.sc !== G.home), closed = G.sx.st.filter(s => !s.open).slice(-4).reverse();
-    const stt = s => sxStatus(s);
-    return { home, els, closed, decide: home.filter(s => stt(s).k === "decide").sort((a, b) => stt(a).left - stt(b).left), wait: home.filter(s => stt(s).k === "wait"), read: home.filter(s => stt(s).k === "read") };
+    const states = new Map(home.map(s => [s, sxStatus(s)]));
+    const stt = s => states.get(s);
+    return { states, home, els, closed, decide: home.filter(s => stt(s).k === "decide").sort((a, b) => stt(a).left - stt(b).left), wait: home.filter(s => stt(s).k === "wait"), read: home.filter(s => stt(s).k === "read") };
   }
   function counts(g) {
     return `<div class="ch67-counts" role="group" aria-label="Situation summary"><span><b>${g.decide.length}</b> need${g.decide.length === 1 ? "s" : ""} a decision</span><span><b>${g.home.length}</b> local</span><span><b>${g.els.length}</b> elsewhere</span><span><b>${E(slotsTxt())}</b> actions left this quarter</span></div>`;
@@ -60,6 +61,13 @@
   const moved = (orig, sel) => { const n = orig.querySelector(sel); return n || null; };
 
   // ---- Stories A: case workbench (list of files on the left, the selected file worked on the right)
+  function projectTrack(s) {
+    if (s.k !== "prj" || !s.open) return "";
+    const labels = ["Permits","Funding","Opposition","Opening"];
+    return `<ol class="ch67-progress" aria-label="Community project progress">${labels.map((label,i) =>
+      `<li ${i===s.stg?'aria-current="step"':""} class="${i<s.stg?"past":""}">${i<s.stg?"✓":i+1} ${label}</li>`).join("")}</ol>`;
+  }
+
   function storiesA(main, orig) {
     const g = groups(), ws = el("div", "ch67-ws ch67-sa");
     const all = [...g.decide, ...g.wait, ...g.read, ...g.els, ...g.closed];
@@ -67,7 +75,7 @@
     if (!sel) sel = g.decide[0] || g.home[0] || null;
     ws.innerHTML = `<div class="ch67-bar"><div><small class="ch67-kick">Briefing room · ${E(Q(G.n.q))}</small></div>${counts(g)}</div>`;
     const body = el("div", "ch67-sa-body"), list = el("nav", "ch67-list"); list.setAttribute("aria-label", "Files");
-    const row = (s, st) => { const stt = sxStatus(s), b = el("button", "ch67-file" + (sel && sel.id === s.id ? " on" : ""));
+    const row = (s, st) => { const stt = g.states.get(s) || sxStatus(s), b = el("button", "ch67-file" + (sel && sel.id === s.id ? " on" : ""));
       b.type = "button"; b.style.setProperty("--k", kc(s)); if (sel && sel.id === s.id) b.setAttribute("aria-current", "true");
       b.innerHTML = `<small>${E(cat(s))} · ${E(where(s))}</small><b>${E(s.t || "")}</b><span class="${stt.k}">${E(stt.k === "decide" ? dueTxt(stt) : stt.k === "wait" ? "Awaiting response" : stt.k === "outcome" ? "Closed " + Q(s.end) : s.sc === G.home ? "Briefing" : "Following")}</span>`;
       b.addEventListener("click", () => { SXV = s.id; render(); }); return b; };
@@ -77,9 +85,9 @@
     const pane = el("section", "ch67-pane"); pane.setAttribute("aria-label", "Selected file");
     if (!g.home.length) pane.append(empty(g));
     if (sel) {
-      const st = sxStatus(sel), c = el("article", "ch67-case"); c.style.setProperty("--k", kc(sel));
+      const st = g.states.get(sel) || sxStatus(sel), c = el("article", "ch67-case"); c.style.setProperty("--k", kc(sel));
       c.innerHTML = `<header><small>${E(cat(sel))} · ${E(where(sel))} · opened ${E(Q(sel.q))}${sel.open ? "" : " · closed " + E(Q(sel.end))}</small><h2>${E(sel.t || "")}</h2><span class="stamp ${sel.open ? "" : "res"}">${E(st.stamp)}</span></header>
-        <div class="ch67-decide">${sel.open ? sxDecH(sel) : `<p class="m">This file is closed. The record is below.</p>`}${weigh(sel)}${typeof sxHomeH === "function" ? sxHomeH(sel) : ""}</div>
+        ${projectTrack(sel)}<div class="ch67-decide">${sel.open ? sxDecH(sel) : `<p class="m">This file is closed. The record is below.</p>`}${weigh(sel)}${typeof sxHomeH === "function" ? sxHomeH(sel) : ""}</div>
         <div class="ch67-two"><div class="ch67-brief">${brief(sel)}${sxPartH(sel)}</div><div class="ch67-time"><h3>Chronology</h3>${chron(sel)}</div></div>`;
       pane.append(c);
     }
@@ -94,8 +102,8 @@
     const g = groups(), ws = el("div", "ch67-ws ch67-sb");
     ws.innerHTML = `<div class="ch67-bar"><div><small class="ch67-kick">Agenda · ${E(Q(G.n.q))}</small></div>${counts(g)}</div>`;
     const body = el("div", "ch67-sb-body"), agenda = el("section", "ch67-agenda"); agenda.setAttribute("aria-label", "Agenda");
-    const card = (s, open) => { const st = sxStatus(s), a = el("article", "ch67-card " + st.k); a.style.setProperty("--k", kc(s));
-      a.innerHTML = `<header><small>${E(cat(s))} · ${E(where(s))}</small><span class="stamp ${s.open ? "" : "res"}">${E(st.stamp)}</span></header><h3>${E(s.t || "")}</h3>${last(s).t ? `<p class="ch67-now"><small class="m">${E(last(s).d || "")}</small> ${E(last(s).t)}</p>` : ""}${st.k === "decide" ? `<div class="ch67-due">${E(dueTxt(st))}</div>` + sxDecH(s) : ""}${st.k === "wait" ? `<p class="m">You have made your move. The people involved will respond.</p>` : ""}${weigh(s)}`;
+    const card = (s, open) => { const st = g.states.get(s) || sxStatus(s), a = el("article", "ch67-card " + st.k); a.dataset.caseId = s.id; a.style.setProperty("--k", kc(s));
+      a.innerHTML = `<header><small>${E(cat(s))} · ${E(where(s))}</small><span class="stamp ${s.open ? "" : "res"}">${E(st.stamp)}</span></header><h3>${E(s.t || "")}</h3>${projectTrack(s)}${last(s).t ? `<p class="ch67-now"><small class="m">${E(last(s).d || "")}</small> ${E(last(s).t)}</p>` : ""}${st.k === "decide" ? `<div class="ch67-due">${E(dueTxt(st))}</div>` + sxDecH(s) : ""}${st.k === "wait" ? `<p class="m">You have made your move. The people involved will respond.</p>` : ""}${weigh(s)}`;
       const d = el("details", "ch67-rec"); if (open) d.open = true; d.innerHTML = `<summary>The file: people, stakes, record</summary>${brief(s)}${sxPartH(s)}<h4>Chronology</h4>${chron(s)}`; a.append(d); return a; };
     const lane = (title, note, arr, open) => { if (!arr.length) return; const l = el("div", "ch67-lane"); l.append(el("h3", "", E(title) + " <small>" + E(note) + "</small>")); arr.forEach(s => l.append(card(s, open))); agenda.append(l); };
     lane("Decide", "a live choice with a real cost", g.decide, false); lane("Awaiting response", "you have acted", g.wait, false); lane("Briefings", "nothing to decide now", g.read, false);
@@ -250,6 +258,26 @@
     // it leaves .ch67-orig after the move, so later decoration passes cannot mount it twice.
     const overview = orig.querySelector(".cp-laws, .cp-stories");
     if (overview) {
+      for (const tile of overview.querySelectorAll(".cps-card[data-story-id]")) {
+        const id = Number(tile.dataset.storyId);
+        const link = el("button","ch67-open-file");
+        link.type = "button";
+        link.setAttribute("aria-label","Open file: " + tile.querySelector("b").textContent);
+        link.addEventListener("click", () => {
+          if (tab !== "Stories" || !G.sx.st.some(s => s.id === id && s.open)) return;
+          if (fn === storiesA) { link.blur(); SXV = id; render(); decorate(); }
+          requestAnimationFrame(() => {
+            if (tab !== "Stories") return;
+            const target = document.querySelector(fn === storiesA ? ".ch67-sa .ch67-case" : `.ch67-sb [data-case-id="${id}"]`);
+            if (target) {
+              target.tabIndex = -1;
+              target.focus({preventScroll:true});
+              target.scrollIntoView({block:"nearest"});
+            }
+          });
+        });
+        tile.append(link);
+      }
       const bar = ws.querySelector(".ch67-bar");
       if (bar) bar.after(overview); else ws.prepend(overview);
     }

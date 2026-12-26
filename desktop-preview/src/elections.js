@@ -604,12 +604,16 @@ function cpLawsH() {
 function cpStoriesH() {
   if (!G.sx || typeof sxOpen != "function") return "";
   const ST = sxOpen().filter(s => s.sc == G.home || s.k === "frc"); if (!ST.length) return "";
-  const rank = s => { const k = sxStatus(s).k; return k == "decide" ? 0 : k == "wait" ? 2 : 1; };
-  const L = ST.slice().sort((a, b) => rank(a) - rank(b) || (a.due || 99) - (b.due || 99)).slice(0, 8);
-  const cards = L.map(s => { const c = SXC[s.k] || SXC.gen, st = sxStatus(s), pe = Object.values(s.cast || {}).find(x => x && x.k == "p"), tf = cpTitleFace(s.t, pe ? who(pe.id) : null), pp = tf ? tf.m : null, left = st.k == "decide" ? Math.max(0, st.left) : null;
+  // Asking for status can rebuild all choices. Resolve once per file per render.
+  const rows = ST.map(s => {
+    const st = sxStatus(s);
+    return {s, st, rank: st.k === "decide" ? 0 : st.k === "wait" ? 2 : 1};
+  });
+  const L = rows.sort((a,b) => a.rank-b.rank || (a.s.due ?? Infinity)-(b.s.due ?? Infinity)).slice(0,8);
+  const cards = L.map(({s,st}) => { const c = SXC[s.k] || SXC.gen, pe = Object.values(s.cast || {}).find(x => x && x.k == "p"), tf = cpTitleFace(s.t, pe ? who(pe.id) : null), pp = tf ? tf.m : null, left = st.k == "decide" ? Math.max(0, st.left) : null;
     const clock = left == null ? `<span class="cps-wait">${st.k == "wait" ? "Awaiting response" : "Watching"}</span>` : `<span class="cps-pips" aria-label="${left} quarter${left == 1 ? "" : "s"} left">${[0, 1, 2, 3].map(i => `<i class="${i < left ? "on" : ""}"></i>`).join("")}</span><span class="cps-left">${left <= 0 ? "Decide now" : left + (left == 1 ? " quarter" : " quarters") + " left"}</span>`;
-    return `<li class="cps-card cps-${st.k}" style="--k:${c[0]}"><span class="cps-ic">${pp ? cpFace(pp, 34, "", pp.nm + (pp.job ? ", " + pp.job : "")) : ic(c[1], 16)}</span><span class="cps-kind">${esc(c[2])}</span><b>${esc(s.t || "")}</b>${pp ? `<small class="cps-who">${esc(pp.nm)}${pp.job ? ", " + esc(pp.job) : ""}</small>` : ""}<div class="cps-clock">${clock}</div></li>`; }).join("");
-  const need = ST.filter(s => sxStatus(s).k == "decide").length;
+    return `<li class="cps-card cps-${st.k}" data-story-id="${esc(String(s.id))}" style="--k:${c[0]}"><span class="cps-ic">${pp ? cpFace(pp, 34, "", pp.nm + (pp.job ? ", " + pp.job : "")) : ic(c[1], 16)}</span><span class="cps-kind">${esc(c[2])}</span><b>${esc(s.t || "")}</b>${pp ? `<small class="cps-who">${esc(pp.nm)}${pp.job ? ", " + esc(pp.job) : ""}</small>` : ""}<div class="cps-clock">${clock}</div></li>`; }).join("");
+  const need = rows.filter(row => row.rank === 0).length;
   return `<section class="cp cp-stories" aria-label="Open files"><h3>${need ? `${need} file${need == 1 ? "" : "s"} need${need == 1 ? "s" : ""} you` : "Nothing is waiting on you"}<small>${ST.length} open</small></h3><ul class="cps-list">${cards}</ul></section>`;
 }
 

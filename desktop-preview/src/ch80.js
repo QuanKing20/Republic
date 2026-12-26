@@ -47,7 +47,9 @@
     return `<span class="r80-rel" data-trust="${m.rv ? "rival" : tr}"><i class="r80-track" aria-hidden="true"><b style="${fill}"></b></i><span><b>${lab}</b> ${r > 0 ? "+" : ""}${r}<small> · ${n} on record</small></span></span>`;
   }
   function results() {
-    const r = peopleResults(), ch = r.ch, q = String(PQ || "").trim().toLowerCase();
+    // The enhanced roster has its own filters and ordering. Skip the discarded
+    // legacy portrait-grid sort, which also walks committees for each comparison.
+    const r = peopleChamber(), ch = r.ch, q = String(PQ || "").trim().toLowerCase();
     let L = r.chamber.filter(m => (PPF === "all" || party(m) === PPF) && (PRF === "all" || personTrust(m) === PRF) &&
       (!q || m.nm.toLowerCase().includes(q) || (m.job || "").toLowerCase().includes(q) || facName(m).toLowerCase().includes(q)));
     if (S.hist === "rec") L = L.filter(m => history(m) > 0);
@@ -58,14 +60,21 @@
     else if (g.k === "cau") { const c = (G.cau || []).find(x => String(x.id) === String(g.id)); const s = new Set(c ? c.mem : []); L = L.filter(m => s.has(m.id)); }
     else if (g.k === "fac") L = L.filter(m => facKey(m) === String(g.id));
     else if (g.k === "lead") L = L.filter(m => roleOf(m, ch));
-    const ld = G.ld[ch] || {}, rk = m => { const o = roleOf(m, ch); return o ? (o.k === "lead" ? 3 : o.k === "min" ? 2 : 1) : 0; };
+    const ld = G.ld[ch] || {}, ranks = new Map();
+    const rk = m => {
+      if (!ranks.has(m)) {
+        const o = roleOf(m, ch);
+        ranks.set(m, o ? (o.k === "lead" ? 3 : o.k === "min" ? 2 : 1) : 0);
+      }
+      return ranks.get(m);
+    };
     const cmp = PSORT === "trust" ? (a, b) => (b.rel || 0) - (a.rel || 0)
       : PSORT === "cool" ? (a, b) => (a.rel || 0) - (b.rel || 0)
       : PSORT === "recent" ? (a, b) => lastQ(b) - lastQ(a) || Math.abs(b.rel || 0) - Math.abs(a.rel || 0)
       : PSORT === "seniority" ? (a, b) => (b.yrs || 0) - (a.yrs || 0)
       : PSORT === "name" ? (a, b) => a.nm.localeCompare(b.nm)
       : (a, b) => rk(b) - rk(a) || Math.abs(b.rel || 0) - Math.abs(a.rel || 0) || (b.yrs || 0) - (a.yrs || 0) || a.id - b.id;
-    return { r, ch, all: r.chamber, L: L.slice().sort(cmp), ld };
+    return { r, ch, all: r.chamber, L: L.sort(cmp), ld };
   }
   const filtersOn = () => (PQ || "").trim() || PPF !== "all" || PRF !== "all" || S.hist !== "all" || S.grp.k !== "all";
   function sigOf(d, sel) {
@@ -241,18 +250,14 @@
     else COLS.forEach(([k], idx) => { if (!k) return; const b = cols.children[idx]; const on = PSORT === k; if (b.className !== (on ? "on" : "")) b.className = on ? "on" : ""; if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", String(on)); });
     const rows = ws.querySelector('[data-r80-dyn="rows"]');
     const focusRow = b => { ws.querySelectorAll(".r80-row").forEach(r => r.tabIndex = -1); b.tabIndex = 0; b.focus({ preventScroll: true }); };
-    // Fast mode turns off the #645 off-screen skip only while a long list is being refilled; when
-    // the fill ends, restore the skip so off-screen rows stay cheap for later scrolling.
-    const setFast = on => { if (on) { if (rows.dataset.r80Fast !== "1") rows.dataset.r80Fast = "1"; } else if (rows.dataset.r80Fast) delete rows.dataset.r80Fast; };
     stopFill(); const tok = fillSeq;
     let pendingFocus = null;
-    if (!d.L.length) { setFast(false); rows.innerHTML = `<li>${emptyHtml(d)}</li>`; }
-    else if (fresh) { setFast(false); rows.innerHTML = d.L.map((m, i) => rowHtml(m, d.ch, sel, i)).join(""); }
+    if (!d.L.length) { rows.innerHTML = `<li>${emptyHtml(d)}</li>`; }
+    else if (fresh) { rows.innerHTML = d.L.map((m, i) => rowHtml(m, d.ch, sel, i)).join(""); }
     else {
       const L = d.L, make = (from, to) => { let h = ""; for (let i = from; i < to; i++) h += rowHtml(L[i], d.ch, sel, i); return h; };
-      if (L.length <= FIRST_ROWS) { setFast(false); rows.innerHTML = make(0, L.length); }
+      if (L.length <= FIRST_ROWS) { rows.innerHTML = make(0, L.length); }
       else {
-        setFast(true);
         rows.innerHTML = make(0, FIRST_ROWS);
         let next = FIRST_ROWS;
         // Append the rest after the first painted frame so the first rows show at once.
@@ -264,7 +269,6 @@
           next = end;
           if (pendingFocus) { const f = rows.querySelector(pendingFocus); if (f) { focusRow(f); pendingFocus = null; } }
           if (next < L.length) fillRaf = requestAnimationFrame(later);
-          else setFast(false);
         };
         fillRaf = requestAnimationFrame(later);
       }
