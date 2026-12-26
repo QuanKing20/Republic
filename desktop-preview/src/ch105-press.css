@@ -19,3 +19,7 @@ html[data-ch105="1"] .mp .c105-editorial{border-top:1px solid var(--rule);paddin
 @container (max-width:820px){html[data-ch105="1"] .mp .c105-search{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);align-items:end}html[data-ch105="1"] .mp .c105-outlets{grid-template-columns:1fr;gap:0}html[data-ch105="1"] .mp .c105-outlets section+section{border-top:1px solid var(--rule)}}
 
 html[data-ch105="1"] .mp .mp-lead p.c105-framing{color:var(--dim);font:14px/1.5 var(--sans);border-left:2px solid var(--signal);padding-left:10px}
+
+/* A named subject shares the headline row rather than consuming a separate grid row. */
+html[data-ch105="1"] .mp .mp-index button[data-mp="story"]:has(>.cpf){grid-template-columns:34px minmax(0,1fr);column-gap:10px;align-items:start}
+html[data-ch105="1"] .mp .mp-index button[data-mp="story"]:has(>.cpf)>span:last-child{min-width:0;overflow-wrap:anywhere}

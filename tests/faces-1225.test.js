@@ -44,6 +44,11 @@ test("the map frames the home state and says what it shows", () => {
 test("roll-out: the bench shows every seat, the circle puts a face on every node, a story card shows the person in its cast", () => {
   const run = game(5, 24);
   run(`(()=>{const M=members(pch()).filter(m=>!m.P);M.slice(0,6).forEach((m,i)=>m.rel=6+i);M[7].rel=-5})()`);
+  // The fiscal agenda can legitimately produce a different set of open stories.
+  // Use a real case record with a known cast member rather than depending on a
+  // particular unrelated story spawning at Q24. Other tests below exercise
+  // naturally generated stories across multiple careers.
+  const subject = run(`(()=>{const m=members(pch()).find(x=>!x.P),s=sxMake("gen",G.home,{person:{k:"p",id:m.id}},{},"QA story fixture");s.t="A test hearing";return {id:m.id,story:s.id}})()`);
   const before = run("JSON.stringify(G)");
   const lv = run("(typeof CTV!=='undefined'&&CTV)||(G.off==0||G.off==1?'S':'F')"), seats = run(`G.ct.sc[${JSON.stringify(lv)}].length`);
   const bench = run("cpBenchFaces((typeof CTV!=='undefined'&&CTV)||(G.off==0||G.off==1?'S':'F'))");
@@ -59,6 +64,8 @@ test("roll-out: the bench shows every seat, the circle puts a face on every node
   const withPerson = run("sxOpen().filter(s=>(s.sc==G.home||s.k==='frc')&&Object.values(s.cast||{}).some(x=>x&&x.k=='p')).length");
   assert.ok(withPerson > 0, "an open story has a person in its cast");
   assert.ok((board.match(/data-pid=/g) || []).length >= 1, "the board shows that person's face");
+  const card=board.split('<li class="cps-card').find(x=>x.includes('data-story-id="'+subject.story+'"'));
+  assert.ok(card && card.includes('data-pid="'+subject.id+'"'),"the exact cast member appears on their own story card");
   assert.equal(run("JSON.stringify(G)"), before);
 });
 test("another member's bill on the Chamber list offers whatever co-sign control the game provides, and nothing when there is none", () => {

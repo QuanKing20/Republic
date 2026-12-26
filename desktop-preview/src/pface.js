@@ -74,19 +74,25 @@ function pfRecover(img){
   const stages=pfStages(e),target=stages.indexOf(img.dataset.pfOrigin ||= match[2]);
   const order=[...stages].sort((a,b)=>Math.abs(stages.indexOf(a)-target)-Math.abs(stages.indexOf(b)-target));
   const next=order.find(b=>!tried.has(b));
-  if(next){img.src="assets/portraits/"+e.i+next+".webp";return}
+  if(next){
+   const nextFile=e.i+next,frame=pfCrop(nextFile,Number(img.getAttribute("width")));
+   if(frame)img.style.setProperty("object-view-box",frame);
+   else img.style.removeProperty("object-view-box");
+   img.src="assets/portraits/"+nextFile+".webp";return
+  }
  }
  img.removeAttribute("onerror");
  img.outerHTML=portraitUnavailable({sz:img.getAttribute("width"),nm:img.alt,cls:"pf-fallback"})
 }
 // Source-specific framing keeps faces at a consistent scale without changing source art.
 const pfInsets={cast075e:17,cast103e:14,cast112b:12,cast112e:10,cast115c:9,cast255g:10,cast185e:19};
-function pfFrame(file,size){
+function pfCrop(file,size){
  const inset=Math.max(size<=56?16:0,pfInsets[file]||0,file.startsWith("cast158")?6:file.startsWith("cast253")?10:0);
  if(!inset)return "";
  const top=inset>=16?2:0;
- return 'style="object-view-box:inset('+top+'% '+inset/2+'% '+(inset-top)+'% '+inset/2+'%)" ';
+ return "inset("+top+"% "+inset/2+"% "+(inset-top)+"% "+inset/2+"%)";
 }
+function pfFrame(file,size){const crop=pfCrop(file,size);return crop?'style="object-view-box:'+crop+'" ':''}
 function pfImg(m,sz,cls){if(!pfOn()||!m)return null;const f=pfFile(m);if(!f)return null;const mir=!(m.P||(typeof G!="undefined"&&G&&G.pf&&G.pf[m.id]))&&pfHash(m.id||0,"mirror")>.5;
  return`<img ${pfFrame(f,sz)}class="pt pf ${esc(cls||"")}${mir?" pfm":""}" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.2)}" alt="${esc(m.nm?"Portrait of "+m.nm:"Portrait")}" loading="${/(^|\s)priority(\s|$)/.test(cls||"")?"eager":"lazy"}" decoding="async" draggable="false" onerror="pfRecover(this)">`}
 // People who are seen by everyone (leaders, governors, the President, justices, department heads) get distinct faces. Assignments are recorded once in G.pf, so a
