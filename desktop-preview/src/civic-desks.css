@@ -128,7 +128,6 @@
  html[data-graphics-sprint] body main.view[data-screen="Elections"] .cp.cp-road .cp-road-h>div:first-child{max-width:45%}
 }
 @media (min-width:901px) {
- html[data-graphics-sprint] body main.view[data-screen="Elections"] .cp.cp-road tbody th:has(.road-brief) {padding-right:79px}
  html[data-graphics-sprint] body main.view {
   --accent:#dbb679;
   --desk-panel:linear-gradient(125deg,#1c3041,#122232 75%);
@@ -304,4 +303,12 @@
 }
 @media(forced-colors:active) {
  html[data-graphics-sprint] body .shell main.view[data-screen="Energy"] .grid-ring{visibility:hidden}
+}
+/* The brief moves from a centered side button to a line below the eligibility
+   text. Never tween its previous vertical offset across that layout change. */
+html body main.view[data-screen="Elections"] .cp.cp-road .road-brief {
+ transition-property:background-color,border-color,color,box-shadow;
+}
+@media (min-width:1200px) {
+ html[data-graphics-sprint] body main.view[data-screen="Elections"] .cp.cp-road tbody th:has(.road-brief) {padding-right:79px}
 }
