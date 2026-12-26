@@ -245,6 +245,14 @@
     const scene = main.querySelector(":scope > header.scene"), orig = el("div", "ch67-orig"); orig.hidden = true;
     for (const c of [...main.children]) if (c !== scene) orig.append(c);
     let ws; try { ws = fn(main, orig); } catch (e) { if (console.warn) console.warn("CH67 failed; V8.4.4 shown.", e); for (const c of [...orig.children]) main.append(c); return; }
+    // The Laws and Stories overviews (cpLawsH, cpStoriesH) are drawn into the tab HTML before CH67 mounts.
+    // They must show in the active workspace, not stay hidden inside the original view. Move the one node;
+    // it leaves .ch67-orig after the move, so later decoration passes cannot mount it twice.
+    const overview = orig.querySelector(".cp-laws, .cp-stories");
+    if (overview) {
+      const bar = ws.querySelector(".ch67-bar");
+      if (bar) bar.after(overview); else ws.prepend(overview);
+    }
     main.append(ws, orig);
   }
   function decorate() {

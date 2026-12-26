@@ -21,7 +21,7 @@ function readSafe(root,relative){
  const rel=path.relative(root,fs.realpathSync(p));if(!rel||rel.startsWith(".."+path.sep)||path.isAbsolute(rel)||!fs.statSync(p).isFile())throw Error("Unsafe profile file: "+relative);
  return fs.readFileSync(p)
 }
-const INVENTORY_SHA="85f208ed00a1f0e4c221a9a512153b45dc7a0fed52e71f931eb7e4907ab45ee2";
+const INVENTORY_SHA="37064af04544432c1bcea78033766241ad2f5ba651b6711a8a8d52b2560ac01b";
 // Included in the portable launcher at build time. All runtime bytes are
 // allowlisted at build time, then rechecked before binding the loopback port.
 function assertDependencies(files){
@@ -39,6 +39,22 @@ function assertDependencies(files){
   const css=bytes.toString("utf8").replace(/\/\*[\s\S]*?\*\//g,"");
   for(const m of css.matchAll(/url\(\s*(?:"([^"]+)"|'([^']+)'|([^\s)]+))\s*\)/gi))check(name,m[1]||m[2]||m[3]);
   for(const m of css.matchAll(/@import\s+(?:"([^"]+)"|'([^']+)')/gi))check(name,m[1]||m[2]);
+ }
+ // Scene artwork is selected dynamically by scenes.js; HTML/CSS scanning alone
+ // cannot detect a valid-looking inventory that omits a catalog image.
+ const scenePath="/assets/scenes/index.js",scene=files.get(scenePath);
+ if(scene){
+  const match=scene.bytes.toString("utf8").match(/const SCENE_PAINT\s*=\s*(\{[\s\S]*?\});/);
+  assert.ok(match,"Invalid scene catalog");
+  const catalog=JSON.parse(match[1]);
+  for(const [key,entry] of Object.entries(catalog)){
+   assert.ok(/^[a-z0-9-]+$/.test(key)&&entry&&entry.file===key+".webp","Invalid scene catalog entry: "+key);
+   const name="/assets/scenes/"+entry.file;
+   check(scenePath,entry.file);
+   const bytes=files.get(name).bytes;
+   assert.equal(bytes.length,entry.bytes,"Scene catalog byte size mismatch: "+key);
+   assert.equal(sha(bytes),entry.sha256,"Scene catalog hash mismatch: "+key);
+  }
  }
 }
 function snapshot(root, profileDir) {

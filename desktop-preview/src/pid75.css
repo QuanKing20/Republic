@@ -17,7 +17,7 @@ html.pid75-compact .person-card small{font-size:11.5px;line-height:1.3}
 html.pid75-compact .g.people-grid{gap:8px}
 /* The People banner keeps its heading (h2, landmark) but loses the painted strip and the strapline. */
 html.pid75-compact header.scene[data-k="people"]{min-height:0;height:46px;margin-bottom:6px}
-html.pid75-compact header.scene[data-k="people"] .scene-paint,html.pid75-compact header.scene[data-k="people"] img{display:none}
+html.pid75-compact header.scene[data-k="people"] .scene-paint,html.pid75-compact header.scene[data-k="people"] .people-strip,html.pid75-compact header.scene[data-k="people"] img{display:none}
 html.pid75-compact header.scene[data-k="people"] .scene-heading{display:flex;align-items:baseline;gap:12px;padding:6px 14px}
 html.pid75-compact header.scene[data-k="people"] .scene-heading small{margin:0}
 html.pid75-compact header.scene[data-k="people"] .scene-heading h2{font-size:20px;margin:0}
