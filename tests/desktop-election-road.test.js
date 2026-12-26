@@ -47,3 +47,36 @@ test("The static roadmap follows a change of state and scope without caching eli
  assert.match(run('G.home="TX";cpRoadMap({r:{k:"gov"}})'),/Texas is where you would run/);
  assert.equal(run('G.home="OH";cpRoadH()'),markup);
 });
+
+test("a governor who cannot succeed themselves never gets a contradictory next race",()=>{
+ for(const [st,terms,year] of [["VA",1,2029],["OH",2,2030]]){
+  const run=game(st);
+  run(`G.n.q=8;G.off=1;G.me.tm=G.me.gn=${terms}`);
+  assert.equal(run('legal("gov").ok'),false);
+  assert.equal(run('legal("gov").perm'),false);
+  const before=run("saveText()"),rng=run("R");
+  const html=run("cpRoadH()");
+  assert.doesNotMatch(html,/Your next chance: Governor/);
+  const row=html.split('<th scope="row">Governor')[1].split("</tr>")[0];
+  assert.match(row,/You hold this office/);
+  assert.match(row,new RegExp('cp-barred" title="Governor, '+year+': Cannot run yet'));
+  assert.match(row,/cp-wait" title="Governor, \d{4}:/,"a later election is conditional, not a lifetime ban");
+  assert.doesNotMatch(row,/cp-held"|cp-open"/);
+  assert.equal(run("saveText()"),before);assert.equal(run("R"),rng);
+ }
+});
+test("the calendar distinguishes a lifetime cap from an eligible incumbent",()=>{
+ for(const [st,terms,limited] of [["CA",2,true],["OH",1,false],["TX",2,false]]){
+  const run=game(st);
+  run(`G.n.q=8;G.off=1;G.me.tm=G.me.gn=${terms}`);
+  const html=run("cpRoadH()");
+  const row=html.split('<th scope="row">Governor')[1].split("</tr>")[0];
+  if(limited){
+   assert.match(row,/cp-barred"/);assert.doesNotMatch(row,/cp-wait"|cp-held"/);
+   assert.doesNotMatch(html,/Your next chance: Governor/);
+  }else{
+   assert.match(row,/cp-held"/);assert.doesNotMatch(row,/cp-barred"|cp-wait"/);
+   assert.match(html,/Your next chance: Governor, 2030/);
+  }
+ }
+});

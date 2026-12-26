@@ -479,12 +479,17 @@ function cpRoadH() {
     if (!ups.some(Boolean)) continue;
     const o = officeFor(k), lg = legal(k);
     if (!o) continue;
-    const fixable = !lg.ok && !lg.perm && /^you need /.test(lg.bar || ""), st = k === held ? "held" : lg.ok ? "open" : lg.perm ? "barred" : fixable ? "fix" : "wait";
+    const fixable = !lg.ok && !lg.perm && /^you need /.test(lg.bar || "");
+    // A sitting governor may be unable to succeed themselves without a
+    // lifetime ban. The next ballot is barred. Future runs depend on leaving
+    // office, so the calendar cannot promise one as today's next chance.
+    const succession = k === "gov" && k === held && !lg.ok && !lg.perm && !fixable && (G.me.tm || 1) >= govCap(G.home);
+    const st = succession ? "wait" : k === held ? "held" : lg.ok ? "open" : lg.perm ? "barred" : fixable ? "fix" : "wait";
     const own = k == "seat" && G.off == 0 && pch() == "SH" ? "SH" : k == "ss" && G.off == 3 ? "SS" : "", tl = st == "held" && own ? tlimOf(G.home, own) : 0;
     // years in office at each election (the same rule eligP uses): past the limit, the seat can no longer be run for
     const capped = ys.map(y => !!tl && (((G.me.hy || {})[G.off] || 0) + Math.max(0, y + .85 - yNow())) >= tl - .01);
     const lim = st == "held" && (lg.perm || capped[ups.indexOf(true)]);
-    rows.push({ k, t: o.t, ups, st, lim, capped, tl, why: st == "held" ? (lim ? "You hold this office; the law bars another term" : tl && capped.some(Boolean) ? `You hold this office; ${sn(G.home)} limits members to ${nn(tl,"year")}` : "You hold this office") : st == "open" ? "Open to you" : st == "barred" ? "Barred by law" : st == "fix" ? esc("Open once you have it: " + lg.bar.split(" (")[0]) : lg.bar ? esc("Cannot run yet: " + lg.bar.split(" (")[0]) : "Cannot run yet", full: lg.bar ? esc((st == "fix" ? (lg.sig ? "Petition required: " : "Open once you have it: ") : "Cannot run yet: ") + lg.bar) : "" });
+    rows.push({ k, t: o.t, ups, st, lim, capped, tl, succession, why: succession ? "You hold this office and cannot run for an immediate new term" : st == "held" ? (lim ? "You hold this office and cannot serve another term" : tl && capped.some(Boolean) ? `You hold this office; ${sn(G.home)} limits members to ${nn(tl,"year")}` : "You hold this office") : st == "open" ? "Open to you" : st == "barred" ? "Barred by law" : st == "fix" ? esc("Open once you have it: " + lg.bar.split(" (")[0]) : lg.bar ? esc("Cannot run yet: " + lg.bar.split(" (")[0]) : "Cannot run yet", full: lg.bar ? esc((st == "fix" ? (lg.sig ? "Petition required: " : "Open once you have it: ") : "Cannot run yet: ") + lg.bar) : "" });
   }
   if (!rows.length) return "";
   const first = rows.filter(r => r.st == "open" || r.st == "fix" || (r.st == "held" && !r.lim)).map(r => ({ r, y: ys[r.ups.findIndex((u, i) => u && !(r.capped && r.capped[i]))] })).filter(x => x.y).sort((a, b) => a.y - b.y || ({ held: 0, open: 1, fix: 2 }[a.r.st] - { held: 0, open: 1, fix: 2 }[b.r.st]))[0];
@@ -492,8 +497,10 @@ function cpRoadH() {
   const th = ys.map((y, i) => `<th scope="col" class="${i == 0 ? "now" : ""}">${y}</th>`).join("");
   const body = rows.map(r => {
     const cells = r.ups.map((up,i) => {
-      const capped = r.capped[i] || r.lim;
-      const label = capped ? "term limit reached" : r.full || r.why;
+      const immediate = r.succession && i === r.ups.indexOf(true);
+      const capped = immediate || r.capped[i] || r.lim;
+      const label = immediate ? r.full : r.succession ? "Recheck eligibility after leaving office" :
+        capped ? "term limit reached" : r.full || r.why;
       const mark = up ? `<i class="cp-dot cp-${capped ? "barred" : r.st}" title="${esc(r.t)}, ${ys[i]}: ${label}"></i><span class="cp-sr">${label}</span>` : "";
       return `<td class="${i === 0 ? "now" : ""}">${mark}</td>`;
     }).join("");

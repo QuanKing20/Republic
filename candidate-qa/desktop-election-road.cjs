@@ -27,6 +27,16 @@ const app=require(root+'/tools/runtime-profile/launch.cjs').start(root,{desktop:
    assert.ok(await table.evaluate(el=>el===document.activeElement&&el.getBoundingClientRect().right<=innerWidth+1));
    assert.ok(await row.locator('small').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
    if(process.env.CALENDAR_SHOTS)await p.screenshot({path:path.join(process.env.CALENDAR_SHOTS,width+'.png')});
+   await p.evaluate(()=>{
+    G.n.q=8;G.off=1;G.me.tm=G.me.gn=2;G.cash=1e6;G.camp=null;render();
+   });
+   const governor=table.locator('tbody tr').filter({hasText:"Governor"});
+   await governor.waitFor({state:"visible"});
+   assert.doesNotMatch(await p.locator("#cp-road-t").innerText(),/next chance: Governor/);
+   assert.match(await governor.locator("i").first().getAttribute("title"),/2030: Cannot run yet/);
+   assert.equal(await governor.locator(".cp-barred").count(),1);
+   assert.ok(await governor.locator(".cp-wait").count()>0);
+   assert.ok(await governor.locator("small").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
    assert.deepEqual(errors,[]);
    console.log('PASS',width,height);await p.close();
   }

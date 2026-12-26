@@ -64,7 +64,25 @@ const app=require(root+"/tools/runtime-profile/launch.cjs").start(root,{desktop:
   assert.equal(await caucus.count(),0);
   assert.equal(await p.evaluate(()=>S80snap().grp.k),"all");
   assert.match(await p.locator(".r80-chamber").innerText(),/435 seats$/);
-  await p.locator(".people-tabs button",{hasText:"State House"}).click();
+  // Count synchronous geometry requests made by the page itself during
+  // a chamber switch. Keep Playwright's own actionability checks outside.
+  const reads=await p.evaluate(async()=>{
+   const original=Element.prototype.getClientRects;
+   let count=0;
+   try{
+    Element.prototype.getClientRects=function(){
+     if(this.closest(".r80-rail"))count++;
+     return original.call(this);
+    };
+    [...document.querySelectorAll(".people-tabs button")].find(b=>b.textContent.trim()==="State House").click();
+    for(let i=0;i<4;i++)await new Promise(requestAnimationFrame);
+   }finally{Element.prototype.getClientRects=original;}
+   return count;
+  });
+  assert.equal(reads,0,"changing chambers should not measure labels one by one");
+  const labels=await p.locator(".r80-rail .r80-h,.r80-rail .r80-grp small,.r80-rail .r80-you")
+   .evaluateAll(els=>els.map(el=>parseFloat(getComputedStyle(el).fontSize)));
+  assert.ok(labels.length>4&&labels.every(size=>size>=12),"readable committee and caucus labels");
   await checkRows(98);
   assert.equal(await caucus.getAttribute("aria-pressed"),"false");
   assert.deepEqual(errors,[]);
