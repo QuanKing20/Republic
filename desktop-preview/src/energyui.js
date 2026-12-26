@@ -95,14 +95,29 @@ function enMine(s,E){const g=E.g||{},mix=enDisplayMix(g),H=(E.h||[]).slice(-60),
   <p class="m" style="margin-top:8px">Retail rates, siting and utilities are state matters; the federal government can tax, subsidize, set emissions rules and license reactors, but cannot authorize a plant or set your rates.</p></div>
  ${E.rl&&E.rl.length?`<div class="c"><h3>${ic("coin",14)} Rate cases</h3>${E.rl.map(r=>`<div class="n"><small class="m">${esc(qlab(r.q))}</small> asked +${f2(r.ask)}¢, granted +${f2(r.got)}¢</div>`).join("")}</div>`:""}
  </div></div>`}
-const ENM={clean:["Clean power share",s=>enPct(s.en.g,["win","sol","hyd","nuc"]),"%","#4ea36a"],coal:["Coal share",s=>enPct(s.en.g,["coal"]),"%","#7d756a"],price:["Electricity price",s=>s.en.p,"¢/kWh","#d9a441"],rm:["Spare capacity",s=>Math.round(s.en.rm*100),"%","#5b9ad9"],co2:["CO₂ per person",s=>s.en.co2/s.pop,"t","#b55a5a"]};
+// National differences use the underlying rates. A grid with no output has
+// no defined mix and must not lower the minimum or count as 0% clean.
+function enGridShare(g,keys){
+ const total=enGWh(g);
+ return total>0?100*keys.reduce((sum,k)=>sum+(g[k]||0),0)/total:NaN;
+}
+const enCleanShare=e=>enGridShare(e.g,["win","sol","hyd","nuc"]);
+const enCoalShare=e=>enGridShare(e.g,["coal"]);
+const ENM={
+ clean:["Clean power share",s=>enCleanShare(s.en),"%","#4ea36a"],
+ coal:["Coal share",s=>enCoalShare(s.en),"%","#7d756a"],
+ price:["Electricity price",s=>s.en.p,"¢/kWh","#d9a441"],
+ rm:["Spare capacity",s=>s.en.rm*100,"%","#5b9ad9"],
+ co2:["CO₂ per person",s=>s.en.co2/s.pop,"t","#b55a5a"]
+};
+const enMapValue=(v,unit)=>Number.isFinite(v)?v.toFixed(1)+unit:"—";
 /* CH107: energy comparison display only; no simulation or save mutations. */
 const en107On=()=>document.documentElement.dataset.ch107==="1";
 const en107Rows=[
  ["price","Retail price","¢/kWh",e=>e.p,1],
  ["rm","Reserve margin","%",e=>e.rm*100,1],
- ["clean","Clean generation","%",e=>enPct(e.g,["win","sol","hyd","nuc"]),0],
- ["coal","Coal generation","%",e=>enPct(e.g,["coal"]),0],
+ ["clean","Clean generation","%",enCleanShare,1],
+ ["coal","Coal generation","%",enCoalShare,1],
  ["co2","Emissions per person","t/person/yr",(e,s)=>e.co2/s.pop,1],
  ["outages","Outages","min/customer/yr",e=>e.H,0]
 ];
@@ -121,14 +136,14 @@ function en107Map(){
  const vals=ids.map(id=>m[1](G.S[id])).filter(Number.isFinite),lo=Math.min(...vals),hi=Math.max(...vals);
  const mix=t=>"#"+[0,1,2].map(i=>Math.round(parseInt("232c3a".slice(i*2,i*2+2),16)*(1-t)+parseInt(m[3].slice(1+i*2,3+i*2),16)*t).toString(16).padStart(2,"0")).join("");
  const fill=id=>{const v=G.S[id]?.en?m[1](G.S[id]):NaN;return Number.isFinite(v)?mix(lo===hi?.6:.2+.8*(v-lo)/(hi-lo)):"var(--un)"};
- const n=v=>en107Num(v,ENMET==="price"||ENMET==="co2"?1:0)+m[2];
+ const n=v=>enMapValue(v,m[2]);
  const tab=Object.keys(ENM).map(k=>`<button class="${k===ENMET?"on":""}" aria-pressed="${k===ENMET}" data-en107-metric="${k}" onclick="en107Metric('${k}')">${esc(ENM[k][0])}</button>`).join("");
  const options=ids.map(id=>`<option value="${id}" ${id===sel?"selected":""}>${esc(sn(id))}${id===G.home?" (home)":""}</option>`).join("");
  const rows=en107Rows.map(([key,label,unit,read,d])=>{const a=read(E,s),b=home?.en?read(home.en,home):NaN;return `<tr data-en107-key="${key}"><th scope="row">${label}<small>${unit}</small></th><td>${en107Num(a,d)}</td><td>${en107Num(b,d)}</td><td>${en107Delta(a-b,d)}</td></tr>`}).join("");
  return `<div class="c107-energy"><div class="subnav c107-metrics">${tab}</div><div class="c107-layout">
  <section class="c c107-map" aria-label="National grid map"><h3>${esc(m[0])} by state</h3><label class="c107-select" for="en107-state">Compare state<select id="en107-state" onchange="en107Pick(this.value,'select')">${options}</select></label>
  ${usMap({fill,sel,home:G.home,click:"en107Pick",tip:id=>G.S[id]?.en?`${sn(id)}: ${n(m[1](G.S[id]))}`:`${id}: no measured grid`})}
- <div class="c107-legend"><span>Low · ${n(lo)}</span><i style="background:linear-gradient(90deg,${mix(lo===hi?.6:.2)},${mix(lo===hi?.6:1)})"></i><span>High · ${n(hi)}</span></div><p class="m">${lo===hi?"All measured states have the same value.":"Dark colors indicate lower values; brighter colors indicate higher values."} Unmeasured areas are not included.</p></section>
+ ${vals.length?` <div class="c107-legend"><span>Low · ${n(lo)}</span><i style="background:linear-gradient(90deg,${mix(lo===hi?.6:.2)},${mix(lo===hi?.6:1)})"></i><span>High · ${n(hi)}</span></div><p class="m">${lo===hi?"All measured states have the same value.":"Dark colors indicate lower values; brighter colors indicate higher values."} Unmeasured areas are not included.</p>`:'<p class="m">No measured values for this metric.</p>'}</section>
  <section class="c c107-record" aria-label="Selected state grid"><div class="c107-head"><h3>${esc(sn(sel))}</h3><span>${sel===G.home?"Home grid":esc(sn(G.home))+" comparison"}</span></div>
  <p class="c107-utility">${esc(E.ut)} · ${cnt(E.pj.filter(j=>j.st!=="dead").length,"project")} in the pipeline</p>
  <table class="c107-table"><thead><tr><th scope="col">Measure</th><th scope="col">Selected</th><th scope="col">Home</th><th scope="col">Difference</th></tr></thead><tbody>${rows}</tbody></table>
@@ -143,12 +158,14 @@ function en107Pipe(E){
  return `<div class="c107-pipe"><div class="c107-pipe-scale"><span>Now</span><span>${en107Dur(max)} remaining</span></div>${pj.map(j=>{const [p,b]=parts(j),status=j.st==="permit"?"Permitting":"Construction";return `<article class="c107-project"><div class="c107-project-top"><b>${esc(j.nm)}</b><span>${f1(j.gw)} GW · ${usdMs(j.cost)}</span></div><div class="c107-pipebar" aria-hidden="true"><i class="permit" style="width:${p/max*100}%"></i><i class="build" style="width:${b/max*100}%;background:${ENC[j.src]}"></i></div><p>${status} · ${en107Dur(j.st==="permit"?p:b)} left${p?" + "+en107Dur(b)+" construction":""}${j.lit>0?" · Court delay: "+en107Dur(j.lit):""}${j.ov>.1?" · "+Math.round(j.ov*100)+"% over budget":""}</p></article>`}).join("")}<p class="m">Hatched: permits. Solid: construction. Remaining estimates exclude additional future delays.</p></div>`;
 }
 
-function enMapH(){if(en107On())return en107Map();const m=ENM[ENMET],ids=Object.keys(G.S).filter(id=>G.S[id].en),vals=ids.map(id=>m[1](G.S[id])),lo=Math.min(...vals),hi=Math.max(...vals),sel=ENSEL&&G.S[ENSEL]&&G.S[ENSEL].en?ENSEL:G.home;
+function enMapH(){if(en107On())return en107Map();const m=ENM[ENMET],ids=Object.keys(G.S).filter(id=>G.S[id].en);
+ if(!ids.length)return '<p class="m">No measured grids yet.</p>';
+ const vals=ids.map(id=>m[1](G.S[id])).filter(Number.isFinite),lo=Math.min(...vals),hi=Math.max(...vals),sel=ids.includes(ENSEL)?ENSEL:ids.includes(G.home)?G.home:ids[0];
  const mix=(a,b,t)=>{const A=a.match(/\w\w/g).map(x=>parseInt(x,16)),B=b.match(/\w\w/g).map(x=>parseInt(x,16));return"#"+A.map((x,i)=>Math.round(x+(B[i]-x)*t).toString(16).padStart(2,"0")).join("")},
-  fill=id=>{const s=G.S[id];if(!s||!s.en)return"var(--un)";const t=(m[1](s)-lo)/Math.max(1e-9,hi-lo);return mix("232c3a",m[3].slice(1),.2+.8*t)},S=G.S[sel],E=S.en,g=E.g;
+  fill=id=>{const s=G.S[id];if(!s?.en||!Number.isFinite(m[1](s)))return"var(--un)";const t=(m[1](s)-lo)/Math.max(1e-9,hi-lo);return mix("232c3a",m[3].slice(1),.2+.8*t)},S=G.S[sel],E=S.en;
  return`<div class="subnav">${Object.keys(ENM).map(k=>`<button class="${k==ENMET?"on":""}" onclick="ENMET='${k}';render()">${ENM[k][0]}</button>`).join("")}</div><div class="cols"><div class="c"><h3>${ic("map",14)} ${ENM[ENMET][0]} by state</h3>
- ${usMap({fill,sel,home:G.home,click:"enPick",tip:id=>G.S[id]&&G.S[id].en?`${sn(id)}: ${f1(m[1](G.S[id]))}${m[2]}`:sn(id)})}<p class="m">Lightest ${f1(lo)}${m[2]}, brightest ${f1(hi)}${m[2]}. Click a state. The same laws behave differently here because each state starts with a different mix of coal, gas, nuclear, hydro, wind and sun, and regulators with different habits.</p></div>
- <div class="c"><h3>${ic("flag",14)} ${esc(sn(sel))}${sel==G.home?" (your state)":""}</h3><div class="kpis">${kpi("Price",f1(E.p)+"¢","per kWh")+kpi("Spare capacity",Math.round(E.rm*100)+"%","at peak",E.rm<.08?"bad":"")+kpi("Coal",enPct(g,["coal"])+"%","of power")+kpi("Clean",enPct(g,["win","sol","hyd","nuc"])+"%","of power")}</div>
+ ${usMap({fill,sel,home:G.home,click:"enPick",tip:id=>G.S[id]&&G.S[id].en?`${sn(id)}: ${enMapValue(m[1](G.S[id]),m[2])}`:sn(id)})}<p class="m">${vals.length?`Low ${enMapValue(lo,m[2])}, high ${enMapValue(hi,m[2])}.`:"No measured values for this metric."} Click a state. The same laws behave differently here because each state starts with a different mix of coal, gas, nuclear, hydro, wind and sun, and regulators with different habits.</p></div>
+ <div class="c"><h3>${ic("flag",14)} ${esc(sn(sel))}${sel==G.home?" (your state)":""}</h3><div class="kpis">${kpi("Price",f1(E.p)+"¢","per kWh")+kpi("Spare capacity",Math.round(E.rm*100)+"%","at peak",E.rm<.08?"bad":"")+kpi("Coal",enMapValue(enCoalShare(E),"%"),"of power")+kpi("Clean",enMapValue(enCleanShare(E),"%"),"of power")}</div>
  ${enStack(E)}<p class="m">${esc(E.ut)} serves ${sn(sel)}. ${cnt(E.pj.filter(j=>j.st!="dead").length,"project")} in the pipeline. </p>
  ${(G.al&&G.al.lb&&G.al.lb[sel]||[]).filter(e=>e.a=="env"&&e.st=="active").slice(0,3).map(e=>`<div class="n"><b>${esc(e.t)}</b> <small class="m">${esc(e.x||"")}</small></div>`).join("")}</div></div>`}
 function enPick(id){ENSEL=id;render()}

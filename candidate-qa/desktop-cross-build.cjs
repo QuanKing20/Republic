@@ -8,7 +8,7 @@ if (!process.argv[2]) throw Error("Pass the previous desktop-preview directory")
 const previous = path.resolve(process.argv[2]);
 assert.notEqual(previous, ROOT);
 const step = 'G.mm=[];if(G.en)enClose();tick(1);G.mm=[];if(G.en)enClose()';
-for (const [st,pt,sd] of [["TX","R",302],["NE","D",303],["WI","D",64],["OH","D",301]]) {
+for (const [st,pt,sd] of [["TX","R",302],["NE","D",303],["WI","D",64],["OH","D",301],["MS","D",304],["MS","R",305]]) {
   const old = runtime(previous), current = runtime(ROOT);
   old('render=()=>{};startFresh();newGame(__qaData);MN.on=0;G.intro=0',
     {st,pt,sd,nm:"QA",start:"office",age:42,se:"comp"});

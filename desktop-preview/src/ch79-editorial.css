@@ -43,7 +43,8 @@ html[data-ch79="on"] .shell .view :is(.c>h3,.case h3,.ch76-workspace h4,.ch57-ws
 html[data-ch79="on"] .shell .view :is(.kp b,.k b,.ch76-reading strong,.ch76-bar b,.ch57-ws .ch57-count){
  font-variant-numeric:tabular-nums;
 }
-html[data-ch79="on"] .shell .view .ch79-readable{
+html[data-ch79="on"] .shell .view .ch79-readable,
+html[data-ch79="on"] .shell .view[data-screen="People"] :is(.r80-nodoss .r80-kick,.r80-dist small,.r80-status){
  font-size:max(12px,calc(12px * var(--ts,1)))!important;
  line-height:1.28!important;letter-spacing:normal!important;
 }

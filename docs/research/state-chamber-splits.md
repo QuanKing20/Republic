@@ -1,11 +1,25 @@
 # Starting party split of the state chambers
 
-**Review status.** This is a provisional two-party scenario for new careers. The source notes below are from the contributing branch. The 99 totals are tested against chamber sizes. They do not independently confirm election results. The simulator assigns non-major-party seats and vacancies to a bloc to create a complete fictional roster. Never quote the resulting roster as a current official seat count. Verify disputed seat allocations against the seated legislatures before production approval.
+**Review status.** These are starting scenarios for fictional careers. A second statewide dataset now checks every modeled split. Legislative seating, vacancies and caucus agreements can change. A projection cannot certify a seated legislature.
 
-## Sources (opened and read 2026-12-25)
+## Independent comparison on December 25, 2026
+
+I compared all 99 chambers against [MultiState's December 5 projection](https://www.multistate.us/resources/2027-governors-and-legislatures-projected). The comparison used the Democratic, Republican, other and vacant columns, with Nebraska's single chamber mapped to H. The source counts agreed exactly for 90 chambers before modeling. The following nine required a closer look.
+
+| Chambers | Reconciliation |
+| --- | --- |
+| AR, FL and TN Senates | Allocating the projection’s vacancies and other seats to the larger party gives the same modeled split in each case. |
+| VT Senate and House | The sources classify some non-Republicans differently. The two-bloc conversion gives the same results in both chambers. |
+| AK House and Senate | The game uses the organizing coalitions. D represents a coalition with [25 House members](https://alaskabeacon.com/2026/12/03/alaska-house-of-representatives-coalition-majority-stays-at-25-members-after-recounts/) and [11 senators](https://alaskabeacon.com/2026/11/14/alaska-senates-coalition-majority-shrinks-to-bare-minimum-as-three-republicans-leave/). Treating these as literal party memberships would misrepresent both bodies. |
+| LA Senate | [Cleo Fields won the December special election](https://lailluminator.com/2026/12/14/fields-louisiana-senate/), filling the vacancy in the projection. Use 11 D and 28 R. |
+| MS Senate | The [Senate's November 17 roster](https://billstatus.ls.state.ms.us/members/s_roster.pdf) lists 17 D, 33 R and two vacancies, districts 33 and 34. [Johnny DuPree won district 34](https://magnoliatribune.com/2026/12/23/dupree-wins-senate-district-34-special-election/) while already representing district 45. Counting him once gives 17 D. [District 33 has a spring election](https://www.wtok.com/2026/12/16/special-election-set-senate-district-33/). The roster snapshot and projection differ on vacancies but both yield 17 D and 35 R under the game rule. The prior game counted 18 D. Recheck against the January roster by February 1. |
+
+Run `node --test tests/real-state-chambers.test.js` to compare with the fixed, independently converted projection. Only the two Alaska chambers and Louisiana Senate override the projected two-bloc numbers. For a refresh, compare the raw columns first, document changes and review the independent fixture separately from the runtime and facts. Use `node candidate-qa/desktop-cross-build.cjs /path/to/previous/desktop-preview` to check saved careers from both Mississippi parties.
+
+## Original source review (December 25, 2026)
 - Wikipedia, "Political party strength in U.S. states", table "U.S. state party control from Jan 3, 2027, as of December 2026": https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states . Gives the party and seat count of every State Senate and State House (all 50 states) for the legislatures seated in January 2027. Read as the raw page, parsed table by table; the raw numbers are in `desktop-preview/src/data.js` (`LEGSPLIT`).
 - Wikipedia, "2026 United States state legislative elections", "Result" column of the electoral-predictions table: https://en.wikipedia.org/wiki/2026_United_States_state_legislative_elections . Used as a cross-check for the 87 chambers it covers (the chambers of states that had no 2026 race, or no race for that chamber, are not in it: Kansas, Louisiana, Mississippi, Nebraska, New Jersey, New Mexico and Virginia Senates, South Carolina Senate and the others the page leaves out).
-- **Not opened:** Ballotpedia (the page returned no text), NCSL (HTTP 403) and the Ohio Senate's own site (no party column). So no figure here is confirmed against an official or non-Wikipedia source. Both tables are one encyclopedia's compilation of the same results; the cross-check catches transcription errors, not errors in that compilation.
+- **Not opened:** Ballotpedia (the page returned no text), NCSL (HTTP 403) and the Ohio Senate's own site (no party column). This original pass did not confirm figures against an official or non-Wikipedia source. Both tables are one encyclopedia's compilation of the same results; the cross-check catches transcription errors, not errors in that compilation.
 
 ## Findings
 - 99 chambers (49 bicameral states and Nebraska's single chamber). After the rule below, every chamber's total equals the game's chamber size (`SIZES`) except one: the party-strength table gives Illinois' Senate as 45 D to 15 R (60 seats; the Senate has 59). The results table gives 45 D to 14 R, which fits, so that figure is used.
@@ -19,9 +33,9 @@
 - A game begun with this change carries `G.rl = 1`; saves without it keep the lean-based start and are never rebuilt (loading creates no people and uses no random numbers).
 
 ## Simplifications (also in `tests/facts/real-world-facts.json`)
-- **Districts are fictional.** Only the party split of each chamber is real; boundaries, names and which district is safe are generated.
+- **Districts are fictional.** Chamber splits use the scenario above; boundaries, names and which district is safe are generated.
 - **Independents, minor-party members and vacancies** are counted with the chamber's majority party. The game has two parties in a chamber; this never changes which party controls it. Alaska's bipartisan coalitions are the majority bloc, labelled Democratic (the real coalitions include Republicans). Nebraska's Legislature is nonpartisan: the game uses its de facto split (Republican 30, Democratic 18, one other counted with the majority = 31 R, 18 D).
 - Governors, Congress and the other offices are not changed here (the same table lists them).
 
 ## Verification
-Facts `legsplit.<state>.<chamber>` (99) carry the source and a review date of 2027-07-01 (special elections and vacancies change the real splits). `tests/real-state-chambers.test.js` starts a game in every state and checks each chamber against the table.
+Facts `legsplit.<state>.<chamber>` (99) carry the source and a review date of 2027-07-01 (2027-02-01 for MS Senate) (special elections and vacancies change the real splits). `tests/real-state-chambers.test.js` starts a game in every state and checks each chamber against the table.
