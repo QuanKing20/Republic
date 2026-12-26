@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'scripts/windows/**'
+      - 'tools/local-workers/**'
+      - 'candidate-qa/vision*.cjs'
+      - 'candidate-qa/inspector.cjs'
+      - 'candidate-qa/sweep-cycle.cjs'
       - 'tools/package.js'
       - 'QA/**'
       - 'tools/orchestrator/**'
@@ -43,7 +47,7 @@ jobs:
               if ($errors.Count -gt 0) { throw ("PowerShell parse failed: " + $_.Name + ": " + ($errors -join "; ")) }
           }
       - name: Test actual CMD installer and browser with isolated task registration
-        if: github.head_ref == 'chatgpt/local-workers-1225' || github.head_ref == 'chatgpt/visual-inspector-1225'
+        if: ${{ hashFiles('tools/local-workers/manage.cjs') != '' }}
         shell: cmd
         run: call scripts\windows\Install.cmd --check
       - name: Coordinator plan tests
