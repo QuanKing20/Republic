@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Republic • Portrait review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1822;color:#fff3da;font:16px system-ui;min-width:960px}
+header,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+main{max-width:1550px;margin:auto;padding:2vh 4vw}
+h1{font:normal 32px Georgia;margin:8px 0}small{color:#d9b47f;letter-spacing:.16em}
+#step{margin-left:auto}p{color:#c4ced4}section{display:grid;grid-template-columns:100px repeat(7,1fr);gap:9px;align-items:center;margin:14px 0}
+img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+figure{margin:0;text-align:center}figcaption{color:#bbc9d5;font-size:.86rem;padding:4px}
+button{font:inherit;padding:10px 17px;border:1px solid #647783;background:#1b2e41;border-radius:5px;color:inherit;cursor:pointer}
+button[aria-pressed=true],button:hover:enabled{background:#e8c28a;color:#162231}button:focus-visible{outline:3px solid #83e0df}
+button:disabled{opacity:.4;cursor:default}.next{margin-left:auto}footer{border-top:1px solid #486070;padding-top:14px}
+#counter{color:#93dcce}dialog{background:#102131;border:1px solid #a58656;color:white}
+dialog img{max-height:78vh;width:auto}dialog::backdrop{background:#060c14eb}
+figure button{display:block;padding:0;border:0;width:100%}
+</style>
+<main><header><small>REPUBLIC &nbsp; / &nbsp; ART REVIEW</small><span id="step"></span></header>
+<h1 id="heading"></h1><p id="help"></p><div id="rows"></div><footer><button id="back">Previous</button><span id="vote"></span><button class="next" id="next">Next</button><button id="save">Save votes</button></footer>
+<p id="counter" role="status"></p><dialog id="zoom"><button id="close">Close</button><img alt="Enlarged portrait"></dialog></main>
+<script>
+const data=/*DATA*/null;
+const $=id=>document.getElementById(id),votes=Array(20).fill(null),ages=[22,30,40,50,60,70,80];
+let i=0;
+function show(){
+ const ref=data.reference,group=ref?[data.pairs[i],ref]:data.pairs[i];
+ $('heading').textContent=ref?'Local pilot and ChatGPT reference':'Which character holds up across seven ages?';
+ $('help').textContent=ref?'The lower row is the same ChatGPT character in every comparison. Compare paint quality and aging, not facial resemblance.':'Check anatomy, identity, believable aging and brushwork. Select a portrait to enlarge it. Reject either row for serious flaws.';
+ $('step').textContent=(i+1)+' / 20';
+ $('rows').replaceChildren();
+ group.forEach((row,j)=>{
+ let sec=document.createElement('section'),label=document.createElement('b');label.textContent=(ref?['Local','ChatGPT']:['A','B'])[j];sec.append(label);
+ row.forEach((url,k)=>{let fig=document.createElement('figure'),b=document.createElement('button'),img=new Image(),cap=document.createElement('figcaption');
+ img.src=url;img.alt=label.textContent+' at '+ages[k];cap.textContent=ages[k];b.onclick=()=>{$('zoom').querySelector('img').src=url;$('zoom').showModal()};b.append(img);fig.append(b,cap);sec.append(fig)});
+ $('rows').append(sec)});
+ $('back').disabled=!i;$('next').disabled=i===19;$('save').hidden=!!ref;
+ $('vote').replaceChildren();
+ if(!ref)for(let k of ['A','B','tie','reject']){let b=document.createElement('button');b.textContent=k;b.setAttribute('aria-pressed',votes[i]===k);b.onclick=()=>{votes[i]=k;show();$('next').focus()};$('vote').append(b)}
+ $('save').disabled=votes.includes(null);
+ $('counter').textContent=ref?'Source check only • separate from voting':votes.filter(Boolean).length+' of 20 reviewed. Finish and save before closing this page.';
+}
+$('back').onclick=()=>{i--;show()};$('next').onclick=()=>{i++;show()};$('close').onclick=()=>$('zoom').close();
+$('save').onclick=()=>{let a=document.createElement('a');a.download='ballot.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({votes,stamp:data.stamp})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+if(data)show()
+</script></html>
