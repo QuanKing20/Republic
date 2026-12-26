@@ -19,7 +19,7 @@
     const dots=a.map(r=>'<circle cx="'+x(r[0])+'" cy="'+y(r[1])+'" r="3" fill="'+c+'"><title>'+e(lab(r[0])+": "+fmt(r[1]))+'</title></circle>').join("");
     return '<article class="ch76-trend" data-ch76-count="'+a.length+'"><h4>'+e(title)+'</h4><div class="ch76-reading"><strong>'+e(last?fmt(last[1]):"—")+'</strong><span>'+e(change===null?(last?(a.length===1?"Single model reading":"No adjacent reading"):"No recorded history"):(change>0?"+":"")+num(change,2)+" "+unit+" QoQ")+'</span></div>'+(last?'<svg viewBox="0 0 260 74" role="img" aria-label="'+e(title+", "+a.map(r=>lab(r[0])+" "+fmt(r[1])).join("; "))+'"><path d="M13 8H247 M13 37H247 M13 66H247" stroke="#324252" stroke-width="1"/>'+points+dots+'</svg><div class="ch76-axis"><span>'+e(lab(a[0][0]))+'</span><span>'+e(a.length>1?lab(last[0]):"Single reading")+'</span></div>'+(a.length>1?'<div class="ch76-range">Range '+e(fmt(lo))+' – '+e(fmt(hi))+'</div>':""):'<div class="ch76-empty">Measured after quarters close.</div>')+'</article>';
   };
-  const bars=(title,rows,fmt,scale,subtitle="")=>'<article class="ch76-bars"><h4>'+e(title)+'</h4>'+(subtitle?'<p>'+e(subtitle)+'</p>':"")+rows.filter(r=>finite(r[1])).map((r,i)=>'<div class="ch76-bar"><span>'+e(r[0])+'</span><div class="ch76-track"><i style="width:'+Math.min(100,Math.max(0,Math.abs(r[1])/Math.max(1e-9,scale)*100))+'%;background:'+color[i%color.length]+'"></i></div><b>'+e(fmt(r[1]))+'</b></div>').join("")+'</article>';
+  const bars=(title,rows,fmt,scale,subtitle="",graphic="")=>'<article class="ch76-bars"><h4>'+e(title)+'</h4>'+(subtitle?'<p>'+e(subtitle)+'</p>':"")+graphic+rows.filter(r=>finite(r[1])).map((r,i)=>'<div class="ch76-bar"><span>'+e(r[0])+'</span><div class="ch76-track"><i style="width:'+Math.min(100,Math.max(0,Math.abs(r[1])/Math.max(1e-9,scale)*100))+'%;background:'+color[i%color.length]+'"></i></div><b>'+e(fmt(r[1]))+'</b></div>').join("")+'</article>';
   const group=(heading,note,body)=>'<section class="ch76-workspace" aria-label="'+e(heading)+'"><div class="ch76-head"><h3>'+e(heading)+'</h3><span>'+e(note)+'</span></div>'+body+'</section>';
   const grid=(items,cls="")=>'<div class="ch76-grid '+cls+'">'+items.join("")+'</div>';
   function economy(){
@@ -33,6 +33,21 @@
     }
     return "";
   }
+  // Same rounded shares and source colors as the adjacent accessible bars.
+  // Omit the ring if the inherited grid is incomplete or has no output.
+  function generationRing(rows) {
+    if (!rows.length || rows.some(r=>!finite(r[1]) || r[1]<0) ||
+        rows.reduce((sum,r)=>sum+r[1],0)!==100) return "";
+    let start=0;
+    const stops=rows.map(([,share],i)=>{
+      const end=start+share, arc=color[i%color.length]+" "+start+"% "+end+"%";
+      start=end;
+      return arc;
+    });
+    const largest=rows.reduce((a,b)=>a[1]>=b[1]?a:b);
+    const tied=rows.filter(r=>r[1]===largest[1]).length>1;
+    return '<div class="grid-ring" aria-hidden="true" style="background:conic-gradient('+stops.join(",")+')"><div><b>'+largest[1]+'%</b><span>'+e(tied?"Joint leaders":largest[0])+'</span></div></div>';
+  }
   function energy(sec){
     if(ENSUB!=="st")return "";
     const E=G.S[G.home].en;
@@ -40,7 +55,7 @@
     const shares=E&&enDisplayMix(E.g||{});
     const mix=E?(shares?ENS.map(k=>[ENN[k],shares[k]]):[]):Array.from(sec.querySelectorAll("table.tb tbody tr")).map(r=>[r.cells[0]?.textContent.trim(),Number.parseFloat(r.cells[2]?.textContent)]).filter(r=>r[0]&&finite(r[1]));
     const H=E?(E.h||[]).slice(-12).map((r,i,a)=>[G.n.q-a.length+1+i,...r]):[];
-    return group("Grid performance",E?"Recorded quarterly measurements · latest 12":"Inherited modeled grid • not a recorded quarter",grid([bars("Power generation mix",mix,v=>v+"%",100,mix.length?"Rounded shares of modeled generation.":"No generation to compare."),series("Retail electricity price",H,7,v=>num(v)+"¢/kWh","¢",color[0]),series("Spare capacity",H,8,pct,"pp",color[1]),series("Carbon emissions",H,9,v=>num(v)+" Mt","Mt",color[2])],"ch76-energy"));
+    return group("Grid performance",E?"Recorded quarterly measurements · latest 12":"Inherited modeled grid • not a recorded quarter",grid([bars("Power generation mix",mix,v=>v+"%",100,mix.length?"Rounded shares of modeled generation.":"No generation to compare.",generationRing(mix)),series("Retail electricity price",H,7,v=>num(v)+"¢/kWh","¢",color[0]),series("Spare capacity",H,8,pct,"pp",color[1]),series("Carbon emissions",H,9,v=>num(v)+" Mt","Mt",color[2])],"ch76-energy"));
   }
   let scheduled=false;
   function apply(){

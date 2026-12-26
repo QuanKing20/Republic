@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 352 128" width="352" height="128">
+ <title>Republic • stars and laurel</title>
+ <defs>
+  <linearGradient id="foil" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fce8b0"/><stop offset=".42" stop-color="#e8b868"/><stop offset=".67" stop-color="#ffda88"/><stop offset="1" stop-color="#b38445"/></linearGradient>
+  <path id="spark" d="M0-6L1.5-2 6-2 2.5.9 3.7 5 0 2.7-3.7 5-2.5.9-6-2-1.5-2Z"/>
+  <g id="spray" fill="url(#foil)">
+   <path d="M170 119Q108 107 116 43Q111 102 170 116Z"/>
+   <path d="M116 55Q108 43 122 28Q123 42 116 55M116 70Q102 63 103 45Q114 54 116 70M119 83Q104 79 98 63Q113 69 119 83M126 97Q108 92 103 83Q118 83 126 97M142 110Q123 110 115 100Q131 99 142 110M160 117Q142 124 130 115Q147 110 160 117"/>
+   <path d="M117 66Q116 57 126 47Q127 59 117 66M119 79Q116 69 126 61Q126 71 119 79M126 93Q117 83 130 73Q131 84 126 93M138 106Q127 94 136 84Q140 95 138 106M155 113Q138 108 147 100Q154 103 155 113"/>
+   <path d="M0 65L91 63V66ZM38 71H93V73Z"/>
+  </g>
+ </defs>
+ <use xlink:href="#spray"/><use xlink:href="#spray" transform="translate(352 0) scale(-1 1)"/>
+ <g fill="url(#foil)">
+  <use xlink:href="#spark" x="134" y="31"/><use xlink:href="#spark" x="153" y="16"/>
+  <use xlink:href="#spark" x="176" y="10"/><use xlink:href="#spark" x="199" y="16"/><use xlink:href="#spark" x="218" y="31"/>
+  <path d="M176 22L216 42V62Q214 91 176 113Q138 91 136 62V42Z"/>
+  <path fill="#122335" d="M176 27L212 45V62Q210 89 176 108Q142 89 140 62V45Z"/>
+  <path d="M142 60H210V64H142ZM144 68H208L206 72H146Z"/>
+  <path d="M176 31L180 41H192L183 48L186 58L176 52L166 58L169 48L160 41H172Z"/>
+  <use xlink:href="#spark" x="151" y="51"/><use xlink:href="#spark" x="201" y="51"/>
+  <path d="M150 76H157V86L150 79ZM162 76H169V98L162 92ZM173 76H179V104L173 100ZM183 76H190V92L183 98ZM195 76H202V79L195 86Z"/>
+  <path d="M176 115l8 5-8 5-8-5Z"/>
+ </g>
+</svg>

@@ -8,7 +8,7 @@
 //   B  "Day sheet"    - the quarter as lanes (waiting / in motion / standing) with the schedule slots at the head.
 //   C  "Authority"    - what your office can do now, what is moving and what came of it, as three working columns.
 // Citizens (no office yet) keep the shipped citizen desk; the preview covers sitting and former officeholders.
-const DKN=["Original","A · Triage","B · Day sheet","C · Authority board"];
+const DKN=["Original","Triage","Day sheet","Authority board"];
 let DKU=0,DKS=null;
 const dk89On=()=>typeof location!=="undefined"&&new URLSearchParams(location.search).get("ch89")==="1";
 const dk89Icon=t=>ic(({"Interest group":"handshake","Constituent":"people","Integrity":"shield","Request":"mail","Hearing":"gavel","Objections":"laws","Floor vote":"ballot","Your vote":"ballot","Developing story":"news","Setback":"trend","Comeback":"trend","Executive":"office","Campaign":"flag","Breaking":"bolt","Only you":"office","Signature":"quill"})[t]||"draft",18);
@@ -54,17 +54,17 @@ function dkBillRows(n){return dkMine().slice(0,n||4).map(b=>`<div class="dk-row"
 function dkOthers(W,n){return W.other.slice(0,n||3).map(s=>{const st=sxStatus(s),cat=(SXC[s.k]||SXC.gen)[2];return`<div class="dk-row"><span><small class="dk-tag">${esc(cat)}</small><b>${esc(s.t||cat)}</b><em>${esc((s.log[s.log.length-1]||{}).t||"")}</em></span><button class="s" onclick="SXV=${s.id};tab='Stories';render()">${esc(st.lbl)}</button></div>`}).join("")}
 // What the office can actually do now, each one a real handler with its own price.
 function dkPowers(){
- const out=[],cap=G.cap,ch=pch(),add=(t,d,act,price,off,why)=>out.push({t,d,act,price,off:!!off,why:why||""});
+ const out=[],cap=G.cap,ch=pch(),add=(symbol,t,d,act,price,off,why)=>out.push({symbol,t,d,act,price,off:!!off,why:why||""});
  const mine=dkMine().filter(b=>["committee","calendar"].includes(b.st)&&b.ch===ch).sort((a,b)=>(b.st==="calendar")-(a.st==="calendar")||a.id-b.id)[0];
- if(G.off>=0){add("Draft a bill","Write the text, check its cost, then file it.","tab='Draft';render()","free");
-  if(mine)add("Rally public support",`For “${esc(mine.t)}”; raises attention, buys no votes.`,`rally(${mine.id})`,mny(8)+" + 1 slot",cap<1||G.cash<8,cap<1?"Your schedule is full this quarter.":G.cash<8?"You need "+mny(8)+" in campaign funds.":"");
-  if(mine&&ch==="USH"&&mine.st==="calendar"&&!(G.act||{})["d"+mine.id])add("Discharge petition","Pull the bill past the leadership.",`discharge(${mine.id})`,"1 slot",cap<1,"")}
- if(OFFB[G.off]!=null&&G.off>=0)add("Hire a staffer",dkHireForecast(),"hire()",omny(SAL)+"/qtr",G.stf>=STAFFMAX||!OFFB[G.off],G.stf>=STAFFMAX?"Your office is fully staffed.":"");
- if(G.off===1||G.off===2)add("Run the government","Agencies, orders and the courts.","tab='Executive';render()","free");
- add("Open the Chamber","Committees, the calendar and the floor.","tab='Legislature';render()","free");
- add("Elections","Your seat, the cycle and the campaign.","tab='Elections';render()","free");
+ if(G.off>=0){add("quill","Draft a bill","Write the text, check its cost, then file it.","tab='Draft';render()","free");
+  if(mine)add("mic","Rally public support",`For “${esc(mine.t)}”; raises attention, buys no votes.`,`rally(${mine.id})`,mny(8)+" + 1 slot",cap<1||G.cash<8,cap<1?"Your schedule is full this quarter.":G.cash<8?"You need "+mny(8)+" in campaign funds.":"");
+  if(mine&&ch==="USH"&&mine.st==="calendar"&&!(G.act||{})["d"+mine.id])add("draft","Discharge petition","Pull the bill past the leadership.",`discharge(${mine.id})`,"1 slot",cap<1,"")}
+ if(OFFB[G.off]!=null&&G.off>=0)add("people","Hire a staffer",dkHireForecast(),"hire()",omny(SAL)+"/qtr",G.stf>=STAFFMAX||!OFFB[G.off],G.stf>=STAFFMAX?"Your office is fully staffed.":"");
+ if(G.off===1||G.off===2)add("office","Run the government","Agencies, orders and the courts.","tab='Executive';render()","free");
+ add("chamber","Open the Chamber","Committees, the calendar and the floor.","tab='Legislature';render()","free");
+ add("ballot","Elections","Your seat, the cycle and the campaign.","tab='Elections';render()","free");
  return out}
-const dkPowerBtn=p=>`<button class="${p.act.startsWith("tab=")?"s":""}" onclick="${p.act}" ${p.off?`disabled title="${esc(p.why)}"`:""}><b>${esc(p.t)}</b><small>${p.d}</small><i>${esc(p.price)}</i></button>`;
+const dkPowerBtn=p=>`<button data-desk-symbol="${p.symbol}" class="${p.act.startsWith("tab=")?"s":""}" onclick="${p.act}" ${p.off?`disabled title="${esc(p.why)}"`:""}><span class="dk-print" aria-hidden="true">${ic(p.symbol,19)}</span><b>${esc(p.t)}</b><small>${p.d}</small><i>${esc(p.price)}</i></button>`;
 function dkCalendar(n){try{return calendar().slice(0,n||3)}catch(e){return[]}}
 function dkAhead(){const c=dkCalendar(4);return c.length?`<ul class="dk-ahead">${c.map(e=>`<li><small>${esc(e.lab)}</small><b>${esc(e.t)}</b></li>`).join("")}</ul>`:`<p class="m">Nothing is scheduled.</p>`}
 // Keep the decision queue first. This forecast uses the same action as the original Office.
@@ -83,7 +83,7 @@ function dkFunding(){
  </section>`
 }
 function dkFooter(){return""}
-function dkFrame(v,body){return`<div class="dkv dkv-${"abc"[v-1]}" data-dk="${v}"${v===1&&dk89On()?' data-ch89="1"':''}><div class="dk-switch" role="group" aria-label="Office layout">${[1,2,3].map(i=>`<button type="button" class="${i===v?"on":""}" aria-pressed="${i===v}" onclick="stSet('ofx',${i})">${esc(DKN[i])}</button>`).join("")}<button type="button" aria-pressed="false" onclick="stSet('ofx',0)" data-t="Return to the shipped Office screen">Original</button></div>${body}</div>`}
+function dkFrame(v,body){return`<div class="dkv dkv-${"abc"[v-1]}" data-dk="${v}"${v===1&&dk89On()?' data-ch89="1"':''}><div class="dk-switch" role="group" aria-label="Office layout">${[1,2,3].map(i=>`<button type="button" class="${i===v?"on":""}" aria-pressed="${i===v}" onclick="stSet('ofx',${i})">${esc(DKN[i])}</button>`).join("")}<button type="button" aria-pressed="false" onclick="stSet('ofx',0)" data-t="Return to the original Office layout">Original</button></div>${body}</div>`}
 // The desk file: every block of the shipped Office screen that a variant's own layout does not already draw.
 // CH56 parity: district, platform, staff, press, recent events, the full list of your bills, agenda, guide, return path.
 function dkFull(v,W){
@@ -105,7 +105,7 @@ function dkA(W){
  const cur=Q.find(x=>x.k===DKS);
  const list=Q.length?Q.map(x=>`<li><button class="dk-q${x.k===DKS?" on":""}${x.hi?" hi":""}" aria-pressed="${x.k===DKS}" onclick="dkSel('${x.k}')">${x.face?portrait(x.face,36):`<span class="dk-qi" aria-hidden="true">${dk89On()?dk89Icon(x.tag):""}</span>`}<span><small>${esc(x.tag)}</small><b>${esc(x.t)}</b>${x.due?`<em>${esc(x.due)}</em>`:""}</span></button></li>`).join(""):"";
  const read=cur?`<div class="dk-read" aria-live="polite"><small class="dk-kick">${esc(cur.tag)}${Q.length>1?` · ${Q.indexOf(cur)+1} of ${Q.length}`:""}</small>${cur.h}</div>`
-  :`<div class="dk-read dk-clear"><small class="dk-kick">Desk clear</small><h3>Nothing waits on your answer.</h3><p class="m">${G.off<0?"You hold no office; use the time to build a base.":G.stf>=1?"Your staff handles the routine. This is the work you can start.":"No staff yet, so the routine is yours. This is the work you can start."}</p><div class="dk-powers">${dkPowers().map(dkPowerBtn).join("")}</div>${W.other.length?`<h4>Files to read</h4>${dkOthers(W,3)}`:""}</div>`;
+  :`<div class="dk-read dk-clear"><small class="dk-kick">Desk clear</small><h3>Set your agenda</h3><p class="m">${G.off<0?"You hold no office; use the time to build a base.":G.stf>=1?"Your staff is handling routine work.":"Choose your next move for the quarter."}</p><div class="dk-powers">${dkPowers().map(dkPowerBtn).join("")}</div>${W.other.length?`<h4>Files to read</h4>${dkOthers(W,3)}`:""}</div>`;
  return`${dkIdentity()}${dkMeters()}
  <div class="dk-triage"><nav class="dk-list" aria-label="Waiting on you"><h3>Waiting on you <b>${Q.length}</b></h3>${list?`<ul>${list}</ul>`:`<p class="m">Nothing needs a decision this quarter. Routine business runs itself.</p>`}<h3>Next on the calendar</h3>${dkAhead()}${dkFunding()}</nav>
   <div class="dk-main">${read}${Q.length?`<details class="dk-more"><summary>Your work in motion</summary>${dkBillRows(3)||`<p class="m">No bill of yours is moving.</p>`}${dkOthers(W,2)}${G.off===1||G.off===2?officeExecH():""}</details>`:""}
