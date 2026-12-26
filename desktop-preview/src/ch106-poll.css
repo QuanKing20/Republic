@@ -3,3 +3,13 @@ html[data-ch106="1"] .mp .c106-balance b{font-variant-numeric:tabular-nums;color
 html[data-ch106="1"] .mp .c106-balance.c106-legacy{border-left:3px solid var(--warm)}
 html[data-ch106="1"] .mp .c106-balance.c106-legacy b{color:var(--warm)}
 html[data-ch106="1"] .mp .c106-poll-flag{display:block;font-size:12px;color:var(--warm);margin-top:4px}
+
+html[data-ch106="1"] .pw-standing {
+ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between;
+ gap:4px 14px; margin:8px 0 12px; padding:9px 12px;
+ border-inline-start:3px solid currentColor;
+ background:color-mix(in srgb,currentColor 7%,transparent);
+ line-height:1.4; font-variant-numeric:tabular-nums;
+}
+html[data-ch106="1"] .pw-standing strong {font-size:1.05em}
+html[data-ch106="1"] .pw-standing span {font-size:max(13px,.875em)}

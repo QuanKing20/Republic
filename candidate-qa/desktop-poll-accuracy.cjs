@@ -61,6 +61,7 @@ const out=process.env.POLL_SHOTS;
      assert.doesNotMatch(await svg.innerHTML(),/99%/);
     }
     const body=await p.locator("main.view").innerText();assert.match(body,/Multiple candidates: no two-candidate race rating/);
+    const standing=p.locator(".pw-standing").first();assert.match(await standing.innerText(),/15 points behind/);assert.match(await standing.innerText(),/Top rival 45%/);
     assert.doesNotMatch(body,/Safe you|Race rating: Safe/);assert.match(body,/Leading rival/);
     const bounds=await p.evaluate(()=>({doc:document.documentElement.scrollWidth,view:innerWidth,main:document.querySelector("main.view").scrollWidth,mainWidth:document.querySelector("main.view").clientWidth}));
     assert.ok(bounds.doc<=bounds.view+1,JSON.stringify(bounds));
