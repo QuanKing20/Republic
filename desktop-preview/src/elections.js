@@ -515,7 +515,7 @@ function cpRoadH(briefs=false) {
       const immediate = r.succession && i === r.ups.indexOf(true);
       const capped = immediate || r.capped[i] || r.lim;
       const closed = i === 0 && !capped && r.closed;
-      const label = closed || (i === 0 && r.active ? "In the race" : "") || (immediate ? r.full : r.succession ? "Recheck eligibility after leaving office" :
+      const label = closed || (i === 0 && !capped && r.active ? "In the race" : "") || (immediate ? r.full : r.succession ? "Recheck eligibility after leaving office" :
         capped ? "term limit reached" : r.full || r.why);
       const mark = up ? `<i class="cp-dot cp-${closed ? "wait" : capped ? "barred" : r.st}" title="${esc(r.t)}, ${ys[i]}: ${label}"></i><span class="cp-sr">${label}</span>` : "";
       return `<td class="${i === 0 ? "now" : ""}">${mark}</td>`;

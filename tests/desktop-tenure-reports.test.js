@@ -54,3 +54,15 @@ test("Justice compares the full opening map before the first advance without ini
  assert.equal(r("saveText()"),before);
  assert.equal(r("R"),rng);
 });
+test("A stored barred race refuses outreach before the first tick, leaving slots, RNG and saves untouched",()=>{
+ for(const q of [26,30]){
+  const r=game();
+  r('G.run="seat";ensureCamp();G.n.q=__qaData;G.me.hy={0:G.n.q/4};G.yrs=G.n.q/4;G.camp.yr=2034;G.camp.fl=G.n.q===30?1:0',q);
+  const before=r("saveText()"),rng=r("R"),slots=r("G.cap");
+  assert.equal(r('!!inRace(G.camp)'),false);
+  assert.equal(r('cpElectionPlan().rows.find(x=>x.k==="seat").active'),false);
+  assert.doesNotMatch(r('cpRoadH(true)'),/2034: In the race/);
+  r("outreach()");
+  assert.equal(r("G.cap"),slots);assert.equal(r("R"),rng);assert.equal(r("saveText()"),before);
+ }
+});
