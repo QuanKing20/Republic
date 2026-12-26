@@ -24,9 +24,13 @@ async function main(){
   const p=ctx.pages()[0]||await ctx.newPage();
   p.on("pageerror",e=>errors.push(String(e)));
   p.on("response",r=>{if(r.status()>=400)errors.push(r.url())});
-  await p.goto(H.ORIGIN+"/");await H.ready(p);await H.startCareer(p);
+  await p.goto(H.ORIGIN+"/");await H.ready(p);
+  // Preserve the browser's monotonic clock before the fixed-date save fixture.
+  // Some Playwright versions otherwise advance performance.now only on frames.
+  await p.evaluate(()=>{window.__certNow=performance.now.bind(performance)});
+  await H.startCareer(p);
   const rows=await p.evaluate(async()=>{
-   const frame=()=>new Promise(requestAnimationFrame),samples=[];
+   const now=window.__certNow,frame=()=>new Promise(requestAnimationFrame),samples=[];
    const labels=[...document.querySelectorAll("nav .nv[aria-label]")].map(e=>e.ariaLabel);
    if(labels.length<15||labels.length!==TABS.length||!TF_UI_ON)throw Error("missing tabs or retained renderer disabled");
    let scrolled=0;
@@ -45,10 +49,10 @@ async function main(){
     const patches=TF_UI_STATS.patch,expected=TABS.find(t=>t[2]===label)?.[0];
     const button=[...document.querySelectorAll("nav .nv")].find(e=>e.ariaLabel===label);
     await frame();
-    const start=performance.now();button.click();
-    const handler=performance.now()-start;
+    const start=now();button.click();
+    const handler=now()-start;
     await frame();await frame();
-    const twoFrames=performance.now()-start;
+    const twoFrames=now()-start;
     if(tab!==expected||TF_UI_STATS.patch<=patches||main!==document.querySelector(".shell > .main")||tab===old||document.querySelector("main.view")?.dataset.screen!==tab||document.querySelector(".shell > .main").scrollTop>1)throw Error("navigation or scroll: "+label);
     if(pass)samples.push({label,handler,twoFrames});
     await new Promise(r=>setTimeout(r,65));
@@ -56,6 +60,7 @@ async function main(){
    if(!scrolled)throw Error("scroll reset was never exercised");
    return samples;
   });
+  assert.ok(rows.some(x=>x.handler>0)&&rows.every(x=>x.twoFrames>=x.handler),"invalid browser timing clock");
   await H.advance1(p);
   const before=await p.evaluate(()=>saveText());
   await H.reloadReady(p);await H.clickContinue(p);
@@ -81,6 +86,9 @@ async function main(){
   await p.mouse.move(750,650);await p.mouse.wheel(0,250);
   await H.waitUntil(p,()=>appMain().scrollTop>1);
   await H.settle(p);
+  // Platforms differ on focus after a pointer click. Exercise both paths explicitly.
+  await p.locator('nav .nv[aria-label="People"]').focus();
+  assert.ok(await p.evaluate(()=>document.activeElement?.matches('nav .nv[aria-label="People"]')),"expected focused People tab");
   const y=await p.evaluate(()=>{const top=appMain().scrollTop;render();return top});
   await H.settle(p);
   assert.equal(await p.evaluate(()=>appMain().scrollTop),y,"focused roster refresh");
