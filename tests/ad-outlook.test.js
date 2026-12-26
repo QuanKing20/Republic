@@ -49,11 +49,15 @@ test("a race with no money still forecasts, and a forecast cannot be asked of a 
 });
 
 test("in a contested US House primary the forecast is in primary vote, matches the real change, and reads no random numbers", () => {
+  // Whether the home party's primary has several candidates depends on the generated world, so the first seed in a range that has one is used.
+  let f = null;
+  for (let sd = 602; sd < 640 && !(f && f.n > 1); sd++) {
   const run = runtime(ROOT);
-  run("render=()=>{};startFresh();newGame(" + JSON.stringify({ st: "OH", pt: "D", sd: 602, nm: "Bal", start: "office", age: 40, se: "comp" }) + ");G.intro=0;MN.on=0;G.en=null");
+  run("render=()=>{};startFresh();newGame(" + JSON.stringify({ st: "OH", pt: "D", sd: sd, nm: "Bal", start: "office", age: 40, se: "comp" }) + ");G.intro=0;MN.on=0;G.en=null");
   for (let q = 0; q < 4; q++) run("tick(1)");
   run('G.cash=2000;setRun("ush")');
-  const f = JSON.parse(run('(()=>{const C=G.camp,p=G.me.p,ps=()=>primShares(C,C.hop[p],p)[G.me.id],g0=JSON.stringify(G),r0=R,o=adOutlook(C,"rec",1),same=g0===JSON.stringify(G)&&r0===R,b=ps();adBuy("rec",1);const real=ps()-b;return JSON.stringify({o,same,real,ph:C.ph,n:C.hop[p].length,tip:outlookTip(o)})})()'));
+  f = JSON.parse(run('(()=>{const C=G.camp,p=G.me.p,ps=()=>primShares(C,C.hop[p],p)[G.me.id],g0=JSON.stringify(G),r0=R,o=adOutlook(C,"rec",1),same=g0===JSON.stringify(G)&&r0===R,b=ps();adBuy("rec",1);const real=ps()-b;return JSON.stringify({o,same,real,ph:C.ph,n:C.hop[p].length,tip:outlookTip(o)})})()'));
+  }
   assert.equal(f.ph, "prim"); assert.ok(f.n > 1, "the primary is contested");
   assert.equal(f.same, true, "forecasting changes nothing and draws nothing");
   assert.equal(f.o.prim, true);
