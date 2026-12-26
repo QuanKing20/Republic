@@ -14,10 +14,10 @@ try{fs.writeFileSync(lock,String(process.pid),{flag:'wx'})}
 catch(e){if(e.code==='EEXIST')process.exit(0);throw e}
 try{
   if(!fs.existsSync(path.join(dir,'paused'))){
-    for(const role of ['localdev','localqa']){
+    for(const role of ['localdev','localqa','vision']){
       if(fs.existsSync(path.join(dir,'paused')))break;
-      const p=spawnSync(process.execPath,[path.join(__dirname,'worker.cjs'),role],{
-        timeout:12*60*1000,windowsHide:true,encoding:'utf8',cwd:dir,
+      const p=spawnSync(process.execPath,[path.join(__dirname,role==='vision'?'critique.cjs':'worker.cjs'),role],{
+        timeout:(role==='vision'?5:12)*60*1000,windowsHide:true,encoding:'utf8',cwd:dir,
         env:{...process.env,GH_PROMPT_DISABLED:'1',GH_HOST:'github.com'}});
       log(role+' '+(p.status===0?p.stdout.trim().slice(0,140):
         'retry next cycle: '+(p.stderr||p.error?.message||'no result').slice(0,250)));

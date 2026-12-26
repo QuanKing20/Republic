@@ -35,13 +35,15 @@ async function test(){
   const request=async(url,options)=>{
    assert.ok(url.startsWith('http://127.0.0.1:11434/'));
    if(url.endsWith('tags'))return {json:async()=>({models:[{name:'qwen3-vl:8b-instruct'}]})};
-   assert.equal(JSON.parse(options.body).images.length,3);
-   return {json:async()=>({response:JSON.stringify({location:'<img>',problem:'white',fix:'check render'})})};
+   assert.equal(JSON.parse(options.body).images.length,1);
+   return {json:async()=>({response:JSON.stringify({observation:'blank',location:'<img>',problem:'white',fix:'check render'})})};
   };
   const status=await critic.critique([blank],folder,request);
   assert.equal(status.reviewed,1);
   assert.ok(critic.render([blank],status).includes('&lt;img&gt;'));
   assert.ok(v.summary([blank]).hard);
+  assert.equal((await critic.critique([blank],folder,async()=>{throw Error()})).reviewed,1);
+  fs.unlinkSync(path.join(folder,"vision-progress.json"));
   assert.equal((await critic.critique([blank],folder,async()=>{throw Error()})).reviewed,0);
   const tasks=new Map(),id='885-'+'1'.repeat(40),url='https://github.com/QuanKing20/Republic/issues/63#issuecomment-1';
   const io={read:()=>tasks,send:async([from,op,to,key,msg])=>assert.ok(board.apply(tasks,['R1',from,to,key,op,msg].join(' '),1))};
