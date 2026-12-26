@@ -10173,13 +10173,13 @@
   },
   {
    "id": "primary.LA.congress-UNCONFIRMED",
-   "what": "Louisiana U.S. Congress primaries are modelled as ordinary party primaries (closed for U.S. Senate under Act 1 of 2024). Act 7 of 2026 (HB 842, signed 14 May 2026, reported by Louisiana TV news and a federal court filing) cancelled the 2026 U.S. House party primaries for an open primary on 3 Nov and runoff on 12 Dec 2026 after Louisiana v. Callais; whether this lasts beyond 2026 was not shown and the act text was not read",
+   "what": "Louisiana U.S. Congress primaries are modelled as ordinary party primaries (closed for U.S. Senate under Act 1 of 2024). Act 7 of 2026 (HB 842, signed 14 May 2026, reported by Louisiana TV news and a federal court filing) cancelled the 2026 U.S. House party primaries for an open primary on 3 Nov and runoff on 12 Dec 2026 after Louisiana v. Callais; whether this lasts beyond 2026 was not shown and the act text was not read. Quoted Act 7 wording is specific to 2026 ('elected at the open primary election to be held on November 3, 2026'; the governor's order suspended the closed House primaries until 15 July 2026 or as the Legislature decides), and the 2024 laws (Act 1 and Act 640) describe closed House primaries 'for 2026 and beyond', so the game keeps the closed primary for later cycles; the act text on legis.la.gov was still not read",
    "check": "psys({st:\"LA\",k:\"ush\",ch:\"USH\"})?1:0",
    "value": 0,
    "tol": 0,
    "source": "https://www.fox8live.com/2026/05/14/date-set-louisianas-2026-us-house-races/",
    "asOf": "2026-05-14",
-   "reviewBy": "2027-02-01"
+   "reviewBy": "2027-06-01"
   },
   {
    "id": "primary.AK.rcv",
