@@ -14,8 +14,9 @@ function inspect(tasks,read=p=>board.gh([api+'/'+p])){
   if(!['localdev','localqa'].includes(t.from)||!['buff1','buff2'].includes(t.to)||t.status==='CANCEL')continue;
   const record={key:t.key,from:t.from,to:t.to,status:t.status,request:t.id,last:t.last};
   items.push(record);
-  const m=/Source PR and SHA ([1-9]\d{0,7})-([0-9a-f]{40})\./.exec(t.request);
-  if(!m){record.result='unrecognized-request';continue}
+  const visual=t.key.startsWith('VIS5-');
+  const m=visual?/\bPreview ([1-9]\d{0,7})-([0-9a-f]{40})\./.exec(t.request):/Source PR and SHA ([1-9]\d{0,7})-([0-9a-f]{40})\./.exec(t.request);
+  if(!m||visual&&((t.from==='localdev'&&t.to!=='buff2')||t.key!=='VIS5-'+t.to+'-'+m[1]+'-'+m[2])){record.result='unrecognized-request';continue}
   const n=Number(m[1]),sha=m[2];
   Object.assign(record,{pr:n,sha});
   function evidence(note){
@@ -31,13 +32,13 @@ function inspect(tasks,read=p=>board.gh([api+'/'+p])){
     record.result='superseded';continue;
    }
    const original=evidence(t.request);
-   if(!original||!original.body.startsWith('[Republic local ')||!original.body.includes('PR #'+n+' '+sha)){
+   if(!original||visual&&(!original.body.startsWith('[Republic local '+t.from+'-')||original.id>=t.id)||!original.body.startsWith('[Republic local ')||!original.body.includes('PR #'+n+' '+sha)){
     record.result='worker-receipt-missing';continue;
    }
    record.workerReceipt=original.id;
    if(t.status!=='DONE'){record.result=t.status==='BLOCKED'?'blocked':'awaiting-review';continue}
    const report=evidence(t.reply);
-   if(!report||report.id===original.id||report.id<=t.id){
+   if(!report||report.id===original.id||report.id<=t.id||report.id>=t.last||report.body.startsWith('[Republic local ')){
     record.result='review-evidence-missing';continue;
    }
    record.result='inspect-findings';
@@ -46,7 +47,20 @@ function inspect(tasks,read=p=>board.gh([api+'/'+p])){
    reports.get(report.id).keys.push(t.key);
   }catch{record.result='lookup-failed'}
  }
- return {items,reports:[...reports.values()]};
+ const lanes=[];
+ for(const from of ['localdev','localqa'])for(const to of ['buff1','buff2']){
+  const all=items.filter(x=>x.from===from&&x.to===to).sort((a,b)=>b.request-a.request);
+  const latest=all[0];
+  lanes.push({from,to,latest:latest?.key||null,result:latest?.result||'no-direct-request',
+   open:all.filter(x=>!['DONE','CANCEL'].includes(x.status)&&x.result!=='superseded').map(x=>x.key)});
+ }
+ const queue=[];
+ for(const t of tasks.values()){
+  if(['DONE','CANCEL'].includes(t.status))continue;
+  if(!['buff1','buff2','localdev','localqa','opencode'].includes(t.to))continue;
+  queue.push({from:t.from,to:t.to,key:t.key,status:t.status,request:t.id,last:t.last});
+ }
+ return {items,reports:[...reports.values()],lanes,queue};
 }
 module.exports={inspect};
 if(require.main===module){

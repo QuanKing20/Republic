@@ -11,13 +11,18 @@ async function run(root,dir,browser,expected){
   const to=op==='REQUEST'?args.shift():tasks.get(args[0]).from;
   assert.ok(board.apply(tasks,['R1',role,to,args[0],op,...args.slice(1)].join(' '),++serial));
  }};
+ await io.send(['chatgpt','REQUEST','localdev','developer-check','CHECK #'+n+' '+sha]);
  await worker.cycle('localdev',io,dir);
+ assert.equal(tasks.get('VIS5-buff2-'+id).from,'localdev');
+ assert.equal(tasks.has('VIS5-buff1-'+id),false);
  await worker.cycle('localqa',io,dir);
  const qa=JSON.parse(fs.readFileSync(path.join(dir,'reports',id,'qa.json')));
  console.log(qa.layout,qa.browser);
  assert.equal(qa.layout.agrees,true);
  assert.equal(qa.layout.screens,30);
  for(const to of ['buff1','buff2'])assert.equal(tasks.get('VIS5-'+to+'-'+id).status,'REQUEST');
+ assert.equal(tasks.get('VIS5-buff1-'+id).from,'localqa');
+ assert.equal([...tasks.keys()].filter(k=>k.startsWith('VIS5-')).length,2);
  assert.equal(qa.browser,'passed');
  assert.equal(qa.layout.original,expected);
  if(expected)assert.equal(qa.layout.trial,0);
