@@ -75,6 +75,8 @@ function jxStep(s,n){const J=s.jx||jxInit(s),X=(s.px&&s.px.jx)||jxX({}),pp=jpp(s
  J.over=J.oc>1.4?(J.over||0)+1:0;
  if(J.over>=6){const f=.18;for(const c of JCN)J.inm[c]*=1-f;J.over=0;J.ord=G.n.q;if(real){const t=`A federal judge orders ${sn(s.id)} to cut its prison population`;news(t,`Prisons held ${Math.round(J.oc*100)}% of capacity for a year and a half. Roughly ${Math.round(inm*f).toLocaleString("en-US")} prisoners are released early under supervision.`);alog("crisis",`${sn(s.id)}: a court orders early release of about ${Math.round(inm*f).toLocaleString("en-US")} prisoners from overcrowded prisons.`,{w:2,st:s.id})}
   // The order's news uses the pre-release count above; the closing ledger and history must use the actual remaining prisoners.
+  // The activity ledger is annualized; include this quarter's court-ordered releases as a flow.
+  J.rel+=inm*f/q;
   inm=jsum(J.inm);J.oc=inm/Math.max(1,J.cap)}
  // costs: prisons cost money per inmate (less when crowded), diversion costs a quarter of that
  const cpi=J.cpi0*(1-.2*Math.min(1,Math.max(0,J.oc-1))),corr=jsum(J.inm)*cpi/(s.pop*1e6),dv=dvc*.25*J.cpi0/(s.pop*1e6);J.dc=corr+dv-J.k0;J.corr=corr;
