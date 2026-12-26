@@ -28,6 +28,9 @@ function main(){
   const sch=(op,...rest)=>run(path.join(system,'schtasks.exe'),['/'+op,'/TN',name,...rest]);
   if(mode==='Status'){
     console.log('Reports:',state,'Paused:',fs.existsSync(pause));
+    for(const name of ['vision-test','localdev-vision','localqa-vision']){
+      const file=path.join(state,name+'.json');if(fs.existsSync(file))console.log(name,JSON.parse(fs.readFileSync(file,'utf8')));
+    }
     const file=path.join(state,'activity.log');
     if(fs.existsSync(file))console.log(fs.readFileSync(file,'utf8').trim().split(/\r?\n/).slice(-10).join('\n'));
     console.log(sch('Query','/FO','LIST','/V'));
@@ -52,10 +55,23 @@ function main(){
   if(!check){
     if(run('gh.exe',['api','user','--jq','.login']).toLowerCase()!=='quanking20')throw Error('GitHub CLI must be signed into the Republic owner account.');
     run('gh.exe',['api','repos/QuanKing20/Republic/issues/856','--silent']);
-    if(fs.existsSync(path.join(state,'running.lock'))&&Date.now()-fs.statSync(path.join(state,'running.lock')).mtimeMs<2100000)throw Error('Worker is active. Retry when the cycle finishes.');
+    fs.mkdirSync(state,{recursive:true});
+    const lock=path.join(state,'running.lock'),start=Date.now();
+    let announced=false;
+    for(;;){
+      try{fs.writeFileSync(lock,'install-'+process.pid,{flag:'wx'});break}
+      catch(e){
+        if(e.code!=='EEXIST')throw e;
+        if(!announced){console.log('Waiting for the current worker cycle to finish...');announced=true}
+        if(Date.now()-start>36*60000)throw Error('Worker is still locked. Check Status.cmd.');
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,3000);
+      }
+    }
+    process.on('exit',()=>{try{if(fs.readFileSync(lock,'utf8')==='install-'+process.pid)fs.unlinkSync(lock)}catch{}});
+
   }
   fs.mkdirSync(state,{recursive:true});
-  for(const f of ['tools/local-workers/preferences.cjs','tools/local-workers/photo.cjs','tools/local-workers/inspect.cjs','tools/local-workers/critique.cjs','tools/local-workers/inspector.cjs','candidate-qa/inspector.cjs','tools/republic-inbox.cjs','tools/local-workers/run.cjs','tools/local-workers/core.cjs','tools/local-workers/studio.cjs','tools/local-workers/sweep.cjs','tools/republic-review.cjs','candidate-qa/republic-review.cjs','candidate-qa/layout-sweep.cjs','candidate-qa/sweep-cycle.cjs','tools/local-workers/worker.cjs','tools/local-workers/manage.cjs','candidate-qa/local-workers.cjs','candidate-qa/studio.cjs']){
+  for(const f of ['candidate-qa/vision-resume.cjs','tools/local-workers/vision.cjs','tools/local-workers/quality.cjs','tools/local-workers/quality-model.json','candidate-qa/vision.cjs','tools/local-workers/preferences.cjs','tools/local-workers/photo.cjs','tools/local-workers/inspect.cjs','tools/local-workers/critique.cjs','tools/local-workers/inspector.cjs','candidate-qa/inspector.cjs','tools/republic-inbox.cjs','tools/local-workers/run.cjs','tools/local-workers/core.cjs','tools/local-workers/studio.cjs','tools/local-workers/sweep.cjs','tools/republic-review.cjs','candidate-qa/republic-review.cjs','candidate-qa/layout-sweep.cjs','candidate-qa/sweep-cycle.cjs','tools/local-workers/worker.cjs','tools/local-workers/manage.cjs','candidate-qa/local-workers.cjs','candidate-qa/studio.cjs']){
     const out=path.join(dest,f);
     fs.mkdirSync(path.dirname(out),{recursive:true});
     if(path.join(root,f)!==out)fs.copyFileSync(path.join(root,f),out);
@@ -68,6 +84,9 @@ function main(){
   run(node,[path.join(dest,'candidate-qa/republic-review.cjs')],true,dest);
   run(node,[path.join(dest,'candidate-qa/layout-sweep.cjs')],true,dest);
   run(node,[path.join(dest,'candidate-qa/inspector.cjs')],true,dest);
+  run(node,[path.join(dest,'candidate-qa/vision.cjs')],true,dest);
+  run(node,[path.join(dest,'candidate-qa/vision-resume.cjs')],true,dest);
+  if(!check)run(node,[path.join(dest,'tools/local-workers/vision.cjs')],true,dest);
   if(check)run(node,[path.join(dest,'candidate-qa/studio.cjs')],true,root);
   const file=path.join(dest,'schedule.xml');
   fs.writeFileSync(file,'\ufeff'+definition(dest,sid),'utf16le');
@@ -78,6 +97,7 @@ function main(){
     if(!registered.includes('PT15M')||!registered.includes('LogonTrigger')||!registered.includes('run.cjs'))throw Error('Check scheduled task triggers.');
     if(check){console.log('PASS isolated task registration and readback');return}
     fs.rmSync(pause,{force:true});
+    fs.unlinkSync(path.join(state,'running.lock'));
     console.log(sch('Run'));
     console.log('Registered for sign-in and every 15 minutes. First cycle requested. Open Status.cmd to check results.');
   }finally{

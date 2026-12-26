@@ -42,6 +42,16 @@ async function main(){
  assert.equal(await ai.resume(dir,io,request),'idle');assert.equal(sent.length,2);
  assert.ok(!JSON.stringify(sent).includes('img'));
  assert.ok(fs.readFileSync(path.join(folder,'index.html'),'utf8').includes('&lt;img&gt;'));
+ const dev=path.join(path.dirname(folder),'dev-layout');
+ fs.cpSync(folder,dev,{recursive:true});
+ fs.rmSync(path.join(dev,'vision-progress.json'));
+ fs.rmSync(path.join(dev,'complete.sent'));
+ fs.writeFileSync(path.join(dev,'inspection.json'),JSON.stringify({rows,info}));
+ await ai.resume(dir,io,request);
+ assert.equal(calls,65);
+ assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'localdev-vision.json'))).reviewed,30);
+ assert.equal(sent.length,3);assert.match(sent[2][0],/^dev-vision-/);
+ assert.equal(await ai.resume(dir,io,request),'idle');
  fs.writeFileSync(path.join(folder,'Office-1440.png'),'changed');
  assert.equal((await ai.critique(rows,folder,request)).reviewed,29);
  console.log('PASS 30 inputs, five failure modes, retry only five, cached 30/30, stale head, tamper, escaping, no duplicate receipt');
