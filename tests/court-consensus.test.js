@@ -17,7 +17,7 @@ test("after two rejections a hostile Senate gets a consensus nominee it can conf
     if (await p.locator("#pfg").isVisible()) { await p.locator('#pfg button[data-g="pid"]').first().click(); await p.locator("#wnext").click(); }
     await p.locator("#ng-nm").fill("Dana Whitfield"); await p.locator("#wnext").click();
     await p.click('[data-g="pa"][data-v="D"]'); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="owner"]'); await p.click("#wnext");
-    await p.locator('[data-g="start"][data-v="office"]').click(); await p.locator("#ng-st").selectOption("OH"); await p.locator("#wnext").click();
+    await p.locator('[data-g="start"][data-v="office"]').click(); await p.locator("#ng-st").selectOption("NJ"); await p.locator("#wnext").click();
     await p.locator("#ng-sd").fill("82"); await p.locator("#wnext").click();
     await p.locator("#main-content").waitFor({ state: "visible" });
     const r = await p.evaluate(() => {
@@ -25,7 +25,14 @@ test("after two rejections a hostile Senate gets a consensus nominee it can conf
       const r0 = render; render = () => { };
       const out = { early: 0, late: 0, cons: 0, labelled: 0, f0: null, f1: null };
       try {
-        const M = members(confirmationCh("S")); out.hostile = M.filter(m => m.p == "R").length > M.length / 2;
+        // Seed 82 no longer guarantees opposition control. Set only the chamber fixture.
+        // integration-court-consensus also exercises unmodified generated chambers.
+        const chamber = confirmationCh("S"), M = members(chamber);
+        if (!ctConfirms() || G.me.p !== "D") throw Error("expected a Democratic governor and confirmation vote");
+        G.me.ideo = -.65;
+        for (const m of M) if (!m.P) { m.p = "R"; m.ideo = .55; }
+        organize(chamber);
+        out.hostile = M.filter(m => m.p == "R").length > M.length / 2;
         const slate = f => { G.inbox.length = 0; G.ex.nom = G.ex.nom.filter(x => !(x.jud && x.st == "pick")); ctNom("S", { i: 0, q: G.n.q, f }); const n = G.ex.nom[G.ex.nom.length - 1]; const it = G.inbox.find(x => x.sub == "nom" && x.st == "open"); return { n, it }; };
         for (let k = 0; k < 6; k++) { const { n } = slate(0); out.early += n.proj.filter(o => o.ok).length; }
         for (let k = 0; k < 6; k++) { const { n, it } = slate(2); const c = n.cands[2]; if (c.cons) out.cons++; if (n.proj[2].ok) out.late++; if (/consensus pick/.test(it.opts[2].l)) out.labelled++; }
