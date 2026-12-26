@@ -84,7 +84,13 @@ const app=require(root+"/tools/runtime-profile/launch.cjs").start(root,{desktop:
    }
    await page.evaluate(()=>{
     const tab=name=>[...document.querySelectorAll(".people-tabs button")].find(b=>b.textContent.trim()===name).click();
-    tab("State House");tab("U.S. House");tab("State House");
+    const committee=document.querySelector('.r80-rail [data-r80-grp="cm"]');
+    if(!committee) throw Error("missing committee fixture");
+    committee.click();
+    if (S80snap().grp.k!=="cm" || S80snap().shown>=435) throw Error("committee did not filter the roster");
+    tab("State House");
+    if (S80snap().grp.k!=="all" || S80snap().shown!==98) throw Error("stale committee carried across chambers");
+    tab("U.S. House");tab("State House");
    });
    await rows.nth(97).waitFor({state:"attached"});
    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));

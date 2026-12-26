@@ -55,6 +55,9 @@
     if (S.hist === "rec") L = L.filter(m => history(m) > 0);
     else if (S.hist === "none") L = L.filter(m => history(m) === 0 && !m.rv);
     else if (S.hist === "rival") L = L.filter(m => m.rv);
+    // Drop a committee that no longer exists before filtering and signing
+    // the list, so the count and the selected chip describe the same set.
+    if (S.grp.k === "cm" && !(G.cm[ch] || []).some(c => String(c.id) === String(S.grp.id))) S.grp = { k: "all", id: null };
     const g = S.grp;
     if (g.k === "cm") { const c = (G.cm[ch] || []).find(x => String(x.id) === String(g.id)); const s = new Set(c ? c.mem : []); L = L.filter(m => s.has(m.id)); }
     else if (g.k === "cau") { const c = (G.cau || []).find(x => String(x.id) === String(g.id)); const s = new Set(c ? c.mem : []); L = L.filter(m => s.has(m.id)); }
@@ -206,6 +209,7 @@
       if (PCH === c) return;
       const am = typeof appMain === "function" ? appMain() : document.querySelector(".shell > .main");
       if (am && am.scrollTop) am.scrollTop = 0;
+      if (S.grp.k === "cm") S.grp = { k: "all", id: null };
       PCH = c;
       tick(true);
     }, true);
@@ -266,7 +270,6 @@
     ws._r80Sig = sig;
     ws._r80Selected = sel;
     ws._r80Ch = d.ch;
-    if (S.grp.k === "cm" && !(G.cm[d.ch] || []).some(c => String(c.id) === String(S.grp.id))) S.grp = { k: "all", id: null };
     const fresh = ws.dataset.r80Fresh === "1"; if (fresh) delete ws.dataset.r80Fresh;
     const ae = document.activeElement, keep = ae && ae.closest && ae.closest(".r80-ws") ? (ae.dataset.r80Row ? ["row", ae.dataset.r80Row] : ae.dataset.r80Col ? ["col", ae.dataset.r80Col] : ae.dataset.r80Grp ? ["grp", ae.dataset.r80Grp, ae.dataset.gid] : ae.dataset.r80Hist ? ["hist", ae.dataset.r80Hist] : null) : null;
     // Only rewrite a region when its markup actually changed: on a long roster every DOM write

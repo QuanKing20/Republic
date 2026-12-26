@@ -28,7 +28,7 @@ async function game(browser, st, party, seed) {
   return p;
 }
 test("an unfunded step costs deficit-minded members votes; the same step paid for by a cut still wins", { skip: pw ? false : "playwright is not installed", timeout: 240000 }, async () => {
-  const b = await pw.chromium.launch();
+  const b = await pw.chromium.launch({executablePath: process.env.REPUBLIC_BROWSER || process.env.CHROMIUM_EXECUTABLE || undefined});
   try {
     const p = await game(b, "OH", "D", 83); // a seed whose real starting chambers (Ohio, both held by the other party) a paid-for step can still carry
     const r = await p.evaluate(() => {

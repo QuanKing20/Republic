@@ -177,7 +177,7 @@ const pageHelpers = () => {
   fs.mkdirSync(outDir, { recursive: true });
   const failures = [];
   const receipt = { when: new Date().toISOString(), browser: exec || "playwright bundled", root: ROOT, profileMode: strictProfile ? "committed" : "temporary-repaired", packageReceipt: app.receipt, tempInventoryMissing: missing, configs: [], firstDay: [] };
-  const fail = (cfg, where, msg) => { failures.push(`${cfg} ${where}: ${msg}`); };
+  const fail = (cfg, where, msg) => { console.error(cfg, where, msg); failures.push(`${cfg} ${where}: ${msg}`); };
 
   try {
     for (const cfg of CONFIGS) {
@@ -275,6 +275,19 @@ const pageHelpers = () => {
             badImgs: [...v.querySelectorAll("img")].filter(i => { const r = q.rect(i); return r.w > 0 && r.h > 0 && i.complete && i.naturalWidth === 0; }).map(i => i.getAttribute("src")),
           };
         }, [tabName, EXPECTED_CP[tabName] || null]);
+        if (tabName === "Courts") {
+          const bench = await p.locator("main.view .cp-bench").evaluate(bar => {
+            const counts = bar.getAttribute("aria-label").split(", ").filter(x=>parseInt(x,10)>0);
+            const labels = [...bar.nextElementSibling.children].map(el=>el.textContent.trim());
+            const widths = [...bar.children].map(el=>el.getBoundingClientRect().width);
+            const unit = widths.reduce((a,b)=>a+b,0)/counts.reduce((a,b)=>a+parseInt(b,10),0);
+            return {counts,labels,widths,unit};
+          });
+          if (bench.counts.join()!==bench.labels.join() || bench.counts.length!==bench.widths.length ||
+              bench.widths.some((w,i)=>!(w>0) || Math.abs(w-parseInt(bench.counts[i],10)*bench.unit)>1)) {
+            fail(label,tabName,"bench legend or proportions disagree "+JSON.stringify(bench));
+          }
+        }
         if (tabName === "People") {
           const portraits = await p.locator("main.view .people-strip .ps:visible").evaluateAll(async frames =>
             Promise.all(frames.map(async frame => {
