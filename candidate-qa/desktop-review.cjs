@@ -12,7 +12,7 @@ const checks = [
   ["ch154a-packaged-graphics", "--strict-profile", "--no-shots"],
   ["ch160a-desktop-polish", "--strict-profile", "--no-shots"], ["desktop-platform-limit"], ["desktop-state-focus"],
   ["desktop-project-stories"], ["desktop-roster-navigation"], ["desktop-chamber-roster"], ["desktop-vote-visibility"],
-  ["desktop-election-road"], ["desktop-campaign-tiles"], ["desktop-energy-display"], ["desktop-funding"], ["desktop-poll-accuracy"], ["desktop-poll-sections"], ["desktop-holdout"],
+  ["desktop-election-road"], ["desktop-career-paths"], ["desktop-campaign-tiles"], ["desktop-energy-display"], ["desktop-funding"], ["desktop-poll-accuracy"], ["desktop-poll-sections"], ["desktop-holdout"],
   ["ch151-interrupted-saves"], ["ch151-save-upgrades"],
   ["ch151-two-tab-slots"], ["ch151-backup-transfer"],
   ["ch153-ch79-incremental"], ["ch153-people-search-performance"],

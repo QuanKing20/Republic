@@ -2,7 +2,7 @@
 // CH80 People desk: opt-in compact political roster (?ch80=1). Without the switch this file does nothing at all (no listeners, no DOM change).
 // Presentation only: it reads people, committees, caucuses, memories and trust through the production functions (peopleResults, who, FNAME, relLbl,
 // portrait) and never calls rnd(), creates people, assigns portraits or writes G. The production controls (tabs, search, party, relationship, sort,
-// Clear filters, openPro/closeDw, dossier buttons) stay and keep working: the original card grid is only hidden, never removed, so peopleRefresh() still runs.
+// Clear filters, openPro/closeDw, dossier buttons) stay and keep working: the original grid remains available whenever the enhanced desk is off.
 // Portraits use the shared painted image.
 (() => {
   const params = new URLSearchParams(location.search);
@@ -46,7 +46,82 @@
     const fill = r >= 0 ? `left:50%;width:${w}%` : `right:50%;width:${w}%`;
     return `<span class="r80-rel" data-trust="${m.rv ? "rival" : tr}"><i class="r80-track" aria-hidden="true"><b style="${fill}"></b></i><span><b>${lab}</b> ${r > 0 ? "+" : ""}${r}<small> · ${n} on record</small></span></span>`;
   }
-  function results() {
+  // Chamber data belongs to the mounted desk. A new render starts a new
+  // cache, including after loading a save or advancing the clock.
+  function chamberIndex(ws, ch, chamber) {
+    const cats = G.cm[ch] || [], cauc = G.cau || [];
+    const key = JSON.stringify([ch,chamber.map(m=>m.id),cats.map(c=>[c.id,c.nm,c.mem]),cauc.map(c=>[c.id,c.nm,c.mem])]);
+    if (ws && ws._groups?.key === key) return ws._groups;
+    const ids = new Set(chamber.map(m=>m.id));
+    const group = c => ({ c, ids:new Set((c.mem || []).filter(id=>ids.has(id))) });
+    const committees = cats.map(group);
+    const caucuses = cauc.map(group).filter(x=>x.ids.size);
+    const peers = new Set();
+    for (const x of committees) if (x.c.mem?.includes(G.me.id)) for (const id of x.ids) peers.add(id);
+    // Index each assignment once instead of scanning every committee for
+    // every hidden colleague's accessible description.
+    const seats = new Map();
+    for (const {c,ids} of committees) for (const id of ids) {
+      if (!seats.has(id)) seats.set(id,[]);
+      seats.get(id).push(c.nm);
+    }
+    const index = { key, committees, caucuses, peers, seats };
+    if (ws) ws._groups = index;
+    return index;
+  }
+  // A single SVG path per party. The chart includes the player's seat.
+  function seatArc(counts) {
+    const total = counts.D + counts.R + counts.I;
+    if (!total) return "";
+    const bands = Math.min(9, Math.max(2, Math.round(Math.sqrt(total / 5))));
+    const radii = Array.from({length:bands},(_,i)=>38+58*i/(bands-1));
+    const sum = radii.reduce((a,b)=>a+b,0), points=[];
+    let cumulative = 0;
+    for (const r of radii) {
+      cumulative += r;
+      const n = Math.round(total*cumulative/sum)-points.length;
+      for (let i=0;i<n;i++) {
+        const angle = Math.PI*(i+.5)/n;
+        points.push({angle,x:100-r*Math.cos(angle),y:99-r*Math.sin(angle)});
+      }
+    }
+    points.sort((a,b)=>a.angle-b.angle);
+    const paths = {D:"",I:"",R:""};
+    const size = Math.min(4.3,64/(bands-1),Math.sqrt(2600/total));
+    points.forEach(({x,y},i)=>{
+      paths[i<counts.D?"D":i<counts.D+counts.I?"I":"R"] += "M"+x.toFixed(1)+" "+y.toFixed(1)+"h.01";
+    });
+    return '<svg viewBox="0 0 200 104" aria-hidden="true" stroke-width="'+(size*1.55).toFixed(1)+'" stroke-linecap="round">'+
+      Object.keys(paths).map(k=>'<path class="bench-'+k+'" d="'+paths[k]+'"/>').join("")+'</svg>';
+  }
+  function chamberBanner(ws,d) {
+    const header = ws.closest("main.view")?.querySelector("header.scene");
+    if (!header) return;
+    const roster = members(d.ch), c = cnt(roster), total = roster.length;
+    const leaders = [d.ld.lead,d.ld.min,...d.committees.map(x=>x.c.chair)];
+    const key = [d.ch,c.D,c.R,c.I,...leaders].join("|");
+    if (ws._banner !== key) {
+      ws._banner = key;
+      let box = header.querySelector(".r80-seats");
+      if (!box) {box=el("div","r80-seats");header.append(box)}
+      const byId = new Map(d.all.map(m=>[m.id,m]));
+      const ms = [...new Set(leaders)].map(id=>byId.get(id)).filter(Boolean).slice(0,6);
+      const strip = header.querySelector(".people-strip");
+      if (strip) strip.innerHTML=ms.map(m=>'<span class="ps" data-t="'+safe(m.nm)+'" title="'+safe(m.nm)+'">'+portrait(m,58)+'</span>').join("");
+      const threshold = Math.floor(total/2)+1;
+      const label = c.D>=threshold?"Democratic majority":c.R>=threshold?"Republican majority":c.I>=threshold?"Independent majority":"No single-party majority";
+      box.innerHTML = seatArc(c)+'<div><strong>'+label+'</strong><span>'+total+' seats · '+threshold+' for a majority</span></div>';
+      box.setAttribute("role","img");
+      box.setAttribute("aria-label",CHN[d.ch]+", "+label+", "+c.D+" Democrats, "+c.R+" Republicans, "+c.I+" Independents. "+threshold+" for a majority.");
+    }
+    const shared=ws.querySelector('[data-r80-hist="shared"]');
+    if(shared) {
+      shared.hidden = !d.peers.size;
+      const text = "My committees · "+d.peers.size;
+      if(shared.textContent!==text)shared.textContent=text;
+    }
+  }
+  function results(ws) {
     // The enhanced roster has its own filters and ordering. Skip the discarded
     // legacy portrait-grid sort, which also walks committees for each comparison.
     const r = peopleChamber(), ch = r.ch, q = String(PQ || "").trim().toLowerCase();
@@ -57,10 +132,8 @@
     else if (S.hist === "rival") L = L.filter(m => m.rv);
     // Membership is chamber-specific. Resolve against the unfiltered roster:
     // a search that happens to return zero must preserve the selected group.
-    const ids = new Set(r.chamber.map(m => m.id));
-    const colleagues = c => new Set((c.mem || []).filter(id => ids.has(id)));
-    const committees = (G.cm[ch] || []).map(c => ({ c, ids: colleagues(c) }));
-    const caucuses = (G.cau || []).map(c => ({ c, ids: colleagues(c) })).filter(x => x.ids.size);
+    const {committees, caucuses, peers, seats} = chamberIndex(ws,ch,r.chamber);
+    if(S.hist==="shared") { if(peers.size)L=L.filter(m=>peers.has(m.id));else S.hist="all"; }
     const group = S.grp.k === "cm" ? committees : S.grp.k === "cau" ? caucuses : null;
     const selected = group?.find(x => String(x.c.id) === String(S.grp.id));
     if ((group && !selected) || (S.grp.k === "fac" && !r.chamber.some(m => facKey(m) === String(S.grp.id)))) {
@@ -84,19 +157,19 @@
       : PSORT === "seniority" ? (a, b) => (b.yrs || 0) - (a.yrs || 0)
       : PSORT === "name" ? (a, b) => a.nm.localeCompare(b.nm)
       : (a, b) => rk(b) - rk(a) || Math.abs(b.rel || 0) - Math.abs(a.rel || 0) || (b.yrs || 0) - (a.yrs || 0) || a.id - b.id;
-    return { r, ch, all: r.chamber, committees, caucuses, L: L.sort(cmp), ld };
+    return { r, ch, all: r.chamber, committees, caucuses, peers, seats, L: L.sort(cmp), ld };
   }
   const filtersOn = () => (PQ || "").trim() || PPF !== "all" || PRF !== "all" || S.hist !== "all" || S.grp.k !== "all";
   function sigOf(d) {
     return JSON.stringify([d.ch, PQ, PPF, PRF, PSORT, S.hist, S.grp, G.n?.q ?? "", d.L.map(m => m.id + ":" + (m.rel || 0) + ":" + history(m)).join(",")]);
   }
-  function rowHtml(m, ch, sel, i, deferDetails=false) {
+  function rowHtml(m, ch, sel, i, deferDetails=false, seats) {
     const ro = roleOf(m, ch), p = party(m);
     // Unseen buttons still expose the full identity to assistive technology.
     // Avoid building several thousand extra hidden nodes on every filter.
     const lazy = deferDetails ? ' data-r80-lazy aria-label="' + safe([
       m.nm, m.job || "Public life", (Number(m.yrs) || 0) + " years", partyWord(p),
-      ro ? ro.t : seatsOf(m,ch).join(", "), facName(m), m.rv ? "Rival" : personTrust(m), m.rel || 0
+      ro ? ro.t : (seats.get(m.id)||[]).join(", "), facName(m), m.rv ? "Rival" : personTrust(m), m.rel || 0
     ].join(" · ")) + '"' : "";
     return `<li><button type="button" class="r80-row${sel === m.id ? " on" : ""}${ro ? " r80-lead-" + ro.k : ""}" data-r80-row="${m.id}" data-person="${m.id}" data-party="${p}" data-trust="${m.rv ? "rival" : personTrust(m)}" aria-pressed="${sel === m.id}" tabindex="${i === 0 ? 0 : -1}"${lazy}>` +
       (deferDetails ? `<span class="r80-who"><b>${safe(m.nm)}</b></span>` : rowContent(m,ch,ro)) + "</button></li>";
@@ -138,7 +211,7 @@
     if ((PQ || "").trim()) why.push(`search “${safe(PQ.trim())}”`);
     if (PPF !== "all") why.push("party " + partyWord(PPF));
     if (PRF !== "all") why.push("relationship " + PRF);
-    if (S.hist !== "all") why.push({ rec: "dealings on record", none: "no dealings yet", rival: "rivals" }[S.hist]);
+    if (S.hist !== "all") why.push({ rec: "dealings on record", none: "no dealings yet", rival: "rivals", shared:"shared committees" }[S.hist]);
     if (S.grp.k !== "all") why.push("a committee, wing or caucus");
     if (S.hist === "rival" && !why.slice(1).length) return `<div class="r80-empty" data-r80-empty="rival"><b>You have no rivals</b><p>A colleague becomes a rival only after they work against your bills. Nobody has.</p><button type="button" class="s" data-r80-clear>Show everyone</button></div>`;
     if (S.hist === "rec" && !why.slice(1).length) return `<div class="r80-empty" data-r80-empty="norecord"><b>Nobody has dealt with you yet</b><p>Relationships start blank. A bill, a promise or a favor puts a colleague on the record.</p><button type="button" class="s" data-r80-clear>Show everyone</button></div>`;
@@ -168,7 +241,7 @@
     const tabs = dir.querySelector(".people-tabs"), filt = dir.querySelector(".people-filters");
     if (tabs) bar.append(tabs); if (filt) bar.append(filt);
     const ex = el("div", "r80-extra");
-    ex.innerHTML = `<div class="r80-seg" role="group" aria-label="Dealings with you"><span class="r80-seg-l">Dealings</span>` + [["all", "All"], ["rec", "On record"], ["none", "None yet"], ["rival", "Rivals"]].map(([v, t]) => `<button type="button" data-r80-hist="${v}" aria-pressed="false">${t}</button>`).join("") + `</div><div class="r80-dist" data-r80-dyn="dist"></div>`;
+    ex.innerHTML = `<div class="r80-seg" role="group" aria-label="Dealings with you"><span class="r80-seg-l">Dealings</span>` + [["all", "All"], ["rec", "On record"], ["none", "None yet"], ["rival", "Rivals"], ["shared", "My committees"]].map(([v, t]) => `<button type="button" data-r80-hist="${v}" aria-pressed="false">${t}</button>`).join("") + `</div><div class="r80-dist" data-r80-dyn="dist"></div>`;
     bar.append(ex);
     const sel = bar.querySelector("#people-sort");
     if (sel && !sel.querySelector('option[value="cool"]')) { for (const [v, t] of [["cool", "Coolest first"], ["recent", "Most recent dealing"]]) { const o = document.createElement("option"); o.value = v; o.textContent = t; sel.append(o); } }
@@ -222,6 +295,7 @@
       const am = typeof appMain === "function" ? appMain() : document.querySelector(".shell > .main");
       if (am && am.scrollTop) am.scrollTop = 0;
       if (S.grp.k === "cm" || S.grp.k === "cau") S.grp = { k: "all", id: null };
+      if (S.hist === "shared") S.hist = "all";
       PCH = c;
       tick(true);
     }, true);
@@ -274,7 +348,7 @@
   let fillSeq = 0, fillRaf = 0;
   function stopFill() { fillSeq++; if (fillRaf) cancelAnimationFrame(fillRaf); fillRaf = 0; }
   function update(dir, ws) {
-    const d = results(), sel = typeof PRO !== "undefined" && PRO != null && who(PRO) && !who(PRO).P ? PRO : null;
+    const d = results(ws), sel = typeof PRO !== "undefined" && PRO != null && who(PRO) && !who(PRO).P ? PRO : null;
     // A dossier change leaves the filters, membership and order intact.
     // Track it separately so opening or closing never sorts the chamber.
     const sig = sigOf(d);
@@ -291,6 +365,7 @@
     // costs a style/layout pass, so a filter or sort must not rebuild the rail or dossier needlessly.
     const cache = ws._r80Cache || (ws._r80Cache = {});
     const set = (k, v) => { const n = ws.querySelector(`[data-r80-dyn="${k}"]`); if (n && cache[k] !== v) { n.innerHTML = v; cache[k] = v; } return n; };
+    chamberBanner(ws,d);
     set("rail", railHtml(d));
     const c = cnt(d.L);
     set("dist", `<small>Showing</small>${splitBar(c)}<small>${c.D} D · ${c.R} R${c.I ? " · " + c.I + " I" : ""}</small>`);
@@ -309,6 +384,7 @@
     const FIRST_ROWS = html.dataset.graphicsSprint === "1" ? Math.max(8, Math.ceil(window.innerHeight / 112)) : 12;
     const previousRows = ws.querySelector('[data-r80-dyn="rows"]');
     const rows = previousRows.cloneNode(false);
+    rows.style.minHeight = "";
     const focusRow = b => { ws.querySelectorAll('.r80-row[tabindex="0"]').forEach(r => r.tabIndex = -1); b.tabIndex = 0; b.focus({ preventScroll: true }); };
     stopFill(); const tok = fillSeq;
     ws._finishRows = null;
@@ -320,11 +396,13 @@
     };
     let pendingFocus = null;
     if (!d.L.length) { rows.innerHTML = `<li>${emptyHtml(d)}</li>`; }
-    else if (fresh) { rows.innerHTML = d.L.map((m, i) => rowHtml(m, d.ch, sel, i, !!observer && i>=FIRST_ROWS)).join(""); observeDetails(); }
+    else if (fresh) { rows.innerHTML = d.L.map((m, i) => rowHtml(m, d.ch, sel, i, !!observer && i>=FIRST_ROWS, d.seats)).join(""); observeDetails(); }
     else {
-      const L = d.L, make = (from, to, selected = sel) => { let h = ""; for (let i = from; i < to; i++) h += rowHtml(L[i], d.ch, selected, i, !!observer && i>=FIRST_ROWS); return h; };
+      const L = d.L, make = (from, to, selected = sel) => { let h = ""; for (let i = from; i < to; i++) h += rowHtml(L[i], d.ch, selected, i, !!observer && i>=FIRST_ROWS, d.seats); return h; };
       if (L.length <= FIRST_ROWS) { rows.innerHTML = make(0, L.length); }
       else {
+        // Keep the scroll range stable while the tail is being inserted.
+        if (html.dataset.ch92 && L.length>=32) rows.style.minHeight = L.length*112+"px";
         rows.innerHTML = make(0, FIRST_ROWS);
         let next = FIRST_ROWS;
         // Append the rest after the first painted frame so the first rows show at once.
@@ -337,7 +415,7 @@
           next = end;
           if (pendingFocus) { const f = rows.querySelector(pendingFocus); if (f) { focusRow(f); pendingFocus = null; } }
           if (next < L.length) fillRaf = requestAnimationFrame(later);
-          else ws._finishRows = null;
+          else {ws._finishRows = null; rows.style.minHeight="";}
         };
         ws._finishRows = () => {
           if (fillRaf) cancelAnimationFrame(fillRaf);
