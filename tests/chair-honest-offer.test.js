@@ -5,7 +5,7 @@ const { previewLoader } = require("../tools/qa/play/preview-load");
 const load = previewLoader();
 const J = (g, code) => JSON.parse(g.run(`JSON.stringify(${code})`));
 test("chair offers are truthful about the hearing", () => {
-  let checked = 0, promised = 0, plain = 0;
+  let checked = 0, promised = 0, plain = 0, hearingOffers = 0;
   for (const st of ["OH", "TX", "FL", "GA", "NC", "MO", "IN", "AL"]) for (const sd of [91, 92, 93]) {
     const g = load();
     g.run(`newGame({st:"${st}",pt:"D",sd:${sd},nm:"QA",start:"office",age:40});G.intro=0;MN.on=0`);
@@ -21,7 +21,10 @@ test("chair offers are truthful about the hearing", () => {
     checked++;
     if (acc) {
       promised++;
-      assert.match(text, /put it on the schedule/, "chair names the hearing, not a vote");
+      const held = J(g, `(()=>{const b=G.bills.find(x=>x.id==B.id);return !!(b.hd||b.hn)})()`);
+      if (held) assert.match(text, /vote yes/, "after the hearing the chair offers a committee vote");
+      else assert.match(text, /put it on the schedule/, "chair names the hearing, not a vote");
+      if (!held) hearingOffers++;
       const ok = J(g, `(()=>{const b=G.bills.find(x=>x.id==B.id),m=who(${it.mid});const P=b.ver[b.ch]||b.p;const a=amendOpts(b,P).find(x=>"fix:"+x.id=="${acc.id}");return chairOK(m,{...b,ver:{...b.ver,[b.ch]:a.fn(P)}},0)})()`);
       assert.ok(ok, "the change the chair offers does pass the chair's own test");
     } else if (/No single change|Nothing you could add/.test(text)) plain++;

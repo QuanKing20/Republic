@@ -27,7 +27,10 @@ function alElect(yr,R){const bits=[];for(const ch of["SH","SS","USH","USS"]){con
 // ---------- the other states: leaders, bills, votes and a lawbook of real laws ----------
 // A legislature keeps its party, margin and two persistent leaders (Speaker, minority leader). When control flips the old Speaker becomes
 // the minority leader: the same person, now in opposition.
-function alLeg(st,mk){const A=alInit();let L=A.lg[st];if(!L){const s=G.S[st];L=A.lg[st]={p:s.lean>0?"D":"R",m:Math.min(.8,Math.abs(s.lean)/45+.05),q:G.n.q}}
+// Where a state's legislature starts: games begun with the real chamber splits (G.rl) use the party that holds the lower house and its share of the seats (LEGSPLIT in data.js; the abstract model has
+// one chamber per state, so the upper chamber is not read); older saves, and any state without data, keep the lean-based start.
+function alLegStart(st){const s=G.S[st],w=G.rl&&typeof legSeats=="function"?legSeats(st,"H"):null;if(w&&w.D!==w.R){const n=w.D+w.R,mj=w.D>w.R?"D":"R";return{p:mj,m:+Math.min(.8,.05+(Math.max(w.D,w.R)/n-.5)*1.9).toFixed(2),q:G.n.q}}return{p:s.lean>0?"D":"R",m:Math.min(.8,Math.abs(s.lean)/45+.05),q:G.n.q}}
+function alLeg(st,mk){const A=alInit();let L=A.lg[st];if(!L){L=A.lg[st]=alLegStart(st)}
  if(mk&&(L.sp==null||!who(L.sp)||!L.mn||!who(L.mn))){if(!G.sx||!G.pool)return L;const s=G.S[st];
   const mk=(p,t)=>{const m=Object.assign(sxRng(()=>sxPerson(s.lean,p)),{now:t+" of "+sn(st)+" legislature",st,lv:"SH",hi:1,yrs:2+Math.floor(hs(st.charCodeAt(0),st.charCodeAt(1)+p.charCodeAt(0))*10)});G.pool[m.id]=m;chron(m,t);IX=null;return m.id};
   const o=L.p=="D"?"R":"D";if(L.sp==null||!who(L.sp))L.sp=mk(L.p,"Speaker");if(!L.mn||!who(L.mn))L.mn=mk(o,"Minority leader")}
@@ -196,7 +199,7 @@ const BLKN=(a,sd)=>({tax:["Tax-and-invest","Tax-cut"],spend:["Public-investment"
 // CH98: viewing the almanac must not initialize simulated state.
 const alReadOnly=()=>typeof document!=="undefined"&&document.documentElement.dataset.ch98==="1";
 function alView(){const A=G.al;return alReadOnly()?{ev:[],lg:{},sa:{},eid:1,q0:G.n.q,lb:{},arc:[],...A}:alInit()}
-function alLegSnapshot(st){const s=G.S[st];return G.al?.lg?.[st]||{p:s.lean>0?"D":"R",m:Math.min(.8,Math.abs(s.lean)/45+.05),q:G.n.q}}
+function alLegSnapshot(st){return G.al?.lg?.[st]||alLegStart(st)}
 function alState(st){const m=who((G.sx.gv||{})[st]||0),L=alReadOnly()?alLegSnapshot(st):alLeg(st),s=G.S[st],A=alView();return{st,m,L,s,acts:A.sa[st]||[]}}
 let ALF="all",ALQ="",ALW=2,ALS_="";
 // CH104: read-only browsing of retained almanac records. Does not create events.

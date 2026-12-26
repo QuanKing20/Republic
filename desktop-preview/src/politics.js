@@ -5,6 +5,13 @@ const ideoFor=(p,dl)=>cl((p=="D"?-1:1)*(.22+.5*Math.min(1,Math.abs(dl)/45))+gs()
 function distBuild(lean,n,id){const u=(URB[id]||70)/100,w=dkw(u),T=w.reduce((a,b)=>a+b,0),mu=DK.reduce((a,k,i)=>a+w[i]*k.off,0)/T,sd=Math.sqrt(DK.reduce((a,k,i)=>a+w[i]*(k.off-mu)*(k.off-mu),0)/T+100),out=[];
  for(let i=0;i<n;i++){let r=rnd()*T,ai=0;for(let k=0;k<6;k++){r-=w[k];if(r<=0){ai=k;break}}const raw=DK[ai].off+gs()*10;out.push({ar:DK[ai].k,dl:cl(lean+(raw-mu)/sd*DSIG,-85,85),inc:+(DK[ai].inc*(.93+rnd()*.14)).toFixed(2),ind:pick(DK[ai].ind),nm:pick(DK[ai].nm)})}return out}
 const partyOf=dl=>(dl+gs()*3)>0?"D":"R";
+// A chamber starts with its real party split (LEGSPLIT in data.js, docs/research/state-chamber-splits.md) while its districts stay fictional. legShift moves the lean of every
+// district by one common amount until exactly the real number of them lean Democratic (nothing random). legParties then gives the seats their party by lean, highest first; a seat that
+// sits within a hair of the line is nudged across it so its label and its district agree and the first election does not undo the real split.
+function legShift(PF,nD){const N=PF.length,d=PF.map(x=>x.dl).sort((a,b)=>b-a),s=nD<=0?-d[0]-1:nD>=N?-d[N-1]+1:-(d[nD-1]+d[nD])/2;return PF.map(x=>({...x,dl:cl(x.dl+s,-85,85)}))}
+function legParties(PF,nD){const o=[],ix=PF.map((x,i)=>i).sort((a,b)=>PF[b].dl-PF[a].dl);ix.forEach((i,r)=>{o[i]=r<nD?"D":"R"});PF.forEach((x,i)=>{if(o[i]=="D"&&x.dl<=0)x.dl=.3;if(o[i]=="R"&&x.dl>=0)x.dl=-.3});return o}
+// The real split for a state chamber when it fits the chamber's size, else null (the chamber is then built from the state's lean as before).
+const legReal=(st,ch,n)=>{const w=typeof legSeats=="function"&&G&&G.rl?legSeats(st,ch):null;return w&&w.D+w.R===n?w:null};
 function mem(h,id,fp,pf){pf=pf||distBuild(h.lean,1,h.id)[0];const dl=pf.dl,p=fp||partyOf(dl);return dec({id,nm:pick(FN)+" "+pick(LN),p,ideo:ideoFor(p,dl),amb:rnd(),loy:rnd(),int:rnd(),rsk:rnd(),yrs:Math.floor(rnd()*8),cash:20+rnd()*30,rel:0,mem:[],cat:pick(DK.find(k=>k.k==pf.ar).pri),dl,sc:0,ar:pf.ar})}
 // Candidate-specific local factors in NPC chamber races (scandal, a strong challenger, a local issue). Measured against incumbents who ran: the sd of 1.6 produced
 // 1.6% general-election defeats; Ballotpedia reports 3.9% of state legislative incumbents lost general elections in 2022 and 94% of U.S. House
