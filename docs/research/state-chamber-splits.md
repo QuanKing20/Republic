@@ -7,8 +7,8 @@
 
 ## Findings
 - 99 chambers (49 bicameral states and Nebraska's single chamber). After the rule below, every chamber's total equals the game's chamber size (`SIZES`) except one: the party-strength table gives Illinois' Senate as 45 D to 15 R (60 seats; the Senate has 59). The results table gives 45 D to 14 R, which fits, so that figure is used.
-- The two tables disagree by one or two seats in six chambers; control never differs: Florida Senate (27 R-13 D vs 26 R-13 D-1 other), Georgia House (92 D-88 R vs 91-89), Illinois Senate (above), Texas House (82 D-67 R-1 vacant vs 83-67), Vermont Senate (20-8-2 others vs 20-8-1-1) and Vermont House (102-38-10 vs 102-38-6-4). The party-strength table is used where it fits the chamber size.
-- Notable results the game now reproduces: Democrats hold the Georgia House (92-88), the North Carolina House (71-48-1), the Texas House (83-67 with the vacancy) and the Pennsylvania Senate (26-24); Republicans hold the Georgia Senate (29-27) and the North Carolina Senate (26-24); Arizona's chambers are Democratic; Ohio's Senate is 22 R-11 D.
+- The two tables disagree by one or two seats in six chambers; control never differs: Florida Senate (27 R-13 D vs 26 R-13 D-1 other), Georgia House (91 D-89 R on the election article, 92-88 on the party-strength page; the game uses 91-89 because the article's flip table sums to it), Illinois Senate (above), Texas House (82 D-67 R-1 vacant vs 83-67), Vermont Senate (20-8-2 others vs 20-8-1-1) and Vermont House (102-38-10 vs 102-38-6-4). The party-strength table is used where it fits the chamber size.
+- Notable results the game now reproduces: Democrats hold the Georgia House (91-89), the North Carolina House (71-48-1), the Texas House (83-67 with the vacancy) and the Pennsylvania Senate (26-24); Republicans hold the Georgia Senate (29-27) and the North Carolina Senate (26-24); Arizona's chambers are Democratic; Ohio's Senate is 22 R-11 D.
 
 ## Game rules (new games only)
 - `legSeats(state, "S"|"H")` returns the Democratic and Republican seats. `H` is the lower chamber, or Nebraska's single chamber.

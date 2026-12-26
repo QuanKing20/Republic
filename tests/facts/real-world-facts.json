@@ -12073,13 +12073,13 @@
   },
   {
    "id": "legsplit.GA.H",
-   "what": "GA House: Democratic seats at the start of 2027 (92 D, 88 R); source: Democratic 92-88; the 2026 results table lists 91 D, 89 R",
+   "what": "GA House: Democratic seats at the start of 2027 (91 D, 89 R). The election article's infobox (seats won 91 and 89, change +10 from 81) and its district table (12 Democratic gains, 2 Republican gains: 81 + 12 - 2 = 91) agree; the 'Political party strength in Georgia' page says 92-88 (its 2027 row is shaded as unconfirmed). Certified Secretary of State count still to verify",
    "check": "legSeats(\"GA\",\"H\").D",
-   "value": 92,
+   "value": 91,
    "tol": 0,
-   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "source": "https://en.wikipedia.org/wiki/2026_Georgia_House_of_Representatives_election",
    "asOf": "2026-12-25",
-   "reviewBy": "2027-07-01"
+   "reviewBy": "2027-02-01"
   },
   {
    "id": "legsplit.HI.S",
