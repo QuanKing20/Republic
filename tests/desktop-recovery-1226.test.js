@@ -23,16 +23,16 @@ test("Buff restarts resume accepted fixes without stealing, reopening or acknowl
 test("portrait timeline uses the selected identity and real bands without changing candidate or RNG",()=>{
  const r=runtime(ROOT);
  r("render=()=>{};startFresh()");
- assert.doesNotMatch(r("pvH()"),/op-years/);
+ assert.doesNotMatch(r("pvH()"),/op-age-strip/);
  for(const i of [0,42,128,200]){
   r("ngPid(PFL["+i+"].i)");
   const before=r("JSON.stringify([R,NG])");
-  const strip=r("pvH()").split('class="op-years"')[1];
+  const strip=r("pvH()").split('class="op-age-strip"')[1];
   assert.ok(strip);
   assert.deepEqual([...strip.matchAll(/portraits\/([\w-]+)\.webp/g)].map(m=>m[1]),JSON.parse(r("JSON.stringify([25,45,65,75].map(age=>NG.app.pid+pfBand(age,pfIdx().get(NG.app.pid))))")));
   assert.equal(r("JSON.stringify([R,NG])"),before);
  }
- assert.doesNotMatch(r("MN.step=1;pvH()"),/op-years/);
+ assert.doesNotMatch(r("MN.step=1;pvH()"),/op-age-strip/);
 });
 test("single pass portrait assignment matches the original stable ranking with varying roster pressure",()=>{
  const r=runtime(ROOT);
@@ -50,4 +50,27 @@ test("single pass portrait assignment matches the original stable ranking with v
   if(m){near.add(m.i);counts.set(m.i,(counts.get(m.i)||0)+1)}
  }
  return true})()`),true);
+});
+test("civic4401 resolves all seven age bands and survives native save reload",()=>{
+ const r=runtime(ROOT);
+ r("render=()=>{};startFresh();ngPid('civic4401')");
+ assert.equal(r("NG.app.pid"),"civic4401");
+ const paths=JSON.parse(r("JSON.stringify([22,30,40,50,60,70,80].map(age=>pfFile({...ngMe(0),agx:age})))"));
+ assert.deepEqual(paths,[..."abcdefg"].map(k=>"civic4401"+k));
+ for(const id of paths)assert.ok(require("fs").existsSync(ROOT+"/assets/portraits/"+id+".webp"));
+ r("newGame(cfgOf());MN.on=0;G.intro=0");
+ const before=r("saveText()");r("loadText(__qaData)",before);
+ assert.equal(r("G.me.app.pid"),"civic4401");
+ assert.equal(r("saveText()")===before,true);
+});
+test("decision status separates the deadline from the remaining schedule",()=>{
+ const r=runtime(ROOT);
+ r("render=()=>{};startFresh();newGame(__qaData);MN.on=0;G.intro=0;sxDecisionBody=sxOptsH=()=>''",{st:"OH",pt:"D",sd:45123,nm:"Desk",start:"office",age:45});
+ for(const [left,when,cap] of [[0,"now",2],[1,"next",0],[3,"later",4]]){
+  r("G.cap=__qaData.cap;sxStatus=()=>({left:"+left+",a:{t:'Case',opts:[{lock:true},{}]}})",{cap});
+  const html=r("sxDecH({k:'gen',due:1})");
+  assert.ok(html.includes('data-deadline="'+when+'"'));
+  assert.ok(html.includes('data-capacity="'+(cap?"open":"full")+'"'));
+  assert.match(html,/<strong>1 of 2<\/strong>/);
+ }
 });

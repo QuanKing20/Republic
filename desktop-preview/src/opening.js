@@ -66,7 +66,7 @@ const Opening = (() => {
   function portraitYears(){
     const e=pfIdx().get(NG.app.pid);
     const ages=[25,45,65,75];
-    return `<figure class="op-years"><figcaption>Across your career</figcaption>
+    return `<figure class="op-age-strip"><figcaption>Across your career</figcaption>
       <div>${ages.map(age=>`<span>${pfThumb(e,age,96).replace('alt="Portrait option"', 'alt=""')}<b>${age}${age===75?"+":""}</b></span>`).join("")}</div></figure>`;
   }
   function profile(){

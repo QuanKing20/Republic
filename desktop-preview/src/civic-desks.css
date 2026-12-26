@@ -317,3 +317,46 @@ html body main.view[data-screen="Elections"] .cp.cp-road .road-brief {
  html body main.view[data-screen="Elections"] .cp.cp-road .road-brief {top:0;bottom:0;margin-block:auto;height:fit-content}
  html[data-graphics-sprint] body main.view[data-screen="Elections"] .cp.cp-road tbody th:has(.road-brief) {padding-right:79px}
 }
+
+/* The visible status words remain authoritative, including in forced colors. */
+@media (min-width:901px) {
+ html[data-graphics-sprint="1"] body main.view[data-screen="Stories"] .dec[data-deadline] {
+  --due:#a4dfd2;
+  &[data-deadline="now"]{--due:#ffab96}
+  &[data-deadline="next"]{--due:#f0cf93}
+  & .decision-heading{flex-wrap:wrap;gap:8px}
+  & .decision-heading>small.m{color:var(--due)!important;border:1px solid currentColor;border-radius:4px;padding:3px 9px;font-variant-numeric:tabular-nums;background:#102032;line-height:1.45}
+  & .sx-decision-status {background:linear-gradient(100deg,#1d3445,#101e2d);border-left-color:var(--due);border-radius:5px}
+  & .sx-decision-status>span:first-child strong{color:var(--due)}
+  & .sx-decision-status>[data-capacity="full"] strong{color:#ffab96}
+ }
+ html[data-graphics-sprint="1"] body main.view[data-screen="Office"] {
+  & .office-row:is(.office-story,.office-signature,.office-law,.office-order) {
+   --file:#92c7e2;
+   background-image:linear-gradient(95deg,#233b4b80,transparent 66%);
+   border-inline-start:3px solid var(--file);
+   padding-inline-start:12px;
+   &.office-signature{--file:#f1c079}
+   &.office-law{--file:#84d8bb}
+   &.office-order{--file:#c4aceb}
+   & .tag{color:var(--file)!important}
+   & :is(div,b,p){min-width:0;overflow-wrap:anywhere}
+   &:focus-within{background-color:#20374a}
+  }
+ }
+ html[data-graphics-sprint="1"] body main.view[data-screen="People"] .r80-ws {
+  & button.r80-row .r80-face{border-color:#62778b;box-shadow:0 2px 6px #050b12a6}
+  & button.r80-row:is(:hover,.on,:focus-visible) .r80-face{border-color:#efd295;box-shadow:0 0 0 2px #b9915266}
+  & .r80-rel[data-trust="friendly"] span>b{color:#a3e5c6}
+  & .r80-rel:is([data-trust="wary"],[data-trust="rival"]) span>b{color:#ffb39c}
+  & .r80-rel[data-trust="none"] i.r80-track{background:repeating-linear-gradient(90deg,#526476 0 4px,transparent 4px 8px);height:2px}
+  & .r80-rel[data-trust="none"] i.r80-track::after{display:none}
+ }
+ /* Match calendar marks and legend even without hue perception. */
+ html[data-graphics-sprint="1"] body main.view[data-screen="Elections"] .cp.cp-road {
+  & .cp-dot.cp-fix{border-radius:2px;transform:rotate(45deg) scale(.83)}
+  & .cp-dot.cp-wait{border-radius:2px}
+  & tbody td:has(.cp-dot):hover{background-color:#325169!important}
+  & .cp-scroll:focus-visible{outline:2px solid #f3d296;outline-offset:-2px}
+ }
+}
