@@ -1,5 +1,12 @@
 "use strict";
 function tick(sim){const n=G.n,S=G.S,h=S[G.home];
+ // An older save may already contain the barred campaign. Leave import
+ // untouched and retire it before the first advance, even on election eve.
+ const prior=G.camp;
+ if(prior&&!prior.dead&&prior.yr===NEXTY()&&chamberLimit(contestOffice(prior),prior.yr)){
+  campStaffEnd();G.camp=null;G.run="none";
+  news("Campaign closed at the term limit","The limit in this chamber prevents another term. You can still pursue a different office if eligible.")
+ }
  n.q++;if(G.off>=0){G.yrs+=.25;const hy=G.me.hy||(G.me.hy={});hy[G.off]=(hy[G.off]||0)+.25}distSync();if(n.q>=16&&G.ra==null&&typeof reappNews=="function")reappNews();if(n.q>=20&&G.rc==null&&typeof reappEV=="function")reappEV();svTick();wrTick();
  natStep(n);
  for(const id in S){const s=S[id];
@@ -26,7 +33,8 @@ function govMeaning(yr){if(yr%4!==0||!G.prs||!G.ld.USH||!G.ld.USS)return;const P
  else news(prev&&prev!==reg?"Divided government returns":"Divided government continues",`${nm(P)} hold the White House but ${opp} control ${side}. Bills need votes from the other party, more of them end in a veto, and a Senate the President’s party does not control can refuse nominees. ${mine?"Your party holds the White House, so voters will judge it on what Washington manages to do.":`Your party controls ${side} and can block what the President sends.`}`)}
 function elect(yr){driftDist();const maj0=Object.fromEntries(CHALL.map(ch=>[ch,G.ld[ch]&&G.ld[ch].maj])),chair0=Object.fromEntries(CHALL.map(ch=>[ch,(G.cm[ch]||[]).filter(c=>c.chair==G.me.id).map(c=>c.nm)]));const h=G.S[G.home],n=G.n,me=G.me,mood=.6*h.mood+.4*n.mood,out=[],held=G.off,up0=seatUp(held,yr),C0=G.camp&&G.camp.yr==yr&&!G.camp.dead?G.camp:null,ran=C0?C0.k:G.run=="none"||sitOut(yr)?"none":"seat";
  const R=campElection(yr,out,mood);
- if(ran!="seat"&&G.off==held&&held!=1&&held!=2&&held>=0&&up0){G.off=-1;out.push([ran=="none"?"You leave office":"You are out of office",ran=="none"?"You did not seek re-election, so your term ended and a successor was chosen. You can run again at the next election.":"Your seat was on the ballot while you ran for another office, so you no longer hold it."])}
+ if(ran!="seat"&&G.off==held&&held!=1&&held!=2&&held>=0&&up0){const capped=ran==="none"&&chamberLimit(held===0?"seat":held===3?"ss":"",yr);
+ G.off=-1;out.push([capped?"Your term limit was reached":ran=="none"?"You leave office":"You are out of office",capped?`The ${capped}-year limit prevented another term in this chamber. A successor was chosen.`:ran=="none"?"You did not seek re-election, so your term ended and a successor was chosen. You can run again at the next election.":"Your seat was on the ballot while you ran for another office, so you no longer hold it."])}
  // A sitting officeholder keeps a default re-election run; anyone who ends the election out of office (a defeated
  // incumbent or a challenger who lost) has no campaign for the next cycle until they declare again.
  G.run=G.off>=0?"seat":"none";if(G.me.nr&&G.me.nr.yr<=yr)delete G.me.nr;if(G.me.gr)G.me.gr.sig=0;G.me.pet={};G.me.fld={};G.E=out;IX=null;syncSeat();prunePool();officeStaffing();/* the office budget and staff end with the seat, not a quarter later; a new officeholder starts with the office's first quarter of budget, not $0 until the next quarter */

@@ -166,11 +166,12 @@
   &[data-screen="Laws"]>header.scene .scene-paint.is-ready{object-position:50% 60%!important}
   &[data-screen="News"]>header.scene .scene-paint.is-ready{object-position:50% 60%!important}
   &[data-screen="Energy"] .economic-report > header.report-hero.economic-mast >.scene-paint.is-ready{object-position:50% 58%!important}
+  &[data-screen="Economy"] .economic-report > header.report-hero.economic-mast {min-height:clamp(98px,7.3vw,140px)!important}
   &[data-screen="Justice"] .economic-report>.ch59-dateline {
-   min-height:clamp(134px,11.5vw,198px);box-sizing:border-box;position:relative;
+   min-height:clamp(96px,7.3vw,132px);box-sizing:border-box;position:relative;
    padding:22px 26px!important;border:1px solid #6d6359!important;border-left:3px solid var(--accent)!important;
    border-radius:7px;background:linear-gradient(90deg,#112235 31%,#142337ec 42%,transparent 75%,#0d1d2b66),
-     url("../assets/scenes/justice-institution.webp") right 54%/62% auto no-repeat,#132535!important;
+     url("../assets/scenes/justice-institution.webp") right 72%/62% auto no-repeat,#132535!important;
    box-shadow:var(--desk-shadow);
    & b {color:var(--accent)!important;letter-spacing:.16em}
    & span {color:#fff0d4!important;font:500 clamp(29px,2.45vw,43px)/1.16 "Republic Serif",Georgia,serif!important}
@@ -360,3 +361,5 @@ html body main.view[data-screen="Elections"] .cp.cp-road .road-brief {
   & .cp-scroll:focus-visible{outline:2px solid #f3d296;outline-offset:-2px}
  }
 }
+html body .cp-justice .cpj-row{gap:8px}
+html body .gv-card .industry-key{font-size:13px;color:#b9cddd;margin-bottom:6px}
