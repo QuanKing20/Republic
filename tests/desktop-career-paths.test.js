@@ -83,3 +83,21 @@ test("Addressing a breach costs the rest of a meeting and never rewrites the dea
   assert.equal(run("G.n.q+=8;recentBreach(who(M.id))==null"),true);
  }
 });
+test("Backing out of a counteroffer preserves every offer after saving mid-meeting",()=>{
+ const run=game("OH");
+ run(`(()=>{
+  const b=mkB("Education Act",parse("Increase education spending by 10%.",h0()).P,G.me,h0(),G.bid++);
+  fileBill(b,"SH",false);
+  const d=mkDeal({k:"trade",by:"me",mid:25,bill:b.id,t:"support school aid"});
+  closeDeal(d,false,"voted against");talk(25,b.id);
+ })()`);
+ const choices=run("JSON.stringify(G.cv.opts)");
+ assert.match(choices,/counter/);assert.match(choices,/repair/);
+ run('cvAct("counter")');
+ assert.equal(run("G.cv.opts[0].id"),"back");
+ assert.ok(run("loadText(__qaData)",run("saveText()")));
+ run('cvAct("back")');
+ assert.equal(run("JSON.stringify(G.cv.opts)"),choices);
+ run('cvAct("repair")');
+ assert.equal(run("G.cv.opts.length"),0);
+});

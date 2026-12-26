@@ -300,11 +300,20 @@ function cvAct(oid,arg){const cv=G.cv;if(!cv)return;const b=G.bills.find(x=>x.id
  else if(oid=="ask"){const cr=credOf(),doubt=cr.b>=2&&cr.c<.4&&cv.v<=.7,ok=(m.int>.3||cv.v>.7)&&!doubt;if(ok){b.cmt=b.cmt||{};b.cmt[m.id]=1;mkDeal({k:"vote",by:"them",mid:m.id,bill:b.id,t:b.t});say(`${m.nm}: “You have my word.”`);remember(m,"help",2,"gave you a commitment after a good conversation",b.id)}else say(doubt?`${m.nm}: “I like where this is going, but I have heard that you do not always follow through on what you promise. Show me first.”`:`${m.nm}: “I don’t promise votes before I’ve seen the final text. But you have my attention.”`);cv.opts=[]}
  else if(oid=="soft"){const ok=hn(m.id,b.id+7)<.35+.004*m.rel;remember(m,"slight",ok?0:-1,ok?"":"was pressed after saying no",b.id);say(ok?`${m.nm}: “I won’t whip against it, but I’m voting no.”`:`${m.nm}: “Don’t push me on this.”`);cv.opts=[]}
  else if(oid=="leave"){G.cv=null}
- else if(oid=="counter"){cv.pick=1;cv.opts=[{id:"back",l:"Back"}]}
- else if(oid=="back"){cv.pick=0;cv.opts=[{id:"counter",l:"Counteroffer…"},{id:"leave",l:"Leave it there"}]}
+ else if(oid=="counter"){
+  if(!cv.pick&&cv.opts.some(o=>o.id==="counter")){
+   cv.beforeCounter=cv.opts;cv.pick=1;cv.opts=[{id:"back",l:"Back"}];
+  }
+ }
+ else if(oid=="back"&&cv.pick){
+  cv.pick=0;
+  // Older saves in a counteroffer have no stored options.
+  cv.opts=cv.beforeCounter||[{id:"counter",l:"Counteroffer…"},{id:"leave",l:"Leave it there"}];
+  delete cv.beforeCounter;
+ }
  else if(oid.startsWith("fix:")||oid=="offer"){const aid=oid=="offer"?arg:oid.slice(4),a=amendOpts(b,P()).find(x=>x.id==aid);if(!a){say("(That change no longer applies.)");return render()}
   const v1=V(m,bv(b,a.fn(P())));if(v1>.05||(v1>-.1&&m.rel>25)){amend(b,aid,`Negotiated with ${m.nm}:`,m.id);b.cmt=b.cmt||{};b.cmt[m.id]=1;mkDeal({k:"vote",by:"them",mid:m.id,bill:b.id,t:b.t,why:a.d});
-   say(`You: “${a.d}”`);say(`${m.nm}: “That works. I’m with you.”`);remember(m,"help",4,`worked out a compromise on your ${b.t} (${a.l})`,b.id);cv.opts=[];cv.pick=0;if(b.cm&&!b.hn&&G.cm[b.ch]&&cmte(b.ch,b.cm).chair==m.id){b.hs=0;log(b,b.ch,"hearing",`Chair ${m.nm} agreed, after meeting you, to give the bill a hearing.`)}digest(`Deal with ${m.nm}: ${a.d}`)}
+   say(`You: “${a.d}”`);say(`${m.nm}: “That works. I’m with you.”`);remember(m,"help",4,`worked out a compromise on your ${b.t} (${a.l})`,b.id);cv.opts=[];cv.pick=0;delete cv.beforeCounter;if(b.cm&&!b.hn&&G.cm[b.ch]&&cmte(b.ch,b.cm).chair==m.id){b.hs=0;log(b,b.ch,"hearing",`Chair ${m.nm} agreed, after meeting you, to give the bill a hearing.`)}digest(`Deal with ${m.nm}: ${a.d}`)}
   else{say(`You: “${a.l}.”`);say(`${m.nm}: “That doesn’t get me there. ${objOf(m,b,a.fn(P())).txt}”`);cv.pick=1;remember(m,"slight",-.5,"turned down a half-measure",b.id)}}
  else if(oid=="handover"){if(!handOverOK(b,m,V(m,bv(b,P()))))say(`${m.nm}: “I cannot take this one.”`);else{handOver(b,m);say(`You: “The chair will not hear it from me. Would you carry it? I will stay on as a co-sponsor.”`);say(`${m.nm}: “I will put my name on it. Do not expect me to give it back.”`)}cv.opts=[]}
  else if(oid=="callfav"){const fv=favorOf(m),need=V(m,bv(b,P()));
