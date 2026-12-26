@@ -14,6 +14,7 @@ const checks = [
   ["desktop-funding"], ["desktop-poll-accuracy"], ["desktop-poll-sections"], ["desktop-holdout"],
   ["ch151-interrupted-saves"], ["ch151-save-upgrades"],
   ["ch151-two-tab-slots"], ["ch151-backup-transfer"],
+  ["ch153-ch79-incremental"], ["ch153-people-search-performance"],
   ["ch154b-roster-fill-regression"]
 ];
 const failures = [];

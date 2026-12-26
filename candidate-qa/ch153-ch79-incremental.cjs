@@ -11,7 +11,7 @@ const out = process.argv[3] ? path.resolve(process.argv[3]) : null;
 const server = require(path.join(root, "tools/runtime-profile/launch.cjs")).start(root, { desktop: true, testPort: 48058 });
 (async () => {
   await server.listen();
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.REPUBLIC_BROWSER || process.env.CHROMIUM_EXECUTABLE || undefined });
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await ctx.newPage(), errors = [];
   p.on("pageerror", e => errors.push(String(e)));

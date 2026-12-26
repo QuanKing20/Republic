@@ -17,7 +17,7 @@
     if (!el || !el.isConnected) return;
     const own = el.dataset && el.dataset.a11yScroll === "1";
     const already = el.hasAttribute("tabindex") && el.tabIndex >= 0 && !own;
-    const need = !already && scrollable(el) && !el.querySelector(FOC);
+    const need = !already && !el.querySelector(FOC) && scrollable(el);
     if (need) {
       if (el.getAttribute("tabindex") !== "0") el.setAttribute("tabindex", "0");
       if (el.dataset) el.dataset.a11yScroll = "1";
