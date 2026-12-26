@@ -17,7 +17,9 @@ function visit(n,screen,enlarge,rewrite,families){
  const s=n.nodeValue.trim(),el=n.parentElement;
  if(!s||!el||el.closest(SKIP))return;
  if((screen==="People"||screen==="Executive"||screen==="Justice")&&exact.has(s))rewrite.push([n,n.nodeValue.replace(s,exact.get(s))]);
- if(s.length<2)return;
+ // These three desktop regions have their own text sizing in CSS.
+ // Keep the copy pass, but avoid a forced layout during each re-sort.
+ if(s.length<2||(screen==="People"&&el.closest(".r80-nodoss,.r80-dist,.r80-status")))return;
  const cs=getComputedStyle(el),f=parseFloat(cs.fontSize);
  if(cs.display==="none"||cs.visibility==="hidden"||!el.getClientRects().length)return;
  if(f>0&&f<12&&!el.classList.contains("ch79-readable"))enlarge.add(el);
@@ -75,7 +77,11 @@ function schedule(records){
   // visit() already excludes roster descendants. Skip entire inserted
   // batches before collecting and walking hundreds of invisible rows.
   if(r.type!=="childList"||r.target.closest?.(".r80-list"))continue;
-  for(const n of r.addedNodes)dirty.push(n);
+  for(const n of r.addedNodes){
+   // A sort replaces the list itself, with the main column as target.
+   if(n.nodeType===1&&n.matches(".r80-list"))continue;
+   dirty.push(n);
+  }
  }
  if(pending||(!full&&!dirty.length))return;
  pending=true;requestAnimationFrame(apply);

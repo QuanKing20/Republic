@@ -55,12 +55,19 @@
     if (S.hist === "rec") L = L.filter(m => history(m) > 0);
     else if (S.hist === "none") L = L.filter(m => history(m) === 0 && !m.rv);
     else if (S.hist === "rival") L = L.filter(m => m.rv);
-    // Drop a committee that no longer exists before filtering and signing
-    // the list, so the count and the selected chip describe the same set.
-    if (S.grp.k === "cm" && !(G.cm[ch] || []).some(c => String(c.id) === String(S.grp.id))) S.grp = { k: "all", id: null };
+    // Membership is chamber-specific. Resolve against the unfiltered roster:
+    // a search that happens to return zero must preserve the selected group.
+    const ids = new Set(r.chamber.map(m => m.id));
+    const colleagues = c => new Set((c.mem || []).filter(id => ids.has(id)));
+    const committees = (G.cm[ch] || []).map(c => ({ c, ids: colleagues(c) }));
+    const caucuses = (G.cau || []).map(c => ({ c, ids: colleagues(c) })).filter(x => x.ids.size);
+    const group = S.grp.k === "cm" ? committees : S.grp.k === "cau" ? caucuses : null;
+    const selected = group?.find(x => String(x.c.id) === String(S.grp.id));
+    if ((group && !selected) || (S.grp.k === "fac" && !r.chamber.some(m => facKey(m) === String(S.grp.id)))) {
+      S.grp = { k: "all", id: null };
+    }
     const g = S.grp;
-    if (g.k === "cm") { const c = (G.cm[ch] || []).find(x => String(x.id) === String(g.id)); const s = new Set(c ? c.mem : []); L = L.filter(m => s.has(m.id)); }
-    else if (g.k === "cau") { const c = (G.cau || []).find(x => String(x.id) === String(g.id)); const s = new Set(c ? c.mem : []); L = L.filter(m => s.has(m.id)); }
+    if (selected) L = L.filter(m => selected.ids.has(m.id));
     else if (g.k === "fac") L = L.filter(m => facKey(m) === String(g.id));
     else if (g.k === "lead") L = L.filter(m => roleOf(m, ch));
     const ld = G.ld[ch] || {}, ranks = new Map();
@@ -77,7 +84,7 @@
       : PSORT === "seniority" ? (a, b) => (b.yrs || 0) - (a.yrs || 0)
       : PSORT === "name" ? (a, b) => a.nm.localeCompare(b.nm)
       : (a, b) => rk(b) - rk(a) || Math.abs(b.rel || 0) - Math.abs(a.rel || 0) || (b.yrs || 0) - (a.yrs || 0) || a.id - b.id;
-    return { r, ch, all: r.chamber, L: L.sort(cmp), ld };
+    return { r, ch, all: r.chamber, committees, caucuses, L: L.sort(cmp), ld };
   }
   const filtersOn = () => (PQ || "").trim() || PPF !== "all" || PRF !== "all" || S.hist !== "all" || S.grp.k !== "all";
   function sigOf(d) {
@@ -107,20 +114,21 @@
   const cnt = list => { const c = { D: 0, R: 0, I: 0 }; list.forEach(m => c[party(m)]++); return c; };
   function splitBar(c) { const n = (c.D + c.R + c.I) || 1; return `<span class="r80-split" role="img" aria-label="Democratic ${c.D}, Republican ${c.R}, Independent ${c.I}"><i class="d" style="width:${c.D / n * 100}%"></i><i class="i" style="width:${c.I / n * 100}%"></i><i class="r" style="width:${c.R / n * 100}%"></i></span>`; }
   function railHtml(d) {
-    const { ch, all, ld } = d, cats = G.cm[ch] || [], g = S.grp;
+    const { ch, all, ld, committees: cats, caucuses: caus } = d, g = S.grp;
     const person = (id, role) => { const m = who(id); if (!m || m.P) return ""; return `<button type="button" class="r80-bench" data-r80-lead="${m.id}" onclick="S80open(${m.id})">${face(m, 46)}<span><small>${safe(role)}</small><b>${safe(m.nm)}</b><small>${partyWord(party(m))} · ${safe(facName(m))}</small></span></button>`; };
-    const maj = cnt(all);
-    let h = `<section class="r80-sec" aria-label="Leadership"><h3 class="r80-h">Leadership</h3><div class="r80-chamber">${splitBar(maj)}<small>${maj.D} D · ${maj.R} R${maj.I ? " · " + maj.I + " I" : ""} · ${all.length} seats</small></div>` +
+    // The chamber total includes the player's seat. Filter counts show
+    // colleagues only, matching the people available to open in the list.
+    const chamber = members(ch), maj = cnt(chamber);
+    let h = `<section class="r80-sec" aria-label="Leadership"><h3 class="r80-h">Leadership</h3><div class="r80-chamber">${splitBar(maj)}<small>${maj.D} D · ${maj.R} R${maj.I ? " · " + maj.I + " I" : ""} · ${chamber.length} seats</small></div>` +
       person(ld.lead, LEADN[ch] || "Leader") + person(ld.min, "Minority leader") +
       `<button type="button" class="r80-grp${g.k === "lead" ? " on" : ""}" data-r80-grp="lead" aria-pressed="${g.k === "lead"}"><span>All leaders and chairs</span><b>${all.filter(m => roleOf(m, ch)).length}</b></button></section>`;
-    h += `<section class="r80-sec" aria-label="Committees"><h3 class="r80-h">Committees <small>${cats.length}</small></h3>` + (cats.length ? cats.map(c => {
+    h += `<section class="r80-sec" aria-label="Committees"><h3 class="r80-h">Committees <small>${cats.length}</small></h3>` + (cats.length ? cats.map(({ c, ids }) => {
       const ch0 = who(c.chair), on = g.k === "cm" && String(g.id) === String(c.id), mine = (c.mem || []).includes(0);
-      return `<button type="button" class="r80-grp${on ? " on" : ""}" data-r80-grp="cm" data-gid="${safe(c.id)}" aria-pressed="${on}"><span>${safe(c.nm)}${mine ? ' <em class="r80-you">your seat</em>' : ""}<small>${ch0 ? "Chair " + safe(ch0.nm) : "No chair"}</small></span><b>${(c.mem || []).length}</b></button>`;
+      return `<button type="button" class="r80-grp${on ? " on" : ""}" data-r80-grp="cm" data-gid="${safe(c.id)}" aria-pressed="${on}"><span>${safe(c.nm)}${mine ? ' <em class="r80-you">your seat</em>' : ""}<small>${ch0 ? "Chair " + safe(ch0.nm) : "No chair"}</small></span><b>${ids.size}</b></button>`;
     }).join("") : `<p class="r80-note">This chamber has no standing committees.</p>`) + `</section>`;
     const facs = new Map(); all.forEach(m => { const k = facKey(m); const e = facs.get(k) || { k, n: facName(m), c: 0 }; e.c++; facs.set(k, e); });
     h += `<section class="r80-sec" aria-label="Wings and factions"><h3 class="r80-h">Wings <small>${facs.size}</small></h3>` + [...facs.values()].sort((a, b) => b.c - a.c).map(f => { const on = g.k === "fac" && g.id === f.k; return `<button type="button" class="r80-grp${on ? " on" : ""}" data-r80-grp="fac" data-gid="${safe(f.k)}" aria-pressed="${on}"><span>${safe(f.n)}</span><b>${f.c}</b></button>`; }).join("") + `</section>`;
-    const caus = G.cau || [];
-    h += `<section class="r80-sec" aria-label="Caucuses"><h3 class="r80-h">Caucuses <small>${caus.length}</small></h3>` + (caus.length ? caus.map(c => { const on = g.k === "cau" && String(g.id) === String(c.id); return `<button type="button" class="r80-grp${on ? " on" : ""}" data-r80-grp="cau" data-gid="${safe(c.id)}" aria-pressed="${on}"><span>${safe(c.nm)}${c.bip ? "<small>Bipartisan</small>" : ""}</span><b>${(c.mem || []).length}</b></button>`; }).join("") : `<p class="r80-note">No caucuses have formed yet. They appear as members share concerns.</p>`) + `</section>`;
+    h += `<section class="r80-sec" aria-label="Caucuses"><h3 class="r80-h">Caucuses <small>${caus.length}</small></h3>` + (caus.length ? caus.map(({ c, ids }) => { const on = g.k === "cau" && String(g.id) === String(c.id); return `<button type="button" class="r80-grp${on ? " on" : ""}" data-r80-grp="cau" data-gid="${safe(c.id)}" aria-pressed="${on}"><span>${safe(c.nm)}${c.bip ? "<small>Bipartisan</small>" : ""}</span><b>${ids.size}</b></button>`; }).join("") : `<p class="r80-note">No colleagues in this chamber belong to a caucus yet.</p>`) + `</section>`;
     return h;
   }
   // Honest empty states, each says why the list is empty and what to do.
@@ -145,7 +153,11 @@
       `<div class="r80-g-row"><span class="r80-g-k">${mem ? "Last dealing" : "Record"}</span><span>${mem ? `${safe(mem.t)} <small>· ${safe(qlab(mem.q))}</small>` : '<span class="r80-dim">Nothing on record. Trust stays neutral until a bill, promise or favor.</span>'}</span></div></div>`;
   }
   function emptyDossier(d) {
-    const top = d.L.filter(m => roleOf(m, d.ch)).slice(0, 3);
+    const top = [];
+    for (const m of d.L) {
+      if (roleOf(m, d.ch)) top.push(m);
+      if (top.length === 3) break;
+    }
     return `<div class="r80-nodoss"><b>Nobody selected</b><p>Pick a colleague to open their dossier here. Roles, committees and the dealings on record appear above the full file.</p>${top.length ? `<small class="r80-kick">Start with</small>` + top.map(m => `<button type="button" class="r80-quick" onclick="S80open(${m.id})">${safe(roleOf(m, d.ch).t)} <b>${safe(m.nm)}</b></button>`).join("") : ""}</div>`;
   }
   const extDrawer = () => [...document.querySelectorAll("#app > .drawer")].find(d => d.querySelector(".profile-identity")) || null;
@@ -209,7 +221,7 @@
       if (PCH === c) return;
       const am = typeof appMain === "function" ? appMain() : document.querySelector(".shell > .main");
       if (am && am.scrollTop) am.scrollTop = 0;
-      if (S.grp.k === "cm") S.grp = { k: "all", id: null };
+      if (S.grp.k === "cm" || S.grp.k === "cau") S.grp = { k: "all", id: null };
       PCH = c;
       tick(true);
     }, true);

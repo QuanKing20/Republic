@@ -12343,13 +12343,13 @@
   },
   {
    "id": "legsplit.MS.S",
-   "what": "MS Senate: Democratic seats at the start of 2027 (18 D, 34 R); source: Republican 33-18 (1 vacant)",
+   "what": "MS Senate modeled start (17 D, 35 R). November roster has 17 D, 33 R and two vacancies. District 34 winner already represented District 45.",
    "check": "legSeats(\"MS\",\"S\").D",
-   "value": 18,
+   "value": 17,
    "tol": 0,
-   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "source": "https://billstatus.ls.state.ms.us/members/s_roster.pdf",
    "asOf": "2026-12-25",
-   "reviewBy": "2027-07-01"
+   "reviewBy": "2027-02-01"
   },
   {
    "id": "legsplit.MS.H",

@@ -19,3 +19,15 @@ test('no output has no invented source shares or empty sentence',()=>{
  assert.doesNotMatch(s,/\.\s*\.|NaN|undefined/);
  assert.match(s,/no electricity generation/i);
 });
+test("national comparison keeps fractional differences and excludes grids without output",()=>{
+ const run=code=>vm.runInNewContext(code,context);
+ const read=values=>{context.input=values;return run('en107Rows.slice(2,4).map(row=>row[3]({g:input}))');};
+ const [home,coal]=read({nuc:494,coal:506});
+ const [away,other]=read({nuc:496,coal:504});
+ assert.equal(run("en107Delta")(away-home,1),"+0.2");
+ assert.equal(run("en107Delta")(other-coal,1),"-0.2");
+ assert.ok(read({}).every(Number.isNaN));
+ assert.ok(read({coal:0,nuc:0}).every(Number.isNaN));
+ assert.equal(read({coal:500})[0],0);
+ assert.equal(run('enMapValue(enCleanShare({g:{}}),"%")'),"—");
+});
