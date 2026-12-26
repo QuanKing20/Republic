@@ -19,4 +19,4 @@ Use localqa for direct QA. Existing role labels are self-reported. Use a fresh k
 
 ## From a source checkout
 
-The CMD controls are at the root of the distribution ZIP. Alternatively run scripts/windows/RepublicWorkers.ps1 with -Mode Install, Status, Pause, Resume, Remove or Check. Check only constructs the task definition. Run node candidate-qa/local-workers.cjs for local fixture tests. Add --browser --preview for a browser and the checkout's desktop-preview. GitHub Windows validation uses Check and disposable browser tests. No automatic renewal or update of installed worker code. Install the next reviewed package to upgrade.
+Run scripts/windows/Install.cmd or Install.cmd in the extracted ZIP. All controls use Node directly and the Windows Task Scheduler. No PowerShell scripts or policy changes are required. Install.cmd --check tests a temporary paused task and browser in a disposable directory without starting production workers. It requires desktop-preview in the checkout. Do not pass --check for normal installation.

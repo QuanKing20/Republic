@@ -42,17 +42,10 @@ jobs:
               [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$errors) | Out-Null
               if ($errors.Count -gt 0) { throw ("PowerShell parse failed: " + $_.Name + ": " + ($errors -join "; ")) }
           }
-      - name: Validate local worker task and test the preview in Chrome
+      - name: Test actual CMD installer and browser with isolated task registration
         if: github.head_ref == 'chatgpt/local-workers-1225'
-        shell: powershell
-        run: |
-          $ErrorActionPreference = 'Stop'
-          & ./scripts/windows/RepublicWorkers.ps1 -Mode Check
-          npm.cmd install --prefix "$env:RUNNER_TEMP\worker-check" --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.57.0
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $env:NODE_PATH = "$env:RUNNER_TEMP\worker-check\node_modules"
-          node candidate-qa/local-workers.cjs --browser --preview
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        shell: cmd
+        run: call scripts\windows\Install.cmd --check
       - name: Coordinator plan tests
         run: node --test tests/orchestrator.test.js
       - name: Actual Windows QA launcher smoke run
