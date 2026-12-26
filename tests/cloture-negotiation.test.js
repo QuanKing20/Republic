@@ -6,7 +6,7 @@ const test = require("node:test"), assert = require("node:assert"), { newGame } 
 
 function seat(seed = 41) {
   const g = newGame("OH", "D", seed); g.run("render=function(){};G.bills=[];G.off=1;syncSeat()");
-  const bid = g.run(`(function(){const b=mkB('Senate Transit Act',[{t:'sp',k:'inf',d:1}],{id:0,p:G.me.p},h0(),G.bid++);fileBill(b,'USS',false);b.ch='USS';b.st='calendar';G.bills.push(b);return b.id})()`);
+  const bid = g.run(`(function(){const b=mkB('Senate Transit Act',[{t:'sp',k:'inf',d:1}],{id:0,p:G.me.p},h0(),G.bid++);fileBill(b,'USS',false);b.ch='USS';b.st='calendar';return b.id})()`);
   g.run(`(function(){const b=G.bills.find(x=>x.id==${bid});
     b.cdoffer={P:b.p.map(p=>({...p,o:2})),names:['Sen. Adeyemi (D, Labor) offered an amendment: cut the program to 60% of its size']};
     G.inbox.push({id:9001,k:'floor',sub:'clot',bill:${bid},q:G.n.q,due:G.n.q+3,st:'open',opts:[{id:'take',l:'Accept the amendment'},{id:'hold',l:'Hold the text'}],why:'Cloture failed, Yeas 52, Nays 44.'})})()`);

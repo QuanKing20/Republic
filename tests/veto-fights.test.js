@@ -12,7 +12,7 @@ function setup() {
 }
 const J = (g, code) => JSON.parse(g.run(`JSON.stringify(${code})`));
 const DESK = (yeas, nays) => `(()=>{const c=pch(),src=G.bills.find(x=>x.p&&x.p.length&&x.lvl=="S");const b=mkB("Fight Act",JSON.parse(JSON.stringify(src.p)),{id:members(c).find(m=>!m.P&&m.id).id,p:"D"},h0(),G.bid++);fileBill(b,c,false);
-  b.fin=JSON.parse(JSON.stringify(b.p));b.st="exec";b.ver[c]=b.fin;G.bills.push(b);const x=G.gov;x.p="R";x.ideo=bv(b,b.fin).i+3;
+  b.fin=JSON.parse(JSON.stringify(b.p));b.st="exec";b.ver[c]=b.fin;const x=G.gov;x.p="R";x.ideo=bv(b,b.fin).i+3;
   b.rc=chs(false).map(ch=>{const n=members(ch).length;return{q:dt(),ch,kind:"passage",y:(${yeas})(n),n:(${nays})(n),p:0,nv:0}});G.dl=G.dl.filter(d=>!(d.k=="sign"&&d.bill==b.id));
   const was=vetoes(x,b,bv(b,b.fin)),safe=ovSafe(b);execStep(b);return {was,st:b.st,why:b.why||"",safe}})()`;
 test("a bill that passed with an override-proof margin is signed even though the executive would veto it on ideology", () => {
@@ -41,7 +41,7 @@ test("a player who is governor still decides: a veto of an override-proof bill i
   const g = setup();
   g.run('G.off=1;syncSeat();setExec("gov",G.me)');
   const r = J(g, `(()=>{const c=chs(false)[0],src=G.bills.find(x=>x.p&&x.p.length&&x.lvl=="S");const b=mkB("Mine Act",JSON.parse(JSON.stringify(src.p)),{id:members(c).find(m=>!m.P&&m.id).id,p:"D"},h0(),G.bid++);fileBill(b,c,false);
-    b.fin=JSON.parse(JSON.stringify(b.p));b.st="exec";b.ver[c]=b.fin;G.bills.push(b);b.rc=chs(false).map(ch=>{const n=members(ch).length;return{q:dt(),ch,kind:"passage",y:Math.ceil(n*.85),n:Math.floor(n*.15),p:0,nv:0}});
+    b.fin=JSON.parse(JSON.stringify(b.p));b.st="exec";b.ver[c]=b.fin;b.rc=chs(false).map(ch=>{const n=members(ch).length;return{q:dt(),ch,kind:"passage",y:Math.ceil(n*.85),n:Math.floor(n*.15),p:0,nv:0}});
     const safe=ovSafe(b);G.act["x"+b.id]=0;execStep(b);return {safe,log:b.hist.filter(h=>h.ev=="veto").length}})()`);
   assert.equal(r.safe, true);
   assert.equal(r.log, 1, "the player's veto is recorded");

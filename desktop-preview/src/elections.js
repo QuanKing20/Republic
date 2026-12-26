@@ -548,11 +548,16 @@ function cpBenchFaces(lv) {
 function cpCourtsH() {
   if (!G.ct) return ""; const lv = (typeof CTV !== "undefined" && CTV) || (G.off == 0 || G.off == 1 ? "S" : "F"), cs = (G.ct.cs || []).filter(c => c.lv == lv);
   let m; try { m = benchMix(lv); } catch (e) { return ""; }
-  const seats = (G.ct.sc[lv] || []).length, tot = Math.max(1, seats), seg = (n, c, t) => n ? `<span class="cp-seg cp-${c}" style="flex:${n}" title="${t}: ${n}"><b>${n}</b> ${t}</span>` : "";
-  const vac = seats - m.n, ST = [["inj", "Injunction"], ["trial", "Trial"], ["appeal", "Appeal"], ["sc", "Supreme Court"]];
+  const seats = (G.ct.sc[lv] || []).length, vac = seats - m.n;
+  const bands = [[m.lib,"lib","liberal"],[m.mid,"mid","moderate"],[m.con,"con","conservative"],[vac,"vac2","vacant"]].filter(([n])=>n>0);
+  // Keep even a one-justice segment proportional. Put its full label below
+  // the bar so a long word cannot be clipped or inflate a small minority.
+  const bar = bands.map(([n,c,t])=>`<span class="cp-seg cp-${c}" style="flex:${n}" title="${t}: ${n}"></span>`).join("");
+  const key = bands.map(([n,c,t])=>`<span><i class="cp-${c}"></i><b>${n}</b> ${t}</span>`).join("");
+  const ST = [["inj", "Injunction"], ["trial", "Trial"], ["appeal", "Appeal"], ["sc", "Supreme Court"]];
   const stages = ST.map(([k, t]) => { const n = cs.filter(c => c.st == k).length; return `<li class="${n ? "on" : ""}"><b>${n}</b><span>${t}</span></li>`; }).join("");
   const closed = cs.filter(c => c.st == "closed").length;
-  return `<section class="cp cp-courts" aria-labelledby="cp-courts-t"><header><span class="cp-kick">The judiciary</span><h2 id="cp-courts-t">${lv == "F" ? "The Supreme Court" : "The state’s high court"}: ${m.n} of ${seats} seats filled</h2></header>${cpBenchFaces(lv)}<div class="cp-court-grid"><div><h3>The bench</h3><div class="cp-bench" role="img" aria-label="${m.lib} liberal, ${m.mid} moderate, ${m.con} conservative, ${vac} vacant">${seg(m.lib, "lib", "liberal")}${seg(m.mid, "mid", "moderate")}${seg(m.con, "con", "conservative")}${vac ? `<span class="cp-seg cp-vac2" style="flex:${vac}" title="Vacant: ${vac}"><b>${vac}</b> vacant</span>` : ""}</div><small class="cp-foot">Alignment of sitting justices, not predicted votes.</small></div><div><h3>The docket</h3><ol class="cp-stages">${stages}</ol><small class="cp-foot">${cs.filter(c => c.st != "closed").length} case${cs.filter(c => c.st != "closed").length == 1 ? "" : "s"} pending${closed ? `, ${closed} decided` : ""}. Each case moves left to right.</small></div></div></section>`;
+  return `<section class="cp cp-courts" aria-labelledby="cp-courts-t"><header><span class="cp-kick">The judiciary</span><h2 id="cp-courts-t">${lv == "F" ? "The Supreme Court" : "The state’s high court"}: ${m.n} of ${seats} seats filled</h2></header>${cpBenchFaces(lv)}<div class="cp-court-grid"><div><h3>The bench</h3><div class="cp-bench" role="img" aria-label="${m.lib} liberal, ${m.mid} moderate, ${m.con} conservative, ${vac} vacant">${bar}</div><div class="cp-bench-key" aria-hidden="true">${key}</div><small class="cp-foot">Alignment of sitting justices, not predicted votes.</small></div><div><h3>The docket</h3><ol class="cp-stages">${stages}</ol><small class="cp-foot">${cs.filter(c => c.st != "closed").length} case${cs.filter(c => c.st != "closed").length == 1 ? "" : "s"} pending${closed ? `, ${closed} decided` : ""}. Each case moves left to right.</small></div></div></section>`;
 }
 // People: a constellation. You are the centre; the closer someone sits, the stronger the tie. Warm ties are teal, cold ones red.
 function cpCircleH() {
@@ -657,6 +662,15 @@ function cpInsert(tab, html) {
   if (tab == "State") { let e = ""; try { e = cpNationH(); } catch (x) { e = ""; } const j = html.indexOf('<div class="nv-metrics"'); return !e ? html : j >= 0 ? html.slice(0, j) + e + html.slice(j) : e + html; }
   if (tab == "News") { let e = ""; try { e = cpPressH(); } catch (x) { e = ""; } const j = html.indexOf('<div class="mp-spread"'); return e && j >= 0 ? html.slice(0, j) + e + html.slice(j) : html; }
   if (tab == "Energy") { let e = ""; try { e = cpEnergyH(); } catch (x) { e = ""; } const j = html.indexOf('<div class="kpis">'); return e && j >= 0 ? html.slice(0, j) + e + html.slice(j) : html; }
+  if (tab == "Elections") {
+    let e = ""; try { e = cpRoadH(); } catch (x) { e = ""; } if (!e) return html;
+    // CH160A: while a race is live, the current campaign comes first. Keep the ten-year roadmap below the campaign board (still on the tab, before the campaign file) instead of pushing the campaign actions off the first screens.
+    if (/<div class="rkv /.test(html) && !/class="rk-none"/.test(html)) {
+      const j = html.search(/<(?:section|details) class="rk-file"/);
+      if (j >= 0) return html.slice(0, j) + e + html.slice(j);
+    }
+    return e + html;
+  }
   let add = "";
   try { add = tab == "Elections" ? cpRoadH() : tab == "Office" ? cpCareerH() : tab == "Economy" ? cpEconH() : tab == "Executive" ? cpExecH() : tab == "Courts" ? cpCourtsH() : tab == "People" ? cpCircleH() : tab == "History" ? cpRecordH() : tab == "Laws" ? cpLawsH() : tab == "Stories" ? cpStoriesH() : ""; } catch (e) { add = ""; }
   if (!add) return html;

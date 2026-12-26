@@ -72,10 +72,12 @@ function apply(){
 }
 function schedule(records){
  if(records&&!full)for(const r of records){
-  if(r.type!=="childList")continue;
+  // visit() already excludes roster descendants. Skip entire inserted
+  // batches before collecting and walking hundreds of invisible rows.
+  if(r.type!=="childList"||r.target.closest?.(".r80-list"))continue;
   for(const n of r.addedNodes)dirty.push(n);
  }
- if(pending)return;
+ if(pending||(!full&&!dirty.length))return;
  pending=true;requestAnimationFrame(apply);
 }
 new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true});

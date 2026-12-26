@@ -280,7 +280,12 @@
   window.addEventListener("resize", fitSoon);
   window.addEventListener("load", fitSoon);
   if (typeof MutationObserver === "function") {
-    var moFit = new MutationObserver(fitSoon);
+    // A roster refill cannot change the shell breakpoints. Avoid forcing
+    // a layout for each portrait, filter result or dossier focus change.
+    var moFit = new MutationObserver(function (records) {
+      if (records.every(function (r) { return r.target.closest && r.target.closest(".r80-ws"); })) return;
+      fitSoon();
+    });
     moFit.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class"] });
     if (document.body) moFit.observe(document.body, { attributes: true, attributeFilter: ["style", "class"], childList: true, subtree: true });
   }

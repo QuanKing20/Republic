@@ -7,7 +7,10 @@ const { runtime, ROOT } = require("./lib/desktop-runtime.js");
 function career(st, seed, quarters) {
   const run = runtime(ROOT);
   run(`render=()=>{};startFresh();newGame(${JSON.stringify({ st, pt: "D", sd: seed, nm: "Dana Whitfield", start: "office", age: 40, se: "comp" })});G.intro=0;MN.on=0;G.inbox=[]`);
-  for (let i = 0; i < quarters; i++) run("try{G.mm=[];if(G.en)enClose();G.inbox=[];tick(1);G.mm=[];if(G.en)enClose()}catch(e){}");
+  for (let i = 0; i < quarters; i++) {
+    run("G.mm=[];if(G.en)enClose();G.inbox=[];tick(1);G.mm=[];if(G.en)enClose()");
+    assert.equal(run("G.n.q"), i + 1, "simulation must advance one quarter");
+  }
   return run;
 }
 

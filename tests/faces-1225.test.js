@@ -6,7 +6,10 @@ const { runtime, ROOT } = require("./lib/desktop-runtime.js");
 function game(seed, q) {
   const run = runtime(ROOT);
   run(`render=()=>{};startFresh();newGame(${JSON.stringify({ st: "OH", pt: "D", sd: seed, nm: "Dana Whitfield", start: "office", age: 40, se: "comp" })});G.intro=0;MN.on=0;G.inbox=[]`);
-  for (let i = 0; i < q; i++) run("try{G.mm=[];if(G.en)enClose();G.inbox=[];tick(1);G.mm=[];if(G.en)enClose()}catch(e){}");
+  for (let i = 0; i < q; i++) {
+    run("G.mm=[];if(G.en)enClose();G.inbox=[];tick(1);G.mm=[];if(G.en)enClose()");
+    assert.equal(run("G.n.q"), i + 1, "simulation must advance one quarter");
+  }
   return run;
 }
 test("one person, one face: the shared face is the portrait itself, the same on every call and size-for-size on every tab", () => {
@@ -18,7 +21,7 @@ test("one person, one face: the shared face is the portrait itself, the same on 
 });
 test("the people shown as could-go-either-way are the closest to the line, never the player, and the chair is the real chair", () => {
   const run = game(5, 6);
-  run(`window.__b=(()=>{const P=[{t:"sp",k:"inf",d:44,o:1}];const b=mkB("Road Safety Act",P,G.me,h0(),G.bid++);fileBill(b,pch(),false);G.bills.push(b);return b})()`);
+  run(`window.__b=(()=>{const P=[{t:"sp",k:"inf",d:44,o:1}];const b=mkB("Road Safety Act",P,G.me,h0(),G.bid++);fileBill(b,pch(),false);return b})()`);
   const r = JSON.parse(run(`JSON.stringify((()=>{const b=__b,ch=b.ch,bb=bv(b,b.ver[ch]||b.p),sw=LGX.swingOf(b,ch,false,4).map(m=>[m.id,Math.abs(vote(m,bb)),!!m.P]);
     const all=members(ch).filter(m=>!m.P).map(m=>Math.abs(vote(m,bb))).sort((a,b)=>a-b);const C=cmte(ch,b.cm);return {sw,min4:all.slice(0,4),chair:C.chair}})())`));
   assert.equal(r.sw.length, 4);
@@ -60,7 +63,9 @@ test("roll-out: the bench shows every seat, the circle puts a face on every node
 });
 test("another member's bill on the Chamber list offers whatever co-sign control the game provides, and nothing when there is none", () => {
   const run = game(5, 6);
-  run(`(()=>{const sp=members(pch()).find(m=>!m.P&&m.p!=G.me.p);const b=mkB("Rival Act",[{t:"sp",k:"inf",d:20,o:1}],sp,h0(),G.bid++);fileBill(b,pch(),false);G.bills.push(b)})()`);
+  run(`(()=>{const sp=members(pch()).find(m=>!m.P&&m.p!=G.me.p);const b=mkB("Rival Act",[{t:"sp",k:"inf",d:20,o:1}],sp,h0(),G.bid++);fileBill(b,pch(),false)})()`);
+  // This VM has no template DOM. Test classic markup here and refined markup in desktop-roster-navigation.
+  run("window.__CIR_REFINE__=false");
   const has = () => run(`(()=>{const h=LGX.render("A");LGX.reset();return /<i id="cosign-probe"/.test(h)})()`);
   assert.match(run(`(()=>{const h=LGX.render("A");LGX.reset();return h})()`), /Project vote/, "another member bill is listed");
   assert.equal(run("typeof coSignBtn"), "function", "the game defines a co-sign control (co-sponsor credit)");

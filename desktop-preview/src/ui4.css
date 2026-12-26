@@ -1222,9 +1222,12 @@ html body .cp .cp-ag-bar.cp-t-g i{background:#6fbf8a}html body .cp .cp-ag-bar.cp
 html body .cp .cp-ag-n{font:600 13px/1 var(--sans,sans-serif);color:#e5ebf1;text-align:right}
 html body .cp .cp-court-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
 @media (max-width:1000px){html body .cp .cp-court-grid{grid-template-columns:1fr}}
-html body .cp .cp-bench{display:flex;gap:3px;height:38px}
-html body .cp .cp-seg{display:flex;align-items:center;justify-content:center;gap:5px;font:12px/1 var(--sans,sans-serif);color:#0f1720;border-radius:3px;min-width:28px;white-space:nowrap;overflow:hidden}
-html body .cp .cp-seg b{font-size:15px}
+html body .cp .cp-bench{display:flex;gap:3px;height:16px}
+html body .cp .cp-seg{border-radius:3px;min-width:0}
+html body .cp .cp-bench-key{display:flex;flex-wrap:wrap;gap:5px 14px;margin:8px 0;font:13px/1.4 var(--sans,sans-serif);color:#e2e7ee}
+html body .cp .cp-bench-key span{display:inline-flex;align-items:center;gap:5px}
+html body .cp .cp-bench-key i{width:10px;height:10px;border-radius:2px}
+html body .cp .cp-bench .cp-vac2{border:0;outline:2px dashed #8798ac;outline-offset:-2px}
 html body .cp .cp-lib{background:#7fa8d6}html body .cp .cp-mid{background:#b9b3a3}html body .cp .cp-con{background:#d28f80}
 html body .cp .cp-vac2{background:transparent;border:2px dashed #6b7a8a;color:#c4d1db}
 html body .cp .cp-stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}

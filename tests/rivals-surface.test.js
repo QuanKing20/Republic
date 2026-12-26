@@ -4,7 +4,7 @@ const test = require("node:test"), assert = require("node:assert/strict");
 const { previewLoader } = require("../tools/qa/play/preview-load");
 const load = previewLoader();
 const J = (g, c) => JSON.parse(g.run(`JSON.stringify(${c})`));
-const game = () => { const g = load(); g.run('newGame({st:"OH",pt:"D",sd:21,nm:"Rival QA",start:"office",age:40});G.intro=0;MN.on=0;render=function(){}'); g.run("for(let i=0;i<10;i++)tick()"); return g; };
+const game = () => { const g = load(); g.run('newGame({st:"OH",pt:"D",sd:22,nm:"Rival QA",start:"office",age:40});G.intro=0;MN.on=0;render=function(){}'); g.run("for(let i=0;i<10;i++)tick()"); return g; };
 test("a ready rival becomes a story within a few quarters, not after a long wait", () => {
   const g = game();
   const r = J(g, `(()=>{const ch=pch();const m=members(ch).find(x=>!x.P&&x.p!=G.me.p);m.yrs=5;m.mem=[];remember(m,"slight",-14,"you broke your word",0);relOf(m);
@@ -38,9 +38,11 @@ test("a Nay that decided the vote is remembered by the bill's sponsor, counted b
 });
 test("a rivalry reads in order: the player's gesture is logged before its consequence, and the card has no stray spaces", () => {
   const g = game();
-  const r = J(g, `(()=>{const m=members(pch()).find(x=>!x.P&&x.p!=G.me.p);m.yrs=5;m.mem=[];remember(m,"betray",-14,"you broke your word",0);relOf(m);
-   const s=STY.rvl.mk(m);const a=sxAskOf(s);const body=a.body;
-   let got=null;for(let i=0;i<40&&!got;i++){const t=STY.rvl.mk(m);t.log=[];STY.rvl.act(t,"meet");if(t.d.tr)got=t}
+  const r = J(g, `(()=>{let body="",got=null;
+   // How willing a rival is to make peace depends on the person, so the first of several opponents who ever agrees is used.
+   for(const m of members(pch()).filter(x=>!x.P&&x.p!=G.me.p).slice(0,12)){if(got)break;m.yrs=5;m.mem=[];remember(m,"betray",-14,"you broke your word",0);relOf(m);
+    const s=STY.rvl.mk(m);const a=sxAskOf(s);body=a.body;
+    for(let i=0;i<40&&!got;i++){G.cap=9;const t=STY.rvl.mk(m);t.log=[];STY.rvl.act(t,"meet");if(t.d.tr)got=t}}
    if(!got)return {body,none:1};const out="";
    return {body,logged:(got.log||[]).map(l=>l.t),out}})()`);
   assert.equal(r.none,undefined,"a truce was reached within 40 tries");

@@ -132,3 +132,7 @@ html[data-ch80][data-ch79="on"] .r80-ws .r80-who b{white-space:normal;overflow:v
 /* CH153: interactive rebuilds (filter, sort, search result, clear) append long rosters in chunks and
    need the first chunk painted at once; turn off the off-screen skip (#645) while a list is refilled. */
 html[data-ch80][data-ch92] .r80-list[data-r80-fast] > li { content-visibility: visible !important; contain-intrinsic-block-size: auto !important; }
+
+/* Keep internal roster layout independent of the adjacent dossier.
+   No paint clipping, fixed heights or new scroll containers. */
+html[data-ch80] .r80-list { contain: layout style; }

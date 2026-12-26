@@ -32,9 +32,9 @@ const effP=()=>NG.pa=="I"?NG.cp:NG.pa;
 // ---- helpers for targeted updates (typing never rebuilds the form)
 const hasDom=()=>typeof document!="undefined"&&!!document.querySelectorAll;
 function wzMark(g,v){if(!hasDom())return;document.querySelectorAll('[data-g="'+g+'"]').forEach(b=>{const on=String(b.dataset.v)==String(v);b.classList.toggle("on",on);if(b.getAttribute("role")==="radio"){b.setAttribute("aria-checked",on);b.tabIndex=on?0:-1}else b.setAttribute("aria-pressed",on)})}
-function snap(){if(!hasDom())return null;const d=document,ae=d.activeElement,key=e=>{if(!e||e===d.body)return null;if(e.id)return"#"+e.id;if(e.classList&&e.classList.contains("nv")&&e.getAttribute("aria-label"))return'button.nv[aria-label="'+e.getAttribute("aria-label")+'"]';if(e.dataset&&e.dataset.k)return'[data-k="'+e.dataset.k+'"]';if(e.dataset&&e.dataset.g!=null)return'[data-g="'+e.dataset.g+'"][data-v="'+e.dataset.v+'"]';if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName))return"@"+e.tagName+"#"+Array.from(d.querySelectorAll(e.tagName)).indexOf(e);return null};
+function snap(){if(!hasDom())return null;const d=document,am=appMain(),ae=d.activeElement,key=e=>{if(!e||e===d.body)return null;if(e.id)return"#"+e.id;if(e.classList&&e.classList.contains("nv")&&e.getAttribute("aria-label"))return'button.nv[aria-label="'+e.getAttribute("aria-label")+'"]';if(e.dataset&&e.dataset.k)return'[data-k="'+e.dataset.k+'"]';if(e.dataset&&e.dataset.g!=null)return'[data-g="'+e.dataset.g+'"][data-v="'+e.dataset.v+'"]';if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName))return"@"+e.tagName+"#"+Array.from(d.querySelectorAll(e.tagName)).indexOf(e);return null};
  const sc={};["main.view","#stp",".pane",".drawer",".wz .pv",".mn .menu"].forEach(s=>{const e=d.querySelector(s);if(e)sc[s]=e.scrollTop});
- return{dw:!!d.querySelector(MODAL),k:key(ae),ss:ae&&ae.selectionStart,se:ae&&ae.selectionEnd,val:ae&&ae.tagName=="TEXTAREA"?ae.value:null,sc,tab,prev:typeof LT!="undefined"?LT:null,mn:MN.on?MN.v+MN.step:"",win:appMain()?appMain().scrollTop:window.scrollY}}
+ return{dw:!!d.querySelector(MODAL),k:key(ae),ss:ae&&ae.selectionStart,se:ae&&ae.selectionEnd,val:ae&&ae.tagName=="TEXTAREA"?ae.value:null,sc,tab,prev:typeof LT!="undefined"?LT:null,mn:MN.on?MN.v+MN.step:"",shell:!!am,win:am?am.scrollTop:window.scrollY}}
 let DWRET=null;
 // Every modal layer: the side drawers (guide, profile, save and load) and the election-night broadcast. Focus moves into it, Tab stays inside it, and focus returns to the opener when it closes.
 const MODAL="div.drawer,.night[role=dialog]";
@@ -67,7 +67,9 @@ function dwFocus(s){const d=document,dr=d.querySelector(MODAL);
  return false}
 function restore(s){if(!s||!hasDom())return;const d=document,dc=!!d.querySelector(MODAL)!=s.dw,changed=s.prev!==s.tab;for(const k in s.sc){if(changed&&k=="main.view")continue;if(k=="main.view"&&s.tab!=tab)continue;if((k==".pane"||k=="#stp")&&s.mn!=(MN.on?MN.v+MN.step:""))continue;const e=d.querySelector(k);if(e)e.scrollTop=s.sc[k]}
  const am=appMain();
- if(s.win!=null&&!changed&&s.tab==tab&&s.mn==(MN.on?MN.v+MN.step:"")&&Math.abs((am?am.scrollTop:window.scrollY)-s.win)>1){if(am)am.scrollTop=s.win;else window.scrollTo(0,s.win)}
+ // A scrolled report and the full-window menu have different scroll owners.
+ if(s.shell!==!!am){if(window.scrollY)window.scrollTo(0,0)}
+ else if(s.win!=null&&!changed&&s.tab==tab&&s.mn==(MN.on?MN.v+MN.step:"")&&Math.abs((am?am.scrollTop:window.scrollY)-s.win)>1){if(am)am.scrollTop=s.win;else window.scrollTo(0,s.win)}
  if(s.k&&!dc){try{const e=s.k[0]=='@'?d.querySelectorAll(s.k.slice(1).split('#')[0])[+s.k.split('#')[1]]:d.querySelector(s.k);if(e&&e!==d.activeElement){e.focus({preventScroll:true});if(s.ss!=null&&e.setSelectionRange&&e.type!="range"&&e.type!="checkbox")try{e.setSelectionRange(s.ss,s.se)}catch(x){}if(s.val!=null&&e.tagName=="TEXTAREA"&&e.value!=s.val)e.value=s.val}}catch(x){}};dwFocus(s)}
 const wzKeep=fn=>{const s=snap();fn();restore(s)};
 function stpUp(){const e=$("stp");if(!e)return;wzKeep(()=>{e.innerHTML=stepH()});navUp()}
@@ -106,7 +108,17 @@ function bsumH(){const ix=ixOf(NG.pos),pp=effP(),f=wzFac(pp,ix,NG.pa),nr=nearest
  <p class="m" style="margin:10px 0 0">${brk.length&&NG.pa!="I"?`<b style="color:#e0a050">Breaks with your party on:</b> ${brk.join(", ")}. Expect friction in primaries and with leadership. `:NG.pa=="I"?`As an independent you have no party machine or primary, but nobody owes you a vote either. `:""}${top.length?`Starting goodwill: ${top.join(" · ")}.`:"You start with no strong group ties."}</p>`}
 // ---- background and platform
 function ngBg(id){NG.bg=id;const b=BGS.find(x=>x.id==id);if(b&&NG.pri.length<3&&!NG.pri.includes(b.x)){NG.pri=[b.x].concat(NG.pri.filter(x=>x!=b.x)).slice(0,3)}stpUp();pvUp()}
-function ngPri(k){const i=NG.pri.indexOf(k);if(i>=0)NG.pri.splice(i,1);else if(NG.pri.length<3)NG.pri.push(k);else{msg="Pick at most three: a platform is a promise you will be held to.";render();return}wzMark("pri",k);const n=$("pri-n");if(n)n.textContent=NG.pri.length+" of 3 chosen";document.querySelectorAll&&document.querySelectorAll('[data-g="pri"]').forEach(b=>{const selected=NG.pri.includes(b.dataset.v);b.classList.toggle("on",selected);b.setAttribute("aria-pressed",String(selected))});pvUp()}
+function ngPri(k){
+ const notice=$("platform-limit"), i=NG.pri.indexOf(k);
+ if(i>=0)NG.pri.splice(i,1);else if(NG.pri.length<3)NG.pri.push(k);else{
+  if(notice){
+   notice.textContent="All three promises are set. Remove one to add "+CATS[k]+".";
+   notice.parentElement.scrollIntoView({block:"nearest"});
+  }
+  return;
+ }
+ if(notice)notice.textContent="";
+ wzMark("pri",k);const n=$("pri-n");if(n)n.textContent=NG.pri.length+" of 3 chosen";document.querySelectorAll&&document.querySelectorAll('[data-g="pri"]').forEach(b=>{const selected=NG.pri.includes(b.dataset.v);b.classList.toggle("on",selected);b.setAttribute("aria-pressed",String(selected))});pvUp()}
 // ---- constituency
 const ngEc={};
 function ngEcon(st){if(ngEc[st])return ngEc[st];const R0=R;R=17;let s;try{s=mk(st)}finally{R=R0}const e0=typeof ECOSTART!=="undefined"?ECOSTART[st]:null;if(e0)s.u=e0[0];const ind=s.ec.ind.map((x,i)=>[IND[i][1],x.e]).sort((a,b)=>b[1]-a[1]).slice(0,3);return ngEc[st]={ind,u:s.u,pov:s.pov}}
@@ -170,7 +182,7 @@ if(s==2){const pa=NG.pa,themes=[["Economy",[0,1,2,12]],["Society",[3,4,5,6,7,8]]
   <div id="bsum" style="margin-top:16px">${bsumH()}</div>`}
  if(s==3){return`<h2>Where did you come from?</h2><p class="lede">Your working life before politics gives you credibility, allies and a field you know cold.</p>
   <div class="fgrid g2">${BGS.map(b=>careerBackground(b,NG.age)).map(b=>`<button class="opt${b.id==NG.bg?" on":""}" data-g="bg" data-v="${b.id}" onclick="ngBg('${b.id}')"><b>${b.n}</b><small>${b.d}</small><small style="color:#c9a24e">Allies: ${Object.entries(b.g).map(x=>GROUPS.find(y=>y[0]==x[0])[1]).join(", ")} · Expertise: ${CATS[b.x]}</small></button>`).join("")}</div>
-  ${fl("Campaign platform: up to three promises <span id='pri-n' style='letter-spacing:0;color:#8493a8;text-transform:none'>"+NG.pri.length+" of 3 chosen</span>")}<div class="chips2 rp-promises" role="group" aria-label="Campaign promises">${Object.keys(CATS).map(k=>`<button class="cp${NG.pri.includes(k)?" on":""}" data-g="pri" aria-pressed="${NG.pri.includes(k)}" data-v="${k}" onclick="ngPri('${k}')">${CATS[k][0].toUpperCase()+CATS[k].slice(1)}</button>`).join("")}</div><small class="m" style="display:block;margin-top:8px">A new background adds its specialty only if a slot is open. Your platform is a promise. Delivering on it wins trust; ignoring it is remembered by voters and rivals.</small>`}
+  ${fl("Campaign platform: up to three promises <span id='pri-n' style='letter-spacing:0;color:#8493a8;text-transform:none'>"+NG.pri.length+" of 3 chosen</span>")}<div class="chips2 rp-promises" role="group" aria-label="Campaign promises">${Object.keys(CATS).map(k=>`<button class="cp${NG.pri.includes(k)?" on":""}" data-g="pri" aria-pressed="${NG.pri.includes(k)}" data-v="${k}" onclick="ngPri('${k}')">${CATS[k][0].toUpperCase()+CATS[k].slice(1)}</button>`).join("")}<span id="platform-limit" role="status" aria-atomic="true"></span></div><small class="m" style="display:block;margin-top:8px">A new background adds its specialty only if a slot is open. Your platform is a promise. Delivering on it wins trust; ignoring it is remembered by voters and rivals.</small>`}
  if(s==4)return conH();
  return sumH()}
 function conH(){const row=RAW.split(",").map(a=>a.split(":")).find(a=>a[0]==NG.st)||RAW.split(",")[0].split(":"),pop=+row[1],ln=+row[2],N=SIZES[NG.st],u=URB[NG.st]||70,w=dkw(u/100),T=w.reduce((a,b)=>a+b,0),ec=ngEcon(NG.st),

@@ -12,23 +12,40 @@ const server = require(path.join(root, "tools/runtime-profile/launch.cjs")).star
 const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.floor(s.length / 2)].toFixed(2); };
 (async () => {
   await server.listen();
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.REPUBLIC_BROWSER || process.env.CHROMIUM_EXECUTABLE || undefined });
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await ctx.newPage(), errors = [];
+  // Playwright's waitForFunction evaluates a string under the page's CSP.
+  // Send the predicate directly and preserve the packaged script policy.
+  async function waitUntil(predicate, arg, { timeout = 30000 } = {}) {
+    const deadline = performance.now() + timeout;
+    do {
+      if (await p.evaluate(predicate, arg)) return;
+      await p.waitForTimeout(25);
+    } while (performance.now() < deadline);
+    throw new Error("Timed out waiting for " + predicate);
+  }
   p.on("pageerror", e => errors.push(String(e)));
   p.on("dialog", d => d.accept());
   try {
     await p.goto(server.url + "?ch80=1", { waitUntil: "load" });
-    await p.waitForFunction(() => typeof newGame === "function" && SB.ready && !SB.busy && !SB.pending);
+    await waitUntil(() => typeof newGame === "function" && SB.ready && !SB.busy && !SB.pending);
     await p.evaluate(() => {
       newGame({ st: "OH", pt: "D", sd: 42, nm: "Search Perf QA", start: "office", age: 35 });
       G.intro = 0; MN.on = 0; tab = "People"; render();
     });
-    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length > 0);
+    await waitUntil(() => document.querySelectorAll(".r80-row").length > 0);
     const startState = await p.evaluate(() => ({ q: G.n.q, r: R, save: saveText() }));
     await p.evaluate(() => { const b = [...document.querySelectorAll("main button")].find(x => (x.textContent || "").trim() === "U.S. House"); if (!b) throw Error("U.S. House tab missing"); b.click(); });
-    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 435);
+    await waitUntil(() => document.querySelectorAll(".r80-row").length === 435);
     await p.waitForTimeout(400);
+    // Chamber generation changes the fictional names. Compare exact IDs
+    // with the underlying members, independently of the roster rendering.
+    const matches = await p.evaluate(() => members("USH").filter(m => !m.P &&
+      [m.nm,m.job,FNAME(m.fac)].some(v => /anna/i.test(v || ""))).map(m=>m.id).sort((a,b)=>a-b));
+    assert.ok(matches.length > 0 && matches.length < 435);
+    const renderedIDs = () => p.locator(".r80-row").evaluateAll(rows =>
+      rows.map(b => Number(b.dataset.r80Row)).sort((a,b)=>a-b));
     // Fast typing with per-key paint time: 4 keys, 70 ms apart, then wait for the final result.
     const typing = await p.evaluate(async () => {
       const inp = document.querySelector("#people-search"); inp.focus();
@@ -48,21 +65,22 @@ const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.flo
       await raf2();
       return { keyTimes, settleAfterLastKey: +(performance.now() - lastKey).toFixed(2), rows: document.querySelectorAll(".r80-row").length, snap: window.S80snap(), status: (document.querySelector(".r80-status") || {}).textContent, focus: document.activeElement && document.activeElement.id, value: inp.value };
     });
-    assert.equal(typing.rows, 5, "search 'anna' shows 5 matching U.S. House colleagues");
-    assert.deepEqual(typing.snap, { shown: 5, all: 435, grp: { k: "all", id: null }, hist: "all", sort: "role" }, "visible roster state matches results");
-    assert.equal(typing.status, "5 of 435 colleagues match · U.S. House", "status announces the filtered count");
+    assert.equal(typing.rows, matches.length);
+    assert.deepEqual(await renderedIDs(), matches, "all and only matching House colleagues");
+    assert.deepEqual(typing.snap, { shown: matches.length, all: 435, grp: { k: "all", id: null }, hist: "all", sort: "role" }, "visible roster state matches results");
+    assert.equal(typing.status, `${matches.length} of 435 colleagues match · U.S. House`, "status announces the filtered count");
     assert.equal(typing.focus, "people-search", "search keeps keyboard focus while typing");
     assert.equal(typing.value, "anna", "input keeps the typed text");
-    assert.ok(median(typing.keyTimes) < 70, `median per-key paint ${median(typing.keyTimes)} ms must be under 70 ms`);
     // Real keyboard path: clear search, type again, then clear to restore all 435 rows.
     await p.evaluate(() => { const inp = document.querySelector("#people-search"); inp.value = ""; inp.dispatchEvent(new Event("input", { bubbles: true })); });
-    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 435);
+    await waitUntil(() => document.querySelectorAll(".r80-row").length === 435);
     await p.locator("#people-search").focus();
     await p.keyboard.type("anna", { delay: 40 });
-    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 5);
+    await waitUntil(count => document.querySelectorAll(".r80-row").length === count, matches.length);
+    assert.deepEqual(await renderedIDs(), matches, "keyboard and synthetic input return the same matches");
     assert.equal(await p.locator("#people-search").inputValue(), "anna");
     assert.equal(await p.evaluate(() => document.activeElement && document.activeElement.id), "people-search", "typed keys keep focus in the search box");
-    assert.equal(await p.locator(".r80-status").textContent(), "5 of 435 colleagues match · U.S. House");
+    assert.equal(await p.locator(".r80-status").textContent(), `${matches.length} of 435 colleagues match · U.S. House`);
     const tClear = await p.evaluate(async () => {
       const t0 = performance.now(), inp = document.querySelector("#people-search");
       inp.value = ""; inp.dispatchEvent(new Event("input", { bubbles: true }));
@@ -87,7 +105,6 @@ const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.flo
     assert.equal(sort2.rows, 435, "sort keeps all 435 rows after the fill finishes");
     assert.equal(sort2.sort, "name", "column click changes the sort");
     assert.equal(sort2.focus, "name", "sort keeps keyboard focus on the column button");
-    assert.ok(sort2.first < 90, `first painted frame after a sort click ${sort2.first} ms must be under 90 ms`);
     const measureSelect = async (value, expectedRows) => p.evaluate(async ({ value, expectedRows }) => {
       const fp = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
       const sel = document.querySelector("#people-party"); sel.focus();
@@ -101,10 +118,8 @@ const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.flo
     assert.ok(partyD2.rows > 0 && partyD2.rows < 435, "party filter reduces the roster");
     assert.equal(partyD2.allD, true, "only Democratic colleagues remain after the fill");
     assert.equal(partyD2.focus, "people-party", "party filter keeps focus on the select");
-    assert.ok(partyD2.first < 90, `first painted frame after a party filter ${partyD2.first} ms must be under 90 ms`);
     const partyAll2 = await measureSelect("all", 435);
     assert.equal(partyAll2.rows, 435, "clearing the party filter restores all 435 rows");
-    assert.ok(partyAll2.first < 90, `first painted frame after clearing the filter ${partyAll2.first} ms must be under 90 ms`);
     // Keyboard End reaches the last row once the roster has filled.
     const endFocus = await p.evaluate(async () => {
       const first = document.querySelector(".r80-row"); first.focus();
@@ -116,7 +131,7 @@ const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.flo
     await p.evaluate(() => document.querySelector(".r80-row").focus());
     // Party filter updates the visible desk roster through peopleRefresh().
     await p.selectOption("#people-party", "D");
-    await p.waitForFunction(() => { const n = window.S80snap().shown; return n > 0 && n < 435 && document.querySelectorAll(".r80-row").length === n; });
+    await waitUntil(() => { const n = window.S80snap().shown; return n > 0 && n < 435 && document.querySelectorAll(".r80-row").length === n; });
     const filtered = await p.evaluate(() => {
       const rows = [...document.querySelectorAll(".r80-row")], snap = window.S80snap();
       return { rows: rows.length, snap, allD: rows.every(r => (who(Number(r.dataset.r80Row)) || {}).p === "D"), status: document.querySelector(".r80-status").textContent };
@@ -126,26 +141,26 @@ const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.flo
     assert.equal(filtered.allD, true, "only Democratic colleagues remain");
     assert.equal(filtered.status, `${filtered.rows} of 435 colleagues match · U.S. House`);
     await p.selectOption("#people-party", "all");
-    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 435);
+    await waitUntil(() => document.querySelectorAll(".r80-row").length === 435);
     // Column sort button and sort select still work after the refresh change.
     await p.locator('[data-r80-col="role"]').click();
-    await p.waitForFunction(() => window.S80snap().sort === "role" && document.querySelectorAll(".r80-row").length === 435);
+    await waitUntil(() => window.S80snap().sort === "role" && document.querySelectorAll(".r80-row").length === 435);
     assert.equal(await p.locator("#people-sort").inputValue(), "role", "column sort updates the sort select");
     await p.locator('[data-r80-col="name"]').click();
-    await p.waitForFunction(() => window.S80snap().sort === "name" && document.querySelectorAll(".r80-row").length === 435);
+    await waitUntil(() => window.S80snap().sort === "name" && document.querySelectorAll(".r80-row").length === 435);
     assert.equal(await p.locator("#people-sort").inputValue(), "name", "column sort updates the sort select");
     await p.selectOption("#people-sort", "role");
-    await p.waitForFunction(() => window.S80snap().sort === "role");
+    await waitUntil(() => window.S80snap().sort === "role");
     // No-match state still appears and clears.
     await p.evaluate(() => { const inp = document.querySelector("#people-search"); inp.value = "zzzz-no-such-member"; inp.dispatchEvent(new Event("input", { bubbles: true })); });
-    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 0 && !!document.querySelector(".r80-empty"));
+    await waitUntil(() => document.querySelectorAll(".r80-row").length === 0 && !!document.querySelector(".r80-empty"));
     await p.evaluate(() => { const inp = document.querySelector("#people-search"); inp.value = ""; inp.dispatchEvent(new Event("input", { bubbles: true })); });
-    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 435);
+    await waitUntil(() => document.querySelectorAll(".r80-row").length === 435);
     // Clear filters: the empty-state button and the bar button clear in place, keep focus and restore all rows.
     await p.evaluate(() => { const inp = document.querySelector("#people-search"); inp.value = "zzzz-no-such-member"; inp.dispatchEvent(new Event("input", { bubbles: true })); });
-    await p.waitForFunction(() => !!document.querySelector(".r80-empty [data-r80-clear]"));
+    await waitUntil(() => !!document.querySelector(".r80-empty [data-r80-clear]"));
     await p.locator(".r80-empty [data-r80-clear]").click();
-    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 435, null, { timeout: 6000 });
+    await waitUntil(() => document.querySelectorAll(".r80-row").length === 435, null, { timeout: 6000 });
     const clearEmpty = await p.evaluate(() => {
       const ae = document.activeElement, v = s => { const e = document.querySelector(s); return e ? e.value : null; }, sn = window.S80snap();
       return { rows: document.querySelectorAll(".r80-row").length, activeRow: ae && ae.getAttribute && ae.getAttribute("data-r80-row"), focusRow: ae && ae.dataset ? ae.dataset.r80Row || null : null, q: v("#people-search"), party: v("#people-party"), trust: v("#people-trust"), sort: v("#people-sort"), hist: sn.hist, grp: sn.grp, status: (document.querySelector(".r80-status") || {}).textContent };
@@ -157,10 +172,10 @@ const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.flo
     assert.ok(clearEmpty.focusRow && clearEmpty.focusRow === clearEmpty.activeRow, `empty-state Clear filters moves focus to the first colleague (${clearEmpty.focusRow} !== ${clearEmpty.activeRow})`);
     // Bar Clear filters with the party filter active (party R).
     await p.selectOption("#people-party", "R");
-    await p.waitForFunction(() => { const n = window.S80snap().shown; return n > 0 && n < 435; });
+    await waitUntil(() => { const n = window.S80snap().shown; return n > 0 && n < 435; });
     const barBtn = p.locator(".people-filters button.s", { hasText: "Clear filters" });
     await barBtn.click();
-    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 435, null, { timeout: 6000 });
+    await waitUntil(() => document.querySelectorAll(".r80-row").length === 435, null, { timeout: 6000 });
     const clearBar = await p.evaluate(() => {
       const ae = document.activeElement, v = s => { const e = document.querySelector(s); return e ? e.value : null; }, sn = window.S80snap();
       return { rows: document.querySelectorAll(".r80-row").length, focusText: ae ? (ae.textContent || "").trim() : "", focusInFilters: !!(ae && ae.closest && ae.closest(".people-filters")), q: v("#people-search"), party: v("#people-party"), trust: v("#people-trust"), sort: v("#people-sort"), hist: sn.hist, status: (document.querySelector(".r80-status") || {}).textContent };
@@ -213,7 +228,6 @@ const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.flo
     assert.equal(dossier.closed.stillOn, false, "the closed row is no longer marked selected");
     assert.equal(dossier.closed.pressed, "false", "the closed row is not pressed");
     assert.equal(dossier.closed.rows, 435, "closing keeps all 435 rows");
-    assert.ok(dossier.closed.ms < 60, `closing a dossier painted in ${dossier.closed.ms} ms, must be under 60 ms`);
     assert.equal(dossier.esc.drawer, false, "Escape closes the pinned dossier");
     assert.equal(dossier.esc.nodoss, true, "Escape restores the empty dossier hint");
     assert.equal(dossier.esc.hintHidden, false, "Escape shows the empty dossier hint");
@@ -297,7 +311,6 @@ const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.flo
     assert.equal(chamber.sh.focusTab, true, "the State House tab keeps keyboard focus");
     assert.equal(chamber.sh.focusText, "State House", "focus stays on the clicked State House tab");
     assert.equal(chamber.sh.scrollTop, 0, "switching chamber returns the roster to the top");
-    assert.ok(chamber.sh.first < 90, `first painted frame after a chamber switch ${chamber.sh.first} ms must be under 90 ms`);
     assert.equal(chamber.house.rows, 435, "the U.S. House tab shows its 435 members");
     assert.deepEqual(chamber.house.on, ["U.S. House"], "the U.S. House tab is marked active");
     assert.equal(chamber.house.focusTab, true, "the U.S. House tab keeps keyboard focus");
@@ -308,6 +321,13 @@ const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.flo
     assert.deepEqual(errors, [], "no page errors");
     const receipt = { schema: "republic.ch153.people-search-performance/1", root, viewport: "1440x900", typing, medianKeyPaintMs: median(typing.keyTimes), clearPaintedMs: tClear, sortClick: sort2, partyD: partyD2, partyAll: partyAll2, endFocus, filtered, clearEmpty, clearBar, dossier, keepOpen, chamber, saveRngParity: true, errors };
     if (out) { fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(receipt, null, 2) + "\n"); }
+    // Collect the entire interaction trace even when an early frame misses its budget.
+    assert.ok(median(typing.keyTimes) < 70, `median per-key paint ${median(typing.keyTimes)} ms must be under 70 ms`);
+    assert.ok(sort2.first < 90, `first painted frame after a sort click ${sort2.first} ms must be under 90 ms`);
+    assert.ok(partyD2.first < 90, `first painted frame after a party filter ${partyD2.first} ms must be under 90 ms`);
+    assert.ok(partyAll2.first < 90, `first painted frame after clearing the filter ${partyAll2.first} ms must be under 90 ms`);
+    assert.ok(dossier.closed.ms < 60, `closing a dossier painted in ${dossier.closed.ms} ms, must be under 60 ms`);
+    assert.ok(chamber.sh.first < 90, `first painted frame after a chamber switch ${chamber.sh.first} ms must be under 90 ms`);
     console.log("PASS", JSON.stringify({ medianKeyPaintMs: receipt.medianKeyPaintMs, keyTimes: typing.keyTimes, settleAfterLastKey: typing.settleAfterLastKey, clearPaintedMs: tClear, sortClick: { first: sort2.first, total: sort2.total, atPaint: sort2.atPaint, focus: sort2.focus }, partyD: { first: partyD2.first, total: partyD2.total, rows: partyD2.rows }, partyAll: { first: partyAll2.first, total: partyAll2.total }, filteredRows: filtered.rows, clearEmptyFocus: clearEmpty.focusRow, clearBarFocus: clearBar.focusText, dossier: { openMs: dossier.opened.ms, openY: dossier.opened.y, closeMs: dossier.closed.ms, closeY: dossier.closed.y, closeFocus: dossier.closed.focusRow, escFocus: dossier.esc.focusRow }, switching: { drawers: switching.drawers, focusRow: switching.focusRow === String(switching.b), scrollDelta: switching.scrollDelta }, keepOpen: { rows: keepOpen.rows, drawer: keepOpen.drawer, hintHidden: keepOpen.hintHidden, focusCol: keepOpen.focusCol }, chamber: { shFirst: chamber.sh.first, shFocus: chamber.sh.focusText, houseFirst: chamber.house.first, houseFocus: chamber.house.focusText }, saveRngParity: true, errors }));
   } finally {
     await ctx.close(); await browser.close(); await new Promise(r => server.server.close(r));

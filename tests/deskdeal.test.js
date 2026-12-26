@@ -5,7 +5,7 @@ const setup = (seed = 31) => {
   const g = newGame("OH", "D", seed); g.run("render=function(){};lbills=function(){};scandal=function(){};G.bills=[];G.off=1;syncSeat();G.cap=9;G.dl=[]");
   const spId = g.run("(members('SH').find(m=>!m.P&&m.p!=G.me.p)||members('SH').find(m=>!m.P)).id");
   // a legislator's own bill that has passed both chambers and awaits the governor
-  g.run(`(function(){const m=who(${spId});const b=mkB('Rural Road Act',[{t:'sp',k:'inf',d:1}],{id:m.id,p:m.p},h0(),G.bid++);fileBill(b,'SH',false);b.st='exec';b.fin=b.p;b.ver.SH=b.p;b.rc.push({q:0,ch:'SH',kind:'passage',y:70,n:20,p:0,nv:10});b.rc.push({q:0,ch:'SS',kind:'passage',y:20,n:10,p:0,nv:0});G.bills.push(b)})()`);
+  g.run(`(function(){const m=who(${spId});const b=mkB('Rural Road Act',[{t:'sp',k:'inf',d:1}],{id:m.id,p:m.p},h0(),G.bid++);fileBill(b,'SH',false);b.st='exec';b.fin=b.p;b.ver.SH=b.p;b.rc.push({q:0,ch:'SH',kind:'passage',y:70,n:20,p:0,nv:10});b.rc.push({q:0,ch:'SS',kind:'passage',y:20,n:10,p:0,nv:0});})()`);
   return { g, spId, bid: g.run("G.bills[0].id") };
 };
 test("signing a bill you promised to sign keeps your word and the sponsor remembers", () => {
@@ -41,7 +41,7 @@ test("the desk panel shows the sponsor, the override margin and the promise", ()
 });
 test("in a conversation about the executive's own request, trading means promising to sign", () => {
   const { g, spId, bid } = setup(35);
-  const rb = g.run(`(function(){const lead=who(${spId});const b=mkB('Budget Fix',[{t:'sp',k:'inf',d:1}],{id:lead.id,p:lead.p},h0(),G.bid++);fileBill(b,'SH',true);G.bills.push(b);return b.id})()`);
+  const rb = g.run(`(function(){const lead=who(${spId});const b=mkB('Budget Fix',[{t:'sp',k:'inf',d:1}],{id:lead.id,p:lead.p},h0(),G.bid++);fileBill(b,'SH',true);return b.id})()`);
   g.run(`G.cv={mid:${spId},bid:${rb},lines:[],opts:[{id:'trade',l:'x'}],v:0,q:0}`);
   g.run("cvAct('trade')");
   const d = JSON.parse(g.run("JSON.stringify(G.dl.filter(d=>d.by=='me'))"));
@@ -49,7 +49,7 @@ test("in a conversation about the executive's own request, trading means promisi
 });
 test("the Executive tab lists the legislative program: control, leaders, requests and bills awaiting a signature", () => {
   const { g, spId } = setup(36);
-  g.run(`(function(){const lead=who(${spId});const b=mkB('Budget Fix',[{t:'sp',k:'inf',d:1}],{id:lead.id,p:lead.p},h0(),G.bid++);fileBill(b,'SH',true);G.bills.push(b)})()`);
+  g.run(`(function(){const lead=who(${spId});const b=mkB('Budget Fix',[{t:'sp',k:'inf',d:1}],{id:lead.id,p:lead.p},h0(),G.bid++);fileBill(b,'SH',true);})()`);
   const h = g.run("progH('S')");
   assert.match(h, /Your legislative program/); assert.match(h, /Budget Fix/); assert.match(h, /Rural Road Act/); assert.match(h, /awaiting your signature/);
   assert.match(h, /controls it/); assert.match(h, /relationship (close|friendly|neutral|cool|hostile)/);
@@ -58,7 +58,7 @@ test("the Executive tab lists the legislative program: control, leaders, request
 });
 test("player text in a bill title is escaped in the program", () => {
   const { g, spId } = setup(37);
-  g.run(`(function(){const lead=who(${spId});const b=mkB('<img src=x>',[{t:'sp',k:'inf',d:1}],{id:lead.id,p:lead.p},h0(),G.bid++);fileBill(b,'SH',true);G.bills.push(b)})()`);
+  g.run(`(function(){const lead=who(${spId});const b=mkB('<img src=x>',[{t:'sp',k:'inf',d:1}],{id:lead.id,p:lead.p},h0(),G.bid++);fileBill(b,'SH',true);})()`);
   const html = g.run("progH('S')");
   assert.ok(!/<img src=x>/.test(html), "the raw tag never reaches the page");
   assert.match(html, /&lt;img src=x&gt;/, "the title is shown, escaped (a page that drops the bill would pass the check above for the wrong reason)");

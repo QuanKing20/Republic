@@ -10,10 +10,12 @@ const env = browser ? {...process.env, REPUBLIC_BROWSER:browser, CHROMIUM_EXECUT
 const checks = [
   ["ch156-runtime-http"],
   ["ch154a-packaged-graphics", "--strict-profile", "--no-shots"],
+  ["ch160a-desktop-polish", "--strict-profile", "--no-shots"], ["desktop-platform-limit"],
   ["desktop-project-stories"], ["desktop-roster-navigation"],
   ["desktop-funding"], ["desktop-poll-accuracy"], ["desktop-poll-sections"], ["desktop-holdout"],
   ["ch151-interrupted-saves"], ["ch151-save-upgrades"],
   ["ch151-two-tab-slots"], ["ch151-backup-transfer"],
+  ["ch153-ch79-incremental"], ["ch153-people-search-performance"],
   ["ch154b-roster-fill-regression"]
 ];
 const failures = [];

@@ -5,7 +5,10 @@ const { runtime, ROOT } = require("./lib/desktop-runtime.js");
 function game(seed, q) {
   const run = runtime(ROOT);
   run(`render=()=>{};startFresh();newGame(${JSON.stringify({ st: "OH", pt: "D", sd: seed, nm: "Dana Whitfield", start: "office", age: 40, se: "comp" })});G.intro=0;MN.on=0;G.inbox=[]`);
-  for (let i = 0; i < q; i++) run("try{G.mm=[];if(G.en)enClose();G.inbox=[];tick(1)}catch(e){}");
+  for (let i = 0; i < q; i++) {
+    run("G.mm=[];if(G.en)enClose();G.inbox=[];tick(1)");
+    assert.equal(run("G.n.q"), i + 1, "simulation must advance one quarter");
+  }
   return run;
 }
 test("a law names its sponsor only where the game recorded one, and never for executive orders", () => {

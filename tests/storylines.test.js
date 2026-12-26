@@ -146,7 +146,7 @@ test("housing stories start in the player's home state only under real housing s
 test("budget standoff: needs thin reserves and an opposing legislature, branches, and a state with no line-item veto cannot strike items", () => {
   const g = gov("OH", "D", 860);
   g.run("G.me.budq=undefined;G.n.q=Math.max(G.n.q,8);G.S.OH.res=0");
-  g.run("members('SH').forEach(m=>{m.p='R'})"); // an opposing house
+  g.run("members('SH').filter(m=>!m.P).forEach(m=>{m.p='R'})"); // an opposing house
   let started = false; for (let i = 0; i < 80 && !started; i++) { g.run("G.n.q++;G.me.budq=undefined;budTick()"); started = g.run("sxOpen().some(s=>s.k=='bud')"); }
   assert.ok(started, "starts with thin reserves and a house run by the other party");
   const sid = g.run("sxOpen().find(s=>s.k=='bud').id"), r0 = g.run("sxRes('OH')");
@@ -180,7 +180,7 @@ test("budget standoff runs start to finish in a real career, with and without a 
     assert.deepEqual(seen.slice(0, 2), [0, 1], st + ": the first decision, then the deadline decision three quarters later");
     assert.ok(stage1 && ended, st + ": the standoff ends after the second decision");
   }
-  const g = gov("OH", "D", 860); g.run("members('SH').forEach(m=>{m.p='R'});G.me.budq=undefined;G.n.q=Math.max(G.n.q,8)");
+  const g = gov("OH", "D", 860); g.run("members('SH').filter(m=>!m.P).forEach(m=>{m.p='R'});G.me.budq=undefined;G.n.q=Math.max(G.n.q,8)");
   const R = +g.run("(budR(G.home).rev)"); g.run(`G.S.OH.res=${0.07 * R}/G.S.OH.pop`); let n = 0; for (let i = 0; i < 60; i++) { g.run("G.n.q++;G.me.budq=undefined;budTick()"); n += g.run("sxOpen().some(s=>s.k=='bud')") ? 1 : 0; g.run("sxOpen().filter(s=>s.k=='bud').forEach(s=>s.open=0)"); }
   assert.equal(n, 0, "7% of revenue in reserve is healthy enough");
   g.run(`G.S.OH.res=${0.05 * R}/G.S.OH.pop`); let m = 0; for (let i = 0; i < 60 && !m; i++) { g.run("G.n.q++;G.me.budq=undefined;budTick()"); m = g.run("sxOpen().some(s=>s.k=='bud')") ? 1 : 0; }

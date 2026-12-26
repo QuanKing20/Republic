@@ -20,12 +20,17 @@ async function run(b, st, seed, mood) {
   await p.locator("#main-content").waitFor({ state: "visible" });
   const step = async () => { await p.click("#bar button.big"); await p.waitForTimeout(250); for (let k = 0; k < 4; k++) { const c = p.getByRole("button", { name: /^(Continue|Close|Got it|Skip to results|Next report)/ }); if (await c.first().isVisible().catch(() => 0)) { await c.first().click().catch(() => { }); await p.waitForTimeout(80); } else break; } };
   for (let i = 0; i < 4; i++) await step();
-  const before = await p.evaluate((mood) => { G.me.dl = 30; if (G.me.dst) G.me.dst.dl = 30; if (G.camp) G.camp.dl = 30; const h = G.S[G.home]; h.mood = mood; G.n.mood = mood; return G.ld.SH.maj; }, mood);
+  // Give the pre-election majority vulnerable districts, as in the governor
+  // scenario. Leave the seat counts and actual election outcomes untouched.
+  const before = await p.evaluate((mood) => {
+    if (mood > 0) G.leg.filter(m => m.p === "D" && !m.P)
+      .sort((a,b) => a.dl - b.dl).slice(0,12).forEach(m => { m.dl = -12; });
+    G.me.dl = 30; if (G.me.dst) G.me.dst.dl = 30; if (G.camp) G.camp.dl = 30; const h = G.S[G.home]; h.mood = mood; G.n.mood = mood; return G.ld.SH.maj; }, mood);
   for (let i = 0; i < 3; i++) await step();
   return await p.evaluate((before) => ({ before, after: G.ld.SH.maj, held: G.off >= 0, cons: G.en && G.en.cons || "", news: G.news.map(n => n.h) }), before);
 }
 test("a chamber that changes hands is announced and explained to the player", { skip: pw ? false : "playwright is not installed", timeout: 240000 }, async () => {
-  const b = await pw.chromium.launch();
+  const b = await pw.chromium.launch({executablePath:process.env.REPUBLIC_BROWSER || process.env.CHROMIUM_EXECUTABLE || undefined});
   try {
     const r = await run(b, "MI", 67, 1);
     assert.equal(r.before, "D"); assert.equal(r.after, "R"); assert.ok(r.held, "the player kept the seat");
@@ -38,7 +43,7 @@ test("a chamber that changes hands is announced and explained to the player", { 
 });
 
 test("a governor is told what a chamber change means for the budget and appointments", { skip: pw ? false : "playwright is not installed", timeout: 240000 }, async () => {
-  const b = await pw.chromium.launch();
+  const b = await pw.chromium.launch({executablePath:process.env.REPUBLIC_BROWSER || process.env.CHROMIUM_EXECUTABLE || undefined});
   try {
     const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
     p.setDefaultTimeout(10000);
