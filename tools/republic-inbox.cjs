@@ -4,7 +4,7 @@
 const {spawnSync} = require('node:child_process');
 const {setTimeout: delay} = require('node:timers/promises');
 const endpoint = 'repos/QuanKing20/Republic/issues/856/comments';
-const roles = ['chatgpt','buff1','buff2','claude','localdev','localqa'];
+const roles = ['chatgpt','buff1','buff2','claude','localdev','localqa','opencode'];
 const keyPattern = /^[A-Za-z0-9_-]{1,64}$/;
 const proof = /https:\/\/github\.com\/QuanKing20\/Republic\/(?:issues\/(?:63|65)#issuecomment-\d+|pull\/\d+|commit\/[a-f0-9]{40}|actions\/runs\/\d+)(?=$|[\s/#?])/;
 function apply(tasks, body, id) {
@@ -55,7 +55,7 @@ function inbox(map,role) {
   return [...map.values()].filter(t => t.to === role && !['DONE','CANCEL'].includes(t.status));
 }
 async function run([role,op='inbox',arg,...words]) {
-  if (!roles.includes(role)) throw Error('Specify chatgpt, buff1, buff2, claude, localdev or localqa');
+  if (!roles.includes(role)) throw Error('Specify chatgpt, buff1, buff2, claude, localdev, localqa or opencode');
   if (op === 'wait') {
     // Return on a new incoming request OR a reply to any task I sent.
     const initial = read();

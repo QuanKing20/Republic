@@ -103,3 +103,9 @@ The cloud environment blocks outbound hosts by default. Access is granted per ne
 ## Open questions for the owner
 - Which pull request to merge next, and whether the AI-painted portraits replace the shipped painter once the library passes review.
 - Whether the OpenRAIL-M model licence use restrictions are acceptable for the release (read `docs/research/portrait-ai.md`).
+
+## Worker review evidence
+
+Run `node tools/republic-review.cjs` with Node and GitHub CLI read access. This command reads all pages of #856, looks up current PR heads and verifies the linked #63 comments for V3 review requests. It never sends replies or runs text from comments. The shared reader recognizes opencode on this branch. Older installed V3 clients still use the ChatGPT relay for OpenCode requests.
+
+A DONE reply ends a review. An inspect-findings entry still needs a human or coordinator to read the evidence. Review each distinct report once, check each referenced head and reproduce observations on the latest integration build before claiming a fix. Record the evidence ID, affected head, reproduction outcome and test or draft link in #65. A report about two revisions may have a different outcome for each. A closed or changed head is marked superseded. Missing or edited evidence and unreadable lookups are unresolved, never accepted. Passing automated tests cannot approve a merge.
