@@ -42,7 +42,15 @@ function gh(args,input) {
   if (p.status !== 0) throw Error('GitHub unavailable. Check gh auth and read #856 before retrying a write.');
   return JSON.parse(p.stdout);
 }
-const read = () => fold(gh([endpoint+'?per_page=100','--paginate','--slurp']).flat());
+function read() {
+  const rows = [];
+  for (let page=1; ;page++) {
+    const chunk = gh([endpoint+'?per_page=100&page='+page]);
+    if (!Array.isArray(chunk)) throw Error('Unexpected GitHub response');
+    rows.push(...chunk);
+    if (chunk.length < 100) return fold(rows);
+  }
+}
 function inbox(map,role) {
   return [...map.values()].filter(t => t.to === role && !['DONE','CANCEL'].includes(t.status));
 }
