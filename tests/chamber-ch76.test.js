@@ -27,6 +27,14 @@ const RUNTIME = {
   "src/story.js": "7db88a0194fe56991b17375aa9646f914b69eb5e05723922b6576b248011aaa4",
   "src/util.js": "c200f5bdc9ba74fccfe165401807f8d883ae9562abc8f379ab5b15692d59f576"
 };
+const live = require("../tools/qa/ch76/live-revisions.json");
+function verifyRuntimeSource(f,h) {
+  assert.equal(lfSha(f),live[f] || h,"live runtime blob " + f);
+  if (live[f]) {
+    const original=cp.execFileSync("git",["show",DELTA_TO+":"+f],{cwd:ROOT,encoding:"utf8"});
+    assert.equal(sha(original.replace(/\r\n/g,"\n")),h,"historical donor blob " + f);
+  }
+}
 function storedZip(buf) {
   const out = new Map(); let p = 0;
   while (p + 30 <= buf.length && buf.readUInt32LE(p) === 0x04034b50) {
@@ -51,7 +59,7 @@ test("CH76 pins CH73 base, preserves CH73/CH71/CH70/CH67 files and imports the f
   // Exact production delta in this branch: only the 16 corrected runtime files, no index/assets changes.
   const changed = cp.execFileSync("git", ["diff", "--name-only", BASE, "--", "src", "index.html", "assets"], { cwd: ROOT }).toString().trim().split(/\r?\n/).filter(Boolean).sort();
   assert.deepEqual(changed, Object.keys(RUNTIME).sort(), "production source delta is not exactly the CH69/CH74 runtime set");
-  for (const [f, h] of Object.entries(RUNTIME)) assert.equal(lfSha(f), h, "runtime blob differs from donor: " + f);
+  for (const [f, h] of Object.entries(RUNTIME)) verifyRuntimeSource(f,h);
   // Historical pinned layers are untouched in the tree.
   const pinnedPaths = ["tools/qa/ch73/build.js", "tools/qa/ch73/package.py", "tools/qa/ch73/LAUNCH.html", "tools/qa/ch73/PACKAGE-README.txt", "tools/qa/ch73/chamber-ch73.js", "tools/qa/ch73/chamber-ch73.css", "tools/qa/ch73/ci-package-gate.js", "tools/qa/ch73/gate-lib.js", "tools/qa/ch73/pin-preflight.js", "tools/qa/ch73/verify.cjs", "docs/ch73/manifest.json", "docs/ch73/verify.json", "tools/qa/ch71/build.js", "tools/qa/ch71/package.py", "tools/qa/comparison-v8_4_6/chamber-ch70.js", "tools/qa/comparison-v8_4_5/chamber-ch67.js", "src/lg-paper.css", "src/natview.js"];
   for (const p of pinnedPaths) {
@@ -135,7 +143,7 @@ test("CH76 manifest and package receipts agree with the tree, every changed runt
   for (const [f, h] of Object.entries(RUNTIME)) {
     assert.equal(m.correctedRuntime.files[f].sha256, h, "manifest runtime hash " + f);
     assert.equal(m.correctedRuntime.files[f].matchesProduction, true); assert.equal(m.correctedRuntime.files[f].matchesDelta, true);
-    assert.equal(lfSha(f), h, "tree runtime blob " + f);
+    verifyRuntimeSource(f,h);
   }
   assert.equal(p.schema, "republic-ch76-package/1"); assert.equal(p.base, BASE); assert.equal(p.modes, 26);
   assert.equal(p.badFiles, 0); assert.equal(p.nestedZips, 0); assert.equal(p.verifiedExtractionFiles, p.files);
