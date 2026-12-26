@@ -1,0 +1,1997 @@
+{
+  "when": "2026-12-26T01:33:56.363Z",
+  "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "root": "D:\\Documents\\Republic\\Republic-worktrees\\ch160a-base\\desktop-preview",
+  "packageReceipt": {
+    "files": 2096,
+    "hash": "b1711cb9729c8f8d9dba9f939d67c4cc797538dfcb6ceee8f8b94c19f3685cc9"
+  },
+  "tempInventoryMissing": [],
+  "configs": [
+    {
+      "label": "1280x720-100",
+      "width": 1280,
+      "height": 720,
+      "dpr": 1,
+      "ts": 100,
+      "tabs": {
+        "Office": {
+          "screen": "Office",
+          "scrollH": 4054,
+          "depthSteps": 8,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-career:1048x102.9"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Stories": {
+          "screen": "Stories",
+          "scrollH": 2415,
+          "depthSteps": 5,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-stories:1048x151.3"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "People": {
+          "screen": "People",
+          "scrollH": 12934,
+          "depthSteps": 24,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [],
+          "scrollOver": 0,
+          "keyboardStops": 10,
+          "people": {
+            "missing": false,
+            "stripVisible": true,
+            "items": 6,
+            "imgs": 6,
+            "shown": 0,
+            "rect": {
+              "x": 835,
+              "y": 86,
+              "width": 398,
+              "height": 58,
+              "top": 86,
+              "right": 1233,
+              "bottom": 144,
+              "left": 835
+            }
+          }
+        },
+        "Elections": {
+          "screen": "Elections",
+          "scrollH": 6235,
+          "depthSteps": 12,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-road:1048x492.1"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10,
+          "elections": {
+            "rkv": true,
+            "inRace": true,
+            "headTop": 855,
+            "roadTop": 79,
+            "fileTag": "SECTION",
+            "fileOpen": false,
+            "staffVisible": false,
+            "mapW": 1006,
+            "switchButtons": 4,
+            "fileText": "CAMPAIGN FILE everything else the standard Elections screen ",
+            "moveButtons": 23
+          }
+        },
+        "Chamber": {
+          "screen": "Legislature",
+          "scrollH": 2944,
+          "depthSteps": 6,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Draft": {
+          "screen": "Draft",
+          "scrollH": 913,
+          "depthSteps": 2,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Laws": {
+          "screen": "Laws",
+          "scrollH": 1394,
+          "depthSteps": 3,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-laws:1048x280.7"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Executive": {
+          "screen": "Executive",
+          "scrollH": 2065,
+          "depthSteps": 4,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-exec:1048x367.1"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Courts": {
+          "screen": "Courts",
+          "scrollH": 2383,
+          "depthSteps": 5,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-courts:1048x287.8"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Justice": {
+          "screen": "Justice",
+          "scrollH": 2640,
+          "depthSteps": 5,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-justice:1048x193.2"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10,
+          "justice": {
+            "w": 1048,
+            "h": 193,
+            "cw": 515,
+            "rowW": 1014,
+            "stages": 5,
+            "minW": 613,
+            "rows": 1,
+            "overlap": true,
+            "overflow": 0,
+            "display": "block",
+            "span": "none"
+          }
+        },
+        "Nation": {
+          "screen": "State",
+          "scrollH": 2212,
+          "depthSteps": 4,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-nation:1048x206.9"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Economy": {
+          "screen": "Economy",
+          "scrollH": 3613,
+          "depthSteps": 7,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-econ:1048x376.2"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 5
+        },
+        "Energy": {
+          "screen": "Energy",
+          "scrollH": 3363,
+          "depthSteps": 7,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-energy:1048x302.4"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Press": {
+          "screen": "News",
+          "scrollH": 2265,
+          "depthSteps": 4,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-press:1002.5x196.7"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10,
+          "press": {
+            "Broadcast": {
+              "cls": "mp mp-B",
+              "over": 0,
+              "clipped": [],
+              "text": 2831
+            },
+            "Print": {
+              "cls": "mp mp-A",
+              "over": 0,
+              "clipped": [],
+              "text": 2581
+            },
+            "poll-overview": {
+              "over": 0,
+              "clipped": [],
+              "text": 982,
+              "tables": 0,
+              "charts": 0,
+              "tab": "1"
+            },
+            "poll-records": {
+              "over": 0,
+              "clipped": [],
+              "text": 501,
+              "tables": 2,
+              "charts": 0,
+              "tab": "1"
+            },
+            "poll-detail": {
+              "over": 0,
+              "clipped": [],
+              "text": 3299,
+              "tables": 1,
+              "charts": 1,
+              "tab": "1"
+            }
+          }
+        },
+        "History": {
+          "screen": "History",
+          "scrollH": 2098,
+          "depthSteps": 4,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-record:1048x381.6"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 9
+        }
+      },
+      "press": {},
+      "modals": [
+        {
+          "name": "Help",
+          "missing": false,
+          "cls": "drawer gdw nw",
+          "w": 1040,
+          "h": 720,
+          "x": 240,
+          "y": 0,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        },
+        {
+          "name": "Designs",
+          "missing": false,
+          "cls": "DIALOG",
+          "w": 480,
+          "h": 648,
+          "x": 400,
+          "y": 36,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        },
+        {
+          "name": "Menu",
+          "missing": false,
+          "cls": "drawer nw",
+          "w": 520,
+          "h": 720,
+          "x": 760,
+          "y": 0,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        },
+        {
+          "name": "Main menu",
+          "missing": false,
+          "cls": "op op-C op-main",
+          "w": 1280,
+          "h": 720,
+          "x": 0,
+          "y": 0,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        }
+      ],
+      "runtimeErrors": []
+    },
+    {
+      "label": "1280x720-125",
+      "width": 1024,
+      "height": 576,
+      "dpr": 1.25,
+      "ts": 100,
+      "tabs": {
+        "Office": {
+          "screen": "Office",
+          "scrollH": 4153,
+          "depthSteps": 10,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-career:916x102.9"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Stories": {
+          "screen": "Stories",
+          "scrollH": 2510,
+          "depthSteps": 6,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-stories:916x151.3"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "People": {
+          "screen": "People",
+          "scrollH": 13062,
+          "depthSteps": 31,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [],
+          "scrollOver": 0,
+          "keyboardStops": 10,
+          "people": {
+            "missing": false,
+            "stripVisible": true,
+            "items": 4,
+            "imgs": 4,
+            "shown": 0,
+            "rect": {
+              "x": 715,
+              "y": 133.984375,
+              "width": 262,
+              "height": 58,
+              "top": 133.984375,
+              "right": 977,
+              "bottom": 191.984375,
+              "left": 715
+            }
+          }
+        },
+        "Elections": {
+          "screen": "Elections",
+          "scrollH": 6477,
+          "depthSteps": 16,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-road:916x492.1"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10,
+          "elections": {
+            "rkv": true,
+            "inRace": true,
+            "headTop": 919,
+            "roadTop": 127,
+            "fileTag": "SECTION",
+            "fileOpen": false,
+            "staffVisible": false,
+            "mapW": 874,
+            "switchButtons": 4,
+            "fileText": "CAMPAIGN FILE everything else the standard Elections screen ",
+            "moveButtons": 23
+          }
+        },
+        "Chamber": {
+          "screen": "Legislature",
+          "scrollH": 3146,
+          "depthSteps": 8,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Draft": {
+          "screen": "Draft",
+          "scrollH": 956,
+          "depthSteps": 3,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Laws": {
+          "screen": "Laws",
+          "scrollH": 1782,
+          "depthSteps": 4,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-laws:916x280.7"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Executive": {
+          "screen": "Executive",
+          "scrollH": 2163,
+          "depthSteps": 5,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-exec:916x417.4"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Courts": {
+          "screen": "Courts",
+          "scrollH": 2551,
+          "depthSteps": 6,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-courts:916x302.2"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Justice": {
+          "screen": "Justice",
+          "scrollH": 5277,
+          "depthSteps": 13,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-justice:916x851.7"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10,
+          "justice": {
+            "w": 916,
+            "h": 852,
+            "cw": 914,
+            "rowW": 882,
+            "stages": 5,
+            "minW": 441,
+            "rows": 3,
+            "overlap": false,
+            "overflow": 0,
+            "display": "block",
+            "span": "none"
+          }
+        },
+        "Nation": {
+          "screen": "State",
+          "scrollH": 2419,
+          "depthSteps": 6,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-nation:916x335.5"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Economy": {
+          "screen": "Economy",
+          "scrollH": 3809,
+          "depthSteps": 9,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-econ:916x534.1"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 5
+        },
+        "Energy": {
+          "screen": "Energy",
+          "scrollH": 3766,
+          "depthSteps": 9,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-energy:916x528.3"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Press": {
+          "screen": "News",
+          "scrollH": 2347,
+          "depthSteps": 6,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-press:878x196.7"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10,
+          "press": {
+            "Broadcast": {
+              "cls": "mp mp-B",
+              "over": 0,
+              "clipped": [],
+              "text": 2831
+            },
+            "Print": {
+              "cls": "mp mp-A",
+              "over": 0,
+              "clipped": [],
+              "text": 2581
+            },
+            "poll-overview": {
+              "over": 0,
+              "clipped": [],
+              "text": 982,
+              "tables": 0,
+              "charts": 0,
+              "tab": "1"
+            },
+            "poll-records": {
+              "over": 0,
+              "clipped": [],
+              "text": 501,
+              "tables": 2,
+              "charts": 0,
+              "tab": "1"
+            },
+            "poll-detail": {
+              "over": 0,
+              "clipped": [],
+              "text": 3299,
+              "tables": 1,
+              "charts": 1,
+              "tab": "1"
+            }
+          }
+        },
+        "History": {
+          "screen": "History",
+          "scrollH": 2342,
+          "depthSteps": 6,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-record:916x348.6"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 9
+        }
+      },
+      "press": {},
+      "modals": [
+        {
+          "name": "Help",
+          "missing": false,
+          "cls": "drawer gdw nw",
+          "w": 1024,
+          "h": 576,
+          "x": 0,
+          "y": 0,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        },
+        {
+          "name": "Designs",
+          "missing": false,
+          "cls": "DIALOG",
+          "w": 480,
+          "h": 518,
+          "x": 272,
+          "y": 29,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        },
+        {
+          "name": "Menu",
+          "missing": false,
+          "cls": "drawer nw",
+          "w": 520,
+          "h": 576,
+          "x": 504,
+          "y": 0,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        },
+        {
+          "name": "Main menu",
+          "missing": false,
+          "cls": "op op-C op-main",
+          "w": 1024,
+          "h": 576,
+          "x": 0,
+          "y": 0,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        }
+      ],
+      "runtimeErrors": []
+    },
+    {
+      "label": "1440x900-100",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "ts": 100,
+      "tabs": {
+        "Office": {
+          "screen": "Office",
+          "scrollH": 3485,
+          "depthSteps": 5,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-career:1192x102.9"
+          ],
+          "scrollOver": 0
+        },
+        "Stories": {
+          "screen": "Stories",
+          "scrollH": 2465,
+          "depthSteps": 4,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-stories:1192x188.2"
+          ],
+          "scrollOver": 0
+        },
+        "People": {
+          "screen": "People",
+          "scrollH": 12824,
+          "depthSteps": 19,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [],
+          "scrollOver": 0,
+          "people": {
+            "missing": false,
+            "stripVisible": true,
+            "items": 6,
+            "imgs": 6,
+            "shown": 0,
+            "rect": {
+              "x": 995,
+              "y": 62.5,
+              "width": 398,
+              "height": 58,
+              "top": 62.5,
+              "right": 1393,
+              "bottom": 120.5,
+              "left": 995
+            }
+          }
+        },
+        "Elections": {
+          "screen": "Elections",
+          "scrollH": 4576,
+          "depthSteps": 7,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-road:1192x492.1"
+          ],
+          "scrollOver": 0,
+          "elections": {
+            "rkv": true,
+            "inRace": true,
+            "headTop": 855,
+            "roadTop": 79,
+            "fileTag": "SECTION",
+            "fileOpen": false,
+            "staffVisible": false,
+            "mapW": 546,
+            "switchButtons": 4,
+            "fileText": "CAMPAIGN FILE everything else the standard Elections screen ",
+            "moveButtons": 23
+          }
+        },
+        "Chamber": {
+          "screen": "Legislature",
+          "scrollH": 2313,
+          "depthSteps": 4,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [],
+          "scrollOver": 0
+        },
+        "Draft": {
+          "screen": "Draft",
+          "scrollH": 1087,
+          "depthSteps": 2,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [],
+          "scrollOver": 0
+        },
+        "Laws": {
+          "screen": "Laws",
+          "scrollH": 1424,
+          "depthSteps": 2,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-laws:1192x304.7"
+          ],
+          "scrollOver": 0
+        },
+        "Executive": {
+          "screen": "Executive",
+          "scrollH": 1940,
+          "depthSteps": 3,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-exec:1192x360.4"
+          ],
+          "scrollOver": 0
+        },
+        "Courts": {
+          "screen": "Courts",
+          "scrollH": 2192,
+          "depthSteps": 3,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-courts:1192x287.8"
+          ],
+          "scrollOver": 0
+        },
+        "Justice": {
+          "screen": "Justice",
+          "scrollH": 2631,
+          "depthSteps": 4,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-justice:1192x179.5"
+          ],
+          "scrollOver": 0,
+          "justice": {
+            "w": 1192,
+            "h": 179,
+            "cw": 587,
+            "rowW": 1158,
+            "stages": 5,
+            "minW": 700,
+            "rows": 1,
+            "overlap": true,
+            "overflow": 0,
+            "display": "block",
+            "span": "none"
+          }
+        },
+        "Nation": {
+          "screen": "State",
+          "scrollH": 2197,
+          "depthSteps": 3,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-nation:1192x206.9"
+          ],
+          "scrollOver": 0
+        },
+        "Economy": {
+          "screen": "Economy",
+          "scrollH": 2709,
+          "depthSteps": 4,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-econ:1192x345"
+          ],
+          "scrollOver": 0
+        },
+        "Energy": {
+          "screen": "Energy",
+          "scrollH": 2891,
+          "depthSteps": 4,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-energy:1192x302.4"
+          ],
+          "scrollOver": 0
+        },
+        "Press": {
+          "screen": "News",
+          "scrollH": 2270,
+          "depthSteps": 4,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-press:1141.1x196.7"
+          ],
+          "scrollOver": 0,
+          "press": {
+            "Broadcast": {
+              "cls": "mp mp-B",
+              "over": 0,
+              "clipped": [],
+              "text": 2831
+            },
+            "Print": {
+              "cls": "mp mp-A",
+              "over": 0,
+              "clipped": [],
+              "text": 2581
+            },
+            "poll-overview": {
+              "over": 0,
+              "clipped": [],
+              "text": 982,
+              "tables": 0,
+              "charts": 0,
+              "tab": "1"
+            },
+            "poll-records": {
+              "over": 0,
+              "clipped": [],
+              "text": 501,
+              "tables": 2,
+              "charts": 0,
+              "tab": "1"
+            },
+            "poll-detail": {
+              "over": 0,
+              "clipped": [],
+              "text": 3299,
+              "tables": 1,
+              "charts": 1,
+              "tab": "1"
+            }
+          }
+        },
+        "History": {
+          "screen": "History",
+          "scrollH": 2126,
+          "depthSteps": 3,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-record:1192x417.6"
+          ],
+          "scrollOver": 0
+        }
+      },
+      "press": {},
+      "modals": [
+        {
+          "name": "Help",
+          "missing": false,
+          "cls": "drawer gdw nw",
+          "w": 1040,
+          "h": 900,
+          "x": 400,
+          "y": 0,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        },
+        {
+          "name": "Designs",
+          "missing": false,
+          "cls": "DIALOG",
+          "w": 480,
+          "h": 810,
+          "x": 480,
+          "y": 45,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        },
+        {
+          "name": "Menu",
+          "missing": false,
+          "cls": "drawer nw",
+          "w": 520,
+          "h": 900,
+          "x": 920,
+          "y": 0,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        },
+        {
+          "name": "Main menu",
+          "missing": false,
+          "cls": "op op-C op-main",
+          "w": 1440,
+          "h": 900,
+          "x": 0,
+          "y": 0,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        }
+      ],
+      "runtimeErrors": []
+    },
+    {
+      "label": "1440x900-125",
+      "width": 1152,
+      "height": 720,
+      "dpr": 1.25,
+      "ts": 100,
+      "tabs": {
+        "Office": {
+          "screen": "Office",
+          "scrollH": 4109,
+          "depthSteps": 8,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-career:920x102.9"
+          ],
+          "scrollOver": 0
+        },
+        "Stories": {
+          "screen": "Stories",
+          "scrollH": 2462,
+          "depthSteps": 5,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-stories:920x151.3"
+          ],
+          "scrollOver": 0
+        },
+        "People": {
+          "screen": "People",
+          "scrollH": 13041,
+          "depthSteps": 25,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [],
+          "scrollOver": 0,
+          "people": {
+            "missing": false,
+            "stripVisible": true,
+            "items": 6,
+            "imgs": 6,
+            "shown": 0,
+            "rect": {
+              "x": 707,
+              "y": 86,
+              "width": 398,
+              "height": 58,
+              "top": 86,
+              "right": 1105,
+              "bottom": 144,
+              "left": 707
+            }
+          }
+        },
+        "Elections": {
+          "screen": "Elections",
+          "scrollH": 6433,
+          "depthSteps": 12,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-road:920x492.1"
+          ],
+          "scrollOver": 0,
+          "elections": {
+            "rkv": true,
+            "inRace": true,
+            "headTop": 871,
+            "roadTop": 79,
+            "fileTag": "SECTION",
+            "fileOpen": false,
+            "staffVisible": false,
+            "mapW": 878,
+            "switchButtons": 4,
+            "fileText": "CAMPAIGN FILE everything else the standard Elections screen ",
+            "moveButtons": 23
+          }
+        },
+        "Chamber": {
+          "screen": "Legislature",
+          "scrollH": 3160,
+          "depthSteps": 6,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [],
+          "scrollOver": 0
+        },
+        "Draft": {
+          "screen": "Draft",
+          "scrollH": 908,
+          "depthSteps": 2,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [],
+          "scrollOver": 0
+        },
+        "Laws": {
+          "screen": "Laws",
+          "scrollH": 1446,
+          "depthSteps": 3,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-laws:920x280.7"
+          ],
+          "scrollOver": 0
+        },
+        "Executive": {
+          "screen": "Executive",
+          "scrollH": 2116,
+          "depthSteps": 4,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-exec:920x417.4"
+          ],
+          "scrollOver": 0
+        },
+        "Courts": {
+          "screen": "Courts",
+          "scrollH": 2501,
+          "depthSteps": 5,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-courts:920x302.2"
+          ],
+          "scrollOver": 0
+        },
+        "Justice": {
+          "screen": "Justice",
+          "scrollH": 2888,
+          "depthSteps": 6,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-justice:920x207"
+          ],
+          "scrollOver": 0,
+          "justice": {
+            "w": 920,
+            "h": 207,
+            "cw": 451,
+            "rowW": 886,
+            "stages": 5,
+            "minW": 537,
+            "rows": 1,
+            "overlap": true,
+            "overflow": 5,
+            "display": "block",
+            "span": "none"
+          }
+        },
+        "Nation": {
+          "screen": "State",
+          "scrollH": 2248,
+          "depthSteps": 4,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-nation:920x206.9"
+          ],
+          "scrollOver": 0
+        },
+        "Economy": {
+          "screen": "Economy",
+          "scrollH": 3635,
+          "depthSteps": 7,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-econ:920x407.4"
+          ],
+          "scrollOver": 0
+        },
+        "Energy": {
+          "screen": "Energy",
+          "scrollH": 3492,
+          "depthSteps": 7,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-energy:920x302.4"
+          ],
+          "scrollOver": 0
+        },
+        "Press": {
+          "screen": "News",
+          "scrollH": 2299,
+          "depthSteps": 5,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-press:878.8x196.7"
+          ],
+          "scrollOver": 0,
+          "press": {
+            "Broadcast": {
+              "cls": "mp mp-B",
+              "over": 0,
+              "clipped": [],
+              "text": 2831
+            },
+            "Print": {
+              "cls": "mp mp-A",
+              "over": 0,
+              "clipped": [],
+              "text": 2581
+            },
+            "poll-overview": {
+              "over": 0,
+              "clipped": [],
+              "text": 982,
+              "tables": 0,
+              "charts": 0,
+              "tab": "1"
+            },
+            "poll-records": {
+              "over": 0,
+              "clipped": [],
+              "text": 501,
+              "tables": 2,
+              "charts": 0,
+              "tab": "1"
+            },
+            "poll-detail": {
+              "over": 0,
+              "clipped": [],
+              "text": 3299,
+              "tables": 1,
+              "charts": 1,
+              "tab": "1"
+            }
+          }
+        },
+        "History": {
+          "screen": "History",
+          "scrollH": 2296,
+          "depthSteps": 5,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-record:920x349.6"
+          ],
+          "scrollOver": 0
+        }
+      },
+      "press": {},
+      "modals": [
+        {
+          "name": "Help",
+          "missing": false,
+          "cls": "drawer gdw nw",
+          "w": 1040,
+          "h": 720,
+          "x": 112,
+          "y": 0,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        },
+        {
+          "name": "Designs",
+          "missing": false,
+          "cls": "DIALOG",
+          "w": 480,
+          "h": 648,
+          "x": 336,
+          "y": 36,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        },
+        {
+          "name": "Menu",
+          "missing": false,
+          "cls": "drawer nw",
+          "w": 520,
+          "h": 720,
+          "x": 632,
+          "y": 0,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        },
+        {
+          "name": "Main menu",
+          "missing": false,
+          "cls": "op op-C op-main",
+          "w": 1152,
+          "h": 720,
+          "x": 0,
+          "y": 0,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        }
+      ],
+      "runtimeErrors": []
+    },
+    {
+      "label": "1280x720-200zoom",
+      "width": 640,
+      "height": 360,
+      "dpr": 2,
+      "ts": 100,
+      "tabs": {
+        "Office": {
+          "screen": "Office",
+          "scrollH": 5074,
+          "depthSteps": 22,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-career:556x151.5"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Stories": {
+          "screen": "Stories",
+          "scrollH": 4276,
+          "depthSteps": 18,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-stories:556x281.3"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "People": {
+          "screen": "People",
+          "scrollH": 13451,
+          "depthSteps": 57,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [],
+          "scrollOver": 0,
+          "keyboardStops": 10,
+          "people": {
+            "missing": false,
+            "stripVisible": true,
+            "items": 6,
+            "imgs": 6,
+            "shown": 0,
+            "rect": {
+              "x": 73,
+              "y": 130.484375,
+              "width": 554,
+              "height": 0,
+              "top": 130.484375,
+              "right": 627,
+              "bottom": 130.484375,
+              "left": 73
+            }
+          }
+        },
+        "Elections": {
+          "screen": "Elections",
+          "scrollH": 8133,
+          "depthSteps": 34,
+          "rootOver": 0,
+          "mainOver": 222,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-road:556x1091.4"
+          ],
+          "scrollOver": 222,
+          "keyboardStops": 10,
+          "elections": {
+            "rkv": true,
+            "inRace": true,
+            "headTop": 1447,
+            "roadTop": 75,
+            "fileTag": "SECTION",
+            "fileOpen": false,
+            "staffVisible": false,
+            "mapW": 514,
+            "switchButtons": 4,
+            "fileText": "CAMPAIGN FILE everything else the standard Elections screen ",
+            "moveButtons": 23
+          }
+        },
+        "Chamber": {
+          "screen": "Legislature",
+          "scrollH": 3761,
+          "depthSteps": 16,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Draft": {
+          "screen": "Draft",
+          "scrollH": 1790,
+          "depthSteps": 8,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Laws": {
+          "screen": "Laws",
+          "scrollH": 1783,
+          "depthSteps": 8,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-laws:556x341.9"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Executive": {
+          "screen": "Executive",
+          "scrollH": 2930,
+          "depthSteps": 13,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-exec:556x844.3"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Courts": {
+          "screen": "Courts",
+          "scrollH": 3666,
+          "depthSteps": 16,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-courts:556x792.3"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Justice": {
+          "screen": "Justice",
+          "scrollH": 5684,
+          "depthSteps": 24,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-justice:556x807.7"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10,
+          "justice": {
+            "w": 556,
+            "h": 808,
+            "cw": 554,
+            "rowW": 528,
+            "stages": 5,
+            "minW": 488,
+            "rows": 5,
+            "overlap": false,
+            "overflow": 0,
+            "display": "block",
+            "span": "none"
+          }
+        },
+        "Nation": {
+          "screen": "State",
+          "scrollH": 3274,
+          "depthSteps": 14,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-nation:556x302.8"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Economy": {
+          "screen": "Economy",
+          "scrollH": 4349,
+          "depthSteps": 19,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-econ:556x570.8"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 5
+        },
+        "Energy": {
+          "screen": "Energy",
+          "scrollH": 4966,
+          "depthSteps": 21,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-energy:556x577.4"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10
+        },
+        "Press": {
+          "screen": "News",
+          "scrollH": 3235,
+          "depthSteps": 14,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-press:518x171.3"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 10,
+          "press": {
+            "Broadcast": {
+              "cls": "mp mp-B",
+              "over": 0,
+              "clipped": [],
+              "text": 2759
+            },
+            "Print": {
+              "cls": "mp mp-A",
+              "over": 0,
+              "clipped": [],
+              "text": 2509
+            },
+            "poll-overview": {
+              "over": 0,
+              "clipped": [],
+              "text": 910,
+              "tables": 0,
+              "charts": 0,
+              "tab": "1"
+            },
+            "poll-records": {
+              "over": 0,
+              "clipped": [],
+              "text": 429,
+              "tables": 2,
+              "charts": 0,
+              "tab": "1"
+            },
+            "poll-detail": {
+              "over": 0,
+              "clipped": [],
+              "text": 3227,
+              "tables": 1,
+              "charts": 1,
+              "tab": "1"
+            }
+          }
+        },
+        "History": {
+          "screen": "History",
+          "scrollH": 3372,
+          "depthSteps": 14,
+          "rootOver": 0,
+          "mainOver": 0,
+          "clippedN": 0,
+          "cp": [
+            "cp cp-record:556x248"
+          ],
+          "scrollOver": 0,
+          "keyboardStops": 9
+        }
+      },
+      "press": {},
+      "modals": [
+        {
+          "name": "Help",
+          "missing": false,
+          "cls": "drawer gdw nw",
+          "w": 640,
+          "h": 360,
+          "x": 0,
+          "y": 0,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        },
+        {
+          "name": "Designs",
+          "missing": false,
+          "cls": "DIALOG",
+          "w": 480,
+          "h": 324,
+          "x": 80,
+          "y": 18,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        },
+        {
+          "name": "Menu",
+          "missing": false,
+          "cls": "drawer nw",
+          "w": 520,
+          "h": 360,
+          "x": 120,
+          "y": 0,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        },
+        {
+          "name": "Main menu",
+          "missing": false,
+          "cls": "op op-C op-main",
+          "w": 640,
+          "h": 360,
+          "x": 0,
+          "y": 0,
+          "fits": true,
+          "docOver": 0,
+          "closed": true
+        }
+      ],
+      "runtimeErrors": []
+    }
+  ],
+  "modals": [
+    {
+      "cfg": "1280x720-100",
+      "name": "Help",
+      "missing": false,
+      "cls": "drawer gdw nw",
+      "w": 1040,
+      "h": 720,
+      "x": 240,
+      "y": 0,
+      "fits": true,
+      "docOver": 0
+    },
+    {
+      "cfg": "1280x720-100",
+      "name": "Designs",
+      "missing": false,
+      "cls": "DIALOG",
+      "w": 480,
+      "h": 648,
+      "x": 400,
+      "y": 36,
+      "fits": true,
+      "docOver": 0
+    },
+    {
+      "cfg": "1280x720-100",
+      "name": "Menu",
+      "missing": false,
+      "cls": "drawer nw",
+      "w": 520,
+      "h": 720,
+      "x": 760,
+      "y": 0,
+      "fits": true,
+      "docOver": 0
+    },
+    {
+      "cfg": "1280x720-100",
+      "name": "Main menu",
+      "missing": false,
+      "cls": "op op-C op-main",
+      "w": 1280,
+      "h": 720,
+      "x": 0,
+      "y": 0,
+      "fits": true,
+      "docOver": 0
+    },
+    {
+      "cfg": "1280x720-125",
+      "name": "Help",
+      "missing": false,
+      "cls": "drawer gdw nw",
+      "w": 1024,
+      "h": 576,
+      "x": 0,
+      "y": 0,
+      "fits": true,
+      "docOver": 0
+    },
+    {
+      "cfg": "1280x720-125",
+      "name": "Designs",
+      "missing": false,
+      "cls": "DIALOG",
+      "w": 480,
+      "h": 518,
+      "x": 272,
+      "y": 29,
+      "fits": true,
+      "docOver": 0
+    },
+    {
+      "cfg": "1280x720-125",
+      "name": "Menu",
+      "missing": false,
+      "cls": "drawer nw",
+      "w": 520,
+      "h": 576,
+      "x": 504,
+      "y": 0,
+      "fits": true,
+      "docOver": 0
+    },
+    {
+      "cfg": "1280x720-125",
+      "name": "Main menu",
+      "missing": false,
+      "cls": "op op-C op-main",
+      "w": 1024,
+      "h": 576,
+      "x": 0,
+      "y": 0,
+      "fits": true,
+      "docOver": 0
+    },
+    {
+      "cfg": "1440x900-100",
+      "name": "Help",
+      "missing": false,
+      "cls": "drawer gdw nw",
+      "w": 1040,
+      "h": 900,
+      "x": 400,
+      "y": 0,
+      "fits": true,
+      "docOver": 0
+    },
+    {
+      "cfg": "1440x900-100",
+      "name": "Designs",
+      "missing": false,
+      "cls": "DIALOG",
+      "w": 480,
+      "h": 810,
+      "x": 480,
+      "y": 45,
+      "fits": true,
+      "docOver": 0
+    },
+    {
+      "cfg": "1440x900-100",
+      "name": "Menu",
+      "missing": false,
+      "cls": "drawer nw",
+      "w": 520,
+      "h": 900,
+      "x": 920,
+      "y": 0,
+      "fits": true,
+      "docOver": 0
+    },
+    {
+      "cfg": "1440x900-100",
+      "name": "Main menu",
+      "missing": false,
+      "cls": "op op-C op-main",
+      "w": 1440,
+      "h": 900,
+      "x": 0,
+      "y": 0,
+      "fits": true,
+      "docOver": 0
+    },
+    {
+      "cfg": "1440x900-125",
+      "name": "Help",
+      "missing": false,
+      "cls": "drawer gdw nw",
+      "w": 1040,
+      "h": 720,
+      "x": 112,
+      "y": 0,
+      "fits": true,
+      "docOver": 0
+    },
+    {
+      "cfg": "1440x900-125",
+      "name": "Designs",
+      "missing": false,
+      "cls": "DIALOG",
+      "w": 480,
+      "h": 648,
+      "x": 336,
+      "y": 36,
+      "fits": true,
+      "docOver": 0
+    },
+    {
+      "cfg": "1440x900-125",
+      "name": "Menu",
+      "missing": false,
+      "cls": "drawer nw",
+      "w": 520,
+      "h": 720,
+      "x": 632,
+      "y": 0,
+      "fits": true,
+      "docOver": 0
+    },
+    {
+      "cfg": "1440x900-125",
+      "name": "Main menu",
+      "missing": false,
+      "cls": "op op-C op-main",
+      "w": 1152,
+      "h": 720,
+      "x": 0,
+      "y": 0,
+      "fits": true,
+      "docOver": 0
+    },
+    {
+      "cfg": "1280x720-200zoom",
+      "name": "Help",
+      "missing": false,
+      "cls": "drawer gdw nw",
+      "w": 640,
+      "h": 360,
+      "x": 0,
+      "y": 0,
+      "fits": true,
+      "docOver": 0
+    },
+    {
+      "cfg": "1280x720-200zoom",
+      "name": "Designs",
+      "missing": false,
+      "cls": "DIALOG",
+      "w": 480,
+      "h": 324,
+      "x": 80,
+      "y": 18,
+      "fits": true,
+      "docOver": 0
+    },
+    {
+      "cfg": "1280x720-200zoom",
+      "name": "Menu",
+      "missing": false,
+      "cls": "drawer nw",
+      "w": 520,
+      "h": 360,
+      "x": 120,
+      "y": 0,
+      "fits": true,
+      "docOver": 0
+    },
+    {
+      "cfg": "1280x720-200zoom",
+      "name": "Main menu",
+      "missing": false,
+      "cls": "op op-C op-main",
+      "w": 640,
+      "h": 360,
+      "x": 0,
+      "y": 0,
+      "fits": true,
+      "docOver": 0
+    }
+  ],
+  "variants": [
+    {
+      "cfg": "1280x720-100",
+      "variant": "B",
+      "over": 0,
+      "clipped": [],
+      "screen": "Elections",
+      "text": 8424,
+      "rkv": true,
+      "road": true,
+      "runtimeErrors": 0
+    },
+    {
+      "cfg": "1280x720-100",
+      "variant": "C",
+      "over": 0,
+      "clipped": [],
+      "screen": "Elections",
+      "text": 8146,
+      "rkv": true,
+      "road": true,
+      "runtimeErrors": 0
+    },
+    {
+      "cfg": "1280x720-100",
+      "variant": "Original",
+      "over": 0,
+      "clipped": [],
+      "screen": "Elections",
+      "text": 7962,
+      "rkv": false,
+      "road": true,
+      "runtimeErrors": 0
+    },
+    {
+      "cfg": "1280x720-200zoom",
+      "variant": "B",
+      "over": 222,
+      "clipped": [],
+      "screen": "Elections",
+      "text": 8373,
+      "rkv": true,
+      "road": true,
+      "runtimeErrors": 0
+    },
+    {
+      "cfg": "1280x720-200zoom",
+      "variant": "C",
+      "over": 222,
+      "clipped": [],
+      "screen": "Elections",
+      "text": 8095,
+      "rkv": true,
+      "road": true,
+      "runtimeErrors": 0
+    },
+    {
+      "cfg": "1280x720-200zoom",
+      "variant": "Original",
+      "over": 482,
+      "clipped": [],
+      "screen": "Elections",
+      "text": 7908,
+      "rkv": false,
+      "road": true,
+      "runtimeErrors": 0
+    }
+  ],
+  "failures": [
+    "1280x720-100 People: header strip portraits hidden while strip shows gold rings: {\"missing\":false,\"stripVisible\":true,\"items\":6,\"imgs\":6,\"shown\":0,\"rect\":{\"x\":835,\"y\":86,\"width\":398,\"height\":58,\"top\":86,\"right\":1233,\"bottom\":144,\"left\":835}}",
+    "1280x720-100 People: header strip shows no portraits",
+    "1280x720-100 Elections: road ahead still above the active campaign (campaign 855px, road 79px)",
+    "1280x720-100 Elections: campaign headquarters staff panel not visible",
+    "1280x720-100 Elections: campaign file is not a disclosure: SECTION",
+    "1280x720-100 Elections: past-election map too wide: 1006",
+    "1280x720-100 Elections: campaign file did not open with records: {\"ok\":false}",
+    "1280x720-100 Justice: justice centrepiece split across CH59 columns: row 1014px inside 515px column",
+    "1280x720-100 Justice: justice stages overlap each other",
+    "1280x720-125 People: header strip portraits hidden while strip shows gold rings: {\"missing\":false,\"stripVisible\":true,\"items\":4,\"imgs\":4,\"shown\":0,\"rect\":{\"x\":715,\"y\":133.984375,\"width\":262,\"height\":58,\"top\":133.984375,\"right\":977,\"bottom\":191.984375,\"left\":715}}",
+    "1280x720-125 People: header strip shows no portraits",
+    "1280x720-125 Elections: road ahead still above the active campaign (campaign 919px, road 127px)",
+    "1280x720-125 Elections: campaign headquarters staff panel not visible",
+    "1280x720-125 Elections: campaign file is not a disclosure: SECTION",
+    "1280x720-125 Elections: past-election map too wide: 874",
+    "1280x720-125 Elections: campaign file did not open with records: {\"ok\":false}",
+    "1440x900-100 People: header strip portraits hidden while strip shows gold rings: {\"missing\":false,\"stripVisible\":true,\"items\":6,\"imgs\":6,\"shown\":0,\"rect\":{\"x\":995,\"y\":62.5,\"width\":398,\"height\":58,\"top\":62.5,\"right\":1393,\"bottom\":120.5,\"left\":995}}",
+    "1440x900-100 People: header strip shows no portraits",
+    "1440x900-100 Elections: road ahead still above the active campaign (campaign 855px, road 79px)",
+    "1440x900-100 Elections: campaign headquarters staff panel not visible",
+    "1440x900-100 Elections: campaign file is not a disclosure: SECTION",
+    "1440x900-100 Elections: past-election map too wide: 546",
+    "1440x900-100 Elections: campaign file did not open with records: {\"ok\":false}",
+    "1440x900-100 Justice: justice centrepiece split across CH59 columns: row 1158px inside 587px column",
+    "1440x900-100 Justice: justice stages overlap each other",
+    "1440x900-125 People: header strip portraits hidden while strip shows gold rings: {\"missing\":false,\"stripVisible\":true,\"items\":6,\"imgs\":6,\"shown\":0,\"rect\":{\"x\":707,\"y\":86,\"width\":398,\"height\":58,\"top\":86,\"right\":1105,\"bottom\":144,\"left\":707}}",
+    "1440x900-125 People: header strip shows no portraits",
+    "1440x900-125 Elections: road ahead still above the active campaign (campaign 871px, road 79px)",
+    "1440x900-125 Elections: campaign headquarters staff panel not visible",
+    "1440x900-125 Elections: campaign file is not a disclosure: SECTION",
+    "1440x900-125 Elections: past-election map too wide: 878",
+    "1440x900-125 Elections: campaign file did not open with records: {\"ok\":false}",
+    "1440x900-125 Justice: justice centrepiece overflows 5",
+    "1440x900-125 Justice: justice centrepiece split across CH59 columns: row 886px inside 451px column",
+    "1440x900-125 Justice: justice stages overlap each other",
+    "1280x720-200zoom People: header strip portraits hidden while strip shows gold rings: {\"missing\":false,\"stripVisible\":true,\"items\":6,\"imgs\":6,\"shown\":0,\"rect\":{\"x\":73,\"y\":130.484375,\"width\":554,\"height\":0,\"top\":130.484375,\"right\":627,\"bottom\":130.484375,\"left\":73}}",
+    "1280x720-200zoom People: header strip shows no portraits",
+    "1280x720-200zoom Elections: main column horizontal overflow 222",
+    "1280x720-200zoom Elections: horizontal overflow during scroll 222",
+    "1280x720-200zoom Elections: road ahead still above the active campaign (campaign 1447px, road 75px)",
+    "1280x720-200zoom Elections: campaign headquarters staff panel not visible",
+    "1280x720-200zoom Elections: campaign file is not a disclosure: SECTION",
+    "1280x720-200zoom Elections: past-election map too wide: 514",
+    "1280x720-200zoom Elections: campaign file did not open with records: {\"ok\":false}",
+    "1280x720-200zoom Elections variant B: {\"over\":222,\"clipped\":[],\"screen\":\"Elections\",\"text\":8373,\"rkv\":true,\"road\":true}",
+    "1280x720-200zoom Elections variant C: {\"over\":222,\"clipped\":[],\"screen\":\"Elections\",\"text\":8095,\"rkv\":true,\"road\":true}",
+    "1280x720-200zoom Elections variant Original: {\"over\":482,\"clipped\":[],\"screen\":\"Elections\",\"text\":7908,\"rkv\":false,\"road\":true}"
+  ],
+  "passed": false
+}
