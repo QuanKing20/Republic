@@ -32,9 +32,9 @@ if($Mode -eq 'Status'){
   return
 }
 $root=Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$node=(Get-Command node.exe -CommandType Application).Source
-$git=(Get-Command git.exe -CommandType Application).Source
-$gh=(Get-Command gh.exe -CommandType Application).Source
+$node=(Get-Command node.exe -CommandType Application | Select-Object -First 1).Source
+$git=(Get-Command git.exe -CommandType Application | Select-Object -First 1).Source
+$gh=(Get-Command gh.exe -CommandType Application | Select-Object -First 1).Source
 if([int](& $node -p 'parseInt(process.versions.node)') -lt 22){throw 'Use Node 22 or later'}
 $user=[Security.Principal.WindowsIdentity]::GetCurrent().Name
 $run=Join-Path $dest 'tools\local-workers\run.cjs'

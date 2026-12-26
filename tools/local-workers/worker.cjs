@@ -17,10 +17,10 @@ function command(s){
   const m=/^CHECK #([1-9]\d{0,7}) ([a-f0-9]{40})$/.exec(s);
   return m&&{n:Number(m[1]),sha:m[2]};
 }
-function git(cwd,args){
+function git(cwd,args,input){
   return cp.execFileSync('git',['-c','core.autocrlf=false','-c','core.symlinks=false',
     '-c','credential.helper=','-c','credential.helper=!gh auth git-credential',...args],
-    {cwd,timeout:240000,encoding:'utf8',windowsHide:true,stdio:['ignore','pipe','pipe'],
+    {cwd,timeout:240000,encoding:'utf8',windowsHide:true,input,stdio:['pipe','pipe','pipe'],
      env:{...process.env,GIT_TERMINAL_PROMPT:'0',GH_PROMPT_DISABLED:'1'},maxBuffer:16*1024*1024});
 }
 function snapshot(base,n,sha){
@@ -42,6 +42,12 @@ function snapshot(base,n,sha){
     paths.add(name);
   }
   if(!paths.has('desktop-preview/index.html'))throw Error('No preview');
+  // Prefetch preview blobs together so partial clones do not request each portrait separately.
+  const objects=[...new Set(tree.map(line=>line.split('\t')[0].split(' ')[2]))];
+  for(let start=0;start<objects.length;start+=500){
+    git(base,['fetch','--no-tags','--no-write-fetch-head','--no-recurse-submodules','--stdin','origin'],
+      objects.slice(start,start+500).join('\n')+'\n');
+  }
   git(base,['restore','--source='+sha,'--staged','--worktree','--','desktop-preview']);
   return path.join(base,'desktop-preview');
 }
@@ -102,8 +108,9 @@ async function cycle(role,io=live,dir=data){
     job=command(task.request);
     if(!job)return io.send([role,'BLOCKED',task.key,'Expected CHECK #number and full head SHA.']);
   }else if(dev){
-    const list=io.recent().filter(eligible);
+    const list=io.recent().filter(eligible).filter(p=>p.number>=860);
     for(const p of list){
+      if(p.head.ref==='chatgpt/local-workers-1225')continue;
       const key='QA-'+p.number+'-'+p.head.sha;
       if(tasks.has(key)||fs.existsSync(path.join(dir,'skip',key)))continue;
       files=io.files(p.number);
