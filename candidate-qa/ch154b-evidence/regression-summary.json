@@ -1,0 +1,54 @@
+{
+  "schema": "republic.ch154b.regression-summary/1",
+  "branch": "freebuff/ch154b-save-performance-1225",
+  "base": "a1a85960f839a4b9c124e367f42297570e01427c",
+  "headless": {
+    "tests": 52,
+    "pass": 52,
+    "fail": 0,
+    "command": "node --test tests/autosave.test.js tests/import-confirmation.test.js tests/nominee-save.test.js tests/release-import.test.js tests/save-gov-integrity.test.js tests/save-rng-zero-roundtrip.test.js tests/save-import-render-stale-error.test.js tests/save-continue-order-two-tabs.test.js tests/overnight-continue-order.test.js tests/overnight-import-status.test.js tests/overnight-unsaved-quarter.test.js tests/overnight-worker-recovery.test.js tests/launcher-inventory-pin.test.js",
+    "note": "Launcher inventory pin test ran with the local pin refresh (inventory sha 790d8b3e2536df7dff61206392b2cd571198fff588941fda727c801335c0645f); pin files are reverted before commit and are owned by integration.",
+    "log": "headless-save-tests.log",
+    "newTestsBaseComparison": "The 3 new headless test files pass 7/7 on the candidate base; 4 of 7 fail on the unmodified base a1a85960."
+  },
+  "ch151Browser": {
+    "pass": 27,
+    "fail": 0,
+    "suites": {
+      "ch151-backup-transfer.cjs": { "pass": 8, "fail": 0 },
+      "ch151-interrupted-saves.cjs": { "pass": 7, "fail": 0 },
+      "ch151-save-upgrades.cjs": { "pass": 7, "fail": 0 },
+      "ch151-two-tab-slots.cjs": { "pass": 5, "fail": 0 }
+    }
+  },
+  "performance": {
+    "benchmark": "candidate-qa/ch154b-performance-benchmark.cjs",
+    "before": "performance-before.json",
+    "after": "performance-after.json",
+    "afterRerun": "performance-after-rerun.json",
+    "rosterFillRegression": "roster-fill-regression.json",
+    "otherSuites": [
+      "roster-performance-after.json",
+      "search-performance-after.json",
+      "ch79-incremental-after.json"
+    ],
+    "note": "Before and after receipts use the same real-clock benchmark harness without page.clock; heredoc fixture uses in-page FixedDate only while building deterministic saves, then restores native Date before timing."
+  },
+  "independentQa": {
+    "pr852Audit": "gameplay-recheck.md",
+    "pr852Shots": "852-shots/",
+    "pr852FullSuite": "852-ch151-summary.json"
+  },
+  "pin": {
+    "committed": false,
+    "requiredInventorySha": "790d8b3e2536df7dff61206392b2cd571198fff588941fda727c801335c0645f",
+    "requiredLaunchInventorySha": "790d8b3e2536df7dff61206392b2cd571198fff588941fda727c801335c0645f",
+    "changedFileSha256": {
+      "src/sim.js": "a6e48d665f6eb8a10d68bfe323b1bb8aa6305c0afb809d776b135599d08a3c9a",
+      "src/menu.js": "7e525b19fd88dfbb36c2509bc4a9a787c1fdb4b4a2b0615ae193c4b4b5300e62",
+      "src/ch79-editorial.js": "7a4ad3994883895c127bdea54c333ee42d83592d9471dd4256a92464b3769698",
+      "src/ch80.js": "be39ce88d8f6dcfccde61694e8802e927401b4205968cc5b541fd2528c6e5e02"
+    },
+    "note": "Integrator must repin runtime-profile/inventory.json and launch.cjs after combining with #852's three restored entries. The branch intentionally leaves shared launcher pin files untouched."
+  }
+}

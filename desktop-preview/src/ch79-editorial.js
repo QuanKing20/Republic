@@ -11,7 +11,7 @@ const exact=new Map([
  ["Re-offending","Recidivism"],
  ["No order in force.","No orders in force."]
 ]);
-const SKIP="script,style,svg,textarea,input,select,option,[contenteditable],template,[aria-hidden=true],.sr,.sr-only,.visually-hidden";
+const SKIP="script,style,svg,textarea,input,select,option,[contenteditable],template,[aria-hidden=true],.sr,.sr-only,.visually-hidden,.r80-list";
 let pending=false,full=true,lastView=null,lastScreen=null,dirty=[];
 function visit(n,screen,enlarge,rewrite,families){
  const s=n.nodeValue.trim(),el=n.parentElement;

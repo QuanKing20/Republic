@@ -255,8 +255,12 @@ function metaOf(){
   for(const slot of Object.values(SB.metas)){
    if(slot&&!slot.bad)previous=Math.max(previous,desktopSaveOrder(slot));
   }
+  // Saves from another tab may be in different slots, so this tab's archive labels cannot order them.
+  // A shared counter in localStorage puts every committed slot in request order even at the same millisecond.
+  try{const shared=Number(localStorage.getItem("rpOrderSeq"));if(Number.isFinite(shared))previous=Math.max(previous,shared)}catch(e){}
   SB.lastOrder=Math.max(meta.ts,previous+1);
   if(SB.lastOrder>meta.ts)meta.continueOrder=SB.lastOrder;
+  try{localStorage.setItem("rpOrderSeq",String(SB.lastOrder))}catch(e){}
  }
  return meta;
 }

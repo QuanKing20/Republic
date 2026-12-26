@@ -241,18 +241,14 @@
     else COLS.forEach(([k], idx) => { if (!k) return; const b = cols.children[idx]; const on = PSORT === k; if (b.className !== (on ? "on" : "")) b.className = on ? "on" : ""; if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", String(on)); });
     const rows = ws.querySelector('[data-r80-dyn="rows"]');
     const focusRow = b => { ws.querySelectorAll(".r80-row").forEach(r => r.tabIndex = -1); b.tabIndex = 0; b.focus({ preventScroll: true }); };
-    // Fast mode turns off the #645 off-screen skip only while a long list is being refilled; when
-    // the fill ends, restore the skip so off-screen rows stay cheap for later scrolling.
-    const setFast = on => { if (on) { if (rows.dataset.r80Fast !== "1") rows.dataset.r80Fast = "1"; } else if (rows.dataset.r80Fast) delete rows.dataset.r80Fast; };
     stopFill(); const tok = fillSeq;
     let pendingFocus = null;
-    if (!d.L.length) { setFast(false); rows.innerHTML = `<li>${emptyHtml(d)}</li>`; }
-    else if (fresh) { setFast(false); rows.innerHTML = d.L.map((m, i) => rowHtml(m, d.ch, sel, i)).join(""); }
+    if (!d.L.length) { rows.innerHTML = `<li>${emptyHtml(d)}</li>`; }
+    else if (fresh) { rows.innerHTML = d.L.map((m, i) => rowHtml(m, d.ch, sel, i)).join(""); }
     else {
       const L = d.L, make = (from, to) => { let h = ""; for (let i = from; i < to; i++) h += rowHtml(L[i], d.ch, sel, i); return h; };
-      if (L.length <= FIRST_ROWS) { setFast(false); rows.innerHTML = make(0, L.length); }
+      if (L.length <= FIRST_ROWS) { rows.innerHTML = make(0, L.length); }
       else {
-        setFast(true);
         rows.innerHTML = make(0, FIRST_ROWS);
         let next = FIRST_ROWS;
         // Append the rest after the first painted frame so the first rows show at once.
@@ -264,7 +260,6 @@
           next = end;
           if (pendingFocus) { const f = rows.querySelector(pendingFocus); if (f) { focusRow(f); pendingFocus = null; } }
           if (next < L.length) fillRaf = requestAnimationFrame(later);
-          else setFast(false);
         };
         fillRaf = requestAnimationFrame(later);
       }

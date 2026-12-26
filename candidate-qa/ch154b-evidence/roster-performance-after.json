@@ -1,0 +1,45 @@
+{
+  "schema": "republic.ch153.people-roster-performance/1",
+  "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch154b-save-performance-1225\\desktop-preview",
+  "viewport": "1440x900",
+  "shape": {
+    "rows": 435,
+    "listItems": 435,
+    "nodes": 7933,
+    "markup": 485113,
+    "contentVisibility": "auto",
+    "containIntrinsic": "auto 112px",
+    "rowHeight": 112,
+    "listScrollHeight": 48720,
+    "names": 435
+  },
+  "cycles": [
+    {
+      "sync": 10.2,
+      "painted": 63.3,
+      "rows": 435
+    },
+    {
+      "sync": 10.6,
+      "painted": 55.1,
+      "rows": 435
+    },
+    {
+      "sync": 9.1,
+      "painted": 68.1,
+      "rows": 435
+    }
+  ],
+  "medianRenderSyncMs": 10.2,
+  "medianRenderPaintedMs": 63.3,
+  "bottom": {
+    "id": 1529,
+    "y": 618.6,
+    "h": 112,
+    "visible": true,
+    "imgLoaded": true,
+    "scrollH": 48720
+  },
+  "saveRngParity": true,
+  "errors": []
+}
