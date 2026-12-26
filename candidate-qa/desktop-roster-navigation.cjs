@@ -31,6 +31,27 @@ const app=require(root+"/tools/runtime-profile/launch.cjs").start(root,{desktop:
    assert.deepEqual(firstJump,[435,true,true]);
    await page.keyboard.press("Home");
    assert.ok(await rows.first().evaluate(el=>document.activeElement===el));
+   // A sort renders the pending query immediately. The delayed search must
+   // not replace those same buttons, which can discard the player's focus.
+   const settled=await page.evaluate(async()=>{
+    const input=document.querySelector("#people-search");
+    input.value="anna";
+    input.dispatchEvent(new Event("input",{bubbles:true}));
+    document.querySelector('[data-r80-col="name"]').click();
+    const first=document.querySelector(".r80-row");
+    first.focus();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    return [first.isConnected,document.activeElement===first,S80snap().sort];
+   });
+   assert.deepEqual(settled,[true,true,"name"],"a delayed search must preserve the sorted row and focus");
+   await page.evaluate(()=>{
+    const input=document.querySelector("#people-search");
+    input.value="";
+    input.dispatchEvent(new Event("input",{bubbles:true}));
+    document.querySelector('[data-r80-col="role"]').click();
+   });
+   await page.waitForFunction(()=>document.querySelectorAll(".r80-row").length===435);
+   await rows.first().focus();
    const chamberReads=await page.evaluate(()=>{
     const original=window.peopleChamber;
     let reads=0;
