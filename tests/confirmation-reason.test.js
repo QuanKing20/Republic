@@ -26,8 +26,21 @@ test("a rejected nominee's message gives the reason, and the odds are unchanged"
       return { rej, ok, msgs, why: cfWhy(G.ex.nom[0].cands[0], "F", false) };
     });
     assert.ok(r.rej > 0, "this seed must reject at least one nominee for the test to mean anything");
-    for (const m of r.msgs) assert.match(m, /Senators objected mainly to [^.]+\./, "rejection must state a reason: " + m);
+    for (const m of r.msgs) assert.match(m, /(Senators|State senators|Legislators) objected mainly to [^.]+\./, "rejection must state a reason: " + m);
     assert.ok(r.msgs.every(m => !/\s{2,}/.test(m)), "no doubled spaces");
     assert.ok(r.ok + r.rej > 4, "several nominations were exercised");
   } finally { await b.close(); }
+});
+
+test("state confirmations name the state chamber, not U.S. Senators", () => {
+  const { runtime, ROOT } = require("./lib/desktop-runtime.js");
+  const run = runtime(ROOT);
+  run('render=()=>{};startFresh();newGame({st:"OH",pt:"D",sd:5,nm:"T",start:"office",age:40});MN.on=0;G.intro=0');
+  run('window.__nv=nomV;nomV=()=>({P:[["Ideology fit",-1]]})');
+  const state = run('cfWhy({id:1},"S",false)');
+  assert.match(state, /^State senators objected mainly to the nominee’s ideology\.$/);
+  const fed = run('cfWhy({id:1},"F",false)');
+  assert.match(fed, /^Senators objected mainly to/);
+  run('G.home="NE"');
+  assert.match(run('cfWhy({id:1},"S",false)'), /^Legislators objected mainly to/);
 });
