@@ -203,3 +203,39 @@ html[data-graphics-sprint="1"] .shell main.view[data-screen="Laws"] .law-record-
 
 /* "Open profile" stays focusable (aria-disabled) so focus can return to it when the dossier closes; it looks inactive until a member is chosen. */
 .lgx .lgx-btn[aria-disabled="true"],.lgx.cir-refined .lgx-btn[aria-disabled="true"]{background:#26313d;color:#c9d3dd;border-color:#5b6978;cursor:not-allowed;filter:none;opacity:1}
+
+/* Poll Watch already has a dedicated masthead. Preserve the newsroom art
+   and edition, but give the actual ballot more first-screen space. */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"]:has(.mp[data-paper="watch"],.ca-press[data-ca-poll="1"],.pwcs)>header.scene.editorial-hero{
+  height:auto!important;min-height:0!important;margin-bottom:12px!important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"]:has(.mp[data-paper="watch"],.ca-press[data-ca-poll="1"],.pwcs)>header.scene>.cap{
+  min-height:70px!important;padding-block:9px!important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"]:has(.mp[data-paper="watch"],.ca-press[data-ca-poll="1"],.pwcs)>header.scene .scene-heading h2{
+  font-size:calc(27px * var(--ts,1))!important;margin-block:2px!important;line-height:1.12!important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"]:has(.mp[data-paper="watch"],.ca-press[data-ca-poll="1"],.pwcs)>header.scene .hero-folio{
+  padding-block:3px!important;margin-block:2px!important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp[data-paper="watch"] .mp-mast{
+  padding-block:8px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp[data-paper="watch"] .mp-mast h2{
+  font-size:calc(35px * var(--ts,1));line-height:1.12;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .ca-press[data-ca-poll="1"] .ca-p-mast-gallery{
+  min-height:110px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .ca-press[data-ca-poll="1"] .ca-p-mast-in{
+  padding-block:12px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .ca-press[data-ca-poll="1"] :is(.ca-p-mast-gallery,.ca-p-mast-folio) h2{
+  font-size:calc(34px * var(--ts,1));line-height:1.12;
+}
+/* At short desktop heights the internal Poll Watch title already names the
+   page and edition. Drop only the duplicate outer masthead, not its section
+   navigation, poll artwork in Gallery, or the normal press front page. */
+@media(max-height:650px){
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="News"]:has(.mp[data-paper="watch"],.ca-press[data-ca-poll="1"])>header.scene.editorial-hero{display:none!important}
+}

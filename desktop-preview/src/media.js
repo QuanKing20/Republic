@@ -126,7 +126,6 @@
     return {race,polls,here,last,latest,field,und:last?last.und:b.und};
   }
   const raceLabel=r=>[r.k==="seat"?"Legislative seat":KN[r.k]||r.k,r.yr,r.ph==="pre"?"Hypothetical matchup":pwPhase(r.ph)].map(safe).join(" · ");
-  function pw106Chartable(x,k){return Array.isArray(x.f)&&x.f.some(c=>c[3])&&(k!=="opp"||pw106Contest(x))&&pw106Total(x)===100}
   function pw106Status(x){if(!x)return "";const t=pw106Total(x);
     return `<div class="c106-balance ${x.accounting===1?"":"c106-legacy"}"><span>${x.accounting===1?"Recorded sample total":"Legacy record · original values retained"}</span><b>${t===null?"Unavailable":t+"%"}</b></div>`;}
   function ballot(d){
@@ -139,6 +138,7 @@
       ${bar("Undecided",und,"unknown")}
       <p class="mp-note">${source(last)}</p>${pw106On()?pw106Status(last):""}${!field.some(c=>c.you)?`<p class="mp-note">You are not listed in this field.</p>`:""}
       ${field.length===1?'<p class="mp-note">Only one candidate is listed in this field.</p>':""}
+      ${pwMultiField(here)?'<p class="mp-note mp-multi">Multiple candidates: no two-candidate race rating.</p>':""}
       ${rating?`<div class="mp-rating"><b>${safe(rating.lab)}</b>Last ${Math.min(3,here.length)} · ${pwAvg(x=>x.you,3,here).toFixed(1)}% vs ${pwAvg(x=>x.opp,3,here).toFixed(1)}%</div>`:""}</section>`;
   }
   const clamp=v=>Math.min(100,Math.max(0,v));
@@ -171,7 +171,7 @@
       ${[0,25,50,75,100].map(v=>`<path d="M42 ${py(v)}H482" stroke="var(--rule)"/><text x="33" y="${py(v)+4}" text-anchor="end">${v}</text>`).join("")}
       ${compare?draw("opp",true):""}${draw(metric,false)}
       <text x="42" y="172">${quarter(rows[0])}</text><text x="482" y="172" text-anchor="end">${quarter(rows.at(-1))}</text></svg>
-      <div class="mp-legend"><span>━ ${ballotSeries?"You":title}</span>${compare?"<span>┄ Opponent</span>":""}<small>Percent</small></div>
+      <div class="mp-legend"><span>━ ${ballotSeries?"You":title}</span>${compare?"<span>┄ Main opponent</span>":""}<small>Percent</small></div>
       ${compact?"":`<details><summary>Read chart values</summary>${rows.map(x=>`<p>${quarter(x)} · ${pw106On()&&ballotSeries&&!pw106Chartable(x,metric)?"—":fmt(x[metric])}${compare?" / "+(x.f?.length===1||pw106On()&&!pw106Chartable(x,"opp")?"—":fmt(x.opp)):""}</p>`).join("")}</details>`}
       </section>`;
   }
@@ -194,12 +194,12 @@
       const native=document.createElement("div");
       native.innerHTML=pollWatchH();
       native.querySelectorAll("table").forEach(table=>table.tabIndex=0);
-      // The upstream summary compares against a residual even for unopposed races.
+      // Keep the native explanation and field breakdown for unsupported or
+      // historical samples; only remove the redundant comparison card/grade.
       if(d.field.length===1||here.slice(-3).some(x=>x.f?.length===1)||!last||(pw106On()&&!here.slice(-3).every(pw106Contest))){
         native.querySelector(".pwcs .pwc:last-child")?.remove();
         const box=native.querySelector(".pwr")?.closest(".c");
         box?.querySelector(".rate")?.remove();
-        box?.querySelector(".pwr + p")?.remove();
       }
       return header+`<div class="mp-native">${native.innerHTML}</div>`;
     }
@@ -214,7 +214,7 @@
     const trend=`<div class="mp-history"><nav class="mp-filter" aria-label="Trend">${Object.entries(measures).map(([k,t])=>ctrl("metric",k,t,series===k)).join("")}</nav>${chart(d,series)}
       <p class="mp-note">${series!=="job"?"This matchup only.":"Across recorded races."} Up to 16 polls. Gaps indicate missing observations. Changes include sampling noise.</p></div>`;
     const foot=`<details class="mp-method"><summary>How to read these figures</summary>
-      <p>Ballot shares include undecided voters. ${pw106On()?"New recorded samples balance to 100%; legacy totals are retained as originally published. Ballot trends omit legacy samples that do not balance.":"Rounded results may not add to 100%."} A dashed line tracks the opponent field, which can change across polls. The rating uses your recent margins against the main opponent, normalized to the two shares. It is not a forecast.</p>
+      <p>Ballot shares include undecided voters. ${pw106On()?"New recorded samples balance to 100%; legacy totals are retained as originally published. Ballot trends omit legacy samples that do not balance.":"Rounded results may not add to 100%."} A dashed line tracks the opponent field, which can change across polls. For two-candidate races only, the rating uses recent margins normalized to the two shares. It is not a forecast.</p>
       <p>${last&&Number.isFinite(last.moe)?`The latest sample has a margin of ±${last.moe} points per share. For a gap, allow roughly ±${(2*last.moe).toFixed(1)} points.`:last?"The latest published poll has no recorded margin of error.":"Estimates are not surveys and have no reported sampling error."} Approval in the summary is current. The approval chart uses published surveys.</p>
       <p>Earlier saves without race identifiers use the office as a match, as in the original report.</p></details>`;
     return header+`<div class="mp-overview">${mode==="B"?trend+ballot(d):ballot(d)+trend}</div>${indicators(d)}${foot}`;

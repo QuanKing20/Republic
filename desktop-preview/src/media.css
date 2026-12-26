@@ -136,3 +136,6 @@ main[data-screen="News"]:has(> .mp) > header[data-k="press"]{display:none}
  .mp .mp-mast h2{font-size:2em}
  .mp .mp-mast>div{text-align:center}
 }
+
+/* Clarify why a multi-candidate ballot has no two-candidate grade. */
+.mp .mp-multi{border-left:3px solid var(--warm);padding:8px 10px;background:var(--panel);line-height:1.45;overflow-wrap:anywhere}
