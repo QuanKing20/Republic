@@ -1,6 +1,6 @@
 /* CH80 People desk. Every rule is scoped to html[data-ch80]; without ?ch80=1 nothing here applies. No url(), no images, fonts inherited (CH79 typography overlay keeps control). */
 html[data-ch80] .view[data-screen="People"] > header.scene { height: auto !important; min-height: 0 !important; aspect-ratio: auto !important; padding: 0 !important; margin: 0 0 8px !important; }
-html[data-ch80] .view[data-screen="People"] > header.scene .scene-paint, html[data-ch80] .view[data-screen="People"] > header.scene img { display: none !important; }
+html[data-ch80] .view[data-screen="People"] > header.scene .scene-paint, html[data-ch80] .view[data-screen="People"] > header.scene > img { display: none !important; }
 html[data-ch80] .view[data-screen="People"] > header.scene .cap { position: static !important; inset: auto !important; height: auto !important; min-height: 0 !important; padding: 6px 14px !important; background: none !important; display: flex !important; align-items: baseline; gap: 14px; }
 html[data-ch80] .view[data-screen="People"] > header.scene .scene-heading { position: static !important; padding: 0 !important; display: flex; align-items: baseline; gap: 12px; }
 html[data-ch80] .view[data-screen="People"] > header.scene .scene-heading h2 { font-size: 22px !important; margin: 0 !important; }

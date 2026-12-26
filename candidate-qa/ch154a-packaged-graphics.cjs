@@ -41,10 +41,12 @@ const crypto = require("node:crypto");
 const ROOT = path.resolve(argValue("--root") || path.join(__dirname, "..", "desktop-preview"));
 const sha = b => crypto.createHash("sha256").update(b).digest("hex");
 const TABS = ["Office", "Stories", "People", "Elections", "Chamber", "Draft", "Laws", "Executive", "Courts", "Justice", "Nation", "Economy", "Energy", "News", "History"];
+const ROUTES = { Chamber: "Legislature", Nation: "State" };
+const LABELS = { Draft: "Drafting", News: "Press" };
 const EXPECTED_CP = {
-  Office: "cp-career", Stories: "cp-stories", Elections: "cp-road", Chamber: "cp-career",
+  Office: "cp-career", Stories: "cp-stories", Elections: "cp-road",
   Laws: "cp-laws", Executive: "cp-exec", Courts: "cp-courts", Justice: "cp-justice",
-  Nation: "cp-career", Economy: "cp-econ", Energy: "cp-energy", News: "cp-press", History: "cp-record",
+  Nation: "cp-nation", Economy: "cp-econ", Energy: "cp-energy", News: "cp-press", History: "cp-record",
 };
 const CONFIGS = [
   { w: 1280, h: 720, dpr: 1, sc: 100, ts: 100, label: "1280x720-100" },
@@ -222,8 +224,12 @@ const pageHelpers = () => {
 
       const configReport = { label, width: w, height: h, dpr, ts, tabs: {} };
       for (const tabName of TABS) {
-        await p.evaluate(t => { tab = t; PRO = null; render(); const m = document.querySelector(".shell > .main"); if (m) m.scrollTop = 0; }, tabName);
-        await p.locator(`main.view[data-screen="${tabName === "Draft" ? "Draft" : tabName}"]`).waitFor({ timeout: 5000 }).catch(() => {});
+        const route = ROUTES[tabName] || tabName;
+        const nav = p.locator(`nav .nv[aria-label="${LABELS[tabName] || tabName}"]`);
+        await nav.click();
+        await p.locator(`main.view[data-screen="${route}"]`).waitFor({timeout:5000});
+        if (!(await nav.evaluate(el => el.classList.contains("on")))) fail(label, tabName, "wrong active navigation item");
+        if (tabName === "Chamber") await p.locator("main.view .lgx").waitFor({timeout:5000});
         await p.waitForTimeout(320);
         const m = await p.evaluate(([tabName, expected]) => {
           const q = window.__qa, v = document.querySelector("main.view"), main = document.querySelector(".shell > .main");
@@ -267,6 +273,23 @@ const pageHelpers = () => {
             badImgs: [...v.querySelectorAll("img")].filter(i => { const r = q.rect(i); return r.w > 0 && r.h > 0 && i.complete && i.naturalWidth === 0; }).map(i => i.getAttribute("src")),
           };
         }, [tabName, EXPECTED_CP[tabName] || null]);
+        if (tabName === "People") {
+          const portraits = await p.locator("main.view .people-strip .ps:visible").evaluateAll(async frames =>
+            Promise.all(frames.map(async frame => {
+              const image = frame.querySelector("img");
+              if (!image) return false;
+              try { await image.decode(); } catch { return false; }
+              return image.clientWidth > 0 && image.clientHeight > 0 && window.__qa.visible(image);
+            })));
+          if (portraits.length < 3 || !portraits.every(Boolean)) fail(label, tabName, "missing leader portraits in visible frames");
+        }
+        if (tabName === "Stories") {
+          const clear = await p.locator(".ch67-ws .cps-card button.ch67-open-file").evaluateAll(links => links.length > 0 && links.every(el => {
+            const css = getComputedStyle(el);
+            return css.backgroundImage === "none" && /^rgba\([^)]+, 0(?:\.0[0-9]+)?\)$/.test(css.backgroundColor);
+          }));
+          if (!clear) fail(label, tabName, "missing or opaque story targets");
+        }
         if (m.fatal) { fail(label, tabName, m.fatal); continue; }
         if (m.rootOver !== 0) fail(label, tabName, "document horizontal overflow " + m.rootOver);
         if (m.mainOver !== 0) fail(label, tabName, "main column horizontal overflow " + m.mainOver);
