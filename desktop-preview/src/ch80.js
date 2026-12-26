@@ -231,27 +231,30 @@
   /* Interactive rebuilds (filter, sort, clear, search result) on a long roster show the first rows
      at once and append the rest over the next frames, so the click paints before the whole list is
      built. A fresh mount still renders in one pass (the off-screen skip in ch80.css handles it). */
-  const FIRST_ROWS = 12, NEXT_ROWS = 435;
+  const NEXT_ROWS = 435;
   function detailObserver(rows, list, ch) {
     if (list.length < 140 || typeof IntersectionObserver !== "function") return null;
     const people = new Map(list.map(m => [String(m.id),m]));
-    // Preserve every name and accessible description in the list. Materialize
-    // the full visual columns a screen ahead, or immediately on keyboard focus.
+    // Observe the list item itself. Its button can be skipped by content-visibility
+    // until the next layout. Load two rows ahead and reveal keyboard targets now.
     const reveal = row => {
-      if (!rows.contains(row) || !row.querySelector("[data-r80-lazy]")) return;
+      if (!row || !rows.contains(row) || !row.querySelector("[data-r80-lazy]")) return;
       const m = people.get(row.dataset.r80Row);
       if (!m) return;
-      observer.unobserve(row);
+      observer.unobserve(row.parentElement);
       row.innerHTML = rowContent(m,ch,false);
     };
     const observer = new IntersectionObserver(entries => {
-      for (const e of entries) if (e.isIntersecting) reveal(e.target);
-    }, {rootMargin:"900px 0px"});
+      for (const e of entries) if (e.isIntersecting) reveal(e.target.firstElementChild);
+    }, {rootMargin:"224px 0px"});
     return {observer, reveal};
   }
   let fillSeq = 0, fillRaf = 0;
   function stopFill() { fillSeq++; if (fillRaf) cancelAnimationFrame(fillRaf); fillRaf = 0; }
   function update(dir, ws) {
+    // The readable graphics profile uses 112px rows. Fill a viewport now,
+    // without building extra portraits on shorter displays.
+    const FIRST_ROWS = html.dataset.graphicsSprint === "1" ? Math.max(8, Math.ceil(window.innerHeight / 112)) : 12;
     const d = results(), sel = typeof PRO !== "undefined" && PRO != null && who(PRO) && !who(PRO).P ? PRO : null;
     // A dossier change leaves the filters, membership and order intact.
     // Track it separately so opening or closing never sorts the chamber.
@@ -288,7 +291,7 @@
     ws._details = detailObserver(rows,d.L,d.ch);
     const observer = ws._details && ws._details.observer;
     const observeDetails = () => {
-      if (observer) for (const slot of rows.querySelectorAll("[data-r80-lazy]")) observer.observe(slot.parentElement);
+      if (observer) for (const slot of rows.querySelectorAll("[data-r80-lazy]")) observer.observe(slot.closest("li"));
     };
     let pendingFocus = null;
     if (!d.L.length) { rows.innerHTML = `<li>${emptyHtml(d)}</li>`; }
@@ -340,15 +343,15 @@
       if (dr) {
         dr.hidden = false;
         if (hint) hint.hidden = true;
-        slot.dataset.mode = "drawer"; slot.dataset.r80Sel = String(sm.id); release();
+        setPinned(slot, true); slot.dataset.r80Sel = String(sm.id); release();
       } else {
         if (hint) hint.hidden = false;
-        slot.dataset.mode = "empty"; delete slot.dataset.r80Sel;
+        setPinned(slot, false); delete slot.dataset.r80Sel;
       }
     } else {
       if (dr) { dr.classList.remove("drawer"); dr.classList.add("r80-drawer-parked"); dr.hidden = true; }
       if (hint) hint.hidden = false;
-      slot.dataset.mode = "empty"; delete slot.dataset.r80Sel;
+      setPinned(slot, false); delete slot.dataset.r80Sel;
     }
     // Put the roster back where the player opened the dossier once the rows exist; restoring the
     // scroll before the fresh mount clamps it to the short empty view.
@@ -374,6 +377,12 @@
   /* Close the pinned dossier in place: clear PRO and remove the drawer without render(), so the
      roster keeps its scroll position, rows and focus. Sync the desk signature so the next tick
      is a no-op instead of rebuilding the list. */
+  // Keep the responsive grid state on the grid itself. A :has() dependency
+  // on the nested drawer invalidates styles across the entire People screen.
+  function setPinned(slot, pinned) {
+    slot.dataset.mode = pinned ? "drawer" : "empty";
+    slot.closest(".r80-grid").toggleAttribute("data-r80-pinned", pinned);
+  }
   function closeDesk(ws) {
     const slot = ws.querySelector('[data-r80-dyn="doss"]'), dr = slot && slot.querySelector(".drawer"), hint = slot && slot.querySelector(".r80-nodoss");
     if (!dr || !hint) { if (typeof closeDw === "function") closeDw(); return; }
@@ -384,13 +393,14 @@
     if (b) {
       const tabbable = ws.querySelectorAll('.r80-row[tabindex="0"]');
       for (const r of tabbable) if (r !== b) r.tabIndex = -1;
-      b.tabIndex = 0; b.focus({ preventScroll: true });
+      if (b.tabIndex !== 0) b.tabIndex = 0;
+      if (document.activeElement !== b) b.focus({ preventScroll: true });
     }
     PRO = null;
     // Attribute-only changes: hide and park the drawer, show the hint, so no childList observer runs.
     dr.classList.remove("drawer"); dr.classList.add("r80-drawer-parked"); dr.hidden = true;
     hint.hidden = false;
-    delete slot.dataset.r80Sel; slot.dataset.mode = "empty";
+    delete slot.dataset.r80Sel; setPinned(slot, false);
     ws.querySelectorAll(".r80-row.on").forEach(r => { r.classList.remove("on"); r.setAttribute("aria-pressed", "false"); });
     release();
     ws._r80Selected = null;
@@ -406,7 +416,8 @@
     // Focus the row while layout is clean, before the drawer changes the DOM.
     if (rb) {
       ws.querySelectorAll('.r80-row[tabindex="0"]').forEach(r => { if (r !== rb) r.tabIndex = -1; });
-      rb.tabIndex = 0; rb.focus({ preventScroll: true });
+      if (rb.tabIndex !== 0) rb.tabIndex = 0;
+      if (document.activeElement !== rb) rb.focus({ preventScroll: true });
     }
     ws.querySelectorAll(".r80-row.on").forEach(r => { if (r !== rb) { r.classList.remove("on"); r.setAttribute("aria-pressed", "false"); } });
     if (rb) { rb.classList.add("on"); rb.setAttribute("aria-pressed", "true"); }
@@ -417,7 +428,7 @@
     const old = slot.querySelector(".drawer, .r80-drawer-parked"); if (old) old.remove();
     PRO = id2; HLP = 0; MNU = 0;
     hint.hidden = true; slot.append(dr);
-    slot.dataset.mode = "drawer"; slot.dataset.r80Sel = String(id2);
+    setPinned(slot, true); slot.dataset.r80Sel = String(id2);
     release();
     ws._r80Selected = id2;
   }

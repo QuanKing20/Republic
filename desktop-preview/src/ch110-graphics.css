@@ -699,7 +699,7 @@ html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .r80-pi
   html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-main { grid-area: list; }
   html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-rail { grid-area: rail; position: static; max-height: 35vh; }
   html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-doss { grid-area: dossier; position: static; max-height: 55vh; }
-  html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-grid:has(.r80-dossbody[data-mode="drawer"]) {
+  html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-grid[data-r80-pinned] {
     grid-template-areas: "dossier list" "rail list";
   }
   html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .drawer {

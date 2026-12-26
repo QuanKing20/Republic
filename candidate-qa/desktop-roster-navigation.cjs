@@ -42,6 +42,18 @@ const app=require(root+"/tools/runtime-profile/launch.cjs").start(root,{desktop:
     }finally{window.peopleChamber=original}
    });
    assert.equal(chamberReads,0,"pin and close should not recompute chamber membership");
+   // A real pointer close moves focus from the panel back to the roster.
+   // Narrow desktop shells put the active panel above the filter rail.
+   const grid=page.locator(".r80-grid");
+   const areas=()=>grid.evaluate(el=>getComputedStyle(el).gridTemplateAreas);
+   const initialAreas=await areas();
+   await rows.first().click();
+   assert.equal(await grid.getAttribute("data-r80-pinned"),"");
+   if(width===1024) assert.match(await areas(),/^"dossier list"/);
+   await page.locator(".r80-doss .drawer .x").click();
+   assert.equal(await grid.getAttribute("data-r80-pinned"),null);
+   assert.equal(await areas(),initialAreas);
+   assert.ok(await rows.first().evaluate(el=>document.activeElement===el));
    // Closing during a sort must not restore the old selection when
    // the back half of the list is appended on the following frame.
    const duringFill=await page.evaluate(()=>{
