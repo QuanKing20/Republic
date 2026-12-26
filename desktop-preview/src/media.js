@@ -134,7 +134,8 @@
     const bar=(nm,sh,cl,sub="")=>`<div class="mp-vote ${cl}"><span>${safe(nm)}${sub?`<small>${safe(sub)}</small>`:""}</span><strong>${fmt(sh)}</strong>
        <div aria-hidden="true"><i style="width:${Number.isFinite(sh)?clamp(sh):0}%"></i></div></div>`;
     return `<section class="mp-ballot"><div class="mp-kicker">${last?"Published poll":"Ballot estimate"} · ${safe(race.scope)}</div><h3>${raceLabel(race)}</h3>
-      ${field.map(c=>bar(c.nm,c.sh,c.you?"mine":"rival",[c.p,c.you?"You":""].filter(Boolean).join(" · "))).join("")}
+      ${pwStanding(last)}
+   ${field.map(c=>bar(c.nm,c.sh,c.you?"mine":"rival",[c.p,c.you?"You":""].filter(Boolean).join(" · "))).join("")}
       ${bar("Undecided",und,"unknown")}
       <p class="mp-note">${source(last)}</p>${pw106On()?pw106Status(last):""}${!field.some(c=>c.you)?`<p class="mp-note">You are not listed in this field.</p>`:""}
       ${field.length===1?'<p class="mp-note">Only one candidate is listed in this field.</p>':""}
@@ -147,7 +148,7 @@
   function chart(d,metric,compact=false){
     const ballotSeries=metric==="you";
     const rows=(metric==="job"?d.polls:d.here).slice(-16);
-    const valid=rows.filter(x=>Number.isFinite(x[metric])&&(!pw106On()||!ballotSeries||pw106Chartable(x,metric)));
+    const allowed=pwChartGate(rows,ballotSeries),valid=rows.filter(x=>Number.isFinite(x[metric])&&allowed(x,metric));
     const title=ballotSeries?"Your ballot share":{nid:"Name recognition",fav:"Favorable opinion",job:"Job approval"}[metric];
     if(valid.length<2)return `<section class="mp-chart"><h3>${title}</h3><p class="mp-note">${valid.length?quarter(valid[0])+" · "+fmt(valid[0][metric])+". ":""}Two published readings are needed for a trend.${metric!=="job"?" Only polls of this matchup count.":""}</p></section>`;
     const first=rows[0].q,last=rows.at(-1).q,span=Math.max(1,last-first);
@@ -156,14 +157,14 @@
       let prev;
       return rows.map(x=>{
         const value=x[k];
-        if(!Number.isFinite(value)||(other&&x.f?.length===1)||(pw106On()&&ballotSeries&&!pw106Chartable(x,k))){prev=null;return ""}
+        if(!Number.isFinite(value)||(other&&x.f?.length===1)||!allowed(x,k)){prev=null;return ""}
         const cx=px(x.q),cy=py(value);
         const line=prev&&x.q===prev.q+1?`<line x1="${px(prev.q)}" y1="${py(prev[k])}" x2="${cx}" y2="${cy}" stroke-width="3" ${other?'stroke-dasharray="6 4"':""}/>`:"";
         prev=x;
         return `<g stroke="${other?"var(--warm)":"var(--signal)"}">${line}<circle cx="${cx}" cy="${cy}" r="4" fill="var(--base)" stroke-width="2.5"><title>${quarter(x)} · ${fmt(value)}</title></circle></g>`;
       }).join("");
     };
-    const compare=ballotSeries&&rows.some(x=>Number.isFinite(x.opp)&&x.f?.length!==1&&(!pw106On()||pw106Chartable(x,"opp")));
+    const compare=ballotSeries&&rows.some(x=>Number.isFinite(x.opp)&&x.f?.length!==1&&allowed(x,"opp"));
     const delta=valid.at(-1)[metric]-valid[0][metric];
     const change=delta===0?"Unchanged":(delta>0?"+":"−")+Math.abs(delta)+(Math.abs(delta)===1?" pt":" pts");
     return `<section class="mp-chart"><div class="mp-row"><h3>${title}</h3><b>${change}</b></div>
@@ -172,7 +173,7 @@
       ${compare?draw("opp",true):""}${draw(metric,false)}
       <text x="42" y="172">${quarter(rows[0])}</text><text x="482" y="172" text-anchor="end">${quarter(rows.at(-1))}</text></svg>
       <div class="mp-legend"><span>━ ${ballotSeries?"You":title}</span>${compare?"<span>┄ Main opponent</span>":""}<small>Percent</small></div>
-      ${compact?"":`<details><summary>Read chart values</summary>${rows.map(x=>`<p>${quarter(x)} · ${pw106On()&&ballotSeries&&!pw106Chartable(x,metric)?"—":fmt(x[metric])}${compare?" / "+(x.f?.length===1||pw106On()&&!pw106Chartable(x,"opp")?"—":fmt(x.opp)):""}</p>`).join("")}</details>`}
+      ${compact?"":`<details><summary>Read chart values</summary>${rows.map(x=>`<p>${quarter(x)} · ${!allowed(x,metric)?"—":fmt(x[metric])}${compare?" / "+(x.f?.length===1||!allowed(x,"opp")?"—":fmt(x.opp)):""}</p>`).join("")}</details>`}
       </section>`;
   }
   function indicators(d){

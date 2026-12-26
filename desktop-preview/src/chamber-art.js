@@ -189,6 +189,7 @@
   return `<section class="ca-ballot" aria-label="Ballot test">
    <div class="ca-kicker">${last?"Published poll":"Ballot estimate"} · ${safe(race.scope)}</div>
    <h3>${caRaceLabel(race)}</h3>
+   ${pwStanding(last)}
    ${field.map(c=>caVoteBar(c.nm,c.sh,c.you?"mine":"rival",[c.p,c.you?"You":""].filter(Boolean).join(" · "))).join("")}
    ${caVoteBar("Undecided",und,"unknown")}
    <p class="ca-note">${caSource(last)}</p>
@@ -200,7 +201,7 @@
   </section>`;
  }
  function caChartH(d,metric,compact=false){
-  const ballotSeries=metric==="you",rows=(metric==="job"?d.polls:d.here).slice(-16),valid=rows.filter(x=>Number.isFinite(x[metric])&&(!pw106On()||!ballotSeries||pw106Chartable(x,metric)));
+  const ballotSeries=metric==="you",rows=(metric==="job"?d.polls:d.here).slice(-16),allowed=pwChartGate(rows,ballotSeries),valid=rows.filter(x=>Number.isFinite(x[metric])&&allowed(x,metric));
   const title=ballotSeries?"Your ballot share":{nid:"Name recognition",fav:"Favorable opinion",job:"Job approval"}[metric];
   if(valid.length<2)return `<section class="ca-chart"><h3>${title}</h3><p class="ca-note">${valid.length?qText(valid[0])+" · "+fmt(valid[0][metric])+". ":""}Two published readings are needed for a trend.${metric!=="job"?" Only polls of this matchup count.":""}</p></section>`;
   const first=rows[0].q,last=rows.at(-1).q,span=Math.max(1,last-first);
@@ -209,14 +210,14 @@
    let prev;
    return rows.map(x=>{
     const value=x[k];
-    if(!Number.isFinite(value)||(other&&x.f?.length===1)||(pw106On()&&ballotSeries&&!pw106Chartable(x,k))){prev=null;return ""}
+    if(!Number.isFinite(value)||(other&&x.f?.length===1)||!allowed(x,k)){prev=null;return ""}
     const cx=px(x.q),cy=py(value);
     const line=prev&&x.q===prev.q+1?`<line x1="${px(prev.q)}" y1="${py(prev[k])}" x2="${cx}" y2="${cy}" stroke-width="3" ${other?'stroke-dasharray="6 4"':""}/>`:"";
     prev=x;
     return `<g stroke="${other?"var(--ch-soft)":"var(--ch-accent)"}">${line}<circle cx="${cx}" cy="${cy}" r="4" fill="var(--ch-paper)" stroke-width="2.5"><title>${qText(x)} · ${fmt(value)}</title></circle></g>`;
    }).join("");
   };
-  const compare=ballotSeries&&rows.some(x=>Number.isFinite(x.opp)&&x.f?.length!==1&&(!pw106On()||pw106Chartable(x,"opp")));
+  const compare=ballotSeries&&rows.some(x=>Number.isFinite(x.opp)&&x.f?.length!==1&&allowed(x,"opp"));
   const delta=valid.at(-1)[metric]-valid[0][metric];
   const change=delta===0?"Unchanged":(delta>0?"+":"−")+Math.abs(delta)+(Math.abs(delta)===1?" pt":" pts");
   return `<section class="ca-chart">
@@ -227,7 +228,7 @@
     <text x="42" y="172">${qText(rows[0])}</text><text x="482" y="172" text-anchor="end">${qText(rows.at(-1))}</text>
    </svg>
    <div class="ca-legend"><span>━ ${ballotSeries?"You":title}</span>${compare?"<span>┄ Main opponent</span>":""}<small>Percent</small></div>
-   ${compact?"":`<details><summary>Read chart values</summary>${rows.map(x=>`<p>${qText(x)} · ${pw106On()&&ballotSeries&&!pw106Chartable(x,metric)?"—":fmt(x[metric])}${compare?" / "+(x.f?.length===1||pw106On()&&!pw106Chartable(x,"opp")?"—":fmt(x.opp)):""}</p>`).join("")}</details>`}
+   ${compact?"":`<details><summary>Read chart values</summary>${rows.map(x=>`<p>${qText(x)} · ${!allowed(x,metric)?"—":fmt(x[metric])}${compare?" / "+(x.f?.length===1||!allowed(x,"opp")?"—":fmt(x.opp)):""}</p>`).join("")}</details>`}
   </section>`;
  }
  function caFactsH(d){

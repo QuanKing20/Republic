@@ -99,8 +99,31 @@ function pw106Allocate(field,undecided,playerAmongDecided,main){
  return{accounting:1,f,you:mine<0?0:shares[mine],opp:opp===undefined?0:shares[opp],und};
 }
 function pw106Total(x){return Array.isArray(x?.f)&&Number.isFinite(x.und)&&x.f.every(c=>Number.isFinite(c[2]))?x.f.reduce((a,c)=>a+c[2],x.und):null}
-function pw106Contest(x){
- return Array.isArray(x?.f)&&x.f.length>1&&x.f.filter(c=>!!c[3]).length===1&&x.f.some(c=>!!c[3]&&c[2]===x.you)&&x.f.some(c=>!c[3]&&c[2]===x.opp)&&pw106Total(x)===100;
+// Validate a published field once. The named opponent need not lead it.
+function pwFieldCheck(x){
+ if(!Array.isArray(x?.f)||!Number.isFinite(x.und)||x.und<0||x.und>100)return null;
+ let total=x.und,players=0,matched=false,strongest=-1;
+ for(const c of x.f){
+  if(!Array.isArray(c)||!Number.isFinite(c[2])||c[2]<0||c[2]>100)return null;
+  total+=c[2];
+  if(c[3]){
+   if(++players>1||c[2]!==x.you)return null;
+  }else{
+   if(c[2]===x.opp)matched=true;
+   strongest=Math.max(strongest,c[2]);
+  }
+ }
+ if(total!==100||players!==1||(strongest>=0&&!matched))return null;
+ return {strongest};
+}
+function pw106Contest(x){return x?.f?.length>1&&!!pwFieldCheck(x)}
+function pwStanding(x){
+ if(!pw106On()||!(x?.f?.length>2))return "";
+ const field=pwFieldCheck(x);
+ if(!field)return "";
+ const gap=+(x.you-field.strongest).toFixed(2);
+ const label=gap===0?"Tied for first":Math.abs(gap)+(Math.abs(gap)===1?" point":" points")+(gap>0?" ahead":" behind");
+ return `<div class="pw-standing"><strong>${label}</strong><span>Latest poll · You ${x.you}% · Top rival ${field.strongest}%</span></div>`;
 }
 
 function pwRecord(){if(!G||!G.me||!G.home)return;G.pw=G.pw||[];const q=G.n.q;if(G.pw.length&&G.pw[G.pw.length-1].q==q)return;
@@ -116,6 +139,13 @@ function pwRating(rows=pwHere(pwRace())){const P=rows.slice(-3);if(!P.length||P.
 // shares and the historical samples intact, and explain why the grade is absent.
 function pwMultiField(rows){return rows.slice(-3).some(x=>Array.isArray(x.f)&&x.f.length>2)}
 // All desktop press variants apply the same published ballot accounting gate.
-function pw106Chartable(x,k){return Array.isArray(x.f)&&x.f.some(c=>c[3])&&(k!=="opp"||pw106Contest(x))&&pw106Total(x)===100}
+function pw106Chartable(x,k){return (k!=="opp"||x?.f?.length>1)&&!!pwFieldCheck(x)}
+// Chart lines, legend and accessible table must agree. Keep this render-local
+// because a loaded career can replace or change any historical sample.
+function pwChartGate(rows,ballot){
+ if(!ballot||!pw106On())return ()=>true;
+ const valid=new Set(rows.filter(x=>pw106Chartable(x,"you")));
+ return (x,k)=>valid.has(x)&&(k!=="opp"||x.f.length>1);
+}
 // the job approval line shown wherever approval used to be assumed
 const pwJobTxt=()=>pwJob()?appr()+"%":"No job rating";
