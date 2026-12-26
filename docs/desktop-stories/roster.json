@@ -1,0 +1,81 @@
+{
+  "schema": "republic.ch154b.roster-fill-regression/1",
+  "root": "desktop-preview",
+  "viewport": "1440x900",
+  "fixture": {
+    "quarters": 48,
+    "saveChars": 3210542,
+    "saveSha256": "9c891668c6c38228698c35f39b43093d8d45d768f91619758631f634f6e8bb5b"
+  },
+  "overlay": {
+    "on": true,
+    "outside": 17,
+    "rows": 0
+  },
+  "shape": {
+    "rows": 435,
+    "listItems": 435,
+    "names": 435,
+    "contentVisibility": "auto",
+    "rowHeight": 112,
+    "scrollHeight": 48720
+  },
+  "samples": [
+    {
+      "first": 75.8,
+      "full": 179.8,
+      "atPaintRows": 12,
+      "rows": 435,
+      "fast": null
+    },
+    {
+      "first": 66.3,
+      "full": 165.4,
+      "atPaintRows": 12,
+      "rows": 435,
+      "fast": null
+    },
+    {
+      "first": 52.2,
+      "full": 123.3,
+      "atPaintRows": 12,
+      "rows": 435,
+      "fast": null
+    },
+    {
+      "first": 37.6,
+      "full": 97.7,
+      "atPaintRows": 12,
+      "rows": 435,
+      "fast": null
+    },
+    {
+      "first": 52.2,
+      "full": 138.7,
+      "atPaintRows": 12,
+      "rows": 435,
+      "fast": null
+    },
+    {
+      "first": 49.6,
+      "full": 132.3,
+      "atPaintRows": 12,
+      "rows": 435,
+      "fast": null
+    },
+    {
+      "first": 49.3,
+      "full": 155.2,
+      "atPaintRows": 12,
+      "rows": 435,
+      "fast": null
+    }
+  ],
+  "sampleSize": 7,
+  "firstP50Ms": 52.2,
+  "firstP95Ms": 75.8,
+  "fullP50Ms": 138.7,
+  "fullP95Ms": 179.8,
+  "saveRngParity": true,
+  "errors": []
+}
