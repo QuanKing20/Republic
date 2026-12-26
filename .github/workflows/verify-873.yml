@@ -28,6 +28,8 @@ jobs:
           echo "NODE_PATH=$RUNNER_TEMP/node_modules" >> "$GITHUB_ENV"
       - name: Check eight fresh launches and all roster gates
         run: |
+          git rev-parse HEAD
+          node -e 'require("playwright").chromium.launch().then(async b=>{console.log(b.version());await b.close()})'
           rc=0
           for i in {1..8}; do
             echo "Cold launch $i"
