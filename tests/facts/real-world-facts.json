@@ -10182,14 +10182,14 @@
    "reviewBy": "2027-02-01"
   },
   {
-   "id": "primary.AK.rcv-UNCONFIRMED",
-   "what": "Alaska keeps top-four primaries and ranked-choice November counting after the 2026 repeal vote (election night: failing at 51-52% No); certified result not read",
+   "id": "primary.AK.rcv",
+   "what": "Alaska keeps top-four primaries and ranked-choice November counting: the 2026 repeal (Ballot Measure 2) failed 53.6% to 46.4% (Ballotpedia News, 18 November 2026, unofficial as of 16 November); the Division of Elections certified the general election on 23 November (ADN and Alaska Beacon, via search summaries). The exact certified tally was not read",
    "check": "rcvOn({st:\"AK\",k:\"gov\"},\"AK\")?1:0",
    "value": 1,
    "tol": 0,
-   "source": "https://alaskapublic.org/news/politics/elections/2026-11-03/early-results-show-alaskans-rejecting-ranked-choice-voting-repeal",
-   "asOf": "2026-11-03",
-   "reviewBy": "2027-02-01"
+   "source": "https://news.ballotpedia.org/2026/11/18/alaska-voters-keep-ranked-choice-voting-and-cities-in-california-and-colorado-adopt-it/",
+   "asOf": "2026-11-18",
+   "reviewBy": "2028-01-01"
   },
   {
    "id": "filing.AL.deadline",
