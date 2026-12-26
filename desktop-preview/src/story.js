@@ -88,8 +88,10 @@ function sxReturn(s){const la=s.la;if(!la||la.stg!==s.stg)return"";
  const off=(s.ign||0)>la.ig||(s.mute&&s.mute.stg===s.stg&&s.mute.q>la.q);if(!off)return"";
  const nw=s.log.filter(x=>x.q>la.q&&!x.y).map(x=>x.t).slice(-2);
  return`You put this off on ${la.d}. ${nw.length?"Since then: "+nw.map(t=>t.replace(/[.]$/,"")).join("; ")+".":"Nothing new has been recorded since."} `}
+// A story choice can itself use "go"; keep navigation distinct from political actions.
+function sxReceiptOptions(a){const opts=a.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l}));return opts.concat([{id:opts.some(o=>o.id==="go")?"sxfile":"go",l:"Open the case file"}])}
 function sxAsk(s,urg){if(!s.open||s.sc!=G.home)return;const a=sxAskOf(s);if(!a||!a.opts.some(o=>!o.lock)||s.pend)return;sxRetire(s,"Superseded by a new decision.");s.pend=1;s.asked=1;s.acted=0;s.due=G.n.q+(a.dl==null?2:a.dl);s.urg=urg?1:0;
- const e=a.mid?{mid:a.mid}:{},it=post("sx",{key:"sx"+s.id+"-"+s.stg,sid:s.id,stage:s.stg,due:s.due,t:a.t,body:sxReturn(s)+a.body,why:a.why,dl:a.dl==null?2:a.dl,opts:a.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]),pri:urg?3:1,...e});
+ const e=a.mid?{mid:a.mid}:{},it=post("sx",{key:"sx"+s.id+"-"+s.stg,sid:s.id,stage:s.stg,due:s.due,t:a.t,body:sxReturn(s)+a.body,why:a.why,dl:a.dl==null?2:a.dl,opts:sxReceiptOptions(a),pri:urg?3:1,...e});
  s.la={q:G.n.q,stg:s.stg,d:dt(),ig:s.ign||0};
  if(it){s.askId=it.id;if(urg&&!G.sx.halt)G.sx.halt={sid:s.id,t:a.t}}}
 // choosing "Wait" means wait: the same stage does not ask again for three quarters (a new stage always may)
@@ -103,7 +105,7 @@ function sxDo0(sid,oid,expectedStage,expectedDue,expectedId){const s=G.sx.st.fin
  if(!s.open||s.stg!==stage||s.askId!==promptId||!s.pend){if(it){it.st="done";it.res=res||o.l;it.end=G.n.q}msg=res||"";render();return res||o.l}
  const nx=sxAskOf(s),more=nx&&nx.opts.some(x=>!x.lock&&x.id!="ign");
  if(G.sx.halt&&G.sx.halt.sid==sid)G.sx.halt=null;
- if(oid=="ign"||!more||!s.open||T.once){s.pend=0;if(oid=="ign")s.mute={stg:s.stg,q:G.n.q+4};if(it){it.st="done";it.res=res||o.l;it.end=G.n.q}}else if(it){it.opts=nx.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]);it.body=nx.body}
+ if(oid=="ign"||!more||!s.open||T.once){s.pend=0;if(oid=="ign")s.mute={stg:s.stg,q:G.n.q+4};if(it){it.st="done";it.res=res||o.l;it.end=G.n.q}}else if(it){it.opts=sxReceiptOptions(nx);it.body=nx.body}
  msg=res||"";render();return res||o.l}
 // optional involvement in stories elsewhere: no inbox pressure, just a call or a statement if you want it
 function sxOtherGov(s){return (s.cast.g&&s.cast.g.id!=null?who(s.cast.g.id):null)||sxGov(s.sc)}
@@ -112,7 +114,11 @@ function sxOther(sid,oid){return sxRng(()=>{const s=G.sx.st.find(x=>x.id==sid);i
  else{pub("press",.15,`You spoke up about ${sn(s.sc)}`);remember(g,"note",1,"you commented on their state’s crisis",0);s.oth=1;sxLog(s,"You commented publicly.",1);s.act.push({q:G.n.q,d:dt(),t:"Commented publicly",r:""})}render()})}
 function sxInbox(it,oid,done){const s=G.sx.st.find(x=>x.id==it.sid);
  if(!sxReceiptMatches(s,it)){done("This decision is no longer current.");return render()}
- if(oid=="go"){tab="Stories";SXV=it.sid;return render()}
+ if(oid=="sxfile"||oid=="go"&&!(it.opts||[]).some(o=>o.id==="sxfile")){
+  // Legacy saves can contain two indistinguishable "go" buttons. Navigate safely
+  // on the first click and disambiguate the receipt for the next interaction.
+  if(oid=="go"&&(it.opts||[]).filter(o=>o.id==="go").length>1){const nav=it.opts.find(o=>o.id==="go"&&o.l==="Open the case file");if(nav)nav.id="sxfile"}
+  tab="Stories";SXV=it.sid;return render()}
  if(s.due<G.n.q)return render();const r=sxDo(it.sid,oid,s.stg,s.due,s.askId);
  if(it.st==="open"&&!(s.open&&s.pend))done(r||"Decision closed.")}
 function sxExpire(it){const s=G.sx.st.find(x=>x.id==it.sid);if(!sxReceiptMatches(s,it)){it.res=it.res||"This decision is no longer current.";return}
