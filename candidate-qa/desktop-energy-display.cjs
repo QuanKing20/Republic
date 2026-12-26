@@ -38,7 +38,11 @@ const app=require(root+"/tools/runtime-profile/launch.cjs").start(root,{desktop:
   });
   assert.deepEqual(await shares(),[34,33,33,0,0,0]);
   const ring = p.locator(".grid-ring");
-  assert.equal(await ring.locator("b").innerText(),"34%");
+  assert.equal(await ring.locator("b").innerText(),"33.3%");
+  assert.equal(await ring.locator("span").innerText(),"Joint leaders");
+  await p.evaluate(()=>{G.S.OH.en.g={coal:504,nuc:496};render()});
+  assert.deepEqual(await shares(),[50,0,50,0,0,0]);
+  assert.equal(await ring.locator("b").innerText(),"50.4%");
   assert.equal(await ring.locator("span").innerText(),"Coal");
   await p.evaluate(()=>{G.S.OH.en.g={coal:1,gas:1};render()});
   await p.locator(".ch76-workspace").waitFor();
