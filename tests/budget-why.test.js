@@ -48,7 +48,7 @@ test("each demand in the negotiation says what accepting it would do, and that m
     await p.waitForTimeout(300);
     const shown = await p.evaluate(() => [...document.querySelectorAll(".bud-fx")].map(e => e.textContent));
     assert.ok(shown.length >= 1, "every demand must show its effect");
-    assert.match(shown[0], /If you accept: State House (\+\d+|-\d+|no change) Yea, State Senate/);
+    assert.match(shown[0], /If you accept: State House (\+\d+|[-\u2212]\d+|no change) Yea, State Senate/);
     const real = await p.evaluate(() => { const B = G.ex.bud, was = Object.fromEntries(Object.entries(bTally().ch).map(([c, x]) => [c, x.y])), e = bDemandFx(0).fx.map(x => x.c + ":" + x.d).join(","); const r0 = render; render = () => { }; try { bAccept(0); } finally { render = r0; } const now = bTally(); return { e, a: Object.entries(now.ch).map(([c, x]) => c + ":" + (x.y - was[c])).join(",") }; });
     assert.equal(real.e, real.a, "the preview must equal the real change");
   } finally { await b.close(); }
