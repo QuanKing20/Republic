@@ -71,9 +71,9 @@ function candidate(out){
   if(!fs.existsSync(path.join(out,'inventory.json')))return {};
   return Object.fromEntries([inventory,launcher].map(k=>[k,fs.readFileSync(path.join(out,path.basename(k)))]));
 }
-async function verify(root,out,browser){
+async function verify(root,out,browser,changes,exercise){
   const before=audit(root).result;
-  const overlay=candidate(out);
+  const overlay=changes??candidate(out);
   const {result,refs,hashes}=audit(root,overlay);
   const rec={before,after:result,proposal:!!overlay[inventory],http:0,browser:'unavailable'};
   if(!result.ok)return rec;
@@ -83,7 +83,7 @@ async function verify(root,out,browser){
     try{
       const k=decodeURIComponent(new URL(req.url,'http://localhost').pathname.slice(1));
       if(!Object.hasOwn(hashes,k))throw Error();
-      const bytes=read(root,k);
+      const bytes=Object.hasOwn(overlay,k)?Buffer.from(overlay[k]):read(root,k);
       if(sha(bytes)!==hashes[k])throw Error();
       res.writeHead(200,{'Content-Type':types[path.extname(k)]||'application/octet-stream',
         'Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"});
@@ -117,6 +117,7 @@ async function verify(root,out,browser){
           await page.evaluate(()=>document.fonts.ready.then(()=>true));
           times.push(Math.round(performance.now()-start));
           await page.screenshot({path:path.join(out,'menu-'+width+'.png'),timeout:12000});
+          if(exercise)await exercise(page,out,width);
           if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))errors++;
         }
         rec.menuMs=times;rec.errors=errors;rec.browser=errors?'failed':'passed';

@@ -30,7 +30,12 @@ function main(){
     console.log('Reports:',state,'Paused:',fs.existsSync(pause));
     const file=path.join(state,'activity.log');
     if(fs.existsSync(file))console.log(fs.readFileSync(file,'utf8').trim().split(/\r?\n/).slice(-10).join('\n'));
-    console.log(sch('Query','/FO','LIST','/V'));return;
+    console.log(sch('Query','/FO','LIST','/V'));
+    for(const role of ['localdev','localqa']){
+      const f=path.join(state,role+'-reviews.json');
+      if(fs.existsSync(f))for(const t of JSON.parse(fs.readFileSync(f)).slice(-4))console.log(role,t.to,t.key,t.status);
+    }
+    return;
   }
   if(mode==='Pause'){fs.writeFileSync(pause,'paused');console.log('Paused after current worker.');return}
   if(mode==='Resume'){fs.rmSync(pause,{force:true});console.log(sch('Run'));return}
@@ -50,7 +55,7 @@ function main(){
     if(fs.existsSync(path.join(state,'running.lock'))&&Date.now()-fs.statSync(path.join(state,'running.lock')).mtimeMs<2100000)throw Error('Worker is active. Retry when the cycle finishes.');
   }
   fs.mkdirSync(state,{recursive:true});
-  for(const f of ['tools/republic-inbox.cjs','tools/local-workers/run.cjs','tools/local-workers/core.cjs','tools/local-workers/worker.cjs','tools/local-workers/manage.cjs','candidate-qa/local-workers.cjs']){
+  for(const f of ['tools/republic-inbox.cjs','tools/local-workers/run.cjs','tools/local-workers/core.cjs','tools/local-workers/studio.cjs','tools/local-workers/worker.cjs','tools/local-workers/manage.cjs','candidate-qa/local-workers.cjs']){
     const out=path.join(dest,f);
     fs.mkdirSync(path.dirname(out),{recursive:true});
     if(path.join(root,f)!==out)fs.copyFileSync(path.join(root,f),out);

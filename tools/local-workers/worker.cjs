@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
 const board=require('../republic-inbox.cjs'),core=require('./core.cjs');
+const studio=require('./studio.cjs');
 const repo='QuanKing20/Republic', api='repos/'+repo;
 const data=path.resolve(__dirname,'../../worker-data');
 const shaRE=/^[a-f0-9]{40}$/;
@@ -101,6 +102,7 @@ function summary(r){
 async function cycle(role,io=live,dir=data){
   if(!['localdev','localqa'].includes(role))throw Error('Unknown role');
   const tasks=io.read(), dev=role==='localdev';
+  save(path.join(dir,role+'-reviews.json'),studio.replies(tasks,role));
   const pending=board.inbox(tasks,role).filter(x=>x.status!=='BLOCKED');
   const task=pending[0];
   let job,files;
@@ -111,7 +113,7 @@ async function cycle(role,io=live,dir=data){
     const list=io.recent().filter(eligible).filter(p=>p.number>=860);
     for(const p of list){
       if(p.head.ref==='chatgpt/local-workers-1225')continue;
-      const key='QA-'+p.number+'-'+p.head.sha;
+      const key='V3QA-'+p.number+'-'+p.head.sha;
       if(tasks.has(key)||fs.existsSync(path.join(dir,'skip',key)))continue;
       files=io.files(p.number);
       if(!files.some(x=>x.filename.startsWith('desktop-preview/'))&&files.length<100){
@@ -121,7 +123,7 @@ async function cycle(role,io=live,dir=data){
     }
   }
   if(!job)return 'idle';
-  const {n,sha}=job, id=n+'-'+sha, key='QA-'+id;
+  const {n,sha}=job, id=n+'-'+sha, key='V3QA-'+id;
   const valid=()=>{const p=io.pull(n);return eligible(p)&&p.head.sha===sha};
   if(!valid()){
     if(task)return io.send([role,'BLOCKED',task.key,'Head changed or PR unavailable. Send a new key with current SHA.']);
@@ -137,20 +139,49 @@ async function cycle(role,io=live,dir=data){
     const diff=(files||io.files(n)).filter(x=>/^desktop-preview\/src\/.*\.(js|css)$/.test(x.filename))
       .map(x=>x.filename+'\n'+(x.patch||'')).join('\n');
     record={result,model:await io.suggest(out,diff)};
+    if(result.ok){
+      try{
+        const draft=studio.build(root,path.join(out,'developer'),['localdev']);
+        if(draft)record.developer=draft.files;
+      }catch{record.change='Incompatible menu, no proposal'}
+    }
     save(path.join(out,'development.json'),record);
     if(!valid())return 'moved';
     if(!tasks.has(key))await io.send([role,'REQUEST','localqa',key,'CHECK #'+n+' '+sha]);
   }else{
     record=await core.verify(root,out,io.browser());
+    if(record.before.ok&&record.browser==='passed'&&record.after.ok){
+      const site=path.join(out,'candidate');
+      let change;
+      try{change=studio.build(root,site,['localdev','localqa'])}
+      catch{record.change='Skipped incompatible source'}
+      if(!change&&!record.change){
+        const h=core.audit(root).hashes;
+        if(h['src/menu.js']&&h['src/preview.css']&&core.read(root,'src/menu.js').includes('function republicBattlegrounds(')&&core.read(root,'src/menu.js').includes('rp-promises')){
+          fs.mkdirSync(site,{recursive:true});
+          change={overlay:{},files:{'src/menu.js':h['src/menu.js'],'src/preview.css':h['src/preview.css'],[core.inventory]:core.sha(core.read(root,core.inventory))},applied:['existing']};
+        }
+      }
+      if(change){
+        const check=await core.verify(root,site,io.browser(),change.overlay,studio.exercise);
+        record.studio={files:change.files,applied:change.applied,check};
+        if(check.browser!=='passed'||!check.after.ok||check.http!==check.after.refs)record.browser='failed';
+      }
+    }
     save(path.join(out,'qa.json'),record);
   }
   if(!valid())return 'moved';
   if(task){
-    const msg='PR #'+n+' '+sha+' '+(dev?summary(record.result)+'; '+record.model:
+    let msg='PR #'+n+' '+sha+' '+(dev?summary(record.result)+'; '+record.model:
       'Original: '+summary(record.before)+'. '+(record.proposal?'Local proposal':'Unchanged preview')+
       ': '+summary(record.after)+'. Static server '+record.http+'/'+record.after.refs+
       ' dependencies. Browser '+record.browser+'. Diagnostic only, no release approval.');
+    if(record.studio)msg+=' Career candidate '+record.studio.applied.join('+')+' browser '+record.studio.check.browser+' inventory '+record.studio.files[core.inventory]+(record.studio.applied[0]==='existing'?'. Already on this head.':'. Reproduce with #864 worker v3: node tools/local-workers/studio.cjs desktop-preview new-output');
+    else if(record.change)msg+=' '+record.change;
     const url=io.receipt(role+'-'+task.key,msg);
+    if(record.studio&&record.browser==='passed'&&valid()){
+      await studio.route(io,id,url,core.sha(record.studio.files['src/menu.js']+record.studio.files['src/preview.css']));
+    }
     if(!dev&&(!record.after.ok||record.browser!=='passed')){
       await io.send([role,'BLOCKED',task.key,'See '+url+' for unresolved checks.']);
     }else await io.send([role,'DONE',task.key,msg+' '+url]);

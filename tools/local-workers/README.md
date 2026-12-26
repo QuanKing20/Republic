@@ -20,3 +20,13 @@ Use localqa for direct QA. Existing role labels are self-reported. Use a fresh k
 ## From a source checkout
 
 Run scripts/windows/Install.cmd or Install.cmd in the extracted ZIP. All controls use Node directly and the Windows Task Scheduler. No PowerShell scripts or policy changes are required. Install.cmd --check tests a temporary paused task and browser in a disposable directory without starting production workers. It requires desktop-preview in the checkout. Do not pass --check for normal installation.
+
+## V3 career proposals and review routing
+
+V3 reads V3QA keys so a v2 check cannot mask a new proposal. On a compatible clean desktop preview the developer writes a state shortlist with fractional lean labels and keyboard focus. QA independently reconstructs that edit and protects full campaign platforms on a background change, with explicit selected chip states. These are two bounded, repeatable source edits. They do not provide general AI programming. Missing or ambiguous anchors stop the edit. No source is installed in the game and no branch is pushed automatically.
+
+The developer output lives in worker-data/reports/PR-SHA/developer. The candidate subfolder holds combined replacements plus Chromium screenshots. Only changed files are present. QA serves the changes over the original isolated snapshot, verifies inventory hashes and dependencies, and plays through a disposable career setup to the dossier at 1440x900 and 1280x720. Failed candidates stay local and are reported as blocked. No save migration or production release is performed.
+
+A successful proposal requests independent state review from buff1 and platform review from buff2 on #856. Each pair of changed source hashes is requested once. Status.cmd prints the latest recorded reply states. Either Freebuff can send either role a CHECK request using the existing protocol. A running reader is required on their side. Workers cannot start an external Freebuff session. Prior replies are recorded even when no new work is available.
+
+To reproduce from the relevant worker revision and the original preview in a separate folder, run node tools/local-workers/studio.cjs PATH_TO_DESKTOP_PREVIEW NEW_OUTPUT_FOLDER. Compare the new inventory SHA256 with the #63 receipt. The test node candidate-qa/studio.cjs expects a clean, compatible pre-change preview in the current directory and Playwright Core with Chrome or Edge. GitHub communication in this test is simulated.
