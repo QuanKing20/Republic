@@ -1,0 +1,316 @@
+/* Desktop civic desks. The illustration layer stays behind native, live text. */
+.dk-print {display:none}
+@media (min-width:901px) {
+ html[data-graphics-sprint="1"] {
+  --civic-gold:#ebc890;
+  --civic-ink:#0c1826;
+  --civic-border:#354a5c;
+  --civic-paper:#f7ecd7;
+ }
+ html[data-graphics-sprint] body main.view {
+  background:radial-gradient(ellipse 95% 470px at 65% 0,#192e40 0%,transparent 90%),#09131e;
+ }
+ html[data-graphics-sprint] body .shell nav .nv[aria-current="page"] {
+  color:#fff2cd!important; background:linear-gradient(100deg,#55452e,#2e302d 74%,#252d30)!important;
+  box-shadow:inset 3px 0 #efbe71;border-color:#796342!important;
+ }
+ html[data-graphics-sprint] body .shell nav .nv[aria-current="page"] svg {color:#ffd18a}
+ html[data-graphics-sprint] body .shell nav .nv:not([aria-current="page"]):hover{background-color:#213546!important}
+ html[data-graphics-sprint] body main.view[data-screen="Office"] {
+  & .cp.cp-career{border-radius:7px;background:linear-gradient(105deg,#1f3443,#112335 45%,#143138);box-shadow:0 4px 14px #060e1738}
+  & .dkv .dk-id[data-office-art] {
+   --study:url("../assets/scenes/legislative-office.webp");
+   background:linear-gradient(90deg,#101f2f 0%,#101f2ff5 38%,#0c1a2adc 55%,#0d1c2b3d 71%,transparent 86%),var(--study) right 49% / 55% auto no-repeat,#101f2f!important;
+   padding:17px 24px!important;gap:22px!important;min-height:150px!important;
+   border:1px solid #786244!important;border-radius:7px 7px 0 0!important;
+  }
+  & .dkv .dk-id[data-office-art="president"]{--study:url("../assets/scenes/president-office.webp")}
+  & .dkv .dk-id[data-office-art="governor"]{--study:url("../assets/scenes/governor-office.webp")}
+  & .dkv .dk-id[data-office-art="citizen"]{--study:url("../assets/scenes/citizen-office.webp")}
+  & .dkv .dk-id .dk-face {
+   width:91px!important;height:113px!important;flex:0 0 91px!important;overflow:hidden;
+   border:1px solid #ffd995!important;box-shadow:0 0 0 3px #0d1720,0 0 0 4px #a48655,0 5px 14px #0008!important;
+   border-radius:48px 48px 5px 5px!important;
+  }
+  & .dkv .dk-id .dk-face img{height:100%!important;width:100%!important;object-fit:cover;object-position:center 27%}
+  & .dkv .dk-id .dk-id-t {max-width:53%!important;text-shadow:0 1px 3px #071522}
+  & .dkv .dk-id .dk-id-t>small {color:var(--civic-gold)!important;letter-spacing:.145em}
+  & .dkv .dk-id .dk-id-t h2{font:500 clamp(26px,2.4vw,38px)/1.12 "Republic Serif",Georgia,serif!important;color:var(--civic-paper)!important}
+  & .dkv .dk-id .dk-id-t p{color:#dee7ed!important;line-height:1.36!important}
+  & .dkv .dk-meters:not(.dk-inline) {
+   background:#192e40!important;border:1px solid #465565!important;border-top:0!important;
+   margin-top:-11px;border-radius:0 0 7px 7px!important;overflow:visible
+  }
+  & .dkv .dk-meters:not(.dk-inline)>div{background:linear-gradient(115deg,#1d3345,#132433)!important;border-color:#374f5f!important}
+  & .dkv .dk-meters:not(.dk-inline)>div small {color:#b5cbdc!important;letter-spacing:.105em}
+  & .dkv .dk-meters:not(.dk-inline)>div b {font-variant-numeric:tabular-nums;color:#f7e6c6!important}
+  & .dkv .dk-meters:not(.dk-inline)>div:first-child b {color:#a3e0cd!important}
+  & .dkv .dk-switch {background:#0d1a26!important;border-color:#304556!important;border-radius:6px!important}
+  & .dkv .dk-switch button.on {background:#254043!important;border-color:#51857b!important;color:#ccf3e5!important}
+  & .dkv .dk-triage :is(.dk-list,.dk-read,.dk-brief){border-radius:7px!important;border-color:#374d5e!important;background:linear-gradient(120deg,#182b3c,#101e2d)!important}
+  & .dkv .dk-triage .dk-list {border-top:2px solid #8bb9af!important}
+  & .dkv .dk-triage .dk-clear {border-top:2px solid #daba7e!important;padding:16px 18px!important}
+  & .dkv .dk-triage .dk-clear>h3 {font-size:25px!important;color:#f9ecd6!important}
+  & .dkv .dk-clear>.dk-powers {gap:11px!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))!important}
+  & .dkv .dk-clear>.dk-powers button[data-desk-symbol] {
+   display:flex!important;flex-direction:column;align-items:stretch!important;gap:5px;position:relative;
+   padding:0 0 11px!important;border-radius:6px!important;min-width:0;text-align:left;
+   border:1px solid #405868!important;color:#f8eedc!important;background:#1c3141!important;
+   box-shadow:0 3px 7px #050b132e!important;overflow:hidden;
+   --plate:url("../assets/scenes/drafting-room.webp");
+  }
+  & .dkv .dk-clear>.dk-powers button[data-desk-symbol="people"] {--plate:url("../assets/scenes/campaign-hq.webp")}
+  & .dkv .dk-clear>.dk-powers button[data-desk-symbol="chamber"] {--plate:url("../assets/scenes/legislative-chamber.webp")}
+  & .dkv .dk-clear>.dk-powers button[data-desk-symbol="ballot"] {--plate:url("../assets/civic-horizon.svg")}
+  & .dkv .dk-clear>.dk-powers button[data-desk-symbol="office"] {--plate:url("../assets/scenes/governor-office.webp")}
+  & .dkv .dk-clear>.dk-powers button[data-desk-symbol="mic"] {--plate:url("../assets/scenes/news-room.webp")}
+  & .dkv .dk-clear>.dk-powers button .dk-print{
+   display:flex;align-items:end;justify-content:start;min-height:clamp(61px,5vw,86px);margin:0 0 5px;
+   background:linear-gradient(45deg,#081728ab,transparent 55%),var(--plate) center 52%/cover;border-bottom:1px solid #a1895e;
+  }
+  & .dkv .dk-clear>.dk-powers button .dk-print svg {color:#f9d292;padding:5px;width:31px;height:31px;border-radius:50%;margin:0 0 7px 9px;background:#0e1b2bea;border:1px solid #c4a773}
+  & .dkv .dk-clear>.dk-powers button :is(b,i,small){margin:0 12px!important;line-height:1.35!important}
+  & .dkv .dk-clear>.dk-powers button b {color:#fff0d3!important;font:600 16px/1.22 "Republic Serif",Georgia,serif!important}
+  & .dkv .dk-clear>.dk-powers button small{color:#d1dee7!important;font-size:13px!important}
+  & .dkv .dk-clear>.dk-powers button i{margin-top:auto!important;padding:6px 0 0!important;color:#9cdfc9!important;background:none!important;border:0!important;font-style:normal}
+  & .dkv .dk-clear>.dk-powers button:not(:disabled):is(:hover,:focus-visible){background:#234051!important;border-color:#ecbd74!important;box-shadow:0 0 0 1px #ecbd74!important}
+ }
+}
+@media (min-width:901px) {
+ html[data-graphics-sprint] body main.view[data-screen="Office"] {
+  & .dkv .dk-clear>.dk-powers button[data-desk-symbol] i {
+   position:absolute;top:8px;right:8px;background:#081a27f0!important;
+   padding:3px 7px!important;max-width:calc(100% - 60px);margin:0!important;border:1px solid #638780!important;
+   text-transform:uppercase;font-size:11px!important;line-height:1.25!important;font-weight:600;letter-spacing:.035em;border-radius:4px
+  }
+  & .dkv .dk-switch button {font-size:13px!important;color:#c1d1de!important}
+  & .dk-list .dk-ahead li {padding:12px!important;background:#101f2f;border-left:3px solid #cfab6a}
+  & .dk-list .dk-ahead li small {color:#edcc92!important;font-weight:600}
+ }
+ html[data-graphics-sprint] body main.view[data-screen="Elections"] .cp.cp-road {
+  background:#101e2d!important;border:1px solid #495967!important; border-radius:8px;
+  padding:0 18px 15px!important;box-shadow:0 7px 24px #050b142e;
+  & .cp-road-h {
+   --horizon:clamp(181px,15vw,247px);
+   min-height:var(--horizon); margin:0 -18px 8px!important;padding:13px 23px;position:relative;
+   border-bottom:1px solid #967951;border-radius:7px 7px 0 0;
+   background:linear-gradient(90deg,#102235 2%,#102235fa 28%,#132638d6 43%,#13263800 62%,#12223300 71%,#142538d9 87%,#102031 100%),
+    url("../assets/civic-horizon.svg") 65% bottom / auto var(--horizon) no-repeat,#102235;
+  }
+  & .cp-road-h>div:first-child {max-width:48%;text-shadow:0 1px 3px #0a1725}
+  & .cp-road-h .cp-kick{font:600 12px/1.5 "Republic Sans",sans-serif!important;letter-spacing:.19em!important;color:#ebc586!important}
+  & .cp-road-h h2 {font:500 clamp(24px,2.23vw,39px)/1.14 "Republic Serif",Georgia,serif!important;color:#fff0d5!important;margin:8px 0!important;text-wrap:balance}
+  & .cp-road-h .road-time {font-size:15px;color:#f1e4d6;line-height:1.4}
+  & .cp-road-h .road-time b {color:#a6ecd6}
+  & .cp-road-h .cp-map {width:20%!important;background:#0b1c2af5;padding:7px;border:1px solid #938163;border-radius:6px;box-shadow:0 5px 10px #04111f44}
+  & .cp-road-h .cp-map svg {max-height:123px;display:block}
+  & .cp-road-h .cp-map figcaption {font:500 12px/1.3 "Republic Sans",sans-serif;opacity:1;color:#f2d399;margin-top:6px}
+  & .cp-scroll {margin:0!important}
+  & thead th {color:#adc5d6!important;font-size:14px!important;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+  & thead th.now {color:#ffdb9a!important;border-bottom:2px solid #e9be77!important}
+  & tbody :is(td,th) {border-bottom:1px solid #304457!important}
+  & tbody td {border-left:1px solid #2a3c4e;position:relative}
+  & tbody tr:nth-child(even) {background:#142536}
+  & tbody tr.cpr-held {background:#1c3142;box-shadow:inset 3px 0 #ebc379}
+  & tbody tr:is(:hover,:focus-within){background-color:#223f50}
+  & tbody th {padding:10px 10px 10px 15px;font:600 16px/1.25 "Republic Serif",Georgia,serif!important; color:#f6e6c9!important}
+  & tbody th small {margin-top:4px;font:400 13px/1.32 "Republic Sans",sans-serif!important}
+  & tbody .cp-dot {width:13px!important;height:13px!important;position:relative;vertical-align:middle}
+  & tbody .cp-dot.cp-open {box-shadow:0 0 0 4px #67d8c521}
+  & tbody .cp-dot.cp-held {box-shadow:0 0 0 3px #142334,0 0 0 4px #ebc379,0 0 0 9px #f7c46f17!important}
+  & tbody .cp-dot.cp-fix {border-width:2px!important;box-shadow:0 0 0 4px #ffc16e13}
+  & tbody td.now, & thead th.now {background:#e5b45512!important;border-inline:1px solid #93774985}
+  & .cp-leg{color:#cbdae7!important;padding:6px 0 0!important;font-size:13px!important}
+ }
+}
+@media (min-width:901px) and (max-width:1100px){
+ html[data-graphics-sprint] body main.view[data-screen="Elections"] .cp.cp-road .cp-road-h {--horizon:165px;padding:13px 16px}
+ html[data-graphics-sprint] body main.view[data-screen="Elections"] .cp.cp-road .cp-road-h>div:first-child{max-width:45%}
+}
+@media (min-width:901px) {
+ html[data-graphics-sprint] body main.view {
+  --accent:#dbb679;
+  --desk-panel:linear-gradient(125deg,#1c3041,#122232 75%);
+  --desk-shadow:0 6px 16px #0309102e;
+  &[data-screen="Energy"] {--accent:#8ed8c4}
+  &[data-screen="Economy"] {--accent:#94bedb}
+  &[data-screen="Courts"] {--accent:#edc399}
+  &[data-screen="Justice"] {--accent:#df9e84}
+  &[data-screen="News"] {--accent:#e5c59a}
+  &[data-screen="History"] {--accent:#d5b77f}
+  &:is([data-screen="Economy"],[data-screen="Energy"],[data-screen="Courts"],[data-screen="History"]) .economic-report > header.report-hero.economic-mast,
+  &:is([data-screen="Laws"],[data-screen="Stories"],[data-screen="State"],[data-screen="News"]) > header.scene,
+  &[data-screen="Executive"] .cir-exec .xhero {
+   position:relative!important;isolation:isolate;overflow:hidden!important;
+   min-height:clamp(134px,11.5vw,198px)!important;
+   background:linear-gradient(100deg,#102031 30%,#1e3649)!important;
+   border:1px solid #59616a!important;border-left:3px solid var(--accent)!important;
+   border-radius:7px!important;box-shadow:var(--desk-shadow);
+   & > .scene-paint.is-ready {
+    position:absolute!important;top:0!important;bottom:0!important;right:0!important;left:auto!important;
+    width:61%!important;max-width:none!important;height:100%!important;object-fit:cover!important;
+    object-position:50% 50%!important;transform:none!important;
+    opacity:1!important;filter:none!important;z-index:-1!important;
+    mask-image:linear-gradient(90deg,transparent 0%,#0006 23%,#000 51%);
+   }
+   &::after{background:linear-gradient(90deg,#0f2033 0%,#0c203083 38%,transparent 74%)!important;pointer-events:none}
+   & :is(.report-hero-heading,.scene-heading) {position:relative;text-shadow:0 1px 4px #071525}
+   & :is(.report-hero-heading,.scene-heading) h2 {color:#fff0d4!important;font-size:clamp(29px,2.45vw,43px)!important;line-height:1.16!important;text-wrap:balance}
+   & .report-hero-emblem{background:#1e3041!important;color:var(--accent)!important;box-shadow:0 0 0 4px #132332,0 0 0 5px #987849}
+  }
+  &:is([data-screen="Laws"],[data-screen="Stories"])>header.scene .cap {background:none!important;padding:18px 26px!important}
+  &[data-screen="Stories"]>header.scene .scene-paint.is-ready{object-position:50% 61%!important}
+  &[data-screen="Laws"]>header.scene .scene-paint.is-ready{object-position:50% 60%!important}
+  &[data-screen="News"]>header.scene .scene-paint.is-ready{object-position:50% 60%!important}
+  &[data-screen="Energy"] .economic-report > header.report-hero.economic-mast >.scene-paint.is-ready{object-position:50% 58%!important}
+  &[data-screen="Justice"] .economic-report>.ch59-dateline {
+   min-height:clamp(134px,11.5vw,198px);box-sizing:border-box;position:relative;
+   padding:22px 26px!important;border:1px solid #6d6359!important;border-left:3px solid var(--accent)!important;
+   border-radius:7px;background:linear-gradient(90deg,#112235 31%,#142337ec 42%,transparent 75%,#0d1d2b66),
+     url("../assets/scenes/justice-institution.webp") right 54%/62% auto no-repeat,#132535!important;
+   box-shadow:var(--desk-shadow);
+   & b {color:var(--accent)!important;letter-spacing:.16em}
+   & span {color:#fff0d4!important;font:500 clamp(29px,2.45vw,43px)/1.16 "Republic Serif",Georgia,serif!important}
+   & i {background:#0c1929ec!important;border:1px solid #b68d62;padding:6px 11px;color:#ffdfb1!important;border-radius:4px}
+  }
+  & .economic-report :is(.ch76-workspace,.cp-justice,.cp-courts,.gv-card,.court-strip,.ch70-sheet,.ch70-ledger) {
+   background:var(--desk-panel)!important;border:1px solid #384f62!important;border-top:2px solid var(--accent)!important;
+   box-shadow:var(--desk-shadow);border-radius:6px!important
+  }
+  & .economic-report :is(.subnav,.court-nav .subnav) button.on {
+   background:#263d4d!important;border-color:var(--accent)!important;color:#fff0d5!important;
+   box-shadow:inset 0 -2px var(--accent);
+  }
+  & .economic-report .ch76-head h3, & .economic-report .gv-card h3{color:#f4e6ce!important}
+  & .economic-report .gv-card .gv-rank li:nth-child(odd){background:#0d1e2d8f}
+  & .economic-report .gv-card .gv-rank li{padding-inline:6px}
+  & .economic-report .kpis>.kp,
+  & .economic-report .cpj-row .cpj-s,
+  & .economic-report .court-strip-stats .cs-stat,
+  & .economic-report .vrtiles>div {
+   background:linear-gradient(125deg,#20374b,#142536)!important;border-radius:4px;
+   font-variant-numeric:tabular-nums;
+  }
+  & .economic-report .kpis>.kp.bad, & .economic-report .cpj-row .cpj-bad {background:linear-gradient(120deg,#412d34,#262332)!important}
+  & .economic-report .vrtiles>div .vrtile-v {color:#ebcf9d!important;font-size:23px!important}
+  & .economic-report .ch70-empty {
+   background:linear-gradient(110deg,#112130 38%,#102130db 60%,#1021307a),url("../assets/scenes/drafting-room.webp") right center/cover!important;
+   color:#eef1f0!important;border-radius:5px;padding:21px!important;
+  }
+  & .economic-report .ch70-empty :is(li,h3,p){text-shadow:0 1px 3px #06111c;color:#e3e9ee!important}
+  & .economic-report .ch70-empty h3{color:#ffe6bb!important}
+  & .ch67-ws .ch67-bar{background:#112336!important;border-bottom:1px solid #3b5364!important;padding-inline:12px}
+  & .ch67-ws .ch67-empty{
+   border:1px solid #405568!important;border-top:2px solid var(--accent)!important;border-radius:6px!important;
+   background:var(--desk-panel)!important;box-shadow:var(--desk-shadow)
+  }
+  & .ch67-ws .ch67-empty h3{font:500 clamp(24px,2vw,32px)/1.15 "Republic Serif",Georgia,serif!important;color:#ffe5b4!important}
+  & .ch67-ws .ch67-empty dl{background:#0e1d2c!important;border:1px solid #3c5162!important;box-shadow:0 3px 14px #07152252}
+  & .ch67-ws .ch67-empty dl>div:nth-of-type(odd){background-color:#182d3f}
+  & .ch67-ws .ch67-empty .ch67-actions button:first-child {background:#ebc587!important;color:#172232!important;border-color:#efd199!important}
+  & .ch67-ws .ch67-feed {background:#152637!important;border-radius:6px!important}
+  &[data-screen="Legislature"] .ch70-board .lgx-panel.lgx-seating {
+   background:radial-gradient(ellipse at 50% 65%,#31485a,#101f30 78%)!important;
+   border:1px solid #97784e!important;border-radius:8px!important;box-shadow:var(--desk-shadow)
+  }
+  &[data-screen="Legislature"] .ch70-board .lgx-plan{background:#091825!important;box-shadow:inset 0 0 0 1px #364d60;border-radius:5px}
+  &[data-screen="Legislature"] .ch70-board .lgx-leader {background:linear-gradient(90deg,#1d3447,transparent);border-radius:32px 3px 3px 32px}
+  &[data-screen="Legislature"] .ch70-board .lgx-panel:not(.lgx-seating){border-top-color:#8b764f!important}
+  &[data-screen="Executive"] .cir-exec .xhero .ht>.m {background:#0d1927e6!important;border:1px solid #af9464!important;color:#fff0d7!important}
+  &[data-screen="Executive"] .cir-exec .cp-exec {background:var(--desk-panel)!important;border-radius:7px;border-color:#456079!important}
+  &[data-screen="Draft"] .draft-workspace .draft-editor {background:linear-gradient(130deg,#192e40,#102132)!important;border-color:#576575!important;box-shadow:var(--desk-shadow)}
+  &[data-screen="Draft"] .draft-workspace .draft-toolbar {border-color:#90794e!important;background:linear-gradient(90deg,#1b3344,#101f30)!important}
+ }
+}
+@media(min-width:901px) {
+ html[data-graphics-sprint] body .shell main.view[data-screen="Executive"] .xg.cir-exec .xhero .ht{position:absolute!important;inset:auto 24px 22px!important;width:auto!important;max-width:none;text-shadow:0 1px 4px #08131e}
+ html[data-graphics-sprint] body .shell main#main-content.view:is([data-screen="Laws"],[data-screen="Stories"]):has(.ch67-ws) > header.scene {
+  height:auto!important;max-height:none!important;min-height:clamp(130px,11vw,190px)!important;
+  display:flex!important;align-items:center!important;
+  & .cap{display:flex!important;align-items:center!important;padding:18px 25px!important;max-height:none!important;height:auto!important;width:100%!important}
+ }
+ html[data-graphics-sprint] body .shell main.view .economic-report>header.economic-mast.report-hero {
+  align-items:center!important;align-content:center!important;
+  & .report-hero-heading, & .report-hero-emblem {align-self:center!important}
+ }
+ html[data-graphics-sprint] body .shell main.view[data-screen="Justice"] .economic-report>.ch59-dateline {align-content:center}
+ /* Put the seal on the default opening only. The other opening layouts keep their own marks. */
+ html body .op.op-C.op-main{
+  background:linear-gradient(90deg,#071220 0%,#091828f2 23%,#0a182bd4 37%,#0a17284f 58%,#0b142212 88%),
+    linear-gradient(0deg,#06111ff7,transparent 39%,transparent 72%,#0a142264),
+    url("../assets/scenes/legislative-chamber.webp") center 46%/cover;
+  & .op-top {color:#ecd4a1;letter-spacing:.22em}
+  & .op-top:after {content:"";height:1px;flex:1;background:linear-gradient(90deg,#deba7b70,transparent)}
+  & .op-foot {border-color:#b29761a8;color:#e1ca99}
+  & .op-film {padding-left:0;width:min(52%,calc(650 * var(--u)));text-align:center}
+  & .op-film .op-wings {display:none}
+  & .op-film:before {content:"";display:block;width:58%;aspect-ratio:352/128;background:url("../assets/republic-crest.svg") center / contain no-repeat;margin:0 auto calc(12 * var(--u))}
+  & .op-film h1 {font:500 min(7.75vw,calc(111 * var(--u)))/1.08 Georgia,serif!important;letter-spacing:.045em!important;color:#fce6b5;text-shadow:0 2px #986536,0 5px 14px #060d1b}
+  & .op-film p {font:italic calc(27 * var(--u))/1.4 Georgia,serif;color:#f1e6d3;margin:10px 0 4vh}
+  & .op-film .op-play {margin:auto;display:grid;gap:11px;max-width:min(95%,max(266px,calc(403 * var(--u))))}
+  & .op-film .op-act {padding:14px 22px;border:1px solid #b8975f;border-radius:5px;color:#f4dfb6;background:linear-gradient(105deg,#1b334c,#0e2032);font-size:1.24em}
+  & .op-film .op-act:first-child {color:#251c13;background:linear-gradient(115deg,#d6a85f,#f7da9c 55%,#d8a55d);border-color:#ffe5ac;box-shadow:inset 0 0 0 3px #76502036,0 5px 16px #0004}
+  & .op-film .op-act:hover:not(:disabled) {border-color:#ffe4a3;box-shadow:inset 0 0 0 2px #f5dda333,0 3px 16px #06101e77;filter:brightness(1.12)}
+ }
+ html body .op.op-C.op-new {
+  & .op-stage #stp {background:radial-gradient(ellipse at 60% 45%,#1c3244,#0c1a29 83%)}
+  & .op-head, & .op-route, & #wnav{background:#0c1725!important}
+  & .op-route button {background:#122335!important;color:#cdd8e1!important;opacity:1;border-color:#2c4358}
+  & .op-route button:disabled {color:#97a8b6!important;background:#101c2a!important}
+  & .op-route button[aria-current]{background:#283948!important;color:#fbd18a!important;border-color:#efbd68}
+  & #pv {background:linear-gradient(#0d1d2a9c,#0c1a28f7 70%);border-left:1px solid #655945}
+  & #pv .op-person>img, & #pv .op-person>.op-unset{border-radius:48% 48% 6px 6px;border:1px solid #f4cc7a;box-shadow:0 0 0 5px #101e31,0 0 0 7px #947950,0 12px 28px #0006}
+  & #pv .op-unset {background:linear-gradient(#0919285c,#0a1a2be0),url("../assets/civic-horizon.svg") 54% 100%/auto 100% no-repeat,#112236!important;gap:18px}
+  & #pv .op-unset .op-wings {display:none}
+  & #pv .op-unset:before {content:"";width:80%;aspect-ratio:352/128;background:url("../assets/republic-crest.svg") center / contain no-repeat}
+  & #pv .op-unset span {color:#fff0d1;font:normal 20px Georgia,serif}
+  & .pfgrid .pfo {border:1px solid #7f6c50!important;border-radius:6px!important;box-shadow:0 4px 9px #0005;overflow:hidden}
+  & .pfgrid .pfo:is(:hover,[aria-pressed=true],.on){box-shadow:0 0 0 2px #f6ce84!important;border-color:#ffdc8d!important}
+  & .pfgrid .pfo .pfnum {background:linear-gradient(transparent,#091523f0)!important;color:#fff0d4!important;text-shadow:0 1px 3px #000}
+  & .pf-filters .cp[aria-pressed=true]{background:#efc986!important;color:#101d2d!important}
+ }
+}
+.grid-ring { display:none }
+@media(min-width:901px) {
+ html[data-graphics-sprint] body .shell main.view[data-screen="Courts"] .cp-courts {
+  & .cp-bench-faces {gap:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(87px,1fr));margin-top:12px}
+  & .cp-bf {background:linear-gradient(165deg,#243d52,#0e1e2e);border:1px solid #415567;border-radius:6px;padding:11px 4px 8px;min-width:0}
+  & .cp-bf .cpf {height:clamp(68px,6vw,91px)!important;width:clamp(57px,5vw,76px)!important;border-radius:36px 36px 4px 4px;box-shadow:0 3px 12px #09111e88}
+  & .cp-bf .cpf :is(img,svg) {object-fit:cover;border-radius:inherit}
+  & .cp-bf small {font:500 14px/1.25 "Republic Serif",Georgia,serif!important;max-width:100%;overflow-wrap:anywhere;color:#ffe6b6!important;opacity:1}
+ }
+ html[data-graphics-sprint] body .shell main.view[data-screen="Economy"] .economic-report .gv-card .gv-rank li{
+  position:relative;isolation:isolate;
+  &::before{content:"";position:absolute;inset:1px auto 1px 0;width:var(--share,0);background:var(--sector,transparent);opacity:.21;border-right:1px solid var(--sector);z-index:-1}
+ }
+ html[data-graphics-sprint] body .shell main.view[data-screen="Energy"] .economic-report .ch76-workspace .ch76-energy>.ch76-bars:has(.grid-ring) {
+  grid-template-columns:clamp(132px,12vw,192px) repeat(3,minmax(0,1fr))!important;
+  align-items:center;gap:4px clamp(12px,1.6vw,26px);
+  background:radial-gradient(ellipse at 5% 30%,#203f4b,#122430 70%)!important;
+  &>:is(h4,p) {grid-column:2/-1!important}
+  & .grid-ring {
+   display:grid;place-items:center;grid-column:1;grid-row:1/5;
+   aspect-ratio:1;width:100%;padding:12%;border-radius:50%;box-shadow:0 0 0 4px #10232f,0 0 0 5px #3e5b65
+  }
+  & .grid-ring>div {width:100%;height:100%;border-radius:50%;background:#0f202d;display:flex;align-items:center;justify-content:center;flex-direction:column}
+  & .grid-ring b {font:500 clamp(24px,2vw,35px)/1.2 "Republic Serif",Georgia,serif;color:#f3deb2}
+  & .grid-ring span {font:500 13px/1.2 "Republic Sans",sans-serif;text-align:center;color:#d8e8ee}
+  & .ch76-track {height:8px;border-radius:3px}
+ }
+ html[data-graphics-sprint] body .shell main.view[data-screen="Draft"] .draft-workspace .draft-editor {
+  background:linear-gradient(95deg,#172c3dfc 34%,#152939ee 67%,#122031c9),url("../assets/scenes/drafting-room.webp") center/cover!important
+ }
+}
+@media(forced-colors:active) {
+ html[data-graphics-sprint] body .shell main.view[data-screen="Energy"] .grid-ring{visibility:hidden}
+}
+/* The brief moves from a centered side button to a line below the eligibility
+   text. Never tween its previous vertical offset across that layout change. */
+html body main.view[data-screen="Elections"] .cp.cp-road .road-brief {
+ transform:none!important;
+ transition-property:background-color,border-color,color,box-shadow;
+}
+@media (min-width:1200px) {
+ html body main.view[data-screen="Elections"] .cp.cp-road .road-brief {top:0;bottom:0;margin-block:auto;height:fit-content}
+ html[data-graphics-sprint] body main.view[data-screen="Elections"] .cp.cp-road tbody th:has(.road-brief) {padding-right:79px}
+}

@@ -37,6 +37,15 @@ const app=require(root+"/tools/runtime-profile/launch.cjs").start(root,{desktop:
    tab="Energy";ENSUB="st";render();
   });
   assert.deepEqual(await shares(),[34,33,33,0,0,0]);
+  const ring = p.locator(".grid-ring");
+  assert.equal(await ring.locator("b").innerText(),"34%");
+  assert.equal(await ring.locator("span").innerText(),"Coal");
+  await p.evaluate(()=>{G.S.OH.en.g={coal:1,gas:1};render()});
+  await p.locator(".ch76-workspace").waitFor();
+  assert.equal(await ring.locator("span").innerText(),"Joint leaders");
+  await p.evaluate(()=>{G.S.OH.en.g={};render()});
+  await p.locator(".ch76-workspace").waitFor();
+  assert.equal(await ring.count(),0,"no ring without generation");
   await p.evaluate(()=>{
    G.S.OH.en.g={coal:506,nuc:494};G.S.TX.en.g={coal:504,nuc:496};
    window.gridCheckpoint=[R,saveText()];ENMET="clean";ENSEL="OH";render();
