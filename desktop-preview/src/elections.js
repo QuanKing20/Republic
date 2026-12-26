@@ -597,7 +597,7 @@ function cpLawsH() {
   const newest = L.slice(-3).reverse().map(l => `<li>${lawSponsorH(l, 24)}<b>${esc(l.title)}</b><small>#${l.id} · ${l.ord ? "Executive order" : l.fed ? "Federal" : "State"} · ${esc(qlab(l.q))}</small></li>`).join("");
   const kinds = [["s", "State law"], ["f", "Federal law"], ["o", "Executive order"]];
   return `<section class="cp cp-laws" aria-label="The lawbook at a glance"><div class="cpl-chart"><h3>Laws enacted per year</h3><div class="cpl-cols" role="list">${cols}</div><div class="cpl-key">${kinds.map(([k, t]) => `<span><i class="cpl-${k}"></i>${t}</span>`).join("")}</div></div>
-  <div class="cpl-side"><h3>What became of the ${tot} provisions</h3><div class="cpl-bar" role="img" aria-label="${esc(order.map(k => cnt[k] + " " + LR_LABEL[k].toLowerCase()).join(", "))}">${bar}</div><div class="cpl-leg">${leg}</div><h3>Newest</h3><ul class="cpl-new">${newest}</ul></div></section>`;
+  <div class="cpl-side"><h3>What became of the ${tot} provision${tot == 1 ? "" : "s"}</h3><div class="cpl-bar" role="img" aria-label="${esc(order.map(k => cnt[k] + " " + LR_LABEL[k].toLowerCase()).join(", "))}">${bar}</div><div class="cpl-leg">${leg}</div><h3>Newest</h3><ul class="cpl-new">${newest}</ul></div></section>`;
 }
 // ---- Stories: every open file as a card with its kind and a clock; the ones that need you come first.
 function cpStoriesH() {
