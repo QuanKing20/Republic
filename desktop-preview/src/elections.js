@@ -472,7 +472,7 @@ function cpRoadMap(first) {
   }
   return cpRoadFigure.html;
 }
-function cpRoadH() {
+function cpElectionPlan() {
   const y0 = NEXTY(), ys = Array.from({ length: 10 }, (_, i) => y0 + i), held = cpHeld(), rows = [];
   for (const k of ["seat", "ss", "ush", "uss", "gov", "pres"]) {
     const ups = cpRoadSchedule(k,ys,held);
@@ -491,8 +491,16 @@ function cpRoadH() {
     const lim = st == "held" && (lg.perm || capped[ups.indexOf(true)]);
     rows.push({ k, t: o.t, ups, st, lim, capped, tl, succession, why: succession ? "You hold this office and cannot run for an immediate new term" : st == "held" ? (lim ? "You hold this office and cannot serve another term" : tl && capped.some(Boolean) ? `You hold this office; ${sn(G.home)} limits members to ${nn(tl,"year")}` : "You hold this office") : st == "open" ? "Open to you" : st == "barred" ? "Barred by law" : st == "fix" ? esc("Open once you have it: " + lg.bar.split(" (")[0]) : lg.bar ? esc("Cannot run yet: " + lg.bar.split(" (")[0]) : "Cannot run yet", full: lg.bar ? esc((st == "fix" ? (lg.sig ? "Petition required: " : "Open once you have it: ") : "Cannot run yet: ") + lg.bar) : "" });
   }
-  if (!rows.length) return "";
   const first = rows.filter(r => r.st == "open" || r.st == "fix" || (r.st == "held" && !r.lim)).map(r => ({ r, y: ys[r.ups.findIndex((u, i) => u && !(r.capped && r.capped[i]))] })).filter(x => x.y).sort((a, b) => a.y - b.y || ({ held: 0, open: 1, fix: 2 }[a.r.st] - { held: 0, open: 1, fix: 2 }[b.r.st]))[0];
+  return {ys,held,rows,first};
+}
+function cpWait(year) {
+  const q = (year - 2027) * 4 + 3 - G.n.q;
+  return q <= 0 ? "This quarter" : q === 1 ? "Next quarter" : q + " quarters away";
+}
+function cpRoadH(briefs=false) {
+  const {ys,rows,first,held} = cpElectionPlan();
+  if (!rows.length) return "";
   const head = first ? `Your next chance: ${first.r.t}, ${first.y}` : "No race is open to you in the next ten years";
   const th = ys.map((y, i) => `<th scope="col" class="${i == 0 ? "now" : ""}">${y}</th>`).join("");
   const body = rows.map(r => {
@@ -505,9 +513,12 @@ function cpRoadH() {
       return `<td class="${i === 0 ? "now" : ""}">${mark}</td>`;
     }).join("");
     const note = r.st === "fix" ? r.why.replace("Open once you have it: you need ", "Requires ") : r.why;
-    return `<tr class="cpr-${r.st}"><th scope="row">${esc(r.t)}<small>${note}</small></th>${cells}</tr>`;
+    // Only link to an actual current ballot. cdSel opens a brief without filing.
+    const key = r.k === held && ["ss","ush","uss"].includes(held) ? "seat" : r.k;
+    const review = briefs && r.ups[0] ? `<button class="road-brief" type="button" aria-label="Review ${esc(r.t)} for ${ys[0]}" onclick="cdSel('${key}')">Brief →</button>` : "";
+    return `<tr class="cpr-${r.st}"><th scope="row">${esc(r.t)}<small>${note}</small>${review}</th>${cells}</tr>`;
   }).join("");
-  return `<section class="cp cp-road" aria-labelledby="cp-road-t"><header class="cp-road-h"><div><span class="cp-kick">The road ahead</span><h2 id="cp-road-t">${esc(head)}</h2></div>${cpRoadMap(first)}</header><div class="cp-scroll" tabindex="0" role="region" aria-label="Ten-year election calendar"><table><caption class="cp-sr">Election years for each office over the next ten years. A dot is a general election.</caption><thead><tr><td></td>${th}</tr></thead><tbody>${body}</tbody></table></div><footer class="cp-leg"><span><i class="cp-dot cp-held"></i>You hold it</span><span><i class="cp-dot cp-open"></i>Open to you</span><span><i class="cp-dot cp-fix"></i>Open once you pay or collect signatures</span><span><i class="cp-dot cp-wait"></i>Cannot run yet</span><span><i class="cp-dot cp-barred"></i>Barred by law</span><small>Eligibility is shown as of today.</small></footer></section>`;
+  return `<section class="cp cp-road" aria-labelledby="cp-road-t"><header class="cp-road-h"><div><span class="cp-kick">The road ahead</span><h2 id="cp-road-t">${esc(head)}</h2>${first ? `<div class="road-time"><b>${elDay(first.y)}</b> · ${cpWait(first.y)} · ${first.r.st==="fix" ? first.r.why.replace("Open once you have it: you need ", "Requires ") : first.r.st==="held" ? "Your seat" : "Eligible today"}</div>` : ""}</div>${cpRoadMap(first)}</header><div class="cp-scroll" tabindex="0" role="region" aria-label="Ten-year election calendar"><table><caption class="cp-sr">Election years for each office over the next ten years. A dot is a general election.</caption><thead><tr><td></td>${th}</tr></thead><tbody>${body}</tbody></table></div><footer class="cp-leg"><span><i class="cp-dot cp-held"></i>You hold it</span><span><i class="cp-dot cp-open"></i>Open to you</span><span><i class="cp-dot cp-fix"></i>Open once you pay or collect signatures</span><span><i class="cp-dot cp-wait"></i>Cannot run yet</span><span><i class="cp-dot cp-barred"></i>Barred by law</span><small>Eligibility is shown as of today.</small></footer></section>`;
 }
 function cpCareerH() {
   const ms = G.ms || [], held = cpHeld(), me = G.me, yr = x => (String(x.q).match(/\d{4}/) || [""])[0];
@@ -518,10 +529,17 @@ function cpCareerH() {
   const nodes = groups.map((g, i) => `<li class="cp-past"><i class="cp-dot cp-held"></i><time>${i == 0 ? "Began " : ""}${g.y}</time><span><b>${esc(g.o.replace(/^legislative seat$/, "Legislature"))}</b>${g.n > 1 ? `, re-elected ${g.n - 1 == 1 ? "once" : g.n - 1 == 2 ? "twice" : (g.n - 1) + " times"}` : ""}</span></li>`);
   for (const m of other) nodes.push(`<li class="cp-past"><i class="cp-dot cp-held"></i><time>${esc(m.q)}</time><span>${esc(m.t)}</span></li>`);
   nodes.push(`<li class="cp-now"><span class="cp-face">${portrait(me, 44)}</span><time>Now</time><span><b>${esc(typeof OFFN === "function" ? OFFN() : "Your office")}</b></span></li>`);
+  const {ys, rows, first} = cpElectionPlan();
+  const incumbent = rows.find(r=>r.k===held);
+  const year = incumbent ? ys[incumbent.ups.indexOf(true)] : first?.y;
+  const blocked = incumbent && (incumbent.lim || incumbent.succession);
   let nx = "";
-  if (held) { const y = calNext(held, null, NEXTY()); if (y) nx = `<li class="cp-next"><i class="cp-dot cp-open"></i><time>Election Day ${y}</time><span>${esc(officeFor(held).t)}</span></li>`; }
-  else { const y = ["seat", "gov", "ush", "uss", "pres"].map(k => { try { return calNext(k, null, NEXTY()); } catch (e) { return null; } }).filter(Boolean).sort()[0]; if (y) nx = `<li class="cp-next"><i class="cp-dot cp-open"></i><time>${y}</time><span>The next general election</span></li>`; }
-  return `<section class="cp cp-career" aria-label="Your career"><ol class="cp-tl">${nodes.join("")}${nx}</ol></section>`;
+  if (year) {
+    const detail = incumbent ? (blocked ? "Term limit · cannot run again this cycle" : incumbent.t) : first.r.t;
+    nx = `<li class="cp-next"><i class="cp-dot cp-${blocked?"barred":"open"}"></i><time>Election Day · Q4 ${year}</time><span>${esc(detail)}</span></li>`;
+  }
+  const link = `<button type="button" class="cp-calendar-link" onclick="tab='Elections';render()"><b>${year ? cpWait(year) : "Election calendar"}</b><span>View races →</span></button>`;
+  return `<section class="cp cp-career" aria-label="Your career"><ol class="cp-tl">${nodes.join("")}${nx}</ol>${link}</section>`;
 }
 
 // ---- Energy: capacity by source with what is coming, the reserve margin against the planners' band, and the pipeline on a clock.
@@ -715,7 +733,7 @@ function cpInsert(tab, html) {
   if (tab == "News") { let e = ""; try { e = cpPressH(); } catch (x) { e = ""; } const j = html.indexOf('<div class="mp-spread"'); return e && j >= 0 ? html.slice(0, j) + e + html.slice(j) : html; }
   if (tab == "Energy") { let e = ""; try { e = cpEnergyH(); } catch (x) { e = ""; } const j = html.indexOf('<div class="kpis">'); return e && j >= 0 ? html.slice(0, j) + e + html.slice(j) : html; }
   if (tab == "Elections") {
-    let e = ""; try { e = cpRoadH(); } catch (x) { e = ""; } if (!e) return html;
+    let e = ""; try { e = cpRoadH(html.includes('id="el-detail-title"')); } catch (x) { e = ""; } if (!e) return html;
     // CH160A: while a race is live, the current campaign comes first. Keep the ten-year roadmap below the campaign board (still on the tab, before the campaign file) instead of pushing the campaign actions off the first screens.
     if (/<div class="rkv /.test(html) && !/class="rk-none"/.test(html)) {
       const j = html.search(/<(?:section|details) class="rk-file"/);
