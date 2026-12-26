@@ -34,3 +34,52 @@ test("Projected payroll follows the reserve cap and actual staff departures",()=
   if(projection>=0)assert.equal(run("G.bud"),projection);
  }
 });
+test("A closed ballot is still dated, but never recommended as a new filing",()=>{
+ const run=game("OH","citizen");
+ run("G.n.q=6");
+ assert.equal(run("filingOpen()"),false);
+ assert.equal(run("cpElectionPlan().first.y"),2030);
+ assert.match(run("cpRoadH()"),/U.S. House, 2028: Filing closed/);
+ assert.doesNotMatch(run('detailH("seat",NEXTY())'),/balDrive/);
+ assert.match(run("cpCareerH()"),/Election Day · Q4 2030/);
+ run('G.camp={yr:2028,k:"ush",ph:"gen",nom:{D:G.me}}');
+ assert.equal(run("cpElectionPlan().first.y"),2028);
+ run('G.camp.out="primary"');
+ assert.match(run("cpRoadH()"),/U.S. House, 2028: Lost primary/);
+ assert.equal(run("cpElectionPlan().first.y"),2030);
+});
+test("Replacing executive staff restores the team before adding slots",()=>{
+ for(const office of [1,2]){
+  const run=game("OH");
+  run("G.off="+office+";officeStaffing();letGo()");
+  const slots=run('slotMax()');
+  assert.match(run('dkHireForecast()'),/unchanged/);
+  assert.equal(run('hire();slotMax()'),slots);
+ }
+});
+test("Addressing a breach costs the rest of a meeting and never rewrites the deal",()=>{
+ for(const integrity of [.8,.3]){
+  const run=game("OH");
+  run(`globalThis.M=members('SH').find(x=>!x.P);
+    M.int=${integrity};M.rv=false;M.mem=[];M.rel=0;
+    globalThis.B=mkB("Test Act",parse("Raise the minimum wage by $2.",h0()).P,G.me,h0(),G.bid++);
+    fileBill(B,"SH",false);
+    mkDeal({k:"trade",by:"me",mid:M.id,bill:B.id,t:"support <school aid>"});
+    globalThis.qaDeal=G.dl.at(-1);closeDeal(qaDeal,false,"voted against");
+    talk(M.id,B.id)`);
+  assert.match(run("convoH()"),/support &lt;school aid&gt;/);
+  assert.ok(run('G.cv.opts.some(o=>o.id==="repair")'));
+  const rep=run("JSON.stringify(G.rep)"),before=run("M.rel"),rng=run("R");
+  run('cvAct("repair");cvAct("repair")');
+  assert.equal(run("M.rel"),before+(integrity>.7?1:3));
+  assert.equal(run("R"),rng);
+  assert.equal(run("G.cv.opts.length"),0);
+  assert.equal(run("qaDeal.st"),"broken");
+  assert.equal(run("JSON.stringify(G.rep)"),rep);
+  assert.match(run("proH(M)"),/Acknowledged/);
+  const snapshot=run("saveText()");
+  assert.ok(run("loadText(__qaData)",snapshot));
+  assert.equal(run("G.dl.find(x=>x.id===qaDeal.id).ackQ"),run("G.n.q"));
+  assert.equal(run("G.n.q+=8;recentBreach(who(M.id))==null"),true);
+ }
+});

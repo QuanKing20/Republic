@@ -1951,3 +1951,8 @@ html body details.how{margin-top:8px}html body details.how summary{cursor:pointe
 .xg-ilv-i{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer}
 .xg-ilv-i input{flex:none}
 .xg-ilv .m{display:block;margin-top:6px}
+
+/* The same dated record follows a colleague from the dossier to the meeting. */
+.promise-record{margin:12px 0;padding:10px 13px;border-inline-start:3px solid #e3ac73;background:#222c38;color:#f5eee1;overflow-wrap:anywhere;text-align:left}
+.promise-record small,.promise-record strong{display:block;font-size:13px;line-height:1.45;color:#f0c58b}
+.promise-record p,.dossier-motive .promise-record p{margin:5px 0;color:#f5eee1;font-size:15px;line-height:1.42}

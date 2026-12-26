@@ -340,6 +340,11 @@
       const active = list.querySelector('.r80-row[tabindex="0"]');
       if (active && active !== next) active.tabIndex = -1;
       next.tabIndex = 0; next.focus();
+      // Native focus scrolling ignores content covered by the sticky roster header.
+      const head = ws.querySelector(".r80-head");
+      if (head && next.getBoundingClientRect().top < head.getBoundingClientRect().bottom) {
+        next.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});
+      }
     });
     return ws;
   }

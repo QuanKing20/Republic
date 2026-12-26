@@ -204,6 +204,16 @@ function objOf(m,b,P){const bb=bv(b,P),parts=[],v=V(m,bb,parts),neg=parts.filter
  let k="ideo",txt=(bb.i<m.ideo?ID_L:ID_R)[Math.floor(hh*(bb.i<m.ideo?ID_L:ID_R).length)];if(neg){const key=neg[0];k=key.split(":")[0];txt=key=="fiscal"?"It isn’t paid for, and my voters won’t back deficit spending.":key=="faction"?neg[2].replace(/^their /,"My ")+".":k=="group"?neg[2]+", and I can’t cross them.":key=="sponsor"?"I don’t know that I can count on this coming together.":key=="word"?"Your record on keeping commitments worries me.":txt}
  else if(!bx(bb).iss.has(m.cat)&&m.obj.k=="safe"){k="local";txt=`There’s nothing in it for my district, where ${CATS[m.cat]} is the concern.`}
  return{mid:m.id,k,key:neg?neg[0]:(k=="local"?"issue":"ideo"),txt,v:+v.toFixed(2)}}
+// Only the newest personal breach can be addressed, for two years.
+// The original outcome, public credibility and other witnesses stay intact.
+function recentBreach(m){
+ let last;
+ for(const d of G.dl||[]){
+  if(d.mid!==m.id||d.by!=="me"||d.st!=="broken"||!Number.isInteger(d.end)||d.end>G.n.q||G.n.q-d.end>=8)continue;
+  if(!last||d.end>=last.end)last=d;
+ }
+ return last;
+}
 function talk(mid,bid){const b=G.bills.find(x=>x.id==bid),m=who(mid);if(!b||!m||m.P)return;
  if(m.rv&&m.rel<-30){msg=`${m.nm} refuses to meet you; the rivalry has to be dealt with first.`;return render()}
  G.met=G.met||{};if(G.met[m.id]==G.n.q){if(G.cv&&G.cv.mid==mid&&G.cv.bid==bid)return render();msg=`${m.nm} has already given you time this quarter and will not go over it again until next quarter.`;return render()}
@@ -224,6 +234,8 @@ function talk(mid,bid){const b=G.bills.find(x=>x.id==bid),m=who(mid);if(!b||!m||
   if(v>-.9){cv.lines.push(`${m.nm}: “I still owe you for ${owed}.”`);cv.opts.unshift({id:"callfav",l:"Call in the favor they owe you"})}
   else cv.lines.push(`${m.nm}: “I still owe you for ${owed}, but I could not vote for this bill even to settle it. Save the favor for another one.”`)}}
  {const cx=ctxLines(m,b,bb);if(cx.length)cv.lines.splice(1,0,`${m.nm}: “${cx.join(" ")}”`)}
+ const breach=recentBreach(m);
+ if(breach&&breach.ackQ==null)cv.opts.push({id:"repair",deal:breach.id,l:"Own up to the broken promise and end the meeting without asking for a vote"});
  G.cv=cv;render();const am=typeof appMain=="function"?appMain():null;if(am)am.scrollTop=0;else if(typeof scrollTo=="function")scrollTo(0,0)}
 // A bill whose committee chair has refused a hearing cannot reach any vote, so a promise about the floor vote on it can never be tested.
 // It is judged on the chair's own test (chairOK), not only on a refusal already recorded: the chair has not yet said no to a bill they will never hear.
@@ -274,7 +286,17 @@ function amend(b,aid,by,mid){const ch=b.ch,P=b.ver[ch]||b.p,a=amendOpts(b,P).fin
 function cvAct(oid,arg){const cv=G.cv;if(!cv)return;const b=G.bills.find(x=>x.id==cv.bid),m=who(cv.mid);if(!b||!m){G.cv=null;return render()}
  const say=t=>cv.lines.push(t),P=()=>b.ver[b.ch]||b.p;
  if(!cv.opts.length&&oid!="leave")return render(); // a finished conversation cannot be replayed for free relationship gains
- if(oid=="thanks"){remember(m,"help",1,"thanked you for working with them",b.id);say("You: “Thank you. I appreciate it.”");cv.opts=[]}
+ if(oid=="repair"){
+  const d=recentBreach(m);
+  if(!d||d.ackQ!=null||cv.q!==G.n.q||!cv.opts.some(o=>o.id==="repair"&&o.deal===d.id))return render();
+  d.ackQ=G.n.q;
+  const guarded=m.int>=.7||m.rv||m.rel<=-20;
+  say(`You: “I gave you my word on this — ${d.t}. I let you down. I won’t ask for anything today.”`);
+  say(`${m.nm}: “${guarded?"I remember. Next time, show me what you’ve done before you ask for my vote.":m.amb>.65?"I put my name behind that deal. I appreciate you coming here in person.":"I’m glad you said it. Give me a little time."}”`);
+  remember(m,"help",guarded?1:3,`you acknowledged breaking your word: ${d.t}`,d.bill);
+  cv.opts=[];cv.pick=0;
+ }
+ else if(oid=="thanks"){remember(m,"help",1,"thanked you for working with them",b.id);say("You: “Thank you. I appreciate it.”");cv.opts=[]}
  else if(oid=="ask"){const cr=credOf(),doubt=cr.b>=2&&cr.c<.4&&cv.v<=.7,ok=(m.int>.3||cv.v>.7)&&!doubt;if(ok){b.cmt=b.cmt||{};b.cmt[m.id]=1;mkDeal({k:"vote",by:"them",mid:m.id,bill:b.id,t:b.t});say(`${m.nm}: “You have my word.”`);remember(m,"help",2,"gave you a commitment after a good conversation",b.id)}else say(doubt?`${m.nm}: “I like where this is going, but I have heard that you do not always follow through on what you promise. Show me first.”`:`${m.nm}: “I don’t promise votes before I’ve seen the final text. But you have my attention.”`);cv.opts=[]}
  else if(oid=="soft"){const ok=hn(m.id,b.id+7)<.35+.004*m.rel;remember(m,"slight",ok?0:-1,ok?"":"was pressed after saying no",b.id);say(ok?`${m.nm}: “I won’t whip against it, but I’m voting no.”`:`${m.nm}: “Don’t push me on this.”`);cv.opts=[]}
  else if(oid=="leave"){G.cv=null}
@@ -809,7 +831,7 @@ const execOff=()=>G.off===1||G.off===2,
  staffVal=()=>execOff()?(G.stf||0)+" of "+STAFFMAX:String(G.stf||0),
  staffTip=()=>execOff()?"Your closest aides. "+(G.off===2?"Several hundred more staff work in the White House Office behind them.":"The governor’s office staff work behind them.")+" Aides you hire beyond the ones the office comes with give you more schedule slots.":G.off===4?"A House Member may employ up to 18 permanent staff (2 U.S.C. 5321). Your standing office is already paid for; this counts only the extra staff you hire, who add schedule slots.":G.off===5?"Your standing Senate staff is already in place; this counts only the extra staff you hire, who add schedule slots.":"Staff on payroll";
 const inhStf=()=>(typeof OFFSTF!=="undefined"&&OFFSTF[G.off])||0,slotMax=()=>4+Math.max(0,(G.stf||0)-inhStf()),fileMax=()=>2+Math.max(0,(G.stf||0)-inhStf());
-function canFile(){if((G.fl||0)>=fileMax()){msg=`Your staff can prepare only ${fileMax()} bill${fileMax()==1?"":"s"} a quarter${G.stf<STAFFMAX&&OFFB[G.off]?"; hiring another staffer raises that":""}.`;return false}return true}
+function canFile(){if((G.fl||0)>=fileMax()){msg=`Your staff can prepare only ${fileMax()} bill${fileMax()==1?"":"s"} a quarter${G.stf>=inhStf()&&G.stf<STAFFMAX&&OFFB[G.off]?"; hiring another staffer raises that":""}.`;return false}return true}
 function hire(){if(!OFFB[G.off]){msg="Without an office there is no payroll to put staff on.";return render()}if(G.stf>=STAFFMAX){msg="The office has no room for more staff.";return render()}G.stf++;msg=`You hired a staffer. Salaries cost ${omny(SAL)} a quarter from your office budget.`;render()}
 function letGo(){if(G.stf>0){G.stf--;G.cap=Math.min(G.cap,slotMax());msg="You let a staffer go."}render()}
 function budgetTick(){const a=OFFB[G.off]||0;G.bud=Math.min(a*2,(G.bud||0)+a);if(!a)G.stf=0;const sal=SAL*(G.stf||0);
