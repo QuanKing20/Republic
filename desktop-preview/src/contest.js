@@ -72,7 +72,10 @@ function willRun(hd,k,yr,st){if(!hd||hd.P)return true;const amb=hd.amb==null?.5:
 // distance from the candidate's own district). Pure, so the candidacy screen shows the race that will actually be run.
 function recruitSeat(me,yr){const M=G.leg.filter(m=>!m.P);if(!M.length)return null;const p=me.p,dl=me.dl==null?0:me.dl,
  rank=m=>{const open=!willRun(m,"seat",yr,G.home),own=m.p==p;return open?(own?0:1):(own?2:3)};
- return M.slice().sort((a,b)=>rank(a)-rank(b)||Math.abs(a.dl-dl)-Math.abs(b.dl-dl)||a.id-b.id)[0]}
+ // Rank only seats actually up this cycle when possible (North Dakota staggers its lower house).
+ // If none are up, retain the reference seat so availability can explain its next election.
+ const ballot=M.filter(m=>seatUpC(G.home,"SH",yr,m));
+ return (ballot.length?ballot:M).sort((a,b)=>rank(a)-rank(b)||Math.abs(a.dl-dl)-Math.abs(b.dl-dl)||a.id-b.id)[0]}
 // ---- building a contest
 function buildContest(k,yr,o={}){const me=G.me,h=h0(),C={id:G.cid=(G.cid||0)+1,k,yr,st:G.home,dl:h.lean,ch:null,seat:null,hop:{D:[],R:[]},nom:{D:null,R:null},ind:null,ph:"prim",cs:{},sa:{},log:[],rev:0,abs:0,res:null,prim:null,player:!o.npc,qs:0};
  if(C.player)C.depth=1;
