@@ -96,11 +96,12 @@ function rkFull(d){
  if(C.ind&&C.ind!==me)bits.push(`<div class="c"><h3>Third-party candidate</h3>${candH(C,C.ind)}<small class="m">An independent splits the vote${C.ind.ideo*(me.p=="D"?-1:1)>0?" against your party’s side":""}.</small></div>`);
  if(C.prim&&C.prim[me.p])bits.push(`<div class="c"><h3>${PN(me.p)} primary result</h3>${C.prim[me.p].rounds.map(r=>`<div class="n"><small class="m">${esc(r.n)}</small> ${r.res.map(x=>`${esc((who(x.id)||{nm:"?"}).nm)} ${f1(x.sh)}%`).join(" · ")}${r.drop?` <small class="m">(${esc((who(r.drop[0])||{nm:""}).nm)} withdraws)</small>`:""}</div>`).join("")}</div>`);
  bits.push(`<div class="c"><h3>${ic("people",14)} ${d.primary?"Your rivals for the nomination":"Your opponents"}</h3>${d.riv.length?d.riv.map(c=>candH(C,c,{prim:d.pr&&Number.isFinite(d.pst[c.id])?f1(d.pst[c.id])+"%":""})).join(""):`<p class="m">No named opponent yet; the field settles after the primary.</p>`}</div>`);
- if(d.inR)bits.push(`<div class="c">${hqStaffH(C)}</div>`);
- else bits.push(hqRetainedH(C));
+ // CH160A: staff hiring is a real campaign action, so keep it visible. The remaining reference panels open in the disclosure below.
+ const staff=d.inR?`<div class="c rk-hq">${hqStaffH(C)}</div>`:"";
+ if(!d.inR)bits.push(hqRetainedH(C));
  if(C.log.length)bits.push(`<div class="c"><h3>Campaign log</h3>${C.log.slice(0,8).map(l=>`<div class="n"><small class="m">${qlab(l.q)}</small> ${esc(l.t)}</div>`).join("")}</div>`);
  const rest=`${ladderH()}${recordH()}${ap.length>1?`<div class="c"><h3>${ic("chart",14)} Your approval ${hp("appr")}</h3>${lineChart([{n:"Approval",c:"var(--br)",d:ap}],{min:0,max:100,area:1,labels:ap.map((_,i)=>qlab(G.n.q-ap.length+1+i)),title:"Approval over time"})}</div>`:""}${lastH()}`;
- return`<section class="rk-file" aria-label="Campaign file"><h3 class="rk-h">Campaign file <small>everything else the standard Elections screen holds</small></h3><div class="rk-file-g"><div>${bits.join("")}</div><div>${rest}</div></div></section>`}
+ return`${staff}<details class="rk-file" aria-label="Campaign file"><summary><span class="rk-h">Campaign file</span><small>record, approval, past elections and full campaign detail — open to review</small></summary><div class="rk-file-g"><div>${bits.join("")}</div><div>${rest}</div></div></details>`}
 function rkRoot(v){
  const d=rkData();if(!d)return rkFrame(v,rkNone(v));
  const body=[rkA,rkB,rkC][v-1](d);

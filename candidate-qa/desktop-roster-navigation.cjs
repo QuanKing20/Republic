@@ -95,6 +95,17 @@ const app=require(root+"/tools/runtime-profile/launch.cjs").start(root,{desktop:
    await rows.nth(97).waitFor({state:"attached"});
    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
    assert.equal(await rows.count(),98);
+   const before=await page.evaluate(()=>{
+    const sp=members(pch()).find(m=>!m.P&&m.p!==G.me.p);
+    const b=mkB("Rival Act",[{t:"sp",k:"inf",d:20,o:1}],sp,h0(),G.bid++);
+    fileBill(b,pch(),false);
+    tab="Legislature";LGX.reset();render();
+    return {cap:G.cap,id:b.id};
+   });
+   const join=page.locator('main.view .cir-refined button[aria-label="Co-sponsor Rival Act"]');
+   await join.click({timeout:9000});
+   assert.deepEqual(await page.evaluate(id=>[G.cap,bOf(id).cos.filter(x=>x===0).length],before.id),[before.cap-1,1]);
+   assert.equal(await join.count(),0);
    assert.deepEqual(errors,[]);
    console.log(width,height,"PASS");
    await page.close();

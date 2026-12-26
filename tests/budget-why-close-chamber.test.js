@@ -6,7 +6,11 @@ const load = previewLoader();
 test("every failing chamber of a budget gets an explanation", () => {
   const g = load();
   g.run(`newGame({st:"OH",pt:"D",sd:80,nm:"QA",start:"office",age:40});G.intro=0;MN.on=0;G.off=1;syncSeat();setExec("gov",G.me)`);
-  for (let i = 0; i < 12 && !g.run("!!(G.ex.bud&&G.ex.bud.st==='draft')"); i++) g.run("try{G.mm=[];tick(1)}catch(e){}");
+  for (let i = 0; i < 12 && !g.run("!!(G.ex.bud&&G.ex.bud.st==='draft')"); i++) {
+    g.run("G.mm=[];tick(1)");
+    assert.equal(g.run("G.n.q"), i + 1, "simulation must advance one quarter");
+  }
+  assert.ok(g.run("!!(G.ex.bud&&G.ex.bud.st==='draft')"), "budget draft must be available");
   const r = JSON.parse(g.run("JSON.stringify(Object.entries(bTally().ch).map(([c,x])=>[c,x.ok,!!bWhy(c)]))"));
   assert.equal(r.length, 2);
   for (const [c, ok, why] of r) { assert.equal(ok, false, c + " must be a hostile chamber in this scenario"); assert.equal(why, true, c + " fails and must be explained"); }

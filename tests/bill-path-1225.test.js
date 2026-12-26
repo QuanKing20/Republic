@@ -6,7 +6,7 @@ const { runtime, ROOT } = require("./lib/desktop-runtime.js");
 function game(seed) {
   const run = runtime(ROOT);
   run(`render=()=>{};startFresh();newGame(${JSON.stringify({ st: "OH", pt: "D", sd: seed, nm: "Dana Whitfield", start: "office", age: 40, se: "comp" })});G.intro=0;MN.on=0;G.inbox=[]`);
-  run(`window.__b=(()=>{const P=[{t:"sp",k:"inf",d:44,o:1}];const b=mkB("Road Safety Act",P,G.me,h0(),G.bid++);fileBill(b,pch(),false);G.bills.push(b);return b})()`);
+  run(`window.__b=(()=>{const P=[{t:"sp",k:"inf",d:44,o:1}];const b=mkB("Road Safety Act",P,G.me,h0(),G.bid++);fileBill(b,pch(),false);return b})()`);
   return run;
 }
 test("a filed bill in committee shows chair, committee vote and floor, each as a likelihood", () => {

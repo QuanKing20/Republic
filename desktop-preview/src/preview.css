@@ -52,3 +52,7 @@ html.proto .top.dossier-ribbon .who .pt{width:36px;height:36px;min-width:36px}
 #stp .rp-promises button.cp[aria-pressed=true]{color:#ffedbf;border-color:#dfb969;background:#403525}
 .wz #stp .rp-promises button.cp[aria-pressed=true]::before{content:"✓ ";color:#ffdf91}
 #stp .rp-promises button.cp:focus-visible{outline:2px solid #f5cd80;outline-offset:2px}
+
+#stp .rp-promises #platform-limit{flex-basis:100%;color:#ffe0a1;font-size:15px;line-height:1.45}
+#stp .rp-promises #platform-limit:empty{position:absolute;width:1px;height:1px;overflow:hidden}
+.op #stp .rp-promises.chips2 button.cp[aria-pressed=true]{color:#ffe3a5!important}
