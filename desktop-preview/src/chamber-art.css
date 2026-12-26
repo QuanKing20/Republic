@@ -516,3 +516,5 @@ main[data-screen="News"]:has(.ca-press) > header[data-k="press"] { display: none
   .ca-press .ca-lead { flex-direction: column; }
   .ca-press .ca-lead-face { width: 140px; }
 }
+
+.ca-press .ca-multi{border-left:3px solid var(--ch-accent);padding:8px 10px;background:var(--ch-panel);line-height:1.45;overflow-wrap:anywhere}

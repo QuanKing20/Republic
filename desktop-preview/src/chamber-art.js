@@ -192,13 +192,15 @@
    ${field.map(c=>caVoteBar(c.nm,c.sh,c.you?"mine":"rival",[c.p,c.you?"You":""].filter(Boolean).join(" · "))).join("")}
    ${caVoteBar("Undecided",und,"unknown")}
    <p class="ca-note">${caSource(last)}</p>
+   ${last&&pw106On()&&last.accounting!==1?'<p class="ca-note ca-multi">Legacy record · original values retained · total '+(pw106Total(last)===null?"unavailable":pw106Total(last)+"%")+'</p>':""}
    ${!field.some(c=>c.you)?'<p class="ca-note">You are not listed in this field.</p>':""}
    ${field.length===1?'<p class="ca-note">Only one candidate is listed in this field.</p>':""}
+   ${pwMultiField(here)?'<p class="ca-note ca-multi">Multiple candidates: no two-candidate race rating.</p>':""}
    ${rating?`<div class="ca-rating"><b>${safe(rating.lab)}</b><span>Last ${Math.min(3,here.length)} · ${pwAvg(x=>x.you,3,here).toFixed(1)}% vs ${pwAvg(x=>x.opp,3,here).toFixed(1)}%</span></div>`:""}
   </section>`;
  }
  function caChartH(d,metric,compact=false){
-  const ballotSeries=metric==="you",rows=(metric==="job"?d.polls:d.here).slice(-16),valid=rows.filter(x=>Number.isFinite(x[metric]));
+  const ballotSeries=metric==="you",rows=(metric==="job"?d.polls:d.here).slice(-16),valid=rows.filter(x=>Number.isFinite(x[metric])&&(!pw106On()||!ballotSeries||pw106Chartable(x,metric)));
   const title=ballotSeries?"Your ballot share":{nid:"Name recognition",fav:"Favorable opinion",job:"Job approval"}[metric];
   if(valid.length<2)return `<section class="ca-chart"><h3>${title}</h3><p class="ca-note">${valid.length?qText(valid[0])+" · "+fmt(valid[0][metric])+". ":""}Two published readings are needed for a trend.${metric!=="job"?" Only polls of this matchup count.":""}</p></section>`;
   const first=rows[0].q,last=rows.at(-1).q,span=Math.max(1,last-first);
@@ -207,14 +209,14 @@
    let prev;
    return rows.map(x=>{
     const value=x[k];
-    if(!Number.isFinite(value)||(other&&x.f?.length===1)){prev=null;return ""}
+    if(!Number.isFinite(value)||(other&&x.f?.length===1)||(pw106On()&&ballotSeries&&!pw106Chartable(x,k))){prev=null;return ""}
     const cx=px(x.q),cy=py(value);
     const line=prev&&x.q===prev.q+1?`<line x1="${px(prev.q)}" y1="${py(prev[k])}" x2="${cx}" y2="${cy}" stroke-width="3" ${other?'stroke-dasharray="6 4"':""}/>`:"";
     prev=x;
     return `<g stroke="${other?"var(--ch-soft)":"var(--ch-accent)"}">${line}<circle cx="${cx}" cy="${cy}" r="4" fill="var(--ch-paper)" stroke-width="2.5"><title>${qText(x)} · ${fmt(value)}</title></circle></g>`;
    }).join("");
   };
-  const compare=ballotSeries&&rows.some(x=>Number.isFinite(x.opp)&&x.f?.length!==1);
+  const compare=ballotSeries&&rows.some(x=>Number.isFinite(x.opp)&&x.f?.length!==1&&(!pw106On()||pw106Chartable(x,"opp")));
   const delta=valid.at(-1)[metric]-valid[0][metric];
   const change=delta===0?"Unchanged":(delta>0?"+":"−")+Math.abs(delta)+(Math.abs(delta)===1?" pt":" pts");
   return `<section class="ca-chart">
@@ -224,8 +226,8 @@
     ${compare?draw("opp",true):""}${draw(metric,false)}
     <text x="42" y="172">${qText(rows[0])}</text><text x="482" y="172" text-anchor="end">${qText(rows.at(-1))}</text>
    </svg>
-   <div class="ca-legend"><span>━ ${ballotSeries?"You":title}</span>${compare?"<span>┄ Opponent</span>":""}<small>Percent</small></div>
-   ${compact?"":`<details><summary>Read chart values</summary>${rows.map(x=>`<p>${qText(x)} · ${fmt(x[metric])}${compare?" / "+(x.f?.length===1?"—":fmt(x.opp)):""}</p>`).join("")}</details>`}
+   <div class="ca-legend"><span>━ ${ballotSeries?"You":title}</span>${compare?"<span>┄ Main opponent</span>":""}<small>Percent</small></div>
+   ${compact?"":`<details><summary>Read chart values</summary>${rows.map(x=>`<p>${qText(x)} · ${pw106On()&&ballotSeries&&!pw106Chartable(x,metric)?"—":fmt(x[metric])}${compare?" / "+(x.f?.length===1||pw106On()&&!pw106Chartable(x,"opp")?"—":fmt(x.opp)):""}</p>`).join("")}</details>`}
   </section>`;
  }
  function caFactsH(d){
@@ -248,7 +250,7 @@
  function caPollOverview(d,mode){
   const trend=`<section class="ca-panel ca-trend"><nav class="ca-p-subnav" aria-label="Trend measure">${caMetricButtons("metric",Object.entries(caMeasures),caState.series)}</nav>${caChartH(d,caState.series)}<p class="ca-note">${caState.series!=="job"?"This matchup only.":"Across recorded races."} Up to 16 polls. Gaps indicate missing observations. Changes include sampling noise.</p></section>`;
   const foot=`<details class="ca-method"><summary>How to read these figures</summary>
-   <p>Ballot shares include undecided voters. Rounded results may not add to 100%. A dashed line tracks the opponent field, which can change across polls. The rating uses your recent margins against the main opponent, normalized to the two shares. It is not a forecast.</p>
+   <p>Ballot shares include undecided voters. ${pw106On()?"New recorded samples balance to 100%; legacy totals are retained as originally published. Ballot trends omit legacy samples that do not balance.":"Rounded results may not add to 100%."} A dashed line tracks the opponent field, which can change across polls. For two-candidate races only, the rating uses recent margins normalized to the two shares. It is not a forecast.</p>
    <p>${d.last&&Number.isFinite(d.last.moe)?`The latest sample has a margin of ±${d.last.moe} points per share. For a gap, allow roughly ±${(2*d.last.moe).toFixed(1)} points.`:d.last?"The latest published poll has no recorded margin of error.":"Estimates are not surveys and have no reported sampling error."} Approval in the summary is current. The approval chart uses published surveys.</p>
    <p>Earlier saves without race identifiers use the office as a match, as in the original report.</p></details>`;
   if(mode==="C")return `${caPollHeadline()}${caPollTabs()}<div class="ca-poll-grid ca-poll-gallery"><div class="ca-panel ca-ballot-panel">${caBallotH(d)}</div>${trend}</div>${caFactsH(d)}${foot}`;
@@ -308,7 +310,7 @@
   const mode=CA_PRESS_VIEWS.includes(Preview.press)?Preview.press:"C",pub=caPub();
   caPeriod();
   const d=caRead();
-  return `<section class="ca-press ca-press-${mode}" data-ca-press="${mode}" aria-label="Press">
+  return `<section class="ca-press ca-press-${mode}" data-ca-press="${mode}" data-ca-poll="${PWV?1:0}" aria-label="Press">
    ${caNavH(pub)}
    ${caMastH(pub,mode)}
    ${PWV?caPolling(d,mode):caFront(d,mode,pub)}
