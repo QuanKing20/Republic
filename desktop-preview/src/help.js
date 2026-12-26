@@ -71,7 +71,7 @@ const GT=[
 <p class="m">Your look is set in character creation and ages with the years; it is never changed behind your back.</p>`)},
 
 {id:"slots",c:"res",t:"Schedule, budget and staff",k:"schedule slots pips office budget staff capacity limits time",h:GU(`
-<details open><summary>Schedule</summary><p>Your schedule is the number of meetings and actions you can take in a quarter. Filled dots are open slots; empty dots are used. Slots refill every quarter. Each staffer adds one.</p>
+<details open><summary>Schedule</summary><p>Your schedule is the number of meetings and actions you can take in a quarter. Filled dots are open slots; empty dots are used. Slots refill every quarter. Each staffer above the core team adds one.</p>
 <p>Calling someone who already trusts you is free. Meeting a member who does not yet trust you, running a campaign activity or working a story uses a slot.</p></details>
 <details open><summary>Office budget</summary><p>The office budget pays staff salaries and legislative counsel (for example, to redraft an amendment). It refills each quarter according to your office. If salaries exceed it, your staff shrinks.</p></details>
 <details open><summary>Staff</summary><p>Staff add schedule slots and let you prepare more bills each quarter. They cost salary every quarter from the office budget. A citizen has no office, no staff and no budget.</p></details>

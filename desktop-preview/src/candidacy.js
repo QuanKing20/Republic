@@ -186,7 +186,7 @@ function detailH(k,nx){const o=officeFor(k),a=avail(k,nx),lg=legal(k),v=viab(k),
  if(over){const nom=G.camp.nom[G.me.p],nxo=calOn()?nextBallotYr(k):null;
   act=`<p class="m"><b>Your campaign for this office is over.</b> ${G.camp.out=="primary"?`You lost the ${PN(G.me.p)} primary, so you are not on the November ballot${nom?`; ${esc(nom.nm)} is the party’s nominee`:""}.`:"You are not on this election’s ballot."}</p><p class="m">${G.off>=0?`You keep your ${esc(OFFN())} seat.`:"You hold no office."} The campaign tools are closed for this race${nxo?`; this office is next on the ballot in ${nxo}`:""}. Use the rest of the year for your record and relationships.</p>`}
  else if(!a.ok)act=`<p class="m">${esc(a.why)} Nothing to declare for this office this cycle.</p>`;
- else if(!lg.ok){const ballot=eligP(balKey(k))?null:balRoute(k);
+ else if(!lg.ok){const ballot=!open||eligP(balKey(k))?null:balRoute(k);
   act=`<p class="m"><b>You cannot run:</b> ${esc(lg.bar)}.</p>`;
   if(ballot)act+=`<p>${ballot.b.sig?`<button onclick="balDrive('${k}')">Collect petition signatures <small>(1 slot)</small></button> `:""}${ballot.b.fee?`<button class="s" onclick="fund()">Raise money <small>(1 slot)</small></button>`:""}</p>`;
  }

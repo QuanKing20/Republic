@@ -26,6 +26,22 @@ const app=require(root+"/tools/runtime-profile/launch.cjs").start(root,{desktop:
   };
   await checkRows(98);
   assert.equal(await p.locator(".r80-chamber").innerText(),"46 D · 53 R · 99 seats");
+  for(const [width,height] of [[1440,900],[1280,720],[1024,576]]) {
+   await p.setViewportSize({width,height});
+   const first=p.locator('[data-r80-grp="cm"]').first();
+   await first.click();
+   await p.locator(".r80-row").first().focus();
+   for(const key of ["End","ArrowUp","ArrowUp","ArrowUp","Home"]){
+    await p.keyboard.press(key);
+    assert.ok(await p.evaluate(()=>{
+     const row=document.activeElement, rect=row.getBoundingClientRect();
+     return row.matches(".r80-row")&&row.contains(document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2));
+    }),width+" "+key+" focus covered");
+   }
+   await first.click();
+   await checkRows(98);
+  }
+  await p.setViewportSize({width:1440,height:900});
   const committee=p.locator('[data-r80-grp="cm"]:has(.r80-you)').first();
   const peers=await committee.evaluate(el=>{
    const c=G.cm.SH.find(x=>String(x.id)===el.dataset.gid);

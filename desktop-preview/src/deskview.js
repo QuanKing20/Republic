@@ -32,7 +32,7 @@ function dkHireForecast(){
  if(G.stf>=STAFFMAX)return "Your office is fully staffed.";
  const balance=dkPayroll((G.stf||0)+1);
  return balance<0?"Payroll short by "+omny(-balance)+" next quarter. A staffer would leave.":
-  "Adds a schedule slot. Expected after payroll next quarter · "+omny(balance)+".";
+  ((G.stf||0)<inhStf()?"Restores core staff. Schedule capacity unchanged. ":"Adds a schedule slot. ")+"Expected after payroll next quarter · "+omny(balance)+".";
 }
 function dkMeters(){
  const inc=OFFB[G.off]||0;
