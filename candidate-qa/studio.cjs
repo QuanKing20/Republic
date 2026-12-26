@@ -27,7 +27,7 @@ async function test(root,browser){
  await worker.cycle('localqa',io,dir);
  const qa=JSON.parse(fs.readFileSync(path.join(report,'qa.json')));
  assert.equal(qa.browser,'passed',JSON.stringify(qa.studio?.check));
- assert.equal(tasks.get('V3QA-'+id).status,'DONE');
+ assert.equal(tasks.get('V5QA-'+id).status,'DONE');
  const omitted=qa.before.omitted.length>0;
  if(omitted)assert.equal(board.inbox(tasks,'chatgpt').length,1);
  assert.equal(tasks.size,omitted?4:3);
