@@ -1,0 +1,1932 @@
+{
+  "when": "2026-12-26T00:08:49.067Z",
+  "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "root": "D:\\Documents\\Republic\\Republic-worktrees\\ch154a-packaged-graphics-1225\\desktop-preview",
+  "tempInventoryMissing": [
+    "src/ch151-focus.css",
+    "src/storylines.js",
+    "src/ch151-focus.js",
+    "assets/scenes/people-hall.webp",
+    "assets/scenes/situation-room.webp"
+  ],
+  "configs": [
+    {
+      "label": "1280x720-100",
+      "width": 1280,
+      "height": 720,
+      "dpr": 1,
+      "ts": 100,
+      "tabs": {
+        "Office": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-career:1048x102.9"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Stories": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-stories:1048x151.3"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "People": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Elections": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-road:1048x492.1"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Chamber": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-career:1048x102.9"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Draft": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Laws": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-laws:1048x304.7"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Executive": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-exec:1048x367.1"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Courts": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-courts:1048x287.8"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Justice": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-justice:1048x193.2"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Nation": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-career:1048x102.9"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Economy": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-econ:1048x376.2"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Energy": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-energy:1048x302.4"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "News": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-press:1002.5x196.7"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "History": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-record:1048x381.6"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        }
+      },
+      "focus": {
+        "ok": true,
+        "tag": "A",
+        "cls": "skip-link",
+        "ring": true
+      },
+      "runtimeErrors": []
+    },
+    {
+      "label": "1280x720-125",
+      "width": 1024,
+      "height": 576,
+      "dpr": 1.25,
+      "ts": 100,
+      "tabs": {
+        "Office": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-career:916x102.9"
+          ],
+          "bar": {
+            "dec": {
+              "x": 149.3,
+              "y": 532,
+              "w": 190.8,
+              "h": 40,
+              "r": 340.1,
+              "b": 572
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Stories": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-stories:916x151.3"
+          ],
+          "bar": {
+            "dec": {
+              "x": 149.3,
+              "y": 532,
+              "w": 190.8,
+              "h": 40,
+              "r": 340.1,
+              "b": 572
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "People": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [],
+          "bar": {
+            "dec": {
+              "x": 149.3,
+              "y": 532,
+              "w": 190.8,
+              "h": 40,
+              "r": 340.1,
+              "b": 572
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Elections": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-road:916x492.1"
+          ],
+          "bar": {
+            "dec": {
+              "x": 149.3,
+              "y": 532,
+              "w": 190.8,
+              "h": 40,
+              "r": 340.1,
+              "b": 572
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Chamber": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-career:916x102.9"
+          ],
+          "bar": {
+            "dec": {
+              "x": 149.3,
+              "y": 532,
+              "w": 190.8,
+              "h": 40,
+              "r": 340.1,
+              "b": 572
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Draft": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [],
+          "bar": {
+            "dec": {
+              "x": 149.3,
+              "y": 532,
+              "w": 190.8,
+              "h": 40,
+              "r": 340.1,
+              "b": 572
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Laws": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-laws:916x537.4"
+          ],
+          "bar": {
+            "dec": {
+              "x": 149.3,
+              "y": 532,
+              "w": 190.8,
+              "h": 40,
+              "r": 340.1,
+              "b": 572
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Executive": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-exec:916x417.4"
+          ],
+          "bar": {
+            "dec": {
+              "x": 149.3,
+              "y": 532,
+              "w": 190.8,
+              "h": 40,
+              "r": 340.1,
+              "b": 572
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Courts": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-courts:916x302.2"
+          ],
+          "bar": {
+            "dec": {
+              "x": 149.3,
+              "y": 532,
+              "w": 190.8,
+              "h": 40,
+              "r": 340.1,
+              "b": 572
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Justice": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-justice:916x851.7"
+          ],
+          "bar": {
+            "dec": {
+              "x": 149.3,
+              "y": 532,
+              "w": 190.8,
+              "h": 40,
+              "r": 340.1,
+              "b": 572
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Nation": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-career:916x102.9"
+          ],
+          "bar": {
+            "dec": {
+              "x": 149.3,
+              "y": 532,
+              "w": 190.8,
+              "h": 40,
+              "r": 340.1,
+              "b": 572
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Economy": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-econ:916x534.1"
+          ],
+          "bar": {
+            "dec": {
+              "x": 149.3,
+              "y": 532,
+              "w": 190.8,
+              "h": 40,
+              "r": 340.1,
+              "b": 572
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Energy": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-energy:916x528.3"
+          ],
+          "bar": {
+            "dec": {
+              "x": 149.3,
+              "y": 532,
+              "w": 190.8,
+              "h": 40,
+              "r": 340.1,
+              "b": 572
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "News": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-press:878x196.7"
+          ],
+          "bar": {
+            "dec": {
+              "x": 149.3,
+              "y": 532,
+              "w": 190.8,
+              "h": 40,
+              "r": 340.1,
+              "b": 572
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "History": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-record:916x348.6"
+          ],
+          "bar": {
+            "dec": {
+              "x": 149.3,
+              "y": 532,
+              "w": 190.8,
+              "h": 40,
+              "r": 340.1,
+              "b": 572
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        }
+      },
+      "focus": {
+        "ok": true,
+        "tag": "A",
+        "cls": "skip-link",
+        "ring": true
+      },
+      "runtimeErrors": []
+    },
+    {
+      "label": "1440x900-100",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "ts": 100,
+      "tabs": {
+        "Office": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-career:1192x102.9"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.3,
+              "y": 856,
+              "w": 202.8,
+              "h": 40,
+              "r": 502.1,
+              "b": 896
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Stories": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-stories:1192x188.2"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.3,
+              "y": 856,
+              "w": 202.8,
+              "h": 40,
+              "r": 502.1,
+              "b": 896
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "People": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [],
+          "bar": {
+            "dec": {
+              "x": 299.3,
+              "y": 856,
+              "w": 202.8,
+              "h": 40,
+              "r": 502.1,
+              "b": 896
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Elections": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-road:1192x492.1"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.3,
+              "y": 856,
+              "w": 202.8,
+              "h": 40,
+              "r": 502.1,
+              "b": 896
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Chamber": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-career:1192x102.9"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.3,
+              "y": 856,
+              "w": 202.8,
+              "h": 40,
+              "r": 502.1,
+              "b": 896
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Draft": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [],
+          "bar": {
+            "dec": {
+              "x": 299.3,
+              "y": 856,
+              "w": 202.8,
+              "h": 40,
+              "r": 502.1,
+              "b": 896
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Laws": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-laws:1192x304.7"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.3,
+              "y": 856,
+              "w": 202.8,
+              "h": 40,
+              "r": 502.1,
+              "b": 896
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Executive": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-exec:1192x360.4"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.3,
+              "y": 856,
+              "w": 202.8,
+              "h": 40,
+              "r": 502.1,
+              "b": 896
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Courts": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-courts:1192x287.8"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.3,
+              "y": 856,
+              "w": 202.8,
+              "h": 40,
+              "r": 502.1,
+              "b": 896
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Justice": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-justice:1192x179.5"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.3,
+              "y": 856,
+              "w": 202.8,
+              "h": 40,
+              "r": 502.1,
+              "b": 896
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Nation": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-career:1192x102.9"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.3,
+              "y": 856,
+              "w": 202.8,
+              "h": 40,
+              "r": 502.1,
+              "b": 896
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Economy": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-econ:1192x345"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.3,
+              "y": 856,
+              "w": 202.8,
+              "h": 40,
+              "r": 502.1,
+              "b": 896
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Energy": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-energy:1192x302.4"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.3,
+              "y": 856,
+              "w": 202.8,
+              "h": 40,
+              "r": 502.1,
+              "b": 896
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "News": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-press:1141.1x196.7"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.3,
+              "y": 856,
+              "w": 202.8,
+              "h": 40,
+              "r": 502.1,
+              "b": 896
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "History": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-record:1192x417.6"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.3,
+              "y": 856,
+              "w": 202.8,
+              "h": 40,
+              "r": 502.1,
+              "b": 896
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        }
+      },
+      "focus": {
+        "ok": true,
+        "tag": "A",
+        "cls": "skip-link",
+        "ring": true
+      },
+      "runtimeErrors": []
+    },
+    {
+      "label": "1440x900-125",
+      "width": 1152,
+      "height": 720,
+      "dpr": 1.25,
+      "ts": 100,
+      "tabs": {
+        "Office": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-career:920x102.9"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Stories": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-stories:920x151.3"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "People": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Elections": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-road:920x492.1"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Chamber": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-career:920x102.9"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Draft": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Laws": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-laws:920x304.7"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Executive": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-exec:920x417.4"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Courts": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-courts:920x302.2"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Justice": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-justice:920x207"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Nation": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-career:920x102.9"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Economy": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-econ:920x407.4"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Energy": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-energy:920x302.4"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "News": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-press:878.8x196.7"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "History": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-record:920x349.6"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.3,
+              "y": 676,
+              "w": 190.8,
+              "h": 40,
+              "r": 464.1,
+              "b": 716
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        }
+      },
+      "focus": {
+        "ok": true,
+        "tag": "A",
+        "cls": "skip-link",
+        "ring": true
+      },
+      "runtimeErrors": []
+    },
+    {
+      "label": "1280x720-100-text125",
+      "width": 1280,
+      "height": 720,
+      "dpr": 1,
+      "ts": 125,
+      "tabs": {
+        "Office": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-career:1048x106.7"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.4,
+              "y": 674.9,
+              "w": 191.5,
+              "h": 40,
+              "r": 464.9,
+              "b": 714.9
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Stories": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-stories:1048x162.8"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.4,
+              "y": 674.9,
+              "w": 191.5,
+              "h": 40,
+              "r": 464.9,
+              "b": 714.9
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "People": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [],
+          "bar": {
+            "dec": {
+              "x": 273.4,
+              "y": 674.9,
+              "w": 191.5,
+              "h": 40,
+              "r": 464.9,
+              "b": 714.9
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Elections": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-road:1048x517.7"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.4,
+              "y": 674.9,
+              "w": 191.5,
+              "h": 40,
+              "r": 464.9,
+              "b": 714.9
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Chamber": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-career:1048x106.7"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.4,
+              "y": 674.9,
+              "w": 191.5,
+              "h": 40,
+              "r": 464.9,
+              "b": 714.9
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Draft": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [],
+          "bar": {
+            "dec": {
+              "x": 273.4,
+              "y": 674.9,
+              "w": 191.5,
+              "h": 40,
+              "r": 464.9,
+              "b": 714.9
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Laws": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-laws:1048x342.3"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.4,
+              "y": 674.9,
+              "w": 191.5,
+              "h": 40,
+              "r": 464.9,
+              "b": 714.9
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Executive": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-exec:1048x371"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.4,
+              "y": 674.9,
+              "w": 191.5,
+              "h": 40,
+              "r": 464.9,
+              "b": 714.9
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Courts": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-courts:1048x296.5"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.4,
+              "y": 674.9,
+              "w": 191.5,
+              "h": 40,
+              "r": 464.9,
+              "b": 714.9
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Justice": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-justice:1048x235.9"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.4,
+              "y": 674.9,
+              "w": 191.5,
+              "h": 40,
+              "r": 464.9,
+              "b": 714.9
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Nation": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-career:1048x106.7"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.4,
+              "y": 674.9,
+              "w": 191.5,
+              "h": 40,
+              "r": 464.9,
+              "b": 714.9
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Economy": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-econ:1048x388.7"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.4,
+              "y": 674.9,
+              "w": 191.5,
+              "h": 40,
+              "r": 464.9,
+              "b": 714.9
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "Energy": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-energy:1048x336.9"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.4,
+              "y": 674.9,
+              "w": 191.5,
+              "h": 40,
+              "r": 464.9,
+              "b": 714.9
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "News": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-press:1002.5x204.4"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.4,
+              "y": 674.9,
+              "w": 191.5,
+              "h": 40,
+              "r": 464.9,
+              "b": 714.9
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        },
+        "History": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-record:1048x386.5"
+          ],
+          "bar": {
+            "dec": {
+              "x": 273.4,
+              "y": 674.9,
+              "w": 191.5,
+              "h": 40,
+              "r": 464.9,
+              "b": 714.9
+            },
+            "decGap": 10,
+            "overlaps": []
+          }
+        }
+      },
+      "focus": {
+        "ok": true,
+        "tag": "A",
+        "cls": "skip-link",
+        "ring": true
+      },
+      "runtimeErrors": []
+    },
+    {
+      "label": "1440x900-100-text125",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "ts": 125,
+      "tabs": {
+        "Office": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-career:1192x106.7"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.4,
+              "y": 854.9,
+              "w": 203.5,
+              "h": 40,
+              "r": 502.9,
+              "b": 894.9
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Stories": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-stories:1192x222.7"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.4,
+              "y": 854.9,
+              "w": 203.5,
+              "h": 40,
+              "r": 502.9,
+              "b": 894.9
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "People": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [],
+          "bar": {
+            "dec": {
+              "x": 299.4,
+              "y": 854.9,
+              "w": 203.5,
+              "h": 40,
+              "r": 502.9,
+              "b": 894.9
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Elections": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-road:1192x517.7"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.4,
+              "y": 854.9,
+              "w": 203.5,
+              "h": 40,
+              "r": 502.9,
+              "b": 894.9
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Chamber": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-career:1192x106.7"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.4,
+              "y": 854.9,
+              "w": 203.5,
+              "h": 40,
+              "r": 502.9,
+              "b": 894.9
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Draft": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [],
+          "bar": {
+            "dec": {
+              "x": 299.4,
+              "y": 854.9,
+              "w": 203.5,
+              "h": 40,
+              "r": 502.9,
+              "b": 894.9
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Laws": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-laws:1192x342.3"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.4,
+              "y": 854.9,
+              "w": 203.5,
+              "h": 40,
+              "r": 502.9,
+              "b": 894.9
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Executive": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-exec:1192x364.2"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.4,
+              "y": 854.9,
+              "w": 203.5,
+              "h": 40,
+              "r": 502.9,
+              "b": 894.9
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Courts": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-courts:1192x296.5"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.4,
+              "y": 854.9,
+              "w": 203.5,
+              "h": 40,
+              "r": 502.9,
+              "b": 894.9
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Justice": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-justice:1192x223.6"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.4,
+              "y": 854.9,
+              "w": 203.5,
+              "h": 40,
+              "r": 502.9,
+              "b": 894.9
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Nation": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-career:1192x106.7"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.4,
+              "y": 854.9,
+              "w": 203.5,
+              "h": 40,
+              "r": 502.9,
+              "b": 894.9
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Economy": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-econ:1192x357.5"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.4,
+              "y": 854.9,
+              "w": 203.5,
+              "h": 40,
+              "r": 502.9,
+              "b": 894.9
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "Energy": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-energy:1192x336.9"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.4,
+              "y": 854.9,
+              "w": 203.5,
+              "h": 40,
+              "r": 502.9,
+              "b": 894.9
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "News": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-press:1141.1x204.4"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.4,
+              "y": 854.9,
+              "w": 203.5,
+              "h": 40,
+              "r": 502.9,
+              "b": 894.9
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        },
+        "History": {
+          "rootOver": 0,
+          "mainOver": 0,
+          "cp": [
+            "cp cp-record:1192x422.5"
+          ],
+          "bar": {
+            "dec": {
+              "x": 299.4,
+              "y": 854.9,
+              "w": 203.5,
+              "h": 40,
+              "r": 502.9,
+              "b": 894.9
+            },
+            "decGap": 12,
+            "overlaps": []
+          }
+        }
+      },
+      "focus": {
+        "ok": true,
+        "tag": "A",
+        "cls": "skip-link",
+        "ring": true
+      },
+      "runtimeErrors": []
+    }
+  ],
+  "firstDay": [
+    {
+      "cfg": "1280x720-100",
+      "ok": true,
+      "rect": {
+        "x": 273,
+        "y": 754,
+        "w": 133.5,
+        "h": 30.8,
+        "r": 406.5,
+        "b": 784.7
+      },
+      "span": {
+        "x": 265,
+        "y": 729.2,
+        "w": 970,
+        "h": 55.5,
+        "r": 1235,
+        "b": 784.7
+      },
+      "hits": 0,
+      "spanOverflow": 0
+    },
+    {
+      "cfg": "1280x720-125",
+      "ok": true,
+      "rect": {
+        "x": 263.9,
+        "y": 802,
+        "w": 133.5,
+        "h": 30.8,
+        "r": 397.4,
+        "b": 832.7
+      },
+      "span": {
+        "x": 141,
+        "y": 777.2,
+        "w": 838,
+        "h": 55.5,
+        "r": 979,
+        "b": 832.7
+      },
+      "hits": 0,
+      "spanOverflow": 0
+    },
+    {
+      "cfg": "1440x900-100",
+      "ok": true,
+      "rect": {
+        "x": 1236.5,
+        "y": 729.2,
+        "w": 133.5,
+        "h": 30.8,
+        "r": 1370,
+        "b": 760
+      },
+      "span": {
+        "x": 281,
+        "y": 729.2,
+        "w": 1089,
+        "h": 30.8,
+        "r": 1370,
+        "b": 760
+      },
+      "hits": 0,
+      "spanOverflow": 0
+    },
+    {
+      "cfg": "1440x900-125",
+      "ok": true,
+      "rect": {
+        "x": 387.9,
+        "y": 754,
+        "w": 133.5,
+        "h": 30.8,
+        "r": 521.4,
+        "b": 784.7
+      },
+      "span": {
+        "x": 265,
+        "y": 729.2,
+        "w": 842,
+        "h": 55.5,
+        "r": 1107,
+        "b": 784.7
+      },
+      "hits": 0,
+      "spanOverflow": 0
+    },
+    {
+      "cfg": "1280x720-100-text125",
+      "ok": true,
+      "rect": {
+        "x": 273,
+        "y": 803,
+        "w": 133.5,
+        "h": 30.8,
+        "r": 406.5,
+        "b": 833.8
+      },
+      "span": {
+        "x": 265,
+        "y": 778.3,
+        "w": 970,
+        "h": 55.5,
+        "r": 1235,
+        "b": 833.8
+      },
+      "hits": 0,
+      "spanOverflow": 0
+    },
+    {
+      "cfg": "1440x900-100-text125",
+      "ok": true,
+      "rect": {
+        "x": 1238.9,
+        "y": 778.3,
+        "w": 133.5,
+        "h": 30.8,
+        "r": 1372.4,
+        "b": 809
+      },
+      "span": {
+        "x": 281,
+        "y": 778.3,
+        "w": 1091.4,
+        "h": 30.8,
+        "r": 1372.4,
+        "b": 809
+      },
+      "hits": 0,
+      "spanOverflow": 0
+    }
+  ],
+  "failures": [],
+  "passed": true
+}

@@ -21,9 +21,42 @@ function readSafe(root,relative){
  const rel=path.relative(root,fs.realpathSync(p));if(!rel||rel.startsWith(".."+path.sep)||path.isAbsolute(rel)||!fs.statSync(p).isFile())throw Error("Unsafe profile file: "+relative);
  return fs.readFileSync(p)
 }
-const INVENTORY_SHA="6dcc9fb93d2d1a49805e860518e424c34c8158d5c2ee829897966feb12c37724";
+const INVENTORY_SHA="37064af04544432c1bcea78033766241ad2f5ba651b6711a8a8d52b2560ac01b";
 // Included in the portable launcher at build time. All runtime bytes are
 // allowlisted at build time, then rechecked before binding the loopback port.
+function assertDependencies(files){
+ const origin="http://localhost",check=(owner,ref)=>{
+  if(!ref||ref.startsWith("#"))return;
+  const url=new URL(ref,origin+owner);
+  if(url.origin===origin)assert.ok(files.has(decodeURIComponent(url.pathname)),"Unlisted "+owner.slice(1)+" dependency: "+url.pathname);
+ };
+ const page=files.get("/index.html").bytes.toString("utf8").replace(/<!--[\s\S]*?-->/g,"");
+ for(const [tag] of page.matchAll(/<(?:script|link|img|source|audio|video)\b[^>]*>/gi)){
+  for(const m of tag.matchAll(/\s(?:src|href|poster)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi))check("/index.html",m[1]||m[2]||m[3]);
+ }
+ for(const [name,{bytes}] of files){
+  if(!name.endsWith(".css"))continue;
+  const css=bytes.toString("utf8").replace(/\/\*[\s\S]*?\*\//g,"");
+  for(const m of css.matchAll(/url\(\s*(?:"([^"]+)"|'([^']+)'|([^\s)]+))\s*\)/gi))check(name,m[1]||m[2]||m[3]);
+  for(const m of css.matchAll(/@import\s+(?:"([^"]+)"|'([^']+)')/gi))check(name,m[1]||m[2]);
+ }
+ // Scene artwork is selected dynamically by scenes.js; HTML/CSS scanning alone
+ // cannot detect a valid-looking inventory that omits a catalog image.
+ const scenePath="/assets/scenes/index.js",scene=files.get(scenePath);
+ if(scene){
+  const match=scene.bytes.toString("utf8").match(/const SCENE_PAINT\s*=\s*(\{[\s\S]*?\});/);
+  assert.ok(match,"Invalid scene catalog");
+  const catalog=JSON.parse(match[1]);
+  for(const [key,entry] of Object.entries(catalog)){
+   assert.ok(/^[a-z0-9-]+$/.test(key)&&entry&&entry.file===key+".webp","Invalid scene catalog entry: "+key);
+   const name="/assets/scenes/"+entry.file;
+   check(scenePath,entry.file);
+   const bytes=files.get(name).bytes;
+   assert.equal(bytes.length,entry.bytes,"Scene catalog byte size mismatch: "+key);
+   assert.equal(sha(bytes),entry.sha256,"Scene catalog hash mismatch: "+key);
+  }
+ }
+}
 function snapshot(root, profileDir) {
  const raw = readSafe(profileDir, "inventory.json");
  assert.equal(sha(raw), INVENTORY_SHA, "Changed package inventory");
@@ -33,6 +66,8 @@ function snapshot(root, profileDir) {
   assert.equal(sha(bytes), digest, "Missing or changed package file: " + name);
   files.set("/" + name, {bytes, type: types[path.extname(name)]});
  }
+ // A valid inventory hash alone cannot detect omitted entry-page or stylesheet dependencies.
+ assertDependencies(files);
  return {m:{port:47725}, files, receipt:{files:files.size, hash:INVENTORY_SHA}};
 }
 function start(root,{baseLine=false,ui=true,worker=true,power="off",desktop=false,profileDir=__dirname,testPort}={}){
@@ -75,4 +110,4 @@ if(desktop)assert.equal(power,"off","Desktop uses original arithmetic");
  });
  return {url,origin,receipt:snap.receipt,server,listen:()=>new Promise((resolve,reject)=>{server.once("error",reject);server.listen(port,"127.0.0.1",()=>{server.removeListener("error",reject);resolve(url)})})}
 }
-module.exports={start,snapshot};
+module.exports={start,snapshot,assertDependencies};

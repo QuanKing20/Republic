@@ -22,7 +22,9 @@ body[data-shell="a"] .rail { container: ch146rail / size; }
    button padding at 1360px and below let the full text fit without hiding
    controls or changing the bar height. */
 @media (max-width: 1360px) {
-  body[data-shell="a"] #bar.cmd { gap: 5px; padding-inline: 8px; }
+  /* CH154A: keep a clear 10px gap so the decision ("Open your desk") button never
+     touches the next-election label at 1280x720 with 125% text. */
+  body[data-shell="a"] #bar.cmd { gap: 6px 10px; padding-inline: 8px; }
   body[data-shell="a"] #bar.cmd > button { padding-inline: 10px; }
   /* Font metrics vary across Windows/Linux. Let the schedule label use two
      lines rather than depend on a one-line width estimate. */
