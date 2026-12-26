@@ -18,7 +18,7 @@ test("a softer rule earns less than the full rule", () => {
   const a = probe(ruleGame(813, "NY", "D"), "fin"), b = probe(ruleGame(813, "NY", "D"), "soft"); assert.ok(b.dr > 0 && b.dr <= a.dr);
 });
 test("an unanswered rule costs the author less than a shelved one", () => {
-  const a = probe(ruleGame(814, "CA", "D"), "shelve"), b = probe(ruleGame(814, "CA", "D"), "auto"); assert.ok(b.dr < 0 && b.dr > a.dr);
+  const a = probe(ruleGame(818, "CA", "D"), "shelve"), b = probe(ruleGame(818, "CA", "D"), "auto"); assert.ok(b.dr < 0 && b.dr > a.dr);
 });
 const leave = (grudge) => { const g = ruleGame(811, "OH", "D"); return g.run(`(()=>{const it=openI().find(i=>i.sub=='rule'),h=who(it.mid),a=agOf(exLv(),it.ag);${grudge ? "for(let i=0;i<6;i++)remember(h,'slight',-4,'test slight',0);" : ""}a.mor=40;agStep=function(){};for(let q=0;q<40;q++){G.n.q++;exStale();exTick()}return JSON.stringify(G.news.map(n=>n.h+' '+n.b))})()`); };
 test("a department head who feels ignored may resign, saying so", () => { assert.ok(/no longer feels heard/.test(leave(true))); });

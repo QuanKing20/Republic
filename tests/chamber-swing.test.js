@@ -1,69 +1,44 @@
+"use strict";
 // CH153: when a legislative election hands a chamber to the other party, the news and the player's election-night
 // summary said nothing about it: the player found out from a bill that would not move. Now both say so.
-const test = require("node:test"), assert = require("node:assert/strict"), path = require("path");
-const { pathToFileURL } = require("node:url");
-let pw = null; try { pw = require("playwright"); } catch (e) { }
-const ROOT = path.join(__dirname, "..");
-async function run(b, st, seed, mood) {
-  const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
-  p.setDefaultTimeout(10000);
-  await p.goto(pathToFileURL(path.join(ROOT, "desktop-preview/index.html")).href);
-  await p.locator('button[onclick="mnNew()"]').click();
-  const fresh = p.locator('button[onclick="startFresh()"]');
-  await p.locator('button[onclick="startFresh()"], #pfg, #ng-nm').first().waitFor({ state: "visible" });
-  if (await fresh.isVisible()) { await fresh.click(); await p.locator("#pfg, #ng-nm").first().waitFor({ state: "visible" }); }
-  if (await p.locator("#pfg").isVisible()) { await p.locator('#pfg button[data-g="pid"]').first().click(); await p.locator("#wnext").click(); }
-  await p.locator("#ng-nm").fill("Dana Whitfield"); await p.locator("#wnext").click();
-  await p.click('[data-g="pa"][data-v="D"]'); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="owner"]'); await p.click("#wnext");
-  await p.locator('[data-g="start"][data-v="office"]').click(); await p.locator("#ng-st").selectOption(st); await p.locator("#wnext").click();
-  await p.locator("#ng-sd").fill(String(seed)); await p.locator("#wnext").click();
-  await p.locator("#main-content").waitFor({ state: "visible" });
-  const step = async () => { await p.click("#bar button.big"); await p.waitForTimeout(250); for (let k = 0; k < 4; k++) { const c = p.getByRole("button", { name: /^(Continue|Close|Got it|Skip to results|Next report)/ }); if (await c.first().isVisible().catch(() => 0)) { await c.first().click().catch(() => { }); await p.waitForTimeout(80); } else break; } };
-  for (let i = 0; i < 4; i++) await step();
-  const before = await p.evaluate((mood) => { G.me.dl = 30; if (G.me.dst) G.me.dst.dl = 30; if (G.camp) G.camp.dl = 30; const h = G.S[G.home]; h.mood = mood; G.n.mood = mood; return G.ld.SH.maj; }, mood);
-  for (let i = 0; i < 3; i++) await step();
-  return await p.evaluate((before) => ({ before, after: G.ld.SH.maj, held: G.off >= 0, cons: G.en && G.en.cons || "", news: G.news.map(n => n.h) }), before);
-}
-test("a chamber that changes hands is announced and explained to the player", { skip: pw ? false : "playwright is not installed", timeout: 240000 }, async () => {
-  const b = await pw.chromium.launch();
-  try {
-    const r = await run(b, "MI", 81, 1);
-    assert.equal(r.before, "D"); assert.equal(r.after, "R"); assert.ok(r.held, "the player kept the seat");
-    assert.ok(r.news.includes("Republicans take control of the State House"), "news: " + r.news.slice(0, 8).join(" | "));
-    assert.match(r.cons, /The State House has changed hands: Republicans now hold the majority under .+, so your bills move only if their leader schedules them/);
-    const c = await run(b, "OH", 80, -1); // the majority does not change
-    assert.equal(c.before, c.after);
-    assert.ok(!c.news.some(t => /take control of the/.test(t)) && !/changed hands/.test(c.cons), "no swing, no announcement");
-  } finally { await b.close(); }
+// The scenario needs a state House that one party loses at an election. Which seed does that depends on how the world is
+// generated, so the tests look for one in a range instead of trusting a fixed seed (the old fixed seeds stopped qualifying, and the old
+// version needed a browser, so CI skipped it). They run on the plain test loader.
+const test = require("node:test"), assert = require("node:assert/strict");
+const { runtime, ROOT } = require("./lib/desktop-runtime.js");
+const STEP = "try{G.mm=[];if(G.en)enClose();tick(1);G.mm=[];if(G.en)enClose()}catch(e){}";
+const start = (st, sd) => { const run = runtime(ROOT); run(`render=()=>{};startFresh();newGame(${JSON.stringify({ st, pt: "D", sd, nm: "Dana Whitfield", start: "office", age: 45, se: "comp" })});MN.on=0;G.intro=0`); return run; };
+const J = (run, c) => JSON.parse(run(`JSON.stringify(${c})`));
+// four quarters in, the player's seat is made safe and the mood set, then three more quarters pass (the first November election)
+const play = (run, mood) => { for (let i = 0; i < 4; i++) run(STEP); run(`G.me.dl=30;if(G.me.dst)G.me.dst.dl=30;if(G.camp)G.camp.dl=30;const h=G.S[G.home];h.mood=${mood};G.n.mood=${mood}`); const before = run("G.ld.SH.maj"); for (let i = 0; i < 3; i++) run(STEP); return { before, after: run("G.ld.SH.maj"), held: run("G.off>=0"), cons: run("G.en&&G.en.cons||''"), news: J(run, "G.news.map(n=>n.h)") }; };
+test("a chamber that changes hands is announced and explained to the player", () => {
+  let swing = null, still = null;
+  for (let sd = 60; sd < 140 && !(swing && still); sd++) {
+    if (!swing) { const r = play(start("WI", sd), 1); if (r.before === "D" && r.after === "R") swing = { sd, ...r }; }
+    if (!still) { const r = play(start("OH", sd), -1); if (r.before === r.after) still = { sd, ...r }; }
+  }
+  assert.ok(swing, "no seed from 60 to 139 gives Wisconsin a House that Democrats lose at the first election; widen the range or fix the generator");
+  assert.ok(swing.held, "the player kept the seat");
+  assert.ok(swing.news.includes("Republicans take control of the State House"), "news: " + swing.news.slice(0, 8).join(" | "));
+  assert.match(swing.cons, /The State House has changed hands: Republicans now hold the majority under .+, so your bills move only if their leader schedules them/);
+  assert.ok(still, "no seed from 60 to 139 leaves Ohio's House with the same majority");
+  assert.ok(!still.news.some(t => /take control of the State House/.test(t)) && !/changed hands: .*State House|State House has changed hands/.test(still.cons), "no swing, no announcement");
 });
-
-test("a governor is told what a chamber change means for the budget and appointments", { skip: pw ? false : "playwright is not installed", timeout: 240000 }, async () => {
-  const b = await pw.chromium.launch();
-  try {
-    const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
-    p.setDefaultTimeout(10000);
-    await p.goto(pathToFileURL(path.join(ROOT, "desktop-preview/index.html")).href);
-    await p.locator('button[onclick="mnNew()"]').click();
-    const fresh = p.locator('button[onclick="startFresh()"]');
-    await p.locator('button[onclick="startFresh()"], #pfg, #ng-nm').first().waitFor({ state: "visible" });
-    if (await fresh.isVisible()) { await fresh.click(); await p.locator("#pfg, #ng-nm").first().waitFor({ state: "visible" }); }
-    if (await p.locator("#pfg").isVisible()) { await p.locator('#pfg button[data-g="pid"]').first().click(); await p.locator("#wnext").click(); }
-    await p.locator("#ng-nm").fill("Dana Whitfield"); await p.locator("#wnext").click();
-    await p.click('[data-g="pa"][data-v="D"]'); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="owner"]'); await p.click("#wnext");
-    await p.locator('[data-g="start"][data-v="office"]').click(); await p.locator("#ng-st").selectOption("MI"); await p.locator("#wnext").click();
-    await p.locator("#ng-sd").fill("81"); await p.locator("#wnext").click();
-    await p.locator("#main-content").waitFor({ state: "visible" });
-    const step = async () => { await p.click("#bar button.big"); await p.waitForTimeout(250); for (let k = 0; k < 4; k++) { const c = p.getByRole("button", { name: /^(Continue|Close|Got it|Skip to results|Next report)/ }); if (await c.first().isVisible().catch(() => 0)) { await c.first().click().catch(() => { }); await p.waitForTimeout(80); } else break; } };
-    await p.evaluate(() => { G.off = 1; syncSeat(); setExec("gov", G.me); render(); });
-    for (let i = 0; i < 3; i++) await step();
-    await p.evaluate(() => { G.leg.filter(m => m.p == "D" && !m.P).sort((a, b) => a.dl - b.dl).slice(0, 12).forEach(m => { m.dl = -12; }); });
-    for (let i = 0; i < 6 && await p.evaluate(() => G.ld.SH.maj == "D"); i++) await step();
-    const r = await p.evaluate(() => ({ maj: G.ld.SH.maj, off: G.off, it: G.inbox.find(x => x.sub == "swing") || null }));
-    assert.equal(r.maj, "R"); assert.equal(r.off, 1, "the governor is still in office");
-    assert.ok(r.it, "an item tells the governor");
-    assert.equal(r.it.t, "Republicans take control of the State House");
-    assert.match(r.it.body, /now has a Republican majority under .+, 51 Democrats to 59 Republicans/);
-    assert.match(r.it.body, /your bills, budget and appointments now depend on winning over that caucus/);
-    assert.match(r.it.body, /Your open budget draft stands at 51 of 110 Yeas there \(short of a majority\)/);
-  } finally { await b.close(); }
+test("a governor is told what a chamber change means for the budget and appointments", () => {
+  let item = null, sd0 = null;
+  for (let sd = 60; sd < 140 && !item; sd++) {
+    const run = start("WI", sd); if (run("G.ld.SH.maj") !== "D") continue;
+    run("G.off=1;syncSeat();setExec('gov',G.me)"); for (let i = 0; i < 3; i++) run(STEP);
+    if (run("G.ld.SH.maj") !== "D") continue;
+    run('G.leg.filter(m=>m.p=="D"&&!m.P).sort((a,b)=>a.dl-b.dl).slice(0,12).forEach(m=>{m.dl=-12})');
+    for (let i = 0; i < 6 && run("G.ld.SH.maj") === "D"; i++) run(STEP);
+    if (run("G.ld.SH.maj") !== "R" || +run("G.off") !== 1) continue;
+    const it = J(run, 'G.inbox.find(x=>x.sub=="swing")||null'); if (it) { item = { it, seats: J(run, "G.ld.SH.seats"), n: +run("members('SH').length") }; sd0 = sd; }
+  }
+  assert.ok(item, "no seed from 60 to 139 gives a governor a House that flips from Democratic to Republican");
+  assert.equal(item.it.t, "Republicans take control of the State House");
+  assert.match(item.it.body, new RegExp(`now has a Republican majority under .+, ${item.seats.D} Democrats to ${item.seats.R} Republicans`));
+  assert.ok(item.seats.R > item.seats.D, "the numbers in the item are the real new split (seed " + sd0 + ")");
+  assert.match(item.it.body, /your bills, budget and appointments now depend on winning over that caucus/);
+  assert.match(item.it.body, new RegExp(`Your open budget draft stands at \\d+ of ${item.n} Yeas there \\(short of a majority\\)`));
 });

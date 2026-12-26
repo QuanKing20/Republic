@@ -333,8 +333,11 @@ function bsup(m,req,l){const c=chief(l),P=[],steps=BAREA.map(k=>req[k]),net=step
 // Why a chamber would not pass the draft as it stands: the vote model's own terms (bsup), averaged over the chamber's members.
 // Pure: reads state only, uses no random numbers and changes nothing.
 const BWHY={"Party":["party loyalty","Most members belong to the other party; only spending that serves their own priorities or pet issues will move them."],"Priorities":["spending priorities","Members of this chamber want a different mix of spending; shift steps toward what they favor."],"Their pet issue":["their pet issues","Members care about specific areas; meeting a holdout's pet issue wins that vote."],"Deficit worries":["worry about the deficit","The draft spends more than revenue allows; trim the net increase."],"Your standing with them":["your standing with them","Members who know and trust you are easier to move; build relationships before the vote."],"Local politics":["local politics","Home-district pressure is the one term you cannot change."]};
-function bWhy(ch){const B=G.ex.bud;if(!B||B.st==="done")return null;const M=members(ch).filter(m=>!m.P);if(!M.length)return null;const sum={};for(const m of M)for(const [k,v] of bsup(m,B.req,B.l).P)sum[k]=(sum[k]||0)+v/M.length;
- const t=Object.entries(sum).sort((a,b)=>a[1]-b[1]),worst=t[0],best=t[t.length-1];if(!worst||worst[1]>=0)return null;
+function bWhy(ch){const B=G.ex.bud;if(!B||B.st==="done")return null;const M0=members(ch).filter(m=>!m.P);if(!M0.length)return null;
+ // The whole chamber's average can stay positive while a majority votes Nay (a few strong supporters pull it up), so a failing chamber falls back to the members who would vote Nay.
+ const sumOf=M=>{const sum={};for(const m of M)for(const [k,v] of bsup(m,B.req,B.l).P)sum[k]=(sum[k]||0)+v/M.length;return Object.entries(sum).sort((a,b)=>a[1]-b[1])};
+ let t=sumOf(M0);if(t[0]&&t[0][1]>=0&&!(G.ex.bud.tally&&G.ex.bud.tally.ch[ch]&&G.ex.bud.tally.ch[ch].ok)){const nay=M0.filter(m=>bsup(m,B.req,B.l).x<=0);if(nay.length)t=sumOf(nay)}
+ const worst=t[0],best=t[t.length-1];if(!worst||worst[1]>=0)return null;
  const dir=" Change one step at a time: the vote count above updates at once, and a step in an area many members care about moves more votes than a general cut.";
  const dr=(BWHY[worst[0]]||[worst[0],""]).slice();if(worst[0]==="Party"||worst[0]==="Priorities")dr[1]=dr[1]+dir;
  return{drag:dr,help:best&&best[1]>0?(BWHY[best[0]]||[best[0],""])[0]:null,key:worst[0]}}

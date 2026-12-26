@@ -28,7 +28,8 @@ test("the player's House seat is never taken, even in a state that loses seats",
   const run = runtime(ROOT);
   run('render=()=>{};startFresh();newGame({st:"CA",pt:"D",sd:8,nm:"T",start:"office",age:40,se:"comp"});G.intro=0;MN.on=0;G.en=null');
   run('(()=>{const m=G.USH.filter(x=>x.st=="CA").sort((a,b)=>b.dist-a.dist)[0];const me=G.me;me.P=1;const i=G.USH.indexOf(m);G.USH[i]=Object.assign(me,{st:"CA",dist:m.dist,cls:undefined});me.dl=m.dl;me.dst={nm:"Test district",no:m.dist,lv:4};G.off=4})()');
-  const adv = n => { for (let i = 0; i < n; i++) run("tick(1);try{if(G.en&&!G.en.seen){enSkip();enClose()}}catch(e){}"); };
+  // The player keeps a safe seat so only the map, not an election loss, can take it.
+  const adv = n => { for (let i = 0; i < n; i++) run("G.me.dl=40;G.me.fav=70;tick(1);try{if(G.en&&!G.en.seen){enSkip();enClose()}}catch(e){}"); };
   adv(24);
   assert.equal(run("G.USH.filter(m=>m.P).length"), 1, "the player still holds a House seat after the 2032 election map");
   assert.equal(run("G.USH.length"), 435);
