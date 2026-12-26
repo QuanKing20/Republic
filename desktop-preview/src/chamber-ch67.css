@@ -146,12 +146,13 @@ html[data-ch67on] #main-content > header.scene h2 { font-size: 24px; margin: 0; 
 .ch67-ws .stamp.res { color: #a9d8b8 !important; border-color: #4f8a64 !important; }
 
 .ch67-ws .cps-card[data-story-id]{position:relative}
+/* Keep the full-card hit target clear over the story text in both themes. */
 .ch67-ws .cps-card button.ch67-open-file{
  position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;
- border:0;background:transparent;box-shadow:none;cursor:pointer
+ border:0;background:transparent!important;box-shadow:none!important;cursor:pointer
 }
 .ch67-ws .cps-card button.ch67-open-file:is(:focus-visible,:hover){
- outline:2px solid var(--br);outline-offset:-3px;background:rgba(211,174,103,.08)
+ outline:2px solid var(--br);outline-offset:-3px;background:rgba(211,174,103,.08)!important
 }
 .ch67-ws .ch67-progress{
  display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:5px;
