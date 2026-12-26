@@ -6,11 +6,19 @@
 // version needed a browser, so CI skipped it). They run on the plain test loader.
 const test = require("node:test"), assert = require("node:assert/strict");
 const { runtime, ROOT } = require("./lib/desktop-runtime.js");
-const STEP = "G.mm=[];if(G.en)enClose();tick(1);G.mm=[];if(G.en)enClose()";
+const STEP = "{const beforeQ=G.n.q;G.mm=[];if(G.en)enClose();tick(1);if(G.n.q!==beforeQ+1)throw Error('quarter did not advance');G.mm=[];if(G.en)enClose()}";
 const start = (st, sd) => { const run = runtime(ROOT); run(`render=()=>{};startFresh();newGame(${JSON.stringify({ st, pt: "D", sd, nm: "Dana Whitfield", start: "office", age: 45, se: "comp" })});MN.on=0;G.intro=0`); return run; };
 const J = (run, c) => JSON.parse(run(`JSON.stringify(${c})`));
 // four quarters in, the player's seat is made safe and the mood set, then three more quarters pass (the first November election)
-const play = (run, mood) => { for (let i = 0; i < 4; i++) run(STEP); run(`G.me.dl=30;if(G.me.dst)G.me.dst.dl=30;if(G.camp)G.camp.dl=30;const h=G.S[G.home];h.mood=${mood};G.n.mood=${mood}`); const before = run("G.ld.SH.maj"); for (let i = 0; i < 3; i++) run(STEP); return { before, after: run("G.ld.SH.maj"), held: run("G.off>=0"), cons: run("G.en&&G.en.cons||''"), news: J(run, "G.news.map(n=>n.h)") }; };
+const play = (run, mood) => { for (let i = 0; i < 4; i++) run(STEP);
+  // Michigan starts 63–47. Mirror the real browser scenario without
+  // assigning seats or forcing a result. The separate WI test uses natural districts.
+  if (mood > 0) {
+    const majority = run("G.ld.SH.maj");
+    run('G.leg.filter(m=>m.p==="D"&&!m.P).sort((a,b)=>a.dl-b.dl).slice(0,12).forEach(m=>{m.dl=-12})');
+    assert.equal(run("G.ld.SH.maj"), majority, "setup must leave control untouched");
+  }
+  run(`G.me.dl=30;if(G.me.dst)G.me.dst.dl=30;if(G.camp)G.camp.dl=30;const h=G.S[G.home];h.mood=${mood};G.n.mood=${mood}`); const before = run("G.ld.SH.maj"); for (let i = 0; i < 3; i++) run(STEP); return { before, after: run("G.ld.SH.maj"), held: run("G.off>=0"), cons: run("G.en&&G.en.cons||''"), news: J(run, "G.news.map(n=>n.h)") }; };
 test("a chamber that changes hands is announced and explained to the player", () => {
   let swing = null, still = null;
   for (let sd = 60; sd < 140 && !(swing && still); sd++) {
