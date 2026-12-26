@@ -23,3 +23,9 @@ Open blind.html before after-voting.html. Each blind pair contains a local candi
     python pilot.py score --work "$PilotWork" --ballot "$VotesFile"
 
 Retain originals and test native saves, RNG, strict launch, image decode and all seven age transitions on a separate candidate before any adoption. No release or unattended import.
+
+## Offline comparison after blind review
+
+Run `python review.py PATH_TO_STAGED_WEBPS NEW_REPORT.html` after voting. The source folder must contain 140 unique WebPs named rp01a.webp to rp20g.webp at 640 × 800. Keep the report outside the repository. Open it offline for all 20 pairings in any age band or seven-stage comparisons with synchronized zoom. The reference side uses the 140 paintings from the ChatGPT branch in PR #584. They depict different fictional people. The grouping follows pilot order and does not imply the same prompts. This labelled study is separate from both the ballot and the single civic4401 reference.
+
+Use `node test-review.cjs` to test the grid, comparison and zoom mappings in a simulated DOM. Check browser layout and decoding separately on actual staged art.
