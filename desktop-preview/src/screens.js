@@ -279,7 +279,7 @@ function officeElectionH(){const E=electionPrep();if(!E)return"";
  const near=E.qs<=2?"last":E.qs<=4?"soon":"plan",
   head=near==="last"?"The election is almost here":near==="soon"?"Start raising money now":"Plan your campaign money",
   when=E.qs<=0?"This is the election quarter.":`${E.qs} quarter${E.qs==1?"":"s"} away`,
-  need=E.slots<=E.qs*E.perQ?`At about ${M(E.per)} a fundraising slot, closing the gap takes about ${E.slots} slot${E.slots==1?"":"s"}; you have ${E.perQ} a quarter, shared with your bills and constituents.`:`At about ${M(E.per)} a fundraising slot, closing the gap takes about ${E.slots} slots, more than the ${E.qs*E.perQ} left before election day. Expect to run on less.`;
+  need=`At about ${M(E.per)} per slot, you need about ${E.slots} slot${E.slots===1?"":"s"} to reach ${M(E.well)}. ${E.available} schedule slot${E.available===1?" remains":"s remain"} before election day at current staffing.${E.slots>E.available?" Plan to run on less.":""}`;
  return`<section class="c office-election office-election-${near}" aria-label="Election forecast"><header class="office-sec-head"><div><small class="command-kicker">Election day ${esc(E.day)} · ${esc(when)}</small><h2>${esc(head)}</h2></div></header>
   <p>${avg?`The average winning campaign for ${esc(E.name)} costs about <b>${avg}</b>.`:`A well-funded race for ${esc(E.name)} takes about <b>${M(E.well)}</b>.`} You have <b>${M(Math.max(0,E.have))}</b>. ${esc(need)} Money buys advertising and field work; it does not win the race by itself.</p>
   ${E.fil?`<p class="m">${E.fil.open?`Filing closes ${esc(E.fil.txt)}${E.fil.left==null?"":E.fil.left<=0?", this quarter":`, ${E.fil.left} quarter${E.fil.left==1?"":"s"} from now`}.`:"The filing deadline for this election has passed."}</p>`:""}

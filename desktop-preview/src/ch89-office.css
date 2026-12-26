@@ -9,3 +9,13 @@
  .dkv-a[data-ch89] .dk-read{padding:14px 16px;min-width:0}
  .dkv-a[data-ch89] .dk-id{gap:12px;padding-bottom:8px}
 }
+
+.dkv .dk-funding{
+ display:grid;gap:7px;margin-top:16px;padding-top:14px;border-top:1px solid var(--ln);
+ font:400 calc(13px * var(--ts,1))/1.45 var(--sans);overflow-wrap:anywhere
+}
+.dk-funding small{font-weight:600;letter-spacing:.04em}
+.dk-funding strong{font-size:1.18em;font-variant-numeric:tabular-nums}
+.dk-funding progress{display:block;width:100%;min-width:0;height:8px;accent-color:var(--br)}
+.dk-funding em{font-style:normal;font-weight:600;color:var(--br)}
+.dk-funding button{white-space:normal;min-height:34px}
