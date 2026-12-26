@@ -14,7 +14,7 @@ Per state: method, seats, term. Methods: partisan election (8 states), nonpartis
 
 ## Simplifications
 
-District-based election of justices (IL, KY, LA, MS) is not modeled; California and Michigan's variants are approximated; reappointment of fixed-term appointed justices (CT, DE, HI, ME, NJ, NY, VT) is automatic; mandatory retirement ages are not modeled; New Hampshire's five seats are from general knowledge.
+District-based election of justices (IL, KY, LA, MS) is not modeled; California and Michigan's variants are approximated; reappointment of fixed-term appointed justices (CT, DE, HI, ME, NJ, NY, VT) is automatic; mandatory retirement ages are modeled only for Massachusetts and New Hampshire (70) and Rhode Island (life tenure), while other states keep the generic age-72 hazard; New Hampshire's five seats are from general knowledge. Justices chosen in partisan or nonpartisan elections are labeled as elected by the voters in their history, retirement news and bench card (pass 4).
 
 ## Bug found along the way
 

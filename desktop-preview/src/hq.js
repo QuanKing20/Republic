@@ -183,7 +183,7 @@ function outreachDesc(C,short){const o=outreachNext(C);if(!o)return"";const n=o.
  if(short&&o.pledged&&!o.laws&&!o.filed)return`Next town hall: ${n}. A promise with no bill or law yet costs 2 points of favorability and gives your opponent 1.2.`;
  if(o.laws)return`Next town hall: ${n}. You can point to ${o.laws} law${o.laws>1?"s":""} you passed (+4.5 campaign favorability).`;
  if(o.filed)return`Next town hall: ${n}. You have a bill moving but no law yet (+2.5 campaign favorability).`;
- if(o.pledged)return`Next town hall: ${n}, a platform promise with no bill or law behind it (−2 campaign favorability; your opponent gains 1.2). Door-to-door petition work or appearances build recognition without that penalty.`;
+ if(o.pledged)return`Next town hall: ${n}. A promise with no bill or law behind it costs 2 points of favorability; appearances do not.`;
  return`Next town hall: ${n}. No record on it yet; you listen and take notes (+1 campaign favorability; your opponent gains 1.2).`}
 // The first election an office is on the ballot that a player with no race can still enter: this cycle while filing is open, else the next cycle it appears.
 // One rule for every screen, so the hero, the bar and the Elections tab agree (a default of "the year after" skipped a cycle in two-year chambers).
