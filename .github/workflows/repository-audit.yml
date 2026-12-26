@@ -24,6 +24,8 @@ jobs:
         run: |
           node tools/qa/repository-audit.js --self-test
           node tools/qa/repository-audit.js
+      - name: Verify exact desktop package inventory and launcher pin
+        run: npm run package:check
       - name: Verify distribution packaging
         run: node tools/package.js
       - if: always()

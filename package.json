@@ -13,6 +13,8 @@
     "qa:publish": "node tools/qa/qa.js quick && node tools/qa/publish.js --dir=qa-report/quick --name=quick",
     "qa:verify": "node tools/qa/qa.js verify",
     "qa:repository": "node tools/qa/repository-audit.js",
+    "package:check": "node tools/cert/repin.cjs --check",
+    "package:repin": "node tools/cert/repin.cjs --write",
     "test:auto": "node tools/dev/run.js test --cache",
     "test:quick": "node tools/dev/run.js test --cache --suite=quick",
     "test:changed": "node tools/dev/run.js test --cache --changed",
