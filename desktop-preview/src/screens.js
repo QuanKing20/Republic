@@ -322,9 +322,9 @@ function officeHeaderH(former=false){
    <p class="office-head-role">${esc(fed?"President of the United States":OFF())}${!fed?" · "+esc(sn(G.home)):""} <span class="office-head-party">${PB(me.p)} ${esc(party)}</span></p>
    <p class="office-head-line">${esc(officeSituation())}</p></div>
  </section>`}
-function officeStoryRow(s){
+function officeStoryRow(s,named){
  const st=sxStatus(s),category=(SXC[s.k]||SXC.gen)[2];
- const cp=Object.values(s.cast||{}).find(x=>x&&x.k=="p"),tf=typeof cpTitleFace==="function"?cpTitleFace(s.t,cp?who(cp.id):null):null,pp=tf?tf.m:null;
+ const cp=Object.values(s.cast||{}).find(x=>x&&x.k=="p"),tf=typeof cpTitleFace==="function"?cpTitleFace(s.t,cp?who(cp.id):null,named):null,pp=tf?tf.m:null;
  return`<div class="office-row office-story">${pp?`<span class="office-face">${cpFace(pp,40,"",pp.nm+(pp.job?", "+pp.job:""))}<small class="cps-who">${esc(pp.nm)}</small></span>`:""}<div><small class="tag">${esc(category)}</small><b>${esc(s.t||category)}</b><p>${esc((s.log[s.log.length-1]||{}).t||"")}</p></div><button onclick="SXV=${s.id};tab='Stories';render()">${esc(st.lbl)}</button></div>`}
 function officeSignatureRow(b){
  let line="";try{line=b.p&&b.p.length?D(b.p[0],h0(),b.lvl=="F"):""}catch(e){}
@@ -367,14 +367,14 @@ function officeDeskH(W){
  const appointment=officeExecAppointmentH(),orders=officeExecOrdersH();
  const exec=appointment||orders,extra=appointment?orders:"";
  const cab=exec?W.inbox.filter(i=>i.sub==="cab"):[];
- const rows=[],read=[];
+ const rows=[],read=[],named=typeof cpNameMatcher==="function"?cpNameMatcher():undefined;
  if(W.brk)rows.push(`<div class="office-urgent" style="--k:${sxKc(W.brk)}"><span class="pulse"></span><div><small class="tag">Breaking</small><b>${esc(W.brk.t)}</b><p>${esc((W.brk.log[W.brk.log.length-1]||{}).t||"")}</p></div><button onclick="SXV=${W.brk.id};tab='Stories';render()">${esc(sxStatus(W.brk).lbl)}</button></div>`);
  // the most important decision first (deskRank in office.js): what closes this quarter and costs something to miss, then requests, stories and letters; equal ranks keep their order
  {const ent=[];for(const it of W.inbox)if(!cab.includes(it))ent.push([deskRank(it),itemH(it)]);
-  for(const s of W.dec)if(s!==W.brk)ent.push([45,officeStoryRow(s)]);
+  for(const s of W.dec)if(s!==W.brk)ent.push([45,officeStoryRow(s,named)]);
   for(const b of W.sig)ent.push([80,officeSignatureRow(b)]);
   rows.push(...ent.map((e,i)=>({e,i})).sort((x,y)=>y.e[0]-x.e[0]||x.i-y.i).map(o=>o.e[1]))}
- for(const s of W.other.slice(0,2))read.push(officeStoryRow(s));
+ for(const s of W.other.slice(0,2))read.push(officeStoryRow(s,named));
  // A file that can only be read is never the first control. When nothing awaits an answer,
  // the desk leads with the act (a nomination or the chamber's work) and the files follow.
  if(!rows.length){

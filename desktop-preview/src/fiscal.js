@@ -60,12 +60,24 @@ function fedNet(b){
  const h=natView(h0()),pop=h.pop,F=G.F,states=Object.values(G.S);
  let t=0,df=F?.dfx||1;
  if(!(pop>0))return 0;
+ // Track bounded grant changes locally, matching apF without mutating the live budget.
+ const grants=new Map();
  for(const p of b.p){
   if(p.t==="defense"){
    // Match nationalBounded activation: prior fiscal agreements can lie outside legislative bounds.
    const next=cl(df*(1+p.d/100),Math.min(.6,df),Math.max(1.9,df));
    if(F&&Number.isFinite(F.gdp))t+=FSH.def*F.gdp*(next-df)*(1-.6*(F.cons||0))*1000/pop;
    df=next;continue;
+  }
+  if(p.t==="sp"){
+   for(const s of states){
+    const base=s.fg0?.[p.k],rate=s.fg?.[p.k];
+    if(!Number.isFinite(base)||!Number.isFinite(rate))continue;
+    let rates=grants.get(s);if(!rates){rates=new Map();grants.set(s,rates)}
+    const before=rates.get(p.k)??rate,next=cl(before+(p.d||0),.5*base,1.7*base);
+    t+=s.pop/pop*(next-before);rates.set(p.k,next);
+   }
+   continue;
   }
   if(p.t==="tax"){
    const k=FTK[p.k];

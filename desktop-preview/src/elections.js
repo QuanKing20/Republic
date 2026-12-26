@@ -383,16 +383,32 @@ function cpHeld() { return G.off == 1 ? "gov" : G.off == 2 ? "pres" : pch() ? ({
 // ---- Shared face and place pieces (round 12). One face per person everywhere: portrait() is derived from the person's id and look,
 // never from the tab. cpFace rings it with a tone; cpMapH draws the real map with the home state and the states in play marked.
 // The person a line of text names, if it names anyone (earliest full name in the text); never a guess from context.
-function cpNamed(text) {
-  const t = String(text || ""); let best = null, bi = 1e9;
-  const look = m => { if (!m || !m.nm || m.nm.length <= 5) return; const i = t.indexOf(m.nm); if (i >= 0 && i < bi) { best = m; bi = i; } };
-  for (const c of CHALL) for (const m of members(c)) look(m);
-  const pl = G.pool || {}; for (const id in pl) look(pl[id]);
-  look(G.gov); look(G.prs);
-  return best;
+// Build a per-render index only when a headline is actually queried. Iterate
+// candidate names in original roster order so ties still identify the same person.
+function cpNameMatcher() {
+  let buckets;
+  return text => {
+    const t=String(text||"");if(!t)return null;
+    if(!buckets){
+      buckets=new Map();
+      const add=m=>{if(!m||typeof m.nm!=="string"||m.nm.length<=5)return;
+        const k=m.nm[0];let list=buckets.get(k);if(!list)buckets.set(k,list=[]);
+        list.push(m);
+      };
+      for(const c of CHALL)for(const m of members(c))add(m);
+      const pl=G.pool||{};for(const id in pl)add(pl[id]);
+      add(G.gov);add(G.prs);
+    }
+    for(let i=0;i<t.length;i++){
+      const list=buckets.get(t[i]);if(!list)continue;
+      for(const m of list)if(t.startsWith(m.nm,i))return m;
+    }
+    return null;
+  };
 }
+function cpNamed(text){return cpNameMatcher()(text)}
 // For a story or a news line: the person its title names, else (stories only) the person it is about, so the card always shows the name beside the face.
-function cpTitleFace(title, fallback) { const n = cpNamed(title); return n ? { m: n, named: true } : fallback ? { m: fallback, named: false } : null; }
+function cpTitleFace(title, fallback, named=cpNamed) { const n = named(title); return n ? { m: n, named: true } : fallback ? { m: fallback, named: false } : null; }
 function cpFace(m, sz, tone, label) {
   if (!m) return `<i class="cpf cpf-vac" style="width:${sz}px;height:${sz}px" title="No one yet">?</i>`;
   const t = label || m.nm || "";
@@ -693,7 +709,8 @@ function cpStoriesH() {
     return {s, st, rank: st.k === "decide" ? 0 : st.k === "wait" ? 2 : 1};
   });
   const L = rows.sort((a,b) => a.rank-b.rank || (a.s.due ?? Infinity)-(b.s.due ?? Infinity)).slice(0,8);
-  const cards = L.map(({s,st}) => { const c = SXC[s.k] || SXC.gen, pe = Object.values(s.cast || {}).find(x => x && x.k == "p"), tf = cpTitleFace(s.t, pe ? who(pe.id) : null), pp = tf ? tf.m : null, left = st.k == "decide" ? Math.max(0, st.left) : null;
+  const named=cpNameMatcher();
+  const cards = L.map(({s,st}) => { const c = SXC[s.k] || SXC.gen, pe = Object.values(s.cast || {}).find(x => x && x.k == "p"), tf = cpTitleFace(s.t, pe ? who(pe.id) : null, named), pp = tf ? tf.m : null, left = st.k == "decide" ? Math.max(0, st.left) : null;
     const clock = left == null ? `<span class="cps-wait">${st.k == "wait" ? "Awaiting response" : "Watching"}</span>` : `<span class="cps-pips" aria-label="${left} quarter${left == 1 ? "" : "s"} left">${[0, 1, 2, 3].map(i => `<i class="${i < left ? "on" : ""}"></i>`).join("")}</span><span class="cps-left">${left <= 0 ? "Decide now" : left + (left == 1 ? " quarter" : " quarters") + " left"}</span>`;
     return `<li class="cps-card cps-${st.k}" data-story-id="${esc(String(s.id))}" style="--k:${c[0]}"><span class="cps-ic">${pp ? cpFace(pp, 34, "", pp.nm + (pp.job ? ", " + pp.job : "")) : ic(c[1], 16)}</span><span class="cps-kind">${esc(c[2])}</span><b>${esc(s.t || "")}</b>${pp ? `<small class="cps-who">${esc(pp.nm)}${pp.job ? ", " + esc(pp.job) : ""}</small>` : ""}<div class="cps-clock">${clock}</div></li>`; }).join("");
   const need = rows.filter(row => row.rank === 0).length;

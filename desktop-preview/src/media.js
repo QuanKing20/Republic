@@ -105,10 +105,10 @@
     return `<aside class="mp-opinion"><b>${mode==="A"?"From the editors":"Analysis"} · ${safe(OUT[pub()].n)}</b><p>${safe(c105Opinion(pub(),x).replace(/^On today’s lead: /,""))}</p></aside>`;
   }
   function list(items){
-    const count=items.length;
+    const count=items.length,named=typeof cpNameMatcher==="function"?cpNameMatcher():()=>null;
     return `<section class="mp-index"><div class="mp-row"><h3>${mode==="A"?"In this edition":"News desk"}</h3><span>${count} ${count===1?"story":"stories"}</span></div>
       ${filter==="home"||filter==="national"?'<p class="mp-note">Matched by mentions in the headline or report. Coverage can overlap.</p>':""}
-      ${items.slice(0,limit).map((x,i)=>ctrl("story",i,`${(()=>{const a=typeof cpNamed==="function"?cpNamed(c105Frame(x,pub()).h):null;return a?cpFace(a,34,"",a.nm):(c105On()?"":`<span class="mp-no">${String(i+1).padStart(2,"0")}</span>`)})()}<span><span class="mp-kicker">${byline(x)}</span><strong>${safe(c105Frame(x,pub()).h)}</strong></span>`,i===index)).join("")}
+      ${items.slice(0,limit).map((x,i)=>{const headline=c105Frame(x,pub()).h,a=named(headline);return ctrl("story",i,`${a?cpFace(a,34,"",a.nm):(c105On()?"":`<span class="mp-no">${String(i+1).padStart(2,"0")}</span>`)}<span><span class="mp-kicker">${byline(x)}</span><strong>${safe(headline)}</strong></span>`,i===index)}).join("")}
       ${count>limit?ctrl("more",0,"Show more ↓"):""}</section>`;
   }
   function wire(){

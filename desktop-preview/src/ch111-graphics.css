@@ -1720,3 +1720,7 @@ html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-pipe
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* A named subject shares the headline row rather than consuming a separate grid row. */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-index button[data-mp="story"]:has(>.cpf){grid-template-columns:34px minmax(0,1fr);column-gap:10px;align-items:start}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-index button[data-mp="story"]:has(>.cpf)>span:last-child{min-width:0;overflow-wrap:anywhere}
