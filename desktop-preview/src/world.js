@@ -87,7 +87,9 @@ function obTick(){G.ob=G.ob||[];
   if(!pool.length)continue;const m=pool[0].m;b.cos=(b.cos||[]).concat([m.id]);obMake(m,sp,b,"cosponsor");made++;log(b,b.ch,"cosp",`${m.nm} (${m.p}) signed on as a co-sponsor, sharing the credit with the majority.`)}
  // 2) creditors collect
  let coll=0;
- for(const o of G.ob){if(o.st!="open")continue;if(G.n.q-o.q>24){o.st="lapsed";continue}if(coll>=2||G.n.q-o.q<2+(o.id%3)||o.called!=null)continue;
+ for(const o of G.ob){if(o.st!="open")continue;if(G.n.q-o.q>24){o.st="lapsed";o.end=G.n.q;
+   for(const it of G.inbox||[])if(it.st==="open"&&it.k==="ask"&&it.sub==="trade"&&it.ob===o.id){it.st="done";it.end=G.n.q;it.res="The co-sponsorship obligation lapsed before the request was answered."}
+   continue}if(coll>=2||G.n.q-o.q<2+(o.id%3)||o.called!=null)continue;
   const cr=who(o.cr);if(!cr||cr.P){o.st="lapsed";continue}const dbm=o.db?who(o.db):G.me;if(!dbm){o.st="lapsed";continue}
   const b=G.bills.find(x=>!x.req&&x.sp.id!=o.db&&["committee","calendar"].includes(x.st)&&members(x.ch).some(m=>m.id==o.db)&&!(x.cos||[]).includes(o.db)&&!(x.cmt&&x.cmt[o.db])&&(x.sp.id==cr.id||V(cr,bv(x,x.ver[x.ch]||x.p))>.35));
   if(!b)continue;
