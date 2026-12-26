@@ -501,7 +501,8 @@ function whip(b,ch){ch=ch||b.ch||introOpts()[0]||"SH";const M=members(ch),yes=M.
 // ---- elections for the other chambers and player career moves
 const clsOf=yr=>((yr-2028)/2%3+3)%3,NEXTY=()=>{let y=2027+Math.floor(G.n.q/4);if(G.n.q%4>=3)y++;while(y%2!=0&&!calOdd(G.home,y))y++;return y};
 function raceSeat(k,yr){const me=G.me,cl2=(a,b)=>Math.abs(a.dl-me.dl)-Math.abs(b.dl-me.dl);
- if(k=="ss")return G.sen.filter(m=>!m.P).sort(cl2)[0];if(k=="ush")return G.USH.filter(m=>m.st==G.home&&!m.P).sort(cl2)[0];
+ // A challenger may target the nearest district actually on the ballot. Keep a reference district when the entire chamber is off-cycle.
+ if(k=="ss"){const M=G.sen.filter(m=>!m.P),ballot=M.filter(m=>seatUpC(G.home,"SS",yr,m));return (ballot.length?ballot:M).sort(cl2)[0]}if(k=="ush")return G.USH.filter(m=>m.st==G.home&&!m.P).sort(cl2)[0];
  if(k=="uss")return G.USS.filter(m=>m.st==G.home&&m.cls==clsOf(yr)&&!m.P)[0]}
 function runOpts(nx){const o=[],c=pch(),me=G.me,add=(k,l)=>{const r=ready(k);o.push([k,l,r.ok?null:r.items.filter(x=>!x.ok)])};
  o.push(["seat",c?`${CHN[c]} seat (re-election${c=="SS"&&!seatUpC(G.home,"SS",nx,G.me)||c=="SH"&&!seatUpC(G.home,"SH",nx,G.me)||c=="USS"&&!G.USS.find(m=>m.P&&m.cls==clsOf(nx))?" — not on the ballot this cycle":""})`:"State legislative seat"]);

@@ -81,7 +81,7 @@ function buildContest(k,yr,o={}){const me=G.me,h=h0(),C={id:G.cid=(G.cid||0)+1,k
  if(C.player)C.depth=1;
  const cl2=(a,b)=>Math.abs(a.dl-me.dl)-Math.abs(b.dl-me.dl);
  if(k=="seat"){const c=pch();C.ch=c||"SH";C.seat=c?members(c).find(m=>m.P):(G.off==0?me:recruitSeat(me,yr));if(c&&c!="SH")C.st=G.home;C.dl=c==="USS"?h.lean:C.seat?C.seat.dl:me.dl}
- else if(k=="ss"){C.ch="SS";C.seat=G.sen.filter(m=>!m.P).sort(cl2)[0];C.dl=C.seat.dl}
+ else if(k=="ss"){C.ch="SS";C.seat=raceSeat("ss",yr);C.dl=C.seat.dl}
  else if(k=="ush"){C.ch="USH";C.seat=G.USH.filter(m=>m.st==G.home&&!m.P).sort(cl2)[0];C.dl=C.seat.dl}
  else if(k=="uss"){C.ch="USS";C.seat=G.USS.find(m=>m.st==G.home&&m.cls==clsOf(yr))||null;C.dl=h.lean}
  else if(k=="gov"){C.ch="GOV";C.seat=G.gov;C.dl=h.lean}else{C.ch="PRES";C.seat=G.prs;C.dl=0}

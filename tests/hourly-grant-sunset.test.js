@@ -1,0 +1,24 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const {runtime,ROOT}=require("./lib/desktop-runtime.js");
+const source=fs.readFileSync(path.join(ROOT,"src","policy.js"),"utf8");
+const prefix="const PROV={},G={lid:1},pp=s=>s.pop*1e6,rec=(it,k,v)=>it.out[k]=(it.out[k]||0)+v;";
+const suite="const cases=[];\nfunction scenario(name,fields,validate,expectedStart,expectedEnd,expectedSpend,replay){\n try{\n const p={t:\"grant\",total:12000000,area:\"edu\",...fields};\n const err=validate?PROV.grant.val(p):null;\n if(err)throw Error(err);\n let s={pop:1,laws:[]},count=0;\n let L=enact(s,{p:[p],t:\"Grant\"},null,20);\n const id=L.id;\n for(let q=20;q<=35;q++){\n if(replay&&q===23){s=JSON.parse(JSON.stringify(s));L=s.laws.find(l=>l.id===id)}\n sched(s,q);const it=L.items[0];if(it.st===\"active\"){count++;PROV.grant.tk(s,it,{cost:0,adm:0,pe:{}},1,1e6)}\n }\n const it=L.items[0],got=[it.start,it.end,it.out.spent||0,count,it.st];\n const expected=[expectedStart,expectedEnd,expectedSpend,expectedEnd-expectedStart,\"ended\"];\n cases.push([name+\" replay=\"+replay,JSON.stringify(got)===JSON.stringify(expected),JSON.stringify({got,expected})]);\n }catch(e){cases.push([name+\" replay=\"+replay,false,String(e)])}\n}\nfor(const replay of [false,true]){\n scenario(\"default\",{},true,20,24,12000000,replay);\n scenario(\"fixed duration\",{len:8},true,20,28,12000000,replay);\n scenario(\"short sunset\",{until:2},true,20,22,12000000,replay);\n scenario(\"long sunset\",{until:8},true,20,28,12000000,replay);\n scenario(\"delayed sunset\",{dl:2,until:6},true,22,26,12000000,replay);\n scenario(\"delayed short sunset\",{dl:2,until:4},true,22,24,12000000,replay);\n scenario(\"explicit duration cut short\",{len:8,until:2},true,20,22,3000000,replay);\n scenario(\"explicit duration ends first\",{len:4,until:8},true,20,24,12000000,replay);\n scenario(\"late sunset attachment\",{len:4,until:2},false,20,22,6000000,replay);\n scenario(\"raw grant\",{until:2},false,20,22,12000000,replay);\n}\nreturn cases;";
+const rules=source.slice(source.indexOf("function mkLaw("),source.indexOf("function shiftLaws("))+"\n"+source.slice(source.indexOf("PROV.grant="),source.indexOf("// ---- parsing helpers for mechanisms"));
+for(const [name,ok,detail] of new Function(prefix+"\n"+rules+"\n"+suite)())test("grant sunset "+name,()=>assert.ok(ok,detail));
+for(const [st,pt,sd] of [["OH","D",42],["TX","R",43]])test("seeded "+st+" parsed grant sunset and save/reload",()=>{
+ const run=runtime(ROOT);
+ run("render=()=>{};startFresh();newGame(__qaData);MN.on=0;G.intro=0",{st,pt,sd,nm:"Grant QA",start:"office",age:45,se:"comp"});
+ const q=run("G.n.q"),rng=run("R");
+ const parsed=JSON.parse(run('JSON.stringify(parse("Create a $12 million education grant expiring in 2 quarters",h0(),false))'));
+ assert.equal(parsed.bad.length,0);assert.equal(parsed.P.length,1);assert.equal(parsed.P[0].t,"grant");
+ assert.equal(parsed.P[0].len,2);
+ const id=run('enact(h0(),{p:__qaData,t:"Grant Sunset QA"},null,G.n.q).id',parsed.P);
+ assert.equal(run("R"),rng);
+ const before=run('JSON.stringify(h0().laws.find(l=>l.id===__qaData))',id);
+ assert.equal(run("loadText(saveText())"),true);
+ assert.equal(run('JSON.stringify(h0().laws.find(l=>l.id===__qaData))',id),before);
+ const output=JSON.parse(run('(()=>{const s=h0(),l=s.laws.find(l=>l.id===__qaData),it=l.items[0];let n=0;for(let q=l.q;q<=l.q+4;q++){sched(s,q);if(it.st==="active"){n++;PROV.grant.tk(s,it,{cost:0,adm:0,pe:{}},1,pp(s))}}return JSON.stringify([it.end,n,it.out.spent,it.st])})()',id));
+ assert.deepEqual(output.slice(0,2),[q+2,2]);assert.ok(Math.abs(output[2]-12000000)<.01);assert.equal(output[3],"ended");
+ assert.equal(run("R"),rng);
+});

@@ -43,12 +43,19 @@ function pfBest(a,id,taken){const R=pfRank(a,id,taken);if(!R.length)return null;
 // Always choose a painting from a nonempty catalog. Prefer compatible faces,
 // then minimize repeats in the relevant chamber/field and across the career.
 function pfCoverage(a,id,library=PFL,counts=new Map(),near=new Set()){
- const compatible=library.filter(e=>pfCompatible(a,e));
- const same=library.filter(e=>e.g===a.g);
- const choices=compatible.length?compatible:same.length?same:library;
- const ranked=choices.map(e=>({e,local:near.has(e.i)?1:0,n:counts.get(e.i)||0,c:pfCost(a,e)+pfHash(id,e.i)}));
- ranked.sort((x,y)=>x.local-y.local||x.n-y.n||x.c-y.c||x.e.i.localeCompare(y.e.i));
- return ranked[0]?.e||null
+ // Match the previous stable sort exactly, without building and sorting
+ // three temporary arrays per unassigned member of a large legislature.
+ let winner=null,tier=3,local=2,used=Infinity,cost=Infinity;
+ for(const e of library){
+  const t=pfCompatible(a,e)?0:e.g===a.g?1:2;
+  if(t>tier)continue;
+  const l=near.has(e.i)?1:0,n=counts.get(e.i)||0;
+  if(t===tier&&(l>local||l===local&&n>used))continue;
+  const c=pfCost(a,e)+pfHash(id,e.i);
+  if(t===tier&&l===local&&n===used&&(c>cost||c===cost&&e.i.localeCompare(winner.i)>=0))continue;
+  winner=e;tier=t;local=l;used=n;cost=c;
+ }
+ return winner;
 }
 function pfPick(m){if(!PFL.length)return null;const a=lookOf(m),ix=pfIdx();
  if(m.P&&a.pid&&ix.has(a.pid))return ix.get(a.pid);

@@ -54,12 +54,20 @@ function read() {
 function inbox(map,role) {
   return [...map.values()].filter(t => t.to === role && !['DONE','CANCEL'].includes(t.status));
 }
+// A restarted session must resume an accepted task before fetching new work.
+// Keep the original keys and actor checks. Never execute a comment or infer DONE.
+function pending(map,role) {
+  const items=inbox(map,role).filter(t=>t.status==='REQUEST'||t.status==='ACK');
+  if(role!=='buff1'&&role!=='buff2')return items.filter(t=>t.status==='REQUEST');
+  const rank=t=>(t.status==='ACK'?0:4)+(t.from==='chatgpt'&&t.key.startsWith('FIX-')?0:t.from==='chatgpt'?1:2);
+  return items.sort((a,b)=>rank(a)-rank(b)||a.id-b.id);
+}
 async function run([role,op='inbox',arg,...words]) {
   if (!roles.includes(role)) throw Error('Specify chatgpt, buff1, buff2, claude, localdev, localqa or opencode');
   if (op === 'wait') {
     // Return on a new incoming request OR a reply to any task I sent.
     const initial = read();
-    const ready = inbox(initial,role).filter(t=>t.status==='REQUEST');
+    const ready = pending(initial,role);
     if (ready.length) return ready;
     for(let i=0;i<10;i++){
       await delay(30000);
@@ -70,6 +78,7 @@ async function run([role,op='inbox',arg,...words]) {
     return [];
   }
   const map = read();
+  if (op === 'next') return pending(map,role).slice(0,1);
   if (op === 'inbox') return inbox(map,role);
   if (op === 'status') return [...map.values()].filter(t=>t.to===role||t.from===role);
   const key = op==='REQUEST' ? words.shift() : arg;
@@ -82,6 +91,6 @@ async function run([role,op='inbox',arg,...words]) {
   if (!confirmed || confirmed.last!==result.id) throw Error('Check #856 for concurrent updates before retrying.');
   return confirmed;
 }
-module.exports={fold,inbox,apply,gh,read,run};
+module.exports={pending,fold,inbox,apply,gh,read,run};
 if(require.main===module)run(process.argv.slice(2)).then(x=>console.log(JSON.stringify(x,null,2)))
   .catch(e=>{console.error(e.message);process.exitCode=1;});
