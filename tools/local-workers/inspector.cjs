@@ -148,13 +148,19 @@ async function finish(page,folder,rows,preferences){
  const lab=await page.context().newPage();
  try{
   const read=r=>fs.readFileSync(path.join(folder,r.visual.file+'.png')).toString('base64');
-  for(const r of rows)r.visual.stats=await lab.evaluate(pixels,{png:read(r)});
+  const quality=require('./quality.cjs');
+  for(const r of rows){
+   const png=read(r);
+   r.visual.stats=await lab.evaluate(pixels,{png});
+   r.visual.quality=quality.classify(await lab.evaluate(quality.features,{png}));
+  }
   const ref=rows.find(r=>r.route==='Legislature').visual;
   for(const row of rows){
    const v=row.visual;
    rate(row,ref.stats,preferences);
    v.reference=ref.hash;
    const [marked,crop]=await lab.evaluate(pixels,{png:read(row),marks:v.issues.slice(0,20)});
+   v.cropHash=sha(Buffer.from(crop,'base64'));
    for(const [suffix,bytes] of [['-marked',marked],['-crop',crop]])fs.writeFileSync(path.join(folder,v.file+suffix+'.png'),Buffer.from(bytes,'base64'));
   }
  }finally{await lab.close()}

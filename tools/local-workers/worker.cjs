@@ -103,14 +103,15 @@ function summary(r){
 }
 async function layoutCheck(io,root,out){
   try{
-    const qa=path.basename(out)==='layout';
+    const role=path.basename(out)==='layout'?'localqa':'localdev';
     const dir=path.resolve(out,'../../..');
     const prefs=path.join(dir,'visual-weights.json');
     const weights=fs.existsSync(prefs)?JSON.parse(fs.readFileSync(prefs,'utf8')):{};
     const trial=await io.sweep(root,out,io.browser(),weights);
     const baseline=path.join(dir,'last-'+path.basename(out)+'.json');
     const prior=fs.existsSync(baseline)?JSON.parse(fs.readFileSync(baseline,'utf8')):null;
-    const visual=await critic.report(trial,out,qa,prior?.rows);
+    const visual=await critic.report(trial,out,true,prior?.rows);
+    save(path.join(dir,role+'-vision.json'),{at:new Date().toISOString(),preview:path.basename(path.dirname(out)),...visual.status});
     if(prior)visual.previous=prior.id;
     save(baseline,{id:path.basename(path.dirname(out)),rows:trial.before});
     const totals=rows=>rows.reduce((sum,r)=>sum+r.count,0);
@@ -146,7 +147,9 @@ async function cycle(role,io=live,dir=data){
       job={n:p.number,sha:p.head.sha};break;
     }
   }
-  if(!job)return 'idle';
+  if(!job){
+    return 'idle';
+  }
   const {n,sha}=job, id=n+'-'+sha, key='V5QA-'+id;
   const valid=()=>{const p=io.pull(n);return eligible(p)&&p.head.sha===sha};
   if(!valid()){

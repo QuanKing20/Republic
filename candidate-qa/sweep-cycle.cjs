@@ -18,6 +18,11 @@ async function run(root,dir,browser,expected){
  await worker.cycle('localqa',io,dir);
  const qa=JSON.parse(fs.readFileSync(path.join(dir,'reports',id,'qa.json')));
  console.log(qa.layout,qa.browser);
+ const dev=JSON.parse(fs.readFileSync(path.join(dir,'reports',id,'development.json')));
+ for(const record of [dev,qa]){
+  assert.equal(record.layout.visual.status.classified,30);
+  assert.notEqual(record.layout.visual.status.state,'off');
+ }
  assert.equal(qa.layout.agrees,true);
  assert.equal(qa.layout.screens,30);
  for(const to of ['buff1','buff2'])assert.equal(tasks.get('VIS5-'+to+'-'+id).status,'REQUEST');
