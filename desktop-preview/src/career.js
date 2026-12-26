@@ -61,7 +61,10 @@ function committeeMove(a,b,cash){if(!a||!b||a.k==b.k&&a.ch==b.ch)return null;con
   return{cash:c,note:`Your ${kn(ka)} committee's ${from} moves into a new committee for the ${kr(kb)} race. ${fed(ka)?"Federal committees may transfer funds between federal races.":"A state candidate may redesignate a campaign fund for another state office."} ${up?"The same money is a small start in a race this size.":`The new race costs less, so the committee keeps ${mny(c,kb,b.st)} of it and the surplus goes back to its donors.`}`}}
  return{cash,note:`A new campaign committee opens for the ${kr(kb)} race with ${mny(cash,kb,b.st)} in launch pledges from supporters who followed you. ${fed(kb)?"State campaign money cannot be used in a federal race, so your old committee closes and its money goes back to its donors.":"Federal campaign money cannot be used in a state race, so your old committee closes and its money goes back to its donors."}`}}
 const rivals=C=>{const me=G.me,L=C.ph=="prim"?(me.aff=="I"?[]:C.hop[me.p].filter(x=>x!==me)):[C.nom.D,C.nom.R,C.ind].filter(x=>x&&x!==me&&(x.p!=me.p||x===C.nom[me.p]&&C.out));return L},mainOpp=C=>{const me=G.me;if(me.aff=="I"){const L=["D","R"].map(p=>C.ph=="prim"?cand(C,p):C.nom[p]).filter(x=>x&&x!==me);if(L.length<2)return L[0]||null;const v=pollOf(C).V||{};return(v.D||0)>=(v.R||0)?L[0]:L[1]}if(C.ph=="prim")return C.hop[me.p].filter(x=>x!==me).sort((a,b)=>pScore(C,b,me.p)-pScore(C,a,me.p))[0];return C.nom[me.p=="D"?"R":"D"]||C.nom[me.p=="D"?"R":"D"]};
-const inRace=C=>C&&!C.out&&!C.dead&&(C.ph=="prim"?C.hop[G.me.p].includes(G.me)||C.ind===G.me:(C.nom[G.me.p]===G.me||C.ind===G.me));
+// A stored campaign can predate the eligibility correction. Block spending
+// immediately without changing the loaded save or historical results.
+const barredCampaign=C=>C&&G.me.hy&&C.yr===NEXTY()&&chamberLimit(contestOffice(C),C.yr);
+const inRace=C=>C&&!C.out&&!C.dead&&!barredCampaign(C)&&(C.ph=="prim"?C.hop[G.me.p].includes(G.me)||C.ind===G.me:(C.nom[G.me.p]===G.me||C.ind===G.me));
 function snapTerms(C){const x=shareOf(C,{poll:1});return{sh:x.sh,t:Object.fromEntries(x.P.map(p=>[p[0],p[1]]))}}
 function moved(C){if(!C.snap)return[];const n=snapTerms(C),s1=G.me.p=="D"?1:-1,o=[];for(const k in n.t){const d=(n.t[k]-(C.snap.t[k]||0))*s1;if(Math.abs(d)>=.15)o.push([k,d])}return o.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3)}
 // Staff retain their age and name on payroll. Hiring does not consume election randomness.
@@ -204,7 +207,7 @@ function campAct(it,oid){if(it.st!=="open")return;const C=G.camp,me=G.me,done=t=
    else if(it.sub=="info")done("Noted. The exchange is part of the campaign story now; its effect shows in the next poll.");
   else done("Noted.");render()}
 // ---- player activities (every one costs money, schedule slots, or both)
-const inC=()=>{const C=G.camp;if(!C||G.run=="none"){msg="Declare a campaign first.";render();return null}if(!inRace(C)){msg="You are no longer in the race.";render();return null}return C};
+const inC=()=>{const C=G.camp;if(!C||G.run=="none"){msg="Declare a campaign first.";render();return null}if(!inRace(C)){msg=barredCampaign(C)?"Your term limit prevents running for this seat.":"You are no longer in the race.";render();return null}return C};
 const adAmt=(C,t,scope)=>Math.round(TIERS[t]*(C.k=="pres"?(scope&&scope!="nat"?UNT("pres",scope):totPop()*2.5*.3):UNT(contestOffice(C),C.st)));
 const campSlot=C=>{if(G.cap<1){msg="Your schedule is full this quarter.";render();return false}G.cap--;if(pch()&&G.off>=0){C.abs++;}return true};
 function campaignAdQuote(C,kind,t,scope,target){

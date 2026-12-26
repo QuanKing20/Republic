@@ -145,17 +145,25 @@ function eligible(m,k,hd){if(!m)return false;if(m.P||m===G.me)return !eligP(k);i
  if(k=="gov"){if(m===G.prs)return false;if(m===G.gov&&(m.tm||1)>=govCap(G.home))return false;if(m.now=="Governor"&&m!==G.gov)return false;if(/^Governor of /.test(m.now||""))return false;/* the sitting governor of another state cannot also run for this one */if(govLife(G.home)&&(m.gn||0)>=2)return false;if(govGapLeft(m,G.home))return false}
  return true}
 const yNow=()=>Y0()+(G.n.q%4)/4;
+// Election results settle at the start of Q4. Credit the outgoing quarter
+// when testing a completed term, including a former member's recorded tenure.
+// Only a sitting member accrues time between today and the ballot.
+function chamberLimit(k,year=NEXTY()){
+ const off=k==="seat"?0:k==="ss"?3:-1;
+ if(off<0)return 0;
+ const limit=tlimOf(G.home,off===0?"SH":"SS"),years=G.me.hy?.[off]||0;
+ const remaining=G.off===off?Math.max(0,year+.75-yNow()):0;
+ return limit&&years+remaining+.25>=limit?limit:0
+}
 // True when waiting cannot lift the bar: a term limit reached, the Twenty-Second Amendment, a lifetime governor limit. Rules, not message text.
-function eligPerm(k){const me=G.me;if(plAge()<MINAGE[k])return false;
- const own=k=="seat"&&G.off==0?"SH":k=="ss"&&G.off==3?"SS":"",lim=own?tlimOf(G.home,own):0;
- if(lim&&((me.hy||{})[G.off]||0)+Math.max(0,NEXTY()+.85-yNow())>=lim-.01)return true;
+function eligPerm(k){k=balKey(k);const me=G.me;if(plAge()<MINAGE[k])return false;
+ if(chamberLimit(k))return true;
  if(k=="pres"&&((me.pt||0)>=2||(G.off==2&&(me.tm||1)>=2)))return true;
  if(k=="gov"&&govLife(G.home)&&((me.gn||0)>=2||(G.off==1&&(me.tm||1)>=govCap(G.home))))return true;
  return false}
-function eligP(k){const me=G.me;if(plAge()<MINAGE[k])return`you must be ${MINAGE[k]} to run for ${kn(k)}`;
- {const own=k=="seat"&&G.off==0?"SH":k=="ss"&&G.off==3?"SS":"",lim=own?tlimOf(G.home,own):0;
-  // years served at the election, not today: the election comes before the end of the current term
-  if(lim&&((me.hy||{})[G.off]||0)+Math.max(0,NEXTY()+.85-yNow())>=lim-.01)return`${G.home} limits state ${own=="SH"?"representatives":"senators"} to ${lim} years in office, and you will have served that long by the election`}
+function eligP(k){k=balKey(k);const me=G.me;if(plAge()<MINAGE[k])return`you must be ${MINAGE[k]} to run for ${kn(k)}`;
+ {const lim=chamberLimit(k);
+  if(lim)return`${G.home} limits state ${k=="seat"?"representatives":"senators"} to ${lim} years in office, and you will have served that long by the election`}
  if(k=="pres"&&(me.pt||0)>=2)return"the Twenty-Second Amendment bars a third presidential term";
  if(k=="pres"&&G.off==2&&(me.tm||1)>=2)return"you have served two terms as President";
  if(k=="gov"&&G.off==1&&(me.tm||1)>=govCap(G.home))return govCap(G.home)==1?"Virginia does not let a governor succeed themself":`your state limits governors to ${govLife(G.home)?"two terms":"two consecutive terms"}`;

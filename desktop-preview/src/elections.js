@@ -489,14 +489,14 @@ function cpElectionPlan() {
     const st = succession ? "wait" : k === held ? "held" : lg.ok ? "open" : lg.perm ? "barred" : fixable ? "fix" : "wait";
     const own = k == "seat" && G.off == 0 && pch() == "SH" ? "SH" : k == "ss" && G.off == 3 ? "SS" : "", tl = st == "held" && own ? tlimOf(G.home, own) : 0;
     // years in office at each election (the same rule eligP uses): past the limit, the seat can no longer be run for
-    const capped = ys.map(y => !!tl && (((G.me.hy || {})[G.off] || 0) + Math.max(0, y + .85 - yNow())) >= tl - .01);
+    const capped = ys.map(y => !!tl && !!chamberLimit(k,y));
     const lim = st == "held" && (lg.perm || capped[ups.indexOf(true)]);
     const key = k === held && ["ss","ush","uss"].includes(k) ? "seat" : k;
     const campaign = G.camp?.yr === y0 && G.camp.k === key ? G.camp : null;
     const active = campaign && inRace(campaign);
     const closed = !ups[0] || active ? "" : campaign?.out === "primary" ? "Lost primary" :
       campaign?.out || campaign?.dead ? "Campaign over" : !filingOpen() ? "Filing closed" : "";
-    rows.push({ k, t: o.t, ups, st, lim, closed, active, capped, tl, succession, why: succession ? "You hold this office and cannot run for an immediate new term" : st == "held" ? (lim ? "You hold this office and cannot serve another term" : tl && capped.some(Boolean) ? `You hold this office; ${sn(G.home)} limits members to ${nn(tl,"year")}` : "You hold this office") : st == "open" ? "Open to you" : st == "barred" ? "Barred by law" : st == "fix" ? esc("Open once you have it: " + lg.bar.split(" (")[0]) : lg.bar ? esc("Cannot run yet: " + lg.bar.split(" (")[0]) : "Cannot run yet", full: lg.bar ? esc((st == "fix" ? (lg.sig ? "Petition required: " : "Open once you have it: ") : "Cannot run yet: ") + lg.bar) : "" });
+    rows.push({ k, t: o.t, ups, st, lim, closed, active, capped, tl, succession, why: succession ? "You hold this office and cannot run for an immediate new term" : st == "held" ? (lim ? (tl ? `${esc(sn(G.home))} limits members to ${nn(tl,"year")}. You cannot serve another term.` : "You hold this office and cannot serve another term") : tl && capped.some(Boolean) ? `You hold this office; ${sn(G.home)} limits members to ${nn(tl,"year")}` : "You hold this office") : st == "open" ? "Open to you" : st == "barred" ? "Barred by law" : st == "fix" ? esc("Open once you have it: " + lg.bar.split(" (")[0]) : lg.bar ? esc("Cannot run yet: " + lg.bar.split(" (")[0]) : "Cannot run yet", full: lg.bar ? esc((st == "fix" ? (lg.sig ? "Petition required: " : "Open once you have it: ") : "Cannot run yet: ") + lg.bar) : "" });
   }
   const first = rows.filter(r => r.st == "open" || r.st == "fix" || (r.st == "held" && !r.lim)).map(r => ({ r, y: ys[r.ups.findIndex((u, i) => u && (i > 0 || !r.closed) && !(r.capped && r.capped[i]))] })).filter(x => x.y).sort((a, b) => a.y - b.y || ({ held: 0, open: 1, fix: 2 }[a.r.st] - { held: 0, open: 1, fix: 2 }[b.r.st]))[0];
   return {ys,held,rows,first};
@@ -515,7 +515,7 @@ function cpRoadH(briefs=false) {
       const immediate = r.succession && i === r.ups.indexOf(true);
       const capped = immediate || r.capped[i] || r.lim;
       const closed = i === 0 && !capped && r.closed;
-      const label = closed || (i === 0 && r.active ? "In the race" : "") || (immediate ? r.full : r.succession ? "Recheck eligibility after leaving office" :
+      const label = closed || (i === 0 && !capped && r.active ? "In the race" : "") || (immediate ? r.full : r.succession ? "Recheck eligibility after leaving office" :
         capped ? "term limit reached" : r.full || r.why);
       const mark = up ? `<i class="cp-dot cp-${closed ? "wait" : capped ? "barred" : r.st}" title="${esc(r.t)}, ${ys[i]}: ${label}"></i><span class="cp-sr">${label}</span>` : "";
       return `<td class="${i === 0 ? "now" : ""}">${mark}</td>`;
@@ -706,13 +706,15 @@ function cpJusticeH() {
   const st = G.S[G.home], J = st && st.jx; if (!J || !J.clr) return "";
   const cf = J.cf != null ? J.cf : J.cr, inm = jsum(J.inm), occ = J.oc, clr = J.clr.v;
   const H = (J.h || []).slice(-40), sp = (i, mul, col) => typeof jSpark == "function" ? jSpark(H.map(x => x[i] != null ? x[i] * mul : null), col) : "";
+  const change=J.V0>0?Math.round((J.O.v/J.V0-1)*100):null;
+  const trend=change===null?"No baseline":!change?"Unchanged at whole percent precision":(change>0?"Up ":"Down ")+Math.abs(change)+"%";
   const stg = [
-    ["Offenses", f1(J.O.v), "violent, per 100,000 residents", Math.min(100, J.O.v / Math.max(1, J.V0) * 50), J.O.v > J.V0 * 1.1 ? "bad" : "ok", `${J.O.v > J.V0 ? "Up" : "Down"} ${Math.abs(Math.round((J.O.v / J.V0 - 1) * 100))}% since the start · property crime ${Math.round(J.O.p)}`, sp(0, 1, "#e0796f")],
+    ["Offenses", f1(J.O.v), "violent, per 100,000 residents", Math.min(100, J.O.v / Math.max(1, J.V0) * 50), J.O.v > J.V0 * 1.1 ? "bad" : "ok", `${trend} since the start · property crime ${Math.round(J.O.p)}`, sp(0, 1, "#e0796f")],
     ["Cleared by police", Math.round(clr * 100) + "%", "of violent offenses", clr * 100, clr < .4 ? "bad" : "ok", f1(J.po) + " officers per 1,000 residents"],
     ["Convicted", Math.round(cf * 100) + "%", "of cases filed", cf * 100, J.bl > .25 ? "bad" : "ok", J.bl > .25 ? "Courts are backlogged" : "Courts are keeping up", sp(9, 100, "#c9a24e")],
     ["In prison", Math.round(occ * 100) + "% full", Math.round(inm).toLocaleString("en-US") + " of " + Math.round(J.cap).toLocaleString("en-US") + " beds", Math.min(100, occ * 100), occ > 1.05 ? "bad" : occ > .92 ? "warn" : "ok", occ > 1 ? "Over capacity" : "Room to spare: " + Math.round((1 - occ) * 100) + "%", sp(4, 100, "#7fc79b")],
     ["Back within 3 years", Math.round(J.rr * 100) + "%", "of those released are re-arrested", J.rr * 100, J.rr > .5 ? "bad" : "ok", "Rehabilitation, crowding, sentence length and joblessness all move this", sp(5, 100, "#e0796f")]];
-  const cells = stg.map((x, i) => `<li class="cpj-s cpj-${x[4]}"><small>${esc(x[0])}</small><b>${esc(x[1])}</b><span>${esc(x[2])}</span><div class="cpj-bar" aria-hidden="true"><i style="width:${Math.max(3, Math.min(100, x[3]))}%"></i></div><em>${esc(x[5])}</em>${x[6] || ""}</li>${i < stg.length - 1 ? '<li class="cpj-arr" aria-hidden="true">›</li>' : ""}`).join("");
+  const cells = stg.map(x => `<li class="cpj-s cpj-${x[4]}"><small>${esc(x[0])}</small><b>${esc(x[1])}</b><span>${esc(x[2])}</span><div class="cpj-bar" aria-hidden="true"><i style="width:${Math.max(3, Math.min(100, x[3]))}%"></i></div><em>${esc(x[5])}</em>${x[6] || ""}</li>`).join("");
   return `<section class="cp cp-justice" aria-label="How the justice system is working"><h3>Where the system holds and where it strains</h3><ol class="cpj-row">${cells}</ol></section>`;
 }
 // ---- Nation: the home state against the other forty-nine on six measures (rank and spread), pure reading of G.S.
@@ -720,8 +722,10 @@ function cpNationH() {
   const ids = Object.keys(G.S).filter(k => G.S[k] && Number.isFinite(G.S[k].u)); if (ids.length < 10 || !G.S[G.home]) return "";
   const M = [["Unemployment", "u", v => f1(v) + "%", -1], ["Average pay", "w", v => "$" + f1(v) + "k", 1], ["Poverty", "pov", v => f1(v) + "%", -1], ["Housing costs", "h", v => f2(v), -1], ["Voter mood", "mood", v => f1(v), 1], ["Net migration", "mig", v => sg(+v.toFixed(2)) + "%", 1]];
   const rows = M.map(([l, k, fm, good]) => { const v = ids.map(i => G.S[i][k]).filter(Number.isFinite), lo = Math.min(...v), hi = Math.max(...v), sp = hi - lo || 1, me = G.S[G.home][k], avg = v.reduce((a, b) => a + b, 0) / v.length;
-    const rank = v.filter(x => x > me).length + 1, pos = x => ((x - lo) / sp * 100).toFixed(1), better = (me - avg) * good > 0, near = Math.abs(me - avg) < sp * .06;
-    return `<li><span class="cpn-l">${l}</span><span class="cpn-track" role="img" aria-label="${esc(l + ": " + sn(G.home) + " " + fm(me) + ", ranked " + rank + " of " + v.length + " from the top; fifty-state average " + fm(avg))}"><i class="cpn-avg" style="left:${pos(avg)}%"></i><i class="cpn-me ${near ? "n" : better ? "g" : "b"}" style="left:${pos(me)}%"></i></span><b>${fm(me)}</b><small>${rank}${rank % 10 == 1 && rank != 11 ? "st" : rank % 10 == 2 && rank != 12 ? "nd" : rank % 10 == 3 && rank != 13 ? "rd" : "th"} of ${v.length} · avg ${fm(avg)}</small></li>`; }).join("");
+    const rank = v.filter(x => x > me).length + 1, pos = x => hi===lo ? "50.0" : ((x - lo) / sp * 100).toFixed(1), better = (me - avg) * good > 0, near = Math.abs(me - avg) < sp * .06;
+    const ordinal = rank + (rank % 10 == 1 && rank != 11 ? "st" : rank % 10 == 2 && rank != 12 ? "nd" : rank % 10 == 3 && rank != 13 ? "rd" : "th");
+    const standing = hi===lo ? "All states tied" : (v.filter(x=>x===me).length>1?"Tied ":"")+ordinal+" of "+v.length;
+    return `<li><span class="cpn-l">${l}</span><span class="cpn-track" role="img" aria-label="${esc(l + ": " + sn(G.home) + " " + fm(me) + ", " + standing + ", state average " + fm(avg))}"><i class="cpn-avg" style="left:${pos(avg)}%"></i><i class="cpn-me ${near ? "n" : better ? "g" : "b"}" style="left:${pos(me)}%"></i></span><b>${fm(me)}</b><small>${standing} · avg ${fm(avg)}</small></li>`; }).join("");
   return `<section class="cp cp-nation" aria-label="${esc(sn(G.home))} against the nation"><h3>${esc(sn(G.home))} against the other states</h3><ul>${rows}</ul><p class="cpn-key"><i class="cpn-avg"></i> fifty-state average <i class="cpn-me g"></i> better than average <i class="cpn-me b"></i> worse <i class="cpn-me n"></i> about average · rank 1 is the highest value</p></section>`;
 }
 // ---- Press: what the papers have been covering, by kind and quarter (G.news only; reading creates nothing).

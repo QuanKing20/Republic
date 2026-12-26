@@ -27,14 +27,22 @@ function jSpark(vals,col){const V=vals.filter(v=>v!=null);if(V.length<3)return""
 // Where this state stands among the fifty. Each row is one measure, one scale of its own, and the state's own rank;
 // the ticks are the other states' real values, so the position is readable without a national average the model lacks.
 const ord=n=>{const m=n%100;return n+(m>=11&&m<=13?"th":n%10===1?"st":n%10===2?"nd":n%10===3?"rd":"th")};
-function jStandH(s,J){const ids=Object.keys(G.S).filter(id=>G.S[id]&&G.S[id].jx),mine=s.id;
- const rows=[["Violent crime","per 100,000 residents",id=>G.S[id].jx.O.v,id=>Math.round(G.S[id].jx.O.v)],
-  ["Prison population","per 100,000 residents",id=>jsum(G.S[id].jx.inm)/Math.max(1,G.S[id].pop*10),id=>Math.round(jsum(G.S[id].jx.inm)/Math.max(1,G.S[id].pop*10))],
-  ["Re-offending","released and re-arrested within three years",id=>G.S[id].jx.rr*100,id=>Math.round(G.S[id].jx.rr*100)+"%"]];
+// At Q1 the engine initializes states lazily. Compute opening comparisons
+// on copies so visiting Justice never changes saved state or RNG.
+function justiceStates(){
+ return Object.values(G.S).filter(s=>s&&s.pop>0&&(s.jx||G.n.q===0)).map(s=>{
+  if(s.jx)return s;
+  const copy={...s};jxInit(copy);return copy
+ })
+}
+function jStandH(s,J){const states=Object.fromEntries(justiceStates().map(r=>[r.id,r])),ids=Object.keys(states),mine=s.id;
+ const rows=[["Violent crime","per 100,000 residents",id=>states[id].jx.O.v,id=>Math.round(states[id].jx.O.v)],
+  ["Prison population","per 100,000 residents",id=>jsum(states[id].jx.inm)/Math.max(1,states[id].pop*10),id=>Math.round(jsum(states[id].jx.inm)/Math.max(1,states[id].pop*10))],
+  ["Re-offending","released and re-arrested within three years",id=>states[id].jx.rr*100,id=>Math.round(states[id].jx.rr*100)+"%"]];
  return `<div class="c just-stand"><h3>${ic("map",14)} Where ${esc(sn(mine))} stands</h3><p class="m">Every state runs its own police, courts and prisons. The ticks are the other forty-nine; yours is marked.</p>
  ${rows.map(([nm,unit,f,fmt])=>{const V=ids.map(f),mn=Math.min(...V),mx=Math.max(...V),rng=mx-mn||1,me=f(mine),rank=1+ids.filter(id=>f(id)<me).length,
-  ticks=ids.map(id=>`<i style="left:${((f(id)-mn)/rng*100).toFixed(1)}%"${id===mine?' class="me"':""}></i>`).join("");
-  return `<figure class="stand-row"><figcaption><b>${esc(nm)}</b><span>${esc(String(fmt(mine)))}</span><small>${ord(rank)} lowest of ${ids.length} · ${esc(unit)}</small></figcaption><div class="stand-track" role="img" aria-label="${esc(nm+": "+fmt(mine)+", "+rank+" of "+ids.length+" states, lowest first")}">${ticks}</div></figure>`}).join("")}</div>`}
+  ticks=ids.map(id=>`<i style="left:${mn===mx?"50":((f(id)-mn)/rng*100).toFixed(1)}%"${id===mine?' class="me"':""}></i>`).join("");
+  return `<figure class="stand-row"><figcaption><b>${esc(nm)}</b><span>${esc(String(fmt(mine)))}</span><small>${mn===mx?"All states tied":ord(rank)+" lowest of "+ids.length} · ${esc(unit)}</small></figcaption><div class="stand-track" role="img" aria-label="${esc(nm+": "+fmt(mine)+", "+(mn===mx?"all states tied":rank+" of "+ids.length+" states, lowest first"))}">${ticks}</div></figure>`}).join("")}</div>`}
 function jMine(s,J){const H=(J.h||[]).slice(-60),qs=H.map((x,i)=>qlab(G.n.q-H.length+1+i)),inm=jsum(J.inm),
  cf=J.cf!=null?J.cf:J.cr,
  kp=(label,value,note,bad,vals,col)=>`<div class="kp${bad?" bad":""}"><small>${esc(label)}</small><b>${esc(value)}</b><span>${esc(note)}</span>${jSpark(vals,col)}</div>`,
@@ -69,7 +77,7 @@ function j109Row(s){const J=s.jx;return{id:s.id,v:J.O.v,dv:J.V0?(J.O.v/J.V0-1)*1
 function j109Fmt(v,d){return Number.isFinite(v)?v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}):"—"}
 function j109Change(k,v,focus){if(k==="state")J109SEL=v;else J109SORT=v;const m=document.querySelector("main.view"),y=m?.scrollTop||0,ly=document.querySelector(".j109-list")?.scrollTop||0;render();const n=document.querySelector("main.view");if(n)n.scrollTop=y;const list=document.querySelector(".j109-list");if(list)list.scrollTop=ly;document.getElementById(focus)?.focus({preventScroll:true})}
 function j109Cmp(){
- const all=Object.values(G.S).filter(s=>s.jx&&s.pop>0).map(j109Row),home=all.find(r=>r.id===G.home);
+ const all=justiceStates().map(j109Row),home=all.find(r=>r.id===G.home);
  if(!home)return '<p class="m">No state comparison data yet.</p>';
  const selected=all.find(r=>r.id===J109SEL)||all.find(r=>r.id!==home.id)||home;
  const k=j109Metrics.find(m=>m[0]===J109SORT)||j109Metrics[0],rank=all.slice().sort((a,b)=>(b[k[0]]??-Infinity)-(a[k[0]]??-Infinity)||sn(a.id).localeCompare(sn(b.id)));
@@ -84,7 +92,7 @@ function j109Activity(s,J){
  return `<div class="j109-activity"><p class="m">Annualized activity at the current quarter; these are separate counts, not a single group of people followed through the system.</p><dl>${stages.map(([n,v])=>`<div><dt>${n}</dt><dd>${Number.isFinite(v)?j109Fmt(v,0):"Not recorded"}<span aria-hidden="true" class="j109-track"><i style="width:${Number.isFinite(v)?100*v/max:0}%"></i></span></dd></div>`).join("")}</dl><p class="m">Courts may process cases filed in earlier quarters. Convictions and admissions are model totals, not estimated offense-type allocations.</p></div>`;
 }
 
-function jCmp(){if(j109On())return j109Cmp();const me=G.home,rows=Object.keys(G.S).filter(id=>G.S[id].jx).map(id=>{const s=G.S[id],J=s.jx;return{id,v:J.O.v,im:jsum(J.inm)/(s.pop*10),oc:J.oc,rr:J.rr,po:J.po,dv:J.V0?(J.O.v-J.V0)/J.V0:0}}).sort((a,b)=>b.v-a.v);
+function jCmp(){if(j109On())return j109Cmp();const me=G.home,rows=justiceStates().map(s=>{const id=s.id,J=s.jx;return{id,v:J.O.v,im:jsum(J.inm)/(s.pop*10),oc:J.oc,rr:J.rr,po:J.po,dv:J.V0?(J.O.v-J.V0)/J.V0:0}}).sort((a,b)=>b.v-a.v);
  const row=r=>`<tr class="${r.id==me?"me":""}"><td>${esc(sn(r.id))}</td><td>${Math.round(r.v)}</td><td>${(r.dv>=0?"+":"")+Math.round(r.dv*100)}%</td><td>${Math.round(r.im)}</td><td>${Math.round(r.oc*100)}%</td><td>${Math.round(r.rr*100)}%</td><td>${f1(r.po)}</td></tr>`;
  return`<div class="c"><h3>${ic("map",14)} Fifty justice systems</h3><p class="m" style="margin:0 0 8px">Other states run their own police, courts and prisons and pass their own sentencing laws (see each state’s lawbook under History). The same laws do different things in different places: crowded, backlogged systems respond differently from lean ones. Ranked by violent crime.</p>
  <div style="max-height:520px;overflow:auto"><table class="tb"><thead><tr><th>State</th><th>Violent crime /100k</th><th>Since start</th><th>Imprisoned /100k</th><th>Prisons full</th><th>Re-offend</th><th>Police /1,000</th></tr></thead><tbody>${rows.map(row).join("")}</tbody></table></div></div>`}
