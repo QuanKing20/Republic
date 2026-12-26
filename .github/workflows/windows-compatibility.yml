@@ -42,6 +42,10 @@ jobs:
               [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$errors) | Out-Null
               if ($errors.Count -gt 0) { throw ("PowerShell parse failed: " + $_.Name + ": " + ($errors -join "; ")) }
           }
+      - name: Test actual CMD installer and browser with isolated task registration
+        if: github.head_ref == 'chatgpt/local-workers-1225'
+        shell: cmd
+        run: call scripts\windows\Install.cmd --check
       - name: Coordinator plan tests
         run: node --test tests/orchestrator.test.js
       - name: Actual Windows QA launcher smoke run
