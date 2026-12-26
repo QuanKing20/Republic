@@ -222,7 +222,10 @@ async function cycle(role,io=live,dir=data){
     if(layout?.agrees===false)msg+=' Development and QA observations differ.';
     const concern=layout&&(layout.agrees===false||layout.error||layout.visual?.hard||layout.screens!==30||layout.overflow||layout.original);
     const url=io.receipt(role+'-'+task.key,msg);
-    if(!dev&&layout?.visual)await critic.route(io,id,layout.visual,url,valid);
+    if(layout?.visual){
+      await critic.route(io,id,layout.visual,url,valid,role);
+      save(path.join(dir,role+'-reviews.json'),studio.replies(io.read(),role));
+    }
     if(record.studio&&record.browser==='passed'&&valid()){
       await studio.route(io,id,url,core.sha(record.studio.files['src/menu.js']+record.studio.files['src/preview.css']));
     }

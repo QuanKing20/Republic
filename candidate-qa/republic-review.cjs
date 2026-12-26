@@ -24,3 +24,42 @@ const other=rows.map(r=>({...r,body:r.body.replace(' t ',' u ')}));
 assert.equal(check([...rows,...other]).reports[0].keys.length,2);
 assert.equal(board.fold([row(10,'R1 chatgpt opencode hello REQUEST Review only')]).size,1);
 console.log('PASS routing, review evidence, deduplication, stale revisions, edit and identity checks, outage');
+async function v5(){
+ const route=require('../tools/local-workers/critique.cjs').route;
+ const comments=[],key='42-'+sha;
+ const io={read:()=>board.fold(comments),send:args=>{
+  const [from,op,to,id,note]=args;
+  comments.push(row(comments.length+2,['R1',from,to,id,op,note].join(' ')));
+ }};
+ const info={hard:0,count:0,counts:{},routes:[],status:{state:'offline',reviewed:0},advisories:0};
+ for(let i=0;i<2;i++)await route(io,key,info,base+'1',()=>true);
+ assert.equal(comments.length,2);
+ const record={'issues/comments/1':row(1,'[Republic local localqa-test] PR #42 '+sha)};
+ const pending=check(comments,record);
+ assert.deepEqual(pending.items.map(i=>i.result),['awaiting-review','awaiting-review']);
+ assert.equal(pending.lanes.length,4);
+ assert.equal(pending.queue.length,2);
+ for(const c of comments){
+  for(const [a,b] of [['Preview 42','Preview 43'],['VIS5-buff','VIS5-wrong']])
+   assert.equal(check([{...c,body:c.body.replace(a,b)}],record).items[0].result,'unrecognized-request');
+ }
+ assert.equal(check(comments).items[0].result,'worker-receipt-missing');
+ const k='VIS5-buff1-'+key;
+ comments.push(row(4,'R1 buff1 localqa '+k+' ACK checking'),row(9,'R1 buff1 localqa '+k+' DONE '+base+'8'));
+ const done=check(comments,record);
+ assert.equal(done.reports.length,1);
+ assert.equal(done.queue.length,1);
+ assert.equal(done.lanes[3].result,'awaiting-review');
+ assert.equal(done.lanes[2].result,'inspect-findings');
+ assert.equal(check(comments,{...record,'issues/comments/8':row(8,'[Republic local localqa-alt] PR #42 '+sha)}).reports.length,0);
+ comments.length=0;
+ await route(io,key,info,base+'1',()=>true,'localdev');
+ await route(io,key,info,base+'1',()=>true,'localqa');
+ assert.equal(comments.length,2);
+ const dev={'issues/comments/1':row(1,'[Republic local localdev-test] PR #42 '+sha)};
+ assert.equal(check(comments,dev).lanes[1].result,'awaiting-review');
+ assert.equal(check(comments,record).lanes[1].result,'worker-receipt-missing');
+ assert.equal(check(comments,record).lanes[2].result,'awaiting-review');
+ console.log('PASS actual VIS5 dispatch, duplicate suppression, lane isolation, evidence ordering and pending queue');
+}
+v5().catch(e=>{console.error(e);process.exitCode=1});

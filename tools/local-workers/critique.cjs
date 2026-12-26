@@ -62,13 +62,15 @@ async function report(result,folder,ai=false,previous){
  return info;
 }
 module.exports={critique,compare,render,report};
-async function route(io,id,info,url,valid){
+async function route(io,id,info,url,valid,role='localqa'){
+ if(!['localdev','localqa'].includes(role))throw Error('Unknown visual review sender');
  const lanes=[['buff1','Inspect affected controls, typography, layout and hit targets. Propose scoped fixes and retest both widths.'],['buff2','Inspect scene relevance, portraits, color and hierarchy against Chamber. Independently verify findings and compare repaired captures.']];
  for(const [to,job] of lanes){
+  if(role==='localdev'&&to!=='buff2')continue;
   const key='VIS5-'+to+'-'+id;
   if(!valid())return;
   if(io.read().has(key))continue;
-  await io.send(['localqa','REQUEST',to,key,job+' Preview '+id+'. '+describe(info)+' Evidence '+url+' Reproduce with V5 tools/local-workers/inspect.cjs on isolated desktop-preview. Treat flags as leads. ACK then DONE with evidence or BLOCKED. No merge.']);
+  await io.send([role,'REQUEST',to,key,job+' Preview '+id+'. '+describe(info)+' Evidence '+url+' Reproduce with V5 tools/local-workers/inspect.cjs on isolated desktop-preview. Treat flags as leads. ACK then DONE with evidence or BLOCKED. No merge.']);
  }
 }
 function describe(info){
