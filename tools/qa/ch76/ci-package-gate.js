@@ -42,12 +42,14 @@ function checkOne(dir) {
   const rec = JSON.parse(fs.readFileSync(recPath, "utf8"));
   return verifyPackage(ROOT, rec.zip, rec.sha256, rec.bytes);
 }
-function withBaseSources(fn) {
+const live = require("./live-revisions.json");
+const donor = "030478197cabe01faf363b2053718758cb69acda";
+function withPinnedSources(pin, files, fn) {
   const saved = new Map();
-  for (const rel of CORRECTED_SOURCES) saved.set(rel, fs.readFileSync(path.join(ROOT, rel)));
+  for (const rel of files) saved.set(rel, fs.readFileSync(path.join(ROOT, rel)));
   try {
-    for (const rel of CORRECTED_SOURCES) {
-      const base = cp.execFileSync("git", ["show", BASE_CH73 + ":" + rel], { cwd: ROOT, env: gitEnv, maxBuffer: 64 * 1024 * 1024, timeout: 30000 });
+    for (const rel of files) {
+      const base = cp.execFileSync("git", ["show", pin + ":" + rel], { cwd: ROOT, env: gitEnv, maxBuffer: 64 * 1024 * 1024, timeout: 30000 });
       fs.writeFileSync(path.join(ROOT, rel), base);
     }
     fn();
@@ -68,7 +70,7 @@ try {
   // Fresh derived layers only: remove earlier generated comparison outputs so every step builds from scratch.
   for (const d of ["ChamberV84", "ChamberV841", "ChamberV842", "ChamberV843", "ChamberV844", "ChamberV84Consolidated", "ChamberV845", "ChamberV847", "ChamberV848", "ChamberV849", "ChamberV850"]) fs.rmSync(path.join(ROOT, "dist", d), { recursive: true, force: true });
   // Build the frozen historical chain on the exact pinned CH73 production sources, then restore branch sources.
-  withBaseSources(() => {
+  withPinnedSources(BASE_CH73, CORRECTED_SOURCES, () => {
     run(process.execPath, ["tools/package.js"]);
     for (const b of ["comparison-v8_4", "comparison-v8_4_1", "comparison-v8_4_2"]) run(py, ["tools/qa/" + b + "/build.py"]);
     run(process.execPath, ["tools/qa/ch65/build.js", "--force"]);
@@ -79,7 +81,16 @@ try {
     run(py, ["tools/qa/ch73/package.py"]);
   });
   // New independent CH76 package: copy V849, overlay and verify all 16 corrected runtime blobs, package once.
-  run(process.execPath, ["tools/qa/ch76/build.js", "--force"]);
+  // CH158 fixed the live rule handlers. Verify both current sources before
+  // reconstructing the frozen comparison. The builder checks all donor hashes.
+  for (const [rel, expected] of Object.entries(live)) {
+    const data = fs.readFileSync(path.join(ROOT, rel), "utf8").replace(/\r\n/g, "\n");
+    if (require("crypto").createHash("sha256").update(data).digest("hex") !== expected)
+      throw new Error("unexpected live revision: " + rel);
+  }
+  withPinnedSources(donor, Object.keys(live), () => {
+    run(process.execPath, ["tools/qa/ch76/build.js", "--force"]);
+  });
   run(py, ["tools/qa/ch76/package.py"]);
   const a = checkOne("ch71"), b = checkOne("ch73"), c = checkOne("ch76");
   console.log("PACKAGE-GATE PREPARED: CH71 " + a.bytes + " bytes " + a.sha256.slice(0, 12) + "; CH73 " + b.bytes + " bytes " + b.sha256.slice(0, 12) + "; CH76 " + c.bytes + " bytes " + c.sha256.slice(0, 12));
