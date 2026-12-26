@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
 const board=require('../republic-inbox.cjs'),core=require('./core.cjs');
+const critic=require('./critique.cjs');
 const sweep=require('./sweep.cjs');
 const studio=require('./studio.cjs');
 const repo='QuanKing20/Republic', api='repos/'+repo;
@@ -72,7 +73,7 @@ async function suggest(out,diff,request=fetch){
 }
 function browser(){
   const dirs=[process.env.PROGRAMFILES,process.env['PROGRAMFILES(X86)'],process.env.LOCALAPPDATA].filter(Boolean);
-  const bin=['/usr/bin/google-chrome','/usr/lib/chromium/chromium',...dirs.flatMap(d=>['Google/Chrome/Application/chrome.exe','Microsoft/Edge/Application/msedge.exe'].map(k=>path.join(d,k)))].find(p=>fs.existsSync(p));
+  const bin=['/usr/bin/google-chrome','/usr/bin/chromium','/usr/lib/chromium/chromium',...dirs.flatMap(d=>['Google/Chrome/Application/chrome.exe','Microsoft/Edge/Application/msedge.exe'].map(k=>path.join(d,k)))].find(p=>fs.existsSync(p));
   if(!bin)return null;
   const pw=require('playwright-core');
   return {launch:()=>pw.chromium.launch({executablePath:bin,chromiumSandbox:true,headless:true})};
@@ -102,9 +103,18 @@ function summary(r){
 }
 async function layoutCheck(io,root,out){
   try{
-    const trial=await io.sweep(root,out,io.browser());
+    const qa=path.basename(out)==='layout';
+    const dir=path.resolve(out,'../../..');
+    const prefs=path.join(dir,'visual-weights.json');
+    const weights=fs.existsSync(prefs)?JSON.parse(fs.readFileSync(prefs,'utf8')):{};
+    const trial=await io.sweep(root,out,io.browser(),weights);
+    const baseline=path.join(dir,'last-'+path.basename(out)+'.json');
+    const prior=fs.existsSync(baseline)?JSON.parse(fs.readFileSync(baseline,'utf8')):null;
+    const visual=await critic.report(trial,out,qa,prior?.rows);
+    if(prior)visual.previous=prior.id;
+    save(baseline,{id:path.basename(path.dirname(out)),rows:trial.before});
     const totals=rows=>rows.reduce((sum,r)=>sum+r.count,0);
-    return {screens:trial.before.length,original:totals(trial.before),
+    return {visual,screens:trial.before.length,original:totals(trial.before),
       overflow:trial.before.filter(r=>r.overflow>1).length,
       trial:trial.verified?totals(trial.after):null,digest:trial.digest};
   }catch(e){
@@ -127,7 +137,7 @@ async function cycle(role,io=live,dir=data){
     const list=io.recent().filter(eligible).filter(p=>p.number>=860);
     for(const p of list){
       if(p.head.ref==='chatgpt/local-workers-1225')continue;
-      const key='V3QA-'+p.number+'-'+p.head.sha;
+      const key='V5QA-'+p.number+'-'+p.head.sha;
       if(tasks.has(key)||fs.existsSync(path.join(dir,'skip',key)))continue;
       files=io.files(p.number);
       if(!files.some(x=>x.filename.startsWith('desktop-preview/'))&&files.length<100){
@@ -137,7 +147,7 @@ async function cycle(role,io=live,dir=data){
     }
   }
   if(!job)return 'idle';
-  const {n,sha}=job, id=n+'-'+sha, key='V3QA-'+id;
+  const {n,sha}=job, id=n+'-'+sha, key='V5QA-'+id;
   const valid=()=>{const p=io.pull(n);return eligible(p)&&p.head.sha===sha};
   if(!valid()){
     if(task)return io.send([role,'BLOCKED',task.key,'Head changed or PR unavailable. Send a new key with current SHA.']);
@@ -190,7 +200,7 @@ async function cycle(role,io=live,dir=data){
         const candidate=JSON.parse(fs.readFileSync(prior,'utf8')).layout;
         if(candidate)record.layout.agrees=!candidate.error&&!record.layout.error&&
           candidate.original===record.layout.original&&candidate.overflow===record.layout.overflow&&
-          candidate.digest===record.layout.digest;
+          candidate.digest===record.layout.digest&&candidate.visual?.digest===record.layout.visual?.digest;
       }
     }
     save(path.join(out,'qa.json'),record);
@@ -208,9 +218,11 @@ async function cycle(role,io=live,dir=data){
       ' Layout '+layout.screens+'/30, page overflow '+layout.overflow+', clipped buttons '+layout.original+
       (layout.digest?' to '+layout.trial+' in separate local CSS trial '+layout.digest+'. Independent review required.':'.');
 
+    if(layout?.visual)msg+=' '+critic.describe(layout.visual);
     if(layout?.agrees===false)msg+=' Development and QA observations differ.';
-    const concern=layout&&(layout.agrees===false||layout.error||layout.screens!==30||layout.overflow||layout.original);
+    const concern=layout&&(layout.agrees===false||layout.error||layout.visual?.hard||layout.screens!==30||layout.overflow||layout.original);
     const url=io.receipt(role+'-'+task.key,msg);
+    if(!dev&&layout?.visual)await critic.route(io,id,layout.visual,url,valid);
     if(record.studio&&record.browser==='passed'&&valid()){
       await studio.route(io,id,url,core.sha(record.studio.files['src/menu.js']+record.studio.files['src/preview.css']));
     }

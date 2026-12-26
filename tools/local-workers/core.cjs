@@ -112,7 +112,7 @@ async function verify(root,out,browser,changes,exercise){
         for(const width of [1440,1280]){
           await page.setViewportSize({width,height:width===1440?900:720});
           const start=performance.now();
-          await page.goto(url+'/index.html?storage=idb&tfui=1&ch80=1&ch92=1&ch67l=A&ch67s=B',{timeout:25000});
+          await page.goto(url+'/index.html?storage=idb&saveworker=1&tfui=1&pid75=1&ch80=1&ch79=on&ch76=on&ch70c=B&ch70h=A&ch67l=A&ch67s=B&ch59=on&ch59v=A&elx=1&ofx=1&ch89=1&ch57cat=1&ch92=1&ch94=1&ch95=1&ch96=1&ch97=1&ch98=1&ch100=1&ch101=1&ch102=1&ch103=1&ch104=1&ch105=1&ch106=1&ch107=1&ch109=1&techsave=1',{timeout:25000});
           await page.getByRole('button',{name:/new career/i}).first().waitFor({timeout:10000});
           await page.evaluate(()=>document.fonts.ready.then(()=>true));
           times.push(Math.round(performance.now()-start));

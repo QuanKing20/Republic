@@ -1,5 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),core=require('./core.cjs');
+const inspector=require('./inspector.cjs');
 const routes=['Office','Stories','People','Elections','Legislature','Draft','Laws','Executive','Courts','Justice','State','Economy','Energy','News','History'];
 const labels={Legislature:'Chamber',Draft:'Drafting',State:'Nation',News:'Press'};
 function measure(){
@@ -26,7 +27,8 @@ function measure(){
    overflow:Math.max(document.documentElement.scrollWidth-innerWidth,main.scrollWidth-main.clientWidth,0),
    controls:controls.length,clipped:clipped.slice(0,100),count:clipped.length};
 }
-async function sweep(page,folder,width,rows){
+async function sweep(page,folder,width,rows,preferences){
+ const prior=[];
  page.setDefaultTimeout(10000);
  await page.waitForFunction(()=>typeof newGame==='function'&&SB.ready);
  await page.evaluate(()=>{
@@ -40,9 +42,10 @@ async function sweep(page,folder,width,rows){
   await page.evaluate(async()=>{await document.fonts.ready;await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))});
   const m=await page.evaluate(measure);
   if(m.route!==route||m.active!==1)throw Error('Wrong visible route: '+route);
-  rows.push({...m,width});
-  if(m.count||m.overflow>1)await page.screenshot({path:path.join(folder,route+'-'+width+'.png')});
+  const row={...m,width};
+  await inspector.capture(page,folder,row,prior);rows.push(row);
  }
+ await inspector.finish(page,folder,rows.slice(-routes.length),preferences);
 }
 function propose(rows){
  const rules=new Set();
@@ -71,12 +74,18 @@ function improved(before,after){
   }
   gain+=a.count-b.count;
  }
+ const remaining=inspector.signature(before);
+ for(const finding of inspector.signature(after)){
+  const i=remaining.indexOf(finding);
+  if(i<0)return false;
+  remaining.splice(i,1);
+ }
  return gain>0;
 }
-async function run(root,out,browser){
+async function run(root,out,browser,preferences={}){
  const before=[],after=[];
  fs.mkdirSync(out,{recursive:true});
- const report=await core.verify(root,out,browser,{},(p,d,w)=>sweep(p,d,w,before));
+ const report=await core.verify(root,out,browser,{},(p,d,w)=>sweep(p,d,w,before,preferences));
  if(report.browser!=='passed'||before.length!==30)throw Error('Desktop baseline failed. Inspect browser.log and route screenshots.');
  const css=propose(before),result={before,after,verified:false};
  if(css&&before.every(x=>x.count<=100)){
@@ -87,7 +96,8 @@ async function run(root,out,browser){
   overlay[core.inventory]=JSON.stringify(inventory,null,2)+'\n';
   overlay[core.launcher]=base.source.replace(base.pin,core.sha(overlay[core.inventory]));
   const trial=path.join(out,'trial-'+core.sha(css).slice(0,16));fs.mkdirSync(trial,{recursive:true});
-  const test=await core.verify(root,trial,browser,overlay,(p,d,w)=>sweep(p,d,w,after));
+  const test=await core.verify(root,trial,browser,overlay,(p,d,w)=>sweep(p,d,w,after,preferences));
+  if(test.browser==='passed'&&after.length===30)await require('./critique.cjs').report({before:after},trial,false,before);
   if(test.browser==='passed'&&improved(before,after)){
    result.verified=true;result.rules=css;result.digest=core.sha(overlay[core.inventory]);
    for(const [name,content] of Object.entries(overlay)){

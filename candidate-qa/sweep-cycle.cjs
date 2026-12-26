@@ -17,13 +17,14 @@ async function run(root,dir,browser,expected){
  console.log(qa.layout,qa.browser);
  assert.equal(qa.layout.agrees,true);
  assert.equal(qa.layout.screens,30);
+ for(const to of ['buff1','buff2'])assert.equal(tasks.get('VIS5-'+to+'-'+id).status,'REQUEST');
  assert.equal(qa.browser,'passed');
  assert.equal(qa.layout.original,expected);
  if(expected)assert.equal(qa.layout.trial,0);
- assert.equal(tasks.has('LAYOUT-'+id),!!expected);
- assert.equal(tasks.get('V3QA-'+id).status,expected?'BLOCKED':'DONE');
+ assert.equal(tasks.has('LAYOUT-'+id),!!expected||!!qa.layout.visual.hard);
+ assert.equal(tasks.get('V5QA-'+id).status,expected||qa.layout.visual.hard?'BLOCKED':'DONE');
  assert.equal(await worker.cycle('localdev',io,dir),'idle');
- console.log('PASS independent V4 passes and routing',expected);
+ console.log('PASS independent V5 passes and routing',expected);
 }
 module.exports=run;
 if(require.main===module)run(path.resolve(process.argv[2]),path.resolve(process.argv[3]),worker.browser(),+process.argv[4]).catch(e=>{console.error(e);process.exitCode=1});
