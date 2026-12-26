@@ -12,8 +12,10 @@ test("offices pay their holders the sourced figures", () => {
   assert.equal(run("offPay(4).amt"), 174000); assert.equal(run("offPay(5).amt"), 174000);
   assert.equal(run("offPay(2).amt"), 400000); assert.match(run("offPay(2).extra"), /\$50,000 expense allowance/);
   assert.equal(run('offPay(1,"OH").amt'), 171059); assert.equal(run('offPay(1,"CA").amt'), 224020); assert.equal(run('offPay(1,"ME").amt'), 70000); assert.equal(run('offPay(1,"NY").amt'), 250000);
-  assert.equal(run("offPay(0)"), null, "state legislators' pay is unsourced, so no figure is invented");
-  assert.equal(run("offPay(3)"), null);
+  assert.equal(run('offPay(0,"CA").amt'), 128215); assert.equal(run('offPay(0,"NY").amt'), 142000); assert.equal(run('offPay(0,"TX").amt'), 7200); assert.equal(run('offPay(0,"NH").amt'), 100);
+  assert.equal(run('offPay(3,"VA").amt'), 18000, "Virginia's Senate and House differ"); assert.equal(run('offPay(0,"VA").amt'), 17640); assert.equal(run('offPay(0,"WA").amt'), 61997); assert.equal(run('offPay(3,"WA").amt'), 60191);
+  for (const st of ["KY", "MT", "NV", "ND", "UT", "VT", "WY", "ME"]) assert.equal(run(`offPay(0,"${st}")`), null, st + " pays by the day or by term year, so no single annual figure is invented");
+  assert.equal(run("Object.keys(LEGPAY).length"), 40);
   assert.equal(run("Object.keys(GOVPAY).length"), 50);
 });
 test("the Office screen states the pay for offices that have a sourced figure and says nothing for the others", () => {
@@ -22,5 +24,6 @@ test("the Office screen states the pay for offices that have a sourced figure an
   assert.match(us("officeStaffH()"), /<p class="m office-pay">Pay of the office: \$174,000 a year/);
   const gov = game("TX", 1);
   assert.match(gov("officeStaffH()"), /Pay of the office: \$153,750 a year \(the governor of /);
-  assert.doesNotMatch(game("OH", 0)("officeStaffH()"), /Pay of the office/, "no invented figure for a state legislator");
+  assert.match(game("OH", 0)("officeStaffH()"), /Pay of the office: \$71,098 a year \(Ohio legislators\)/);
+  assert.doesNotMatch(game("WY", 0)("officeStaffH()"), /Pay of the office/, "Wyoming pays by the day: no invented annual figure");
 });

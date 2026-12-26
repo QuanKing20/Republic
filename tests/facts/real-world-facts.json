@@ -12870,6 +12870,406 @@
    "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
    "asOf": "2026-12-25",
    "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "pay.leg.AL",
+   "what": "AL legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"AL\"]",
+   "value": 59674,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.AK",
+   "what": "AK legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"AK\"]",
+   "value": 84000,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.AZ",
+   "what": "AZ legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"AZ\"]",
+   "value": 24000,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.AR",
+   "what": "AR legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"AR\"]",
+   "value": 44356,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.CA",
+   "what": "CA legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"CA\"]",
+   "value": 128215,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.CO",
+   "what": "CO legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"CO\"]",
+   "value": 43977,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.CT",
+   "what": "CT legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"CT\"]",
+   "value": 40000,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.DE",
+   "what": "DE legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"DE\"]",
+   "value": 50678,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.FL",
+   "what": "FL legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"FL\"]",
+   "value": 18000,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.GA",
+   "what": "GA legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"GA\"]",
+   "value": 23342,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.HI",
+   "what": "HI legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"HI\"]",
+   "value": 72348,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.ID",
+   "what": "ID legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"ID\"]",
+   "value": 19927,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.IL",
+   "what": "IL legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"IL\"]",
+   "value": 89250,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.IN",
+   "what": "IN legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"IN\"]",
+   "value": 32070,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.IA",
+   "what": "IA legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"IA\"]",
+   "value": 25000,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.KS",
+   "what": "KS legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"KS\"]",
+   "value": 43000,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.LA",
+   "what": "LA legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"LA\"]",
+   "value": 16800,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.MD",
+   "what": "MD legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"MD\"]",
+   "value": 54437,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.MA",
+   "what": "MA legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"MA\"]",
+   "value": 73655,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.MI",
+   "what": "MI legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"MI\"]",
+   "value": 71685,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.MN",
+   "what": "MN legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"MN\"]",
+   "value": 51750,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.MS",
+   "what": "MS legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"MS\"]",
+   "value": 23500,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.MO",
+   "what": "MO legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"MO\"]",
+   "value": 41070,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.NE",
+   "what": "NE legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"NE\"]",
+   "value": 12000,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.NH",
+   "what": "NH legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"NH\"]",
+   "value": 100,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.NJ",
+   "what": "NJ legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"NJ\"]",
+   "value": 49000,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.NM",
+   "what": "NM legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"NM\"]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.NY",
+   "what": "NY legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"NY\"]",
+   "value": 142000,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.NC",
+   "what": "NC legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"NC\"]",
+   "value": 13951,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.OH",
+   "what": "OH legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"OH\"]",
+   "value": 71098,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.OK",
+   "what": "OK legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"OK\"]",
+   "value": 47500,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.OR",
+   "what": "OR legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"OR\"]",
+   "value": 35052,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.PA",
+   "what": "PA legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"PA\"]",
+   "value": 106422,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.RI",
+   "what": "RI legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"RI\"]",
+   "value": 19037,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.SC",
+   "what": "SC legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"SC\"]",
+   "value": 10400,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.SD",
+   "what": "SD legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"SD\"]",
+   "value": 13436,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.TN",
+   "what": "TN legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"TN\"]",
+   "value": 28406,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.TX",
+   "what": "TX legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"TX\"]",
+   "value": 7200,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.WV",
+   "what": "WV legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"WV\"]",
+   "value": 20000,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "pay.leg.WI",
+   "what": "WI legislators' annual salary, dollars (NCSL, updated 14 October 2024)",
+   "check": "LEGPAY[\"WI\"]",
+   "value": 57408,
+   "tol": 0,
+   "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
+   "asOf": "2024-10-14",
+   "reviewBy": "2027-06-01"
   }
  ],
  "simplifications": [
@@ -12979,11 +13379,6 @@
    "reason": "The Book of the States 2023 table marks them as not carrying over (Pennsylvania's row is flagged as carried forward from an earlier survey), but both run two-year General Assemblies and a 2025 FiscalNote list names them as carry-over; kept as carry-over until read from the state rules."
   },
   {
-   "id": "office.pay-unsourced-legislators",
-   "what": "State legislators' pay is not shown",
-   "reason": "It runs from a few hundred dollars to six figures by state and the NCSL table was not readable; the Office screen shows pay only for Congress, governors and the President."
-  },
-  {
    "id": "congress.apportion2030",
    "what": "The 2030 reapportionment applies a published projection (Texas +4, Florida +2, Arizona, Georgia, Idaho, North Carolina and Utah +1; California -4, New York, Illinois, Minnesota, Pennsylvania, Wisconsin, Oregon and Rhode Island -1), taking the lower end of the Florida, New York and Illinois ranges so the House stays at 435",
    "reason": "No official count exists before the census of 1 April 2030; the game does not run its own count because its state populations are not the Census Bureau's. Slots of eliminated districts are reassigned to the gaining states before the 2032 elections."
@@ -13002,6 +13397,11 @@
    "id": "legsplit.upper-chamber-abstract",
    "what": "Other states' legislatures are one abstract chamber: their lower-house majority and its share start from the real split",
    "reason": "Only the home state's House and Senate are played seat by seat; the 49 other states' legislatures are modelled by party and margin (docs/research/state-chamber-splits.md)."
+  },
+  {
+   "id": "office.pay-legislators-by-day",
+   "what": "No pay line for legislators of Kentucky, Montana, Nevada, North Dakota, Utah, Vermont, Wyoming (paid by the day or session) and Maine (a different amount in each year of the term)",
+   "reason": "They have no single annual salary; the NCSL table (October 2024) lists them differently. Virginia and Washington use each chamber's own figure."
   }
  ],
  "knownGaps": [
