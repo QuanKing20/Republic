@@ -609,7 +609,7 @@ function cpStoriesH() {
     const clock = left == null ? `<span class="cps-wait">${st.k == "wait" ? "Awaiting response" : "Watching"}</span>` : `<span class="cps-pips" aria-label="${left} quarter${left == 1 ? "" : "s"} left">${[0, 1, 2, 3].map(i => `<i class="${i < left ? "on" : ""}"></i>`).join("")}</span><span class="cps-left">${left <= 0 ? "Decide now" : left + (left == 1 ? " quarter" : " quarters") + " left"}</span>`;
     return `<li class="cps-card cps-${st.k}" style="--k:${c[0]}"><span class="cps-ic">${pp ? cpFace(pp, 34, "", pp.nm + (pp.job ? ", " + pp.job : "")) : ic(c[1], 16)}</span><span class="cps-kind">${esc(c[2])}</span><b>${esc(s.t || "")}</b>${pp ? `<small class="cps-who">${esc(pp.nm)}${pp.job ? ", " + esc(pp.job) : ""}</small>` : ""}<div class="cps-clock">${clock}</div></li>`; }).join("");
   const need = ST.filter(s => sxStatus(s).k == "decide").length;
-  return `<section class="cp cp-stories" aria-label="Open files"><h3>${need ? `${need} file${need == 1 ? "" : "s"} need${need == 1 ? "s" : ""} you` : "Nothing is waiting on you"}<small>${ST.length} open</small></h3><ul class="cps-list">${cards}</ul></section>`;
+  return `<section class="cp cp-stories" aria-label="Open files"><h3>${need ? `${need} file${need == 1 ? "" : "s"} need${need == 1 ? "s" : ""} you` : "No file needs a decision"}<small>${ST.length} open${typeof openI == "function" && openI().length ? " · decisions on your desk are listed under Office" : ""}</small></h3><ul class="cps-list">${cards}</ul></section>`;
 }
 
 // ---- Justice: one violent offence's path through the system, stage by stage, from the model's own rates.
