@@ -260,6 +260,25 @@ const TF_UI_ON=typeof location!=="undefined"&&new URLSearchParams(location.searc
 let TF_UI_PREV=null,TF_UI_BAR=null;
 const TF_UI_STATS={full:0,patch:0,railKept:0,headerKept:0,barKept:0};
 function tfShellReset(){TF_UI_PREV=TF_UI_BAR=null}
+// A tab change normally changes only two navigation buttons. Keep their
+// native focus instead of refocusing a replacement after mounting the view.
+function tfKeepRail(prev,node,html){
+ if(prev.railNode!==node||prev.railSnapshot!==node.outerHTML)return false;
+ if(prev.rail===html)return true;
+ const from=TABS.findIndex(t=>t[0]===prev.screen),to=TABS.findIndex(t=>t[0]===tab);
+ if(from<0||to<0||from===to)return false;
+ const strip=s=>s.replace('class="nv on"','class="nv "').replace('aria-current="page"','');
+ if(strip(prev.rail)!==strip(html))return false;
+ const buttons=node.querySelectorAll("nav .nv");
+ if(buttons.length!==TABS.length||!buttons[from].matches('.on[aria-current="page"]')||
+    buttons[to].matches('.on,[aria-current]')||
+    TABS.some((t,i)=>buttons[i].getAttribute("aria-label")!==t[2]))return false;
+ buttons[from].classList.remove("on");
+ buttons[from].removeAttribute("aria-current");
+ buttons[to].classList.add("on");
+ buttons[to].setAttribute("aria-current","page");
+ return true;
+}
 function tfShell(a,rail,head,view,overlay){
  const prefix='<a class="skip-link" href="#main-content" onclick="return skipToMain()">Skip to main content</a><div class="shell">';
  const full=()=>{a.innerHTML=prefix+rail+'\n <div class="main">'+head+'\n '+view+'</div></div>'+overlay;TF_UI_STATS.full++};
@@ -270,7 +289,7 @@ function tfShell(a,rail,head,view,overlay){
  else{
    // Reset the old scroll container before replacing the view to avoid a synchronous layout of the new panel.
    if(tab!==LT)main.scrollTop=0;
-   if(TF_UI_PREV.rail===rail&&TF_UI_PREV.railNode===oldRail&&TF_UI_PREV.railSnapshot===oldRail.outerHTML)TF_UI_STATS.railKept++;else oldRail.outerHTML=rail;
+   if(tfKeepRail(TF_UI_PREV,oldRail,rail))TF_UI_STATS.railKept++;else oldRail.outerHTML=rail;
    if(TF_UI_PREV.head===head&&TF_UI_PREV.headNode===oldHead&&TF_UI_PREV.headSnapshot===oldHead.outerHTML)TF_UI_STATS.headerKept++;else oldHead.outerHTML=head;
    oldView.outerHTML=view;
    while(shell.nextSibling)shell.nextSibling.remove();
@@ -278,7 +297,7 @@ function tfShell(a,rail,head,view,overlay){
    TF_UI_STATS.patch++;
  }
  const next=a.querySelector(":scope > .shell");
- TF_UI_PREV={shell:next,rail,head,railNode:next?.querySelector(":scope > aside.rail"),headNode:next?.querySelector(":scope > .main > header.top")};
+ TF_UI_PREV={shell:next,screen:tab,rail,head,railNode:next?.querySelector(":scope > aside.rail"),headNode:next?.querySelector(":scope > .main > header.top")};
  // Snapshot after the synchronous theme/accessibility decorators have run. Unknown DOM edits force replacement.
  const mark=TF_UI_PREV,capture=()=>{if(TF_UI_PREV===mark){mark.railSnapshot=mark.railNode?.outerHTML;mark.headSnapshot=mark.headNode?.outerHTML}};queueMicrotask(capture);requestAnimationFrame(()=>requestAnimationFrame(capture));
 }
