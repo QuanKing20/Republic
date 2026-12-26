@@ -234,7 +234,25 @@ function render(){
    }
   }
  }
- restore(s);hdrPad()
+ restore(s);hdrPad();
+ // The roster mounts rows asynchronously. Report decorators can also
+ // change panel height after restore() clamps the saved offset.
+ if(s?.shell&&s.win>0&&s.prev===s.tab&&tab===s.tab&&!s.dw&&!G?.cv&&
+    (!s.k||s.k.startsWith("button.nv["))&&
+    ["People","Justice","State","Legislature"].includes(tab)&&TF_UI_ON){
+  const main=appMain(),mark=TF_UI_PREV;
+  if(!main||!mark||document.querySelector(MODAL))return;
+  let cancelled=false;
+  const cancel=()=>{cancelled=true};
+  const events=["wheel","pointerdown","keydown","touchstart"];
+  for(const event of events)document.addEventListener(event,cancel,true);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   for(const event of events)document.removeEventListener(event,cancel,true);
+   if(!cancelled&&TF_UI_PREV===mark&&tab===s.tab&&main.isConnected&&
+      !G?.cv&&!document.querySelector(MODAL)&&
+      (document.activeElement===document.body||document.activeElement?.matches("nav .nv")))main.scrollTop=s.win;
+  }));
+ }
 }
 // TECH-FIVE: keep only unchanged shell regions; always regenerate view and dialogs.
 // Fallback on unexpected shell structure, menu/transition or disabled flag.
@@ -250,10 +268,11 @@ function tfShell(a,rail,head,view,overlay){
  // Reuse only original connected elements, with exact structural counts. Never reuse the interactive view or modal.
  if(!TF_UI_PREV||TF_UI_PREV.shell!==shell||!oldRail||!oldHead||!oldView||shell.children.length!==2||main.children.length!==2){full()}
  else{
+   // Reset the old scroll container before replacing the view to avoid a synchronous layout of the new panel.
+   if(tab!==LT)main.scrollTop=0;
    if(TF_UI_PREV.rail===rail&&TF_UI_PREV.railNode===oldRail&&TF_UI_PREV.railSnapshot===oldRail.outerHTML)TF_UI_STATS.railKept++;else oldRail.outerHTML=rail;
    if(TF_UI_PREV.head===head&&TF_UI_PREV.headNode===oldHead&&TF_UI_PREV.headSnapshot===oldHead.outerHTML)TF_UI_STATS.headerKept++;else oldHead.outerHTML=head;
    oldView.outerHTML=view;
-   if(tab!==LT)main.scrollTop=0;
    while(shell.nextSibling)shell.nextSibling.remove();
    if(overlay)shell.insertAdjacentHTML("afterend",overlay);
    TF_UI_STATS.patch++;
