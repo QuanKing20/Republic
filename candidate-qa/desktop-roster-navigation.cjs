@@ -37,11 +37,23 @@ const app=require(root+"/tools/runtime-profile/launch.cjs").start(root,{desktop:
     window.peopleChamber=(...args)=>{reads++;return original(...args)};
     try{
      document.querySelector(".r80-row").click();
-     document.querySelector(".r80-doss .drawer .x").click();
+     const close=document.querySelector(".r80-doss .drawer .x");close.focus();close.click();
      return reads;
     }finally{window.peopleChamber=original}
    });
    assert.equal(chamberReads,0,"pin and close should not recompute chamber membership");
+   // A real pointer close moves focus from the panel back to the roster.
+   // Narrow desktop shells put the active panel above the filter rail.
+   const grid=page.locator(".r80-grid");
+   const areas=()=>grid.evaluate(el=>getComputedStyle(el).gridTemplateAreas);
+   const initialAreas=await areas();
+   await rows.first().click();
+   assert.equal(await grid.getAttribute("data-r80-pinned"),"");
+   if(width===1024) assert.match(await areas(),/^"dossier list"/);
+   await page.locator(".r80-doss .drawer .x").click();
+   assert.equal(await grid.getAttribute("data-r80-pinned"),null);
+   assert.equal(await areas(),initialAreas);
+   assert.ok(await rows.first().evaluate(el=>document.activeElement===el));
    // Closing during a sort must not restore the old selection when
    // the back half of the list is appended on the following frame.
    const duringFill=await page.evaluate(()=>{
@@ -51,7 +63,7 @@ const app=require(root+"/tools/runtime-profile/launch.cjs").start(root,{desktop:
     const sort=document.querySelector('[data-r80-col="name"]');
     sort.focus();sort.click();
     const partial=document.querySelectorAll(".r80-row").length;
-    document.querySelector(".r80-doss .drawer .x").click();
+    const close=document.querySelector(".r80-doss .drawer .x");close.focus();close.click();
     return partial;
    });
    assert.ok(duringFill>0&&duringFill<435);
@@ -63,6 +75,7 @@ const app=require(root+"/tools/runtime-profile/launch.cjs").start(root,{desktop:
    assert.ok(lazy.length>0&&lazy.every(Boolean),"all deferred members retain accessible names, jobs and parties");
    assert.equal(await page.locator('.r80-row.on,.r80-row[aria-pressed="true"]').count(),0);
    assert.equal(await page.locator('.r80-row[tabindex="0"]').count(),1);
+   assert.ok(await page.evaluate(()=>document.activeElement.matches(".r80-row, .r80-cols button, .people-filters button")), "closing during deferred sort keeps keyboard focus on the roster");
    for(const index of [210,434,0]){
     const row=rows.nth(index);
     await row.scrollIntoViewIfNeeded();
