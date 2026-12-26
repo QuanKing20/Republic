@@ -233,7 +233,7 @@ function adBuy(kind,t,scope){const C=inC();if(!C)return;
  render()}
 // Election day is the last tick of the election year: ads lose half their exposure and organization 35% on every tick before it.
 const contestedPrimary=C=>C.ph==="prim"&&((C.hop||{})[G.me.p]||[]).includes(G.me)&&C.hop[G.me.p].length>1;
-const quartersToElection=C=>Math.max(0,((C.yr-2027)*4+(contestedPrimary(C)?1:3))-G.n.q);
+const quartersToElection=C=>Math.max(0,((C.yr-2027)*4+(contestedPrimary(C)?priQ(G.home,C.yr):3))-G.n.q);
 // Read-only forecast of a purchase: the change in the player's vote share now (in a contested primary, the share of the primary vote), and what is left of it on the day voters decide.
 // It works on a copy of the race, creates nobody, draws no random numbers and never touches G.
 function campaignOutlook(C,buy){
