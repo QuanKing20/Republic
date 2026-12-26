@@ -245,6 +245,23 @@
    3. Press: the wire is a tidy two-column list and the masthead is shorter so the lead story starts above the fold. */
 .shell .view .career-tasks .career-task{grid-template-columns:minmax(0,1fr);align-content:start;row-gap:10px}
 .shell .view .career-tasks .career-task button{justify-self:start;align-self:start;white-space:normal}
+/* On desktop the town hall can include a promise penalty and a safer
+   alternative. Give that action a full row wherever it falls in the list.
+   Other actions share the remaining space without an orphan half-row. */
+@media (min-width: 1000px) {
+  .shell .view[data-screen="Elections"] .career-brief .career-tasks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .shell .view[data-screen="Elections"] .career-tasks .career-task {
+    flex: 1 1 300px;
+    min-width: 0;
+  }
+  .shell .view[data-screen="Elections"] .career-task:has(> button[onclick="outreach()"]) {
+    flex-basis: 100%;
+  }
+}
 .shell .view[data-screen="Legislature"] .career-tasks .career-task{grid-template-columns:minmax(0,1fr) auto;align-items:center}
 .shell .view[data-screen="Legislature"] .career-tasks .career-task button{justify-self:end;align-self:center}
 .view[data-screen="Legislature"] .career-brief-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;padding:8px 18px;margin-bottom:8px}
