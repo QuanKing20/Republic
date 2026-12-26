@@ -17,6 +17,22 @@ function launcherChecks(root, out) {
   }
 }
 
+// Historical root index is hash-pinned. Night A/B is a comparison-only module:
+ // it is intentionally registered in the generated V8.4 entry point and desktop
+ // preview, not the original root. Require concrete registration and harness
+ // coverage rather than an unconditional orphan exemption.
+function comparisonEntryModules(root, inOrder) {
+  const entries = new Set();
+  try {
+    const build = fs.readFileSync(path.join(root, "tools/qa/comparison-v8_4/build.py"), "utf8");
+    const desktop = fs.readFileSync(path.join(root, "desktop-preview/index.html"), "utf8").replace(/<!--[\s\S]*?-->/g, "");
+    const hook = build.split(/\r?\n/).find(line => line.startsWith("html = patch(html,") && line.includes('<script src="src/hq.js"></script>') && line.includes('<script src="src/nightview.js"></script>'));
+    const hq = desktop.indexOf('<script src="src/hq.js"></script>'), night = desktop.indexOf('<script src="src/nightview.js"></script>');
+    if (hook && hq >= 0 && night > hq && desktop.includes('href="src/night.css"') && inOrder.includes("nightview") && fs.existsSync(path.join(root, "desktop-preview/src/nightview.js")) && fs.existsSync(path.join(root, "desktop-preview/src/night.css"))) entries.add("nightview");
+  } catch (_) { /* Missing evidence leaves the ordinary orphan check active. */ }
+  return entries;
+}
+
 function staticChecks(root = ROOT) {
   const out = [], src = path.join(root, "src");
   const files = fs.readdirSync(src).filter(f => f.endsWith(".js"));
@@ -35,7 +51,8 @@ function staticChecks(root = ROOT) {
       else out.push(mk("static.modules","critical","Worker points at a missing file","Every literal Worker entry point exists.",`src/${w}.js does not exist`,["src/"+m+".js"],"Restore the worker file.","missing-worker:"+w));
     }
   }
-  for (const f of files) { const m = f.replace(/\.js$/, ""); if (!inHtml.includes(m) && !workerEntries.has(m)) out.push(mk("static.modules", "medium", "Source file is not loaded by index.html", "Every src module is loaded by the game.", `${f} is never loaded`, ["src/" + f], "Add a script tag or delete the file.", "orphan:" + m)); }
+  const comparisonEntries = comparisonEntryModules(root, inOrder);
+  for (const f of files) { const m = f.replace(/\.js$/, ""); if (!inHtml.includes(m) && !workerEntries.has(m) && !comparisonEntries.has(m)) out.push(mk("static.modules", "medium", "Source file is not loaded by index.html", "Every src module is loaded by a supported game entry point.", `${f} is never loaded`, ["src/" + f], "Add a script tag or delete the file.", "orphan:" + m)); }
   // relative order must agree for modules both lists contain
   const common = inHtml.filter(m => inOrder.includes(m)), seq = common.map(m => inOrder.indexOf(m)); for (let i = 1; i < seq.length; i++) if (seq[i] < seq[i - 1]) { out.push(mk("static.modules", "medium", "Load order differs between index.html and tests/harness.js", "Same relative order in both lists.", `${common[i - 1]} then ${common[i]} in index.html, reversed in ORDER`, ["tests/harness.js:ORDER", "index.html"], "Reorder ORDER to match index.html.", "ordering")); break; }
   // 3. forbidden APIs (CLAUDE.md: seeded rnd() only; no fetch/network in an offline game)
@@ -55,4 +72,4 @@ function staticChecks(root = ROOT) {
   try { launcherChecks(root, out); } catch (e) { }
   return out;
 }
-module.exports = { staticChecks, launcherChecks };
+module.exports = { staticChecks, launcherChecks, comparisonEntryModules };

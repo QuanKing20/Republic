@@ -14,8 +14,20 @@ for(const [name,loader] of [["root",load],["desktop",previewLoader()]]){
   const r=JSON.parse(g.run('JSON.stringify((()=>{const it={id:999,k:"exec",sub:"rule",ag:"inf",st:"open",rule:["bad",.5,[]]};const n=G.ex.ord.length;exAct(it,"go",0);return {st:it.st,res:it.res,orders:G.ex.ord.length-n}})())'));assert.equal(r.st,"done");assert.match(r.res,/No rule was issued/);assert.equal(r.orders,0);
  });
 }
-test("root HTML restores existing opt-in election-night module and styles in harness order",()=>{
- const html=fs.readFileSync(path.resolve(__dirname,"../index.html"),"utf8");
- assert.ok(html.indexOf('src/hq.js')<html.indexOf('src/nightview.js')&&html.indexOf('src/nightview.js')<html.indexOf('src/story.js'));
- assert.match(html,/href="src\/night.css"/);
+test("election-night preview registration preserves the historical root entry pin",()=>{
+ const root=path.resolve(__dirname,".."), integrity=require("../tools/qa/source-integrity"), {comparisonEntryModules}=require("../tools/qa/diag/static");
+ integrity.verify(fs.readFileSync(path.join(root,"index.html")),integrity.manifest.files["index.html"],"historical root entry");
+ assert.deepEqual([...comparisonEntryModules(root,["hq","nightview","story"])],["nightview"]);
+ assert.deepEqual([...comparisonEntryModules(root,["hq","story"])],[]);
+});
+test("preview classification requires real registration and files, not just an exempt name",()=>{
+ const os=require("node:os"),{comparisonEntryModules}=require("../tools/qa/diag/static"), root=fs.mkdtempSync(path.join(os.tmpdir(),"night-preview-"));
+ try{
+  const paths=["tools/qa/comparison-v8_4/build.py","desktop-preview/index.html","desktop-preview/src/nightview.js","desktop-preview/src/night.css"];
+  for(const f of paths){const dest=path.join(root,f);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.resolve(__dirname,"..",f),dest)}
+  const check=()=>[...comparisonEntryModules(root,["nightview","missing"])];
+  assert.deepEqual(check(),["nightview"]);
+  fs.unlinkSync(path.join(root,paths[2])); assert.deepEqual(check(),[]);
+  fs.writeFileSync(path.join(root,paths[2]),""); fs.writeFileSync(path.join(root,paths[0]),"# no registration"); assert.deepEqual(check(),[]);
+ }finally{fs.rmSync(root,{recursive:true,force:true})}
 });
