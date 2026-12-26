@@ -16,7 +16,8 @@ function pwTrue(){const nid=pwNid(),fa=pwFavAmong();return{nid,fav:nid*fa/100,un
 // ---- which race a poll measures: office, election year, constituency and phase are kept apart (a poll of one race is never averaged with another)
 // the office the player holds or would next contest
 const pwKey=()=>G.off==1?"gov":G.off==2?"pres":G.off>=0?({SS:"ss",USH:"ush",USS:"uss"}[pch()]||"seat"):"seat";
-function pwYear(k){const y0=NEXTY();for(let y=y0;y<y0+12;y++){let a=null;try{a=avail(k,y)}catch(e){}if(a&&a.ok)return y}return y0}
+// A held office uses the player’s own term calendar, not eligibility to enter that office.
+function pwYear(k){if(G.off>=0&&k===pwKey())return seatYr();const y0=NEXTY();for(let y=y0;y<y0+12;y++){let a=null;try{a=avail(k,y)}catch(e){}if(a&&a.ok)return y}return y0}
 // A challenger may contest a seat other than their present/home district. Use
 // the recorded contest seat, not the player's current constituency. The SH
 // model identifies non-player seats by chamber slot rather than district.no.
@@ -33,7 +34,7 @@ function pwScopeOf(k,C=null){
  return G.me.dst&&G.me.dst.nm?G.me.dst.nm:sn(G.home);
 }
 // the person who holds the office being measured, if that is somebody other than the player (the player is never their own opponent)
-function pwIncumbent(k,yr){let i=null;try{i=incOf(k||pwKey(),yr||pwYear(k||pwKey()))}catch(e){}return i&&!i.P?i:null}
+function pwIncumbent(k,yr){const key=k||pwKey();if(G.off>=0&&key===pwKey())return null;let i=null;try{i=incOf(key,yr||pwYear(key))}catch(e){}return i&&!i.P?i:null}
 function pwRace(){const C=G.camp;if(C&&!C.dead&&C.k&&inRace(C)){const k=contestOffice(C),scope=pwScopeOf(k,C);return{k,C,opp:mainOpp(C),yr:C.yr,ph:C.ph,scope,rk:[k,C.yr,scope,C.ph].join("|")}}
  const k=pwKey(),yr=pwYear(k);return{k,C:null,opp:pwIncumbent(k,yr),yr,ph:"pre",scope:pwScopeOf(k),rk:[k,yr,pwScopeOf(k),"pre"].join("|")}}
 // the polls that belong to the race now being measured (records saved before this existed fall back to the office)
