@@ -52,9 +52,9 @@ function rkStandH(d,big){const s=rkStand(d),P=s.prim;
 function rkMoves(d){
  const {C,s}=d,out=[],cash=G.cash,cap=G.cap,add=(o)=>out.push(o),slotWhy=cap<1?"No schedule slot is left this quarter.":"";
  add({k:"fund",grp:"Money",t:"Fundraise",d:"A slot of calls and dinners; raises campaign funds. "+rushHint(),price:"1 slot",act:"fund()",off:cap<1,why:slotWhy});
- for(const [k,t0,dsc] of [["rec","Record ads","Build favorability on your record; exposure fades each quarter."],["att","Contrast ads",`Hit ${d.opp?esc(d.opp.nm.split(" ").slice(-1)[0]):"your opponent"}’s weak point; it backfires if there is none.`],["fld","Field organization","Ground points gained immediately; 35% of organization fades each quarter."]]){
+ for(const [k,t0,dsc] of [["rec","Record ads","Build favorability on your record; half of the exposure fades each quarter. Buttons show points gained now → on election day."],["att","Contrast ads",`Hit ${d.opp?esc(d.opp.nm.split(" ").slice(-1)[0]):"your opponent"}’s weak point; it backfires if there is none.`],["fld","Field organization","Ground points gained immediately; 35% of organization fades each quarter, so late money counts most."]]){
   const blocked=k==="att"&&!d.opp;
-  const row=[0,1,2].map(t=>{if(k==="fld"){const p=fieldOffer(C,s,t);return {lab:fieldOfferLabel(p),act:`fieldBuy(${t})`,off:!!p.reason,why:p.reason}}return {lab:"$"+d.A(t)+"k",act:`adBuy('${k}',${t})`,off:blocked||cash<d.A(t),why:blocked?"No opponent to target.":cash<d.A(t)?`You have ${Math.round(cash)}k in hand.`:""}});
+  const row=[0,1,2].map(t=>{if(k==="fld"){const p=fieldOffer(C,s,t);return {lab:fieldOfferLabel(p,fieldOutlook(C,t)),act:`fieldBuy(${t})`,off:!!p.reason,why:p.reason,tip:p.reason?"":outlookTip(fieldOutlook(C,t)).trim()}}return {lab:"$"+d.A(t)+"k"+(blocked||cash<d.A(t)?"":" · "+outlookShort(adOutlook(C,k,t,"nat",d.opp))+" points"),act:`adBuy('${k}',${t})`,off:blocked||cash<d.A(t),why:blocked?"No opponent to target.":cash<d.A(t)?`You have ${Math.round(cash)}k in hand.`:"",tip:blocked?"":outlookTip(adOutlook(C,k,t,"nat",d.opp)).trim()}});
   add({k,grp:"Money",t:t0,d:blocked?"No opponent to target.":dsc,price:"money",tiers:row})}
  if(s){
   add({k:"town",grp:"Time",t:"Town halls",d:"Listen to voters; standing, and what they care about.",price:"1 slot",act:"outreach()",off:cap<1,why:slotWhy});
@@ -65,7 +65,7 @@ function rkEnds(d){try{return endTargets().map(t=>{const m=who(t.id);return{t,m,
 const rkEndRow=e=>`<div class="rk-end"><span class="studio-endorser">${e.m?`<button class="lnk studio-endorser-face" aria-label="Open profile of ${esc(e.t.nm)}" onclick="openPro(${e.t.id})">${portrait(e.m,32)}</button>`:""}<span><b>${esc(e.t.nm)}</b><small>${esc(e.t.t)}${e.line?" · "+esc(e.line):""}</small></span></span>${endAskH(G.camp,e.t.id)}</div>`;
 function rkEndBlock(d,n){const L=rkEnds(d),k=n||4;if(!L.length)return`<p class="m rk-fine">No one else to ask right now.</p>`;
  return L.slice(0,k).map(rkEndRow).join("")+(L.length>k?`<details class="rk-more"><summary>${L.length-k} more you could ask</summary>${L.slice(k).map(rkEndRow).join("")}</details>`:"")}
-const rkBtn=(x,cls="s")=>`<button class="${cls}" onclick="${x.act}" ${x.off?`disabled title="${esc(x.why)}"`:""}>${esc(x.lab)}</button>`;
+const rkBtn=(x,cls="s")=>`<button class="${cls}" onclick="${x.act}" ${x.off?`disabled title="${esc(x.why)}"`:x.tip?` title="${esc(x.tip)}"`:""}>${esc(x.lab)}</button>`;
 function rkFace(c,sz){return c?portrait(c,sz):""}
 function rkCandInfo(d,c){const w=weak(d.C,c),st=strengths(d.C,c);
  return{st:st.length?"Strengths: "+st.join(", "):"",wk:d.known?(w[1]?"Weak point: "+w[1]:"No obvious weakness"):"Weak point unknown (town halls or a pollster reveal it)"}}
@@ -111,7 +111,7 @@ function rkRoot(v){
 // The race's result when it is over for the player: the same wording as the shipped tab.
 function rkOut(d){const C=d.C;return`<section class="rk-pane rk-out"><header><small>${esc(rkRaceName(C))}</small><h2>${C.out==="primary"?"You lost the primary.":"You are not on the November ballot."}</h2></header><p class="m">${C.nom[d.me.p]?esc(C.nom[d.me.p].nm)+" carries your party.":"The race goes on without you."}</p></section>`}
 function rkTrend(d,h){const C=d.C;if(C.ind||!(C.hist&&C.hist.length>1))return"";return lineChart([{n:"Polling",c:"var(--br)",d:C.hist.map(x=>d.me.p=="D"?x[1]:100-x[1])}],{min:30,max:70,h:h||120,labels:C.hist.map(x=>qlab(x[0])),title:"Polling trend"})}
-function rkWhy(d){const C=d.C,mv=(C.mv||[]).map(m=>`${esc(m[0])} ${m[1]>0?"+":""}${f1(m[1])}`).join(" · ");
+function rkWhy(d){const C=d.C,mv=(C.mv||[]).map(m=>`${esc(m[0])} ${sg(m[1])}`).join(" · ");
  return`${!C.ind?(mv?`Since last quarter: ${mv}.`:"Little has moved since last quarter."):""} ${C.ind?"See Poll Watch for all candidates and undecided voters.":esc(why((C.k=="pres"?shareOf(C,{st:G.home,dl:G.S[G.home].lean,poll:1}):d.p).P,d.me.p=="D"?1:-1))}`}
 const rkTrack=d=>{const ph=d.ph;return`<ol class="rk-track" aria-label="Race calendar">${ph.steps.map((s,i)=>`<li class="${i<ph.cur?"dn":i===ph.cur?"on":""}" ${i===ph.cur?'aria-current="step"':""}><span class="rk-dot"></span><b>${s[0]}</b><small>${i===0?"now":qlab(s[1])}</small></li>`).join("")}</ol>`};
 const rkSlots=()=>{const m=slotMax();return`<span class="rk-pips" role="img" aria-label="${G.cap} of ${m} schedule slots left">${Array.from({length:m},(_,i)=>`<i class="${i<G.cap?"on":""}"></i>`).join("")}</span>`};
@@ -150,7 +150,7 @@ function precinctMatch(d){
   if(rival)other=value(rival)
  }
  const label=d.primary?"Primary standing":d.pres?"Electoral vote share":d.C.ind?"Three-way estimate":"General election poll";
- const gap=mine-other,verdict=!rival?d.primary?"Unopposed":d.pres?d.gp.ev+" of "+d.gp.total+" EV":"Projected share":Math.abs(gap)<.05?"Level":f1(Math.abs(gap))+" pts "+(gap>0?"ahead":"behind");
+ const gap=mine-other,verdict=!rival?d.primary?"Unopposed":d.pres?d.gp.ev+" of "+d.gp.total+" EV":"Projected share":Math.abs(gap)<.05?"Level":f1(Math.abs(gap))+" points "+(gap>0?"ahead":"behind");
  const fallback=d.primary?"No challenger":d.pres?"Winning threshold":"Other candidates";
  return `<section class="pc-match" aria-label="Race standings">
  ${candidate(d.me,"pc-home",electoral?"Projected EV share":"Your campaign",rkPct(mine))}
@@ -208,7 +208,7 @@ function rkTiles(d){
  const cell=id=>{const r=R[id];if(!r)return"";let a=Math.min(1,Math.abs(r.mg)/12)*.7+.25,bg=rkMix(r.win?"#5d8fd4":"#d0605a",a,"#151d28");
   while(a>.2&&rkBest(bg)<4.7){a-=.04;bg=rkMix(r.win?"#5d8fd4":"#d0605a",a,"#151d28")}
   const ink=rkInk(bg),on=sel===id;
-  return`<button class="rk-tile${close.has(id)?" bg":""}${on?" on":""}" style="background:${bg};color:${ink}" onclick="rkSel('${id}')" aria-pressed="${on}" data-t="${esc(sn(id))}: ${f1(r.sh)}% · ${r.ev} EV. Select to see its polling and ad options.">${id}<small>${r.ev}</small><span class="sr"> ${esc(sn(id))}, ${f1(r.sh)} percent for your side, ${r.win?"ahead":"behind"} by ${f1(Math.abs(r.mg))} points, ${r.ev} electoral votes. Select to see its polling and ad options.</span></button>`};
+  return`<button class="rk-tile${close.has(id)?" bg":""}${on?" on":""}" style="background:${bg};color:${ink}" onclick="rkSel('${id}')" aria-pressed="${on}" data-t="${esc(sn(id))}: ${f1(r.sh)}% · ${nn(r.ev,"electoral vote")}. Select to see its polling and ad options.">${id}<small>${r.ev}</small><span class="sr"> ${esc(sn(id))}, ${f1(r.sh)} percent for your side, ${r.win?"ahead":"behind"} by ${f1(Math.abs(r.mg))} points, ${r.ev} electoral votes. Select to see its polling and ad options.</span></button>`};
  return`<div class="rk-tiles" role="group" aria-label="State polling map, select a state">${rows.map((r,y)=>Object.entries(r).map(([id,x])=>`<span style="grid-row:${y+1};grid-column:${x+1}">${cell(id)}</span>`).join("")).join("")}</div><p class="rk-fine rk-key"><i class="w"></i> your side ahead <i class="l"></i> behind <i class="bg"></i> within five points. Depth is the size of the lead. Selecting a state costs nothing.</p>`}
 function rkStatePanel(d){
  const R=rkStates(d),K=rkSelId(d,R);

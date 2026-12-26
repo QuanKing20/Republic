@@ -11,10 +11,10 @@ function phaseH(C){if(!inRace(C))return"";const q=G.n.q,b=(C.yr-2027)*4,steps=[[
 // The primary as the player faces it: where you stand, who leads, and the measures that decide it (whyPrimary, contest.js).
 function primH(C,me,pst,pwhy){const p=me.p,field=(C.hop[p]||[]).slice().sort((a,b)=>(pst[b.id]||0)-(pst[a.id]||0)),my=pst[me.id]||0,pc=v=>Number.isFinite(v)?v>0&&v<1?"<1%":f1(v)+"%":"—";
  const rows=field.map(c=>{const v=pst[c.id]||0;return `<div class="prr${c===me?" me":""}"><span class="prn">${pb2(c.p)} ${esc(c.nm)}${c===me?' <small class="m">you</small>':c===C.seat?' <small class="m">incumbent</small>':""}</span><span class="prb"><i style="width:${cl(v,0,100)}%"></i></span><b>${pc(v)}</b></div>`}).join("");
- const lead=field[0],gaps=pwhy&&pwhy.rows.length?pwhy.rows.map(r=>`<div class="prw"><span><b>${esc(r.label)}</b><small>${esc(r.help)}</small></span><b class="up">+${f1(r.gain)} pts</b></div>`).join(""):"";
+ const lead=field[0],gaps=pwhy&&pwhy.rows.length?pwhy.rows.map(r=>`<div class="prw"><span><b>${esc(r.label)}</b><small>${esc(r.help)}</small></span><b class="up">+${f1(r.gain)} points</b></div>`).join(""):"";
  return `<div class="c pcard"><h3>${ic("people",14)} The primary <small class="m">— ${PN(p)} nomination, ${C.yr}</small></h3>
  <p class="m" style="margin-top:0">Your standing among ${PN(p)} primary voters. ${C.k=="pres"?"Delegates are decided round by round; ":"The nomination is decided in one round; "}this standing, not the general-election poll, is what you have to move.</p>
- ${rows}${lead?lead!==me?`<p class="m" style="margin:6px 0 0">${esc(lead.nm)} leads the field with ${pc(pst[lead.id]||0)}.${my>0&&my<1?" You are on the board, but not yet a threat.":""}</p>`:`<p class="m" style="margin:6px 0 0">You lead the field. Front-runners lose primaries when they stop working the party.</p>`:""}
+ ${rows}${lead?lead!==me?`<p class="m" style="margin:6px 0 0">${esc(lead.nm)} leads the field with ${pc(pst[lead.id]||0)}.${my>0&&my<1?" You are on the board, but not yet a threat.":""}</p>`:`<p class="m" style="margin:6px 0 0">${field.length<2?`No other candidate has filed in this primary. Nothing is decided until the votes are counted, so keep working the party.`:"You lead the field. Front-runners lose primaries when they stop working the party."}</p>`:""}
  ${gaps?`<h3 class="ch" style="margin-top:12px">Where the primary is decided</h3><p class="m" style="margin:2px 0 4px">Against <b>${esc(pwhy.lead.nm)}</b>, these are the largest differences the party weighs. Each figure is the share you would gain if you were level with them on that measure today.</p>${gaps}`:""}
  ${my<1?`<p class="m" style="margin-top:8px">Nothing here can be bought in a single quarter: recognition, organization and endorsements are built over several, and a challenger who does that becomes credible.</p>`:""}</div>`}
 // Campaign strategy is a briefing, not a hidden difficulty adjustment. All actions use existing handlers.
@@ -24,11 +24,11 @@ function campaignBriefH(C,pwhy){
  const cost=adAmt(C,0,"nat"),gap=pwhy?.rows?.find(r=>["nid","fav","ad","gnd","end","party"].includes(r.k));
  const choices=[],add=(t,d,action,disabled=false)=>choices.push({t,d,action,disabled});
  if(G.cap>0&&G.cash<cost+ hqPayroll(C))add("Raise campaign funds","Reserve enough money for field work and staff payroll.","fund()");
- if(primary&&gap?.k==="gnd"||s.gnd<20){const p=fieldOffer(C,s,0);add("Strengthen field organization",fieldOfferLabel(p)+" ground points now; 35% fades each quarter.","fieldBuy(0)",!!p.reason)}
+ if(primary&&gap?.k==="gnd"||s.gnd<20){const p=fieldOffer(C,s,0);add("Strengthen field organization",`${mny(p.cost)} of paid organizers adds ${f1(p.gain)} points to your ground game now; 35% fades each quarter.`,"fieldBuy(0)",!!p.reason)}
  if(primary&&gap?.k==="end")add("Pursue endorsements","Open campaign activities to ask available political and community backers.","jumpCamp()");
  if(primary&&gap?.k==="ad")add("Buy record advertising","Exposure can improve recognition; it fades each quarter.","adBuy('rec',0)",G.cash<cost);
  if(!C.debated&&q<=b+2&&q>=b&&s.prep<2)add("Prepare for the debate","Each preparation session costs one schedule slot.","prepDebate()",G.cap<1);
- add("Meet voters",outreachDesc(C),"outreach()",G.cap<1);
+ add("Meet voters",outreachDesc(C,1),"outreach()",G.cap<1);
  add("Review your campaign","Compare activities, staff costs, endorsements and the current race.","jumpCamp()");
  const categories={"Raise campaign funds":"Fundraising","Strengthen field organization":"Field organization","Pursue endorsements":"Endorsements","Buy record advertising":"Advertising","Prepare for the debate":"Debate preparation","Meet voters":"Voter outreach","Review your campaign":"Campaign overview"};
  const rows=choices.slice(0,4).map(x=>`<div class="career-task"><div><b>${esc(categories[x.t]||x.t)}</b><small>${esc(x.d)}</small></div><button class="s" data-action-kind="${x.action==="jumpCamp()"?"inspect":"commit"}" onclick="${x.action}" ${x.disabled?"disabled":""}>${esc(x.t)}</button></div>`).join("");
@@ -53,7 +53,7 @@ function vE(){const C=G.camp,me=G.me,nx=NEXTY(),o=runOpts(nx),ap=(G.apH||[]).sli
  const pr=C.ph=="prim",inR=inRace(C),p=C.k=="pres"?null:pollOf(C),mine=C.nom[me.p],gp=C.k=="pres"?presPoll(C):null,s=cs(C,me),sh=C.k=="pres"?gp.nat:C.ind?100*(p.V[C.ind===me?"I":me.p]||0):cl(me.p=="D"?p.sh:100-p.sh,0,100),opp=mainOpp(C),pe=C.ind===me;
  const riv=pr?(pe?[cand(C,"D"),cand(C,"R")].filter(Boolean):C.hop[me.p].filter(x=>x!==me)):[C.nom.D,C.nom.R,C.ind].filter(x=>x&&x!==me);
  const pst=pr?primShares(C,C.hop[me.p],me.p):{},pwhy=pr&&inR&&!pe?whyPrimary(C,me.p):null;
- const locks=campaignSchedule(C,s),mv=(C.mv||[]).map(m=>`${esc(m[0])} ${m[1]>0?"+":""}${f1(m[1])}`).join(" · ");
+ const locks=campaignSchedule(C,s),mv=(C.mv||[]).map(m=>`${esc(m[0])} ${sg(m[1])}`).join(" · ");
  return`<div class="cols"><div>${head}${G.en&&G.en.mine&&G.en.yr===C.yr?officialH():""}${inR?campaignBriefH(C,pwhy):""}${pr&&inR&&!pe?primH(C,me,pst,pwhy):""}
  <div class="c"><h3>${ic("chart",14)} ${C.k=="pres"?"National race":"The race"}${C.dead?" (over)":""}</h3>${!inR?`<p class="m"><b>${C.out=="primary"?"You lost the primary.":"You are not on the November ballot."}</b> ${C.nom[me.p]?`${esc(C.nom[me.p].nm)} carries your party.`:""}</p>`:`<div class="row"><div><small class="m">${C.k=="pres"?(C.ind?"Projected electoral votes · three-way model":"Projected: your party’s electoral votes"):C.ind?"Three-way decided-voter model estimate":pr?"If you win the nomination: polling against the likely opponent":"Polling estimate"}</small><b class="big">${C.k=="pres"?gp.ev+" EV":shN(sh)}</b><small class="m">${C.k=="pres"?`${gp.tossups} in toss-up states · 270 to win`:C.ind?"Three-way model · not a published poll":`±${f1(p.moe)} points · two-party vote`}</small></div>${gauge(C.k=="pres"?gp.ev:sh,C.k=="pres"?538:100,pr?"General-election polling estimate, if you win the nomination":C.ind?"Three-way general-election model estimate":"Polling estimate",(C.k=="pres"?gp.ev>=270:C.ind?sh>=100*Math.max(...Object.entries(p.V).filter(([k])=>k!==(pe?"I":me.p)).map(([,v])=>v)):sh>=50)?"var(--ok)":"var(--no)")}</div>
  ${!C.ind&&C.hist?.length>1?lineChart([{n:"Polling",c:"var(--br)",d:C.hist.map(x=>me.p=="D"?x[1]:100-x[1])}],{min:30,max:70,h:120,labels:C.hist.map(x=>qlab(x[0])),title:"Polling trend"}):""}
@@ -61,13 +61,13 @@ function vE(){const C=G.camp,me=G.me,nx=NEXTY(),o=runOpts(nx),ap=(G.apH||[]).sli
  ${C.ind&&C.ind!==me?`<div class="c"><h3>Third-party candidate</h3>${candH(C,C.ind)}<small class="m">An independent splits the vote${C.ind.ideo*(me.p=="D"?-1:1)>0?" against your party’s side":""}.</small></div>`:""}
  ${C.prim&&C.prim[me.p]?`<div class="c"><h3>${PN(me.p)} primary result</h3>${C.prim[me.p].rounds.map(r=>`<div class="n"><small class="m">${esc(r.n)}</small> ${r.res.map(x=>`${esc((who(x.id)||{nm:"?"}).nm)} ${f1(x.sh)}%`).join(" · ")}${r.drop?` <small class="m">(${esc((who(r.drop[0])||{nm:""}).nm)} withdraws)</small>`:""}</div>`).join("")}</div>`:""}
  <div class="c"><h3>${ic("people",14)} ${pr&&!pe?"Your rivals for the nomination":"Your opponents"}</h3>${riv.length?riv.map(c=>candH(C,c,{prim:pr&&Number.isFinite(pst[c.id])?f1(pst[c.id])+"%":""})).join(""):`<p class="m">No named opponent yet; the field settles after the primary.</p>`}</div>
- ${inR?`<div class="c" id="campaign"><h3>${ic("coin",14)} Campaign activities <small class="m">— $${Math.round(G.cash)}k in hand · ${G.cap} slot${G.cap==1?"":"s"} left</small></h3>
+ ${inR?`<div class="c" id="campaign"><h3>${ic("coin",14)} Campaign activities <small class="m">— ${mny(Math.round(G.cash))} in hand · ${G.cap} slot${G.cap==1?"":"s"} left</small></h3>
  <p class="m">Money buys exposure that fades each quarter; time in the field builds lasting standing but takes you away from your office${C.abs?` (${C.abs} campaign day${C.abs>1?"s":""} so far)`:""}. Your message: <b>${esc(tr.t)}</b> <small>(${tr.kind=="delivered"?"you delivered it":tr.kind=="tried"?"you only tried":"nothing behind it"})</small>.</p>
  <div class="g" style="grid-template-columns:repeat(auto-fill,minmax(215px,1fr))">
  <div class="k"><b>Fundraise</b><small class="m" style="display:block">A slot of calls and dinners. ${rushHint()}</small><button onclick="fund()"${locks.slot}>Raise money</button></div>
- <div class="k"><b>Record ads</b><small class="m" style="display:block">Build favorability on your record.</small>${[0,1,2].map(t=>campaignAdButton(C,"rec",t,opp)).join(" ")}</div>
+ <div class="k"><b>Record ads</b><small class="m" style="display:block">Build favorability on your record. Half of the exposure fades each quarter. Buttons show points gained now → on election day.</small>${[0,1,2].map(t=>campaignAdButton(C,"rec",t,opp)).join(" ")}</div>
  <div class="k"><b>Contrast ads</b><small class="m" style="display:block">Hit ${opp?esc(opp.nm.split(" ")[1]||opp.nm):"your opponent"}’s weak point; backfires if there is none.</small>${[0,1,2].map(t=>campaignAdButton(C,"att",t,opp)).join(" ")}</div>
- <div class="k"><b>Field organization</b><small class="m" style="display:block">Immediate ground points; 35% fades each quarter.</small>${[0,1,2].map(t=>fieldOfferButton(C,s,t)).join(" ")}</div>
+ <div class="k"><b>Field organization</b><small class="m" style="display:block">Immediate ground points; 35% fades each quarter, so late money counts most.</small>${[0,1,2].map(t=>fieldOfferButton(C,s,t)).join(" ")}</div>
  <div class="k"><b>Appearances</b><small class="m" style="display:block">A day on the trail (1 slot).</small>${["u","s","r"].map(b=>`<button class="s" onclick="appear('${b}')"${locks.slot}>${b=="u"?"City":b=="s"?"Suburbs":"Rural"} <span class="trail-coverage">${Math.round(s.pr[b]*100)}%</span></button>`).join(" ")}</div>
  <div class="k"><b>Town halls</b><small class="m" style="display:block">${esc(outreachDesc(C))}</small><button class="s" onclick="outreach()"${locks.slot}>Hold town halls</button></div>
  <div class="k"><b>Debate preparation</b><small class="m" style="display:block">${s.prep}/2 sessions (1 slot each).</small><button class="s" onclick="prepDebate()"${locks.debate}>Prepare</button></div></div>
@@ -113,8 +113,8 @@ function campaignAdButton(C,kind,t,opp,scope="nat",label=""){
  const q=campaignAdQuote(C,kind,t,scope,opp);
  const stateArg=scope==="nat"?"":",'"+scope+"'";
  const after=G.cash-q.cost;
- const tip=q.reason||`Funds after purchase: ${hqMoney(after)}`+(after+1e-9<hqPayroll(C)?" · Below quarterly payroll":"");
- return `<button type="button" class="s" onclick="adBuy('${kind}',${t}${stateArg})" title="${esc(tip)}" ${q.reason?"disabled":""}>${label}$${q.cost}k</button>`;
+ const tip=(q.reason||`Funds after purchase: ${hqMoney(after)}`+(after+1e-9<hqPayroll(C)?" · Below quarterly payroll":""))+outlookTip(adOutlook(C,kind,t,scope,opp));
+ return `<button type="button" class="s" onclick="adBuy('${kind}',${t}${stateArg})" title="${esc(tip)}" ${q.reason?"disabled":""}>${label}${mny(q.cost)}${q.reason?"":" · "+outlookShort(adOutlook(C,kind,t,scope,opp))+" points"}</button>`;
 }
 function campaignSchedule(C,s){
  const full=G.cap<1?"No schedule slots left this quarter.":"";
@@ -136,7 +136,7 @@ function hqRetainedH(C){
  </section>`;
 }
 function hqStaffH(C){const payroll=hqPayroll(C),funds=G.cash;return`<h3 class="ch" style="margin-top:14px">Campaign headquarters</h3><div class="hq-finances"><div><small class="m">Campaign funds available</small><b>${hqMoney(funds)}</b></div><div><small class="m">Quarterly payroll</small><b>${hqMoney(payroll)}</b></div><div><small class="m">Annualized payroll</small><b>${hqMoney(payroll*4)}</b></div></div><p class="m">Hiring costs are one-time charges. Salaries are separate recurring charges each quarter. ${payroll?`Current funds cover ${Math.floor(funds/payroll)} full payroll quarter${Math.floor(funds/payroll)==1?"":"s"} before other campaign expenses.`:"No recurring staff expenses yet."} Unaffordable staff leave.</p>${hqForecastH(C)}<div class="g" style="grid-template-columns:repeat(auto-fill,minmax(215px,1fr))">${Object.keys(HQN).map(r=>{const q=hqQuote(r,C),on=!!HQ()[r],after=payroll+(on?0:q.salary),can=funds+1e-9>=q.hire;return`<div class="k hq-role"><b>${esc(HQN[r][0])}</b>${on?'<span class="tag" style="color:var(--ok)">On staff</span>':""}<p class="m">${esc(HQN[r][1])}</p>${hqStaffBio(r)}<dl><dt>One-time hiring cost</dt><dd>${hqMoney(q.hire)}</dd><dt>Salary per quarter</dt><dd>${hqMoney(q.salary)}</dd>${on?"":`<dt>Funds after hiring</dt><dd>${can?hqMoney(funds-q.hire):"Insufficient funds"}</dd><dt>New quarterly payroll</dt><dd>${hqMoney(after)}</dd>`}</dl><button class="s" onclick="hqHire('${r}',${!on})" ${!on&&!can?"disabled":""}>${on?"Let go":"Hire — "+hqMoney(q.hire)}</button>${!on&&!can?`<small class="m">Requires ${hqMoney(q.hire-funds)} more in campaign funds.</small>`:!on&&funds-q.hire<after?'<small class="dn">Funds remaining would not cover the next payroll.</small>':""}</div>`}).join("")}</div>`}
-const RECORD_ISS={edu:"Education",hlt:"Healthcare",inf:"Roads and Infrastructure",hou:"Housing Costs",wel:"Poverty and Welfare",jobs:"Jobs",tax:"Taxes"};
+const RECORD_ISS={edu:"Education",hlt:"Health care",inf:"Roads and Infrastructure",hou:"Housing Costs",wel:"Poverty and Welfare",jobs:"Jobs",tax:"Taxes"};
 function recordH(){const me=G.me,acc=me.acc||[],pm=promises(),eff=Object.keys(me.eff||{}).filter(k=>!acc.some(a=>a.iss.includes(k))),first=G.off<0&&!!me.cit&&!me.held;
  return`<div class="c"><h3>${ic("laws",14)} The record you run on</h3><p class="m" style="margin-top:0">${first?"You have not held office yet. Your platform describes what you intend to work on if elected.":"Voters judge your commitments alongside your legislative and public-service record."}</p>
  ${acc.length?acc.slice(-5).reverse().map(a=>`<div class="n"><small class="up">Enacted</small> ${esc(a.t)} <small class="m">${qlab(a.q)}</small></div>`).join(""):`<div class="n"><small class="m">No laws enacted yet.</small></div>`}
@@ -145,7 +145,7 @@ function recordH(){const me=G.me,acc=me.acc||[],pm=promises(),eff=Object.keys(me
  <small class="m">Name recognition ${Math.round(pwNid())}%${pwJob()?` · job approval ${appr()}%`:""}</small>${(G.snap||[]).length?`<div class="n"><b>Results of your latest law</b>${policyOutcomeH(G.snap.at(-1),true)}<button class="s" onclick="tab='Laws';render()">Review your laws in practice</button></div>`:""}</div>`}
 function chamberLadder(){const ch=pch();if(!ch||G.off<0||!G.ld[ch])return"";const M=members(ch),p=G.me.p,ld=G.ld[ch],sc=leadSc(M,p),cau=M.filter(m=>m.p==p).sort((a,b)=>sc(b)-sc(a)||a.id-b.id),me=M.find(m=>m.P),rk=cau.indexOf(me)+1,maj=ld.maj==p,lead=who(maj?ld.lead:ld.min);
  return`<h3 class="ch" style="margin:12px 0 4px">Inside the ${CHN[ch]}</h3><p class="m" style="margin:0">${ld.lead==0||ld.min==0?`<b>You lead your caucus.</b> `:`You rank <b>#${rk}</b> of ${cau.length} in your caucus for ${maj?LEADN[ch]:"minority leader"} (now ${esc(lead.nm)}). Rank rises with years served, ambition, being close to your caucus’s center and the goodwill of its members.`}</p>${leadStandH(ch)}${G.cm[ch].filter(c=>c.chair==0||c.rank==0).map(c=>`<div class="n"><small class="up">YOU</small> ${c.chair==0?"Chair":"Ranking member"}, ${esc(c.nm)}</div>`).join("")||"<small class='m'>No committee leadership yet; seniority and goodwill earn it.</small>"}`}
-function leadStandH(ch){const st=typeof mdLeadStanding=="function"?mdLeadStanding(ch):null;if(!st)return"";const w=st.T.slice().sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(1,3).map(t=>`${esc(t[0].toLowerCase())} (${t[1]>0?"+":""}${t[1]})`).join("; ");return`<p class="m" style="margin:4px 0 0"><b>${esc(LEADN[ch])} ${esc(st.L.nm)}:</b> ${st.s>.35?"secure":st.s>0?"under some pressure":"vulnerable to a challenge"}${w?` — ${w}.`:"."}</p>`}
+function leadStandH(ch){const st=typeof mdLeadStanding=="function"?mdLeadStanding(ch):null;if(!st)return"";const w=st.T.slice().sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(1,3).map(t=>`${esc(t[0].toLowerCase())} (${msign(t[1])}${Math.abs(t[1])})`).join("; ");return`<p class="m" style="margin:4px 0 0"><b>${esc(LEADN[ch])} ${esc(st.L.nm)}:</b> ${st.s>.35?"secure":st.s>0?"under some pressure":"vulnerable to a challenge"}${w?` — ${w}.`:"."}</p>`}
 // A player without a chamber has no standing to show; an empty bordered card is not an answer.
 function ladderH(){const x=chamberLadder();return x?`<div class="c">${x}</div>`:""}
 function lastH(){return`${(G.E||[]).map(e=>`<div class="c"><h3>${esc(e[0])}</h3><p class="m">${esc(e[1])}</p></div>`).join("")}
@@ -179,17 +179,24 @@ function formerH(){const ex=[G.gov,G.prs].filter(x=>x&&!x.P),C=G.camp,cands=C?[.
 function outreachNext(C){if(!C)return null;const me=G.me,dk=DK.find(x=>x.k==(me.dst&&me.dst.ar))||DK[1],n0=C.th||0,k=dk.pri[n0%dk.pri.length],nm=CATS[k],
   laws=(me.acc||[]).filter(a=>a.iss.includes(k)).length,filed=[...G.bills,...G.done].some(b=>b.sp.id==0&&!b.req&&bx(b).iss.has(k)),pledged=(G.plat||[]).includes(k);
  return{k,nm,laws,filed,pledged,f:laws?4.5:filed?2.5:pledged?-2:1}}
-function outreachDesc(C){const o=outreachNext(C);if(!o)return"";const n=o.nm;
+function outreachDesc(C,short){const o=outreachNext(C);if(!o)return"";const n=o.nm;
+ if(short&&o.pledged&&!o.laws&&!o.filed)return`Next town hall: ${n}. A promise with no bill or law yet costs 2 points of favorability and gives your opponent 1.2.`;
  if(o.laws)return`Next town hall: ${n}. You can point to ${o.laws} law${o.laws>1?"s":""} you passed (+4.5 campaign favorability).`;
  if(o.filed)return`Next town hall: ${n}. You have a bill moving but no law yet (+2.5 campaign favorability).`;
- if(o.pledged)return`Next town hall: ${n}, a platform promise with no bill or law behind it (−2 campaign favorability; your opponent gains 1.2). Door-to-door petition work or appearances build recognition without that penalty.`;
+ if(o.pledged)return`Next town hall: ${n}. A promise with no bill or law behind it costs 2 points of favorability; appearances do not.`;
  return`Next town hall: ${n}. No record on it yet; you listen and take notes (+1 campaign favorability; your opponent gains 1.2).`}
+// The first election an office is on the ballot that a player with no race can still enter: this cycle while filing is open, else the next cycle it appears.
+// One rule for every screen, so the hero, the bar and the Elections tab agree (a default of "the year after" skipped a cycle in two-year chambers).
+function enterYr(k){if(!calOn())return null;const ey=NEXTY(),m=k=="seat"||k=="ss"?calSeatM(k,ey):null,y=calNext(k,m,ey);return y===ey&&!filingOpen()?nextBallotYr(k):y}
 calendar=function(){const e=[],q=G.n.q;
  for(const b of G.bills.filter(x=>x.sp.id==0&&!x.req)){if(b.hd&&b.hd>=q&&!b.hn)e.push([b.hd,`Hearing on ${b.t}`,"hear"]);if(b.fv&&b.fv>=q&&b.st=="calendar")e.push([b.fv,`Floor vote on ${b.t}`,"floor"]);if(b.st=="exec")e.push([q,`${b.t} awaits signature`,"exec"])}
  for(const d of G.dl)if(d.st=="open"&&d.due)e.push([d.due,`Promise due: ${d.t}`,"deal"]);
  const ey=NEXTY(),out=G.camp&&!G.camp.dead&&!inRace(G.camp);
- if(out){const k=contestOffice(G.camp),ny=nextBallotYr(k)||ey+2;e.push([(ny-2027)*4+3,`Next election you can enter: ${OFC[k]?OFC[k].t:"State legislative seat"}, November ${ny}`,"elect"])}
- else if(!G.camp&&G.run==="none"&&G.off<0&&G.n.q%4>=1){const ny=nextBallotYr("seat")||ey+2;e.push([(ny-2027)*4+3,`Next election you can enter: State legislative seat, November ${ny}`,"elect"])}
+ if(out){const k=contestOffice(G.camp),ny=enterYr(k)||ey+2;e.push([(ny-2027)*4+3,`Next election you can enter: ${OFC[k]?OFC[k].t:"State legislative seat"}, November ${ny}`,"elect"])}
+ else if(!G.camp&&G.run==="none"&&G.off<0&&(G.n.q%4>=1||!filingOpen()||(calOn()&&!seatUpC(G.home,"SH",ey,calSeatM("seat",ey))))){
+  // The first election the seat is on the ballot and filing is still open: the coming one, else the next cycle (never a date that flips with the quarter).
+  const ny=enterYr("seat")||ey+2;
+  e.push([(ny-2027)*4+3,ny===ey?`General election, November ${ey}`:`Next election you can enter: State legislative seat, November ${ny}`,"elect"])}
  else e.push([(ey-2027)*4+3,`General election, November ${ey}`,"elect"]);
  for(const s of G.snap)if(!s.done)e.push([s.q+6,`Voters judge your ${s.t}`,"review"]);
  return e.sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>({q:x[0],t:x[1],k:x[2],lab:x[0]<=q?"this quarter":qlab(x[0])}))};

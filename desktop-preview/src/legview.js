@@ -111,7 +111,7 @@ const legView = (() => {
     const row = (m, t) => !m ? "" : m.id == null ? `<li class="lg-leader"><span><small>${E(t)}</small><b>${E(m.nm)}</b></span></li>` : `<li class="lg-leader"><button class="lg-face" onclick="openPro(${m.id})" aria-label="Open ${E(m.nm)}">${portrait(m, 40)}</button>
       <span><small>${E(t)}</small><b>${m.P ? "You" : E(m.nm)}</b><em>${E(m.p)}${m.fac != null ? " · " + E(typeof FNAME === "function" ? FNAME(m.fac) : "") : ""}</em></span></li>`;
     const exec = fed(ch) ? G.prs : G.gov;
-    return `<ul class="lg-leaders">${row(typeof who === "function" ? who(ld.lead) : null, (typeof LEADN !== "undefined" && LEADN[ch]) || "Leader")}${row(typeof who === "function" ? who(ld.min) : null, "Minority leader")}${row(exec, fed(ch) ? "President" : "Governor")}</ul>`;
+    return `<ul class="lg-leaders">${row(typeof who === "function" ? who(ld.lead) : null, (typeof LEADN !== "undefined" && LEADN[ch]) || "Leader")}${row(typeof who === "function" ? who(ld.min) : null, "Minority leader")}${row(exec, fed(ch) ? "President" : "Governor")}${ch === "USS" && typeof vpOf === "function" ? row(vpOf(), "Vice President · presides, breaks ties") : ""}</ul>`;
   }
 
   /** The arithmetic of the chamber, from the model. `mine` adds the member's own schedule. */
@@ -249,7 +249,7 @@ const legView = (() => {
         <small class="lg1-kick">Visitors’ gallery · ${E(place())}</small>
         <h2>The public gallery</h2>
         <p>You hold no office. The chamber is open to you as a member of the public: its seating, its papers and its recorded divisions.</p>
-        <p class="lg1-sub">${E(CHN[ch])} · ${st.M.length} seats · ${maj} majority ${Math.max(st.d, st.M.length - st.d)}–${Math.min(st.d, st.M.length - st.d)} · ${billsIn(ch).length} bills before the chamber</p>
+        <p class="lg1-sub">${E(CHN[ch])} · ${st.M.length} seats · ${maj} majority ${Math.max(st.d, st.M.length - st.d)}–${Math.min(st.d, st.M.length - st.d)} · ${nn(billsIn(ch).length,"bill")} before the chamber</p>
         <nav class="lg1-chambers" aria-label="Chambers">${chamberTabs(ch, "lg1-ch")}</nav>
       </header>
       ${meetingBlock("floor")}

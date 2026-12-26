@@ -2,7 +2,8 @@
 // Milestone 6: permanent political identities, real elections, campaign management and the career ladder.
 // People keep one id for life. A defeated or retired politician moves to G.pool (still resolvable by who()) and can come back.
 const SCL={seat:1,ss:1.5,ush:2.5,uss:4,gov:4,pres:15},KN={seat:"State legislative seat",ss:"State Senate",ush:"U.S. House",uss:"U.S. Senate",gov:"Governor",pres:"President"},TIER={seat:0,ss:1,ush:1,uss:2,gov:2,pres:3};
-const pool=()=>G.pool||(G.pool={}),Y0=()=>2027+Math.floor(G.n.q/4),sgn=p=>p=="D"?1:-1,kn=k=>k=="seat"?"legislative seat":KN[k],PN=p=>p=="D"?"Democratic":p=="R"?"Republican":"Independent";
+const pool=()=>G.pool||(G.pool={}),Y0=()=>2027+Math.floor(G.n.q/4),sgn=p=>p=="D"?1:-1,kn=k=>k=="seat"?"legislative seat":KN[k],/* "the governor’s race", "the presidential race", "the U.S. Senate race": the office as an adjective, for sentences about a contest */
+kr=k=>({seat:"state legislative",gov:"governor’s",pres:"presidential"})[k]||KN[k],kl=k=>k=="gov"?"governor":k=="pres"?"president":kn(k),PN=p=>p=="D"?"Democratic":p=="R"?"Republican":"Independent";
 // ---- identities
 function tierOf(m){const c=chOf(m);return m.now=="President"?3:m.now=="Governor"?2:c=="USS"?2:c=="SS"||c=="USH"?1:0}
 function retire(m,how,t,now){if(!m||m.P||!m.id)return;if(typeof mdEvent=="function")mdEvent(m,how,chOf(m));m.hi=Math.max(m.hi||0,tierOf(m),now=="Governor"?2:now=="President"?3:0);m.lv=chOf(m)||m.lv;m.out={q:G.n.q,how};if(now)m.now=now;else delete m.now;pool()[m.id]=m;chron(m,t||how);IX=null}
@@ -59,9 +60,9 @@ function seatIn(M,i,w,s,ch){const o=w.w,sc=calSeatClass(M[i],ch);let vacated=nul
  if(pool()[o.id])reinstate(o);o.mv=Y0();M[i]=noUndef(Object.assign(o,s));if(sc!==undefined)o.calClass=sc;else delete o.calClass;IX=null;chron(o,w.back?`Comeback: won the ${CHN[ch]} seat`:`Elected to the ${CHN[ch]}`);if(vacated&&vacated!==ch)organize(vacated)}
 function chamberRace(ch,mood,ps,filt){const M=members(ch),t={D:0,R:0},ev=[];let ret=0,def=0,back=0,up=0;
  for(let i=0;i<M.length;i++){const m=M[i];if(m.P||(filt&&!filt(m)))continue;const d=m.p=="D",s={st:m.st,dist:m.dist,cls:m.cls,dl:m.dl},mo=mood(m),pr=retirePr(m),dead=diesIn(m),lead=G.ld[ch]&&(G.ld[ch].lead==m.id||G.ld[ch].min==m.id);
-  if(rnd()<pr||dead){const a=nominee(ch,"D",s,m),b=nominee(ch,"R",s,m),x=vs({dl:s.dl,ci:a.w.ideo,oi:b.w.ideo,mood:mo,ps,sD:a.w.cash||30,sR:b.w.cash||30,ex:[]}),w=x.sh>50?a:b;
-   retire(m,dead?"died":"retired",dead?`Died in office (${CHN[ch]})`:`Retired from the ${CHN[ch]}`);ret++;seatIn(M,i,w,s,ch);if(w.w.p!=m.p)t[w.w.p]++;if(w.from)up++;if(w.back)back++;
-   if(dead)ev.push([`${m.nm} dies in office`,`${m.nm} (${m.p}), ${m.yrs} years in the ${CHN[ch]}${lead?" and a party leader":""}, dies at ${ageOf(m)}. ${w.w.nm} (${w.w.p}) wins the vacant seat${w.from?`, moving up from the ${CHN[w.from.ch]}`:w.back?" in a comeback":""}.`]);else if(m.yrs>=8||lead)ev.push([lead?`${m.nm}, ${CHN[ch]} leader, steps aside`:m.yrs>=20?`${m.nm} ends a ${m.yrs}-year career in the ${CHN[ch]}`:[`${m.nm} retires`,`${m.nm} will not seek re-election`,`${m.nm} retires from the ${CHN[ch]}`,`${m.nm} calls it a career after ${m.yrs} years`][Math.floor(hn(m.id,G.n.q)*4)],`${m.nm} (${m.p}), ${m.yrs} years in the ${CHN[ch]}${lead?" and a party leader":""}, does not seek re-election. ${w.w.nm} (${w.w.p}) wins the open seat${w.from?`, moving up from the ${CHN[w.from.ch]}`:w.back?" in a comeback":""}.`]);continue}
+  const tlo=!dead&&tlOut(m,ch);if(rnd()<pr||dead||tlo){const a=nominee(ch,"D",s,m),b=nominee(ch,"R",s,m),x=vs({dl:s.dl,ci:a.w.ideo,oi:b.w.ideo,mood:mo,ps,sD:a.w.cash||30,sR:b.w.cash||30,ex:[]}),w=x.sh>50?a:b;
+   retire(m,dead?"died":"retired",dead?`Died in office (${CHN[ch]})`:tlo?`Term-limited out of the ${CHN[ch]}`:`Retired from the ${CHN[ch]}`);ret++;seatIn(M,i,w,s,ch);if(w.w.p!=m.p)t[w.w.p]++;if(w.from)up++;if(w.back)back++;
+   if(dead)ev.push([`${m.nm} dies in office`,`${m.nm} (${m.p}), ${m.yrs} year${m.yrs==1?"":"s"} in the ${CHN[ch]}${lead?" and a party leader":""}, dies at ${ageOf(m)}. ${w.w.nm} (${w.w.p}) wins the vacant seat${w.from?`, moving up from the ${CHN[w.from.ch]}`:w.back?" in a comeback":""}.`]);else if(m.yrs>=(ch=="USH"&&m.st!==G.home?16:8)||lead)ev.push([lead?`${m.nm}, ${CHN[ch]} leader, steps aside`:m.yrs>=20?`${m.nm} ends a ${m.yrs}-year career in the ${CHN[ch]}`:[`${m.nm} retires`,`${m.nm} will not seek re-election`,`${m.nm} retires from the ${CHN[ch]}`,`${m.nm} calls it a career after ${m.yrs} year${m.yrs==1?"":"s"}`][Math.floor(hn(m.id,G.n.q)*4)],`${m.nm} (${m.p}), ${m.yrs} year${m.yrs==1?"":"s"} in the ${CHN[ch]}${lead?" and a party leader":""}, does not seek re-election. ${w.w.nm} (${w.w.p}) wins the open seat${w.from?`, moving up from the ${CHN[w.from.ch]}`:w.back?" in a comeback":""}.`]);continue}
   const c=challenger(m,ch,s.dl),x=vs({dl:s.dl,ci:d?m.ideo:c.w.ideo,oi:d?c.w.ideo:m.ideo,mood:mo,ps,iD:d,iR:!d,sD:d?m.cash:c.w.cash||30,sR:d?c.w.cash||30:m.cash,ex:[...(m.sc?[["Scandal",d?-3:3]]:[]),["Challenger quality",(d?-1:1)*((c.w.q||.5)-.5)*4]]});
   const lost=d?x.sh<=50:x.sh>=50;m.sc=0;m.cash=20+rnd()*30;
   if(lost){retire(m,"defeated",`Lost the ${CHN[ch]} seat to ${c.w.nm}`);seatIn(M,i,c,s,ch);t[c.w.p]++;def++;if(c.back)back++;
@@ -69,18 +70,63 @@ function chamberRace(ch,mood,ps,filt){const M=members(ch),t={D:0,R:0},ev=[];let 
   else m.yrs+=2}
  IX=null;return{t,ev:ev.slice(0,3),ret,def,back,up}}
 // ---- executives are people too
+// ---- The Vice President: one computer-run person chosen with each President from the President's party. G.vp holds the person's id (optional: older saves lack it until the first quarter after loading,
+// because loading never creates people). The person breaks Senate ties and takes over when a President leaves. There is no player role. Made on the story random stream, so other seeds stay stable.
+const vpOf=()=>{const id=G.vp;return id!=null&&G.pool?G.pool[id]||null:null};
+const vpName=()=>{const v=vpOf();return v?`Vice President ${v.nm} (${v.p})`:"The Vice President"};
+function vpMake(pr,quiet){if(!pr||!G.sx||!G.sx.pid)return null;const old=vpOf();
+ const m=sxRng(()=>{const x=Object.assign(sxPerson(0,pr.p),{now:"Vice President",hi:2,yrs:2+Math.floor(hs(G.sx.pid,7)*8),amb:.3,cmp:.55,vp:1});bornAt(x,45+Math.floor(hs(x.id,5)*18));x.ideo=cl(((pr.ideo||0)+x.ideo)/2,-1,1);return x});
+ G.pool[m.id]=m;G.vp=m.id;chron(m,"Chosen as Vice President");
+ if(old&&old!==pr&&old.id!==m.id){old.out={q:G.n.q,how:"left"};delete old.now;chron(old,"Left the vice presidency")}
+ if(!quiet)alog("exec",`${m.nm} (${m.p}) is chosen Vice President.`,{w:1,ids:[m.id],lv:"F"});return m}
+function vpEnsure(){if(G.prs&&!vpOf())vpMake(G.prs,true)}
+// A computer-run President can die in office, with the same age hazard as members of Congress (about 1% a year at 70, scaled to a quarter), and the Vice President takes the oath and serves out the term.
+// It never fires in an election year, never for the player, and never while a live presidential race names the President. The roll uses hn, never rnd(), so worlds in which nobody dies stay seed-identical.
+function presExit(){const p=G.prs;if(!p||p.P||!p.id||Y0()%4===0||contested(p)||(G.camp&&!G.camp.dead&&G.camp.k==="pres"))return;const a=ageOf(p);if(a<50)return;const an=Math.min(.5,.0014*Math.exp(.088*(a-50))),q4=1-Math.pow(1-an,.25);if(!(hn(p.id,G.n.q+31)<q4))return;
+ const v=vpOf(),w=v&&v.p===p.p&&v.id!=null?v:mkExec("President",p.p,h0().lean);w.hi=3;news(`President ${p.nm} dies`,`President ${p.nm} (${p.p}) died in office at ${a}. ${w.nm} (${w.p}), the Vice President, took the oath of office and will serve out the term.`);alog("exec",`President ${p.nm} dies in office at ${a}; ${w.nm} succeeds.`,{w:3,ids:[p.id,w.id],lv:"F"});setExec("pres",w,"died")}
+
+// ---- The Lieutenant Governor: the home state's first in line. 45 states have one (Arizona's first, created by Proposition 131 in 2022, takes office in January 2027); Oregon and Wyoming pass the office to the Secretary of State and Maine and New Hampshire to the President of the Senate
+// (NCSL/NLGA summaries, to verify). One computer-run person is chosen with each governor, from the governor's party (in about half the states the two are elected separately; that is a documented simplification).
+// G.lt holds the id (optional: older saves lack it until the first quarter after loading, because loading never creates people). Made on the story stream; the death roll uses hn, never rnd().
+// Seventeen states elect the lieutenant governor on a separate ballot, so the two can belong to different parties (Ballotpedia, "Lieutenant Governor (state executive office)", and MultiState, "How Lieutenant Governors Are Selected", Dec 2025, both give the count of 17; the names come from the Connecticut OLR report 2015-R-0021, https://www.cga.ct.gov/2015/rpt/2015-R-0021.htm, which listed 18 including South Carolina, since moved to a joint ticket). In those states the successor is the lieutenant governor whatever the party.
+// Game: about 7 in 100 separately elected lieutenant governors are of the other party (counted: 0 of the 17 in late 2026, 2 of 17 before the 2024 elections; see docs/research/legislative-procedure.md), drawn from hn(governor id), never rnd(). Everywhere else the lieutenant governor runs with the governor and shares the party.
+const SEPLG=new Set(["AL","AR","CA","DE","GA","ID","LA","MS","MO","NV","NC","OK","RI","TX","VT","VA","WA"]),ltSep=st=>SEPLG.has(st||G.home),ltOther=g=>ltSep()&&(g.p==="D"||g.p==="R")&&hn((g.id||1)+Math.round(((g.ideo||0)+2)*1e4),53)<.07;
+const LTNONE={OR:"Secretary of State",WY:"Secretary of State",ME:"President of the Senate",NH:"President of the Senate"};
+const ltTitle=st=>LTNONE[st||G.home]||"Lieutenant Governor", ltOf=()=>{const id=G.lt;return id!=null&&G.pool?G.pool[id]||null:null};
+// The person is made on a stream of their own (G.lr) with ids from 80000 (G.ltn): the story stream and its id counter are left alone, so adding lieutenant governors does not change any other seed.
+function ltPerson(dl,p){const keep=R,p0=G.pid;R=(G.lr!=null?G.lr:0x2f6e2b1)|0;try{const m=nmem(dl,p);G.pid=p0;m.id=G.ltn=(G.ltn||79999)+1;G.lr=R;return m}finally{R=keep}}
+function ltMake(g,quiet){if(!g)return null;const old=ltOf(),T=ltTitle();
+ const oth=ltOther(g),lp=oth?(g.p==='D'?'R':'D'):g.p;const m=(()=>{const x=Object.assign(ltPerson(0,lp),{now:T,hi:2,yrs:2+Math.floor(hs(g.id||1,11)*8),amb:.4,cmp:.5,lt:1,gv:g.id||0});bornAt(x,42+Math.floor(hs(x.id,5)*20));if(!oth)x.ideo=cl(((g.ideo||0)+x.ideo)/2,-1,1);return x})();
+ G.pool[m.id]=m;G.lt=m.id;chron(m,"Became "+T);
+ if(old&&old.id!==m.id){old.out={q:G.n.q,how:"left"};delete old.now;chron(old,"Left the office of "+T)}
+ if(!quiet)alog("exec",`${m.nm} (${m.p}) becomes ${T} of ${sn(G.home)}.`,{w:1,ids:[m.id],st:G.home});return m}
+function ltEnsure(){const g=G.gov;if(!g)return;const l=ltOf();if(l&&l.gv===(g.id||0))return;if(!l&&G.ltv!=null&&G.n.q-G.ltv<4)return;ltMake(g,true);G.ltv=null}
+function govDies(g){const a=ageOf(g),l=ltOf(),w=l&&(l.p===g.p||ltSep())?l:mkExec("Governor",g.p,h0().lean),T=ltTitle();w.hi=Math.max(w.hi||0,2);const was=l===w;
+ news(`Governor ${g.nm} dies`,`Governor ${g.nm} (${g.p}) of ${sn(G.home)} died in office at ${a}. ${w.nm} (${w.p}), the ${was?T+(w.p!==g.p?", elected separately and of the other party,":""):"new appointee"}, took the oath of office and will serve out the term.`);
+ alog("exec",`Governor ${g.nm} dies in office at ${a}; ${w.nm} succeeds.`,{w:3,ids:[g.id,w.id],st:G.home});setExec("gov",w,"died");if(was){G.lt=null;G.ltv=G.n.q}return w}
+function govExit(){const g=G.gov;if(!g||g.P||!g.id||contested(g)||(G.camp&&!G.camp.dead&&G.camp.k==="gov"))return;const a=ageOf(g);if(a<50)return;const an=Math.min(.5,.0014*Math.exp(.088*(a-50))),q4=1-Math.pow(1-an,.25);if(!(hn(g.id,G.n.q+37)<q4))return;govDies(g)}
 function setExec(k,w,why){const old=k=="gov"?G.gov:G.prs,now=k=="gov"?"Governor":"President";if(k=="gov"&&w&&!w.P&&G.prs&&w!==G.gov&&(G.prs===w||G.prs.id===w.id)&&w.id)w=mkExec("Governor",w.p,h0().lean);/* the President cannot also be governor: the party fields someone else */
  if(old===w){if(!w.P){w.tm=(w.tm||1)+1;if(k=="pres")w.pt=(w.pt||0)+1;if(k=="gov")w.gn=(w.gn||0)+1;chron(w,`Re-elected ${now.toLowerCase()}`)}return}
  if(k=="gov"&&old)gzMark(old);
  if(old&&!old.P){retire(old,w&&why?why:"defeated",`${now==="Governor"?"Governor":"President"} until ${Y0()}`)}
  if(w&&!w.P){w.tm=1;if(k=="pres")w.pt=(w.pt||0)+1;if(k=="gov")w.gn=(w.gn||0)+1;enthrone(w,now);chron(w,`Became ${now.toLowerCase()}`)}
- alExec(k,w,old);if(k=="gov")G.gov=w;else G.prs=w;if(k=="pres"&&w&&G.gov===w)G.gov=mkExec("Governor",w.p,h0().lean);IX=null;
+ alExec(k,w,old);if(k=="gov")G.gov=w;else{G.prs=w;if(w&&w!==old)vpMake(w,old&&old.P)}if(k=="pres"&&w&&G.gov===w)G.gov=mkExec("Governor",w.p,h0().lean);IX=null;
  // A player installed in an executive office answers to the state or the nation from that moment, exactly as a win at the
  // polls does (career.js applyContest). Without this a caller that sets G.off and then installs the player left a
  // governor reading their old legislative district until an election, and a save taken then did not load the same.
  if(w&&w===G.me&&(k==="gov"?G.off===1:G.off===2))refreshDist()}
 // eligibility: constitutional age, executive term limits (two terms as governor in a row; two elected presidential terms for life), one executive office at a time
-const MINAGE={seat:21,ss:25,ush:25,uss:30,gov:30,pres:35},plAge=()=>ageOf({...G.me,yrs:G.yrs});
+// Minimum age for governor by state (Wikipedia, "Age of candidacy laws in the United States", wikitext read 2026-12-25; to verify against each constitution). Vermont has none (18 used, the age of majority). Default 30.
+const GOVAGE={AZ:25,CA:18,IL:25,KS:25,MA:25,MN:25,MT:25,NV:25,OH:18,OK:31,RI:18,SD:21,VT:18,WI:18};
+// State legislative term limits in force (years in a chamber: [lower, upper]); Wikipedia "Term limits in the United States" (read 2026-12-25) citing NCSL: limits repealed or struck
+// down in ID, UT, MA, WA, WY, OR; Illinois limits only Senate leaders; Nebraska is unicameral (game: lower chamber). Montana's 8 years run within any 16-year period and
+// California, Michigan, Oklahoma, Nevada, Arkansas and Louisiana count the years across chambers: the game counts years in the current chamber (documented simplification).
+const TLIM={AZ:[8,8],AR:[12,12],CA:[12,12],CO:[8,8],FL:[8,8],LA:[12,12],ME:[8,8],MI:[12,12],MO:[8,8],MT:[8,8],NE:[8,8],NV:[12,12],ND:[8,8],OH:[8,8],OK:[12,12],SD:[8,8]};
+const tlimOf=(st,ch)=>(TLIM[st]||[])[ch=="SH"?0:ch=="SS"?1:2]||0;
+// years completed in the chamber at an election: from the year the member took the seat when known, else the years they have served
+const tlYears=m=>m.mv!=null?Y0()-m.mv:(m.yrs||0);
+const tlOut=(m,ch)=>{const lim=tlimOf(G.home,ch);return !!lim&&!m.P&&tlYears(m)>=lim};
+const MINAGE={seat:21,ss:25,ush:25,uss:30,get gov(){return GOVAGE[typeof G!=="undefined"&&G&&G.home]||30},pres:35},plAge=()=>ageOf({...G.me,yrs:G.yrs});
 // Governors' terms (Ballotpedia, "States with gubernatorial term limits", read 2026-12-04): thirteen states set no limit; the others limit consecutive terms, which the game
 // simplifies to two in a row everywhere (docs/research/candidacy.md). The same rule applies to the player and to every NPC governor.
 const GVNL=new Set(["CT","ID","IL","IA","MA","MN","NH","NY","TX","UT","VT","WA","WI"]),
@@ -98,7 +144,18 @@ function eligible(m,k,hd){if(!m)return false;if(m.P||m===G.me)return !eligP(k);i
  if(k=="pres"){if((m.pt||0)>=2||(m===G.prs&&(m.tm||1)>=2))return false}
  if(k=="gov"){if(m===G.prs)return false;if(m===G.gov&&(m.tm||1)>=govCap(G.home))return false;if(m.now=="Governor"&&m!==G.gov)return false;if(/^Governor of /.test(m.now||""))return false;/* the sitting governor of another state cannot also run for this one */if(govLife(G.home)&&(m.gn||0)>=2)return false;if(govGapLeft(m,G.home))return false}
  return true}
+const yNow=()=>Y0()+(G.n.q%4)/4;
+// True when waiting cannot lift the bar: a term limit reached, the Twenty-Second Amendment, a lifetime governor limit. Rules, not message text.
+function eligPerm(k){const me=G.me;if(plAge()<MINAGE[k])return false;
+ const own=k=="seat"&&G.off==0?"SH":k=="ss"&&G.off==3?"SS":"",lim=own?tlimOf(G.home,own):0;
+ if(lim&&((me.hy||{})[G.off]||0)+Math.max(0,NEXTY()+.85-yNow())>=lim-.01)return true;
+ if(k=="pres"&&((me.pt||0)>=2||(G.off==2&&(me.tm||1)>=2)))return true;
+ if(k=="gov"&&govLife(G.home)&&((me.gn||0)>=2||(G.off==1&&(me.tm||1)>=govCap(G.home))))return true;
+ return false}
 function eligP(k){const me=G.me;if(plAge()<MINAGE[k])return`you must be ${MINAGE[k]} to run for ${kn(k)}`;
+ {const own=k=="seat"&&G.off==0?"SH":k=="ss"&&G.off==3?"SS":"",lim=own?tlimOf(G.home,own):0;
+  // years served at the election, not today: the election comes before the end of the current term
+  if(lim&&((me.hy||{})[G.off]||0)+Math.max(0,NEXTY()+.85-yNow())>=lim-.01)return`${G.home} limits state ${own=="SH"?"representatives":"senators"} to ${lim} years in office, and you will have served that long by the election`}
  if(k=="pres"&&(me.pt||0)>=2)return"the Twenty-Second Amendment bars a third presidential term";
  if(k=="pres"&&G.off==2&&(me.tm||1)>=2)return"you have served two terms as President";
  if(k=="gov"&&G.off==1&&(me.tm||1)>=govCap(G.home))return govCap(G.home)==1?"Virginia does not let a governor succeed themself":`your state limits governors to ${govLife(G.home)?"two terms":"two consecutive terms"}`;

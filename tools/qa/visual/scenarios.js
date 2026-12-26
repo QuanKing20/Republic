@@ -18,6 +18,23 @@ const DECISION = () => {
   const s = sxMake("tst", G.home, { p: { k: "p", id: m.id } }, {}, "The deck has been closed for inspection."); s.t = "The Maple Street bridge"; sxAsk(s, 0); tab = "Stories"; render();
 };
 const PETITION = () => { G.inbox = []; G.cap = 4; G.me.gr = G.me.gr || {}; G.me.gr.sig = 110; const s = STY.grd.mk(); sxAsk(s, 0); tab = "Stories"; render(); };
+const DRAFT = () => {
+  G.inbox = [];
+  TTL = "Classroom Capacity Act of the Current Session"; TXT = "Spend $200 million on education. Raise the minimum wage by $1."; DR = null; DRC = 0; DFID = 1; TTLX = 0;
+  G.drafts = [
+    { id: 1, t: "Classroom Capacity Act of the Current Session", x: TXT, ch: "SH", q: G.n.q - 2 },
+    { id: 2, t: "Rural Transit Authority Act", x: "Spend $40 million on infrastructure.", ch: "SH", q: G.n.q - 1 }
+  ];
+  tab = "Draft"; render();
+};
+const LAWS = () => {
+  const h = G.S[G.home];
+  const mk = (text, title) => { const pr = parse(text, h, false); if (pr.bad.length) return; enact(h, { p: pr.P, dl: 0 }, title, G.n.q - 3); };
+  mk("Spend $200 million on education. Raise the minimum wage by $1.", "Classroom Capacity and Wage Act");
+  mk("Raise the income tax by 1 point on incomes over $200,000. Spend $150 million on healthcare.", "Fair Share Health Act");
+  mk("Cap rent increases at 3%.", "Tenant Stability Act");
+  G.inbox = []; tab = "Laws"; render();
+};
 const NIGHT = () => { G.me.gr = { sig: 10000 }; G.cash = 120; const r = render; render = function () { }; setRun("seat"); campElection(G.camp.yr, [], 0); render = r; tab = "Elections"; render(); };
 const RESULT = () => { G.me.gr = { sig: 10000 }; G.cash = 120; const r = render; render = function () { }; setRun("seat"); campElection(G.camp.yr, [], 0); G.en.seen = 1; render = r; tab = "Elections"; render(); };
 
@@ -27,6 +44,8 @@ const SCENARIOS = [
   { id: "decision", boot: BOOT, setup: DECISION, critical: "main.view .case .dec button", note: "a story file that needs a decision (the owner's footer-obscured case)" },
   { id: "elections", boot: BOOT, setup: TAB, arg: "Elections", note: "Elections tab: office cards (State Senate, Not running)" },
   { id: "people", boot: BOOT, setup: TAB, arg: "People", note: "People and Institutions" },
+  { id: "draft", boot: BOOT, setup: DRAFT, note: "Draft desk with two saved drafts" },
+  { id: "laws", boot: BOOT, setup: LAWS, note: "Laws register with three state laws" },
   { id: "legislature", boot: BOOT, setup: TAB, arg: "Legislature", note: "Legislature" },
   { id: "night", boot: BOOT, setup: NIGHT, note: "election night" },
   { id: "result", boot: BOOT, setup: RESULT, note: "official result" },

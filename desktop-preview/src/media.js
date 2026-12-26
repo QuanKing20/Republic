@@ -98,7 +98,7 @@
     const face=person?`<figure>${portrait(person,208,"priority")}<figcaption>${safe(person.nm)} · ${safe(person.p)}</figcaption></figure>`:"";
     return `<article class="mp-lead"><div class="mp-copy"><div class="mp-kicker">${byline(x)}</div>
       <h3 tabindex="-1" id="mp-headline">${safe(line.h)}</h3>
-      <p>${safe(x.b)}${c105On()?"":safe(line.d)}</p>${c105On()&&line.d?`<p class="c105-framing"><strong>Editorial framing:</strong> ${safe(line.d.trim())}</p>`:""}</div>${face}</article>`;
+      <p>${safe(x.b)}${c105On()?"":safe(line.d)}</p>${typeof pressWhyH==="function"?pressWhyH(x):""}${c105On()&&line.d?`<p class="c105-framing"><strong>Editorial framing:</strong> ${safe(line.d.trim())}</p>`:""}</div>${face}</article>`;
   }
   function comment(x){
     if(!x)return "";
@@ -108,7 +108,7 @@
     const count=items.length;
     return `<section class="mp-index"><div class="mp-row"><h3>${mode==="A"?"In this edition":"News desk"}</h3><span>${count} ${count===1?"story":"stories"}</span></div>
       ${filter==="home"||filter==="national"?'<p class="mp-note">Matched by mentions in the headline or report. Coverage can overlap.</p>':""}
-      ${items.slice(0,limit).map((x,i)=>ctrl("story",i,`${c105On()?"":`<span class="mp-no">${String(i+1).padStart(2,"0")}</span>`}<span><span class="mp-kicker">${byline(x)}</span><strong>${safe(c105Frame(x,pub()).h)}</strong></span>`,i===index)).join("")}
+      ${items.slice(0,limit).map((x,i)=>ctrl("story",i,`${(()=>{const a=typeof cpNamed==="function"?cpNamed(c105Frame(x,pub()).h):null;return a?cpFace(a,34,"",a.nm):(c105On()?"":`<span class="mp-no">${String(i+1).padStart(2,"0")}</span>`)})()}<span><span class="mp-kicker">${byline(x)}</span><strong>${safe(c105Frame(x,pub()).h)}</strong></span>`,i===index)).join("")}
       ${count>limit?ctrl("more",0,"Show more ↓"):""}</section>`;
   }
   function wire(){
@@ -116,7 +116,7 @@
     return `<section class="mp-wire"><h3>Capitol notebook</h3>${notes.length?notes.map(b=>`<div><b>${safe(b.k)}</b><time>${quarter(b)}</time><p>${safe(b.t)}</p></div>`).join(""):'<p>No items in the notebook yet.</p>'}</section>`;
   }
   function source(x){
-    return x?`${safe(firm(x))} · ${quarter(x)}${x.n?' · n='+safe(x.n):""}${Number.isFinite(x.moe)?" · ±"+x.moe+" pts":""}`:"Model estimate · No published poll for this matchup";
+    return x?`${safe(firm(x))} · ${quarter(x)}${x.n?' · n='+safe(x.n):""}${Number.isFinite(x.moe)?" · ±"+x.moe+" points":""}`:"Model estimate · No published poll for this matchup";
   }
   function read(){
     const race=pwRace(),polls=G.pw||[],here=pwHere(race),last=here.at(-1),latest=last;
@@ -165,7 +165,7 @@
     };
     const compare=ballotSeries&&rows.some(x=>Number.isFinite(x.opp)&&x.f?.length!==1&&(!pw106On()||pw106Chartable(x,"opp")));
     const delta=valid.at(-1)[metric]-valid[0][metric];
-    const change=delta===0?"Unchanged":(delta>0?"+":"−")+Math.abs(delta)+(Math.abs(delta)===1?" pt":" pts");
+    const change=delta===0?"Unchanged":(delta>0?"+":"−")+Math.abs(delta)+(Math.abs(delta)===1?" point":" points");
     return `<section class="mp-chart"><div class="mp-row"><h3>${title}</h3><b>${change}</b></div>
       <svg role="img" aria-label="${title}, ${quarter(valid[0])} to ${quarter(valid.at(-1))}, ${fmt(valid[0][metric])} to ${fmt(valid.at(-1)[metric])}" viewBox="0 0 500 176">
       ${[0,25,50,75,100].map(v=>`<path d="M42 ${py(v)}H482" stroke="var(--rule)"/><text x="33" y="${py(v)+4}" text-anchor="end">${v}</text>`).join("")}
@@ -204,7 +204,7 @@
       return header+`<div class="mp-native">${native.innerHTML}</div>`;
     }
     if(section==="records"){
-      const row=x=>`<tr><th scope="row">${quarter(x)}</th><td>${safe(firm(x))}<small>${safe(x.n||"—")} likely voters${Number.isFinite(x.moe)?" · ±"+x.moe+" pts":""}</small></td>
+      const row=x=>`<tr><th scope="row">${quarter(x)}</th><td>${safe(firm(x))}<small>${safe(x.n||"—")} likely voters${Number.isFinite(x.moe)?" · ±"+x.moe+" points":""}</small></td>
         <td>${safe(x.sc||"")} · ${safe(KN[x.k]||x.k)} ${safe(x.yr)} ${x.ph==="pre"?"pre-campaign":safe(pwPhase(x.ph))}<small>${Array.isArray(x.f)&&pw106On()?(x.f.length?x.f.map(c=>safe(c[0])+" "+fmt(c[2])).join(" · "):"No listed candidates"):x.f?.length?x.f.map(c=>safe(c[0])+" "+fmt(c[2])).join(" · "):fmt(x.you)+" vs "+fmt(x.opp)}</small></td>
         <td>${fmt(x.und)}${pw106On()&&x.accounting!==1?`<span class="c106-poll-flag">Legacy · total ${pw106Total(x)===null?"unavailable":pw106Total(x)+"%"}</span>`:""}</td><td>${fmt(x.nid)}</td></tr>`;
       const table=(data,title)=>`<h3>${title} · ${data.length}</h3>${!data.length?'<p>No published polls in this group.</p>':`<div class="mp-table"><table><thead><tr><th>Quarter</th><th>Pollster</th><th>Field</th><th>Undecided</th><th>Name ID</th></tr></thead><tbody>${data.slice().reverse().map(row).join("")}</tbody></table></div>`}`;

@@ -20,15 +20,20 @@ const grInc=()=>{try{return incOf("seat",NEXTY())}catch(e){return null}};
 const grDone=k=>!!grS().ev[k];
 // called each quarter from the story tick
 function grTick(){if(!grCit())return;const g=grS(),q=G.n.q,o=oo(),st=ooStand(),open=k=>sxOpen().some(s=>s.k==k),go=(k,T,quiet)=>{if(g.ev[k]||open(k))return;const t=STY[k].mk();if(t){g.ev[k]=q+1;if(!quiet)sxAsk(t,0)}};
- if(open("grd"))g.sig=Math.round((g.sig||0)+o.org*.6);
+ if(open("grd")&&grCanCollect())g.sig=Math.round((g.sig||0)+o.org*.6);
  if(!open("gra")&&(g.ev.gra||0)<4&&(!g.ev.gra||q-(g.gend||0)>=2)){const t=STY.gra.mk();if(t){g.ev.gra=(g.ev.gra||0)+1;sxAsk(t,0)}}
  if(q>=3&&(st.al>=1||o.org>=5))go("grb");
  if(q>=4&&(Math.round(G.me.nid||fame())>=14))go("grc");
- if(q>=2&&G.run!="seat"&&filingSoon()&&grSigNeed()>(g.sig||0))go("grd",0,1);
+ if(q>=2&&filingSoon()&&grCanCollect())go("grd",0,1);
  const C=G.camp;if(C&&!C.dead&&inRace(C)&&G.run=="seat"){if(!g.ev["gre"+C.yr]&&!open("gre")&&C.ph=="gen"){g.ev["gre"+C.yr]=1;const t=STY.gre.mk();if(t)sxAsk(t,0)}
   if(!g.ev["grf"+C.yr]&&!open("grf")){g.ev["grf"+C.yr]=1;const t=STY.grf.mk();if(t)sxAsk(t,0)}}}
 // quarters left before the filing deadline (the end of the first quarter of the election year); null when no window is open
-function filingLeft(){if(!filingOpen()||!seatUpC(G.home,"SH",NEXTY(),calSeatM("seat",NEXTY())))return null;return(NEXTY()-2027)*4-G.n.q}
+// The state legislative seat can be off the ballot in the coming cycle while filing is open for other offices; say which.
+function seatOffCycle(){return filingOpen()&&!seatUpC(G.home,"SH",NEXTY(),calSeatM("seat",NEXTY()))}
+function seatNextYr(){try{return calNext("seat")}catch(e){return null}}
+function filingLeft(){if(!filingOpen()||!seatUpC(G.home,"SH",NEXTY(),calSeatM("seat",NEXTY())))return null;return(NEXTY()-2027)*4+filQ(G.home,NEXTY())-G.n.q}
+// Passive collection obeys the same ballot deadline and qualification as manual collection.
+function grCanCollect(){const left=filingLeft();return left!=null&&left>=0&&G.run!=="seat"&&grSigNeed()>petHave("seat")&&balRoute("seat").route!=="filed"}
 const filingSoon=()=>{const l=filingLeft();return l!=null&&l>=0&&l<=4};
 // ---- Ballot access is an Elections workflow, not a story: the rule, the count and the
 // filing window live with the office you want. The story file reports it and hands over.
@@ -84,7 +89,7 @@ function grPetitionH(){
  const {b,have,route}=balRoute("seat"),need=b.sig;
  if(!need||route==="filed"||G.run==="seat")return "";
  const left=filingLeft(),gap=Math.max(0,need-have),pct=Math.min(100,100*have/need);
- const timing=left==null||left<0?"Filing closed":left===0?"Last quarter to file":"File by Q1 "+NEXTY();
+ const timing=seatOffCycle()&&seatNextYr()?"Next on the ballot "+seatNextYr():left==null||left<0?"Filing closed":left===0?"Last quarter to file":"File by Q1 "+NEXTY();
  const moves=grFieldMoves();
  const row=m=>{
   const cost=[m.slots?"1 slot":"",m.cash?balMon(m.cash):""].filter(Boolean).join(" + ");
@@ -103,7 +108,7 @@ function grPetitionH(){
   <div class="fd-line" role="status"><strong>${have} / ${need}</strong><span>${gap?gap+" still needed":"Target reached"}</span></div>
   <div class="fd-track" role="progressbar" aria-label="Valid signatures" aria-valuenow="${Math.min(have,need)}" aria-valuemax="${need}"><div style="width:${pct}%"></div></div>
   <div class="fd-res">${G.cap} slots · ${balMon(G.cash)} · ${Math.floor(oo().org)} volunteers</div>
-  ${left==null||left<0?'<p class="fd-plan">Collection is closed for this election.</p>':gap?`<div class="fd-plan">${grFieldPlan(gap,moves)}</div><div class="fd-grid">${moves.map(row).join("")}</div>`:`<p>You have enough signatures. Review the office requirements before filing.</p>`}
+  ${left==null||left<0?`<p class="fd-plan">${seatOffCycle()&&seatNextYr()?`This seat is not on the ballot in ${NEXTY()}. It is next up in ${seatNextYr()}, so petition collection for it has not opened.`:"Collection is closed for this election."}</p>`:gap?`<div class="fd-plan">${grFieldPlan(gap,moves)}</div><div class="fd-grid">${moves.map(row).join("")}</div>`:`<p>You have enough signatures. Review the office requirements before filing.</p>`}
   <div class="fd-foot">Valid candidate signatures only. ${left!=null&&left>=0&&b.fee?"You may instead pay "+balMon(b.fee)+" at filing. ":""}${b.v?"":"This state uses an estimated game rule."}</div>
  </section>`
 }
@@ -131,7 +136,7 @@ function grOpenDrive(){tab="Elections";SXV=null;render();if(typeof setTimeout===
 STY.gra={gap:0,once:0,title:s=>"A fight at "+(GRI[s.d.pk]?GRI[s.d.pk][s.d.i][0]:"home"),scan:()=>[],
  mk(){const me=G.me,g0=grS(),used=g0.used||(g0.used=[]),dk0=DK.find(k=>k.k==(me.dst&&me.dst.ar))||DK[1],ks=[grIssue()].concat(dk0.pri.filter(k=>GRK.includes(k)),GRK).filter((k,x,a)=>a.indexOf(k)==x),cands=ks.flatMap(k=>GRI[k].map((p,x)=>[k,x])).filter(c=>!used.includes(c[0]+c[1])),pc=cands[0]||[ks[0],0],pk=pc[0],i=pc[1],pl=GRI[pk][i],dl=me.dst&&me.dst.dl||0,L=Object.assign(sxPerson(dl,me.p),{job:pick(["retired teacher","pastor","small-business owner","nurse","union steward","tenant association president"]),now:"neighborhood leader",cn:1});pool()[L.id]=L;
   const inc=grInc(),j=G.sx.jr.find(x=>x.beat=="government")||G.sx.jr[0],cast={l:{k:"p",id:L.id}};if(inc)cast.i={k:"p",id:inc.id};if(j)cast.j={k:"j",id:j.id};
-  const t=sxMake("gra",G.home,cast,{pk,i,sup:0,opp:4.2+rnd()*2.6,lid:L.id,iid:inc?inc.id:null,jid:j?j.id:null},`${pl[0][0].toUpperCase()+pl[0].slice(1)} ${pl[1]}. ${L.nm}, a ${L.job}, has been calling neighbors. Nobody in office has taken it up, and ${L.nm} is looking for someone who will stand up at the next public meeting.`);
+  const t=sxMake("gra",G.home,cast,{pk,i,sup:0,opp:4.2+rnd()*2.6,lid:L.id,iid:inc?inc.id:null,jid:j?j.id:null},`${pl[0][0].toUpperCase()+pl[0].slice(1)} ${pl[1]}. ${L.nm}, ${aAn(L.job)} ${L.job}, has been calling neighbors. Nobody in office has taken it up, and ${L.nm} is looking for someone who will stand up at the next public meeting.`);
   used.push(pk+i);t.t=STY.gra.title(t);sxLog(t,`${L.nm} asks neighbors to come to the next meeting about ${pl[0]}`);return t},
  urgent:()=>false,
  step(s){const d=s.d;s.stg=(s.stg||0)+1;if(G.n.q-s.t0<3)return;const pl=GRI[d.pk][d.i],r=d.sup+(rnd()-.5)*2.4,L=who(d.lid),g=grS(),gp=G.grp[OOG[d.pk]];
@@ -192,7 +197,7 @@ STY.grc={gap:0,once:0,title:s=>"Opposition research",scan:()=>[],
   return""},auto:()=>"You did not return the call."};
 // ---- Ballot access: a real legal requirement for a first-time candidate
 STY.grd={gap:0,once:0,title:s=>"Petition drive",scan:()=>[],
- mk(){const t=sxMake("grd",G.home,{},{},`In ${sn(G.home)}, a first-time candidate qualifies with ${balText()}, collected from voters in the district. The filing period closes at the end of the first quarter of the election year.`);t.t="The ballot is not open to you yet";t.stakes=GRD_WHY;sxLog(t,`${grSigNeed()} signatures required`);return t},
+ mk(){const t=sxMake("grd",G.home,{},{},`In ${sn(G.home)}, a first-time candidate qualifies with ${balText()}, collected from voters in the district. The filing period closes ${filTxt(G.home,NEXTY())}.`);t.t="The ballot is not open to you yet";t.stakes=GRD_WHY;sxLog(t,`${grSigNeed()} signatures required`);return t},
  urgent:()=>false,
  step(s){const g=grS();s.stg=(s.stg||0)+1;if(G.run=="seat"){g.ev.grd=1;sxEnd(s,"You filed with your signatures.")}else if(!filingOpen()){/* a closed drive must not be the last one: a citizen still needs the signatures in a later cycle */g.ev.grd=0;sxEnd(s,"The filing period closed.")}},
  auto:()=>"The petition clipboards stayed in the car."};

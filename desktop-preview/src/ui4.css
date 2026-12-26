@@ -716,7 +716,7 @@
 /* Native law register: desktop institutional typography and truthful status proportions. */
 .view[data-screen="Laws"] .law-register{padding:18px;min-width:0}
 .view[data-screen="Laws"] .law-register h3{font:600 24px/1.25 var(--serif);color:#eee3ca;margin:0 0 14px}
-.view[data-screen="Laws"] .law-register-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.view[data-screen="Laws"] .law-register-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
 .view[data-screen="Laws"] .law-register-summary>div{display:grid;gap:5px;padding:12px;border-top:2px solid #aa9360;background:#1b2835;min-width:0}
 .view[data-screen="Laws"] .law-register-summary b{font:600 26px/1.2 var(--serif);color:#f5e8cd;font-variant-numeric:tabular-nums}
 .view[data-screen="Laws"] .law-register-summary small{font-size:12px;line-height:1.4;color:#c4d1db;overflow-wrap:anywhere}
@@ -766,3 +766,643 @@
 .view[data-screen="Economy"] .fiscal-track i.negative{background:#d39185}
 .view[data-screen="Economy"] .fiscal-row[data-fiscal-key="unreconciled"]{color:#f1c58c;border-left:2px solid #d4ab72;padding-left:6px}
 @media(max-width:1350px){.view[data-screen="Economy"] .fiscal-balance-body{grid-template-columns:repeat(2,minmax(0,1fr))}.view[data-screen="Economy"] .fiscal-balance-result{grid-column:1/-1}}
+
+/* Graphics pass: lit chamber and relief map */
+.lgs-M2 .hemi-deco{display:none}
+.chamber-plan{background:radial-gradient(ellipse at 50% 100%,#3a4a52,#101a24 70%)}
+.seat-tile{filter:drop-shadow(0 1.2px .8px #05090dcc)}
+.seat.me .seat-tile{filter:drop-shadow(0 0 3px #f2d18d)}
+.atlas-map .atlas-water{fill:url(#mpSea)!important}
+
+.atlas-map .st:hover{filter:brightness(1.25) drop-shadow(0 0 6px #f2d18d88)}
+.atlas-map .atlas-states{filter:url(#mpRelief)}
+
+/* Graphics pass 2: painted scenes carry the report headers and every story file */
+.report-hero{min-height:220px!important;align-items:end!important}
+.report-hero>.scene-paint{object-position:center 38%!important;filter:saturate(1.08) contrast(1.04)}
+.report-hero:has(>.scene-paint.is-ready):before{background:linear-gradient(90deg,#0c1520ee 0%,#0c1520b0 34%,#0c152030 66%,#0c152000 100%),linear-gradient(0deg,#0c1520cc 0%,#0c152000 45%)!important}
+.report-hero .report-hero-heading h2{text-shadow:0 2px 12px #000a}
+.case-art{position:relative;height:138px;margin:-18px -22px 14px;overflow:hidden;border-radius:4px 4px 0 0}
+.case-art .case-art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:0;transition:opacity .4s;max-width:none}
+.case-art .case-art-img.is-ready{opacity:1}
+.case-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--paper) 0%,#0000 55%),linear-gradient(90deg,#0006,#0000 50%)}
+.case .tab,.case .stamp{z-index:2}
+.chamber-plan:not(.paper){background-image:radial-gradient(ellipse at 50% 100%,#2a3a45,#0d151d 75%)!important}
+.lgs-M2 .chamber-plan{background-image:none!important}
+.seat-edge{stroke:#ffffff55;stroke-width:.9}
+.case-art .case-art-vec{position:absolute;inset:0;width:100%;height:100%;display:block}
+.case-art{margin-top:-18px;margin-bottom:26px}
+.case .tab{top:-24px}
+.case .story-case-meta{position:relative;z-index:3}
+.case-art~h3{margin-top:0}
+.chart .viz-area{opacity:1}.chart .viz-line{stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}.chart .viz-end{filter:drop-shadow(0 0 3px #f3dca066)}
+
+/* Story files in the shipped layout (flex column with explicit order): the art sits under the tag row, above the title, at the case's own width. */
+body .view[data-screen="Stories"] .case>.case-art.case-art{order:0;position:relative;height:132px;margin:0 0 var(--ch-s3,14px);border-radius:4px;overflow:hidden}
+.view[data-screen="Stories"] .case>.case-art:after{background:linear-gradient(0deg,#0c141cd9 0%,#0c141c00 60%),linear-gradient(90deg,#0c141c55,#0c141c00 50%)}
+.view[data-screen="Stories"] .case .story-case-meta{margin-bottom:10px}
+/* On a short desktop window the first choice of a waiting story must stay above the quarter bar, so the art moves below the choices (1280x720: first choice 739 -> within the window). */
+@media(max-height:760px){body .view[data-screen="Stories"] .case>.case-art.case-art{order:9;margin:var(--ch-s3,14px) 0 0}}
+
+/* Infographics (Economy, History) */
+.gv-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px}.gv-row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gv-card{margin:0!important;display:flex;flex-direction:column;gap:8px;min-width:0}
+.gv-card h3{margin:0 0 4px}
+.gv-stack{display:flex;height:34px;border-radius:5px;overflow:hidden;border:1px solid #0008;box-shadow:inset 0 1px 0 #fff2}
+.gv-stack span{display:flex;align-items:center;justify-content:center;min-width:3px;overflow:hidden}
+.gv-stack em{font:600 11px/1 var(--sans,sans-serif);font-style:normal;color:#0f1720;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gv-bars{width:100%;max-height:200px;display:block}
+.gv-val{font:600 11px var(--sans,sans-serif);fill:#eee3ca}.gv-cat{font:600 11px var(--sans,sans-serif);fill:#d7e0e9}.gv-sub2{font:11px var(--sans,sans-serif)}
+.gv-donut{display:flex;align-items:center;gap:14px}.gv-donut svg{width:130px;height:130px;flex:none}
+.gv-big{font:600 26px var(--serif,serif);fill:#f3e7d2}.gv-sub{font:600 9px var(--sans,sans-serif);fill:#aebbc6;letter-spacing:.1em;text-transform:uppercase}
+.gv-legend{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:13px;flex:1;min-width:0}
+.gv-legend li{display:flex;align-items:center;gap:7px}.gv-legend i{width:10px;height:10px;border-radius:2px;flex:none}.gv-legend span{flex:1}.gv-legend b{font-variant-numeric:tabular-nums}
+html .shell .view[data-screen="Economy"] .economic-breakdown .hb{display:block;width:100%;min-width:50px}
+html .shell .view[data-screen="Economy"] .economic-breakdown>span:has(.hb){flex:1 1 90px!important;min-width:60px!important}
+@media(max-width:1180px){.gv-row3{grid-template-columns:1fr 1fr}}
+.gv-rank{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px}
+.gv-rank li{display:grid;grid-template-columns:10px minmax(0,1fr) 52px 66px;gap:8px;align-items:center;padding:3px 0;border-bottom:1px solid #ffffff12}
+.gv-rank i{width:10px;height:10px;border-radius:2px}.gv-rank span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gv-rank b{text-align:right;font-variant-numeric:tabular-nums}
+.gv-rank em{font-style:normal;text-align:right;color:#aebbc6;font-variant-numeric:tabular-nums}.gv-rank em.up{color:#86bba0}.gv-rank em.dn{color:#e09a91}
+
+
+/* Election night: the desk card sits centred over a dimmed chamber instead of hanging from the top edge. */
+body .night{display:grid;place-items:center;align-content:center;background:linear-gradient(180deg,#05080ce6,#05080cf2),radial-gradient(ellipse at 50% 35%,#1c3144 0%,#070c12 80%);background:radial-gradient(ellipse at 50% 38%,#0b1119b0 0%,#05080cf5 85%),url(../assets/scenes/legislative-chamber.webp) center/cover no-repeat,#05080c}
+body .night>.nbox{margin:auto;max-height:calc(100vh - 40px);box-shadow:0 24px 80px #000c,0 0 0 1px #b89a6655}
+body .night.nv-a,body .night.nv-b{align-items:center}
+body .night.nv-a,body .night.nv-b{background:radial-gradient(ellipse at 50% 42%,#0b111980 0%,#05080cf0 85%),url(../assets/scenes/legislative-chamber.webp) center/cover no-repeat,#05080c!important}
+.gv-card .viz-chart,html body .shell .view .gv-card .viz-chart{background:transparent!important;border:0!important;padding:0!important;margin:0!important}
+
+/* Round 7: Laws as dossier cards */
+html body .shell .view[data-screen="Laws"] .doc.law-record{background:linear-gradient(180deg,#131f2a,#0f1922)!important;border:1px solid #2b3d4b!important;border-top:3px solid #c9a566!important;border-radius:8px!important;padding:16px 20px 12px!important;margin:0 0 16px!important;box-shadow:0 6px 18px #0006}
+html body .shell .view[data-screen="Laws"] .doc.law-record>h3{font:600 22px/1.25 var(--serif,Georgia,serif)!important;color:#f3ecd6!important;margin:0 0 8px!important;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;border:0!important}
+html body .shell .view[data-screen="Laws"] .doc.law-record>h3 small{font:700 11px/1.4 var(--sans,sans-serif)!important;letter-spacing:.12em;text-transform:uppercase;color:#d9bb81!important}
+html body .shell .view[data-screen="Laws"] .law-record-provision{background:#0b141c!important;border:1px solid #223240!important;border-left:4px solid #6d7f8c!important;border-radius:6px!important;padding:10px 14px 10px 48px!important;margin:8px 0!important}
+html body .shell .view[data-screen="Laws"] .law-record-provision[data-law-cat="inforce"]{border-left-color:#6fb58f!important}
+html body .shell .view[data-screen="Laws"] .law-record-provision[data-law-cat="sched"]{border-left-color:#d9bb81!important}
+html body .shell .view[data-screen="Laws"] .law-record-provision[data-law-cat="susp"],html body .shell .view[data-screen="Laws"] .law-record-provision[data-law-cat="struck"]{border-left-color:#d9776b!important}
+html body .shell .view[data-screen="Laws"] .law-record-provision>p{font:500 16px/1.45 var(--sans,sans-serif)!important;color:#eef0f2!important;margin:4px 0!important}
+html body .shell .view[data-screen="Laws"] .law-record-provision small{color:#a6bac6!important}
+/* Painted headers for Elections and Executive */
+.el-head-c{position:relative;isolation:isolate;overflow:hidden;min-height:150px}
+.el-head-c>.el-head-art{position:absolute;inset:0 0 0 auto;width:min(48%,600px);height:100%;object-fit:cover;object-position:center 40%;z-index:-1;opacity:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 60%),linear-gradient(0deg,transparent 0,#000 55%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 60%),linear-gradient(0deg,transparent 0,#000 55%);mask-composite:intersect;transition:opacity .4s}
+.el-head-c>.el-head-art.is-ready{opacity:.9}
+html body .shell .view[data-screen="Executive"] .xg .xhero{min-height:176px!important}
+html body .shell .view[data-screen="Executive"] .xg .xhero>.scene-paint{filter:brightness(1.5) saturate(1.12)}
+html body .shell .view[data-screen="Executive"] .xg .xhero:after{background:linear-gradient(90deg,#0b1a25d9,#10202c55 55%,#0c192310)!important}
+
+/* Round 7: executive levers alignment and legible hero facts */
+html body .shell .view[data-screen="Executive"] .xg .xg-acc-off .xg-acc-s{padding-left:4px!important}
+html body .shell .view[data-screen="Executive"] .xg .xg-acc-off .xg-acc-s>span:before{content:"▸";color:transparent;margin-right:8px}
+html body .shell .view[data-screen="Executive"] .xg .xg-acc>summary{padding-left:4px!important;justify-content:flex-start!important}
+html body .shell .view[data-screen="Executive"] .xg .xhero .ht .m{display:inline-block;align-self:flex-end;color:#f3ecd6!important;background:rgba(8,14,20,.72);padding:6px 12px;border-radius:6px;text-shadow:0 1px 2px #000;backdrop-filter:blur(2px)}
+/* Elections header: soft radial painting, stat row stays clear */
+.el-head-c>.el-head-art{width:min(44%,540px)!important;height:62%!important;inset:0 0 auto auto!important;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 28%,transparent 75%)!important;mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 28%,transparent 75%)!important;-webkit-mask-composite:source-over!important;mask-composite:add!important}
+.el-head-c>*:not(.el-head-art){position:relative;z-index:1}
+.el-head-c .m,.el-head-c small{text-shadow:0 1px 2px rgba(0,0,0,.85)}
+html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc>summary,html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc-s{display:grid!important;grid-template-columns:18px 1fr;column-gap:0;align-items:baseline}
+html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc>summary:before{grid-row:1;grid-column:1;margin:0!important}
+html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc>summary>span,html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc-s>span{grid-column:2;grid-row:1}
+html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc>summary>small,html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc-s>small{grid-column:2;grid-row:2;margin:2px 0 0!important;text-align:left!important}
+html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc-off .xg-acc-s>span:before{content:none}
+html body .shell .view[data-screen="Executive"] .xg .xg-levers .xg-acc-off .xg-acc-s{margin-left:-8px}
+
+/* Round 8: bill-signing card puts the decision beside the bill, not under an empty gap */
+html body .shell .view[data-screen="Executive"] .xg .xg-q.xg-bill{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center}
+html body .shell .view[data-screen="Executive"] .xg .xg-q.xg-bill>.xg-q-h{grid-column:1;margin:0}
+html body .shell .view[data-screen="Executive"] .xg .xg-q.xg-bill>.xg-act{grid-column:2;grid-row:1;display:grid;grid-template-columns:auto auto;justify-content:end;gap:8px;margin:0}
+html body .shell .view[data-screen="Executive"] .xg .xg-q.xg-bill>.xg-act small{grid-column:1/-1;max-width:260px;text-align:right}
+html body .shell .view[data-screen="Executive"] .xg .xg-q.xg-bill>:not(.xg-q-h):not(.xg-act){grid-column:1/-1}
+/* Laws and other compact banners: the text plate fills the whole banner, so no painting band shows beneath it */
+html body .shell main.view>header.scene{display:flex;flex-direction:column}
+html body .shell main.view>header.scene>.cap{flex:1 1 auto}
+/* Law provision numbers sit inside the card, clear of its edge */
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .doc .n.law-record-provision:before{left:16px!important}
+.gv-mix{margin:2px 0 12px;padding:12px 14px;background:#0f1a24;border:1px solid #223240;border-radius:8px}
+.gv-mix .gv-donut{width:100%}
+
+/* Round 8: Elections header metrics read as a scoreboard (larger figures, readable labels) */
+html body .shell .view .el-head-c .el-c-metrics{gap:0}
+html body .shell .view .el-head-c .el-c-metrics>div{padding:10px 14px 8px;border-left:1px solid #2b3d4b}
+html body .shell .view .el-head-c .el-c-metrics>div:first-child{border-left:0;padding-left:0}
+html body .shell .view .el-head-c .el-c-metrics dt{font:700 11px/1.3 var(--sans,sans-serif)!important;letter-spacing:.1em;color:#b9c8d2!important}
+html body .shell .view .el-head-c .el-c-metrics dd{font:600 24px/1.2 var(--serif,Georgia,serif)!important;color:#f3ecd6!important;margin:2px 0 0}
+
+/* Round 8b: Elections header shows more painting; metrics sit on their own dark panel */
+.el-head-c>.el-head-art{width:min(62%,760px)!important;height:100%!important;inset:0 0 0 auto!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 55%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 55%)!important;-webkit-mask-composite:source-over!important;mask-composite:add!important}
+html body .shell .view .el-head-c .el-c-metrics{background:rgba(9,16,23,.82);border:1px solid #2b3d4b;border-radius:6px;margin-top:10px;backdrop-filter:blur(3px)}
+html body .shell .view .el-head-c .el-c-metrics>div:first-child{padding-left:14px}
+/* Campaign operations and neighbouring panels: readable sizes */
+html body .shell .view .el-c-main .el-kicker{font-size:11px!important}
+html body .shell .view .el-c-main :is(small,.el-op-meta,.el-note,.el-ph-meta){font-size:13px!important;line-height:1.5}
+html body .shell .view .el-c-main button{font-size:13px!important;padding:6px 12px!important}
+html body .shell .view .el-c-main .el-actions :is(b,strong){font-size:15px}
+/* Drafting desk: paper-like text area, larger example chips */
+html body .shell .view[data-screen="Draft"] #tx{min-height:150px!important;height:190px;font-size:18px!important;line-height:1.7!important;padding:14px 18px!important;border-left:3px solid #c9a566!important;box-shadow:inset 0 0 0 1px #223240,0 8px 20px #0005}
+html body .shell .view[data-screen="Draft"] button[data-tpl]{padding:7px 14px!important;font-size:13px!important;margin:4px 6px 4px 0!important;border-radius:999px!important;background:#14202b!important;border:1px solid #3a4c5b!important;color:#e8d9b0!important;box-shadow:none!important;padding:6px 12px!important}
+html body .shell .view[data-screen="Draft"] button[data-tpl]:hover{background:#1d2e3d!important;border-color:#c9a566!important}
+
+/* Round 8c: Chamber masthead shows the painted room */
+html body .shell .view .cir-mast-a{min-height:170px}
+html body .shell .view .cir-mast-a .cir-plate{opacity:.95!important;filter:saturate(.95) contrast(1.05) brightness(1.1)!important;object-position:center 40%!important}
+html body .shell .view .cir-mast-a::after{background:linear-gradient(90deg,var(--ch-paper) 0%,#10151cee 40%,#10151c55 66%,#10151c00 88%),linear-gradient(0deg,#10151cb0 0%,#10151c00 40%)!important}
+html body .shell .view .cir-mast-tabs{background:rgba(9,16,23,.78);border-radius:6px;padding:2px 6px;backdrop-filter:blur(3px)}
+html body .shell .view .cir-mast-tabs .lgx-chamber{text-shadow:0 1px 2px #000}
+
+/* Round 9: Economy industry list as a scannable table; Elections rail text sizes */
+html body .shell .view .economic-breakdown{display:grid!important;grid-template-columns:minmax(150px,1.3fr) minmax(90px,1.4fr) 56px 90px 100px;gap:6px 14px;align-items:center;padding:10px 4px!important}
+html body .shell .view .economic-breakdown>span{min-width:0!important;flex:none!important;font-size:14px}
+html body .shell .view .economic-breakdown>span:first-child{font-weight:600;color:#eef0f2}
+html body .shell .view .economic-breakdown>span:nth-child(3){font:600 15px/1 var(--serif,Georgia,serif)!important;color:#f3ecd6!important;text-align:right}
+html body .shell .view .economic-breakdown>span:nth-child(n+4){color:#a6bac6!important;font-size:12.5px!important}
+html body .shell .view .economic-breakdown>span:nth-child(6){display:none}
+html body .shell .view .economic-breakdown .hb{display:block;height:10px;background:#1b2833;border-radius:5px;overflow:hidden}
+html body .shell .view .economic-breakdown .hb i{display:block;height:100%;border-radius:5px}
+html body .shell .view .el-c-rail :is(small,.el-note,.el-ph-meta){font-size:13px!important;line-height:1.5}
+html body .shell .view .el-c-rail .el-endorse-row{padding:8px 0}
+html body .shell .view .el-c-rail .el-endorse-row b{font-size:15px}
+html body .shell .view .el-c-rail .el-endorse-row button.s{font-size:13px!important;padding:6px 12px!important}
+html body .shell .view .el-c-rail .el-kicker{font-size:11px!important}
+html body .shell .view .el-c-rail .el-endorse-row button.s{white-space:nowrap;min-width:92px}
+html body .shell .view .el-c-main :is(.viz-note,figcaption,.el-context) :is(small,p){font-size:13px!important}
+
+/* Round 10: Elections sub-headings were 9.5px serif capitals; make them section labels, and bound the approval chart */
+html body .shell .view h3.el-subhead,html body .shell .view .el-subhead{font:700 12px/1.4 var(--sans,sans-serif)!important;letter-spacing:.12em!important;text-transform:uppercase;color:#d9bb81!important;margin:14px 0 6px!important}
+html body .shell .view .el-viz-chart svg,html body .shell .view .el-context .viz-chart svg{max-height:300px}
+html body .shell .view .el-event p,html body .shell .view .el-log .el-log-row,html body .shell .view .el-log li{font-size:14px!important;line-height:1.55}
+
+/* Round 11: Justice policy levers span the full width in three columns instead of a long narrow column */
+html body .shell .view[data-screen="Justice"] .economic-report>.c.just-draft{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px;margin-top:16px}
+html body .shell .view[data-screen="Justice"] .economic-report>.c.just-draft>h3,html body .shell .view[data-screen="Justice"] .economic-report>.c.just-draft>p{grid-column:1/-1}
+@media (max-width:1500px){html body .shell .view[data-screen="Justice"] .economic-report>.c.just-draft{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html body .shell .view[data-screen="Justice"] .economic-report>.c.just-draft .row{display:flex!important;align-items:flex-start;justify-content:space-between;gap:14px}
+html body .shell .view[data-screen="Justice"] .economic-report>.c.just-draft .row button{flex:none;margin:0}
+html body .shell .view[data-screen="Justice"] .economic-report>.c.just-draft .n>.row{flex-direction:row!important;align-items:flex-start!important}
+html body .shell .view[data-screen="Justice"] .economic-report>.c.just-draft .n>.row>span{flex:1 1 auto!important}
+/* Chamber: caucus strip and the record disclosure form one even row */
+html body .shell .view .lgx-a-grid:has(.lgx-caucus){align-items:stretch}
+html body .shell .view .lgx-a-grid>.lgx-record-all{padding:14px 16px;background:#0f1a24;border:1px solid #223240;border-radius:8px;align-self:stretch}
+html body .shell .view .lgx-a-grid>.lgx-record-all>summary{font-size:15px;color:#f3ecd6;cursor:pointer}
+
+/* Election night: the call. The result panel takes the winner's party light, the player's own win or loss colours the
+   headline, and (only when motion is allowed) the panel rises, the bars grow and the FINAL stamp lands. */
+html body .night.nv-a .nva-result{position:relative;overflow:hidden;isolation:isolate}
+html body .night.nv-a .nva-result::before{content:"";position:absolute;inset:0 0 auto 0;height:210px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 100% at 18% 0%,var(--nva-wash,#d3b36c33),transparent 70%)}
+html body .night.nv-a .nva-w-d{--nva-wash:#4f86d63d}
+html body .night.nv-a .nva-w-r{--nva-wash:#d4605a38}
+html body .night.nv-a .nva-w-i{--nva-wash:#d3b36c38}
+html body .night.nv-a .nva-k-win{border-color:#d9b765;box-shadow:inset 0 2px 0 #d9b765,0 0 0 1px #d9b76555,0 18px 60px #d9b7651f}
+html body .night.nv-a .nva-k-win .nva-result-head h3{color:#ffe9b0;text-shadow:0 0 28px #d9b76566}
+html body .night.nv-a .nva-k-win .nva-personal{color:#f2dca0}
+html body .night.nv-a .nva-k-win .nva-final-stamp{background:#d9b76526;border-color:#d9b765;color:#ffe9b0}
+html body .night.nv-a .nva-k-loss .nva-personal{color:#e7b9b0}
+html body .night.nv-a .nva-k-loss .nva-result-head h3{color:#eadfca}
+html body .night.nv-a .nva-row.is-winner{background:linear-gradient(90deg,#d9b76526,transparent 70%)}
+html body .night.nv-a .nva-row-bar i{transform-origin:left center}
+@media (prefers-reduced-motion:no-preference){
+  html body .night.nv-a .nva-result{animation:nva-rise .55s cubic-bezier(.2,.8,.2,1) both}
+  html body .night.nv-a .nva-row-bar i{animation:nva-grow .9s cubic-bezier(.2,.8,.2,1) .25s both}
+  html body .night.nv-a .nva-row:nth-child(2) .nva-row-bar i{animation-delay:.4s}
+  html body .night.nv-a .nva-row:nth-child(3) .nva-row-bar i{animation-delay:.55s}
+  html body .night.nv-a .nva-final-stamp{animation:nva-stamp .42s cubic-bezier(.2,1.6,.4,1) .85s both}
+  html body .night.nv-a .nva-result-head h3{animation:nva-rise .6s ease .15s both}
+  html body .night.nv-a .nva-k-win .nva-result-head h3{animation:nva-rise .6s ease .15s both,nva-glow 2.4s ease-in-out 1s 2}
+  @keyframes nva-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes nva-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes nva-stamp{from{opacity:0;transform:scale(1.7) rotate(-5deg)}to{opacity:1;transform:none}}
+  @keyframes nva-glow{50%{text-shadow:0 0 44px #d9b765aa}}
+}
+/* Reporting bar: the shared .meter rule replaced the gold fill with a see-through sheen, so 100% looked empty. */
+html body .night.nv-a .nva-meter{height:10px}
+html body .night.nv-a .nva-meter i{background:linear-gradient(90deg,#c6a466,#ecd098)!important;box-shadow:0 0 10px #ecd09855}
+
+/* Moments: signing and vetoing a bill. The memorable-achievement card takes on the weight of the act: a seal for a
+   signature, a stamp for a veto. Motion only when allowed. */
+html body .mm[data-mood] .mmc{position:relative;overflow:hidden}
+html body .mm[data-mood="law"] .mmc{border-top:5px solid #d9b765;box-shadow:0 0 0 1px #d9b76566,0 24px 70px #000a,0 0 90px #d9b76522}
+html body .mm[data-mood="law"] .mmc h2{color:#ffe9b0}
+html body .mm[data-mood="law"] .mmc::after{content:"\00A7";position:absolute;right:26px;top:128px;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font:700 34px var(--serif);color:#5a3b10;background:radial-gradient(circle at 35% 30%,#f3d98d,#c9a24e 55%,#8f6d27);box-shadow:0 3px 10px #0008,inset 0 0 0 3px #e9cc7d88;pointer-events:none}
+html body .mm[data-mood="veto"] .mmc{border-top:5px solid #c4574f;box-shadow:0 0 0 1px #c4574f55,0 24px 70px #000a,0 0 90px #c4574f1c}
+html body .mm[data-mood="veto"] .mmc .kick{color:#e49a92}
+html body .mm[data-mood="veto"] .mmc h2{color:#f2dbd6}
+html body .mm[data-mood="veto"] .mmc::after{content:"VETOED";position:absolute;right:22px;top:132px;padding:5px 12px;border:3px solid #c4574f;border-radius:4px;color:#e0766d;font:800 22px var(--sans);letter-spacing:.14em;transform:rotate(-9deg);background:#1a0f0f88;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  html body .mm[data-mood] .mmc{animation:mm-rise .5s cubic-bezier(.2,.8,.2,1) both}
+  html body .mm[data-mood="law"] .mmc::after{animation:mm-seal .5s cubic-bezier(.2,1.5,.4,1) .55s both}
+  html body .mm[data-mood="veto"] .mmc::after{animation:mm-stamp .38s cubic-bezier(.2,1.6,.4,1) .5s both}
+  @keyframes mm-rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+  @keyframes mm-seal{from{opacity:0;transform:scale(.3) rotate(-30deg)}to{opacity:1;transform:none}}
+  @keyframes mm-stamp{from{opacity:0;transform:rotate(-9deg) scale(2)}to{opacity:1;transform:rotate(-9deg) scale(1)}}
+}
+/* Taking office: a star seal and the gold frame of a signature. */
+html body .mm[data-mood="office"] .mmc{border-top:5px solid #d9b765;box-shadow:0 0 0 1px #d9b76566,0 24px 70px #000a,0 0 90px #d9b76522}
+html body .mm[data-mood="office"] .mmc h2{color:#ffe9b0}
+html body .mm[data-mood="office"] .mmc::after{content:"\2605";position:absolute;right:26px;top:128px;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font:700 30px var(--serif);color:#5a3b10;background:radial-gradient(circle at 35% 30%,#f3d98d,#c9a24e 55%,#8f6d27);box-shadow:0 3px 10px #0008,inset 0 0 0 3px #e9cc7d88;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){html body .mm[data-mood="office"] .mmc::after{animation:mm-seal .5s cubic-bezier(.2,1.5,.4,1) .55s both}}
+
+/* Moments: defeat. Sober, no seal; the card says what happened, what stays and what is next. */
+html body .mm[data-mood="lose"] .mmc{border-top:5px solid #8a7b84;box-shadow:0 0 0 1px #8a7b8466,0 24px 70px #000a}
+html body .mm[data-mood="lose"] .mmc h2{color:#e4dce0}
+html body .mm[data-mood="lose"] .mmc .kick{color:#bfb1b8}
+
+/* Executive: the governor's/president's hero below already carries the painting, so the title strip above it is a plain bar (no second picture). */
+html body .shell main.view[data-screen="Executive"]:has(.xg.cir-exec) > header.scene{background:linear-gradient(90deg,#101a24,#16222d)!important;min-height:0!important}
+html body .shell main.view[data-screen="Executive"]:has(.xg.cir-exec) > header.scene :is(.scene-paint,img,svg.scene-art){display:none!important}
+
+/* People banner: real chamber leaders as a row of portraits over the painting. */
+html body header.scene[data-k="people"]{position:relative}
+html body header.scene[data-k="people"] .people-strip{position:absolute;right:22px;bottom:14px;display:flex;gap:10px;z-index:3}
+html body header.scene[data-k="people"] .people-strip .ps{display:block;width:58px;height:58px;border-radius:50%;overflow:hidden;border:2px solid #d9b765;box-shadow:0 4px 14px #000a;background:#0d141b}
+html body header.scene[data-k="people"] .people-strip .ps :is(svg,img,.pt){width:100%!important;height:100%!important;display:block;border:0!important;border-radius:0!important;object-fit:cover}
+@media (max-width:1100px){html body header.scene[data-k="people"] .people-strip .ps:nth-child(n+5){display:none}}
+
+/* Laws with nothing enacted yet: the rules in force come first and the register of zeros is a quiet one-line strip. */
+html body .law-register-empty .law-register-summary{display:flex!important;gap:18px;flex-wrap:wrap}
+html body .law-register-empty .law-register-summary>div{display:flex;align-items:baseline;gap:8px;border:0!important;background:none!important;padding:2px 0!important;min-height:0!important}
+html body .law-register-empty .law-register-summary>div b{font-size:15px!important}
+
+/* New-career review: the file is plain text on the page, not a shifted outline box. */
+html body #stp .dossier{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;outline:0!important}
+html body #stp .dossier .stamp{display:none!important}
+html body #stp .dossier .kk{margin-top:14px}
+html body #stp .dossier::before,html body #stp .dossier::after{display:none!important}
+
+/* First day in office: the long explanation folds away so the first screen shows the first things to do. */
+html body .memo .fd-more{margin:2px 0 10px}
+html body .memo .fd-more>summary{cursor:pointer;color:#e8c56d;font-weight:600;font-size:14px;padding:4px 0}
+html body .memo .fd-more[open]>summary{margin-bottom:6px}
+html body .memo p>.hp{display:inline-grid!important;vertical-align:middle!important;margin:0 8px 0 4px!important;position:static!important;transform:none!important}
+
+/* Portrait step: simple filters and "Pick for me". */
+html body .pf-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 12px}
+html body .pf-filters .pf-fl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#bfa56a;margin-right:2px}
+html body .pf-filters .sp{flex:1}
+html body .pf-filters .pf-pick{border-color:#d9b765;color:#ffe9b0}
+html body .pf-none{padding:28px 4px}
+
+/* Laws: a long lawbook is a list of one-line records; provisions open on demand (the two newest start open). */
+html body .law-record .law-fold>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;cursor:pointer;padding:6px 0;list-style:none;color:#cdd6df}
+html body .law-record .law-fold>summary::-webkit-details-marker{display:none}
+html body .law-record .law-fold>summary::before{content:"\25B8";color:#d9b765;font-size:13px}
+html body .law-record .law-fold[open]>summary::before{content:"\25BE"}
+html body .law-record .law-fold-n{font-weight:600;color:#e8dfc8}
+html body .law-record .law-fold>summary .law-record-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;margin:0}
+html body .law-record{padding-top:10px;padding-bottom:8px}
+html body .law-record>h3{margin-bottom:2px}
+
+/* Stories in a long career: titles that fit, art that does not dominate, closed files folded. */
+html body main.view[data-screen="Stories"] article.case>h3,html body main.view[data-screen="Stories"] .ch67-card h2,html body main.view[data-screen="Stories"] .ch67-card h3.ch67-title{font-size:28px!important;line-height:1.2!important}
+html body main.view[data-screen="Stories"] article.case .case-art{max-height:110px;overflow:hidden;border-radius:6px}
+html body main.view[data-screen="Stories"] article.case.closed .case-art{display:none}
+html body main.view[data-screen="Stories"] article.case.closed{padding-top:12px;padding-bottom:12px}
+html body .law-record{padding:12px 20px 8px!important}
+html body .xg-q .xg-nom{border-top:0;padding-top:0}
+html body .xg-q .xg-nom .cand{padding:6px 0}
+html body .xg-q .xg-nom .xg-cands .cand{padding:6px 0}
+html body .xg-succ-b{display:flex;gap:14px;align-items:center;padding:10px 0}
+html body .xg-succ-b p{margin:6px 0 0;max-width:62ch}
+html body .mm[data-mood="removed"] .mmc{border-top:5px solid #9b4a4a;box-shadow:0 0 0 1px #9b4a4a66,0 24px 70px #000a}
+html body .mm[data-mood="removed"] .mmc h2{color:#f0dede}
+html body .mm[data-mood="removed"] .mmc .kick{color:#d9a0a0}
+
+html body .law-older{margin:14px 0}
+html body .law-older>summary{cursor:pointer;padding:12px 16px;border:1px solid #c8a24a55;background:#101a25;color:#e9d9a8;font-weight:700;list-style:revert}
+html body .law-older>summary b{color:#f2c14e;margin:0 4px}
+html body .xg-empty,html body .xg-pf.xg-empty{font-size:0!important;color:transparent!important;border-radius:6px!important;border:1px solid #2c3a4c!important;background:radial-gradient(circle at 50% 37%,#3c4c60 0 15%,transparent 16%),radial-gradient(ellipse at 50% 104%,#3c4c60 0 36%,transparent 37%),#16202c!important}
+html body .xg-cands .cand:nth-child(n+2){display:none}
+html body .xg-nom.all .xg-cands .cand{display:grid}
+html body .xg-more{display:block;margin:6px 0 0;padding:4px 0;font-size:12px;color:#c8a24a;background:none;border:0;cursor:pointer;text-decoration:underline}
+@media (min-width:1600px){
+ html body .xg-cands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+ html body .xg-cands .cand,html body .xg-cands .cand:nth-child(n+2){display:grid!important;grid-template-columns:56px minmax(0,1fr);grid-template-areas:"pf who" "act act";align-items:start;gap:8px 12px;padding:12px;border:1px solid #2c3a4c;border-radius:6px;background:#0f1a26}
+ html body .xg-cands .cand>:nth-child(1){grid-area:pf}
+ html body .xg-cands .cand>:nth-child(2){grid-area:who}
+ html body .xg-cands .cand>button{grid-area:act;justify-self:start}
+ html body .xg-nom .xg-more{display:none!important}
+}
+html body .case-pair{display:block}
+@media (min-width:1600px){
+ html body .case-pair{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 28px;align-items:start}
+}
+@media (min-width:1600px){
+ html body details.law-fold[open]::details-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;align-items:start}
+ html body details.law-fold[open]>.law-record-distribution{grid-column:1/-1}
+}
+/* The reporting period sits in the title block instead of floating over the picture's subject. */
+html body .report-hero .report-hero-heading .report-issue{position:static!important;display:inline-flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:baseline;gap:4px 10px!important;margin:8px 0 0!important;padding:0!important;border:0!important;background:none!important;max-width:none!important;width:auto!important;transform:none!important}
+html body .report-hero .report-hero-heading .report-issue small{font-size:11px!important;letter-spacing:.1em;text-transform:uppercase;color:#d9c48f!important}
+html body .report-hero .report-hero-heading .report-issue time{font:600 15px/1.2 var(--serif)!important;color:#eee0c6!important}
+html body .report-hero .report-hero-heading .report-issue span{display:none!important}
+/* Nation: the union count sits under the title instead of covering the globe. */
+html body .shell .editorial-hero[data-k="nation"] .hero-folio{flex-direction:row!important;flex-wrap:wrap;align-items:baseline!important;justify-self:start!important;width:fit-content!important;gap:3px 12px!important;min-width:0!important;max-width:none!important;border-left:0!important;border-top:2px solid #b79c69!important;padding:5px 12px!important;background:rgba(9,15,23,.86)!important;border-radius:0 0 3px 3px!important;position:static!important;margin-top:4px;grid-column:1!important;grid-row:2!important}
+html body .shell .editorial-hero[data-k="nation"] .hero-folio strong{font-size:clamp(18px,1.7vw,22px)}
+@media (min-width:1600px){
+ html body .xg-q .xg-nom .xg-cands .cand,html body .xg-q .xg-nom .xg-cands .cand:nth-child(n+2){padding:14px 16px!important}
+}
+html body .press-why{border:1px solid #3b4757;background:#0f1923;padding:12px 14px;border-radius:4px;font-family:var(--sans,sans-serif)}
+html body .press-why h4{margin:0 0 6px;font:700 13px/1.2 var(--sans,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:#e9d9a8}
+html body .press-why h5{margin:10px 0 4px;font:600 11px/1.2 var(--sans,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:#9fb0c0}
+html body .press-why .pw-row{display:grid;grid-template-columns:minmax(0,1fr) 84px 40px;gap:8px;align-items:center;font-size:12.5px;color:#d7e0e8;padding:2px 0}
+html body .press-why .pw-bar{position:relative;height:8px;background:#1a2634;border-radius:2px}
+html body .press-why .pw-bar:before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#5b6a7a}
+html body .press-why .pw-bar i{position:absolute;top:0;bottom:0;border-radius:2px}
+html body .press-why .pw-bar i.up{left:50%;background:#6fbf8a}
+html body .press-why .pw-bar i.dn{right:50%;background:#d0605e}
+html body .press-why b.up{color:#8fd1a6}html body .press-why b.dn{color:#e48b88}
+html body .press-why small{display:block;margin-top:10px;font-size:11px;line-height:1.4;color:#9fb0c0}
+html body .press-why{margin:14px 0 4px;max-width:640px}
+html body .press-why [role=list]{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));column-gap:26px}
+html body .press-why [role=list]>h5{grid-column:auto}
+/* centerpieces */
+html body .cp{margin:0 0 20px;padding:18px 22px;background:linear-gradient(180deg,#14212d,#0f1923);border:1px solid #33465a;border-radius:6px}
+html body .cp header{margin-bottom:12px}
+html body .cp .cp-kick{font:700 11px/1 var(--sans,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:#d9b866}
+html body .cp h2{margin:6px 0 0;font:600 24px/1.2 var(--serif,Georgia,serif);color:#f2eadb}
+html body .cp .cp-sr{position:absolute;left:-9999px}
+html body .cp .cp-scroll{overflow-x:auto}
+html body .cp table{border-collapse:collapse;width:100%;min-width:640px}
+html body .cp th,html body .cp td{padding:7px 6px;text-align:center;font:13px/1.2 var(--sans,sans-serif);color:#9fb0c0;border-bottom:1px solid #22313f}
+html body .cp tbody th{text-align:left;color:#e5ebf1;font-weight:600;white-space:nowrap;padding-right:18px}
+html body .cp tbody th small{display:block;font-weight:400;color:#8393a3;font-size:11px;margin-top:2px}
+html body .cp .now{background:rgba(217,184,102,.08);color:#d9b866;font-weight:700}
+html body .cp .cp-dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;margin-right:0}
+html body .cp .cp-held{background:#d9b866;box-shadow:0 0 0 3px rgba(217,184,102,.25)}
+html body .cp .cp-open{background:#4fb3a9}
+html body .cp .cp-wait{background:#6b7a8a}
+html body .cp .cp-fix{background:transparent;border:2px solid #d9a441;box-sizing:border-box}
+html body .cp .cp-barred{background:transparent;border:2px solid #6b7a8a}
+html body .cp .cp-leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font:12px/1 var(--sans,sans-serif);color:#9fb0c0;align-items:center}
+html body .cp .cp-leg .cp-dot{width:10px;height:10px;margin-right:6px}
+html body .cp .cp-leg small{margin-left:auto}
+html body .cp .cp-tl{list-style:none;margin:0;padding:6px 0 0;display:flex;gap:0;overflow-x:auto;position:relative}
+html body .cp .cp-tl li{flex:1 1 0;min-width:112px;position:relative;padding:22px 12px 0 0;font:13px/1.35 var(--sans,sans-serif);color:#d7e0e8;display:flex;flex-direction:column;gap:3px}
+html body .cp .cp-tl li:before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:#33465a}
+html body .cp .cp-tl li .cp-dot{position:absolute;left:0;top:2px;z-index:1}
+html body .cp .cp-tl li.cp-next:before{background:repeating-linear-gradient(90deg,#33465a 0 6px,transparent 6px 12px)}
+html body .cp .cp-tl time{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#d9b866}
+html body .cp .cp-tl li.cp-now{flex:1.4 1 0;min-width:150px;padding-top:0}
+html body .cp .cp-tl li.cp-now:before{top:28px}
+html body .cp .cp-face{width:56px;height:56px;border-radius:50%;overflow:hidden;border:2px solid #d9b866;display:block;position:relative;z-index:1;background:#14212d}
+html body .cp .cp-face svg,html body .cp .cp-face img{width:100%;height:100%;object-fit:cover}
+html body .cp td,html body .cp th{background:transparent!important}
+html body .cp td.now,html body .cp th.now{background:rgba(217,184,102,.08)!important}
+html body .cp tr{background:transparent!important}
+html body .cp .cp-dot{width:16px;height:16px}
+html body .cp .cp-leg .cp-dot{width:11px;height:11px}
+html body .cp.cp-career{padding:10px 18px 12px;margin:0 0 14px}
+html body .cp.cp-career .cp-tl{padding-top:0}
+html body .cp.cp-career .cp-tl li{padding-top:20px;gap:1px}
+html body .cp.cp-career .cp-tl li.cp-now{padding-top:0;justify-content:flex-start}
+html body .cp.cp-career .cp-face{width:44px;height:44px}
+html body .cp.cp-career .cp-tl li.cp-now:before{top:20px}
+html body .cp.cp-career .cp-tl li.cp-now time,html body .cp.cp-career .cp-tl li.cp-now span:last-child{padding-left:0}
+
+/* Energy and Drafting centerpieces */
+html body .cp-energy{display:grid;grid-template-columns:1.3fr 1fr;gap:16px 22px;margin:14px 0;padding:14px 16px;border:1px solid rgba(120,140,160,.3);border-radius:6px;background:rgba(18,26,36,.55)}
+html body .cp-energy h3,html body .cp-draft small{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+html body .cp-energy h3{margin:0 0 8px}
+html body .cp-energy .cpe-pipe{grid-column:1/-1}
+html body .cpe-cap{display:flex;height:26px;border-radius:4px;overflow:hidden;gap:2px}
+html body .cpe-cap i{display:block}
+html body .cpe-new{background:repeating-linear-gradient(45deg,var(--c) 0 4px,transparent 4px 8px) !important;outline:1px solid var(--c);outline-offset:-1px}
+html body .cpe-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:.74rem}
+html body .cpe-leg span{display:inline-flex;align-items:center;gap:5px}html body .cpe-leg i{width:10px;height:10px;border-radius:2px;display:inline-block}
+html body .cpe-gauge{position:relative;height:18px;border-radius:9px;background:linear-gradient(90deg,#7a3a30 0 27%,#8a6a2c 27% 50%,#2f5c40 50% 67%,#2a4b6a 67% 100%);margin:18px 0 4px}
+html body .cpe-band{position:absolute;top:-3px;bottom:-3px;border:1px solid #f0d88a;border-radius:4px}
+html body .cpe-mark{position:absolute;top:-8px;width:3px;height:34px;background:#fff;transform:translateX(-1px)}
+html body .cpe-mark b{position:absolute;top:-16px;left:-14px;font-size:.85rem;white-space:nowrap}
+html body .cpe-ticks{display:flex;justify-content:space-between;font-size:.7rem;opacity:.7}
+html body .cpe-pipe ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+html body .cpe-pipe li{display:grid;grid-template-columns:minmax(150px,1.2fr) 3fr 60px minmax(120px,1fr);align-items:center;gap:10px;font-size:.82rem}
+html body .cpe-nm{display:flex;align-items:center;gap:6px}html body .cpe-nm i{width:9px;height:9px;border-radius:2px;flex:none}
+html body .cpe-track{height:10px;background:rgba(255,255,255,.07);border-radius:5px;overflow:hidden}
+html body .cpe-track b{display:block;height:100%;background:#4f86b0;border-radius:5px;position:relative}
+html body .cpe-track u{position:absolute;left:0;top:0;bottom:0;background:#c49a3a;text-decoration:none}
+html body .cpe-y{font-weight:700;text-align:right}
+html body .cpe-pipe small,html body .cpe-note{opacity:.7;font-size:.72rem}
+html body .cp-draft{display:grid;grid-template-columns:minmax(160px,.8fr) 1.6fr 1.2fr;gap:14px 20px;margin:10px 0;padding:14px 16px;border:1px solid rgba(196,154,58,.45);border-radius:6px;background:rgba(40,32,16,.35)}
+html body .cp-draft small{display:block;opacity:.75;text-transform:none;letter-spacing:0;font-size:.74rem}
+html body .cpd-cost b{display:block;font-size:1.5rem;line-height:1.15;margin:4px 0}
+html body .cpd-win ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+html body .cpd-win li{display:grid;grid-template-columns:110px 1fr 56px;align-items:center;gap:8px;font-size:.8rem}
+html body .cpd-win li span:last-child{text-align:right;font-weight:600}
+html body .cpd-axis{position:relative;height:10px;background:rgba(255,255,255,.06);border-radius:3px}
+html body .cpd-axis::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:rgba(255,255,255,.4)}
+html body .cpd-axis b{position:absolute;top:0;bottom:0;border-radius:2px}
+html body .cpd-axis b.up{background:#3f9a5f}html body .cpd-axis b.dn{background:#b5503f}
+html body .cpd-vitals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+html body .cpd-v{padding:6px 8px;border-left:3px solid rgba(150,150,150,.5)}html body .cpd-v b{font-size:1.1rem;display:block}
+html body .cpd-g{border-left-color:#3f9a5f}html body .cpd-b{border-left-color:#b5503f}
+html body .cpd-vote{margin-top:12px}
+html body .cpd-bar{position:relative;height:10px;background:rgba(255,255,255,.08);border-radius:5px;margin:5px 0}
+html body .cpd-bar i{position:absolute;left:0;top:0;bottom:0;background:#4f86b0;border-radius:5px 0 0 5px}
+html body .cpd-bar u{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#fff}
+@media(max-width:1100px){html body .cp-energy,html body .cp-draft{grid-template-columns:1fr}html body .cpe-pipe li{grid-template-columns:1fr 2fr 56px}}
+/* centerpieces: economy, executive, courts */
+html body .cp h3{margin:0 0 8px;font:600 12px/1 var(--sans,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:#9fb0c0}
+html body .cp .cp-foot{display:block;margin-top:10px;font:12px/1.4 var(--sans,sans-serif);color:#9fb0c0}
+html body .cp .cp-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+html body .cp .cp-tile{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 14px;background:#0f1923;border:1px solid #2c3d4f;border-radius:5px;color:#8fa3b5}
+html body .cp .cp-tile .cp-tl-l{grid-column:1/3;font:600 11px/1 var(--sans,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:#9fb0c0}
+html body .cp .cp-tile b{font:600 30px/1.1 var(--serif,Georgia,serif);color:#f2eadb;grid-column:1}
+html body .cp .cp-tile svg{grid-column:2;grid-row:2/4;align-self:end}
+html body .cp .cp-tile .cp-tl-d{grid-column:1;font:12px/1.3 var(--sans,sans-serif);color:#b7c4d0}
+html body .cp .cp-tile.cp-t-g svg{color:#6fbf8a}html body .cp .cp-tile.cp-t-b svg{color:#e0a458}html body .cp .cp-tile.cp-t-n svg{color:#8fb4d9}
+@media (max-width:1100px){html body .cp .cp-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html body .cp .cp-ags{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 22px}
+html body .cp .cp-ag{display:grid;grid-template-columns:40px minmax(0,1fr) 90px 28px;gap:10px;align-items:center;padding:4px 0;border-bottom:1px solid #22313f}
+html body .cp .cp-ag-f{width:40px;height:40px;border-radius:50%;overflow:hidden;display:block;background:#1a2634}
+html body .cp .cp-ag-f svg,html body .cp .cp-ag-f img{width:100%;height:100%;object-fit:cover}
+html body .cp .cp-vac{display:flex;width:100%;height:100%;align-items:center;justify-content:center;border:2px dashed #6b7a8a;border-radius:50%;color:#9fb0c0;font-style:normal;box-sizing:border-box}
+html body .cp .cp-ag-t b{display:block;font:600 13px/1.2 var(--sans,sans-serif);color:#e5ebf1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .cp .cp-ag-t small{display:block;font:12px/1.3 var(--sans,sans-serif);color:#9fb0c0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .cp .cp-ag-bar{height:8px;border-radius:2px;background:#1a2634;overflow:hidden}
+html body .cp .cp-ag-bar i{display:block;height:100%}
+html body .cp .cp-ag-bar.cp-t-g i{background:#6fbf8a}html body .cp .cp-ag-bar.cp-t-w i{background:#d9b866}html body .cp .cp-ag-bar.cp-t-b i{background:#d0605e}
+html body .cp .cp-ag-n{font:600 13px/1 var(--sans,sans-serif);color:#e5ebf1;text-align:right}
+html body .cp .cp-court-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+@media (max-width:1000px){html body .cp .cp-court-grid{grid-template-columns:1fr}}
+html body .cp .cp-bench{display:flex;gap:3px;height:38px}
+html body .cp .cp-seg{display:flex;align-items:center;justify-content:center;gap:5px;font:12px/1 var(--sans,sans-serif);color:#0f1720;border-radius:3px;min-width:28px;white-space:nowrap;overflow:hidden}
+html body .cp .cp-seg b{font-size:15px}
+html body .cp .cp-lib{background:#7fa8d6}html body .cp .cp-mid{background:#b9b3a3}html body .cp .cp-con{background:#d28f80}
+html body .cp .cp-vac2{background:transparent;border:2px dashed #6b7a8a;color:#c4d1db}
+html body .cp .cp-stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+html body .cp .cp-stages li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;background:#0f1923;border:1px solid #2c3d4f;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%);font:12px/1.2 var(--sans,sans-serif);color:#9fb0c0;text-align:center}
+html body .cp .cp-stages li b{font:600 22px/1 var(--serif,Georgia,serif);color:#9fb0c0}
+html body .cp .cp-stages li.on{border-color:#d9b866}html body .cp .cp-stages li.on b{color:#f2eadb}
+html body .xg>.cp,html body .xg .cp.cp-exec{grid-column:1/-1;width:auto;margin:0 0 14px}
+html body .cp.cp-exec header{display:block}
+html body .xg .cp.cp-exec{display:block!important;flex:none!important}
+html body .xg .cp.cp-exec .cp-ag-t b{font:600 13px/1.2 var(--sans,sans-serif)!important;color:#e5ebf1!important;letter-spacing:0!important;text-transform:none!important}
+html body .xg .cp.cp-exec .cp-ags{display:grid!important}
+html body .xg .cp.cp-exec h2{font:600 24px/1.2 var(--serif,Georgia,serif)!important}
+/* centerpieces: people, chamber, record */
+html body .cp-circle svg,html body .cp-record svg{width:100%;height:auto;max-height:360px;display:block}
+html body .cp .cp-ring{fill:none;stroke:#26384a;stroke-dasharray:3 5}
+html body .cp .cp-me{fill:#d9b866;stroke:#f2eadb;stroke-width:2}
+html body .cp .cp-me-t{fill:#d9b866;font:700 12px var(--sans,sans-serif)}
+html body .cp .cp-n{cursor:pointer;outline:none}
+html body .cp .cp-n line{stroke:#33465a;stroke-width:1.4}
+html body .cp .cp-n.w circle{fill:#4fb3a9;stroke:#0f1923;stroke-width:2}
+html body .cp .cp-n.c circle{fill:#d0605e;stroke:#0f1923;stroke-width:2}
+html body .cp .cp-n.w line{stroke:#2f6b68}html body .cp .cp-n.c line{stroke:#7a3b3b}
+html body .cp .cp-n text{fill:#d7e0e8;font:12px var(--sans,sans-serif)}
+html body .cp .cp-n:hover circle,html body .cp .cp-n:focus circle{stroke:#f2eadb}
+html body .cp .cp-need{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed #f2eadb}
+html body .cp .cp-need em{position:absolute;top:-16px;left:-10px;font:700 12px/1 var(--sans,sans-serif);font-style:normal;color:#f2eadb}
+html body .cp .cp-ch-bar{margin-top:18px;height:42px}
+html body .cp-record .cp-g{stroke:#22313f}
+html body .cp-record svg text{fill:#8393a3;font:11px var(--sans,sans-serif)}
+html body .cp-record .cp-area{fill:rgba(79,179,169,.15)}
+html body .cp-record .cp-line{fill:none;stroke:#4fb3a9;stroke-width:2.5;stroke-linejoin:round}
+html body .cp-record .cp-m line{stroke:#d9b866;stroke-dasharray:2 3;opacity:.7}
+html body .cp-record .cp-m path{fill:#d9b866;stroke:#0f1923;stroke-width:1}
+
+/* Who decides your next bill (Chamber, your desk) */
+html body .lgx-path{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:1px solid rgba(120,100,60,.35)}
+html body .lgx-path li{padding:9px 12px 10px;border-left:3px solid rgba(120,100,60,.35);display:flex;flex-direction:column;gap:3px;min-width:0}
+html body .lgx-path li small{font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;opacity:.75}
+html body .lgx-path li b{font-size:.92rem;line-height:1.25}
+html body .lgx-path li span{font-size:.78rem;line-height:1.35;opacity:.85}
+html body .lgx-path-done{border-left-color:#4f7f5a !important}
+html body .lgx-path-next{border-left-color:#c49a3a !important}
+html body .lgx-path-risk{border-left-color:#a8452f !important}
+html body .lgx-path-later{border-left-color:rgba(120,100,60,.35) !important;opacity:.85}
+
+/* Laws and Stories centerpieces */
+html body .cp-laws{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin:14px 0}
+html body .cp-laws h3,html body .cp-stories h3{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px;opacity:.85}
+html body .cpl-cols{display:flex;align-items:flex-end;gap:8px;height:150px;border-bottom:1px solid rgba(180,160,110,.35)}
+html body .cpl-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+html body .cpl-stack{width:100%;max-width:46px;display:flex;flex-direction:column;min-height:4px;max-height:calc(100% - 38px)}
+html body .cpl-stack i{display:block;min-height:3px}
+html body .cpl-n{font-weight:700;font-size:.85rem;margin-bottom:3px}
+html body .cpl-y{font-size:.7rem;opacity:.7;margin-top:4px;position:absolute;transform:translateY(22px)}
+html body .cpl-col{position:relative}
+html body .cpl-cols{margin-bottom:26px}
+html body .cpl-s,html body .cpl-key .cpl-s{background:#4f86b0}
+html body .cpl-f,html body .cpl-key .cpl-f{background:#c49a3a}
+html body .cpl-o,html body .cpl-key .cpl-o{background:#8b6bb0}
+html body .cpl-key,html body .cpl-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.74rem;opacity:.9;margin-top:6px}
+html body .cpl-key span,html body .cpl-leg span{display:inline-flex;align-items:center;gap:5px}
+html body .cpl-key i,html body .cpl-leg i{width:10px;height:10px;display:inline-block;border-radius:2px}
+html body .cpl-bar{display:flex;height:16px;border-radius:3px;overflow:hidden;gap:2px}
+html body .cpl-bar i{display:block}
+html body .cpl-st-inforce{background:#4f9a6a}html body .cpl-st-sched{background:#7aa7d9}html body .cpl-st-susp{background:#d9a441}html body .cpl-st-struck{background:#b55a5a}
+html body .cpl-st-repealed{background:#8a8a8a}html body .cpl-st-ended{background:#6e7a86}html body .cpl-st-carried{background:#5fb0a6}html body .cpl-st-unres{background:#a07fb0}
+html body .cpl-new{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+html body .cpl-new li{display:flex;flex-direction:column;border-left:3px solid #c49a3a;padding-left:9px}
+html body .cpl-new small{opacity:.7;font-size:.72rem}
+html body .cp-laws .cpl-side h3:nth-of-type(2){margin-top:16px}
+html body .cp-stories{margin:12px 0}
+html body .cp-stories h3 small{margin-left:10px;opacity:.65;text-transform:none;letter-spacing:0}
+html body .cps-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+html body .cps-card{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid rgba(120,130,150,.35);border-top:3px solid var(--k);border-radius:4px;background:rgba(20,28,40,.6)}
+html body .cps-decide{background:rgba(60,45,20,.5);border-color:var(--k)}
+html body .cps-ic{color:var(--k);display:flex}
+html body .cps-kind{font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;opacity:.75}
+html body .cps-card b{font-size:.88rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body .cps-clock{display:flex;align-items:center;gap:8px;margin-top:auto;font-size:.74rem}
+html body .cps-pips{display:inline-flex;gap:3px}
+html body .cps-pips i{width:14px;height:6px;border-radius:2px;background:rgba(255,255,255,.15)}
+html body .cps-pips i.on{background:var(--k)}
+html body .cps-wait{opacity:.7}
+@media(max-width:1100px){html body .cp-laws{grid-template-columns:1fr}}
+
+/* Justice, Nation and Press centerpieces */
+html body .cp-justice,html body .cp-nation,html body .cp-press{margin:12px 0;padding:14px 16px;border:1px solid rgba(120,140,160,.3);border-radius:6px;background:rgba(18,26,36,.55)}
+html body .cp-justice h3,html body .cp-nation h3,html body .cp-press h3{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;margin:0 0 10px;opacity:.85}
+html body .cpj-row{list-style:none;margin:0;padding:0;display:flex;align-items:stretch;gap:0}
+html body .cpj-s{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-top:3px solid #4f9a6a;background:rgba(255,255,255,.03)}
+html body .cpj-s.cpj-warn{border-top-color:#d9a441}html body .cpj-s.cpj-bad{border-top-color:#b5503f}
+html body .cpj-s small{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+html body .cpj-s b{font-size:1.5rem;line-height:1.1}
+html body .cpj-s span{font-size:.74rem;opacity:.8;min-height:2.1em}
+html body .cpj-s em{font-style:normal;font-size:.74rem;opacity:.85}
+html body .cpj-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin:4px 0}
+html body .cpj-bar i{display:block;height:100%;border-radius:3px;background:#4f9a6a}
+html body .cpj-warn .cpj-bar i{background:#d9a441}html body .cpj-bad .cpj-bar i{background:#b5503f}
+html body .cpj-arr{display:flex;align-items:center;padding:0 5px;font-size:1.6rem;opacity:.5}
+html body .cp-nation ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}
+html body .cp-nation li{display:grid;grid-template-columns:110px 1fr 64px;grid-template-rows:auto auto;align-items:center;gap:0 10px}
+html body .cpn-l{font-size:.8rem}html body .cp-nation li b{text-align:right}
+html body .cp-nation li small{grid-column:2/4;font-size:.7rem;opacity:.7}
+html body .cpn-track{position:relative;height:10px;border-radius:5px;background:rgba(255,255,255,.08)}
+html body .cpn-track i,html body .cpn-key i{position:absolute;top:-3px;width:4px;height:16px;border-radius:2px;transform:translateX(-2px)}
+html body .cpn-avg{background:rgba(255,255,255,.55)}
+html body .cpn-me{width:12px !important;height:12px !important;border-radius:50% !important;top:-1px !important;transform:translateX(-6px) !important;border:2px solid #0b121a}
+html body .cpn-me.g{background:#4f9a6a}html body .cpn-me.b{background:#b5503f}html body .cpn-me.n{background:#8fb7d6}
+html body .cpn-key{font-size:.7rem;opacity:.75;margin:10px 0 0}
+html body .cpn-key i{position:static;display:inline-block;vertical-align:middle;margin:0 4px 0 10px;transform:none}
+html body .cpn-key .cpn-me{transform:none !important}
+html body .cpp-grid{display:grid;grid-template-columns:150px 1fr 30px}
+html body .cpp-qs,html body .cpp-cells{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
+html body .cpp-qs small{font-size:.62rem;opacity:.7;text-align:center;white-space:nowrap}
+html body .cp-press ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+html body .cp-press li{display:grid;grid-template-columns:150px 1fr 30px;align-items:center;font-size:.8rem}
+html body .cpp-c{display:block;height:22px;border-radius:3px;background:rgba(196,154,58,calc(.08 + var(--a) * .8));font-style:normal;font-size:.72rem;text-align:center;line-height:22px}
+html body .cp-press li b{text-align:right;opacity:.8}
+@media(max-width:1100px){html body .cp-nation ul{grid-template-columns:1fr}html body .cpj-row{flex-wrap:wrap}html body .cpj-s{flex:1 1 40%}html body .cpj-arr{display:none}}
+html body .cp-justice ~ .justice-kpis{display:none}
+
+/* Shared faces and maps */
+html body .cpf{display:inline-flex;border-radius:50%;overflow:hidden;box-sizing:border-box;border:2px solid rgba(160,170,185,.55);background:#101820;flex:none}
+html body .cpf svg,html body .cpf img{width:100%;height:100%;display:block;border-radius:50%}
+html body .cpf-d{border-color:#4f86b0}html body .cpf-r{border-color:#b5503f}
+html body .cpf-g{border-color:#4f9a6a}html body .cpf-w{border-color:#d9a441}html body .cpf-b{border-color:#b5503f}
+html body .cpf-vac{align-items:center;justify-content:center;font-style:normal;opacity:.6}
+html body .cp .cp-road-h{display:flex !important;justify-content:space-between;align-items:center;gap:20px}
+html body .cp-map{margin:0;width:230px;flex:none;text-align:center}
+html body .cp-map svg{width:100%;height:auto;max-height:130px;border-radius:4px}
+html body .cp-map figcaption{font-size:.7rem;opacity:.75;margin-top:2px}
+html body .lgx-path-faces{display:flex;align-items:center;gap:4px;margin-top:6px;flex-wrap:wrap}
+html body .lgx-path-faces .cpf{margin-left:-6px}html body .lgx-path-faces .cpf:first-child{margin-left:0}
+html body .lgx-path-faces small{margin-left:8px;font-size:.7rem;opacity:.8;text-transform:none;letter-spacing:0}
+html body .cp-bench-faces{display:flex;flex-wrap:wrap;gap:8px 14px;margin:4px 0 14px}
+html body .cp-bf{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:56px}
+html body .cp-bf small{font-size:.68rem;opacity:.8}
+html body .cp-circle foreignObject .cpf{display:flex}
+html body .cps-ic .cpf{width:34px;height:34px}
+/* faces and value maps (round 13) */
+html body .office-row{display:flex;gap:12px;align-items:flex-start}
+html body .office-row>div{flex:1;min-width:0}
+html body .office-face{flex:none}
+html body .law-sponsor{display:inline-flex;align-items:center;gap:6px;margin-left:10px;vertical-align:middle;font-weight:400}
+html body .law-sponsor small{font-size:.72rem;opacity:.75}
+html body .cpl-new li{position:relative}
+html body .cpl-new li .law-sponsor{margin:0 8px 0 0;float:left}
+html body .press-side-face{float:left;margin:2px 10px 4px 0}
+html body .cp-valmap{margin:0}
+html body .cp-valmap figcaption{font-size:.72rem;opacity:.85;margin-top:4px;line-height:1.35}
+html body .cpv-key{display:flex;align-items:center;gap:6px;margin-bottom:3px;font-size:.7rem}
+html body .cpv-key i{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,rgb(63,143,138),rgb(216,195,122),rgb(200,88,77))}
+html body .cp-econ{display:grid;grid-template-columns:1fr minmax(240px,320px);gap:6px 20px}
+html body .cp-econ>header,html body .cp-econ>.cp-foot{grid-column:1}
+html body .cp-econ>.cp-tiles{grid-column:1}
+html body .cp-econ>.cp-valmap{grid-column:2;grid-row:1/4;align-self:center}
+html body .cp-energy>.cp-valmap{grid-column:1/-1;max-width:420px}
+@media(max-width:1100px){html body .cp-econ{grid-template-columns:1fr}html body .cp-econ>.cp-valmap{grid-column:1;grid-row:auto}}
+html body .cp-econ .cp-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+html body .cp-econ .cp-tile{min-width:0;overflow:hidden}
+html body .cp-energy .cpe-pipe{grid-column:1}
+html body .cp-energy>.cp-valmap{grid-column:2;grid-row:2;max-width:none;justify-self:end;width:min(100%,340px)}
+@media(max-width:1100px){html body .cp-energy>.cp-valmap{grid-column:1;grid-row:auto;justify-self:start}}
+html body .mp .mp-index button[data-mp=story] .cpf{flex:none;margin-left:.3em}
+html body .mp .mp-index button[data-mp=story]:has(>.cpf){display:grid !important;grid-template-columns:34px minmax(0,1fr);column-gap:12px;align-items:start}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-index button[data-mp="story"]:has(>.cpf){grid-template-columns:34px minmax(0,1fr) !important;column-gap:12px !important}
+html body .cps-who{display:block;font-size:.72rem;opacity:.75;margin-top:2px}
+html body .office-face{display:flex;flex-direction:column;align-items:center;gap:2px;max-width:72px;text-align:center}
+html body .office-face .cps-who{font-size:.64rem;line-height:1.2;margin:0}
+/* Stories: the file strip stays compact so the first waiting choice is on screen on a short desktop window (1280x720). */
+html body .cp-stories{margin:8px 0}
+html body .cp-stories h3{margin-bottom:6px}
+html body .cps-card{display:grid;grid-template-columns:auto 1fr;column-gap:8px;row-gap:2px;padding:8px 10px;align-items:center}
+html body .cps-card .cps-ic{grid-row:1/3;grid-column:1}
+html body .cps-card .cps-kind{grid-column:2}
+html body .cps-card b{grid-column:2}
+html body .cps-card .cps-who,html body .cps-card .cps-clock{grid-column:1/-1}
+html body .cps-card .cps-clock{margin-top:2px}
+@media(max-height:800px){html body .cps-card .cps-who{display:none}}
+@media(max-height:800px){html body .cps-list{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);overflow-x:auto;padding-bottom:4px}}
+@media(max-height:800px){html body .cp-stories{margin:6px 0 4px}html body .cps-card{padding:6px 10px}}

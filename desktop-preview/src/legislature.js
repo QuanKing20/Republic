@@ -179,7 +179,7 @@ const LGX = (() => {
   function memberFinder(st) {
     const M = members(st.ch).slice().sort((a, b) => String(a.nm).localeCompare(String(b.nm)));
     const fname = m => (typeof FNAME === "function" && m.fac != null ? FNAME(m.fac) : "");
-    return `<div class="lgx-finder"><label for="lgx-member">Find a member</label><select id="lgx-member" aria-label="Find a member by name"><option value="">Find a member…</option>${M.map(m => `<option value="${m.id}">${E(m.nm)} · ${E(m.p)}${fname(m) ? " · " + E(fname(m)) : ""}${m.st ? " · " + E(m.st) : ""}</option>`).join("")}</select><button type="button" id="lgx-profile" class="lgx-btn secondary small" onclick="LGX.openMember()">Open profile</button></div>`;
+    return `<div class="lgx-finder"><label for="lgx-member">Find a member</label><select id="lgx-member" aria-label="Find a member by name" onchange="LGX.memberPicked(this)"><option value="">Find a member…</option>${M.map(m => `<option value="${m.id}">${E(m.nm)} · ${E(m.p)}${fname(m) ? " · " + E(fname(m)) : ""}${m.st ? " · " + E(m.st) : ""}</option>`).join("")}</select><button type="button" id="lgx-profile" class="lgx-btn secondary small" onclick="LGX.openMember()" aria-disabled="true" title="Choose a member first">Open profile</button></div>`;
   }
 
   function seatingMarkup(st, mode, b) {
@@ -218,7 +218,7 @@ const LGX = (() => {
     const myCs = ((G.cm && G.cm[st.ch]) || []).filter(c => (c.mem || []).includes(0));
     return `<section class="lgx-panel lgx-leaders" aria-label="Leadership">
       <h2>Leadership</h2>
-      <div class="lgx-leader-list">${ldrCard(who(st.ld.lead), (typeof LEADN !== "undefined" && LEADN[st.ch]) || "Leader")}${ldrCard(who(st.ld.min), "Minority leader")}${ldrCard(exec, fed(st.ch) ? "President" : "Governor")}</div>
+      <div class="lgx-leader-list">${ldrCard(who(st.ld.lead), (typeof LEADN !== "undefined" && LEADN[st.ch]) || "Leader")}${ldrCard(who(st.ld.min), "Minority leader")}${ldrCard(exec, fed(st.ch) ? "President" : "Governor")}${st.ch === "USS" && typeof vpOf === "function" && vpOf() ? ldrCard(vpOf(), "Vice President · presides, breaks ties") : ""}</div>
       <p class="lgx-rule">${E(ruleOf(st.ch))}</p>
       ${st.mine && !myCs.length ? `<p class="lgx-note">You hold no committee seat in this chamber.</p>` : ""}
     </section>`;
@@ -235,11 +235,14 @@ const LGX = (() => {
 
   function figuresA(st, b) {
     const p = b ? projected(b, st.ch) : null;
+    /* Presentation: a long bill title ends on a word boundary with an ellipsis
+       instead of being cut mid-word ("... Act of th"). Same 28-character cap. */
+    const tn = b ? (b.t.length > 26 ? b.t.slice(0, 26).replace(/\s+\S*$/, "").replace(/\s+(of|and|the|to|for|in|on|a|an)$/, "") + "…" : b.t) : "";
     return `<dl class="lgx-figures">
       <div><dt>Seats</dt><dd><b>${st.M.length}</b><small>${st.d} D · ${st.M.length - st.d} R</small></dd></div>
       <div><dt>Majority</dt><dd><b>${need(st.ch)}</b><small>of ${st.M.length} seats</small></dd></div>
       ${st.ch === "USS" ? `<div><dt>Cloture</dt><dd><b>60</b><small>Yeas to end debate</small></dd></div>` : ""}
-      <div><dt>Projected ${p && p.committee ? "yea in committee" : "yea"}</dt><dd><b>${p ? p.y : "—"}</b><small>${p ? `${E(b.t.slice(0, 28))} · ${p.need} of ${p.tot} needed` : "no bill in focus"}</small></dd></div>
+      <div><dt>Projected ${p && p.committee ? "yea in committee" : "yea"}</dt><dd><b>${p ? p.y : "—"}</b><small>${p ? `${E(tn)} · ${p.need} of ${p.tot} needed` : "no bill in focus"}</small></dd></div>
       ${st.mine ? `<div><dt>Your schedule</dt><dd><b>${slots()}</b><small>slot${slots() === 1 ? "" : "s"} left this quarter</small></dd></div>` : ""}
     </dl>`;
   }
@@ -315,13 +318,78 @@ const LGX = (() => {
     return `<section class="lgx-panel lgx-caucus" aria-label="Caucuses"><h2>Caucuses</h2><div class="lgx-caucus-list">${rows}</div></section>`;
   }
 
+  /**
+   * Who decides this bill next: the committee chair, the committee, the floor, then the other chamber. Every step that has
+   * not happened yet is a likelihood and is worded as one. The chair step reuses chairOutlook() from the drafting desk, so the
+   * two screens can never disagree. Pure: reads state, creates nothing, consumes no random numbers.
+   */
+  /**
+   * The U.S. Senate needs 60 Yeas to end a filibuster (congress.js floor()); 51 only passes a bill that is a budget vehicle
+   * the majority party can take through reconciliation, or one where cloture has already been invoked. Returns null elsewhere.
+   */
+  function senateGate(b, ch, p) {
+    if (ch !== "USS") return null;
+    if (b.clo) return { state: p.y >= p.need ? "next" : "risk", line: "Cloture has already been invoked, so a simple majority decides it." };
+    const ld = G.ld && G.ld[ch], recon = !!ld && b.sp && b.sp.p === ld.maj && (b.p || []).some(x => typeof FISC !== "undefined" && FISC.includes(x.t));
+    if (p.y >= 60 && p.y <= 63) return { state: "risk", line: `Right at the 60-vote line: ${p.y} are projected Yea and 60 are needed to end a filibuster. The projection runs a few Yeas high because Not Voting and Present are left out, so this could fall short.` };
+    if (p.y >= 60) return { state: "next", line: `Likely, not counted: ${p.y} are projected Yea, and 60 are needed to end a filibuster.` };
+    if (recon) return { state: p.y >= p.need ? "next" : "risk", line: `Likely, not counted: 51 would pass it, and 60 are needed to end a filibuster. As a budget bill from the majority party it could go through reconciliation, which needs only 51.` };
+    return { state: "risk", line: `Likely, not counted: 51 would pass it, but 60 are needed to end a filibuster. ${p.y} are projected Yea.` };
+  }
+
+  /** The members who could still go either way on this bill, closest to the line first. Pure: reads votes, creates nothing. */
+  function swingOf(b, ch, committee, n) {
+    const C = committee && b.cm && G.cm && G.cm[ch] && typeof cmte === "function" ? cmte(ch, b.cm) : null;
+    const M = (C ? C.mem.map(who) : members(ch)).filter(m => m && !m.P), bb = bv(b, (b.ver && b.ver[ch]) || b.p);
+    return M.map(m => [m, Math.abs(vote(m, bb))]).sort((x, y) => x[1] - y[1] || x[0].id - y[0].id).slice(0, n).map(x => x[0]);
+  }
+
+  function billPath(b) {
+    if (!b || !["committee", "calendar", "conference"].includes(b.st)) return null;
+    const ch = b.ch, steps = [];
+    const C = b.cm && G.cm && G.cm[ch] && typeof cmte === "function" ? cmte(ch, b.cm) : null;
+    const chair = C ? who(C.chair) : null;
+    const yeaWord = p => `${p.y} of ${p.tot} likely Yea` + (p.y * 2 > p.tot ? "" : ", short of a majority");
+    if (b.st === "committee" && C) {
+      let cs;
+      if (b.hn) cs = { state: "done", head: "Chair has held the hearing", line: `${E(C.nm)} Committee, Chair ${E(chair ? chair.nm : "")}.` };
+      else if (b.hd) cs = { state: "next", head: "Hearing scheduled", line: `Chair ${E(chair ? chair.nm : "")} set a hearing for ${E(typeof qlab === "function" ? qlab(b.hd) : "next quarter")}.` };
+      else {
+        const o = typeof chairOutlook === "function" ? chairOutlook(b.ver[ch] || b.p, ch, b.t) : null;
+        cs = o ? { state: o.ok ? "next" : "risk", head: o.p >= .85 ? "Chair: very likely" : o.p > .15 ? "Chair: could go either way" : "Chair: unlikely", line: E(o.line.split(/ The chair looks again| A chair is less/)[0].replace(/[.”]+$/, m => m.includes("”") ? "”" : ".")), p: o.p }
+          : { state: "next", head: "Committee chair", line: `${E(C.nm)} Committee decides whether to hear it.` };
+      }
+      cs.faces = chair ? [chair] : [];
+      steps.push(Object.assign({ who: "Committee chair" }, cs));
+      const cp = projected(b, ch);
+      steps.push({ who: "Committee vote", faces: swingOf(b, ch, true, 4), state: cp.y >= cp.need ? "next" : "risk", head: yeaWord(cp), line: `Likely, not counted: the ${E(C.nm)} Committee needs ${cp.need} of ${cp.tot}. Members can still change their minds.` });
+    }
+    if (b.st !== "conference") {
+      const fp = projected(Object.assign({}, b, { st: "calendar" }), ch), sv = senateGate(b, ch, fp);
+      steps.push({ who: `${CHN[ch]} floor`, faces: swingOf(b, ch, false, 4), state: sv ? sv.state : fp.y >= fp.need ? "next" : "risk", head: yeaWord(fp), line: sv ? sv.line : `Likely, not counted: needs ${fp.need} of ${fp.tot}${fp.u ? `; ${fp.u} are undecided` : ""}.` });
+    }
+    const o = typeof oth === "function" ? oth(ch) : null;
+    if (o && !(b.pass && b.pass[o]) && (b.org === ch || b.st === "conference")) {
+      const op = projected(Object.assign({}, b, { st: "calendar", ch: o, ver: Object.assign({}, b.ver, { [o]: b.ver[o] || b.ver[ch] || b.p }) }), o);
+      const ov = senateGate(b, o, op);
+      steps.push({ who: `${CHN[o]}`, state: ov ? (ov.state == "next" ? "later" : ov.state) : op.y >= op.need ? "later" : "risk", head: yeaWord(op), line: (ov ? ov.line + " " : "") + "Only matters if this chamber passes it first." });
+    }
+    return steps;
+  }
+
+  function billPathH(b) {
+    const steps = billPath(b);
+    if (!steps || !steps.length) return "";
+    return `<ol class="lgx-path" aria-label="Who decides this bill next, as likelihoods">${steps.map(s => `<li class="lgx-path-${s.state}"><small>${E(s.who)}</small><b>${E(s.head)}</b><span>${s.line}</span>${s.faces && s.faces.length && typeof cpFace === "function" ? `<div class="lgx-path-faces" aria-label="${s.who === "Committee chair" ? "The chair" : "Closest to the line"}">${s.faces.map(m => cpFace(m, 34, m.p === "D" ? "d" : m.p === "R" ? "r" : "", `${m.nm} (${m.p})`)).join("")}<small>${s.who === "Committee chair" ? E(s.faces[0].nm) : "Could go either way"}</small></div>` : ""}</li>`).join("")}</ol>`;
+  }
+
   function ownBillsPanel(st, variant) {
     if (!st.mine) return "";
     const mine = ownBills(st);
     const open = G.foc && mine.some(b => b.id === G.foc);
     const head = `<header class="lgx-panel-head"><div><h2>${variant === "A" ? "Your legislation" : "Your desk"}</h2><p class="lgx-sub">Bills you have introduced in the ${E(CHN[st.ch])}. Open a campaign to work votes, amendments and the whip count.</p></div><div class="lgx-head-acts"><span class="lgx-chip">${slots()} slot${slots() === 1 ? "" : "s"} left</span>${mine.length ? `<button type="button" class="lgx-btn" onclick="tab='Draft';render()">Draft a bill</button>` : ""}</div></header>`;
     if (!mine.length) return `<section class="lgx-panel lgx-own" aria-label="Your legislation">${head}<div class="lgx-empty"><p>No bill of yours is before the ${E(CHN[st.ch])} yet. Write a proposal, check what it costs, then file it.</p><button type="button" class="lgx-btn" onclick="tab='Draft';render()">Draft a bill</button></div></section>`;
-    return `<section class="lgx-panel lgx-own" aria-label="Your legislation">${head}<div class="lgx-cards">${mine.map(b => `<article class="lgx-bill-card${open && G.foc === b.id ? " focused" : ""}" id="lgx-bill-${b.id}" data-bill="${b.id}">${bCard(b)}</article>`).join("")}</div></section>`;
+    return `<section class="lgx-panel lgx-own" aria-label="Your legislation">${head}<div class="lgx-cards">${mine.map(b => `<article class="lgx-bill-card${open && G.foc === b.id ? " focused" : ""}" id="lgx-bill-${b.id}" data-bill="${b.id}">${bCard(b)}${billPathH(b)}</article>`).join("")}</div></section>`;
   }
 
   function businessList(st, limit) {
@@ -333,7 +401,7 @@ const LGX = (() => {
         <div class="lgx-biz-main"><b>${E(b.t)}</b><small>${E(sponsor(b))}${b.cm ? " · " + E(cmLabel(b)) : ""}</small></div>
         <span class="lgx-stage s-${E(b.st)}">${E(stageName(b))}</span>
         <div class="lgx-biz-proj">${p ? `<b>${p.y}</b><small>of ${p.tot} likely yea</small>` : `<small>${E(b.st === "committee" ? "in committee" : "in conference")}</small>`}</div>
-        <button type="button" class="lgx-btn secondary small" onclick="HM='b${b.id}';render()" aria-label="Color the seating plan by likely vote on ${E(b.t)}">Project vote</button>
+        <button type="button" class="lgx-btn secondary small" onclick="HM='b${b.id}';render()" aria-label="Color the seating plan by likely vote on ${E(b.t)}">Project vote</button>${typeof coSignBtn === "function" ? coSignBtn(b) : ""}
       </article>`;
     }).join("")}</div>`;
   }
@@ -524,6 +592,10 @@ const LGX = (() => {
 
   return {
     render(variant) { return variant === "A" ? X.A() : X.B(); },
+    memberPicked(sel) {
+      const b = typeof document !== "undefined" ? document.getElementById("lgx-profile") : null;
+      if (b) { b.setAttribute("aria-disabled", sel.value ? "false" : "true"); b.title = sel.value ? "" : "Choose a member first"; }
+    },
     openMember() {
       const el = typeof document !== "undefined" ? document.getElementById("lgx-member") : null;
       if (!el) return;
@@ -585,6 +657,7 @@ const LGX = (() => {
         `<details class="lgx-full-record"><summary>Full legislative record</summary>${((G.done || []).slice(8).concat(G.arch || []).slice(0, 200)).map(b => `<article class="lgx-res"><b>${E(b.t)}</b> <small>${E(b.q0 || "")} · ${E(stageName(b))} · ${b.sp.id === 0 ? "yours" : E(nmOfId(b.sp.id))}</small><br><small>${E(b.why || "")}</small>${b.slim || typeof histH !== "function" ? "" : histH(b)}</article>`).join("") || `<p class="lgx-note">No earlier bills on file.</p>`}</details>`;
     },
     reset() { PROJ = null; },
+    billPath, billPathH, senateGate, swingOf,
     meta: LGX_META
   };
 })();

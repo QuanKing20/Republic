@@ -48,6 +48,9 @@ html[data-ch80] .r80-cols > :first-child { grid-column: 1 / 3; }
 html[data-ch80] .r80-cols button { background: none !important; border: 0 !important; color: inherit !important; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; padding: 0; cursor: pointer; }
 html[data-ch80] .r80-cols button.on { color: #f2d48a !important; text-decoration: underline; text-underline-offset: 3px; }
 html[data-ch80] .r80-list { list-style: none; margin: 0; padding: 0; }
+/* CH153: skip layout/paint for off-screen roster rows in the shipped CH92 desktop roster.
+   The 435-member U.S. House view keeps all rows in the DOM; visible and focused rows render normally. */
+html[data-ch80][data-ch92] .r80-list > li { content-visibility: auto; contain-intrinsic-block-size: auto 112px; }
 html[data-ch80] .r80-row { width: 100%; min-height: 52px; padding: 5px 8px; text-align: left; background: transparent !important; border: 0 !important; border-bottom: 1px solid rgba(255,255,255,.05); border-left: 3px solid transparent; color: inherit !important; cursor: pointer; border-radius: 0; }
 html[data-ch80] .r80-row:hover { background: rgba(255,255,255,.04) !important; }
 html[data-ch80] .r80-row.on { background: rgba(242,212,138,.12) !important; border-left-color: #f2d48a !important; }
@@ -82,6 +85,7 @@ html[data-ch80] .r80-norec { color: var(--mu, #b8c4d4); font-style: italic; }
 html[data-ch80] .r80-norec .r80-track { background: transparent; border-top: 1px dashed #4a586c; height: 0; margin: 3px 0; }
 html[data-ch80] .r80-empty { padding: 26px 18px; text-align: center; } html[data-ch80] .r80-empty b { font-size: 16px; display: block; margin-bottom: 4px; } html[data-ch80] .r80-empty p { margin: 0 0 10px; color: var(--mu, #b8c4d4); }
 html[data-ch80] .r80-doss { padding: 0; }
+html[data-ch80] .r80-doss .r80-nodoss[hidden], html[data-ch80] .r80-doss .r80-drawer-parked { display: none !important; }
 html[data-ch80] .r80-nodoss { padding: 16px; } html[data-ch80] .r80-nodoss p { color: var(--mu, #b8c4d4); font-size: 13px; }
 html[data-ch80] .r80-kick { display: block; margin: 12px 0 4px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #f2d48a; }
 html[data-ch80] .r80-quick { display: block; width: 100%; text-align: left; padding: 6px 8px; margin: 0 0 4px; border: 1px solid var(--ln, #2a3a4e) !important; border-radius: 6px; background: transparent !important; color: inherit !important; cursor: pointer; font-size: 13px; }
@@ -125,3 +129,6 @@ html[data-ch80][data-ch79="on"] .r80-ws .r80-role,
 html[data-ch80][data-ch79="on"] .r80-ws .r80-role .r80-badge,
 html[data-ch80][data-ch79="on"] .r80-ws .r80-role .r80-dim,
 html[data-ch80][data-ch79="on"] .r80-ws .r80-who b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25}
+/* CH153: interactive rebuilds (filter, sort, search result, clear) append long rosters in chunks and
+   need the first chunk painted at once; turn off the off-screen skip (#645) while a list is refilled. */
+html[data-ch80][data-ch92] .r80-list[data-r80-fast] > li { content-visibility: visible !important; contain-intrinsic-block-size: auto !important; }

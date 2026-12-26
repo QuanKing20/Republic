@@ -19,7 +19,7 @@ const STY={},BN1=["Apex","Harbor","Meridian","Liberty","Granite","Summit","Prair
   gen:["#8a93a6","book","Developing situation"]},
  OUTX={led:{beat:["economy","government"],aud:"the whole state",w:{clo:1,site:1,hou:1,cor:1,agf:1,inf:1,crt:1,fed:1,int:1}},her:{beat:["labor","housing","corruption"],aud:"cities and union halls",w:{clo:1.4,site:.7,hou:1.5,cor:1.3,agf:1.3,inf:1,crt:1,fed:.9,int:1}},dis:{beat:["taxes","regulation","spending"],aud:"small towns and business owners",w:{clo:.9,site:1.3,hou:.7,cor:1.3,agf:1.2,inf:.9,crt:1,fed:1.3,int:1}}};
 const sxs=()=>G.sx.st,sxOpen=()=>G.sx.st.filter(s=>s.open),sxLv=()=>[0,1,3].includes(G.off)?"S":[2,4,5].includes(G.off)?"F":"N",sxExec=()=>G.off==1||G.off==2,
- sxM=m=>"$"+(m>=1000?f1(m/1000)+" billion":Math.round(m)+" million"),sxSlot=()=>{if(G.cap<1){msg="Your schedule is full this quarter.";return false}G.cap--;return true},
+ sxM=m=>usdM(m),sxSlot=()=>{if(G.cap<1){msg="Your schedule is full this quarter.";return false}G.cap--;return true},
  sxLock=(c,t)=>c?null:t,sxBiz=id=>G.sx.biz.find(b=>b.id==id),sxJr=id=>G.sx.jr.find(j=>j.id==id),sxGov=st=>st==G.home?G.gov:who(G.sx.gv[st]),sxHome=s=>s.sc==G.home;
 // the story world runs on its own seeded random stream so that adding people, firms and stories never reshuffles the rest of the simulation
 function sxRng(fn){const X=G.sx,keep=R;R=X.r!=null?X.r:(keep^0x5bd1e995)|0;try{return fn()}finally{X.r=R;R=keep}}
@@ -82,8 +82,15 @@ function sxStatus(s){if(!s.open)return{k:"outcome",lbl:"View outcome",stamp:"CLO
  if(s.sc!=G.home)return{k:"read",lbl:"Read briefing",stamp:"DEVELOPING"};
  if(s.acted||s.act.some(x=>x.q==G.n.q))return{k:"wait",lbl:"Awaiting response",stamp:"AWAITING RESPONSE"};
  return{k:"read",lbl:s.k=="cor"?"View investigation":"Read briefing",stamp:"DEVELOPING"}}
+// A decision you put off (chose to wait, or let the deadline pass) comes back with a line saying so and what has been recorded since,
+// so it is never the same text twice. Reads the story log only.
+function sxReturn(s){const la=s.la;if(!la||la.stg!==s.stg)return"";
+ const off=(s.ign||0)>la.ig||(s.mute&&s.mute.stg===s.stg&&s.mute.q>la.q);if(!off)return"";
+ const nw=s.log.filter(x=>x.q>la.q&&!x.y).map(x=>x.t).slice(-2);
+ return`You put this off on ${la.d}. ${nw.length?"Since then: "+nw.map(t=>t.replace(/[.]$/,"")).join("; ")+".":"Nothing new has been recorded since."} `}
 function sxAsk(s,urg){if(!s.open||s.sc!=G.home)return;const a=sxAskOf(s);if(!a||!a.opts.some(o=>!o.lock)||s.pend)return;sxRetire(s,"Superseded by a new decision.");s.pend=1;s.asked=1;s.acted=0;s.due=G.n.q+(a.dl==null?2:a.dl);s.urg=urg?1:0;
- const e=a.mid?{mid:a.mid}:{},it=post("sx",{key:"sx"+s.id+"-"+s.stg,sid:s.id,stage:s.stg,due:s.due,t:a.t,body:a.body,why:a.why,dl:a.dl==null?2:a.dl,opts:a.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]),pri:urg?3:1,...e});
+ const e=a.mid?{mid:a.mid}:{},it=post("sx",{key:"sx"+s.id+"-"+s.stg,sid:s.id,stage:s.stg,due:s.due,t:a.t,body:sxReturn(s)+a.body,why:a.why,dl:a.dl==null?2:a.dl,opts:a.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]),pri:urg?3:1,...e});
+ s.la={q:G.n.q,stg:s.stg,d:dt(),ig:s.ign||0};
  if(it){s.askId=it.id;if(urg&&!G.sx.halt)G.sx.halt={sid:s.id,t:a.t}}}
 // choosing "Wait" means wait: the same stage does not ask again for three quarters (a new stage always may)
 function sxMuted(s){return !!(s.mute&&s.mute.stg==s.stg&&G.n.q<s.mute.q)}
@@ -91,7 +98,7 @@ function sxDo(sid,oid,stage,due,askId){return sxRng(()=>sxDo0(sid,oid,stage,due,
 function sxDo0(sid,oid,expectedStage,expectedDue,expectedId){const s=G.sx.st.find(x=>x.id==sid);
  if(!s||!s.open||!s.pend||s.sc!=G.home||s.due<G.n.q||(expectedStage!=null&&s.stg!==expectedStage)||(expectedDue!=null&&s.due!==expectedDue)||(expectedId!=null&&s.askId!==expectedId))return"";
  const T=STY[s.k],a=sxAskOf(s),o=a&&a.opts.find(x=>x.id==oid);if(!o||o.lock){msg=o&&o.lock?"Not available: "+o.lock:"";render();return""}
- const stage=s.stg,promptId=s.askId,it=G.inbox.find(i=>i.st==="open"&&sxReceiptMatches(s,i)),res=T.act(s,oid);if(res===false)return"";s.used=s.used||{};s.used[stage+":"+oid]=1;s.act.push({q:G.n.q,d:dt(),t:o.l,r:res||"",stage});if(!s.open){const h=G.sx.hist.find(x=>x.id===s.id);if(h)h.you=s.act.length}if(s.stg===stage&&s.askId===promptId)s.acted=1;sxLog(s,`You: ${o.l}${res?" — "+res:""}`,1);
+ const stage=s.stg,promptId=s.askId,it=G.inbox.find(i=>i.st==="open"&&sxReceiptMatches(s,i)),res=T.act(s,oid);if(res===false)return"";s.used=s.used||{};s.used[stage+":"+oid]=1;s.act.push({q:G.n.q,d:dt(),t:o.l,r:res||"",stage,id:oid});if(!s.open){const h=G.sx.hist.find(x=>x.id===s.id);if(h)h.you=s.act.length}if(s.stg===stage&&s.askId===promptId)s.acted=1;sxLog(s,`You: ${o.l}${res?" — "+res:""}`,1);
  // a decision stays open until you say you are done or the deadline passes, so you can do several things in one quarter
  if(!s.open||s.stg!==stage||s.askId!==promptId||!s.pend){if(it){it.st="done";it.res=res||o.l;it.end=G.n.q}msg=res||"";render();return res||o.l}
  const nx=sxAskOf(s),more=nx&&nx.opts.some(x=>!x.lock&&x.id!="ign");
@@ -134,7 +141,9 @@ function sxSpawn(){const X=G.sx,q=G.n.q,early=q<12,mine=sxCount("home"),other=sx
  if(!cand.length)return;const tot=cand.reduce((a,x)=>a+x.w,0);let n=0,left=q<2||(early&&mine==0)?2:1;
  // pacing: the first years always have something in the district; a crowded desk gets nothing new
  for(let i=0;i<left&&cand.length;i++){const lim=(c)=>c.sc==G.home?mine+n<(early?2:3):other+n<4;const okc=cand.filter(lim);if(!okc.length)break;
-  const hm=okc.filter(c=>c.sc==G.home),oc=G.off<0?okc.filter(c=>OUTK.includes(c.k)):[];const pool=oc.length?oc:(early&&mine+n==0&&hm.length)?hm:okc;let r=rnd()*pool.reduce((a,x)=>a+x.w,0),c=pool[0];for(const x of pool){r-=x.w;if(r<=0){c=x;break}}
+  const hm=okc.filter(c=>c.sc==G.home),oc=G.off<0?okc.filter(c=>OUTK.includes(c.k)):[];// a grievance that has grown into a rivalry surfaces within a couple of quarters instead of waiting its turn behind routine stories; the quarter and the person decide it (no rnd draw)
+  const rvc=(G.off<0&&!OUTK.includes("rvl"))?null:okc.find(x=>x.k=="rvl"&&hn(+String(x.key).slice(3)||1,q)<.55);if(rvc){X.cl[rvc.key]=q;X.cl["k:rvl"]=q;const s=rvc.go();if(s){n++;s.t=s.t||STY[s.k].title(s)}cand=cand.filter(x=>x.k!="rvl");continue}
+  const pool=oc.length?oc:(early&&mine+n==0&&hm.length)?hm:okc;let r=rnd()*pool.reduce((a,x)=>a+x.w,0),c=pool[0];for(const x of pool){r-=x.w;if(r<=0){c=x;break}}
   if(!OUTK.includes(c.k)&&!(early&&mine+n==0)&&rnd()>.5+.09*c.w&&q>=2)continue;
   X.cl[c.key]=q;X.cl["k:"+c.k]=q;const s=c.go();if(s){n++;s.t=s.t||STY[s.k].title(s)}cand=cand.filter(x=>x!==c)}}
 // ---- businesses: independent objectives. A firm's mood toward a state tracks how it is treated; firms expand where conditions are good.
@@ -149,8 +158,10 @@ function govTick(){const X=G.sx,q=G.n.q;for(const st in X.gv){const m=who(X.gv[s
   if(govDue(st,m,q)){const vac=!!m.gz;delete m.gz;const lose=m.ap<44&&rnd()<.75||rnd()<.12+Math.max(0,s.lean*(m.p=="D"?-1:1))/200,term=govCap(st)<99?(m.tr||0)+1>=govCap(st)||(govLife(st)&&(m.gn||0)>=2):(m.tr||0)>=1&&rnd()<.5,
     up=m===G.prs||m===G.gov||!!m.now&&!/^Governor of/.test(m.now); // a governor who now holds higher office keeps it; only the state's seat changes hands
    if(lose||term||up||vac){const old=m.nm,p=!up&&!vac&&lose?(m.p=="D"?"R":"D"):m.p;if(up){chron(m,"Left the governorship of "+sn(st)+" for higher office")}else{m.out={q,how:vac?"resigned":lose?"defeated":"retired"};delete m.now;chron(m,vac?"Resigned the governorship":lose?"Lost the governorship":"Left the governorship")}const n=Object.assign(sxPerson(s.lean,p),{now:"Governor of "+st,st,hi:2,gv:1,ap:55,yrs:0,gq:q+16,cmp:.5,tr:0});generationMember(n,"GOV");G.pool[n.id]=n;X.gv[st]=n.id;chron(n,vac?`Took over as governor of ${st}`:`Elected governor of ${st}`);
-    alog('state',vac?`${n.nm} (${n.p}) takes over as governor of ${sn(st)} after ${old} resigned.`:`${n.nm} (${n.p}) is elected governor of ${sn(st)}${lose&&!up?`, ousting ${old}`:`, succeeding ${old}`}.`,{w:2,st,ids:[n.id,m.id]});news(vac?`${n.nm} becomes governor of ${sn(st)}`:`${n.nm} elected governor of ${sn(st)}`,`${vac?`${old} resigned`:lose&&!up?`${old} lost with ${Math.round(m.ap)}% approval`:up?`${old} left for higher office`:`${old} stepped aside`}; ${n.p=="D"?"Democrat":"Republican"} ${n.nm} takes over a state with ${f1(s.u)}% unemployment and housing at ${f2(s.h)}× income.`)}
-   else{m.tr=(m.tr||0)+1;m.gq=q+16;alog('state',`Gov. ${m.nm} (${m.p}) wins another term in ${sn(st)}.`,{w:1,st,ids:[m.id]});news(`${m.nm} wins another term in ${sn(st)}`,`The governor was returned with ${Math.round(m.ap)}% approval, helped by ${s.u<5?"a tight job market":"a divided opposition"}.`)}}
+    alog('state',vac?`${n.nm} (${n.p}) takes over as governor of ${sn(st)} after ${old} resigned.`:`${n.nm} (${n.p}) is elected governor of ${sn(st)}${lose&&!up?`, ousting ${old}`:`, succeeding ${old}`}.`,{w:2,st,ids:[n.id,m.id]});{const flip=n.p!==m.p,ouster=lose&&!up&&!vac,party=n.p=="D"?"Democrats":"Republicans",ttl=vac?`${n.nm} becomes governor of ${sn(st)}`:ouster&&flip?`${n.nm} ousts Gov. ${m.nm} in ${sn(st)}`:flip?`${party} win the open governorship of ${sn(st)}`:ouster?`${n.nm} replaces Gov. ${m.nm} in ${sn(st)}, same party`:`${n.nm} elected governor of ${sn(st)}`;
+    // Fifty governors' races would otherwise fill the news every four years: report the home state, party flips and ousters; the almanac (alog above) records every one.
+    if(st===G.home||flip||ouster||vac)news(ttl,`${vac?`${old} resigned`:lose&&!up?`${old} lost with ${Math.round(m.ap)}% approval`:up?`${old} left for higher office`:`${old} stepped aside`}; ${n.p=="D"?"Democrat":"Republican"} ${n.nm} takes over a state with ${f1(s.u)}% unemployment and housing at ${f2(s.h)}× income.`)}}
+   else{m.tr=(m.tr||0)+1;m.gq=q+16;alog('state',`Gov. ${m.nm} (${m.p}) wins another term in ${sn(st)}.`,{w:1,st,ids:[m.id]});if(st===G.home||m.ap>=62||m.ap<46)news(m.ap>=62&&st!==G.home?`${m.nm} wins re-election in ${sn(st)} by a wide margin`:m.ap<46&&st!==G.home?`${m.nm} survives in ${sn(st)}`:`${m.nm} wins another term in ${sn(st)}`,`The governor was returned with ${Math.round(m.ap)}% approval${m.ap<46?", a narrow escape":""}, helped by ${s.u<5?"a tight job market":"a divided opposition"}.`)}}
   // a governor's quarter: agendas are in almanac.js (alAgenda); here only the reaction to the White House
   // A governor does not make the same attack on the White House every year: at most once every eight quarters.
   // Keep historical random draws, but only the current officeholder can initiate new gubernatorial events.

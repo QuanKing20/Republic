@@ -1,0 +1,16 @@
+"use strict";
+const {runtime}=require("./long-career-continuity.cjs");
+const assert=require("node:assert/strict");
+const g=runtime(process.argv[2]||"desktop-preview");
+g(`render=()=>{};startFresh();newGame({st:"OH",pt:"D",sd:42,nm:"Wait QA",start:"office",age:35,se:"safe"});MN.on=0;G.intro=0;G.sx||sxInit&&sxInit()`);
+const end=(acts)=>JSON.parse(g(`(()=>{const S=G.S[G.home];G.pub=[];const s=STY.hou.mk(G.home);s.stg=1;s.t0=G.n.q-6;
+ for(const a of ${JSON.stringify(acts)})s.act.push(Object.assign({q:G.n.q,d:"",stage:1},a));
+ S.h=s.d.h0-1;STY.hou.step(s);return JSON.stringify({n:sxAct(s),pub:G.pub.map(p=>p.t)})})()`));
+const waited=end([{t:"Wait for the numbers to improve",r:"You waited.",id:"ign"}]);
+assert.equal(waited.n,0,"waiting must not count as acting");
+assert.ok(!waited.pub.some(t=>/after you acted/.test(t)),"no credit for waiting: "+waited.pub);
+const acted=end([{t:"Walk the neighborhoods (1 slot)",r:"Noticed.",id:"visit"}]);
+assert.equal(acted.n,1);assert.ok(acted.pub.some(t=>/fell after you acted/.test(t)),"acting still earns credit: "+acted.pub);
+const legacy=end([{t:"Walk the neighborhoods (1 slot)",r:"Noticed."}]);
+assert.equal(legacy.n,1,"saved acts without an id still count");
+console.log("Waiting-is-not-acting checks passed");

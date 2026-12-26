@@ -94,13 +94,52 @@ function mdChallenger(ch,p,inc){const k=MDCH[ch],low=ch=="SS"?[["SH",G.leg]]:ch=
 // Amendment lets a state legislature authorize this, and most do; docs/research/npc-decision.md), choosing the member of the rung below who wants the step most and whom they trust;
 // any other seat goes to the party's strongest figure from the rung below. Only the home state has persons below the chamber, so other states' vacancies stay with newcomers.
 // Returns {w,from,how} like mdChallenger, or null. Pure: deterministic from stored fields (no rnd()).
+// How each state fills a U.S. Senate vacancy: S = special election only (no gubernatorial appointment), P = the governor must appoint someone of the departed senator's party,
+// L = the governor picks from a list the departed senator's party (Utah: the legislature) supplies, so the party holds the seat; every other state lets the governor appoint freely.
+// Sources: Pew Research Center, "How do states fill vacancies in the U.S. Senate?" (2024-08-06); Wikipedia, "United States Senate special elections" (Oregon reinstated a same-party appointment in 2025,
+// Kentucky ended appointments in 2024). Connecticut (legislature approves by two thirds, and only if a year or less remains) is treated as free appointment: to verify.
+const SVAC={KY:"S",ND:"S",RI:"S",WI:"S",AZ:"P",NV:"P",OK:"P",OR:"P",HI:"L",MD:"L",MT:"L",NC:"L",WV:"L",WY:"L",UT:"L"};
 function mdSucceed(m,ch){const k=MDCH[ch];if(!k||!m||m.P||(m.st&&m.st!=G.home&&(ch=="USH"||ch=="USS")))return null;
- const gov=G.gov,app=ch=="USS"&&gov&&!gov.P?gov:null,p=app?app.p:m.p;
+ const rule=ch=="USS"?SVAC[G.home]||"A":"A";if(rule=="S")return null; // a special election fills the seat; no appointment is allowed
+ const gov=G.gov,app=ch=="USS"&&gov&&!gov.P?gov:null,p=app&&rule=="A"?app.p:m.p;
  if(ch=="USS"&&gov&&gov.P)return null; // the player governor appoints through the desk, not here
  const low=ch=="SS"?[["SH",G.leg]]:ch=="USH"?[["SH",G.leg],["SS",G.sen]]:ch=="USS"?[["USH",G.USH.filter(x=>x.st==G.home)],["SS",G.sen]]:[];let best=null;
  for(const[lc,L]of low)for(const c of L){if(c.P||c===m||contested(c)||c.p!=p||(c.yrs||0)<2||c.sc||(c.amb||0)<=.3||!eligible(c,k))continue;
   const r=mdUtil(c,k,{open:true,inc:0}),tie=app?mdTie(app,c)[0]+(c.fac&&c.fac==app.fac?.1:0)+((c.loy||0)-.5)*.2:0,u=r.u+tie;if(u>.45&&(!best||u>best.u))best={w:c,u,from:{ch:lc},T:r.T,app}}
- if(!best)return null;best.how=app?`appointed by Governor ${app.nm} (${app.p})`:`chosen to fill the vacancy`;return best}
+ if(!best)return null;best.how=app?`appointed by Governor ${app.nm} (${app.p})${rule=='P'?', as the law requires, of the departed senator’s party':rule=='L'?', from the list the departed senator’s party supplied':''}`:`chosen to fill the vacancy`;return best}
+
+// ---- The player governor names a U.S. Senate successor (docs/research/legislative-procedure.md, "U.S. Senate vacancies").
+// A senator who resigns amid scandal stays in the seat until the governor names a successor, as real resignations take effect on a date. The shortlist follows the state's rule (SVAC):
+// P = the governor must pick someone of the departed senator's party, L = from the party's list (same party), A = free choice (one rival-party name is offered). S = a special election only: no desk.
+// Pure shortlist (no rnd, no writes): mdUtil + the governor's ties decide the order. Passed-over rivals, the appointee, the party and voters all react in senAppDo.
+function senAppList(m){const rule=SVAC[G.home]||"A",gov=G.gov;if(rule=="S"||!gov||!gov.P||!m||m.st!=G.home)return[];const k=MDCH.USS,out=[];
+ const pool=[["USH",G.USH.filter(x=>x.st==G.home)],["SS",G.sen]];
+ for(const relax of[0,1])for(const[lc,L]of pool)for(const c of L){if(c.P||c===m||contested(c)||(c.sc)||!eligible(c,k)||out.some(o=>o.w===c))continue;
+  if(!relax&&((c.yrs||0)<2||(c.amb||0)<=.3))continue;
+  const sameP=c.p==m.p,mine=c.p==gov.p;if(rule!="A"&&!sameP)continue;if(rule=="A"&&!mine&&!sameP)continue;
+  const r=mdUtil(c,k,{open:true,inc:0}),tie=mdTie(gov,c)[0]+((c.loy||0)-.5)*.2;out.push({w:c,from:{ch:lc},u:r.u+tie,cross:rule=="A"&&c.p!=gov.p})}
+ const a=out.filter(o=>!o.cross).sort((x,y)=>y.u-x.u).slice(0,rule=="A"?3:4),x=rule=="A"?out.filter(o=>o.cross).sort((p,q)=>q.u-p.u)[0]:null;return x?a.concat([x]):a}
+function senAppOpen(m){if(!m||m.P||G.off<1||!G.gov||!G.gov.P||G.inbox.some(i=>i.sub=="senapp"&&i.st=="open"))return false;const L=senAppList(m);if(L.length<2)return false;const rule=SVAC[G.home]||"A";
+ m.rs=1;post("ask",{key:"senapp"+m.id,sub:"senapp",mid2:m.id,t:`Name a successor to Senator ${m.nm}`,body:`Senator ${m.nm} (${m.p}) has agreed to resign from the U.S. Senate once you name a successor. ${rule=="P"?`The law of ${sn(G.home)} requires you to appoint a member of the senator’s party.`:rule=="L"?`${sn(G.home)} law has you choose from names the senator’s party supplies.`:`${sn(G.home)} lets the governor choose freely.`} The shortlist: ${L.map(o=>`${o.w.nm} (${o.w.p}, ${CHN[o.from.ch]})`).join("; ")}.`,
+  why:"The person you name takes the seat at once and stands before the voters later as an appointee. Everyone passed over remembers it; a name from the other party angers your own side. If you do not decide, your staff names the first on the list.",dl:2,pri:2,
+  cands:L.map(o=>({id:o.w.id,ch:o.from.ch,x:o.cross?1:0})),opts:L.map((o,j)=>({id:"c"+j,l:`${o.w.nm} (${o.w.p}, ${CHN[o.from.ch]})${o.cross?" — other party":""}`}))});return true}
+function senAppDo(it,oid){const ch="USS",m=who(it.mid2),done=t=>{it.st=it.st=="expired"?"expired":"done";it.res=t;it.end=G.n.q};if(!m||!members(ch).includes(m)){return done("The seat was already filled.")}
+ if(!G.gov||!G.gov.P||G.off!=1){ // the governorship changed hands before the player decided: the sitting governor fills the seat by the state's rule (mdSucceed), or a newcomer does
+  const i=members(ch).indexOf(m);retire(m,"retired","Resigned from the Senate amid scandal");const sc=mdSucceed(m,ch),seat={st:m.st,dist:m.dist,cls:m.cls,dl:m.dl};
+  if(sc){seatIn(members(ch),i,sc,seat,ch);if(sc.app)sc.w.appt=1;chron(sc.w,`${sc.how}, taking the Senate seat ${m.nm} left`);alog("vacancy",`${sc.w.nm} (${sc.w.p}) takes the Senate seat ${m.nm} vacated, ${sc.how}.`,{w:3,ids:[sc.w.id,m.id],st:G.home});news(`${sc.w.nm} named to the Senate`,`${sc.how.replace(/^./,c=>c.toUpperCase())}, to the seat ${m.nm} left.`)}
+  else members(ch)[i]=Object.assign(nmem(m.dl,m.p),{st:m.st,dist:m.dist,cls:m.cls});IX=null;organize(ch);
+  return done("You left the governorship before you named a successor; your successor filled the seat.")}
+ const j=oid&&/^c\d+$/.test(oid)?+oid.slice(1):0,pick=it.cands[j]||it.cands[0],w=who(pick.id),i=members(ch).indexOf(m);
+ if(!w||w.out||i<0)return done("That seat is no longer open.");
+ retire(m,"retired","Resigned from the Senate amid scandal");const gov=G.gov,seat={st:m.st,dist:m.dist,cls:m.cls,dl:m.dl};
+ seatIn(members(ch),i,{w,from:{ch:pick.ch}},seat,ch);w.appt=1;const how=`appointed by Governor ${G.me.nm} (${G.me.p})`;chron(w,`${how}, taking the Senate seat ${m.nm} left`);
+ remember(w,"ally",4,"you appointed them to the U.S. Senate",0);
+ for(const o of it.cands){if(o.id==w.id)continue;const x=who(o.id);if(!x||x.P)continue;remember(x,"slight",o.x?-.8:-1.6,"you passed them over for the U.S. Senate seat",0)}
+ if(pick.x){for(const x of members("SS").concat(G.USH.filter(y=>y.st==G.home))){if(!x.P&&x.p==G.me.p&&(x.amb||0)>.3)remember(x,"slight",-1.2,"you gave the Senate seat to the other party",0)}pub("press",-.6,`You gave the Senate seat to ${w.nm} of the other party`)}
+ else pub("press",.3,`You named ${w.nm} to the Senate`);
+ alog("vacancy",`${w.nm} (${w.p}) takes the Senate seat ${m.nm} vacated, ${how}.`,{w:3,ids:[w.id,m.id],st:G.home});
+ news(`${w.nm} named to the Senate`,`Governor ${G.me.nm} appointed ${w.nm} (${w.p}) to the seat ${m.nm} left. ${it.cands.length>1?`${it.cands.length-1} others were on the shortlist.`:""}`);
+ IX=null;organize(ch);done(`You named ${w.nm} (${w.p}). ${w.nm} was sworn in; the others on the list noted that you passed them over.`)}
 
 // ---- NPC political memory (docs/research/npc-politics.md): who kept faith and who broke it, remembered by the person wronged.
 // m.gr = {otherId:[weight -1..1, quarter, reason]}; weight fades linearly over MDGR quarters, so an old betrayal stops mattering unless it is repeated.

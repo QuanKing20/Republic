@@ -6,7 +6,7 @@ test("the encyclopedia adds categories and at least 18 topics, all searchable an
   assert.ok(g.run("GT.length") >= 50, "a real encyclopedia: " + g.run("GT.length"));
   const order = g.run("GCAT.map(c=>c[0])"), cats = g.run("GT.map(t=>t.c)"); let last = -1;
   for (const c of cats) { const i = order.indexOf(c); assert.ok(i >= last, "topics stay grouped by category: " + c); last = i }
-  for (const id of ["cit-map", "poll-four", "poll-read", "poll-rate", "proc-count", "proc-example", "cit-ballot"]) assert.match(g.run(`gBodyH(${JSON.stringify(id)})`), /<h2>/);
+  for (const id of ["cit-map", "poll-four", "poll-read", "poll-rate", "proc-count", "walk-law", "cit-ballot"]) assert.match(g.run(`gBodyH(${JSON.stringify(id)})`), /<h2>/);
   g.run('GQ="margin of error"'); assert.match(g.run("gListH()"), /Reading a poll/); g.run('GQ="petition signatures"'); assert.match(g.run("gListH()"), /Ballot access/); g.run('GQ=""');
   assert.equal(g.run("GT.map(t=>t.id).length"), g.run("new Set(GT.map(t=>t.id)).size"), "ids stay unique");
 });

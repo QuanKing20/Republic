@@ -62,7 +62,7 @@ function xgQueue(X) {
   const out = []; let cab = false;
   for (const it of X.items) {
     const left = it.due - G.n.q; if (it.sub === "cab") cab = true;
-    out.push({ kind: it.sub === "cab" ? "cab" : "item", it, left, bill: it.bill ? G.bills.find(b => b.id == it.bill) : null, w: left * 10 + (it.sub === "cab" ? -5 : 0) - (it.pri || 0) });
+    out.push({ kind: it.sub === "cab" ? "cab" : "item", it, left, bill: it.bill ? G.bills.find(b => b.id == it.bill) : null, w: left * 10 + (it.sub === "cab" ? -5 : 0) - (it.pri || 0) - (it.fu ? 30 : 0) });
   }
   for (const b of X.desk) out.push({ kind: "bill", b, left: 0, w: -3 });
   if (!cab) for (const n of X.noms) out.push({ kind: "nom", n, left: 2, w: 15 });
@@ -83,10 +83,10 @@ function xgSafe(what, fn) {
 function xgHero(X) {
   const { l, show } = X;
   const scene = scenePaintH(show === "F" ? "president-office" : "governor-office");
-  if (!l) return `<div class="xhero">${scene}<div class="ht"><div><small>${lvName(show)}</small><h2>${chN(show)} ${xgE(X.chief.nm)}</h2></div><div class="m">${ags(show).filter(a => !headOf(a)).length} departments run by acting heads</div></div></div>`;
+  if (!l) return `<div class="xhero">${scene}<div class="ht"><div><small>${lvName(show)}</small><h2>${chN(show)} ${xgE(X.chief.nm)}</h2></div><div class="m">${nn(ags(show).filter(a => !headOf(a)).length,"department")} run by acting heads</div></div></div>`;
   // The status line carries facts the top bar and the lists below do not: standing orders, litigation and the budget.
   const cases = G.ct.cs.filter(x => x.st != "closed").length, ord = X.E.ord.filter(o => o.st === "active" && o.l === l).length, B = X.E.bud;
-  const facts = [`${ord} order${ord === 1 ? "" : "s"} in force`, `${cases} case${cases === 1 ? "" : "s"} before the courts`, B && B.st && B.l === l ? `FY${B.fy} budget ${B.st === "done" ? "settled" : "open"}` : ""].filter(Boolean);
+  const facts = [`${ord} order${ord === 1 ? "" : "s"} in force`, `${cases} case${cases === 1 ? "" : "s"} before the courts`, B && B.st && B.l === l ? `FY${B.fy} budget ${B.st === "done" ? "settled" : "open"}` : "", (() => { const v = l == "F" ? (typeof vpOf == "function" && vpOf()) : (typeof ltOf == "function" && ltOf()); return v ? `${l == "F" ? "Vice President" : ltTitle()} ${xgE(v.nm)}` : ""; })()].filter(Boolean);
   return `<div class="xhero">${scene}<div class="ht"><div><small>At your desk</small><h2>${l == "F" ? "The Oval Office" : "The Governor’s Mansion"}</h2></div><div class="m">${facts.join(" · ")}</div></div></div>`;
 }
 const xgNm = h => `<button class="lnk xg-nm" onclick="openPro(${h.id})">${xgE(h.nm)}</button>`;
@@ -98,7 +98,8 @@ const xgPerf = a => `<span class="xg-perf" role="img" aria-label="Performance ${
 // opened it earlier) is built now. `XGV.open` survives re-renders; the closures do not outlive the render that made them.
 function xgAcc(X, key, label, hint, build) {
   if (!build) return `<div class="xg-acc xg-acc-off"><div class="xg-acc-s"><span>${label}</span><small>${hint}</small></div></div>`;
-  const open = !!XGV.open[key]; if (!open) X.lazy[key] = build;
+  // While a budget is being drafted or negotiated the Budget section starts open (until the player closes it), so "Open the budget desk" on a decision actually shows the desk.
+  const open = XGV.open[key] !== undefined ? !!XGV.open[key] : (key === "bud" && xgBudgetOpen(X) && X.E.bud.st !== "done"); if (!open) X.lazy[key] = build;
   return `<details class="xg-acc"${open ? " open" : ""} ontoggle="xgTog('${key}',this)"><summary><span>${label}</span><small>${hint}</small></summary><div class="xg-acc-b" data-xg-lazy="${open ? "" : key}">${open ? xgSafe(label, build) : ""}</div></details>`;
 }
 let XGLAZY = {};
@@ -107,15 +108,40 @@ function xgTog(key, el) {
   const b = el.querySelector(".xg-acc-b");
   if (el.open && b && b.getAttribute("data-xg-lazy") === key && XGLAZY[key]) { b.innerHTML = xgSafe(key, XGLAZY[key]); b.setAttribute("data-xg-lazy", ""); }
 }
-function xgNomH(n, l) {
-  return `<div class="xg-nom"><b>${xgE(AGT[l][n.ag])}</b>${n.cands.map((m, i) => { const r = n.proj[i];
-    return `<div class="cand">${portrait(m, 44)}<div><b>${xgE(m.nm)}</b> ${PB(m.p)} <small class="m">${xgE(m.job)}</small><br><small class="m">${m.cmp > 0.68 ? "highly capable" : m.cmp < 0.45 ? "thin résumé" : "capable"} · ${m.int > 0.65 ? "clean record" : m.int < 0.4 ? "ethics questions" : "ordinary record"} · ${xgIdeoW(m.ideo)}${i === 2 ? " · bipartisan pick" : ""}</small><br><small class="${r.ok ? "xg-ok" : "xg-no"}">Chamber outlook ${r.y}–${r.n}: ${r.ok ? "likely confirmed" : "likely rejected"}</small></div><button class="${i ? "s" : ""}" onclick="xNom(${n.id},${i})">Nominate</button></div>`; }).join("")}</div>`;
+// First in line: the vice president for a President, the lieutenant governor (or the officer who stands in for one) for a governor.
+// Read-only: names come from what the game stores (G.vp, G.lt) and the rule from the office, never from rendering-time people.
+const chief_p = l => (typeof chief == "function" && chief(l) ? chief(l).p : "");
+function xgSuccH(l) {
+  const f = l == "F", v = f ? (typeof vpOf == "function" && vpOf()) : (typeof ltOf == "function" && ltOf());
+  if (!f && typeof ltTitle != "function") return "";
+  const T = f ? "Vice President" : ltTitle(), chief = f ? "President" : "Governor";
+  if (!v) return `<section class="xg-sec xg-succ" aria-labelledby="xga-s"><div class="xg-sh"><h3 id="xga-s">First in line</h3></div><p class="xg-none">${f ? "The vice presidency is empty at present." : `The office of ${xgE(T)} is empty at present. The game fills it about a year after it falls empty.`}</p></section>`;
+  const rule = f ? "If the presidency falls vacant, the Vice President takes the oath and serves out the term."
+    : `If the governorship falls vacant, ${T == "Lieutenant Governor" ? "the Lieutenant Governor" : "the " + xgE(T)} takes the oath and serves out the term${T == "Lieutenant Governor" && typeof ltSep == "function" && ltSep() ? (v.p !== chief_p(l) ? ", although the two belong to different parties: this state elects them separately" : ". This state elects the two separately, so they can belong to different parties") : ""}. The game then leaves that office empty for about a year before someone new takes it.`;
+  return `<section class="xg-sec xg-succ" aria-labelledby="xga-s"><div class="xg-sh"><h3 id="xga-s">First in line</h3></div><div class="xg-succ-b">${xgPf(v, 56)}<div><b>${xgE(v.nm)}</b> ${PB(v.p)}<br><small class="m">${xgE(T)}${f ? "" : " of " + xgE(sn(G.home))}</small><p>${rule}</p></div></div></section>`;
 }
-const xgOpts = it => `<div class="xg-act">${it.opts.map((o, i) => `<button class="${i ? "s" : ""}" onclick="inboxAct(${it.id},'${o.id}')">${xgE(o.l)}</button>`).join("")}</div>`;
+function xgNomH(n, l, bare) {
+  // The gold button marks the strongest option only: the candidate with the best chamber margin who would likely be confirmed and has neither ethics questions nor a thin résumé. Nobody is highlighted otherwise.
+  let best = -1; n.proj.forEach((r, i) => { const m = n.cands[i]; if (r.ok && m.int >= 0.4 && m.cmp >= 0.45 && (best < 0 || r.y - r.n > n.proj[best].y - n.proj[best].n)) best = i; });
+  const row = (m, i) => { const r = n.proj[i];
+    return `<div class="cand">${portrait(m, 44)}<div><b>${xgE(m.nm)}</b> ${PB(m.p)} <small class="m">${xgE(m.job)}</small><br><small class="m">${m.cmp > 0.68 ? "highly capable" : m.cmp < 0.45 ? "thin résumé" : "capable"} · ${m.int > 0.65 ? "clean record" : m.int < 0.4 ? "ethics questions" : "ordinary record"} · ${xgIdeoW(m.ideo)}${i === 2 ? " · bipartisan pick" : ""}</small><br><small class="${r.ok ? "xg-ok" : "xg-no"}">Chamber outlook ${r.y}–${r.n}: ${r.ok ? "likely confirmed" : "likely rejected"}</small></div><button class="${i === best ? "" : "s"}" onclick="xNom(${n.id},${i})"${i === best ? ' title="Best chance of confirmation among candidates with a clean record and a sound résumé. It is not a recommendation."' : ""}>Nominate</button></div>`; };
+  const rows = n.cands.map(row), rest = rows.length - 1;
+  return `<div class="xg-nom">${bare ? "" : `<b>${xgE(AGT[l][n.ag])}</b>`}<div class="xg-cands" data-n="${rows.length}">${rows.join("")}</div>${rest > 0 ? `<button type="button" class="lnk xg-more" aria-expanded="false" onclick="const n=this.closest('.xg-nom');n.classList.toggle('all');this.setAttribute('aria-expanded',n.classList.contains('all'));this.textContent=n.classList.contains('all')?'Show only the first candidate':'${rest} other candidate${rest > 1 ? "s" : ""}'">${rest} other candidate${rest > 1 ? "s" : ""}</button>` : ""}</div>`;
+}
+const xgOpts = it => `<div class="xg-act">${it.opts.map((o, i) => `<button class="${i ? "s" : ""}" onclick="${it.sub === "bud" && o.id === "go" ? `xgBudgetGo(${it.id})` : `inboxAct(${it.id},'${o.id}')`}">${xgE(o.l)}</button>`).join("")}</div>`;
+// "Open the budget desk": resolve the decision, open the Budget section and bring it into view.
+function xgBudgetGo(id) { XGV.open.bud = true; inboxAct(id, "go"); setTimeout(() => { const e = document.querySelector(".xg-levers .xg-acc[open]") || document.querySelector(".xg-levers"); if (e && e.scrollIntoView) e.scrollIntoView({ block: "start" }); }, 60); }
+// Line-item veto (44 states): the governor may strike spending items; the legislature votes on putting them back. A choice here also means signing the rest.
+const ilvSet = (id, i) => { const k = "i" + id, a = G.act[k] || [], j = a.indexOf(i); G.act[k] = j >= 0 ? a.filter(z => z !== i) : [...a, i].sort((p, q) => p - q); if (G.act[k].length && G.act["x" + id] === undefined) G.act["x" + id] = 1; msg = G.act[k].length ? "You will sign the bill and strike the items marked. The legislature can vote to restore them." : "No items marked: the bill will be signed as passed."; render() };
+function xgIlv(b) {
+  const idx = typeof ilvItems === "function" ? ilvItems(b) : []; if (!idx.length) return "";
+  const sel = G.act["i" + b.id] || [], x = G.gov, nm = "Line-item veto (" + sn(G.home) + " governors may strike spending items)";
+  return `<div class="xg-ilv"><small class="xg-tag">${xgE(nm)}</small>${idx.map(i => `<label class="xg-ilv-i"><input type="checkbox" ${sel.includes(i) ? "checked" : ""} onchange="ilvSet(${b.id},${i})"> Strike: ${xgE(D(b.fin[i], h0()))}</label>`).join("")}${sel.length ? `<small class="m">Signing strikes ${sel.length} item${sel.length > 1 ? "s" : ""}; the legislature votes on restoring ${sel.length > 1 ? "them" : "it"} (${xgE(ovLab(chs(false)[0]))} in each chamber).</small>` : ""}</div>`;
+}
 function xgBillRow(X, b) {
   const ch = G.act["x" + b.id], sp = b.sp && b.sp.id ? who(b.sp.id) : null;
-  return `<li class="xg-q hot"><div class="xg-q-h">${sp ? xgPf(sp, 40) : ""}<div><small class="xg-tag">Bill awaiting your signature${sp ? " · carried by " + xgE(sp.nm) : ""}</small><b>${xgE(b.t)}</b></div><span class="xg-due hot">This quarter</span></div>
-    <div class="xg-act"><button class="${ch === 0 ? "s" : ""}" aria-pressed="${ch === 1}" onclick="setAct('x${b.id}',1)">Sign${ch === 1 ? " (chosen)" : ""}</button><button class="s" aria-pressed="${ch === 0}" onclick="setAct('x${b.id}',0)">Veto${ch === 0 ? " (chosen)" : ""}</button>${ch === undefined ? '<small class="m">Unchosen, the bill is decided on your record when the quarter ends.</small>' : ""}</div>${xgSafe("The bill’s desk notes", () => deskH(b))}</li>`;
+  return `<li class="xg-q xg-bill hot"><div class="xg-q-h">${sp ? xgPf(sp, 40) : ""}<div><small class="xg-tag">Bill awaiting your signature${sp ? " · carried by " + xgE(sp.nm) : ""}</small><b>${xgE(b.t)}</b></div><span class="xg-due hot">This quarter</span></div>
+    ${xgIlv(b)}<div class="xg-act"><button class="${ch === 0 ? "s" : ""}" aria-pressed="${ch === 1}" onclick="setAct('x${b.id}',1)">Sign${ch === 1 ? " (chosen)" : ""}</button><button class="s" aria-pressed="${ch === 0}" onclick="setAct('x${b.id}',0)">Veto${ch === 0 ? " (chosen)" : ""}</button>${ch === undefined ? '<small class="m">Unchosen, the bill is decided on your record when the quarter ends.</small>' : ""}</div>${xgSafe("The bill’s desk notes", () => deskH(b))}</li>`;
 }
 function xgItem(X, r, compact) {
   const it = r.it, m = it.mid ? who(it.mid) : null, hot = r.left <= 0, l = X.l;
@@ -129,7 +155,7 @@ function xgItem(X, r, compact) {
 function xgRowH(X, r, compact) {
   if (r.kind === "item" || r.kind === "cab") return xgItem(X, r, compact);
   if (r.kind === "bill") return xgBillRow(X, r.b);
-  if (r.kind === "nom") return `<li class="xg-q"><div class="xg-q-h"><div><small class="xg-tag">Cabinet · ${xgE((AGD.find(x => x[0] === r.n.ag) || [0, ""])[1])}</small><b>${xgE(AGT[X.l][r.n.ag])} needs a nominee</b></div><span class="xg-due">Open</span></div>${xgNomH(r.n, X.l)}</li>`;
+  if (r.kind === "nom") return `<li class="xg-q"><div class="xg-q-h"><div><small class="xg-tag">Cabinet · ${xgE((AGD.find(x => x[0] === r.n.ag) || [0, ""])[1])}</small><b>${xgE(AGT[X.l][r.n.ag])} needs a nominee</b></div><span class="xg-due">Open</span></div>${xgNomH(r.n, X.l, true)}</li>`;
   const e = r.em;
   return `<li class="xg-q hot"><div class="xg-q-h"><div><small class="xg-tag">Emergency</small><b>${xgE(e.k)}: emergency powers in force</b></div><span class="xg-due hot">Until ${qlab(e.q1)}</span></div><p>Orders issued under emergency powers end with the emergency unless the legislature extends it.</p></li>`;
 }
@@ -159,13 +185,15 @@ function xgCabTable(X) {
       ${l ? `<td>${r.h ? `<button class="s" onclick="xFire('${show}','${r.id}')" aria-label="Replace ${xgE(r.h.nm)}">Replace</button>` : ""}</td>` : ""}</tr>`).join("")}
     </tbody></table>${anyHist ? "" : '<p class="xg-foot">You have not dealt with these officials yet; their standing with you appears here once you do.</p>'}`;
 }
+// What a legislator's desk really covers: state legislators pass the state budget; the Senate alone confirms federal nominees; the House does not.
+function xgRole() { const o = G.off; return o == 4 ? "As a member of the House you pass the federal budget, can investigate and can impeach; the Senate confirms nominees." : o == 5 ? "As a senator you confirm nominees, pass the federal budget and can investigate." : "As a legislator you pass budgets and can investigate; confirmations depend on the state." }
 function xgA(X) {
   const { l, show, rows } = X, E = X.E;
   const avg = Math.round(rows.reduce((s, r) => s + r.a.perf, 0) / rows.length), acting = rows.filter(r => !r.h).length;
   const queue = l ? `<section class="xg-sec" aria-labelledby="xga-q"><div class="xg-sh"><h3 id="xga-q">${X.queue.length ? `Needs your decision <b>${X.queue.length}</b>` : "Nothing is waiting"}</h3></div>
     ${X.queue.length ? `<ol class="xg-list">${X.queue.map(r => xgRowH(X, r, false)).join("")}</ol>` : `<p class="xg-none">Department heads bring matters to you when they need a decision. Use the quarter on the levers.</p>`}</section>`
-    : `<section class="xg-sec"><div class="xg-sh"><h3>Your role</h3></div><p class="xg-none">${chN(show)} ${xgE(X.chief.nm)} (${X.chief.p}) runs the ${lvN(show)} government. As a legislator you confirm nominees, pass budgets and can investigate. Higher office puts these decisions on your desk.</p></section>`;
-  const cab = `<section class="xg-sec" aria-labelledby="xga-c"><div class="xg-sh"><h3 id="xga-c">${l ? "Your cabinet" : "The cabinet"}</h3><small>Average performance ${avg} · ${acting} acting head${acting === 1 ? "" : "s"}</small></div>${xgCabTable(X)}</section>`;
+    : `<section class="xg-sec"><div class="xg-sh"><h3>Your role</h3></div><p class="xg-none">${chN(show)} ${xgE(X.chief.nm)} (${X.chief.p}) runs the ${lvN(show)} government. ${xgRole()} Higher office puts these decisions on your desk.</p></section>`;
+  const cab = `<section class="xg-sec" aria-labelledby="xga-c"><div class="xg-sh"><h3 id="xga-c">${l ? "Your cabinet" : "The cabinet"}</h3><small>Average performance ${avg} · ${acting} acting head${acting === 1 ? "" : "s"}</small></div>${xgCabTable(X)}</section>${l ? xgSafe("First in line", () => xgSuccH(l)) : ""}`;
   const nOrd = xgOrdersActive(X), nPr = X.probes.length;
   const forceBuild = () => ordsH(), prBuild = () => probesH();
   const levers = l ? `<section class="xg-sec xg-levers" aria-labelledby="xga-l"><div class="xg-sh"><h3 id="xga-l">Levers of office</h3></div>

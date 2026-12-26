@@ -2,9 +2,20 @@
 // Shared parser/application wage policy limits.
 const MW_POLICY_RANGE=Object.freeze([7.25,30]);
 const STATE_TAX_POLICY_RANGE=Object.freeze({inc:Object.freeze([0,20]),sal:Object.freeze([0,12]),corp:Object.freeze([0,15]),prop:Object.freeze([0,4])});
-const esc=s=>String(s).replace(/&(?!(?:amp|lt|gt|quot|#39);)|[<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]),$=i=>document.getElementById(i),cl=(x,a,b)=>Math.max(a,Math.min(b,x)),f1=x=>x.toFixed(1),f2=x=>x.toFixed(2),sg=x=>(x>=0?"+":"−")+Math.abs(x).toFixed(1);
+/* English number agreement for generated sentences: nn(1,"seat") is "1 seat", nn(2,"seat") is "2 seats" */
+const nn=(n,w,pw)=>`${n} ${Math.abs(n)==1?w:(pw||w+"s")}`;
+/* "a" or "an" by sound: vowels, and the numbers spoken with a vowel (8, 11, 18, 80-89, 800-899) */
+const aAn=w=>{w=String(w);const n=/^\d+/.exec(w);if(n){const v=+n[0];return v==8||v==11||v==18||(v>=80&&v<90)||(v>=800&&v<900)?"an":"a"}return/^[aeiou]/i.test(w)?"an":"a"};
+/* party member nouns: [singular with article, plural] */
+const PTYN={D:["a Democrat","Democrats"],R:["a Republican","Republicans"],I:["an independent","independents"]};
+/* sign prefix with a true minus: `${msign(n)}${Math.abs(n)}` */
+const msign=n=>n>0?"+":n<0?"−":"";
+/* signed fixed-point number: round first, true minus, no signed zero: sg(1.2)="+1.2", sg(-0.04)="0.0", sg(-0.4,0)="0" */
+const sg=(x,d=1)=>{const r=+x.toFixed(d);return msign(r)+Math.abs(r).toFixed(d)};
+const capFirst=s=>{s=String(s);return s.charAt(0).toUpperCase()+s.slice(1)};
+const esc=s=>String(s).replace(/&(?!(?:amp|lt|gt|quot|#39);)|[<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]),$=i=>document.getElementById(i),cl=(x,a,b)=>Math.max(a,Math.min(b,x)),f1=x=>x.toFixed(1),f2=x=>x.toFixed(2);
 const cnt=(n,w,m)=>`${n} ${n==1?w:m||w+"s"}`;
-let R=1,G=null,tab="Office",kp="u",sel=null,msg="",MET="u",DR=null,TTL="",DFID=0,DRC=0,ICH="",CHV="SH",STX="",TXT="Raise the minimum wage by $2. Spend $400 million on education. Raise the income tax by 0.5 points. In 2 years.";
+let R=1,G=null,tab="Office",kp="u",sel=null,msg="",MET="u",DR=null,TTL="",DFID=0,DRC=0,ICH="",CHV="SH",STX="",TXT="Raise the minimum wage by $2. Spend $400 million on education. Raise the income tax by 0.5 points. In 1 year.";
 function rnd(){let t=R=(R+0x6D2B79F5)|0;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
 const gs=()=>{let a=0;for(let i=0;i<6;i++)a+=rnd();return(a-3)*1.4142},pick=a=>a[Math.floor(rnd()*a.length)];
 
@@ -306,3 +317,13 @@ function rShuffle(list) {
   keyed.sort((a, b) => (b.k - a.k) || (a.i - b.i));
   return keyed.map(e => e.x);
 }
+
+// The one way the game writes money. usdM takes MILLIONS of dollars and spells the unit out: 27038 → "$27 billion", 12500 → "$12.5 billion",
+// 840 → "$840 million", 0.526 → "$526,000". Rounding is done first and may move to the next unit (999.6 million is "$1 billion").
+// usdMs is the short form for tight chart labels only: "$27B", "$840M", "$526k".
+function usdParts(m){if(!isFinite(m))return{s:"",n:"0",u:""};const s=m<0?"\u2212":"",d=Math.abs(m)*1e6,U=[[1e12,"trillion","T"],[1e9,"billion","B"],[1e6,"million","M"]];
+ const num=(v)=>{const r=v>=100?Math.round(v):Math.round(v*10)/10;return(Number.isInteger(r)?String(r):r.toFixed(1)).replace(/\B(?=(\d{3})+(?!\d))/g,",")};
+ let k=U.findIndex(x=>d>=x[0]);if(k>=0){let r=d/U[k][0];r=r>=100?Math.round(r):Math.round(r*10)/10;while(r>=1000&&k>0){k--;r=d/U[k][0];r=r>=100?Math.round(r):Math.round(r*10)/10}return{s,n:num(d/U[k][0]),u:U[k][1],sh:U[k][2]}}
+ const t=Math.round(d/1000)*1000;if(t>=1e6)return{s,n:"1",u:"million",sh:"M"};return d>=1000?{s,n:t.toLocaleString("en-US"),u:"",sh:"",plain:1}:{s,n:String(Math.round(d)),u:"",sh:"",plain:1}}
+const usdM=m=>{const p=usdParts(m);return p.s+"$"+p.n+(p.u?" "+p.u:"")};
+const usdMs=m=>{const p=usdParts(m);return p.s+"$"+(p.plain?(Math.abs(m)*1e6>=1000?Math.round(Math.abs(m)*1e3)+"k":p.n):p.n+p.sh)};

@@ -1,0 +1,7 @@
+# State leans and apportionment (data pass, Dec 2026)
+- Lean = state 2024 presidential margin (Harris minus Trump, vote-share points; Wikipedia, "2024 United States presidential election", results by state) minus the national margin (-1.5; Trump 49.8, Harris 48.3). The nation sits near zero so the game's own national mood/tide terms are not counted twice. Population-weighted lean in the game: about -0.3 (was +3.9 with 2020 margins, which were raw and inconsistent with a neutral tide).
+- House seats: Census 2020 apportionment; electoral votes = seats + 2, DC 3, total 538; checked against the 2024 table (all 50 agree). Maine/Nebraska district splits still to do (all states winner-take-all).
+- Verification: margins and electoral votes read from the Wikipedia 2024 results page; Census table not read directly (matches the electoral table).
+
+## Maine and Nebraska district votes
+Both give 2 electoral votes to the statewide winner and 1 per congressional district (Maine 2 districts, Nebraska 3). District results read from Wikipedia: ME-1 Harris 59.69, Trump 38.09 (+21.60); ME-2 Harris 44.46, Trump 53.50 (Trump +9.04); Maine statewide Harris +6.9; NE-1 Trump +12.97; NE-2 Harris +4.59; NE-3 Trump +53.59; Nebraska statewide Trump +20.46 (district margins computed from the listed percentages). The game adds each district's offset from its state to the state's lean in the same election model, so 2024's 3 to 1 (Maine) and 4 to 1 (Nebraska) results are reproduced at 2024 leans.
