@@ -53,7 +53,7 @@ function edit(role,menu,style){
 }
 function build(root,out,roles){
  const base=core.audit(root);
- if(!base.result.ok||!base.hashes[js]||!base.hashes[css])return null;
+ if(!base.result.pinOK||base.result.stale.length||base.result.missing.length||base.result.syntax.length||!base.hashes[js]||!base.hashes[css])return null;
  let overlay={[js]:core.read(root,js).toString(),[css]:core.read(root,css).toString()};
  const applied=[];
  for(const role of roles){
@@ -63,7 +63,7 @@ function build(root,out,roles){
  if(!applied.length)return null;
  const hashes={...base.hashes};
  for(const [k,v] of Object.entries(overlay))hashes[k]=core.sha(v);
- overlay[core.inventory]=JSON.stringify(hashes,null,2)+'\n';
+ overlay[core.inventory]=JSON.stringify(Object.fromEntries(Object.keys(hashes).sort().map(k=>[k,hashes[k]])),null,2)+'\n';
  overlay[core.launcher]=once(base.source,base.pin,core.sha(overlay[core.inventory]));
  const files={};
  for(const [k,v] of Object.entries(overlay)){

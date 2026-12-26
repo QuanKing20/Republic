@@ -139,7 +139,7 @@ async function cycle(role,io=live,dir=data){
     const diff=(files||io.files(n)).filter(x=>/^desktop-preview\/src\/.*\.(js|css)$/.test(x.filename))
       .map(x=>x.filename+'\n'+(x.patch||'')).join('\n');
     record={result,model:await io.suggest(out,diff)};
-    if(result.ok){
+    if(result.ok||result.omitted.length){
       try{
         const draft=studio.build(root,path.join(out,'developer'),['localdev']);
         if(draft)record.developer=draft.files;
@@ -150,12 +150,12 @@ async function cycle(role,io=live,dir=data){
     if(!tasks.has(key))await io.send([role,'REQUEST','localqa',key,'CHECK #'+n+' '+sha]);
   }else{
     record=await core.verify(root,out,io.browser());
-    if(record.before.ok&&record.browser==='passed'&&record.after.ok){
+    if((record.before.ok||record.before.omitted.length)&&record.browser==='passed'&&record.after.ok){
       const site=path.join(out,'candidate');
       let change;
       try{change=studio.build(root,site,['localdev','localqa'])}
       catch{record.change='Skipped incompatible source'}
-      if(!change&&!record.change){
+      if(!change&&!record.change&&record.before.ok){
         const h=core.audit(root).hashes;
         if(h['src/menu.js']&&h['src/preview.css']&&core.read(root,'src/menu.js').includes('function republicBattlegrounds(')&&core.read(root,'src/menu.js').includes('rp-promises')){
           fs.mkdirSync(site,{recursive:true});
