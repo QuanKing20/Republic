@@ -1,0 +1,400 @@
+== 1280x720-ts100
+FAIL [1280x720-ts100] Draft final check after Review (clicked at the top of the Draft page) shows its heading and both buttons with focus on File this bill {"g":{"main":[0,671],"card":[62,702],"head":[78,106],"fileBtn":[597,642],"retBtn":[642,680],"headInVp":true,"btnsInVp":false,"focused":true,"focusTxt":"File this bill","scroll":336},"f":{"tag":"BUTTON","id":"","cls":"big","aria":null,"txt":"File this bill","inMain":true,"inRail":false,"inDialog":false,"fv":true,"ring":true,"connected":true,"inVp":true,"underBar":false,"screen":"Draft"}}
+FAIL [1280x720-ts100] U.S. House seating plan keeps 435 readable, separate seat tiles inside the plan {"count":435,"minW":4.19,"minH":4.2,"maxDim":6.79,"minCentreDist":7.83,"clearance":1.04,"inside":true}
+== 1280x720-ts125
+FAIL [1280x720-ts125] Draft Review focuses File this bill {"tag":"BUTTON","id":"","cls":"big","aria":null,"txt":"File this bill","inMain":true,"inRail":false,"inDialog":false,"fv":true,"ring":true,"connected":true,"inVp":false,"underBar":false,"screen":"Draft"}
+FAIL [1280x720-ts125] Draft review card buttons fit {"btns":[{"txt":"File this bill","w":130,"h":45,"top":792,"bottom":837},{"txt":"Return to editing","w":171,"h":43,"top":837,"bottom":880}],"inMain":false}
+FAIL [1280x720-ts125] Draft final check after Review (clicked at the top of the Draft page) shows its heading and both buttons with focus on File this bill {"g":{"main":[0,669],"card":[57,902],"head":[73,101],"fileBtn":[792,837],"retBtn":[837,880],"headInVp":true,"btnsInVp":false,"focused":true,"focusTxt":"File this bill","scroll":399},"f":{"tag":"BUTTON","id":"","cls":"big","aria":null,"txt":"File this bill","inMain":true,"inRail":false,"inDialog":false,"fv":true,"ring":true,"connected":true,"inVp":false,"underBar":false,"screen":"Draft"}}
+FAIL [1280x720-ts125] U.S. House seating plan keeps 435 readable, separate seat tiles inside the plan {"count":435,"minW":4.19,"minH":4.2,"maxDim":6.79,"minCentreDist":7.83,"clearance":1.04,"inside":true}
+== 1440x900-ts100
+== 1440x900-ts125
+FAIL [1440x900-ts125] Draft final check after Review (clicked at the top of the Draft page) shows its heading and both buttons with focus on File this bill {"g":{"main":[0,849],"card":[58,903],"head":[74,102],"fileBtn":[792,837],"retBtn":[837,881],"headInVp":true,"btnsInVp":false,"focused":true,"focusTxt":"File this bill","scroll":525},"f":{"tag":"BUTTON","id":"","cls":"big","aria":null,"txt":"File this bill","inMain":true,"inRail":false,"inDialog":false,"fv":true,"ring":true,"connected":true,"inVp":true,"underBar":false,"screen":"Draft"}}
+== settings 1280x720-ts100-sc125
+FAIL [1280x720-ts100-sc125] Draft suggestion chips stay above the bottom bar in the first screen at 125% interface scale {"chips":10,"rows":[8,2],"minH":32.5,"firstTop":639,"lastBottom":705,"mainBottom":659,"allInVp":false,"hintVisible":false}
+== settings 1280x720-ts125-sc125
+FAIL [1280x720-ts125-sc125] Draft editor keeps the title, text box, action bar and status line on the first screen at 125% interface scale {"main":{"top":0,"bottom":657},"ttl":{"top":387,"bottom":440,"left":260,"right":1250,"w":990,"h":53},"tx":{"top":477,"bottom":664,"left":260,"right":1250,"w":990,"h":188},"actions":{"top":258,"bottom":314,"left":260,"right":1250,"w":990,"h":57},"dst":{"top":317,"bottom":351,"left":260,"right":1250,"w":990,"h":34},"btns":[{"t":"State House","top":264,"bottom":308,"h":45,"inVp":true},{"t":"Analyze bill","top":266,"bottom":306,"h":40,"inVp":true},{"t":"Save draft","top":266,"bottom":306,"h":40,"inV
+FAIL [1280x720-ts125-sc125] Draft suggestion chips stay above the bottom bar in the first screen at 125% interface scale {"chips":10,"rows":[8,2],"minH":32.5,"firstTop":673,"lastBottom":739,"mainBottom":657,"allInVp":false,"hintVisible":false}
+== settings 1440x900-ts125-sc125
+FAIL [1440x900-ts125-sc125] Draft Review focuses File this bill at 125% interface scale {"tag":"BUTTON","id":"","cls":"big","aria":null,"txt":"File this bill","inMain":true,"inRail":false,"inDialog":false,"fv":true,"ring":true,"connected":true,"inVp":false,"underBar":false,"screen":"Draft"}
+== settings 1920x1080-ts125-sc125
+FAIL [1920x1080-ts125-sc125] Draft Review focuses File this bill at 125% interface scale {"tag":"BUTTON","id":"","cls":"big","aria":null,"txt":"File this bill","inMain":true,"inRail":false,"inDialog":false,"fv":true,"ring":true,"connected":true,"inVp":false,"underBar":true,"screen":"Draft"}
+== settings 1280x720-ts140
+FAIL [1280x720-ts140] Draft Review focuses File this bill at 100% interface scale {"tag":"BUTTON","id":"","cls":"big","aria":null,"txt":"File this bill","inMain":true,"inRail":false,"inDialog":false,"fv":true,"ring":true,"connected":true,"inVp":false,"underBar":false,"screen":"Draft"}
+== senate member 1280x720-ts125
+== senate member 1440x900-ts100
+== senate member 1920x1080-ts100
+
+CH151 Draft/Laws/Legislature: 506 checks, 13 failures, 74 screenshots
+receipt: C:\Users\dquan\AppData\Local\Temp\852-ch151-receipt.json
+[
+ {
+  "name": "[1280x720-ts100] Draft final check after Review (clicked at the top of the Draft page) shows its heading and both buttons with focus on File this bill",
+  "detail": {
+   "g": {
+    "main": [
+     0,
+     671
+    ],
+    "card": [
+     62,
+     702
+    ],
+    "head": [
+     78,
+     106
+    ],
+    "fileBtn": [
+     597,
+     642
+    ],
+    "retBtn": [
+     642,
+     680
+    ],
+    "headInVp": true,
+    "btnsInVp": false,
+    "focused": true,
+    "focusTxt": "File this bill",
+    "scroll": 336
+   },
+   "f": {
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "big",
+    "aria": null,
+    "txt": "File this bill",
+    "inMain": true,
+    "inRail": false,
+    "inDialog": false,
+    "fv": true,
+    "ring": true,
+    "connected": true,
+    "inVp": true,
+    "underBar": false,
+    "screen": "Draft"
+   }
+  }
+ },
+ {
+  "name": "[1280x720-ts100] U.S. House seating plan keeps 435 readable, separate seat tiles inside the plan",
+  "detail": {
+   "count": 435,
+   "minW": 4.19,
+   "minH": 4.2,
+   "maxDim": 6.79,
+   "minCentreDist": 7.83,
+   "clearance": 1.04,
+   "inside": true
+  }
+ },
+ {
+  "name": "[1280x720-ts125] Draft Review focuses File this bill",
+  "detail": {
+   "tag": "BUTTON",
+   "id": "",
+   "cls": "big",
+   "aria": null,
+   "txt": "File this bill",
+   "inMain": true,
+   "inRail": false,
+   "inDialog": false,
+   "fv": true,
+   "ring": true,
+   "connected": true,
+   "inVp": false,
+   "underBar": false,
+   "screen": "Draft"
+  }
+ },
+ {
+  "name": "[1280x720-ts125] Draft review card buttons fit",
+  "detail": {
+   "btns": [
+    {
+     "txt": "File this bill",
+     "w": 130,
+     "h": 45,
+     "top": 792,
+     "bottom": 837
+    },
+    {
+     "txt": "Return to editing",
+     "w": 171,
+     "h": 43,
+     "top": 837,
+     "bottom": 880
+    }
+   ],
+   "inMain": false
+  }
+ },
+ {
+  "name": "[1280x720-ts125] Draft final check after Review (clicked at the top of the Draft page) shows its heading and both buttons with focus on File this bill",
+  "detail": {
+   "g": {
+    "main": [
+     0,
+     669
+    ],
+    "card": [
+     57,
+     902
+    ],
+    "head": [
+     73,
+     101
+    ],
+    "fileBtn": [
+     792,
+     837
+    ],
+    "retBtn": [
+     837,
+     880
+    ],
+    "headInVp": true,
+    "btnsInVp": false,
+    "focused": true,
+    "focusTxt": "File this bill",
+    "scroll": 399
+   },
+   "f": {
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "big",
+    "aria": null,
+    "txt": "File this bill",
+    "inMain": true,
+    "inRail": false,
+    "inDialog": false,
+    "fv": true,
+    "ring": true,
+    "connected": true,
+    "inVp": false,
+    "underBar": false,
+    "screen": "Draft"
+   }
+  }
+ },
+ {
+  "name": "[1280x720-ts125] U.S. House seating plan keeps 435 readable, separate seat tiles inside the plan",
+  "detail": {
+   "count": 435,
+   "minW": 4.19,
+   "minH": 4.2,
+   "maxDim": 6.79,
+   "minCentreDist": 7.83,
+   "clearance": 1.04,
+   "inside": true
+  }
+ },
+ {
+  "name": "[1440x900-ts125] Draft final check after Review (clicked at the top of the Draft page) shows its heading and both buttons with focus on File this bill",
+  "detail": {
+   "g": {
+    "main": [
+     0,
+     849
+    ],
+    "card": [
+     58,
+     903
+    ],
+    "head": [
+     74,
+     102
+    ],
+    "fileBtn": [
+     792,
+     837
+    ],
+    "retBtn": [
+     837,
+     881
+    ],
+    "headInVp": true,
+    "btnsInVp": false,
+    "focused": true,
+    "focusTxt": "File this bill",
+    "scroll": 525
+   },
+   "f": {
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "big",
+    "aria": null,
+    "txt": "File this bill",
+    "inMain": true,
+    "inRail": false,
+    "inDialog": false,
+    "fv": true,
+    "ring": true,
+    "connected": true,
+    "inVp": true,
+    "underBar": false,
+    "screen": "Draft"
+   }
+  }
+ },
+ {
+  "name": "[1280x720-ts100-sc125] Draft suggestion chips stay above the bottom bar in the first screen at 125% interface scale",
+  "detail": {
+   "chips": 10,
+   "rows": [
+    8,
+    2
+   ],
+   "minH": 32.5,
+   "firstTop": 639,
+   "lastBottom": 705,
+   "mainBottom": 659,
+   "allInVp": false,
+   "hintVisible": false
+  }
+ },
+ {
+  "name": "[1280x720-ts125-sc125] Draft editor keeps the title, text box, action bar and status line on the first screen at 125% interface scale",
+  "detail": {
+   "main": {
+    "top": 0,
+    "bottom": 657
+   },
+   "ttl": {
+    "top": 387,
+    "bottom": 440,
+    "left": 260,
+    "right": 1250,
+    "w": 990,
+    "h": 53
+   },
+   "tx": {
+    "top": 477,
+    "bottom": 664,
+    "left": 260,
+    "right": 1250,
+    "w": 990,
+    "h": 188
+   },
+   "actions": {
+    "top": 258,
+    "bottom": 314,
+    "left": 260,
+    "right": 1250,
+    "w": 990,
+    "h": 57
+   },
+   "dst": {
+    "top": 317,
+    "bottom": 351,
+    "left": 260,
+    "right": 1250,
+    "w": 990,
+    "h": 34
+   },
+   "btns": [
+    {
+     "t": "State House",
+     "top": 264,
+     "bottom": 308,
+     "h": 45,
+     "inVp": true
+    },
+    {
+     "t": "Analyze bill",
+     "top": 266,
+     "bottom": 306,
+     "h": 40,
+     "inVp": true
+    },
+    {
+     "t": "Save draft",
+     "top": 266,
+     "bottom": 306,
+     "h": 40,
+     "inVp": true
+    },
+    {
+     "t": "New draft",
+     "top": 266,
+     "bottom": 306,
+     "h": 40,
+     "inVp": true
+    }
+   ]
+  }
+ },
+ {
+  "name": "[1280x720-ts125-sc125] Draft suggestion chips stay above the bottom bar in the first screen at 125% interface scale",
+  "detail": {
+   "chips": 10,
+   "rows": [
+    8,
+    2
+   ],
+   "minH": 32.5,
+   "firstTop": 673,
+   "lastBottom": 739,
+   "mainBottom": 657,
+   "allInVp": false,
+   "hintVisible": false
+  }
+ },
+ {
+  "name": "[1440x900-ts125-sc125] Draft Review focuses File this bill at 125% interface scale",
+  "detail": {
+   "tag": "BUTTON",
+   "id": "",
+   "cls": "big",
+   "aria": null,
+   "txt": "File this bill",
+   "inMain": true,
+   "inRail": false,
+   "inDialog": false,
+   "fv": true,
+   "ring": true,
+   "connected": true,
+   "inVp": false,
+   "underBar": false,
+   "screen": "Draft"
+  }
+ },
+ {
+  "name": "[1920x1080-ts125-sc125] Draft Review focuses File this bill at 125% interface scale",
+  "detail": {
+   "tag": "BUTTON",
+   "id": "",
+   "cls": "big",
+   "aria": null,
+   "txt": "File this bill",
+   "inMain": true,
+   "inRail": false,
+   "inDialog": false,
+   "fv": true,
+   "ring": true,
+   "connected": true,
+   "inVp": false,
+   "underBar": true,
+   "screen": "Draft"
+  }
+ },
+ {
+  "name": "[1280x720-ts140] Draft Review focuses File this bill at 100% interface scale",
+  "detail": {
+   "tag": "BUTTON",
+   "id": "",
+   "cls": "big",
+   "aria": null,
+   "txt": "File this bill",
+   "inMain": true,
+   "inRail": false,
+   "inDialog": false,
+   "fv": true,
+   "ring": true,
+   "connected": true,
+   "inVp": false,
+   "underBar": false,
+   "screen": "Draft"
+  }
+ }
+]
+EXIT=1

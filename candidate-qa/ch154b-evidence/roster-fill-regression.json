@@ -1,0 +1,81 @@
+{
+  "schema": "republic.ch154b.roster-fill-regression/1",
+  "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch154b-save-performance-1225\\desktop-preview",
+  "viewport": "1440x900",
+  "fixture": {
+    "quarters": 48,
+    "saveChars": 3387391,
+    "saveSha256": "eda05776280b37a56c858c2e37bf600f76b277d6f6809a3145caf96d9d40841b"
+  },
+  "overlay": {
+    "on": true,
+    "outside": 17,
+    "rows": 0
+  },
+  "shape": {
+    "rows": 435,
+    "listItems": 435,
+    "names": 435,
+    "contentVisibility": "auto",
+    "rowHeight": 112,
+    "scrollHeight": 48720
+  },
+  "samples": [
+    {
+      "first": 48.5,
+      "full": 108.2,
+      "atPaintRows": 240,
+      "rows": 435,
+      "fast": null
+    },
+    {
+      "first": 38.3,
+      "full": 81.9,
+      "atPaintRows": 240,
+      "rows": 435,
+      "fast": null
+    },
+    {
+      "first": 37.1,
+      "full": 84.5,
+      "atPaintRows": 240,
+      "rows": 435,
+      "fast": null
+    },
+    {
+      "first": 35.9,
+      "full": 77.4,
+      "atPaintRows": 240,
+      "rows": 435,
+      "fast": null
+    },
+    {
+      "first": 40.7,
+      "full": 90.1,
+      "atPaintRows": 240,
+      "rows": 435,
+      "fast": null
+    },
+    {
+      "first": 37.2,
+      "full": 92.2,
+      "atPaintRows": 240,
+      "rows": 435,
+      "fast": null
+    },
+    {
+      "first": 36.1,
+      "full": 87.2,
+      "atPaintRows": 240,
+      "rows": 435,
+      "fast": null
+    }
+  ],
+  "sampleSize": 7,
+  "firstP50Ms": 37.2,
+  "firstP95Ms": 48.5,
+  "fullP50Ms": 87.2,
+  "fullP95Ms": 108.2,
+  "saveRngParity": true,
+  "errors": []
+}

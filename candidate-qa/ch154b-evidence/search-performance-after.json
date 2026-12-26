@@ -1,0 +1,188 @@
+{
+  "schema": "republic.ch153.people-search-performance/1",
+  "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch154b-save-performance-1225\\desktop-preview",
+  "viewport": "1440x900",
+  "typing": {
+    "keyTimes": [
+      3,
+      12.2,
+      3.3,
+      8.1
+    ],
+    "settleAfterLastKey": 157.9,
+    "rows": 5,
+    "snap": {
+      "shown": 5,
+      "all": 435,
+      "grp": {
+        "k": "all",
+        "id": null
+      },
+      "hist": "all",
+      "sort": "role"
+    },
+    "status": "5 of 435 colleagues match · U.S. House",
+    "focus": "people-search",
+    "value": "anna"
+  },
+  "medianKeyPaintMs": 8.1,
+  "clearPaintedMs": 78.6,
+  "sortClick": {
+    "first": 48.3,
+    "total": 87.9,
+    "atPaint": 240,
+    "rows": 435,
+    "focus": "name",
+    "sort": "name",
+    "first_name": "Ada Ellison"
+  },
+  "partyD": {
+    "first": 38.5,
+    "total": 38.8,
+    "atPaint": 202,
+    "rows": 202,
+    "focus": "people-party",
+    "allD": true
+  },
+  "partyAll": {
+    "first": 34.4,
+    "total": 70.1,
+    "atPaint": 240,
+    "rows": 435,
+    "focus": "people-party",
+    "allD": true
+  },
+  "endFocus": {
+    "active": "1262",
+    "last": "1262"
+  },
+  "filtered": {
+    "rows": 202,
+    "snap": {
+      "shown": 202,
+      "all": 435,
+      "grp": {
+        "k": "all",
+        "id": null
+      },
+      "hist": "all",
+      "sort": "name"
+    },
+    "allD": true,
+    "status": "202 of 435 colleagues match · U.S. House"
+  },
+  "clearEmpty": {
+    "rows": 435,
+    "activeRow": "1477",
+    "focusRow": "1477",
+    "q": "",
+    "party": "all",
+    "trust": "all",
+    "sort": "role",
+    "hist": "all",
+    "grp": {
+      "k": "all",
+      "id": null
+    },
+    "status": "435 of 435 colleagues · U.S. House"
+  },
+  "clearBar": {
+    "rows": 435,
+    "focusText": "Clear filters",
+    "focusInFilters": true,
+    "q": "",
+    "party": "all",
+    "trust": "all",
+    "sort": "role",
+    "hist": "all",
+    "status": "435 of 435 colleagues · U.S. House"
+  },
+  "dossier": {
+    "id": 1320,
+    "y0": 22480,
+    "opened": {
+      "ms": 51.3,
+      "y": 22480,
+      "visible": true,
+      "drawer": true,
+      "hintHidden": true,
+      "focusRow": "1320"
+    },
+    "closed": {
+      "ms": 30.6,
+      "y": 22480,
+      "visible": true,
+      "drawer": false,
+      "nodoss": true,
+      "hintHidden": false,
+      "focusRow": "1320",
+      "stillOn": false,
+      "pressed": "false",
+      "rows": 435
+    },
+    "esc": {
+      "drawer": false,
+      "nodoss": true,
+      "hintHidden": false,
+      "y": 22480,
+      "yBefore": 22480,
+      "focusRow": "1320",
+      "rows": 435
+    }
+  },
+  "keepOpen": {
+    "drawer": true,
+    "hintHidden": true,
+    "selected": true,
+    "focusCol": "name",
+    "sort": "name",
+    "rows": 435,
+    "mode": "drawer"
+  },
+  "chamber": {
+    "sh": {
+      "first": 23.8,
+      "atPaint": 98,
+      "rows": 98,
+      "snap": {
+        "shown": 98,
+        "all": 98,
+        "grp": {
+          "k": "all",
+          "id": null
+        },
+        "hist": "all",
+        "sort": "role"
+      },
+      "scrollTop": 0,
+      "focusTab": true,
+      "focusText": "State House",
+      "on": [
+        "State House"
+      ]
+    },
+    "house": {
+      "first": 32.2,
+      "atPaint": 240,
+      "rows": 435,
+      "snap": {
+        "shown": 435,
+        "all": 435,
+        "grp": {
+          "k": "all",
+          "id": null
+        },
+        "hist": "all",
+        "sort": "role"
+      },
+      "scrollTop": 0,
+      "focusTab": true,
+      "focusText": "U.S. House",
+      "on": [
+        "U.S. House"
+      ]
+    }
+  },
+  "saveRngParity": true,
+  "errors": []
+}
