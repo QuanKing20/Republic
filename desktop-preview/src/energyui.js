@@ -13,11 +13,22 @@ function enStack(E){const H=(E.h||[]).slice(-40),w=560,h=190,L=40,B=22,T=10,R=8;
  const q0=G.n.q-H.length+1,ticks=[0,.5,1].map(f=>{const v=mx/1.08*f;return`<text x="${L-4}" y="${Y(v)+3}" text-anchor="end" class="ax">${Math.round(v)}</text><line x1="${L}" x2="${w-R}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/>`}).join(""),
   xl=[...new Set([0,Math.floor(H.length/2),H.length-1])].map(i=>`<text x="${(L+(i+.5)*bw).toFixed(0)}" y="${h-6}" text-anchor="middle" class="ax">${esc(qlab(q0+i))}</text>`).join("");
  return`<svg class="chart" viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Electricity generation by source">${ticks}${bars}${xl}<text x="${L}" y="13" class="ax">TWh a year</text></svg><div class="lg">${ENS.map(k=>`<span>${enPrivP(ENC[k])}${ENN[k]}</span>`).join("")}</div>`}
-function enMixH(E){const g=E.g||{},n=enGWh(g);if(!(n>0))return"";const parts=ENS.map(k=>[Math.round((+g[k]||0)/n*100),ENC[k],ENN[k]]).filter(p=>p[0]>0);
+// Allocate whole percentage points for the display only. Policy calculations use raw output.
+function enDisplayMix(g){
+ const values=ENS.map(k=>Math.max(0,Number(g[k])||0));
+ const total=values.reduce((a,b)=>a+b,0);
+ if(!total)return null;
+ const exact=values.map(v=>v/total*100),points=exact.map(Math.floor);
+ const order=ENS.map((_,i)=>i).sort((a,b)=>(exact[b]-points[b])-(exact[a]-points[a])||a-b);
+ for(let i=0,left=100-points.reduce((a,b)=>a+b,0);i<left;i++)points[order[i]]++;
+ return Object.fromEntries(ENS.map((k,i)=>[k,points[i]]));
+}
+function enMixH(E){const g=E.g||{},n=enGWh(g),mix=enDisplayMix(g);if(!mix)return"";const parts=ENS.map(k=>[mix[k],ENC[k],ENN[k]]).filter(p=>p[0]>0);
  return typeof donutH==="function"&&parts.length?'<div class="gv-row gv-mix">'+donutH(parts,{center:Math.round(n),sub:"TWh a year",title:"Electricity generation by source"}).replace(/<b>(\d+)<\/b>/g,"<b>$1%</b>")+'</div>':""}
-function enBrief(s){const E=s.en,g=E.g||{},n=enGWh(g),cl_=enPct(g,["coal"]),gs_=enPct(g,["gas"]),nu=enPct(g,["nuc"]),rn=enPct(g,["win","sol"]),hy=enPct(g,["hyd"]),pj=E.pj.filter(j=>j.st!="dead"),bits=[];
- const mixT=[["Coal",cl_],["gas",gs_],["nuclear",nu],["wind and solar",rn],["hydro",hy]].filter(x=>x[1]>0).map(x=>`${x[0]} ${x[1]}%`).join(", ").replace(/^./,c=>c.toUpperCase());
- bits.push(`${sn(s.id)} generates ${Math.round(n)} TWh a year. ${mixT}. Households pay ${f1(E.p)}¢ per kWh ($${Math.round(E.bill).toLocaleString("en-US")} a year).`);
+function enBrief(s){const E=s.en,g=E.g||{},n=enGWh(g),mix=enDisplayMix(g),pj=E.pj.filter(j=>j.st!="dead"),bits=[];
+ const mixT=mix?[["coal",mix.coal],["gas",mix.gas],["nuclear",mix.nuc],["wind and solar",mix.win+mix.sol],["hydro",mix.hyd]].filter(x=>x[1]>0).map(x=>x[0]+" "+x[1]+"%").join(", "):"";
+ const opening=mix?sn(s.id)+" generates "+(n<0.5?"less than 1":Math.round(n))+" TWh a year ("+mixT+").":sn(s.id)+" reports no electricity generation.";
+ bits.push(`${opening} Households pay ${f1(E.p)}¢ per kWh ($${Math.round(E.bill).toLocaleString("en-US")} a year).`);
  bits.push(E.rm<.04?`Spare peak capacity is only ${Math.round(E.rm*100)}%: heat waves now mean blackouts.`:E.rm<.12?`Spare peak capacity is ${Math.round(E.rm*100)}%, below the 15–20% planners want; a hot summer or a plant outage could cause shortages.`:`Spare peak capacity is ${Math.round(E.rm*100)}%.`);
  if(pj.length)bits.push(`\n${pj.length} project${pj.length>1?"s are":" is"} in the pipeline (${pj.map(j=>`${ENN[j.src].toLowerCase()} ${f1(j.gw)} GW`).join(", ")}). New plants take years, so nothing in the pipeline changes today’s bills.`);else bits.push("\nNothing is being built. Retirements will eat into spare capacity unless a plant is permitted soon.");
  if(E.rc)bits.push(`\n${E.ut} has asked the commission for a ${f1(E.rc.ask)}¢ increase; a decision is due within two quarters.`);return bits.join(" ").replace(/ \n/g,"\n")}
@@ -60,10 +71,10 @@ function vEnergy(s0){let s=G.S[G.home],E=s.en,base="";
 
  const T=[["st","Your grid"],["map","The nation"],["law","Policy"]];
  return `<section class="economic-report institutional-report" aria-label="Energy report">${reportMastH("Grid operations",sn(G.home)+" · "+(ENSUB==="map"?"national comparison":ENSUB==="law"?"policy agenda":"electricity system"))}`+base+`<div class="subnav">${T.map(t=>`<button class="${t[0]==ENSUB?"on":""}" aria-pressed="${t[0]===ENSUB}" onclick="ENSUB='${t[0]}';render()">${t[1]}</button>`).join("")}</div>`+(ENSUB=="map"?(base?`<div class="c"><p class="m">The national comparison fills in after the first quarter, when every state’s grid has been measured. Until then only your own state’s inherited grid is shown (see Your grid).</p></div>`:enMapH()):ENSUB=="law"?enLawH(s):enMine(s,E))+"</section>"}
-function enMine(s,E){const g=E.g||{},H=(E.h||[]).slice(-60),qs=H.map((x,i)=>qlab(G.n.q-H.length+1+i)),cap=ENS.map(k=>[k,E.c[k]]).filter(x=>x[1]>.005),pj=E.pj.filter(j=>j.st!="dead");
+function enMine(s,E){const g=E.g||{},mix=enDisplayMix(g),H=(E.h||[]).slice(-60),qs=H.map((x,i)=>qlab(G.n.q-H.length+1+i)),cap=ENS.map(k=>[k,E.c[k]]).filter(x=>x[1]>.005),pj=E.pj.filter(j=>j.st!="dead");
  const kp=[kpi("Electricity price",f1(E.p)+"¢","per kWh · bill $"+Math.round(E.bill).toLocaleString("en-US")+"/yr",E.p>E.p0*1.12?"bad":""),
   kpi("Spare capacity",Math.round(E.rm*100)+"%","at the summer peak",E.rm<.08?"bad":""),
-  kpi("Clean power",enPct(g,["win","sol","hyd","nuc"])+"%","of generation"),
+  kpi("Clean power",mix?enPct(g,["win","sol","hyd","nuc"])+"%":"—","of generation"),
   kpi("Emissions",f1(E.co2)+" Mt","CO₂ a year",E.co2>(E.co20||0)*1.1?"bad":""),
   kpi("Outages",Math.round(E.H)+" min","per customer a year",E.H>E.H0*1.8?"bad":""),
   kpi("Air quality",Math.round(E.aq),"index; lower is cleaner (health damage ≈ "+Math.round(E.deaths||0)+" lives a year)",E.aq>(E.aq0||70)*1.1?"bad":"")].join("");
@@ -74,7 +85,7 @@ function enMine(s,E){const g=E.g||{},H=(E.h||[]).slice(-60),qs=H.map((x,i)=>qlab
  <div class="c"><h3>${ic("chart",14)} Where the power comes from</h3>${enStack(E)}</div>
  <div class="c"><h3>${ic("chart",14)} Price, reserve and emissions</h3>${reportSeriesH([{label:"Retail price",unit:"¢/kWh",color:EC[0],values:H.map(x=>x[6])},{label:"Spare capacity",unit:"% of peak",color:EC[1],values:H.map(x=>x[7])},{label:"Carbon emissions",unit:"million tons",color:EC[2],values:H.map(x=>x[8])}],qs)}
   <p class="m">Prices move with fuel quickly and with building costs slowly: a rate case lets the utility pass its capital and operating costs to customers a few quarters after it spends them.</p></div>
- <div class="c"><h3>${ic("office",14)} Power plants</h3><table class="tb"><thead><tr><th>Source</th><th>Capacity</th><th>Share of output</th><th>Running</th></tr></thead><tbody>${cap.map(([k,v])=>`<tr><td>${enPrivP(ENC[k])}${ENN[k]}</td><td>${f1(v)} GW</td><td>${enPct(g,[k])}%</td><td>${Math.round(100*(g[k]||0)/Math.max(.01,v*8.76))}% of the year</td></tr>`).join("")}</tbody></table>
+ <div class="c"><h3>${ic("office",14)} Power plants</h3><table class="tb"><thead><tr><th>Source</th><th>Capacity</th><th>Share of output</th><th>Running</th></tr></thead><tbody>${cap.map(([k,v])=>`<tr><td>${enPrivP(ENC[k])}${ENN[k]}</td><td>${f1(v)} GW</td><td>${mix?mix[k]+"%":"—"}</td><td>${Math.round(100*(g[k]||0)/Math.max(.01,v*8.76))}% of the year</td></tr>`).join("")}</tbody></table>
   <p class="m" style="margin-top:6px">${enJobs(E).toLocaleString("en-US")} people work in generation here. Wind and solar contribute only a fraction of their size when demand peaks; coal, gas and nuclear are mostly available on demand.</p></div>
  </div><div>
  <div class="c"><h3>${ic("laws",14)} Projects in the pipeline</h3>${en107On()?en107Pipe(E):pj.length?pj.map(j=>`<div class="n"><b>${esc(j.nm)}</b> <small class="m">${f1(j.gw)} GW ${ENN[j.src].toLowerCase()} · ${enOwn[j.own]||""}</small><br><small class="m">${j.st=="permit"?`In permitting: about ${yrN(Math.max(1,Math.round(j.tp/4*10)/10))} left${j.lit>0?`; in court (environmental lawsuit)`:j.opp>.5?`; strong local opposition`:""}`:`Under construction: ${yrN(Math.round(Math.max(1,j.tb)/4*10)/10)} to go, $${Math.round(j.cost).toLocaleString("en-US")} million${j.ov>.1?` (${Math.round(j.ov*100)}% over budget)`:""}`}</small>${j.why?`<br><small class="m">${esc(j.why)}</small>`:""}</div>`).join(""):`<p class="m">Nothing is permitted or under construction.</p>`}
