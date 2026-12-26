@@ -1,0 +1,40 @@
+name: People desktop qualification 873
+on:
+  push:
+    branches: [chatgpt/verify-873-ea1e1fb0]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ea1e1fb0bd17c33d0929dbb4f0dab8deec64a978
+          sparse-checkout: |
+            desktop-preview
+            candidate-qa
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Install Chromium outside the tested tree
+        run: |
+          test "$(git rev-parse HEAD)" = "ea1e1fb0bd17c33d0929dbb4f0dab8deec64a978"
+          cd "$RUNNER_TEMP"
+          npm install --no-audit --no-fund --ignore-scripts playwright@1.66.1
+          ./node_modules/.bin/playwright install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/node_modules" >> "$GITHUB_ENV"
+      - name: Check eight fresh launches and all roster gates
+        run: |
+          rc=0
+          for i in {1..8}; do
+            echo "Cold launch $i"
+            node candidate-qa/ch153-people-search-performance.cjs desktop-preview "$RUNNER_TEMP/trial$i.json" || rc=1
+          done
+          for test in desktop-roster-navigation ch154b-roster-fill-regression ch153-people-roster-performance ch153-ch79-incremental ch153-focus-continuity; do
+            echo "$test"
+            node "candidate-qa/$test.cjs" || rc=1
+          done
+          exit "$rc"
