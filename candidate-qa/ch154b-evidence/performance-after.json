@@ -1,0 +1,268 @@
+{
+  "schema": "republic.ch154b.performance/1",
+  "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch154b-save-performance-1225\\desktop-preview",
+  "generatedAt": "2026-12-26T00:15:11.131Z",
+  "viewport": "1440x900",
+  "machine": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285H",
+    "cores": 16,
+    "totalMemGB": 15.43,
+    "node": "v26.14.0",
+    "chrome": "159.0.8154.113"
+  },
+  "package": {
+    "inventoryPinValid": true
+  },
+  "startup": {
+    "cold": {
+      "runs": [
+        {
+          "wallMs": 464,
+          "firstPaint": null,
+          "fcp": null,
+          "responseEnd": 11.2,
+          "dcl": 180.5,
+          "load": 181.8,
+          "scripts": 122
+        },
+        {
+          "wallMs": 455,
+          "firstPaint": null,
+          "fcp": null,
+          "responseEnd": 10.6,
+          "dcl": 177.1,
+          "load": 178.3,
+          "scripts": 122
+        },
+        {
+          "wallMs": 470,
+          "firstPaint": 436,
+          "fcp": null,
+          "responseEnd": 17.2,
+          "dcl": 172.2,
+          "load": 173.4,
+          "scripts": 122
+        }
+      ],
+      "wallP50": 464,
+      "wallP95": 470,
+      "paintP50": 436,
+      "paintP95": 436,
+      "fcpP50": null,
+      "dclP50": 177.1
+    },
+    "warm": {
+      "runs": [
+        {
+          "wallMs": 188,
+          "firstPaint": null,
+          "fcp": null,
+          "responseEnd": 2.6,
+          "dcl": 149.5,
+          "load": 150.4,
+          "scripts": 122
+        },
+        {
+          "wallMs": 182,
+          "firstPaint": null,
+          "fcp": null,
+          "responseEnd": 2.6,
+          "dcl": 141.9,
+          "load": 142.6,
+          "scripts": 122
+        },
+        {
+          "wallMs": 181,
+          "firstPaint": null,
+          "fcp": null,
+          "responseEnd": 2.4,
+          "dcl": 141.9,
+          "load": 142.6,
+          "scripts": 122
+        }
+      ],
+      "wallP50": 182,
+      "wallP95": 188,
+      "paintP50": null,
+      "paintP95": null,
+      "fcpP50": null,
+      "dclP50": 141.9
+    }
+  },
+  "roster": {
+    "peopleScreenPaintedMs": 817.3,
+    "houseFirstPaintedMs": 45.1,
+    "houseFirstAtPaintRows": 240,
+    "samples": [
+      {
+        "first": 36.9,
+        "total": 85.1,
+        "atPaintRows": 240,
+        "rows": 435
+      },
+      {
+        "first": 34,
+        "total": 73.8,
+        "atPaintRows": 240,
+        "rows": 435
+      },
+      {
+        "first": 34.9,
+        "total": 78.4,
+        "atPaintRows": 240,
+        "rows": 435
+      },
+      {
+        "first": 34.5,
+        "total": 76.8,
+        "atPaintRows": 240,
+        "rows": 435
+      },
+      {
+        "first": 33.7,
+        "total": 69.6,
+        "atPaintRows": 240,
+        "rows": 435
+      },
+      {
+        "first": 36.1,
+        "total": 74.3,
+        "atPaintRows": 240,
+        "rows": 435
+      },
+      {
+        "first": 35.4,
+        "total": 81.9,
+        "atPaintRows": 240,
+        "rows": 435
+      },
+      {
+        "first": 39.8,
+        "total": 99.1,
+        "atPaintRows": 240,
+        "rows": 435
+      },
+      {
+        "first": 28.9,
+        "total": 74.7,
+        "atPaintRows": 240,
+        "rows": 435
+      },
+      {
+        "first": 34.8,
+        "total": 77.7,
+        "atPaintRows": 240,
+        "rows": 435
+      },
+      {
+        "first": 36.1,
+        "total": 91.2,
+        "atPaintRows": 240,
+        "rows": 435
+      },
+      {
+        "first": 36.6,
+        "total": 79.4,
+        "atPaintRows": 240,
+        "rows": 435
+      }
+    ],
+    "sampleSize": 12,
+    "firstP50Ms": 34.9,
+    "firstP95Ms": 39.8,
+    "firstMaxMs": 39.8,
+    "fullP50Ms": 77.7,
+    "fullP95Ms": 99.1,
+    "fullMaxMs": 99.1,
+    "shape": {
+      "rows": 435,
+      "names": 435,
+      "nodes": 7966,
+      "markup": 486435,
+      "contentVisibility": "auto",
+      "rowHeight": "112.00",
+      "scrollHeight": 48720
+    }
+  },
+  "dossier": {
+    "samples": [
+      39.5,
+      27.5,
+      21.8,
+      36.2,
+      20.9,
+      25.7,
+      33.9,
+      23.9,
+      21.5,
+      24.5,
+      26.9,
+      26.5
+    ],
+    "sampleSize": 12,
+    "p50Ms": 25.7,
+    "p95Ms": 39.5,
+    "maxMs": 39.5,
+    "closeSamples": [
+      22.4,
+      14.6,
+      15,
+      15,
+      12.2,
+      15,
+      15.1,
+      13.9,
+      12.4,
+      18.5,
+      22,
+      13.6
+    ],
+    "closeP50Ms": 15,
+    "closeP95Ms": 22.4,
+    "closeMaxMs": 22.4
+  },
+  "memory": {
+    "coldAfterLoad": {
+      "heapMB": 15.85,
+      "heapTotalMB": 16.38,
+      "nodes": 314,
+      "saveChars": 3387391
+    },
+    "warmAfterBenchmark": {
+      "heapMB": 16.61,
+      "heapTotalMB": 17.13,
+      "nodes": 8110,
+      "saveChars": 3387391
+    },
+    "longSession": {
+      "heapMB": 17.63,
+      "heapTotalMB": 18.13,
+      "nodes": 320,
+      "saveChars": 3695016
+    }
+  },
+  "errors": [],
+  "fixture": {
+    "quarters": 48,
+    "saveChars": 3387391,
+    "packedChars": 664215,
+    "saveSha": "eda05776280b37a56c858c2e37bf600f76b277d6f6809a3145caf96d9d40841b"
+  },
+  "saveRngParity": true,
+  "saveRngParityDetail": {
+    "q": 48,
+    "rBefore": -1559462194,
+    "rAfter": -1559462194,
+    "saveExact": true,
+    "saveShaBefore": "eda05776280b37a56c858c2e37bf600f76b277d6f6809a3145caf96d9d40841b",
+    "saveShaAfter": "eda05776280b37a56c858c2e37bf600f76b277d6f6809a3145caf96d9d40841b"
+  },
+  "longSession": {
+    "quarters": 60,
+    "saveChars": 3695016,
+    "saveSha": "090b01eb186b4a9c2318b5d961a9c2074346298c63770f713ba19bd9d1fd07cc"
+  }
+}

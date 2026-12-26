@@ -144,3 +144,19 @@ html[data-ch67on] #main-content > header.scene h2 { font-size: 24px; margin: 0; 
 
 .ch67-ws .stamp { color: #e6c878 !important; border-color: #a98530 !important; opacity: 1 !important; }
 .ch67-ws .stamp.res { color: #a9d8b8 !important; border-color: #4f8a64 !important; }
+
+.ch67-ws .cps-card[data-story-id]{position:relative}
+.ch67-ws .cps-card button.ch67-open-file{
+ position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;
+ border:0;background:transparent;box-shadow:none;cursor:pointer
+}
+.ch67-ws .cps-card button.ch67-open-file:is(:focus-visible,:hover){
+ outline:2px solid var(--br);outline-offset:-3px;background:rgba(211,174,103,.08)
+}
+.ch67-ws .ch67-progress{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:5px;
+ list-style:none;margin:12px 0;padding:0;font:600 .84rem/1.4 var(--sans)
+}
+.ch67-progress li{padding:6px 4px;border-top:3px solid var(--ln);overflow-wrap:anywhere}
+.ch67-progress li.past{border-color:#509988}
+.ch67-progress li[aria-current]{border-color:var(--br);background:rgba(201,162,94,.14);font-weight:750}

@@ -1,0 +1,45 @@
+{
+  "ch79": {
+    "on": true,
+    "readable": 16
+  },
+  "hidden": {
+    "times": [
+      8.6,
+      14.2,
+      16.5,
+      9.9,
+      23.8
+    ],
+    "median": 14.2
+  },
+  "probe": {
+    "ms": 20.2,
+    "readable": 2,
+    "serif": 1,
+    "sans": 1,
+    "rewritten": "No prior interaction",
+    "tiny": "Probe tiny text",
+    "rows": 435
+  },
+  "screens": {
+    "Office": {
+      "screen": "Office",
+      "styled": 23
+    },
+    "Economy": {
+      "screen": "Economy",
+      "styled": 15
+    },
+    "Executive": {
+      "screen": "Executive",
+      "styled": 9
+    },
+    "Justice": {
+      "screen": "Justice",
+      "styled": 25
+    }
+  },
+  "saveRngParity": true,
+  "errors": []
+}

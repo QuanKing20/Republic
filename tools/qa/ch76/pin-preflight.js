@@ -25,6 +25,7 @@ const COMMITS = {
   ch71baseCh68: "37e070bf14bc53ca61661eef3a16fde43b0700d5",
   ch70: "19a50c7c9c4f1849e65e666b36108f87f7e4c0a3",
   ch68BaseCh65: "45343068927caf75cd3f88b5952b7fbe9fad7aa0",
+  ch74delta: "030478197cabe01faf363b2053718758cb69acda",
   ch67: "54a32f6c80e8f57573a4ba5810e571878ca22ff5",
   ch66: "a0131f98988112475cf1d1e230192e51ea3d0f32",
   ch63: "1a05550fe7d56157602e775a67295b3f81260a7a",
@@ -63,6 +64,8 @@ const BASE_RUNTIME_SOURCES = [
   "src/stories.js", "src/story.js", "src/util.js"
 ];
 for (const rel of BASE_RUNTIME_SOURCES) CHECKED.push({ label: "CH73 base runtime " + rel, commit: "ch76baseCh73", path: rel });
+for (const rel of Object.keys(require("./live-revisions.json")))
+  CHECKED.push({ label: "CH74 historical runtime " + rel, commit: "ch74delta", path: rel });
 const bulk = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "ch71", "pins-blobs.json"), "utf8")).blobs;
 const resolve = c => COMMITS[c] || c;
 const ALL = new Map();

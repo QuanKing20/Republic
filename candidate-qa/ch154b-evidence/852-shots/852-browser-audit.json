@@ -1,0 +1,312 @@
+{
+  "schema": "republic.ch154b.audit-852/1",
+  "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch154b-audit-852\\desktop-preview",
+  "testedAt": "2026-12-26T00:28:48.079Z",
+  "receipt": {
+    "files": 2094,
+    "hash": "0336f39d6fad90538914b62960ef2c937db9ff32c3153ebb1bb4ade9f8a4a746"
+  },
+  "resources": {
+    "localRefs": 180,
+    "failures": [],
+    "hasCh151Css": true,
+    "hasCh151Js": true,
+    "hasStorylines": true
+  },
+  "screens": {
+    "start": {
+      "q": 0,
+      "r": 611712180,
+      "screen": "Office"
+    },
+    "storyTick": {
+      "rv": "undefined",
+      "q": 0,
+      "before": 0,
+      "hist": 0
+    },
+    "stories": {
+      "screen": "Stories",
+      "text": 691
+    },
+    "advance": {
+      "q": 1,
+      "r": 1814773120,
+      "screen": "Office"
+    },
+    "draftAction": {
+      "missing": false,
+      "screen": "Draft",
+      "analysis": true,
+      "focusTag": "DIV",
+      "focusText": "Chamber Audit Act State law · Ohio · State House",
+      "focusInMain": true,
+      "focusInVp": true
+    },
+    "laws": {
+      "screen": "Laws",
+      "text": 573,
+      "controls": 4
+    },
+    "legBefore": {
+      "missing": false,
+      "focusText": "State House · your chamber",
+      "matched": true
+    },
+    "legAfter": {
+      "screen": "Legislature",
+      "focusTag": "BUTTON",
+      "focusText": "State House · your chamber",
+      "focusInMain": true,
+      "drawer": false
+    },
+    "legFocusFinal": {
+      "screen": "Legislature",
+      "focusTag": "BUTTON",
+      "focusText": "State House · your chamber",
+      "focusInMain": true,
+      "drawer": false
+    }
+  },
+  "shots": [
+    {
+      "name": "852-startup",
+      "file": "852-startup.png",
+      "bytes": 1364867
+    },
+    {
+      "name": "852-stories",
+      "file": "852-stories.png",
+      "bytes": 190883
+    },
+    {
+      "name": "852-advance",
+      "file": "852-advance.png",
+      "bytes": 424072
+    },
+    {
+      "name": "852-draft-editor",
+      "file": "852-draft-editor.png",
+      "bytes": 361021
+    },
+    {
+      "name": "852-draft-analysis",
+      "file": "852-draft-analysis.png",
+      "bytes": 364911
+    },
+    {
+      "name": "852-laws",
+      "file": "852-laws.png",
+      "bytes": 309956
+    },
+    {
+      "name": "852-legislature",
+      "file": "852-legislature.png",
+      "bytes": 523094
+    }
+  ],
+  "console": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "pageErrors": [],
+  "failedResponses": [
+    "404 http://127.0.0.1:48068/assets/scenes/situation-room.webp"
+  ],
+  "checks": [
+    {
+      "name": "index 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "180 local references",
+      "ok": true,
+      "detail": 180
+    },
+    {
+      "name": "all local references serve 200 with non-empty correct type",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "ch151-focus CSS/JS and storylines are referenced",
+      "ok": true
+    },
+    {
+      "name": "startup helper checks",
+      "ok": true,
+      "detail": {
+        "slTick": "function",
+        "focusHelper": true,
+        "focusCssActive": true,
+        "hasStoryContent": true
+      }
+    },
+    {
+      "name": "no startup errors",
+      "ok": true,
+      "detail": {
+        "errors": [],
+        "failed": [
+          "404 http://127.0.0.1:48068/assets/scenes/situation-room.webp"
+        ],
+        "console": [
+          {
+            "type": "error",
+            "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "new career opens Office",
+      "ok": true,
+      "detail": {
+        "q": 0,
+        "r": 611712180,
+        "screen": "Office"
+      }
+    },
+    {
+      "name": "slTick runs without error",
+      "ok": true,
+      "detail": {
+        "rv": "undefined",
+        "q": 0,
+        "before": 0,
+        "hist": 0
+      }
+    },
+    {
+      "name": "Stories screen renders content",
+      "ok": true,
+      "detail": {
+        "screen": "Stories",
+        "text": 691
+      }
+    },
+    {
+      "name": "Advance a quarter increases the quarter",
+      "ok": true,
+      "detail": {
+        "qBefore": 0,
+        "advance": {
+          "q": 1,
+          "r": 1814773120,
+          "screen": "Office"
+        }
+      }
+    },
+    {
+      "name": "Draft Analyze keeps focus in the Draft view",
+      "ok": true,
+      "detail": {
+        "missing": false,
+        "screen": "Draft",
+        "analysis": true,
+        "focusTag": "DIV",
+        "focusText": "Chamber Audit Act State law · Ohio · State House",
+        "focusInMain": true,
+        "focusInVp": true
+      }
+    },
+    {
+      "name": "Laws screen renders content and controls",
+      "ok": true,
+      "detail": {
+        "screen": "Laws",
+        "text": 573,
+        "controls": 4
+      }
+    },
+    {
+      "name": "Legislature has a focusable visible control",
+      "ok": true,
+      "detail": {
+        "missing": false,
+        "focusText": "State House · your chamber",
+        "matched": true
+      }
+    },
+    {
+      "name": "Legislature action does not drop focus to body",
+      "ok": true,
+      "detail": {
+        "screen": "Legislature",
+        "focusTag": "BUTTON",
+        "focusText": "State House · your chamber",
+        "focusInMain": true,
+        "drawer": false
+      }
+    },
+    {
+      "name": "no page errors after screen exercises",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "no unexpected failed responses after screen exercises",
+      "ok": true,
+      "detail": {
+        "failedResponses": [
+          "404 http://127.0.0.1:48068/assets/scenes/situation-room.webp"
+        ],
+        "unexpectedResponses": []
+      }
+    },
+    {
+      "name": "no script console errors after screen exercises",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "boot": {
+    "slTick": "function",
+    "focusHelper": true,
+    "focusCssActive": true,
+    "hasStoryContent": true
+  },
+  "advance": {
+    "q": 1,
+    "r": 1814773120,
+    "screen": "Office"
+  },
+  "legislature": {
+    "before": {
+      "missing": false,
+      "focusText": "State House · your chamber",
+      "matched": true
+    },
+    "after": {
+      "screen": "Legislature",
+      "focusTag": "BUTTON",
+      "focusText": "State House · your chamber",
+      "focusInMain": true,
+      "drawer": false
+    },
+    "final": {
+      "screen": "Legislature",
+      "focusTag": "BUTTON",
+      "focusText": "State House · your chamber",
+      "focusInMain": true,
+      "drawer": false
+    }
+  },
+  "dynamicAssetFailures": [
+    "404 http://127.0.0.1:48068/assets/scenes/situation-room.webp"
+  ],
+  "findings": [
+    {
+      "id": "dynamic-scene-404",
+      "severity": "medium",
+      "detail": "Stories requests assets/scenes/situation-room.webp, which exists on disk but is not listed in the runtime inventory; the launcher returns 404 and logs one console resource error. Index.html references are still 180/180.",
+      "responses": [
+        "404 http://127.0.0.1:48068/assets/scenes/situation-room.webp"
+      ]
+    }
+  ],
+  "pass": true
+}
