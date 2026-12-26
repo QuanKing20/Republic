@@ -34,3 +34,30 @@ test("a signed order is not signable again until revoked", { skip: pw ? false : 
     assert.equal((await count()).laws, one.laws);
   } finally { await b.close(); }
 });
+
+test("vacancies leave orders accessible and all three desks reflect signing and revocation",()=>{
+ const {runtime,ROOT:desktop}=require("./lib/desktop-runtime");
+ const run=runtime(desktop);
+ run('render=()=>{};startFresh();newGame({st:"OH",pt:"D",sd:80,nm:"Order QA",age:45,start:"office"});G.intro=0;MN.on=0;G.off=1;syncSeat();setExec("gov",G.me);if(!G.ex)exInit();G.ex.nom=[];ags("S")[0].head=0;G.cap=4');
+ const desk='officeDeskH({inbox:[],dec:[],sig:[],other:[],total:0})';
+ const views=()=>[run(desk),run('ordCatH("S")'),run('EXPROTO.renderString("L2")')];
+ const sign=/onclick="xOrder\('permit',null\)"/;
+ const initial=views();
+ assert.match(initial[0],/has no confirmed head/);
+ assert.ok(initial[0].indexOf("has no confirmed head")<initial[0].indexOf("What only you can sign"));
+ for(const html of initial)assert.match(html,sign);
+ assert.ok(run('xOrder("permit",null)'));
+ const after=run("saveText()"),rng=run("R");
+ for(const html of views()){
+  assert.doesNotMatch(html,sign);
+  assert.match(html,/Already in force/);
+ }
+ assert.equal(run("saveText()"),after);
+ assert.equal(run("R"),rng);
+ assert.equal(run('xOrder("permit",null)'),false);
+ assert.equal(run("G.cap"),3);
+ run('xRevoke(G.ex.ord.find(o=>o.st==="active"&&o.nm===ORD.permit.nm(null)).id)');
+ for(const html of views())assert.match(html,sign);
+ run('G.cap=0');
+ for(const html of views())assert.match(html,/<button[^>]*disabled[^>]*onclick="xOrder\('permit',null\)"|<button[^>]*onclick="xOrder\('permit',null\)"[^>]*disabled/);
+});
