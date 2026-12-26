@@ -56,3 +56,7 @@ test("the list of separately elected states has seventeen entries and the Execut
   const g = mk("TX", 3); g.run("G.lt=null;ltEnsure()"); assert.match(g.run("xgSuccH('S')"), /elects the two separately|elects them separately/);
   assert.doesNotMatch(mk("OH", 3).run("ltEnsure(),xgSuccH('S')"), /separately/);
 });
+test("the guide describes separately elected lieutenant governors and no longer says the game lacks them", () => {
+  const g = mk("TX", 3); const h = g.run("GT.find(t=>t.id==\"gov-vacancy\").h");
+  assert.match(h, /Seventeen states elect the lieutenant governor on a separate ballot/); assert.doesNotMatch(h, /does not model a lieutenant governor/);
+});
