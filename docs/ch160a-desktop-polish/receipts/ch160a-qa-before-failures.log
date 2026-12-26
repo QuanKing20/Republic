@@ -1,0 +1,53 @@
+1280x720-100: 15 tabs checked, runtime errors 0, failures so far 9
+1280x720-125: 15 tabs checked, runtime errors 0, failures so far 16
+1440x900-100: 15 tabs checked, runtime errors 0, failures so far 25
+1440x900-125: 15 tabs checked, runtime errors 0, failures so far 35
+1280x720-200zoom: 15 tabs checked, runtime errors 0, failures so far 44
+CH160A desktop polish checks FAILED (47):
+ - 1280x720-100 People: header strip portraits hidden while strip shows gold rings: {"missing":false,"stripVisible":true,"items":6,"imgs":6,"shown":0,"rect":{"x":835,"y":86,"width":398,"height":58,"top":86,"right":1233,"bottom":144,"left":835}}
+ - 1280x720-100 People: header strip shows no portraits
+ - 1280x720-100 Elections: road ahead still above the active campaign (campaign 855px, road 79px)
+ - 1280x720-100 Elections: campaign headquarters staff panel not visible
+ - 1280x720-100 Elections: campaign file is not a disclosure: SECTION
+ - 1280x720-100 Elections: past-election map too wide: 1006
+ - 1280x720-100 Elections: campaign file did not open with records: {"ok":false}
+ - 1280x720-100 Justice: justice centrepiece split across CH59 columns: row 1014px inside 515px column
+ - 1280x720-100 Justice: justice stages overlap each other
+ - 1280x720-125 People: header strip portraits hidden while strip shows gold rings: {"missing":false,"stripVisible":true,"items":4,"imgs":4,"shown":0,"rect":{"x":715,"y":133.984375,"width":262,"height":58,"top":133.984375,"right":977,"bottom":191.984375,"left":715}}
+ - 1280x720-125 People: header strip shows no portraits
+ - 1280x720-125 Elections: road ahead still above the active campaign (campaign 919px, road 127px)
+ - 1280x720-125 Elections: campaign headquarters staff panel not visible
+ - 1280x720-125 Elections: campaign file is not a disclosure: SECTION
+ - 1280x720-125 Elections: past-election map too wide: 874
+ - 1280x720-125 Elections: campaign file did not open with records: {"ok":false}
+ - 1440x900-100 People: header strip portraits hidden while strip shows gold rings: {"missing":false,"stripVisible":true,"items":6,"imgs":6,"shown":0,"rect":{"x":995,"y":62.5,"width":398,"height":58,"top":62.5,"right":1393,"bottom":120.5,"left":995}}
+ - 1440x900-100 People: header strip shows no portraits
+ - 1440x900-100 Elections: road ahead still above the active campaign (campaign 855px, road 79px)
+ - 1440x900-100 Elections: campaign headquarters staff panel not visible
+ - 1440x900-100 Elections: campaign file is not a disclosure: SECTION
+ - 1440x900-100 Elections: past-election map too wide: 546
+ - 1440x900-100 Elections: campaign file did not open with records: {"ok":false}
+ - 1440x900-100 Justice: justice centrepiece split across CH59 columns: row 1158px inside 587px column
+ - 1440x900-100 Justice: justice stages overlap each other
+ - 1440x900-125 People: header strip portraits hidden while strip shows gold rings: {"missing":false,"stripVisible":true,"items":6,"imgs":6,"shown":0,"rect":{"x":707,"y":86,"width":398,"height":58,"top":86,"right":1105,"bottom":144,"left":707}}
+ - 1440x900-125 People: header strip shows no portraits
+ - 1440x900-125 Elections: road ahead still above the active campaign (campaign 871px, road 79px)
+ - 1440x900-125 Elections: campaign headquarters staff panel not visible
+ - 1440x900-125 Elections: campaign file is not a disclosure: SECTION
+ - 1440x900-125 Elections: past-election map too wide: 878
+ - 1440x900-125 Elections: campaign file did not open with records: {"ok":false}
+ - 1440x900-125 Justice: justice centrepiece overflows 5
+ - 1440x900-125 Justice: justice centrepiece split across CH59 columns: row 886px inside 451px column
+ - 1440x900-125 Justice: justice stages overlap each other
+ - 1280x720-200zoom People: header strip portraits hidden while strip shows gold rings: {"missing":false,"stripVisible":true,"items":6,"imgs":6,"shown":0,"rect":{"x":73,"y":130.484375,"width":554,"height":0,"top":130.484375,"right":627,"bottom":130.484375,"left":73}}
+ - 1280x720-200zoom People: header strip shows no portraits
+ - 1280x720-200zoom Elections: main column horizontal overflow 222
+ - 1280x720-200zoom Elections: horizontal overflow during scroll 222
+ - 1280x720-200zoom Elections: road ahead still above the active campaign (campaign 1447px, road 75px)
+ - 1280x720-200zoom Elections: campaign headquarters staff panel not visible
+ - 1280x720-200zoom Elections: campaign file is not a disclosure: SECTION
+ - 1280x720-200zoom Elections: past-election map too wide: 514
+ - 1280x720-200zoom Elections: campaign file did not open with records: {"ok":false}
+ - 1280x720-200zoom Elections variant B: {"over":222,"clipped":[],"screen":"Elections","text":8373,"rkv":true,"road":true}
+ - 1280x720-200zoom Elections variant C: {"over":222,"clipped":[],"screen":"Elections","text":8095,"rkv":true,"road":true}
+ - 1280x720-200zoom Elections variant Original: {"over":482,"clipped":[],"screen":"Elections","text":7908,"rkv":false,"road":true}
