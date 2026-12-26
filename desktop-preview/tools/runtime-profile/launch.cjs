@@ -21,7 +21,7 @@ function readSafe(root,relative){
  const rel=path.relative(root,fs.realpathSync(p));if(!rel||rel.startsWith(".."+path.sep)||path.isAbsolute(rel)||!fs.statSync(p).isFile())throw Error("Unsafe profile file: "+relative);
  return fs.readFileSync(p)
 }
-const INVENTORY_SHA="a12eca81cf458c38f302236dd9cc93e08327ebf38d299c166f98808285bdd927";
+const INVENTORY_SHA="f1a4e4114a5f1bee76f87013e7d44ba0223cc2483128bc6a4b0dc7e9b82a6a97";
 // Included in the portable launcher at build time. All runtime bytes are
 // allowlisted at build time, then rechecked before binding the loopback port.
 function assertDependencies(files){
@@ -77,7 +77,12 @@ if(desktop)assert.equal(power,"off","Desktop uses original arithmetic");
  const snap=snapshot(root,profileDir,{baseline:baseLine}),port=testPort??(baseLine?snap.m.baselinePort:snap.m.port);
  assert.ok(Number.isInteger(port)&&port>=1024&&port<=65535,"Invalid port");
  const host="127.0.0.1:"+port,origin="http://"+host,query=baseLine?"":"?storage=idb&saveworker="+(worker?"1":"0")+(ui?"&tfui=1":"")+"&pid75=1&ch80=1&ch79=on&ch76=on&ch70c=B&ch70h=A&ch67l=A&ch67s=B&ch59=on&ch59v=A&elx=1&ofx=1&ch89=1&ch57cat=1&ch92=1&ch94=1&ch95=1&ch96=1&ch97=1&ch98=1&ch100=1&ch101=1&ch102=1&ch103=1&ch104=1&ch105=1&ch106=1&ch107=1&ch109=1&techsave=1",url=origin+"/index.html"+query;
- const security={"X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Referrer-Policy":"no-referrer","Cache-Control":"no-store","Content-Security-Policy":"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'"};
+ // Only the verified HTML's boot scripts may run inline. The classic UI
+ // still uses event-handler attributes, kept separate from script elements.
+ const html=snap.files.get("/index.html").bytes.toString("utf8").replace(/\r\n?/g,"\n");
+ const boot=[...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map(m=>
+  "'sha256-"+crypto.createHash("sha256").update(m[1]).digest("base64")+"'");
+ const security={"X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Referrer-Policy":"no-referrer","Cache-Control":"no-store","Content-Security-Policy":"default-src 'self'; script-src 'self'; script-src-elem 'self' "+boot.join(" ")+"; script-src-attr 'unsafe-inline'; frame-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'"};
  const server=http.createServer((req,res)=>{
   if(req.headers.host!==host||req.headers.origin&&req.headers.origin!==origin){res.writeHead(403,security);res.end();return}
   if(!["GET","HEAD"].includes(req.method)){res.writeHead(405,{...security,Allow:"GET, HEAD"});res.end();return}

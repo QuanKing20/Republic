@@ -5,6 +5,7 @@ on:
       - 'desktop-preview/**'
       - 'tools/cert/**'
       - 'candidate-qa/ch151-*.cjs'
+      - 'candidate-qa/ch156-runtime-http.cjs'
       - '.github/workflows/desktop-cert.yml'
 permissions:
   contents: read
@@ -17,17 +18,17 @@ jobs:
       BASE: ${{ github.event.pull_request.base.sha }}
     steps:
       - run: git config --global core.autocrlf false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: prior
           persist-credentials: false
           sparse-checkout: desktop-preview
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Prepare browser on disposable runner
@@ -40,7 +41,19 @@ jobs:
           if ((git rev-parse HEAD) -ne $env:REV) { throw 'candidate revision' }
           if ((git -C prior rev-parse HEAD) -ne $env:BASE) { throw 'baseline revision' }
           python tools/cert/package.py $env:REV receipts
+      - name: Extract independently and check both trees against checkout
+        run: |
+          Expand-Archive -LiteralPath receipts/Republic.zip -DestinationPath WindowsExtract -ErrorAction Stop
+          node tools/cert/verify.cjs receipts $env:REV WindowsExtract
+      - name: Verify every HTTP resource and script policy
+        run: node candidate-qa/ch156-runtime-http.cjs "receipts/Republic QA – Québec"
+      - name: Trusted pointer navigation with browser event timing
+        run: node tools/cert/interaction.cjs "receipts/Republic QA – Québec" receipts/interaction.json
+      - name: Transfer prior career across fresh profiles
+        if: always() && hashFiles('receipts/manifest.json') != ''
+        run: node tools/cert/transfer.cjs prior/desktop-preview WindowsExtract receipts/transfer.json
       - name: Offline launch and navigation
+        if: always() && hashFiles('receipts/manifest.json') != ''
         run: node tools/cert/desktop.cjs "receipts/Republic QA – Québec" receipts/navigation.json
       - name: Fault injection and recovery on extracted package
         if: always() && hashFiles('receipts/manifest.json') != ''
