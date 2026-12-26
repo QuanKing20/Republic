@@ -11880,6 +11880,996 @@
    "source": "https://www.deseret.com/politics/2026/01/29/census-bureau-population-data-shows-republican-states-gaining-electoral-college-votes-after-2030 (read 2026-12-25; American Redistricting Project and Jonathan Cervas projections of January 2026 on Census Bureau 2025 estimates)",
    "asOf": "2026-01-29",
    "reviewBy": "2031-03-01"
+  },
+  {
+   "id": "legsplit.AL.S",
+   "what": "AL Senate: Democratic seats at the start of 2027 (10 D, 25 R); source: Republican 24-10-1",
+   "check": "legSeats(\"AL\",\"S\").D",
+   "value": 10,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.AL.H",
+   "what": "AL House: Democratic seats at the start of 2027 (31 D, 74 R); source: Republican 74-31",
+   "check": "legSeats(\"AL\",\"H\").D",
+   "value": 31,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.AK.S",
+   "what": "AK Senate: Democratic seats at the start of 2027 (11 D, 9 R); source: Coalition 11-9; bipartisan coalition counted as the Democratic bloc",
+   "check": "legSeats(\"AK\",\"S\").D",
+   "value": 11,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.AK.H",
+   "what": "AK House: Democratic seats at the start of 2027 (25 D, 15 R); source: Coalition 25-15; bipartisan coalition counted as the Democratic bloc",
+   "check": "legSeats(\"AK\",\"H\").D",
+   "value": 25,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.AZ.S",
+   "what": "AZ Senate: Democratic seats at the start of 2027 (20 D, 10 R); source: Democratic 20-10",
+   "check": "legSeats(\"AZ\",\"S\").D",
+   "value": 20,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.AZ.H",
+   "what": "AZ House: Democratic seats at the start of 2027 (37 D, 23 R); source: Democratic 37-23",
+   "check": "legSeats(\"AZ\",\"H\").D",
+   "value": 37,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.AR.S",
+   "what": "AR Senate: Democratic seats at the start of 2027 (7 D, 28 R); source: Republican 28-7",
+   "check": "legSeats(\"AR\",\"S\").D",
+   "value": 7,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.AR.H",
+   "what": "AR House: Democratic seats at the start of 2027 (30 D, 70 R); source: Republican 70-30",
+   "check": "legSeats(\"AR\",\"H\").D",
+   "value": 30,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.CA.S",
+   "what": "CA Senate: Democratic seats at the start of 2027 (32 D, 8 R); source: Democratic 32-8",
+   "check": "legSeats(\"CA\",\"S\").D",
+   "value": 32,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.CA.H",
+   "what": "CA Assembly: Democratic seats at the start of 2027 (68 D, 12 R); source: Democratic 68-12",
+   "check": "legSeats(\"CA\",\"H\").D",
+   "value": 68,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.CO.S",
+   "what": "CO Senate: Democratic seats at the start of 2027 (24 D, 11 R); source: Democratic 24-11",
+   "check": "legSeats(\"CO\",\"S\").D",
+   "value": 24,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.CO.H",
+   "what": "CO House: Democratic seats at the start of 2027 (49 D, 16 R); source: Democratic 49-16",
+   "check": "legSeats(\"CO\",\"H\").D",
+   "value": 49,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.CT.S",
+   "what": "CT Senate: Democratic seats at the start of 2027 (33 D, 3 R); source: Democratic 33-3",
+   "check": "legSeats(\"CT\",\"S\").D",
+   "value": 33,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.CT.H",
+   "what": "CT House: Democratic seats at the start of 2027 (116 D, 35 R); source: Democratic 116-35",
+   "check": "legSeats(\"CT\",\"H\").D",
+   "value": 116,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.DE.S",
+   "what": "DE Senate: Democratic seats at the start of 2027 (15 D, 6 R); source: Democratic 15-6",
+   "check": "legSeats(\"DE\",\"S\").D",
+   "value": 15,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.DE.H",
+   "what": "DE House: Democratic seats at the start of 2027 (30 D, 11 R); source: Democratic 30-11",
+   "check": "legSeats(\"DE\",\"H\").D",
+   "value": 30,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.FL.S",
+   "what": "FL Senate: Democratic seats at the start of 2027 (13 D, 27 R); source: Republican 27-13; the 2026 results table lists 26 R, 13 D and 1 other",
+   "check": "legSeats(\"FL\",\"S\").D",
+   "value": 13,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.FL.H",
+   "what": "FL House: Democratic seats at the start of 2027 (50 D, 70 R); source: Republican 70-50",
+   "check": "legSeats(\"FL\",\"H\").D",
+   "value": 50,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.GA.S",
+   "what": "GA Senate: Democratic seats at the start of 2027 (27 D, 29 R); source: Republican 29-27",
+   "check": "legSeats(\"GA\",\"S\").D",
+   "value": 27,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.GA.H",
+   "what": "GA House: Democratic seats at the start of 2027 (92 D, 88 R); source: Democratic 92-88; the 2026 results table lists 91 D, 89 R",
+   "check": "legSeats(\"GA\",\"H\").D",
+   "value": 92,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.HI.S",
+   "what": "HI Senate: Democratic seats at the start of 2027 (22 D, 3 R); source: Democratic 22-3",
+   "check": "legSeats(\"HI\",\"S\").D",
+   "value": 22,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.HI.H",
+   "what": "HI House: Democratic seats at the start of 2027 (45 D, 6 R); source: Democratic 44-6-1",
+   "check": "legSeats(\"HI\",\"H\").D",
+   "value": 45,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.ID.S",
+   "what": "ID Senate: Democratic seats at the start of 2027 (7 D, 28 R); source: Republican 28-7",
+   "check": "legSeats(\"ID\",\"S\").D",
+   "value": 7,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.ID.H",
+   "what": "ID House: Democratic seats at the start of 2027 (14 D, 56 R); source: Republican 56-14",
+   "check": "legSeats(\"ID\",\"H\").D",
+   "value": 14,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.IL.S",
+   "what": "IL Senate: Democratic seats at the start of 2027 (45 D, 14 R); source: Democratic 45-15; the party-strength table's 45-15 totals 60 for a 59-seat chamber, so the results table's 45-14 is used",
+   "check": "legSeats(\"IL\",\"S\").D",
+   "value": 45,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.IL.H",
+   "what": "IL House: Democratic seats at the start of 2027 (84 D, 34 R); source: Democratic 84-34",
+   "check": "legSeats(\"IL\",\"H\").D",
+   "value": 84,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.IN.S",
+   "what": "IN Senate: Democratic seats at the start of 2027 (15 D, 35 R); source: Republican 35-15",
+   "check": "legSeats(\"IN\",\"S\").D",
+   "value": 15,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.IN.H",
+   "what": "IN House: Democratic seats at the start of 2027 (46 D, 54 R); source: Republican 54-46",
+   "check": "legSeats(\"IN\",\"H\").D",
+   "value": 46,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.IA.S",
+   "what": "IA Senate: Democratic seats at the start of 2027 (18 D, 32 R); source: Republican 32-18",
+   "check": "legSeats(\"IA\",\"S\").D",
+   "value": 18,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.IA.H",
+   "what": "IA House: Democratic seats at the start of 2027 (44 D, 56 R); source: Republican 56-44",
+   "check": "legSeats(\"IA\",\"H\").D",
+   "value": 44,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.KS.S",
+   "what": "KS Senate: Democratic seats at the start of 2027 (9 D, 31 R); source: Republican 31-9",
+   "check": "legSeats(\"KS\",\"S\").D",
+   "value": 9,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.KS.H",
+   "what": "KS House: Democratic seats at the start of 2027 (57 D, 68 R); source: Republican 68-57",
+   "check": "legSeats(\"KS\",\"H\").D",
+   "value": 57,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.KY.S",
+   "what": "KY Senate: Democratic seats at the start of 2027 (8 D, 30 R); source: Republican 30-8",
+   "check": "legSeats(\"KY\",\"S\").D",
+   "value": 8,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.KY.H",
+   "what": "KY House: Democratic seats at the start of 2027 (26 D, 74 R); source: Republican 74-26",
+   "check": "legSeats(\"KY\",\"H\").D",
+   "value": 26,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.LA.S",
+   "what": "LA Senate: Democratic seats at the start of 2027 (11 D, 28 R); source: Republican 28-11",
+   "check": "legSeats(\"LA\",\"S\").D",
+   "value": 11,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.LA.H",
+   "what": "LA House: Democratic seats at the start of 2027 (33 D, 72 R); source: Republican 70-33 (2 vacant)",
+   "check": "legSeats(\"LA\",\"H\").D",
+   "value": 33,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.ME.S",
+   "what": "ME Senate: Democratic seats at the start of 2027 (24 D, 11 R); source: Democratic 24-11",
+   "check": "legSeats(\"ME\",\"S\").D",
+   "value": 24,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.ME.H",
+   "what": "ME House: Democratic seats at the start of 2027 (90 D, 61 R); source: Democratic 87-61-3",
+   "check": "legSeats(\"ME\",\"H\").D",
+   "value": 90,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.MD.S",
+   "what": "MD Senate: Democratic seats at the start of 2027 (35 D, 12 R); source: Democratic 35-12",
+   "check": "legSeats(\"MD\",\"S\").D",
+   "value": 35,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.MD.H",
+   "what": "MD House: Democratic seats at the start of 2027 (106 D, 35 R); source: Democratic 106-35",
+   "check": "legSeats(\"MD\",\"H\").D",
+   "value": 106,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.MA.S",
+   "what": "MA Senate: Democratic seats at the start of 2027 (35 D, 5 R); source: Democratic 35-5",
+   "check": "legSeats(\"MA\",\"S\").D",
+   "value": 35,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.MA.H",
+   "what": "MA House: Democratic seats at the start of 2027 (139 D, 21 R); source: Democratic 138-21-1",
+   "check": "legSeats(\"MA\",\"H\").D",
+   "value": 139,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.MI.S",
+   "what": "MI Senate: Democratic seats at the start of 2027 (23 D, 15 R); source: Democratic 23-15",
+   "check": "legSeats(\"MI\",\"S\").D",
+   "value": 23,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.MI.H",
+   "what": "MI House: Democratic seats at the start of 2027 (63 D, 47 R); source: Democratic 63-47",
+   "check": "legSeats(\"MI\",\"H\").D",
+   "value": 63,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.MN.S",
+   "what": "MN Senate: Democratic seats at the start of 2027 (39 D, 28 R); source: Democratic 39-28",
+   "check": "legSeats(\"MN\",\"S\").D",
+   "value": 39,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.MN.H",
+   "what": "MN House: Democratic seats at the start of 2027 (77 D, 57 R); source: Democratic 77-57",
+   "check": "legSeats(\"MN\",\"H\").D",
+   "value": 77,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.MS.S",
+   "what": "MS Senate: Democratic seats at the start of 2027 (18 D, 34 R); source: Republican 33-18 (1 vacant)",
+   "check": "legSeats(\"MS\",\"S\").D",
+   "value": 18,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.MS.H",
+   "what": "MS House: Democratic seats at the start of 2027 (42 D, 80 R); source: Republican 78-42-2",
+   "check": "legSeats(\"MS\",\"H\").D",
+   "value": 42,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.MO.S",
+   "what": "MO Senate: Democratic seats at the start of 2027 (12 D, 22 R); source: Republican 22-12",
+   "check": "legSeats(\"MO\",\"S\").D",
+   "value": 12,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.MO.H",
+   "what": "MO House: Democratic seats at the start of 2027 (68 D, 95 R); source: Republican 95-68",
+   "check": "legSeats(\"MO\",\"H\").D",
+   "value": 68,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.MT.S",
+   "what": "MT Senate: Democratic seats at the start of 2027 (20 D, 30 R); source: Republican 30-20",
+   "check": "legSeats(\"MT\",\"S\").D",
+   "value": 20,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.MT.H",
+   "what": "MT House: Democratic seats at the start of 2027 (44 D, 56 R); source: Republican 56-44",
+   "check": "legSeats(\"MT\",\"H\").D",
+   "value": 44,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.NE.H",
+   "what": "NE Legislature: Democratic seats at the start of 2027 (18 D, 31 R); nonpartisan chamber: de facto Republican 30, Democratic 18, 1 other counted with the majority",
+   "check": "legSeats(\"NE\",\"H\").D",
+   "value": 18,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.NV.S",
+   "what": "NV Senate: Democratic seats at the start of 2027 (13 D, 8 R); source: Democratic 13-8",
+   "check": "legSeats(\"NV\",\"S\").D",
+   "value": 13,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.NV.H",
+   "what": "NV Assembly: Democratic seats at the start of 2027 (32 D, 10 R); source: Democratic 32-10",
+   "check": "legSeats(\"NV\",\"H\").D",
+   "value": 32,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.NH.S",
+   "what": "NH Senate: Democratic seats at the start of 2027 (15 D, 9 R); source: Democratic 15-9",
+   "check": "legSeats(\"NH\",\"S\").D",
+   "value": 15,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.NH.H",
+   "what": "NH House: Democratic seats at the start of 2027 (294 D, 106 R); source: Democratic 293-106-1",
+   "check": "legSeats(\"NH\",\"H\").D",
+   "value": 294,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.NJ.S",
+   "what": "NJ Senate: Democratic seats at the start of 2027 (25 D, 15 R); source: Democratic 25-15",
+   "check": "legSeats(\"NJ\",\"S\").D",
+   "value": 25,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.NJ.H",
+   "what": "NJ Assembly: Democratic seats at the start of 2027 (57 D, 23 R); source: Democratic 57-23",
+   "check": "legSeats(\"NJ\",\"H\").D",
+   "value": 57,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.NM.S",
+   "what": "NM Senate: Democratic seats at the start of 2027 (26 D, 16 R); source: Democratic 26-16",
+   "check": "legSeats(\"NM\",\"S\").D",
+   "value": 26,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.NM.H",
+   "what": "NM House: Democratic seats at the start of 2027 (47 D, 23 R); source: Democratic 47-23",
+   "check": "legSeats(\"NM\",\"H\").D",
+   "value": 47,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.NY.S",
+   "what": "NY Senate: Democratic seats at the start of 2027 (48 D, 15 R); source: Democratic 48-15",
+   "check": "legSeats(\"NY\",\"S\").D",
+   "value": 48,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.NY.H",
+   "what": "NY Assembly: Democratic seats at the start of 2027 (111 D, 39 R); source: Democratic 111-39",
+   "check": "legSeats(\"NY\",\"H\").D",
+   "value": 111,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.NC.S",
+   "what": "NC Senate: Democratic seats at the start of 2027 (24 D, 26 R); source: Republican 26-24",
+   "check": "legSeats(\"NC\",\"S\").D",
+   "value": 24,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.NC.H",
+   "what": "NC House: Democratic seats at the start of 2027 (72 D, 48 R); source: Democratic 71-48-1",
+   "check": "legSeats(\"NC\",\"H\").D",
+   "value": 72,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.ND.S",
+   "what": "ND Senate: Democratic seats at the start of 2027 (6 D, 41 R); source: Republican 41-6",
+   "check": "legSeats(\"ND\",\"S\").D",
+   "value": 6,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.ND.H",
+   "what": "ND House: Democratic seats at the start of 2027 (14 D, 80 R); source: Republican 80-14",
+   "check": "legSeats(\"ND\",\"H\").D",
+   "value": 14,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.OH.S",
+   "what": "OH Senate: Democratic seats at the start of 2027 (11 D, 22 R); source: Republican 22-11",
+   "check": "legSeats(\"OH\",\"S\").D",
+   "value": 11,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.OH.H",
+   "what": "OH House: Democratic seats at the start of 2027 (46 D, 53 R); source: Republican 53-46",
+   "check": "legSeats(\"OH\",\"H\").D",
+   "value": 46,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.OK.S",
+   "what": "OK Senate: Democratic seats at the start of 2027 (8 D, 40 R); source: Republican 40-8",
+   "check": "legSeats(\"OK\",\"S\").D",
+   "value": 8,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.OK.H",
+   "what": "OK House: Democratic seats at the start of 2027 (26 D, 75 R); source: Republican 75-26",
+   "check": "legSeats(\"OK\",\"H\").D",
+   "value": 26,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.OR.S",
+   "what": "OR Senate: Democratic seats at the start of 2027 (19 D, 11 R); source: Democratic 19-11",
+   "check": "legSeats(\"OR\",\"S\").D",
+   "value": 19,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.OR.H",
+   "what": "OR House: Democratic seats at the start of 2027 (39 D, 21 R); source: Democratic 39-21",
+   "check": "legSeats(\"OR\",\"H\").D",
+   "value": 39,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.PA.S",
+   "what": "PA Senate: Democratic seats at the start of 2027 (26 D, 24 R); source: Democratic 26-24",
+   "check": "legSeats(\"PA\",\"S\").D",
+   "value": 26,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.PA.H",
+   "what": "PA House: Democratic seats at the start of 2027 (114 D, 89 R); source: Democratic 114-89",
+   "check": "legSeats(\"PA\",\"H\").D",
+   "value": 114,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.RI.S",
+   "what": "RI Senate: Democratic seats at the start of 2027 (36 D, 2 R); source: Democratic 36-2",
+   "check": "legSeats(\"RI\",\"S\").D",
+   "value": 36,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.RI.H",
+   "what": "RI House: Democratic seats at the start of 2027 (67 D, 8 R); source: Democratic 66-8-1",
+   "check": "legSeats(\"RI\",\"H\").D",
+   "value": 67,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.SC.S",
+   "what": "SC Senate: Democratic seats at the start of 2027 (12 D, 34 R); source: Republican 34-12",
+   "check": "legSeats(\"SC\",\"S\").D",
+   "value": 12,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.SC.H",
+   "what": "SC House: Democratic seats at the start of 2027 (45 D, 79 R); source: Republican 79-45",
+   "check": "legSeats(\"SC\",\"H\").D",
+   "value": 45,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.SD.S",
+   "what": "SD Senate: Democratic seats at the start of 2027 (2 D, 33 R); source: Republican 33-2",
+   "check": "legSeats(\"SD\",\"S\").D",
+   "value": 2,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.SD.H",
+   "what": "SD House: Democratic seats at the start of 2027 (10 D, 60 R); source: Republican 59-10-1",
+   "check": "legSeats(\"SD\",\"H\").D",
+   "value": 10,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.TN.S",
+   "what": "TN Senate: Democratic seats at the start of 2027 (6 D, 27 R); source: Republican 27-6",
+   "check": "legSeats(\"TN\",\"S\").D",
+   "value": 6,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.TN.H",
+   "what": "TN House: Democratic seats at the start of 2027 (30 D, 69 R); source: Republican 69-30",
+   "check": "legSeats(\"TN\",\"H\").D",
+   "value": 30,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.TX.S",
+   "what": "TX Senate: Democratic seats at the start of 2027 (12 D, 19 R); source: Republican 19-12",
+   "check": "legSeats(\"TX\",\"S\").D",
+   "value": 12,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.TX.H",
+   "what": "TX House: Democratic seats at the start of 2027 (83 D, 67 R); source: Democratic 82-67 (1 vacant); the 2026 results table lists 83 D, 67 R without the vacancy",
+   "check": "legSeats(\"TX\",\"H\").D",
+   "value": 83,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.UT.S",
+   "what": "UT Senate: Democratic seats at the start of 2027 (8 D, 21 R); source: Republican 21-8",
+   "check": "legSeats(\"UT\",\"S\").D",
+   "value": 8,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.UT.H",
+   "what": "UT House: Democratic seats at the start of 2027 (28 D, 47 R); source: Republican 45-28-2",
+   "check": "legSeats(\"UT\",\"H\").D",
+   "value": 28,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.VT.S",
+   "what": "VT Senate: Democratic seats at the start of 2027 (22 D, 8 R); source: Democratic 20-8-2; the 2026 results table splits the 2 others as 1 and 1",
+   "check": "legSeats(\"VT\",\"S\").D",
+   "value": 22,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.VT.H",
+   "what": "VT House: Democratic seats at the start of 2027 (112 D, 38 R); source: Democratic 102-38-10; the 2026 results table splits the 10 others as 6 and 4",
+   "check": "legSeats(\"VT\",\"H\").D",
+   "value": 112,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.VA.S",
+   "what": "VA Senate: Democratic seats at the start of 2027 (21 D, 19 R); source: Democratic 21-19",
+   "check": "legSeats(\"VA\",\"S\").D",
+   "value": 21,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.VA.H",
+   "what": "VA House: Democratic seats at the start of 2027 (64 D, 36 R); source: Democratic 64-36",
+   "check": "legSeats(\"VA\",\"H\").D",
+   "value": 64,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.WA.S",
+   "what": "WA Senate: Democratic seats at the start of 2027 (30 D, 19 R); source: Democratic 30-19",
+   "check": "legSeats(\"WA\",\"S\").D",
+   "value": 30,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.WA.H",
+   "what": "WA House: Democratic seats at the start of 2027 (69 D, 29 R); source: Democratic 69-29",
+   "check": "legSeats(\"WA\",\"H\").D",
+   "value": 69,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.WV.S",
+   "what": "WV Senate: Democratic seats at the start of 2027 (4 D, 30 R); source: Republican 30-4",
+   "check": "legSeats(\"WV\",\"S\").D",
+   "value": 4,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.WV.H",
+   "what": "WV House: Democratic seats at the start of 2027 (21 D, 79 R); source: Republican 79-21",
+   "check": "legSeats(\"WV\",\"H\").D",
+   "value": 21,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.WI.S",
+   "what": "WI Senate: Democratic seats at the start of 2027 (18 D, 15 R); source: Democratic 18-15",
+   "check": "legSeats(\"WI\",\"S\").D",
+   "value": 18,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.WI.H",
+   "what": "WI Assembly: Democratic seats at the start of 2027 (53 D, 46 R); source: Democratic 53-46",
+   "check": "legSeats(\"WI\",\"H\").D",
+   "value": 53,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.WY.S",
+   "what": "WY Senate: Democratic seats at the start of 2027 (2 D, 29 R); source: Republican 29-2",
+   "check": "legSeats(\"WY\",\"S\").D",
+   "value": 2,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
+  },
+  {
+   "id": "legsplit.WY.H",
+   "what": "WY House: Democratic seats at the start of 2027 (7 D, 55 R); source: Republican 55-7",
+   "check": "legSeats(\"WY\",\"H\").D",
+   "value": 7,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/Political_party_strength_in_U.S._states",
+   "asOf": "2026-12-25",
+   "reviewBy": "2027-07-01"
   }
  ],
  "simplifications": [
@@ -11997,6 +12987,21 @@
    "id": "congress.apportion2030",
    "what": "The 2030 reapportionment applies a published projection (Texas +4, Florida +2, Arizona, Georgia, Idaho, North Carolina and Utah +1; California -4, New York, Illinois, Minnesota, Pennsylvania, Wisconsin, Oregon and Rhode Island -1), taking the lower end of the Florida, New York and Illinois ranges so the House stays at 435",
    "reason": "No official count exists before the census of 1 April 2030; the game does not run its own count because its state populations are not the Census Bureau's. Slots of eliminated districts are reassigned to the gaining states before the 2032 elections."
+  },
+  {
+   "id": "legsplit.districts",
+   "what": "Districts of the state chambers are fictional; only each chamber's party split is real",
+   "reason": "The game has no state district maps. Each chamber's districts are generated, then their lean is shifted by one common amount until exactly the real number of seats lean Democratic (docs/research/state-chamber-splits.md)."
+  },
+  {
+   "id": "legsplit.others",
+   "what": "Independents, minor-party members and vacant seats are counted with the chamber's majority party",
+   "reason": "The game has two parties in a chamber. This never changes which party controls it; Alaska's bipartisan coalitions are the majority bloc, labelled Democratic, and Nebraska's nonpartisan Legislature uses its de facto 30 R, 18 D, 1 other split."
+  },
+  {
+   "id": "legsplit.upper-chamber-abstract",
+   "what": "Other states' legislatures are one abstract chamber: their lower-house majority and its share start from the real split",
+   "reason": "Only the home state's House and Senate are played seat by seat; the 49 other states' legislatures are modelled by party and margin (docs/research/state-chamber-splits.md)."
   }
  ],
  "knownGaps": [
