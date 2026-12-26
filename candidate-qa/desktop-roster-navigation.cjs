@@ -31,6 +31,33 @@ const app=require(root+"/tools/runtime-profile/launch.cjs").start(root,{desktop:
    assert.deepEqual(firstJump,[435,true,true]);
    await page.keyboard.press("Home");
    assert.ok(await rows.first().evaluate(el=>document.activeElement===el));
+   const chamberReads=await page.evaluate(()=>{
+    const original=window.peopleChamber;
+    let reads=0;
+    window.peopleChamber=(...args)=>{reads++;return original(...args)};
+    try{
+     document.querySelector(".r80-row").click();
+     document.querySelector(".r80-doss .drawer .x").click();
+     return reads;
+    }finally{window.peopleChamber=original}
+   });
+   assert.equal(chamberReads,0,"pin and close should not recompute chamber membership");
+   // Closing during a sort must not restore the old selection when
+   // the back half of the list is appended on the following frame.
+   const duringFill=await page.evaluate(()=>{
+    const last=[...document.querySelectorAll(".r80-row")].sort((a,b)=>
+     who(+a.dataset.r80Row).nm.localeCompare(who(+b.dataset.r80Row).nm)).pop();
+    last.click();
+    const sort=document.querySelector('[data-r80-col="name"]');
+    sort.focus();sort.click();
+    const partial=document.querySelectorAll(".r80-row").length;
+    document.querySelector(".r80-doss .drawer .x").click();
+    return partial;
+   });
+   assert.ok(duringFill>0&&duringFill<435);
+   await rows.nth(434).waitFor({state:"attached"});
+   assert.equal(await page.locator('.r80-row.on,.r80-row[aria-pressed="true"]').count(),0);
+   assert.equal(await page.locator('.r80-row[tabindex="0"]').count(),1);
    for(const index of [210,434,0]){
     const row=rows.nth(index);
     await row.scrollIntoViewIfNeeded();
