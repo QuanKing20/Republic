@@ -251,7 +251,7 @@ function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="ope
  const done=t=>{it.st="done";it.res=t||res;it.end=G.n.q};
  if(it.k=="sx"){return sxInbox(it,oid,done)}
  if(oid=="talk"&&b&&it.mid&&who(it.mid)){it.st="done";it.res=`You went to speak with ${who(it.mid).nm}.`;tab="Legislature";CHV=b.ch;G.foc=b.id;return talk(it.mid,b.id)}
- if(oid=="go"){it.st="done";it.res="You took it up.";if(it.tab){tab=it.tab;return render()}if(b){tab="Legislature";CHV=b.ch;G.foc=b.id}return render()}
+ if(oid=="go"&&!(it.k==="exec"&&it.sub==="rule")){it.st="done";it.res="You took it up.";if(it.tab){tab=it.tab;return render()}if(b){tab="Legislature";CHV=b.ch;G.foc=b.id}return render()}
  if(it.k=="hear"){if(oid=="staff")done("Your staff will choose witnesses.")}
  else if(it.k=="carry")done(carryAct(it,oid))
  else if(it.k=="sign")done(signAct(it,oid))
