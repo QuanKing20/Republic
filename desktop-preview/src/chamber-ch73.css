@@ -2,11 +2,11 @@
 html[data-ch73kbd] .lgx-plan .seat { cursor: pointer; }
 html[data-ch73kbd] .lgx-plan .seat:focus { outline: none; }
 html[data-ch73kbd] .lgx-plan .seat:focus-visible .seat-tile,
-html[data-ch73kbd] .lgx-plan .seat:focus .seat-tile { stroke: #fff3c4; stroke-width: 3px; }
+html[data-ch73kbd] .lgx-plan .seat:focus .seat-tile { stroke: #fff3c4; stroke-width: 2px; vector-effect: non-scaling-stroke; }
 html[data-ch73kbd] .lgx-plan .seat:focus-visible .seat-ring,
-html[data-ch73kbd] .lgx-plan .seat:focus .seat-ring { stroke: #fff3c4; stroke-width: 2px; }
+html[data-ch73kbd] .lgx-plan .seat:focus .seat-ring { stroke: #fff3c4; stroke-width: 2px; vector-effect: non-scaling-stroke; }
 html[data-ch73kbd] .lgx-plan .seat:focus-visible .seat-hit,
-html[data-ch73kbd] .lgx-plan .seat:focus .seat-hit { stroke: #f4cd85; stroke-width: 1.5px; }
+html[data-ch73kbd] .lgx-plan .seat:focus .seat-hit { stroke: #f4cd85; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
 /* CH73 package-only compact desk for Chamber A at narrow desktop widths so all six live actions stay in the first view
    while the full seating plan stays visible. Scoped to CH70 Chamber A; original, CH70 B and all other screens are untouched. */
 @media (max-width: 1500px) {
