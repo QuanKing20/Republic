@@ -132,7 +132,7 @@
     else if (S.hist === "rival") L = L.filter(m => m.rv);
     // Membership is chamber-specific. Resolve against the unfiltered roster:
     // a search that happens to return zero must preserve the selected group.
-    const {committees, caucuses, peers, seats} = chamberIndex(ws,ch,r.chamber);
+    const {committees, caucuses, peers, seats, key} = chamberIndex(ws,ch,r.chamber);
     if(S.hist==="shared") { if(peers.size)L=L.filter(m=>peers.has(m.id));else S.hist="all"; }
     const group = S.grp.k === "cm" ? committees : S.grp.k === "cau" ? caucuses : null;
     const selected = group?.find(x => String(x.c.id) === String(S.grp.id));
@@ -144,6 +144,8 @@
     else if (g.k === "fac") L = L.filter(m => facKey(m) === String(g.id));
     else if (g.k === "lead") L = L.filter(m => roleOf(m, ch));
     const ld = G.ld[ch] || {}, ranks = new Map();
+    // Compute history once per member, not twice per sort comparison.
+    const recent = PSORT === "recent" ? new Map(L.map(m=>[m,lastQ(m)])) : null;
     const rk = m => {
       if (!ranks.has(m)) {
         const o = roleOf(m, ch);
@@ -153,11 +155,11 @@
     };
     const cmp = PSORT === "trust" ? (a, b) => (b.rel || 0) - (a.rel || 0)
       : PSORT === "cool" ? (a, b) => (a.rel || 0) - (b.rel || 0)
-      : PSORT === "recent" ? (a, b) => lastQ(b) - lastQ(a) || Math.abs(b.rel || 0) - Math.abs(a.rel || 0)
+      : PSORT === "recent" ? (a, b) => recent.get(b) - recent.get(a) || Math.abs(b.rel || 0) - Math.abs(a.rel || 0)
       : PSORT === "seniority" ? (a, b) => (b.yrs || 0) - (a.yrs || 0)
       : PSORT === "name" ? (a, b) => a.nm.localeCompare(b.nm)
       : (a, b) => rk(b) - rk(a) || Math.abs(b.rel || 0) - Math.abs(a.rel || 0) || (b.yrs || 0) - (a.yrs || 0) || a.id - b.id;
-    return { r, ch, all: r.chamber, committees, caucuses, peers, seats, L: L.sort(cmp), ld };
+    return { r, ch, key, selected, all: r.chamber, committees, caucuses, peers, seats, L: L.sort(cmp), ld };
   }
   const filtersOn = () => (PQ || "").trim() || PPF !== "all" || PRF !== "all" || S.hist !== "all" || S.grp.k !== "all";
   function sigOf(d) {
@@ -186,6 +188,21 @@
   }
   const cnt = list => { const c = { D: 0, R: 0, I: 0 }; list.forEach(m => c[party(m)]++); return c; };
   function splitBar(c) { const n = (c.D + c.R + c.I) || 1; return `<span class="r80-split" role="img" aria-label="Democratic ${c.D}, Republican ${c.R}, Independent ${c.I}"><i class="d" style="width:${c.D / n * 100}%"></i><i class="i" style="width:${c.I / n * 100}%"></i><i class="r" style="width:${c.R / n * 100}%"></i></span>`; }
+  // Committee composition includes the player even though the directory
+  // lists only colleagues. Party alignment is not a vote prediction.
+  function committeeBrief(d) {
+    if (S.grp.k !== "cm" || !d.selected) return "";
+    const {c} = d.selected, ids = new Set(c.mem || []);
+    const panel = members(d.ch).filter(m => ids.has(m.id));
+    if (!panel.length) return "";
+    const count = cnt(panel), chair = panel.find(m => m.id === c.chair);
+    const seats = panel.length, threshold = Math.floor(seats / 2) + 1;
+    const own = count[party(G.me)], gap = threshold - own;
+    const balance = gap > 0 ? gap + " short of a majority" : "holds a majority";
+    return `<div class="r80-panel"><strong>${safe(c.nm)}</strong><span>${chair ? "Chair " + safe(chair.nm) : "No sitting chair"}${ids.has(G.me.id) && panel.some(m=>m.id===G.me.id) ? " · Your seat included" : ""}</span>
+      ${splitBar(count)}<span class="r80-tally">${count.D} D · ${count.R} R${count.I ? " · " + count.I + " I" : ""} · ${threshold} for a majority</span>
+      <span>${gap > 0 ? "Your party is " : "Your party "}${balance} · ${own} of ${seats} seats</span></div>`;
+  }
   function railHtml(d) {
     const { ch, all, ld, committees: cats, caucuses: caus } = d, g = S.grp;
     const person = (id, role) => { const m = who(id); if (!m || m.P) return ""; return `<button type="button" class="r80-bench" data-r80-lead="${m.id}" onclick="S80open(${m.id})">${face(m, 46)}<span><small>${safe(role)}</small><b>${safe(m.nm)}</b><small>${partyWord(party(m))} · ${safe(facName(m))}</small></span></button>`; };
@@ -212,7 +229,7 @@
     if (PPF !== "all") why.push("party " + partyWord(PPF));
     if (PRF !== "all") why.push("relationship " + PRF);
     if (S.hist !== "all") why.push({ rec: "dealings on record", none: "no dealings yet", rival: "rivals", shared:"shared committees" }[S.hist]);
-    if (S.grp.k !== "all") why.push("a committee, wing or caucus");
+    if (S.grp.k !== "all") why.push(d.selected ? safe(d.selected.c.nm) : S.grp.k === "lead" ? "leaders and chairs" : "a wing");
     if (S.hist === "rival" && !why.slice(1).length) return `<div class="r80-empty" data-r80-empty="rival"><b>You have no rivals</b><p>A colleague becomes a rival only after they work against your bills. Nobody has.</p><button type="button" class="s" data-r80-clear>Show everyone</button></div>`;
     if (S.hist === "rec" && !why.slice(1).length) return `<div class="r80-empty" data-r80-empty="norecord"><b>Nobody has dealt with you yet</b><p>Relationships start blank. A bill, a promise or a favor puts a colleague on the record.</p><button type="button" class="s" data-r80-clear>Show everyone</button></div>`;
     return `<div class="r80-empty" data-r80-empty="filters"><b>No colleague matches</b><p>Filters in force: ${why.join(", ") || "none"}. Out of ${d.all.length} colleagues.</p><button type="button" class="s" data-r80-clear>Clear filters</button></div>`;
@@ -246,7 +263,7 @@
     const sel = bar.querySelector("#people-sort");
     if (sel && !sel.querySelector('option[value="cool"]')) { for (const [v, t] of [["cool", "Coolest first"], ["recent", "Most recent dealing"]]) { const o = document.createElement("option"); o.value = v; o.textContent = t; sel.append(o); } }
     const grid = el("div", "r80-grid");
-    grid.innerHTML = `<aside class="r80-rail" aria-label="Leadership, committees and wings" data-r80-dyn="rail"></aside><section class="r80-main" aria-label="Colleagues"><div class="r80-head"><p class="r80-status" id="r80-status" role="status"></p><div class="r80-cols" role="group" aria-label="Sort the roster"></div></div><ul class="r80-list" role="list" data-r80-dyn="rows" aria-label="Roster"></ul></section><aside class="r80-doss" aria-label="Pinned dossier"><div class="r80-dossbody" data-r80-dyn="doss"></div></aside>`;
+    grid.innerHTML = `<aside class="r80-rail" aria-label="Leadership, committees and wings" data-r80-dyn="rail"></aside><section class="r80-main" aria-label="Colleagues"><div class="r80-head"><div data-r80-dyn="panel"></div><p class="r80-status" id="r80-status" role="status"></p><div class="r80-cols" role="group" aria-label="Sort the roster"></div></div><ul class="r80-list" role="list" data-r80-dyn="rows" aria-label="Roster"></ul></section><aside class="r80-doss" aria-label="Pinned dossier"><div class="r80-dossbody" data-r80-dyn="doss"></div></aside>`;
     const layout = dir.querySelector(".people-layout"), side = layout && layout.children[1];
     const ledger = el("section", "r80-ledger"); ledger.setAttribute("aria-label", "Relationship ledger"); if (side) ledger.append(side);
     ws.append(bar, grid, ledger); dir.append(ws); dir.dataset.r80Mounted = "1"; ws.dataset.r80Fresh = "1";
@@ -294,7 +311,7 @@
       if (PCH === c) return;
       const am = typeof appMain === "function" ? appMain() : document.querySelector(".shell > .main");
       if (am && am.scrollTop) am.scrollTop = 0;
-      if (S.grp.k === "cm" || S.grp.k === "cau") S.grp = { k: "all", id: null };
+      if (["cm","cau","fac"].includes(S.grp.k)) S.grp = { k: "all", id: null };
       if (S.hist === "shared") S.hist = "all";
       PCH = c;
       tick(true);
@@ -315,9 +332,14 @@
     ws.addEventListener("keydown", e => {
       const row = e.target.closest && e.target.closest(".r80-row"); if (!row) return;
       if (ws._finishRows && (e.key === "End" || (e.key === "ArrowDown" && !row.parentElement.nextElementSibling))) ws._finishRows();
-      const rows = [...ws.querySelectorAll(".r80-row")], i = rows.indexOf(row); let n = -1;
-      if (e.key === "ArrowDown") n = Math.min(rows.length - 1, i + 1); else if (e.key === "ArrowUp") n = Math.max(0, i - 1); else if (e.key === "Home") n = 0; else if (e.key === "End") n = rows.length - 1;
-      if (n < 0) return; e.preventDefault(); rows.forEach(r => { if (r.tabIndex === 0) r.tabIndex = -1; }); rows[n].tabIndex = 0; rows[n].focus();
+      const li = row.parentElement, list = li.parentElement;
+      const target = {ArrowDown:li.nextElementSibling,ArrowUp:li.previousElementSibling,Home:list.firstElementChild,End:list.lastElementChild};
+      if (!Object.hasOwn(target,e.key)) return;
+      e.preventDefault();
+      const next = target[e.key]?.firstElementChild || row;
+      const active = list.querySelector('.r80-row[tabindex="0"]');
+      if (active && active !== next) active.tabIndex = -1;
+      next.tabIndex = 0; next.focus();
     });
     return ws;
   }
@@ -356,6 +378,7 @@
     // results() already includes the current search. A sort or filter can
     // beat the debounce timer. Rebuilding again would detach the focused row.
     clearTimeout(searchTimer);
+    const FIRST_ROWS = html.dataset.graphicsSprint === "1" ? Math.max(8, Math.ceil(window.innerHeight / 112)) : 12;
     ws._r80Sig = sig;
     ws._r80Selected = sel;
     ws._r80Ch = d.ch;
@@ -366,7 +389,15 @@
     const cache = ws._r80Cache || (ws._r80Cache = {});
     const set = (k, v) => { const n = ws.querySelector(`[data-r80-dyn="${k}"]`); if (n && cache[k] !== v) { n.innerHTML = v; cache[k] = v; } return n; };
     chamberBanner(ws,d);
-    set("rail", railHtml(d));
+    // The left rail describes the whole chamber, independent of the
+    // directory search, party, history and sort. Rebuild only on group changes
+    // or a different membership/leadership snapshot within this mount.
+    const railKey = JSON.stringify([d.key,S.grp,leadIds(d.ch),G.n.q]);
+    if (cache.railKey !== railKey) {
+      set("rail", railHtml(d));
+      set("panel", committeeBrief(d));
+      cache.railKey = railKey;
+    }
     const c = cnt(d.L);
     set("dist", `<small>Showing</small>${splitBar(c)}<small>${c.D} D · ${c.R} R${c.I ? " · " + c.I + " I" : ""}</small>`);
     ws.querySelectorAll("[data-r80-hist]").forEach(b => { const v = String(b.dataset.r80Hist === S.hist); if (b.getAttribute("aria-pressed") !== v) b.setAttribute("aria-pressed", v); });
@@ -381,7 +412,7 @@
     else COLS.forEach(([k], idx) => { if (!k) return; const b = cols.children[idx]; const on = PSORT === k; if (b.className !== (on ? "on" : "")) b.className = on ? "on" : ""; if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", String(on)); });
     // Build the replacement while detached. Discard the old siblings as
     // one subtree instead of tearing down each connected list item.
-    const FIRST_ROWS = html.dataset.graphicsSprint === "1" ? Math.max(8, Math.ceil(window.innerHeight / 112)) : 12;
+
     const previousRows = ws.querySelector('[data-r80-dyn="rows"]');
     const rows = previousRows.cloneNode(false);
     rows.style.minHeight = "";

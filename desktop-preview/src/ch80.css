@@ -156,3 +156,11 @@ html[data-ch80] .r80-seg [data-r80-hist="shared"]:not([aria-pressed="true"]){col
 @media(max-width:1190px){html[data-ch80] main.view[data-screen="People"] > header.scene .people-strip .ps:nth-child(n+4){display:none!important}}
 @media(max-width:1060px){html[data-ch80] .r80-seats{left:32%}}
 @media(max-width:800px){html[data-ch80] .r80-seats{display:none}}
+
+/* Keep the selected committee's full membership distinct from search matches. */
+html[data-ch80] [data-r80-dyn="panel"]:empty{display:none}
+html[data-ch80] .r80-panel{display:grid;gap:4px;padding:10px 14px;background:linear-gradient(110deg,#203952,#132637);border-left:3px solid #d7b36b;border-radius:4px;color:#c8daea;font:13px/1.35 system-ui;overflow-wrap:anywhere}
+html[data-ch80] .r80-panel strong{font:600 18px/1.2 Georgia,serif;color:#ffe6b4}
+html[data-ch80] .r80-panel .r80-split{display:flex;width:100%;height:7px;margin:3px 0;max-width:none}
+html[data-ch80] .r80-panel .r80-tally{color:#fff1d6;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-height:700px){html[data-ch80] .r80-main:has(.r80-panel) .r80-head{position:static}}

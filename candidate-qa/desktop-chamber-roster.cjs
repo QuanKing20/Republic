@@ -32,10 +32,40 @@ const app=require(root+"/tools/runtime-profile/launch.cjs").start(root,{desktop:
    return c.mem.filter(id=>id!==0).length;
   });
   assert.equal(Number(await committee.locator("b").innerText()),peers);
+  const before=await p.evaluate(()=>[saveText(),R]);
   await committee.click();
   await checkRows(peers);
+  const panel=p.locator(".r80-panel");
+  const counts=await committee.evaluate(el=>{
+    const c=G.cm.SH.find(x=>String(x.id)===el.dataset.gid);
+    const membersHere=members("SH").filter(m=>c.mem.includes(m.id));
+    return {name:c.nm,total:membersHere.length,dem:membersHere.filter(m=>m.p==="D"&&m.aff!=="I").length};
+  });
+  assert.equal(counts.total,peers+1);
+  assert.equal(await panel.locator("strong").textContent(),counts.name);
+  const summary=await panel.innerText();
+  assert.ok(summary.includes("Your seat included"));
+  assert.ok(summary.includes(counts.dem+" of "+counts.total+" seats"));
+  const threshold=Math.floor(counts.total/2)+1;
+  assert.ok(summary.includes(threshold+" for a majority"));
+  assert.ok(summary.includes(counts.dem>=threshold?"holds a majority":(threshold-counts.dem)+" short of a majority"));
+  for(const width of [1024,1280,1440,1920]){
+    await p.setViewportSize({width,height:Math.round(width*9/16)});
+    await panel.scrollIntoViewIfNeeded();
+    await p.waitForTimeout(100);
+    assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.querySelector(".r80-split").offsetWidth>80));
+    if(process.env.PANEL_SHOTS)await panel.screenshot({path:process.env.PANEL_SHOTS+"/panel-"+width+".png"});
+  }
+  await p.setViewportSize({width:1440,height:900});
+  await p.locator("#people-search").fill("no match 098765");
+  await checkRows(0);
+  assert.equal(await panel.innerText(),summary);
+  await p.locator("#people-search").fill("");
+  await checkRows(peers);
+  assert.deepEqual(await p.evaluate(()=>[saveText(),R]),before);
   await committee.click();
   await checkRows(98);
+  assert.equal(await panel.count(),0);
   const caucusIds=await p.evaluate(()=>{
    const save=sv,draw=render;
    try {
