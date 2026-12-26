@@ -77,10 +77,8 @@
     return { r, ch, all: r.chamber, L: L.sort(cmp), ld };
   }
   const filtersOn = () => (PQ || "").trim() || PPF !== "all" || PRF !== "all" || S.hist !== "all" || S.grp.k !== "all";
-  function sigOf(d, sel) {
-    // Use the selected person, not the transient drawer location: update() moves the drawer out of #app,
-    // so a location flag made the next tick see a new signature and rebuild the roster a second time.
-    return JSON.stringify([d.ch, PQ, PPF, PRF, PSORT, S.hist, S.grp, sel, G.q == null ? "" : G.q, d.L.map(m => m.id + ":" + (m.rel || 0) + ":" + history(m)).join(","), sel != null ? 1 : 0]);
+  function sigOf(d) {
+    return JSON.stringify([d.ch, PQ, PPF, PRF, PSORT, S.hist, S.grp, G.q == null ? "" : G.q, d.L.map(m => m.id + ":" + (m.rel || 0) + ":" + history(m)).join(",")]);
   }
   function rowHtml(m, ch, sel, i, deferDetails=false) {
     const ro = roleOf(m, ch), p = party(m);
@@ -225,7 +223,7 @@
       if (ws._finishRows && (e.key === "End" || (e.key === "ArrowDown" && !row.parentElement.nextElementSibling))) ws._finishRows();
       const rows = [...ws.querySelectorAll(".r80-row")], i = rows.indexOf(row); let n = -1;
       if (e.key === "ArrowDown") n = Math.min(rows.length - 1, i + 1); else if (e.key === "ArrowUp") n = Math.max(0, i - 1); else if (e.key === "Home") n = 0; else if (e.key === "End") n = rows.length - 1;
-      if (n < 0) return; e.preventDefault(); rows.forEach(r => r.tabIndex = -1); rows[n].tabIndex = 0; rows[n].focus();
+      if (n < 0) return; e.preventDefault(); rows.forEach(r => { if (r.tabIndex === 0) r.tabIndex = -1; }); rows[n].tabIndex = 0; rows[n].focus();
     });
     return ws;
   }
@@ -255,10 +253,13 @@
   function stopFill() { fillSeq++; if (fillRaf) cancelAnimationFrame(fillRaf); fillRaf = 0; }
   function update(dir, ws) {
     const d = results(), sel = typeof PRO !== "undefined" && PRO != null && who(PRO) && !who(PRO).P ? PRO : null;
-    // Use the selected person, not the transient drawer location: update() moves the drawer out of #app,
-    // so a location flag made the next tick see a new signature and rebuild the roster a second time.
-    const sig = sigOf(d, sel);
-    if (ws.dataset.r80Sig === sig) return; ws.dataset.r80Sig = sig;
+    // A dossier change leaves the filters, membership and order intact.
+    // Track it separately so opening or closing never sorts the chamber.
+    const sig = sigOf(d);
+    if (ws._r80Sig === sig && ws._r80Selected === sel) return;
+    ws._r80Sig = sig;
+    ws._r80Selected = sel;
+    ws._r80Ch = d.ch;
     if (S.grp.k === "cm" && !(G.cm[d.ch] || []).some(c => String(c.id) === String(S.grp.id))) S.grp = { k: "all", id: null };
     const fresh = ws.dataset.r80Fresh === "1"; if (fresh) delete ws.dataset.r80Fresh;
     const ae = document.activeElement, keep = ae && ae.closest && ae.closest(".r80-ws") ? (ae.dataset.r80Row ? ["row", ae.dataset.r80Row] : ae.dataset.r80Col ? ["col", ae.dataset.r80Col] : ae.dataset.r80Grp ? ["grp", ae.dataset.r80Grp, ae.dataset.gid] : ae.dataset.r80Hist ? ["hist", ae.dataset.r80Hist] : null) : null;
@@ -280,7 +281,7 @@
     if (!cols.children.length) cols.innerHTML = COLS.map(([k, t]) => k ? `<button type="button" data-r80-col="${k}" class="${PSORT === k ? "on" : ""}" aria-pressed="${PSORT === k}">${t}</button>` : `<span>${t}</span>`).join("");
     else COLS.forEach(([k], idx) => { if (!k) return; const b = cols.children[idx]; const on = PSORT === k; if (b.className !== (on ? "on" : "")) b.className = on ? "on" : ""; if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", String(on)); });
     const rows = ws.querySelector('[data-r80-dyn="rows"]');
-    const focusRow = b => { ws.querySelectorAll(".r80-row").forEach(r => r.tabIndex = -1); b.tabIndex = 0; b.focus({ preventScroll: true }); };
+    const focusRow = b => { ws.querySelectorAll('.r80-row[tabindex="0"]').forEach(r => r.tabIndex = -1); b.tabIndex = 0; b.focus({ preventScroll: true }); };
     stopFill(); const tok = fillSeq;
     ws._finishRows = null;
     if (ws._details) ws._details.observer.disconnect();
@@ -293,7 +294,7 @@
     if (!d.L.length) { rows.innerHTML = `<li>${emptyHtml(d)}</li>`; }
     else if (fresh) { rows.innerHTML = d.L.map((m, i) => rowHtml(m, d.ch, sel, i, !!observer && i>=FIRST_ROWS)).join(""); observeDetails(); }
     else {
-      const L = d.L, make = (from, to) => { let h = ""; for (let i = from; i < to; i++) h += rowHtml(L[i], d.ch, sel, i, !!observer && i>=FIRST_ROWS); return h; };
+      const L = d.L, make = (from, to, selected = sel) => { let h = ""; for (let i = from; i < to; i++) h += rowHtml(L[i], d.ch, selected, i, !!observer && i>=FIRST_ROWS); return h; };
       if (L.length <= FIRST_ROWS) { rows.innerHTML = make(0, L.length); }
       else {
         rows.innerHTML = make(0, FIRST_ROWS);
@@ -303,7 +304,7 @@
         const more = () => {
           fillRaf = 0; if (tok !== fillSeq || !rows.isConnected) return;
           const end = Math.min(L.length, next + NEXT_ROWS);
-          rows.insertAdjacentHTML("beforeend", make(next, end));
+          rows.insertAdjacentHTML("beforeend", make(next, end, ws._r80Selected));
           observeDetails();
           next = end;
           if (pendingFocus) { const f = rows.querySelector(pendingFocus); if (f) { focusRow(f); pendingFocus = null; } }
@@ -363,7 +364,7 @@
     } else if (keep) {
       const q = keep[0] === "col" ? `[data-r80-col="${keep[1]}"]` : keep[0] === "row" ? `[data-r80-row="${keep[1]}"]` : keep[0] === "grp" ? `[data-r80-grp="${keep[1]}"]${keep[2] != null ? `[data-gid="${keep[2]}"]` : ""}` : `[data-r80-hist="${keep[1]}"]`;
       const b = ws.querySelector(q);
-      if (b && b.dataset.r80Row) focusRow(b); else if (b) b.focus({ preventScroll: true }); else if (keep[0] === "row" && fillRaf) pendingFocus = q;
+      if (b && b.dataset.r80Row) focusRow(b); else if (b && b !== document.activeElement) b.focus({ preventScroll: true }); else if (keep[0] === "row" && fillRaf) pendingFocus = q;
     }
   }
   function clearDesk(ws) {
@@ -381,19 +382,26 @@
     // layout is clean; then the drawer and selection updates do not block the next paint.
     const b = id != null ? ws.querySelector(`[data-r80-row="${id}"]`) : null;
     if (b) {
-      const tabbable = ws.querySelectorAll('.r80-row[tabindex="0"]');
-      for (const r of tabbable) if (r !== b) r.tabIndex = -1;
-      b.tabIndex = 0; b.focus({ preventScroll: true });
+      if (b.tabIndex !== 0) {
+        const tabbable = ws.querySelectorAll('.r80-row[tabindex="0"]');
+        for (const r of tabbable) if (r !== b) r.tabIndex = -1;
+        b.tabIndex = 0;
+      }
+      if (document.activeElement !== b) b.focus({ preventScroll: true });
+    } else if (dr.contains(document.activeElement)) {
+      // The selected row may not exist yet after a sort, or may be filtered out.
+      // Return focus to the active sort control, not the body when the drawer hides.
+      const fallback = ws.querySelector('.r80-cols button.on, .r80-row[tabindex="0"], [data-r80-clear]');
+      if (fallback) fallback.focus({ preventScroll: true });
     }
     PRO = null;
     // Attribute-only changes: hide and park the drawer, show the hint, so no childList observer runs.
     dr.classList.remove("drawer"); dr.classList.add("r80-drawer-parked"); dr.hidden = true;
     hint.hidden = false;
     delete slot.dataset.r80Sel; slot.dataset.mode = "empty";
-    const d = results();
     ws.querySelectorAll(".r80-row.on").forEach(r => { r.classList.remove("on"); r.setAttribute("aria-pressed", "false"); });
     release();
-    ws.dataset.r80Sig = sigOf(d, null);
+    ws._r80Selected = null;
   }
   /* Open or change the pinned dossier in place: build the same drawer and glance, mark the row
      and focus it without rebuilding the screen or the roster. */
@@ -402,29 +410,32 @@
     const slot = ws && ws.querySelector('[data-r80-dyn="doss"]'), hint = slot && slot.querySelector(".r80-nodoss");
     if (!m || !slot || !hint) { openPro(id); return; }
     if (slot.dataset.r80Sel === String(id2) && slot.querySelector(".drawer")) return;
-    const d = results(), rb = ws.querySelector(`[data-r80-row="${id2}"]`);
+    const rb = ws.querySelector(`[data-r80-row="${id2}"]`);
     // Focus the row while layout is clean, before the drawer changes the DOM.
     if (rb) {
-      ws.querySelectorAll(".r80-row").forEach(r => { if (r !== rb) r.tabIndex = -1; });
-      rb.tabIndex = 0; rb.focus({ preventScroll: true });
+      if (rb.tabIndex !== 0) {
+        ws.querySelectorAll('.r80-row[tabindex="0"]').forEach(r => { if (r !== rb) r.tabIndex = -1; });
+        rb.tabIndex = 0;
+      }
+      if (document.activeElement !== rb) rb.focus({ preventScroll: true });
     }
     ws.querySelectorAll(".r80-row.on").forEach(r => { if (r !== rb) { r.classList.remove("on"); r.setAttribute("aria-pressed", "false"); } });
     if (rb) { rb.classList.add("on"); rb.setAttribute("aria-pressed", "true"); }
     const tpl = document.createElement("template");
     tpl.innerHTML = `<div class="drawer" role="region" aria-label="Pinned dossier: ${safe(m.nm)}"><button type="button" class="x" aria-label="Close">×</button>${proH(m)}</div>`;
     const dr = tpl.content.firstElementChild, idn = dr.querySelector(".profile-identity");
-    if (idn) idn.insertAdjacentHTML("afterend", glanceHtml(m, d.ch)); else dr.insertAdjacentHTML("afterbegin", glanceHtml(m, d.ch));
+    if (idn) idn.insertAdjacentHTML("afterend", glanceHtml(m, ws._r80Ch)); else dr.insertAdjacentHTML("afterbegin", glanceHtml(m, ws._r80Ch));
     const old = slot.querySelector(".drawer, .r80-drawer-parked"); if (old) old.remove();
     PRO = id2; HLP = 0; MNU = 0;
     hint.hidden = true; slot.append(dr);
     slot.dataset.mode = "drawer"; slot.dataset.r80Sel = String(id2);
     release();
-    ws.dataset.r80Sig = sigOf(d, id2);
+    ws._r80Selected = id2;
   }
   function tick(force) {
     const dir = document.querySelector("main.view[data-screen='People'] .people-directory"); if (!dir) return;
     if (!dir.querySelector(".r80-ws")) mount(dir);
-    const ws = dir.querySelector(".r80-ws"); if (force) ws.dataset.r80Sig = ""; update(dir, ws);
+    const ws = dir.querySelector(".r80-ws"); if (force) ws._r80Sig = null; update(dir, ws);
   }
   window.S80open = id => {
     const ws = document.querySelector("main.view[data-screen='People'] .r80-ws");
@@ -467,5 +478,10 @@
       return legacyRefresh.apply(this, arguments);
     };
   }
-  new MutationObserver(() => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; tick(false); }); }).observe(document.body, { childList: true, subtree: true });
+  // The desk owns these mutations. Re-sorting the chamber after each lazy
+  // portrait or roster insertion competes with the next interaction.
+  new MutationObserver(records => {
+    if (raf || records.every(r => r.target.closest?.(".r80-list, .r80-dossbody, .r80-rail, .r80-head, .r80-dist"))) return;
+    raf = requestAnimationFrame(() => { raf = 0; tick(false); });
+  }).observe(document.body, { childList: true, subtree: true });
 })();

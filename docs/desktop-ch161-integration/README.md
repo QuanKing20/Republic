@@ -1,0 +1,9 @@
+# CH161 desktop integration checkpoint
+
+Combined #874 042202392c3027b77c9402a5ce4a457e88f26a02 (actual-sidebar navigation assertions and restored story titles/leadership portraits) with #873 f3224e0a7d0245795c580eecd74890596b266fd1 (deferred roster selection and latency work) on #872 5f119b04bd789027fa4559aca42f3bfaef502713. Preserves both parents, no production merge. All runtime changes remain desktop-only.
+
+Independent reproduction on combined pre-fix tree: sorted the 435-seat roster, focused the close button while selected colleague was not yet appended, then closed. Focus fell off the live workspace (assertion failed). Fixed with fallback to a live sort/roster control when the focused drawer disappears and selected row is absent. Normal close/open skip redundant focus/tabindex mutation when already focused. Actual Chromium 131 at 1440x900 and 1024x576 passes the expanded regression, including 435 names, pressed state, Home/End, focus, no runtime errors and no synchronous chamber reads on pin/close. Existing roster navigation test passed both viewports before new assertion; new assertion failed before and passed after.
+
+Strict graphics test records actual route and active navigation for each case, rejects duplicate routes. The predecessor 90-case count included Office in place of Chamber and Nation; never use that as true all-route coverage. Final full actual-route replay pending at publication.
+
+CH153 functional trace with actual packaged CSP: all interactions, save/RNG equality and error checks passed. Before/after single local runs (not a reliable comparative performance benchmark): sort 117.6/74.1 ms, state-chamber 113.5/70.6 ms, close 98.7/91.0 ms. Close remains over 60 ms; do not relax thresholds. Host/browser timing varies. The test now accepts REPUBLIC_BROWSER to use installed Chromium. Strict HTTP resource replay and hosted testing required on new exact head; independent review before integration.

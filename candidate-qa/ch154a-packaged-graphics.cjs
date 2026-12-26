@@ -228,7 +228,9 @@ const pageHelpers = () => {
         const nav = p.locator(`nav .nv[aria-label="${LABELS[tabName] || tabName}"]`);
         await nav.click();
         await p.locator(`main.view[data-screen="${route}"]`).waitFor({timeout:5000});
-        if (!(await nav.evaluate(el => el.classList.contains("on")))) fail(label, tabName, "wrong active navigation item");
+        const actualRoute = await p.locator("main.view").getAttribute("data-screen");
+        const activeNav = await p.locator("nav .nv.on").evaluateAll(els => els.map(el => el.getAttribute("aria-label")));
+        if (actualRoute !== route || activeNav.length !== 1 || activeNav[0] !== (LABELS[tabName] || tabName)) fail(label, tabName, "wrong active navigation item or route: " + JSON.stringify({actualRoute, activeNav}));
         if (tabName === "Chamber") await p.locator("main.view .lgx").waitFor({timeout:5000});
         await p.waitForTimeout(320);
         const m = await p.evaluate(([tabName, expected]) => {
@@ -335,7 +337,7 @@ const pageHelpers = () => {
           if (tabName === "Laws" && b.dec && b.decGap == null) fail(label, tabName, "decision button or next-election label missing");
         }
         configReport.tabs[tabName] = {
-          rootOver: m.rootOver, mainOver: m.mainOver, cp: m.expectedCp.map(c => `${c.cls}:${c.w}x${c.h}`),
+          route: actualRoute, activeNav, rootOver: m.rootOver, mainOver: m.mainOver, cp: m.expectedCp.map(c => `${c.cls}:${c.w}x${c.h}`),
           bar: m.barCheck ? { dec: m.barCheck.dec, decGap: m.barCheck.decGap, overlaps: m.barCheck.overlaps } : null,
         };
         if (writeShots) await p.screenshot({ path: path.join(outDir, `${label}--${tabName}.png`) });
@@ -375,6 +377,8 @@ const pageHelpers = () => {
       if (!focus.ok) fail(label, "keyboard focus", "first Tab has no visible focus ring: " + JSON.stringify(focus));
       configReport.focus = focus;
 
+      const actualRoutes = Object.values(configReport.tabs).map(t => t.route);
+      if (actualRoutes.length !== TABS.length || new Set(actualRoutes).size !== TABS.length) fail(label, "navigation coverage", "expected 15 distinct actual routes: " + JSON.stringify(actualRoutes));
       const errs = [...new Set(runtime)];
       if (errs.length) fail(label, "runtime", errs.join(" | "));
       receipt.configs.push({ ...configReport, runtimeErrors: errs });
