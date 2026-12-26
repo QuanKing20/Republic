@@ -194,12 +194,12 @@
       const native=document.createElement("div");
       native.innerHTML=pollWatchH();
       native.querySelectorAll("table").forEach(table=>table.tabIndex=0);
-      // The upstream summary compares against a residual even for unopposed races.
+      // Keep the native explanation and field breakdown for unsupported or
+      // historical samples; only remove the redundant comparison card/grade.
       if(d.field.length===1||here.slice(-3).some(x=>x.f?.length===1)||!last||(pw106On()&&!here.slice(-3).every(pw106Contest))){
         native.querySelector(".pwcs .pwc:last-child")?.remove();
         const box=native.querySelector(".pwr")?.closest(".c");
         box?.querySelector(".rate")?.remove();
-        box?.querySelector(".pwr + p")?.remove();
       }
       return header+`<div class="mp-native">${native.innerHTML}</div>`;
     }

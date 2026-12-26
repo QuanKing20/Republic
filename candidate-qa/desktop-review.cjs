@@ -11,7 +11,7 @@ const checks = [
   ["ch156-runtime-http"],
   ["ch154a-packaged-graphics", "--strict-profile", "--no-shots"],
   ["desktop-project-stories"], ["desktop-roster-navigation"],
-  ["desktop-funding"], ["desktop-poll-accuracy"], ["desktop-holdout"],
+  ["desktop-funding"], ["desktop-poll-accuracy"], ["desktop-poll-sections"], ["desktop-holdout"],
   ["ch151-interrupted-saves"], ["ch151-save-upgrades"],
   ["ch151-two-tab-slots"], ["ch151-backup-transfer"],
   ["ch154b-roster-fill-regression"]
