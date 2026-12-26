@@ -126,8 +126,11 @@ const timeNote=p=>{const mo=q=>q<4?`${q} quarter${q==1?"":"s"}`:q%4==0?`${q/4} y
 const D=(p,s,f)=>PROV[p.t].desc(p,f?natView(s):s)+(p.aud?", with audits and enforcement":"")+timeNote(p);
 // ---- enacted-law engine
 function mkLaw(id,title,P,now,dl){return{id,title,q:now,st:"active",items:P.map(p=>{const start=now+(p.dl??dl??0);let len=p.len;
- if(p.t=="grant"&&len==null)len=4;if(p.t=="housing"&&len==null)len=16;
- const end=len!=null?start+len+(p.t=="housing"?4:0):p.until!=null?now+p.until:null;return{p,st:"pending",start,end,rt:{qa:0},out:{}}})}}
+ // A capital grant has a spending schedule and may also have a statutory sunset.
+ if(p.t=="grant"&&len==null){len=p.until==null?4:p.until-(start-now);p={...p,len}}
+ if(p.t=="housing"&&len==null)len=16;
+ const plannedEnd=len!=null?start+len+(p.t=="housing"?4:0):p.until!=null?now+p.until:null;
+ const end=p.t=="grant"&&p.until!=null?Math.min(plannedEnd,now+p.until):plannedEnd;return{p,st:"pending",start,end,rt:{qa:0},out:{}}})}}
 function enact(s,b,title,now,fid){const L=mkLaw(G.lid++,title||b.t,b.p,now,b.dl||0);if(/^\[Federal\]/.test(title||b.t||"")){L.fed=1;L.fid=fid!=null?fid:L.id;for(const it of L.items)it.fed=1}s.laws.push(L);sched(s,now);return L}
 function offItem(s,it){PROV[it.p.t].off?.(s,it);it.st="ended"}
 function sched(s,now){for(const L of s.laws){
@@ -190,7 +193,7 @@ PROV.program={sup:"full",stat:(s,p)=>p.per!=null?p.per*elig(s,p)*MAXT:p.budget/p
  msg:(p,s)=>`${Math.round(elig(s,p)*100)}% of residents qualify; enrollment ramps toward ${Math.round(MAXT*100)}% take-up and administration costs about 8–12% of benefits.${p.area=="wel"?" Poverty relief counts only the share of recipients who are poor.":""}`};
 PROV.grant={sup:"partial",note:"capital benefit of grants is approximated by a slowly decaying asset stock",stat:(s,p)=>p.total/((p.len||4)/4)/pp(s),lean:()=>.2,
  desc:p=>`grant of ${usdM(p.total/1e6)} over ${nn((p.len||4)/4,"year")} for ${AREAN[p.area]}`,
- val:p=>{p.len=p.len||4;return p.total<1e6?"grant is too small to matter":p.len>80?"grants may run at most 20 years":null},
+ val:p=>{p.len=p.len??(p.until==null?4:p.until-(p.dl||0));return p.total<1e6?"grant is too small to matter":p.len<1?"grant must run at least one quarter":p.len>80?"grants may run at most 20 years":null},
  tk(s,it,X,rat,P){const p=it.p,c=p.total/(p.len/4)/P*rat;s.ast=s.ast||{};s.ast[p.area]=(s.ast[p.area]||0)+c*.25*(p.aud?1:.94);X.cost+=c;X.adm+=c*(p.aud?.05:.02);X.pe[p.area]=(X.pe[p.area]||0)+c*(p.aud?.99:.94);rec(it,"spent",c*P/4)},
  msg:(p,s)=>`One-off capital for ${AREAN[p.area]}: spending lasts ${p.len/4} years, and a decaying asset keeps helping afterwards.`};
 // ---- parsing helpers for mechanisms (return null = not mine; {why} = rejected; {P,W} = ok)
