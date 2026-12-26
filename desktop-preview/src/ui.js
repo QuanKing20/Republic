@@ -217,7 +217,11 @@ function shellDecH(ni){if(!(+ST.shell))return"";const w=ni?ni+(ni==1?" decision 
 function railOpenNow(){return ST.rail===1||(ST.rail!==0&&innerWidth>=1700)}
 function shellPinH(){if(+ST.shell!==2)return"";const o=railOpenNow();return`<button class="nv rail-pin" aria-pressed="${o}" aria-label="${o?"Collapse the menu to icons":"Keep the menu open with names"}" data-t="${o?"Collapse the menu to icons":"Keep the menu open with names"}" onclick="stSet('rail',railOpenNow()?0:1)">${ic("pin",19)}<span>${o?"Collapse menu":"Keep menu open"}</span></button>`}
 function render(){
- const s=snap();render0();
+ const s=snap(),focused=s&&document.activeElement;
+ // A retained sticky header control remains visible despite report scroll. It is
+ // safe to restore its report position, unlike a control inside changing content.
+ const headerFocus=focused?.closest?.("header.top")?focused:null;
+ render0();
  // Finish report layout before restoring scroll and measuring the header.
  // The observers also handle changes made outside the normal render path.
  if(tab==="History"||tab==="Energy"){
@@ -238,7 +242,7 @@ function render(){
  // The roster mounts rows asynchronously. Report decorators can also
  // change panel height after restore() clamps the saved offset.
  if(s?.shell&&s.win>0&&s.prev===s.tab&&tab===s.tab&&!s.dw&&!G?.cv&&
-    (!s.k||s.k.startsWith("button.nv["))&&
+    (!s.k||s.k.startsWith("button.nv[")||headerFocus)&&
     ["People","Justice","State","Legislature"].includes(tab)&&TF_UI_ON){
   const main=appMain(),mark=TF_UI_PREV;
   if(!main||!mark||document.querySelector(MODAL))return;
@@ -250,7 +254,8 @@ function render(){
    for(const event of events)document.removeEventListener(event,cancel,true);
    if(!cancelled&&TF_UI_PREV===mark&&tab===s.tab&&main.isConnected&&
       !G?.cv&&!document.querySelector(MODAL)&&
-      (document.activeElement===document.body||document.activeElement?.matches("nav .nv")))main.scrollTop=s.win;
+      (document.activeElement===document.body||document.activeElement?.matches("nav .nv")||
+       (headerFocus?.isConnected&&document.activeElement===headerFocus)))main.scrollTop=s.win;
   }));
  }
 }
