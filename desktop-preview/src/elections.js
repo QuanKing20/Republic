@@ -657,6 +657,15 @@ function cpInsert(tab, html) {
   if (tab == "State") { let e = ""; try { e = cpNationH(); } catch (x) { e = ""; } const j = html.indexOf('<div class="nv-metrics"'); return !e ? html : j >= 0 ? html.slice(0, j) + e + html.slice(j) : e + html; }
   if (tab == "News") { let e = ""; try { e = cpPressH(); } catch (x) { e = ""; } const j = html.indexOf('<div class="mp-spread"'); return e && j >= 0 ? html.slice(0, j) + e + html.slice(j) : html; }
   if (tab == "Energy") { let e = ""; try { e = cpEnergyH(); } catch (x) { e = ""; } const j = html.indexOf('<div class="kpis">'); return e && j >= 0 ? html.slice(0, j) + e + html.slice(j) : html; }
+  if (tab == "Elections") {
+    let e = ""; try { e = cpRoadH(); } catch (x) { e = ""; } if (!e) return html;
+    // CH160A: while a race is live, the current campaign comes first. Keep the ten-year roadmap below the campaign board (still on the tab, before the campaign file) instead of pushing the campaign actions off the first screens.
+    if (/<div class="rkv /.test(html) && !/class="rk-none"/.test(html)) {
+      const j = html.search(/<(?:section|details) class="rk-file"/);
+      if (j >= 0) return html.slice(0, j) + e + html.slice(j);
+    }
+    return e + html;
+  }
   let add = "";
   try { add = tab == "Elections" ? cpRoadH() : tab == "Office" ? cpCareerH() : tab == "Economy" ? cpEconH() : tab == "Executive" ? cpExecH() : tab == "Courts" ? cpCourtsH() : tab == "People" ? cpCircleH() : tab == "History" ? cpRecordH() : tab == "Laws" ? cpLawsH() : tab == "Stories" ? cpStoriesH() : ""; } catch (e) { add = ""; }
   if (!add) return html;
