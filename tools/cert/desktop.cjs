@@ -60,6 +60,38 @@ async function main(){
   const before=await p.evaluate(()=>saveText());
   await H.reloadReady(p);await H.clickContinue(p);
   assert.ok(before===await p.evaluate(()=>saveText()),"save changed after reload");
+  // A real click focuses the rail. A conversation explicitly requests the top.
+  await p.locator('nav .nv[aria-label="Chamber"]').click();
+  await H.settle(p);
+  await p.evaluate(()=>{
+   const m=members("SH").find(x=>!x.P);
+   const b=mkB("Test Act",parse("Raise the minimum wage by $2.",h0()).P,G.me,h0(),G.bid++);
+   fileBill(b,"SH",false);
+   document.activeElement.blur();
+   appMain().scrollTop=250;
+   if(!appMain().scrollTop)throw Error("expected a scrolled Chamber");
+   talk(m.id,b.id);
+   if(!G.cv)throw Error("conversation missing");
+  });
+  await H.settle(p);
+  assert.equal(await p.evaluate(()=>appMain().scrollTop),0,"conversation should open at the top");
+  await H.startCareer(p);
+  await p.locator('nav .nv[aria-label="People"]').click();
+  await H.settle(p);
+  await p.mouse.move(750,650);await p.mouse.wheel(0,250);
+  await H.waitUntil(p,()=>appMain().scrollTop>1);
+  await H.settle(p);
+  const y=await p.evaluate(()=>{const top=appMain().scrollTop;render();return top});
+  await H.settle(p);
+  assert.equal(await p.evaluate(()=>appMain().scrollTop),y,"focused roster refresh");
+  for(const type of ["wheel","keydown"]){
+   await p.evaluate(t=>{
+    appMain().scrollTop=250;render();
+    document.dispatchEvent(new Event(t));appMain().scrollTop=0;
+   },type);
+   await H.settle(p);
+   assert.equal(await p.evaluate(()=>appMain().scrollTop),0,type+" cancels restoration");
+  }
   assert.deepEqual(errors,[]);
   const p95=k=>rows.map(x=>x[k]).sort((a,b)=>a-b)[Math.ceil(rows.length*.95)-1];
   const summary={platform:process.platform,node:process.version,ua:await p.evaluate(()=>navigator.userAgent),inventory:state.inventoryPin,handler95:p95("handler"),twoFrames95:p95("twoFrames"),samples:rows.length,save:H.sha(before)};

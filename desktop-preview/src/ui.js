@@ -237,7 +237,8 @@ function render(){
  restore(s);hdrPad();
  // The roster mounts rows asynchronously. Report decorators can also
  // change panel height after restore() clamps the saved offset.
- if(s?.shell&&s.win>0&&s.prev===s.tab&&tab===s.tab&&!s.dw&&!s.k&&
+ if(s?.shell&&s.win>0&&s.prev===s.tab&&tab===s.tab&&!s.dw&&!G?.cv&&
+    (!s.k||s.k.startsWith("button.nv["))&&
     ["People","Justice","State","Legislature"].includes(tab)&&TF_UI_ON){
   const main=appMain(),mark=TF_UI_PREV;
   if(!main||!mark||document.querySelector(MODAL))return;
@@ -248,7 +249,8 @@ function render(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    for(const event of events)document.removeEventListener(event,cancel,true);
    if(!cancelled&&TF_UI_PREV===mark&&tab===s.tab&&main.isConnected&&
-      document.activeElement===document.body&&!document.querySelector(MODAL))main.scrollTop=s.win;
+      !G?.cv&&!document.querySelector(MODAL)&&
+      (document.activeElement===document.body||document.activeElement?.matches("nav .nv")))main.scrollTop=s.win;
   }));
  }
 }
