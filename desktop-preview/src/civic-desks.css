@@ -105,8 +105,6 @@
   & .cp-road-h .cp-map {width:20%!important;background:#0b1c2af5;padding:7px;border:1px solid #938163;border-radius:6px;box-shadow:0 5px 10px #04111f44}
   & .cp-road-h .cp-map svg {max-height:123px;display:block}
   & .cp-road-h .cp-map figcaption {font:500 12px/1.3 "Republic Sans",sans-serif;opacity:1;color:#f2d399;margin-top:6px}
-  /* The brief moves from a centered button to normal flow on resize. */
-  & .road-brief {transition-property:background-color,border-color,color!important}
   & .cp-scroll {margin:0!important}
   & thead th {color:#adc5d6!important;font-size:14px!important;font-variant-numeric:tabular-nums;letter-spacing:.04em}
   & thead th.now {color:#ffdb9a!important;border-bottom:2px solid #e9be77!important}
@@ -130,7 +128,6 @@
  html[data-graphics-sprint] body main.view[data-screen="Elections"] .cp.cp-road .cp-road-h>div:first-child{max-width:45%}
 }
 @media (min-width:901px) {
- html[data-graphics-sprint] body main.view[data-screen="Elections"] .cp.cp-road tbody th:has(.road-brief) {padding-right:79px}
  html[data-graphics-sprint] body main.view {
   --accent:#dbb679;
   --desk-panel:linear-gradient(125deg,#1c3041,#122232 75%);
@@ -306,4 +303,12 @@
 }
 @media(forced-colors:active) {
  html[data-graphics-sprint] body .shell main.view[data-screen="Energy"] .grid-ring{visibility:hidden}
+}
+/* The brief moves from a centered side button to a line below the eligibility
+   text. Never tween its previous vertical offset across that layout change. */
+html body main.view[data-screen="Elections"] .cp.cp-road .road-brief {
+ transition-property:background-color,border-color,color,box-shadow;
+}
+@media (min-width:1200px) {
+ html[data-graphics-sprint] body main.view[data-screen="Elections"] .cp.cp-road tbody th:has(.road-brief) {padding-right:79px}
 }
