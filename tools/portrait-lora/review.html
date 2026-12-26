@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<title>Republic · Portrait study</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1700px;min-width:960px;background:#101a20;color:#f6ead4;font:16px system-ui;padding:3vh 4vw}
+header,nav,footer{display:flex;align-items:center;gap:12px}header{border-bottom:1px solid #465455;padding-bottom:15px}
+header b,small{letter-spacing:.17em;color:#e2ba81;font-size:13px}header span,footer span{margin-left:auto;color:#bcc8cd}
+h1{font:normal 38px Georgia;margin:20px 0 0}p{color:#c5cecd;margin:8px 0 18px}
+button,select{font:inherit;cursor:pointer;color:inherit;background:#1d2c33;padding:8px 15px;border:1px solid #50616a;border-radius:6px}
+button:focus-visible,select:focus-visible{outline:3px solid #f0bb76}button:hover{border-color:#ecc893}
+button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{background:#e6c68d;color:#1a2830}
+#cards{display:grid;grid-template-columns:repeat(5,1fr);gap:17px;margin:20px 0}
+#cards button{padding:6px;text-align:left}#cards span{display:block;padding:5px 2px;font-size:14px}
+img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;border-radius:3px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:4px}.line{display:grid;grid-template-columns:105px repeat(7,1fr);gap:8px;align-items:center;margin:13px 0}
+.line button{padding:0;border:none}.line b{font:20px Georgia;color:#ecc893}.line small{display:block;margin-top:8px;font:13px system-ui;letter-spacing:0;color:#bdcbcf}
+label{margin-left:auto}footer{padding-top:14px;border-top:1px solid #465455;margin-top:18px}dialog{color:inherit;background:#142228;border:1px solid #657473;width:min(1220px,94vw)}
+dialog img{height:77vh}dialog::backdrop{background:#040c11ec}dialog nav{margin-bottom:10px}#close{margin-left:auto}[hidden]{display:none!important}
+</style>
+<header><b>REPUBLIC &nbsp; / &nbsp; PORTRAIT STUDY</b><span>20 pairings &nbsp; · &nbsp; 7 ages &nbsp; · &nbsp; Draft artwork</span></header>
+<h1 id="title"></h1><p id="note"></p>
+<nav><button id="all">All 20</button><button id="single">Timelines</button><label id="ageLabel">Age band &nbsp;<select id="age"></select></label>
+<button id="prev">Previous</button><button id="next">Next</button></nav>
+<main id="content"></main>
+<footer>Local SDXL + LoRA &nbsp; / &nbsp; Republic pilot #584 <span>Different fictional characters in each pair</span></footer>
+<dialog id="zoom"><nav><b id="caption"></b><button id="left">Earlier</button><button id="right">Later</button><button id="close">Close</button></nav><div class="duo"></div></dialog>
+<script>
+const pairs=/*PAIRS*/[],bands=['18–24','25–34','35–44','45–54','55–64','65–74','75+'],get=id=>document.getElementById(id),source=['Local','ChatGPT pilot'];
+let i=0,stage=2,overview=true;
+const num=n=>String(n+1).padStart(2,'0'), btn=(fn,txt='')=>{const b=document.createElement('button');b.onclick=fn;b.textContent=txt;return b};
+function photo(n,r,k){let p=new Image();p.alt=source[r]+' '+num(n)+' · '+bands[k];p.src=pairs[n][r][k];return p}
+function both(n,k){const div=document.createElement('div');div.className='duo';div.append(photo(n,0,k),photo(n,1,k));return div}
+function enlarge(k){
+ stage=k;let z=get('zoom');z.querySelector('.duo').replaceWith(both(i,k));
+ get('caption').textContent='Pair '+num(i)+' · '+bands[k]+'   /   Local left, ChatGPT pilot right';
+ get('left').disabled=!k;get('right').disabled=k===6;if(!z.open)z.showModal()
+}
+function show(grid,n){
+ overview=grid;i=n;let c=get('content');c.replaceChildren();get('age').value=String(stage);
+ get('title').textContent=grid?'The new cast':'Pair '+num(i)+' of 20';
+ get('note').textContent=grid?'Local on the left, ChatGPT pilot on the right. Select a pair to see both lifetimes.':'Select any painting to enlarge both portraits at that age. Look for consistent features and believable aging.';
+ get('ageLabel').hidden=!grid;get('all').setAttribute('aria-pressed',grid);get('single').setAttribute('aria-pressed',!grid);
+ get('prev').hidden=get('next').hidden=grid;get('prev').disabled=!i;get('next').disabled=i===19;
+ if(grid){let cards=document.createElement('div');cards.id='cards';pairs.forEach((_,j)=>{let b=btn(()=>show(false,j)),s=document.createElement('span');s.textContent='Pair '+num(j);b.append(both(j,stage),s);cards.append(b)});c.append(cards)}
+ else for(let r=0;r<2;r++){
+ let line=document.createElement('section');line.className='line';let label=document.createElement('b'),id=document.createElement('small');
+ label.textContent=source[r];id.textContent=r?'pilot'+(3001+i):'rp'+num(i);label.append(id);line.append(label);
+ bands.forEach((band,k)=>{let b=btn(()=>enlarge(k)),s=document.createElement('small');s.textContent=band;b.append(photo(i,r,k),s);line.append(b)});c.append(line)}
+ window.scrollTo(0,0)
+}
+bands.forEach((a,n)=>get('age').add(new Option(a,n)));get('age').onchange=e=>{stage=Number(e.target.value);show(true,i)};
+get('prev').onclick=()=>show(false,i-1);get('next').onclick=()=>show(false,i+1);get('all').onclick=()=>show(true,i);get('single').onclick=()=>show(false,i);
+get('close').onclick=()=>get('zoom').close();get('left').onclick=()=>enlarge(stage-1);get('right').onclick=()=>enlarge(stage+1);
+if(pairs.length===20)show(true,0)
+</script></html>
