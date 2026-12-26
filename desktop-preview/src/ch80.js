@@ -267,6 +267,9 @@
     // Track it separately so opening or closing never sorts the chamber.
     const sig = sigOf(d);
     if (ws._r80Sig === sig && ws._r80Selected === sel) return;
+    // results() already includes the current search. A sort or filter can
+    // beat the debounce timer. Rebuilding again would detach the focused row.
+    clearTimeout(searchTimer);
     ws._r80Sig = sig;
     ws._r80Selected = sel;
     ws._r80Ch = d.ch;
@@ -486,7 +489,7 @@
           clearTimeout(searchTimer);
           searchTimer = setTimeout(() => {
             searchTyping = false;
-            if (typeof tab !== "undefined" && tab === "People" && document.querySelector("main.view[data-screen='People'] .r80-ws")) tick(true);
+            if (typeof tab !== "undefined" && tab === "People" && document.querySelector("main.view[data-screen='People'] .r80-ws")) tick(false);
           }, 110);
         } else {
           clearTimeout(searchTimer); searchTyping = false; tick(false);
