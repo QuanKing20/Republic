@@ -2699,6 +2699,10 @@ c+=R("""
 c+=R("""
 .ch67-detail>header .ch67-chip {color:#a9dcb9;border-color:#6fae86}
 """,KP('Laws',88))
+# The joined game's table of figures under the Economy chart stands on the same paper
+c+=R("""
+.econ-series :is(summary,caption,th,td) {color:#2a2619}
+""",KP('Economy',88))
 c+='@media (max-width:1800px){'+R("""
 .dk-read .og>.opts:not(.ox-fit):has(>:nth-child(3)) {grid-template-columns:repeat(2,minmax(0,1fr))}
 """,KP('Office',88))+'}\n'
