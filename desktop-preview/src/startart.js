@@ -1,18 +1,29 @@
 "use strict";
 // Pictures of the opening that are made while it is shown (start.css, docs/research/opening.md). Display only: nothing here draws from the seeded random stream or touches the career.
 // Cuts a drawn portrait out of its plain backdrop: returns a canvas with the person only, or null when the backdrop is not one of the plain drawn ones.
+// People whose clothes are nearly the blue of their own backdrop: 1, or the line of the shoulders from left to right in parts of the picture (every age stands in the same place).
+const ST_BLUE={cast146:1,cast195:1,cast282:[[0,1],[.05,.97],[.25,.845],[.385,.72],[.72,.66],[.8,.66],[.88,.76],[1,.84]],pilot3017:1,cast130:[[0,.708],[.215,.592],[.3,.488],[.5,.6],[.645,.565],[.668,.655],[.982,.797],[1,.83]],cast228:[[0,.81],[.075,.772],[.205,.694],[.262,.602],[.29,.592],[.5,.72],[.672,.684],[.735,.768],[1,.88]]};
 function stCut(img){const W=img.naturalWidth,H=img.naturalHeight,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0);
  const im=x.getImageData(0,0,W,H),d=im.data,n=W*H,pal=new Map();
  const add=i=>{const k=(d[i*4]>>3)<<10|(d[i*4+1]>>3)<<5|d[i*4+2]>>3;pal.set(k,(pal.get(k)||0)+1)};
  for(let q=0;q<W;q++)for(let y=0;y<6;y++)add(y*W+q);for(let y=0;y<H*.42;y++)for(let q=0;q<5;q++){add(y*W+q);add(y*W+W-1-q)}
- const P=[...pal].sort((a,b)=>b[1]-a[1]).slice(0,24).filter((e,i,L)=>e[1]>L[0][1]*.04).map(([k])=>[(k>>10)*8+4,(k>>5&31)*8+4,(k&31)*8+4]);
+ // Hair and dark shoulders touch the picture's edge too. The drawn backdrops are all blue, so only the blues found there count as backdrop, if there are any.
+ const all=[...pal].sort((a,b)=>b[1]-a[1]).slice(0,24).map(([k,v])=>[(k>>10)*8+4,(k>>5&31)*8+4,(k&31)*8+4,v]),blue=all.filter(c=>c[2]-c[0]>28),P=(blue.length?blue:all).filter((e,i,L)=>e[3]>L[0][3]*.04);
  const lut=new Float32Array(32768).fill(-1),near=i=>{const r=d[i*4],g=d[i*4+1],b=d[i*4+2],k=(r>>3)<<10|(g>>3)<<5|b>>3;if(lut[k]>=0)return lut[k];let m=1e9;for(const p of P){const v=(p[0]-r)**2+(p[1]-g)**2+(p[2]-b)**2;if(v<m)m=v}return lut[k]=Math.sqrt(m)};
- const T=30,bg=new Uint8Array(n),S=new Int32Array(n);let t=0;const put=i=>{if(!bg[i]&&near(i)<T){bg[i]=1;S[t++]=i}};
- for(let q=0;q<W;q++)put(q);for(let y=0;y<H;y++){put(y*W);put(y*W+W-1)}
- while(t){const i=S[--t],q=i%W;if(q)put(i-1);if(q<W-1)put(i+1);if(i>=W)put(i-W);if(i<n-W)put(i+W)}
+ // The backdrop is what can be reached from the picture's edge in the backdrop's colors. Six people wear nearly the same blue (ST_BLUE). For three of them the line of the shoulders is given; for the others a visible step between
+ // two planes stops the search, and it starts above the shoulders only. Of several tries, the one that keeps the most of the body and leaves the least backdrop is taken.
+ const bg=new Uint8Array(n),S=new Int32Array(n),own=ST_BLUE[(/(\w+)[a-g]\.webp/.exec(img.src||"")||[])[1]],keep=new Uint8Array(n);let best=null,low=1e9;
+ if(Array.isArray(own)){const k=document.createElement("canvas");k.width=W;k.height=H;const z=k.getContext("2d");z.beginPath();z.moveTo(0,H);for(const [a,b] of own)z.lineTo(a*W,b*H);z.lineTo(W,H);z.fill();const e=z.getImageData(0,0,W,H).data;for(let i=0;i<n;i++)keep[i]=e[i*4+3]>127}
+ for(const [T,G] of own===1?[[30,16],[30,11],[30,8],[30,6],[22,11],[22,7],[16,9],[16,6]]:[[30,999]]){bg.fill(0);let t=0;const strict=G<999,step=(i,j)=>Math.abs(d[i*4]-d[j*4])+Math.abs(d[i*4+1]-d[j*4+1])+Math.abs(d[i*4+2]-d[j*4+2]),put=(i,j)=>{if(!bg[i]&&!keep[i]&&near(i)<T&&(!strict||j<0||step(i,j)<G)){bg[i]=1;S[t++]=i}};
+  for(let q=0;q<W;q++)put(q,-1);for(let y=0;y<H*(strict?.68:1);y++){put(y*W,-1);put(y*W+W-1,-1)}
+  while(t){const i=S[--t],q=i%W;if(q)put(i-1,i);if(q<W-1)put(i+1,i);if(i>=W)put(i-W,i);if(i<n-W)put(i+W,i)}
+  if(!strict)break;let hole=0,lost=0,left=0;for(let y=Math.round(H*.84);y<H;y++)for(let q=0;q<W;q++){const b=bg[y*W+q];if(q>=W*.22&&q<W*.78)hole+=b;else if(y>H*.93)lost+=b}
+  for(let y=0;y<H*.66;y+=2)for(let q=0;q<W;q+=2)if(!bg[y*W+q]&&near(y*W+q)<12)left+=4;
+  const v=hole*3+lost+left;if(v<low){low=v;best=bg.slice()}}
+ if(best)bg.set(best);
  let sum=0;for(let i=0;i<n;i++)sum+=bg[i];if(sum<n*.12||sum>n*.75)return null;
  // holes between locks of hair, upper half only
- const seen=new Uint8Array(n);for(let s=0;s<n*.62;s++){if(bg[s]||seen[s]||near(s)>=18)continue;const L=[s];seen[s]=1;for(let a=0;a<L.length;a++){const i=L[a];for(const j of [i-1,i+1,i-W,i+W])if(j>=0&&j<n&&!bg[j]&&!seen[j]&&near(j)<18){seen[j]=1;L.push(j)}}if(L.length>40)for(const i of L)bg[i]=1}
+ const seen=new Uint8Array(n);for(let s=0;s<n*.62;s++){if(bg[s]||seen[s]||keep[s]||near(s)>=18)continue;const L=[s];seen[s]=1;for(let a=0;a<L.length;a++){const i=L[a];for(const j of [i-1,i+1,i-W,i+W])if(j>=0&&j<n&&!bg[j]&&!seen[j]&&!keep[j]&&near(j)<18){seen[j]=1;L.push(j)}}if(L.length>40)for(const i of L)bg[i]=1}
  // only what lies within 3 px of the backdrop is looked at closely: everything further in is the person, and that is most of the picture
  const M=new Uint8Array(n);for(let y=0,i=0;y<H;y++)for(let q=0;q<W;q++,i++){if(!bg[i])continue;const a=q>0,b=q<W-1,u=y>0,v=y<H-1;if((!a||bg[i-1])&&(!b||bg[i+1])&&(!u||(bg[i-W]&&(!a||bg[i-W-1])&&(!b||bg[i-W+1])))&&(!v||(bg[i+W]&&(!a||bg[i+W-1])&&(!b||bg[i+W+1]))))continue;const q0=q>3?q-3:0,q1=q<W-4?q+3:W-1;for(let e=Math.max(0,y-3);e<=Math.min(H-1,y+3);e++)M.fill(1,e*W+q0,e*W+q1+1)}
  // soft edge: 2 px in, and the backdrop's blue taken out of it
