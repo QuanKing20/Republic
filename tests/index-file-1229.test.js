@@ -81,9 +81,9 @@ test("words in the heading that Stories puts away end unmarked, whichever came f
     await p.evaluate(() => { tab = "Stories"; render(); }); await p.waitForSelector("main.view .ch67-orig .story-command-stats small", { state: "attached" });
     const left = await p.evaluate(async () => {
       const o = document.querySelector(".ch67-orig"), m = o.parentElement, s = o.querySelector(".story-command-stats small"); s.classList.add("ch79-readable", "ch79-sans"); o.remove(); m.append(o);
-      for (let i = 0; i < 6; i++) await new Promise(r => requestAnimationFrame(r)); return [o.hidden, s.className.trim(), o.isConnected];
+      for (let i = 0; i < 6; i++) await new Promise(r => requestAnimationFrame(r)); return [o.hidden, s.getAttribute("class"), o.isConnected];
     });
-    assert.deepEqual(left, [true, "", true]); assert.deepEqual(errs, []);
+    assert.deepEqual(left, [true, null, true]); assert.deepEqual(errs, []);
   } finally { await b.close(); }
 });
 

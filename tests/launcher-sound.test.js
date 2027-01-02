@@ -78,7 +78,9 @@ test("pieces take turns, a meeting and an emergency have their own music, and a 
 }));
 test("recordings that cannot be loaded are not asked for without end, and the music returns when they can", { skip, timeout: 120000 }, async () => play(31875, async p => {
   let asked = 0; await p.route("**/assets/audio/*.ogg", r => { asked++; return r.abort(); });
-  await p.mouse.click(900, 300); await sleep(9000); assert.ok(asked >= 2 && asked <= 5, asked + " requests in 9 seconds for two recordings");
+  await p.mouse.click(900, 300);
+  await p.waitForFunction(() => SND.state().ac === "running", null, { timeout: 30000 }); // the game asks for nothing before the computer's sound has started, which took a busy test machine more than these 9 seconds
+  await sleep(9000); assert.ok(asked >= 2 && asked <= 5, asked + " requests in 9 seconds for two recordings");
   await p.unroute("**/assets/audio/*.ogg"); await p.waitForFunction(() => SND._().out && SND.state().length > 0, null, { timeout: 30000 });
 }));
 test("every action sound is heard within 20 thousandths of a second and ends quietly", { skip, timeout: 120000 }, async () => play(31876, async p => {

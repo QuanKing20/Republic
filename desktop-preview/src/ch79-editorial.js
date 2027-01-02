@@ -69,7 +69,7 @@ function apply(){
    for(let n=walker.nextNode();n;n=walker.nextNode()){if(seen.has(n))continue;seen.add(n);visit(n,screen,enlarge,rewrite,families)}
   }
  }
- for(const el of away)el.classList.remove("ch79-readable","ch79-serif","ch79-sans");
+ for(const el of away){el.classList.remove("ch79-readable","ch79-serif","ch79-sans");if(!el.className)el.removeAttribute("class")}
  away.clear();
  for(const [n,v] of rewrite)n.nodeValue=v;
  for(const el of enlarge)el.classList.add("ch79-readable");
