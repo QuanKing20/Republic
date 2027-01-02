@@ -75,4 +75,6 @@ The last row is what ships: 22 of 48, near the goal of half. The rivals' two fig
 
 ## Fresh batches (2027-01-02, later)
 With the state map, the President's jobs and the even seats corrected (`state-lean-2024.md`, `presidential-approval.md`, `even-seats.md`), 48 new careers gave 20 Presidents. After the limit on even seats was softened (it changes margins, not winners) 48 others gave 25. With the 48 before: 67 of 144, or 47%; by luck alone the true figure could lie between about 38% and 55%. Tries for President won in the two new batches: 52 of 198.
-A sitting President won again in 14 of 39 of these careers, 21 of 50 before. The script only campaigns; it does not govern for approval. Real sitting Presidents do better, so this is the next thing to watch, not a finished figure.
+A sitting President won again in 14 of 39 of these careers, 21 of 50 before. The script only campaigns; it does not govern for approval. Real sitting Presidents do better; see the next lines for the cause.
+
+With a party behind its own President (`presidential-reelection.md`, same day): 22 of 48 new careers, 24 of 102 tries for President, and a sitting President won again in 11 of 18. Over all four batches: 89 of 192, or 46%.

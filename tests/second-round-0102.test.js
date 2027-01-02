@@ -35,3 +35,11 @@ test("election night calls the opponent's gains the opponent's", () => {
   const t = newGame("OH", "D", 41).run(`pollMoved({k:"gov",mv:[["Local presence",-.7],["Campaign reach",-.9],["Ground game",1.2]]})`);
   assert.match(t, /the days your opponent spent meeting voters −0\.7/); assert.match(t, /the voters your opponent’s team reached −0\.9/); assert.match(t, /your field organization \+1\.2/);
 });
+test("a party stands behind its own President as it does behind a challenger, and nobody else gets it unasked", () => {
+  const ends = (k, off, seat) => JSON.parse(newGame("OH", "D", 41).run(`(()=>{G.off=${off};const C=buildContest("${k}",2028);C.seat=${seat}?G.me:null;C.nom={D:G.me,R:C.hop.R[0]};cs(C,G.me).end=0;cs(C,C.nom.R).end=0;partyUnites(C);return JSON.stringify({me:cs(C,G.me).end,r:cs(C,C.nom.R).end,log:C.log.filter(l=>/line up behind your second term/.test(l.t)).length})})()`));
+  const own = ends("pres", 2, true); assert.ok(own.me >= 1.8 && own.me <= 2.8, "President " + own.me); assert.ok(own.r >= 1.8, "challenger " + own.r); assert.equal(own.log, 1);
+  for (const o of [ends("pres", 5, false), ends("gov", 1, true)]) { assert.equal(o.me, 0); assert.equal(o.log, 0); assert.ok(o.r >= 1.8); }
+});
+test("endorsements already won are never lowered by it", () => {
+  assert.equal(newGame("OH", "D", 41).run(`(()=>{G.off=2;const C=buildContest("pres",2028);C.seat=G.me;C.nom={D:G.me,R:C.hop.R[0]};cs(C,G.me).end=3;partyUnites(C);return cs(C,G.me).end})()`), 3);
+});

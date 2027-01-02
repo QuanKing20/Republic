@@ -5,7 +5,7 @@
 - One company's closing is its own size, up to about 5,000 jobs (`CLOMAX`, stories.js; `docs/research/plant-closings.md`). It was a share of the whole industry, 189,340 jobs in one case.
 - Poll Watch names every cause of approval in words (`pwKind`).
 - The odds of becoming President were measured again and two rival figures adjusted: 22 of 48 careers (`docs/research/road-to-the-presidency.md`).
-- Second round of hand-play finds: a state's lean was counted twice in a race for President (`mid`, `termsOf`); seats in a legislature are won by no more than real ones (`legShare`; 127 Minnesota races in `docs/research/data/`); a President answers for jobs (`PRESJOBS`); election night names the opponent's gains as the opponent's (`RIV_WORD`). Tests: `tests/second-round-0102.test.js`. Odds on fresh careers: 20 and 25 of 48; 67 of 144 over all batches.
+- Second round of hand-play finds: a state's lean was counted twice in a race for President (`mid`, `termsOf`); seats in a legislature are won by no more than real ones (`legShare`; 127 Minnesota races in `docs/research/data/`); a President answers for jobs (`PRESJOBS`); election night names the opponent's gains as the opponent's (`RIV_WORD`). Tests: `tests/second-round-0102.test.js`. A party stands behind its own President (`ownPresident`, docs/research/presidential-reelection.md). Odds on fresh careers: 20, 25 and, with that, 22 of 48; 89 of 192 over all batches.
 - Known limits: a governor who does nothing ends near 44%, below the real average of about 54%. A sitting President won again in 21 of 50 careers.
 
 ## Winning the presidency is earned (2027-01-02)

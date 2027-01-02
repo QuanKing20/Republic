@@ -406,7 +406,9 @@ function endMarket(C){endLedger(C);if(C.depth!==1||C.ph!=="prim")return;
 const HOMEBACK={pres:[1.2,1.6],uss:[.6,1.2]},PARTYBACK=[1.8,1];
 const backDraw=(C,c,r)=>+(r[0]+r[1]*hn((c.id||0)*3+5,C.yr+C.id)).toFixed(2);
 function homeBacking(C){const b=HOMEBACK[contestOffice(C)];if(C.depth!==1||!b)return;for(const p of["D","R"]){const L=C.hop[p]||[];if(C.seat&&L.includes(C.seat))continue;/* a party's officials stay with its own sitting president or senator */for(const c of L)if(!c.P&&C.cs[c.id]){const s=C.cs[c.id];s.end=Math.max(s.end,backDraw(C,c,b))}}}
-function partyUnites(C){if(C.depth!==1||!["pres","uss","gov"].includes(contestOffice(C)))return;for(const p of["D","R"]){const c=C.nom[p];if(c&&!c.P){const s=cs(C,c);s.end=Math.max(s.end,backDraw(C,c,PARTYBACK))}}}
+function partyUnites(C){if(C.depth!==1||!["pres","uss","gov"].includes(contestOffice(C)))return;for(const p of["D","R"]){const c=C.nom[p],own=c&&ownPresident(C,c);if(c&&(!c.P||own)){const s=cs(C,c);s.end=Math.max(s.end,backDraw(C,c,PARTYBACK));if(c.P)C.log.unshift({q:G.n.q,t:"your party’s officials line up behind your second term"})}}}
+// A party stands behind its own sitting President without being asked, the player included: the Republican National Committee gave Trump its undivided support in January and February 2019 (docs/research/presidential-reelection.md).
+const ownPresident=(C,c)=>contestOffice(C)==="pres"&&C.seat===c&&!!c.P&&G.off===2;
 function endSettle(C,w){if(!C.player||C.endSettled)return;endLedger(C);C.endSettled=1;
  for(const id of Object.keys(C.en)){const m=who(+id),cid=C.en[id];if(!m||m.P)continue;
   if(String(cid)===String(G.me.id))remember(m,w===G.me?"help":"note",w===G.me?2:-1.5,w===G.me?"your win vindicated their endorsement":"they spent their endorsement on you and you lost",0);
