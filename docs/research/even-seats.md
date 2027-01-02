@@ -7,9 +7,9 @@ Used by `legShare`, `legFlow` and `LEGCAP` in `desktop-preview/src/contest.js`.
 - In the 22 districts within 8 points of even, the winner had 50.0% to 58.2%.
 
 ## Rule in the game
-In a race for a state House or state senate, the lead beyond both the district's lean and half the votes bends toward 10 points. 73% in an even seat becomes 60%, 58% becomes 57%, 52% stays. Who wins never changes, so no odds change. The groups of voters behind the share are worked out again, and "Party loyalty and crossover" takes up the difference.
+In a race for a state House or state senate, the lead beyond both the district's lean and half the votes counts in full up to 9 points and then bends toward 12. 73% in an even seat becomes 62%, 58% stays 58%. Who wins never changes, so no odds change. The groups of voters behind the share are worked out again, and "Party loyalty and crossover" takes up the difference.
 
 ## Simplifications
-- One state and one year. Minnesota's races are well contested, so a state with many weak candidates may be more lopsided.
-- The lean in the game does not include the mood of the year, which is part of the 10 points here.
+- One state and one year. Minnesota's races are well contested, so a state with many weak candidates may be more lopsided. That is why the limit is 12 and not the 10.5 seen there.
+- The lean in the game does not include the mood of the year, which is part of the 12 points here.
 - Congress, governors and the President are not changed.

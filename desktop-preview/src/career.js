@@ -23,9 +23,10 @@ function ready(k){const n=NEED[k];if(!n)return{ok:1,items:[]};const s=standing()
  return{ok:it.every(x=>x.ok),items:it}}
 // What running on each issue would be worth, from facts already on screen. Pure: it reads the race and the player's record and writes nothing.
 function msgOpts(C){const me=G.me,s1=me.p=="D"?1:-1,iss=C.k=="pres"?issuesOf(G.home):C.iss,D=cand(C,"D"),R=cand(C,"R"),ks=[...new Set([...(iss||[]).map(x=>x.k),...Object.keys(ISSN).filter(k=>(me.acc||[]).some(a=>a.iss.includes(k)))])];
+ const now=C.msg?s1*msgPts(C,D,R,iss,C.msg):0,base=doorRace(C)?termsOf(C,{poll:1}).x.flow.sh-s1*now:50,worth=p=>s1*legWorth(C,s1*p,base);
  return ks.map(k=>{const sal=msgIssue(C,iss,k),n=(me.acc||[]).filter(a=>a.iss.includes(k)).length,e=(me.eff||{})[k]||0,opp=mainOpp(C),rec=opp?recT(C,opp,k):0,own=s1*ISSD[k];
-  const now=C.msg?s1*msgPts(C,D,R,iss,C.msg):0,pts=s1*msgPts(C,D,R,iss,k),flip=C.msg&&C.msg!=k?.4:0;
-  return{k,l:ISSN[k],sal,high:sal>=.8,n,e,rec,own,pts:+pts.toFixed(1),gain:+(pts-now-flip).toFixed(1),flip:!!flip,on:C.msg==k}}).sort((a,b)=>b.pts-a.pts)}
+  const pts=worth(s1*msgPts(C,D,R,iss,k)),flip=C.msg&&C.msg!=k?.4:0;
+  return{k,l:ISSN[k],sal,high:sal>=.8,n,e,rec,own,pts:+pts.toFixed(1),gain:+(pts-worth(now)-flip).toFixed(1),flip:!!flip,on:C.msg==k}}).sort((a,b)=>b.pts-a.pts)}
 function setMessage(k){const C=inC();if(!C)return;if(!ISSN[k]){msg="That is not an issue in this race.";return render()}if(C.msg==k){msg="You are already running on "+ISSN[k]+".";return render()}
  if(C.msg)C.flip=(C.flip||0)+1;C.msg=k;const o=msgOpts(C).find(x=>x.k==k),th=theme();
  msg=`You now run on ${ISSN[k]}. ${o.n?`You can point to ${o.n} law${o.n>1?"s":""} on it.`:o.e?"You can only point to effort, not results.":"You have nothing behind it yet, so ads on it persuade less."}${C.flip?" Changing your message cost you some credibility.":""}`;render()}

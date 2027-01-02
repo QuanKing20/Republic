@@ -284,10 +284,12 @@ function indT(C,x,D,R,st=C.st){const I=C.ind,i=cs(C,I),sa=C.k==="pres"?(C.sa?.[s
 const CORE=.4;
 function indV(a,z){const wD=z.wD,wa=wD*a,wr=(1-wD)*(1-a),sD=wa/Math.max(1e-9,wa+wr);let lD=Math.min(z.t*sD,a*(1-CORE)),lR=Math.min(z.t*(1-sD),(1-a)*(1-CORE));return{D:a-lD,R:1-a-lR,I:lD+lR}}
 // How far a candidate for a legislature can run from the district's own lean. In Minnesota in 2024 the 127 state House races with both parties stood 2.5 points (standard deviation) from the
-// vote for President in the same district, and never more than 10.5; the largest share in an even seat was 58%. So the lead beyond both the lean and half the votes bends toward 10 points:
+// vote for President in the same district, and never more than 10.5; the largest share in an even seat was 58%. So the lead beyond both the lean and half the votes counts in full up to 9 points and then bends toward 12:
 // who wins never changes, only by how much (docs/research/even-seats.md). The voter groups are worked out again for the new share, so every page adds up.
-const LEGCAP=10;
-function legShare(sh,dl){const b=50+dl/2,up=sh>50,ref=up?Math.max(50,b):Math.min(50,b),x=sh-ref;return up===(x>0)?ref+LEGCAP*Math.tanh(x/LEGCAP):sh}
+const LEGCAP=12,LEGFREE=9;
+function legShare(sh,dl){const b=50+dl/2,up=sh>50,ref=up?Math.max(50,b):Math.min(50,b),x=sh-ref,a=Math.abs(x),w=LEGCAP-LEGFREE;return up===(x>0)&&a>LEGFREE?ref+Math.sign(x)*(LEGFREE+w*Math.tanh((a-LEGFREE)/w)):sh}
+// What points for one side are worth in the share itself: the same number, but less in a race already won by far.
+function legWorth(C,pts,base){if(!doorRace(C))return pts;return legShare(base+pts,C.dl)-legShare(base,C.dl)}
 function legFlow(T,dl){const f=T.x.flow,sh=legShare(f.sh,dl);if(Math.abs(sh-f.sh)<.01)return f;let lo=-60,hi=160,g=f;for(let i=0;i<26;i++){const m=(lo+hi)/2;g=electorate(m,dl,T.D.ideo,T.R.ideo);if(g.sh<sh)lo=m;else hi=m}
  const p=T.x.P.find(x=>x[0]==="Party loyalty and crossover");if(p)p[1]+=g.sh-f.sh;return T.x.flow=g}
 function shareOf(C,o={}){const T=termsOf(C,o),flow=doorRace(C)?legFlow(T,o.dl!=null?o.dl:C.dl):T.x.flow,d=flow.sh,P=T.x.P.filter(p=>p[0]!="Campaign money"&&Math.abs(p[1])>.001);let V={D:d/100,R:1-d/100,I:0};
