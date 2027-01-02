@@ -78,3 +78,10 @@ test("a rule approved by this President is not proposed again in the same presid
   const o = J(r, `const a=agOf("F","hou"),L=exRules("F",a),R=L[0];exRuleSet("F",R,1);G.n.q+=30;const again=exRules("F",a).some(x=>x[0]===R[0]);G.me.fd.q=G.n.q;return{n:L.length,again,next:exRules("F",a).some(x=>x[0]===R[0])}`);
   assert.ok(o.n > 0); assert.equal(o.again, false); assert.equal(o.next, true, "a later presidency may take it up again");
 });
+test("the approval line runs to the last quarter in office, in the quarter a career ends at a term limit and after it", () => {
+  const r = career({ st: "OH", sd: 7 });
+  r(`G.off=-1;G.me.held=1;G.ms=[{k:"lostgov2034",t:"Lost the race for governor",q:"Q4 2034"}];G.apO=[];G.apH=Array.from({length:28},(_,i)=>40+i)`);
+  const n = (sv, q) => { r(`G.n.q=${q};G.me.sv=${JSON.stringify(sv)}`); const m = /over the (\d+) quarters? shown/.exec(r("cpRecordH()")); assert.ok(m, "the page gives the range"); return +m[1]; };
+  assert.equal(n({ tot: 32, run: 32, lq: null }, 57), 28, "just left, nothing noted yet"); assert.equal(n({ tot: 60, run: 32, lq: 20 }, 57), 28, "just left, with the date of an earlier stint");
+  assert.equal(n({ tot: 32, run: 0, lq: 58 }, 60), 25, "three quarters later the line stops where the service did"); assert.equal(n({ tot: 32, run: 0, lq: null }, 57), 2, "with no count of service the record decides");
+});

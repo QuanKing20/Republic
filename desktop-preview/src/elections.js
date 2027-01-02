@@ -784,6 +784,9 @@ const carTrue = car => (car || []).filter(x => { const t = String(x.t), ms = msT
   if (/^Lost the \d{4} race for /.test(t)) return !at(/^primlose/, 3) && !at(/^lost/, 0);
   if (/^Elected: /.test(t)) return !at(/^won/, 0);
   return !(/^Left office after /.test(t) && at(/^left/, 1)); });
+// The last quarter in office. Leaving at a term limit writes no line in the record, so the count of service is read: it turns over with the next quarter,
+// and until then a stint that is still counting means the player has only just left, whatever an older entry says.
+function cprLast(s) { return !s ? null : s.run > 0 ? G.n.q : s.lq != null ? s.lq - 1 : null; }
 function cprStory(ms) {
   ms = msTrue(ms);
   const say = t => /nomination/i.test(t) ? "" : /^Won\b/i.test(t) ? "w" : /^Lost\b.*primary/i.test(t) ? "p" : /^Lost\b/i.test(t) ? "l" : /^(Left|Out of) office/i.test(t) ? "o" : /became chair/i.test(t) ? "c" : "";
@@ -843,7 +846,7 @@ function cpRecordH() {
   const held = typeof pwJob == "function" && !!pwJob(), live0 = held && typeof appr == "function" ? Math.round(appr()) : null;
   const qOf = s => { const m = /^Q(\d) (\d{4})$/.exec(String(s)); return m ? (+m[2] - 2027) * 4 + (+m[1] - 1) : null; };
   // out of office the line stops at the last quarter served: the election that was lost, or the quarter the player left
-  const off = held || never ? null : msTrue(G.ms || []).filter(m => /^(Lost|Left|Out of)\b/.test(m.t)).map(m => qOf(m.q)).filter(q => q != null).pop() ?? null, lq = !held && !never && G.me.sv && G.me.sv.lq != null ? G.me.sv.lq - 1 : null; // leaving at a term limit writes no line in the record, so the last quarter in office is read as well
+  const off = held || never ? null : msTrue(G.ms || []).filter(m => /^(Lost|Left|Out of)\b/.test(m.t)).map(m => qOf(m.q)).filter(q => q != null).pop() ?? null, lq = held || never ? null : cprLast(G.me.sv);
   const offQ = off == null ? lq : lq == null ? off : Math.max(off, lq), end = offQ == null ? n : Math.max(1, Math.min(n, offQ - q0 + 1)), out_ = new Set((G.apO || []).map(q => q - q0)), seen = i => i < end && !out_.has(i), S_ = A.slice(0, end).filter((_, i) => seen(i)), S = S_.length ? S_ : A.slice(0, end), live = live0 != null ? live0 : Math.round(S[S.length - 1]), lo = Math.min(...S), hi = Math.max(...S);
   const X = i => i / (n - 1) * 100, Y = v => (1 - (v - LO) / (HI - LO)) * 100;
   const runs = []; for (let i = 0, on = 0; i < end; i++) { if (!seen(i)) { on = 0; continue; } if (!on) runs.push([]); on = 1; runs[runs.length - 1].push(`${X(i).toFixed(2)},${Y(A[i]).toFixed(2)}`); }
