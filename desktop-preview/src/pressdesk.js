@@ -507,12 +507,14 @@ function pdPlain(y, o) {
   const C = S.filter(ok).map(s => s.slice(0, -1)).filter(s => s.toLowerCase() !== y.h.toLowerCase()), i = o === "her" ? 0 : 1, a = PDPL[o];
   return [C[i] || a[pdHash(y.q + y.h) % a.length] + pdThe(y.h), o === "dis" && S.length > 1 && C[1] ? y.h.replace(/[.!?]$/, "") + ". " + y.b : y.b];
 }
+// The report of a plant lists the states twice, and the Herald needs the first list, so it is left out only where the report itself is printed.
+const pdOnce = t => String(t).replace(/ Finalists: [^.]+\.(?= .+? needs a site for .+? and is comparing )/, "").replace(/\b(\w+) & (\w+)(?= jobs and is comparing )/, (a, x, y) => (x === "agriculture" ? "farm" : x) + " and " + y);
 function pdWrite(x, o) {
   const c = pdRead(x); c.w = c.w || {}; if (c.w[o]) return c.w[o];
   const y = c.x, sx = pdStory(x, o); let h = "", b = "", op = "", own = !c.R;
   if (c.R) { const pick = wdPick(c, o), T = c.R.tell(c.e, y, pick, o)[o]; h = T[0]; b = T[1] || y.b; own = !!T[1]; h = pfVary(c, o, h); const N = !T[1] && PDLN[c.R.t] && PDLN[c.R.t][o]; if (N) { op = pick.once(N); b = (op + " " + b).trim(); } }
   else if (sx) { h = sx.h; b = sx.d; } else [h, b] = pdPlain(y, o);
-  return c.w[o] = { h: wdPaper(pdUp(pdThird(h, 1)), c, o, 1), b: pdThird(b), wire: !c.R && !sx, d: "", own, op, rec: pdThird(y.b) };
+  return c.w[o] = { h: wdPaper(pdUp(pdThird(h, 1)), c, o, 1), b: pdThird(pdOnce(b)), wire: !c.R && !sx, d: "", own, op, rec: pdThird(pdOnce(y.b)) };
 }
 // A running story (story.js) already gives each paper its own words, and says which papers covered it at all.
 function pdStory(x, o) { const L = G.sx && G.sx.pr; if (!L || !L.length) return null; const S = L.filter(p => qlab(p.q) === x.q && p.d.startsWith(x.b) && (p.o !== "led" || p.h === x.h)); return S.find(p => p.o === o) && S.some(p => p.h === x.h) ? S.find(p => p.o === o) : null; }

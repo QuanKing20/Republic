@@ -121,3 +121,8 @@ test("five people who ask about a new law do not send one letter", () => {
   const g = start("GA", 8), L = json(g, `(()=>{G.inbox=[];const o=[];for(let i=0;i<5;i++){const t=conLawQ({id:i,iss:"hou",town:"Oakton"},{s:{t:"Fair Day’s Pay Act",id:9,q:G.n.q},st:{},mine:1});o.push(t);G.inbox.push({k:"con",body:t})}return o})()`);
   assert.equal(new Set(L).size, 5, L.join(" | "));
 });
+test("a plant story names the states that compete for it once", () => {
+  const g = start("GA", 8), r = json(g, `(()=>{const x={q:G.n.q,h:"Lake Grain shortlists 3 states for 150-job plant",b:"Ann Poe says the company “will go where it can grow.” Finalists: Ohio, Nevada, Utah. Lake Grain needs a site for 150 agriculture & energy jobs and is comparing Ohio, Nevada, and Utah on taxes, workers, roads, and money."};return ["led","her","dis"].map(o=>{const w=pdWrite(x,o);return w.h+" | "+w.b})})()`);
+  for (const s of r) { assert.ok(s.split("Nevada").length <= 2, s); assert.doesNotMatch(s, /agriculture &/); }
+  assert.match(r[0], /farm and energy jobs/); assert.match(r[0], /Nevada/);
+});
