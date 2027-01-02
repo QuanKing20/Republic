@@ -432,7 +432,7 @@ const isEmerg=s=>!!s&&s.k==="frc"&&G.off===2&&s.stg===0,emergItem=i=>!!i&&i.k===
 const sigRank=b=>(G.act||{})["x"+b.id]===undefined?200:30;
 // the story of a bill whose signature row is already on the desk
 const sigStory=s=>s.k==="pvs"&&(G.bills||[]).some(b=>b.id===s.d.bid&&b.st==="exec"&&G.off===(b.lvl=="F"?2:1));
-const officeRoom=()=>G.off===2?"The White House":G.off===1?"Governor’s Mansion":G.off===4?"House of Representatives":G.off===5?"United States Senate":G.off===3?"State Senate":G.off===0?"State legislature":G.me&&G.me.held?"Returning to public life":G.me&&G.me.cit===2?"Community organizing":"Your political journey";
+const officeRoom=()=>G.off===2||G.off<0&&ltOff()===2?"The White House":G.off===1||G.off<0&&ltOff()===1?"Governor’s Mansion":G.off===4?"House of Representatives":G.off===5?"United States Senate":G.off===3?"State Senate":G.off===0?"State legislature":G.me&&G.me.held?"Returning to public life":G.me&&G.me.cit===2?"Community organizing":"Your political journey";
 // One plain sentence about the player's actual situation, never a second scoreboard.
 // A governor or President whose approval moved four points or more since last quarter is told what did it.
 function apprSay(){const A=G.apH||[];if(A.length<2||typeof apprSince!=="function")return"";const d=Math.round(A[A.length-1]-A[A.length-2]);if(Math.abs(d)<4)return"";const w=apprSince(G.n.q-1,d);

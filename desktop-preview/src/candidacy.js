@@ -81,7 +81,7 @@ function balVol(key){const b=balOf(G.home,key);if(!b.sig)return 0;const org=type
 // which also wiped any earlier count, so a former or sitting president reads as one term), "gov1" (a drive, then one win) or "gov11" (two wins): each win added one "1".
 const presTerms=m=>typeof m.pt==="string"?(m.pt.match(/1*$/)[0].length||((m.hi||0)>=3||m===G.me&&G.off===2?1:0)):m.pt||0;
 const petKey=me=>me.ptk||(typeof me.pt==="string"&&OFC[me.pt]?me.pt:null);
-function balVolTick(){if(epLast()||G.me&&G.me.nr&&G.me.nr.yr===NEXTY()&&!G.camp)return;/* nobody collects names for somebody who is not running */const key=G.me&&petKey(G.me);if(!key||key==="pres"||key==="seat"&&typeof grCit==="function"&&grCit())return;const k=key,b=balOf(G.home,key);if(!b.sig||!filingOpen())return;
+function balVolTick(){if(epLast()||G.off===2||ltPast()&&!G.camp||G.me&&G.me.nr&&G.me.nr.yr===NEXTY()&&!G.camp)return;/* nobody collects names for somebody who is not running */const key=G.me&&petKey(G.me);if(!key||key==="pres"||key==="seat"&&typeof grCit==="function"&&grCit())return;const k=key,b=balOf(G.home,key);if(!b.sig||!filingOpen())return;
  const r=balRoute(k);if(r.route==="filed")return;if(petHave(key)>=b.sig)return;
  const n=balVol(key);if(n<1)return;if(key==="seat"){G.me.gr=G.me.gr||{sig:0};G.me.gr.sig=(G.me.gr.sig||0)+n}else{G.me.pet=G.me.pet||{};G.me.pet[key]=(G.me.pet[key]||0)+n}
  if(typeof post==="function")post("camp",{key:"vol"+G.n.q+key,sub:"info",t:"Volunteers collected petition signatures",body:`Your volunteers and staff gathered about ${n} valid signatures for the ${officeFor(k).t} petition this quarter (${petHave(key)} of ${b.sig}).`});if(typeof runFresh==="function")runFresh()}

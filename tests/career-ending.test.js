@@ -202,3 +202,32 @@ test("two raises of the minimum wage read as one sum", () => {
   const g = start(); g.run(`(()=>{const s=h0();G.me.acc=[];for(let i=0;i<2;i++){enact(s,{p:[{t:"mw",d:1}],t:"Living Wage Act"},"Living Wage Act",G.n.q);G.me.acc.push({q:G.n.q,t:"Living Wage Act",iss:["wel"],ch:"SH"})}})()`);
   assert.match(g.run("epLawsH()"), /Raised the minimum wage by \$2\.00 in all, to \$[\d.]+\./);
 });
+
+// Found by playing a President's whole career by hand on 2027-01-02 (2027 to 2049).
+test("a President's last weeks: the farewell waits until the oath, the President is not called an official, and the report does not promise a next chance", () => {
+  const g = start(); play(g, 2);
+  g.run(`G.off=2;G.run="none";G.camp=null;G.me.tm=2;G.me.pt=2;G.me.hy={0:.5,2:6.25};epx().op=[[0,0],[1,2]];G.prs=G.me`);
+  assert.match(g.run('eligP("pres")'), /./, "the law bars a third term");
+  let left = 0; for (let i = 0; i < 12 && !left; i++) { step(g); left = g.run("G.off<0&&ltWaits()") ? 1 : 0; }
+  assert.ok(left, "the term ran out at the election");
+  assert.equal(g.run("OFFN()"), "Outgoing President"); assert.match(g.run('officeSceneH(G.off,"",1)'), /president-office/);
+  const it = JSON.parse(g.run(`JSON.stringify(G.inbox.find(i=>i.sub=="ltfare")||null)`));
+  assert.ok(it, "the farewell card came"); assert.equal(it.st, "open", "and can still be answered: " + it.res);
+  assert.match(g.run(`ltAct(G.inbox.find(i=>i.sub=="ltfare"),"ltspeech")`), /networks/, "it is a President's address, not a speech in the chamber");
+  step(g); step(g);
+  assert.equal(g.run("OFFN()"), "Former President"); assert.match(g.run('officeSceneH(G.off,"",1)'), /citizen-office/);
+  const s = g.run(`(()=>{const s=sxOpen().find(x=>x.k=="out")||STY.out.mk();return s.t+" | "+s.why+" | "+s.log.map(l=>l.t).join(" ")+" | "+sxAskOf(s).body})()`);
+  assert.match(s, /After the White House/); assert.doesNotMatch(s, /next chance|belongs to someone else|comeback/);
+  g.run("epOpen()"); assert.match(g.run("epScreen()"), /<span>Former President<\/span>/);
+});
+
+test("the closing page counts every gap, and names the opponent who won one and lost one", () => {
+  const g = start(); play(g, 9);
+  g.run(`(()=>{G.n.q=88;epx().op=[[0,0],[15,-1],[23,0],[31,-1],[39,5],[55,2],[87,-1]];G.me.hy={0:6,5:4,2:8};G.off=-1;
+    globalThis.SA=CHALL.flatMap(members).filter(m=>!m.P)[3];epx().rc=[{y:2034,k:"gov",w:0,n:SA.nm,a:47,b:53},{y:2040,k:"pres",w:1,n:SA.nm}]})()`);
+  g.run("epOpen('now');epGo()"); const s = g.run("epStory().join(' ')"), nm = g.run("SA.nm");
+  assert.match(s, /out of office twice, for four years in all, and came back both times/); assert.doesNotMatch(s, /years once/);
+  assert.ok(s.includes(`${nm} beat you for governor in 2034. In 2040 you ran against them for President and won.`), s);
+  const P = JSON.parse(g.run("JSON.stringify(epPeople().map(o=>[o.m.nm,o.tie,o.q]))")), x = P.find(p => p[0] === nm);
+  assert.equal(P.filter(p => p[0] === nm).length, 1); assert.equal(x[1], "Ran against you in 2034 and 2040"); assert.match(x[2], /2034|2040/);
+});

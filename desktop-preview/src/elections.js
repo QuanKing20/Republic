@@ -846,7 +846,7 @@ function cpRecordH() {
   const held = typeof pwJob == "function" && !!pwJob(), live0 = held && typeof appr == "function" ? Math.round(appr()) : null;
   const qOf = s => { const m = /^Q(\d) (\d{4})$/.exec(String(s)); return m ? (+m[2] - 2027) * 4 + (+m[1] - 1) : null; };
   // out of office the line stops at the last quarter served: the election that was lost, or the quarter the player left
-  const off = held || never ? null : msTrue(G.ms || []).filter(m => /^(Lost|Left|Out of)\b/.test(m.t)).map(m => qOf(m.q)).filter(q => q != null).pop();
+  const off = held || never ? null : msTrue(G.ms || []).filter(m => /^(Lost|Left|Out of)\b/.test(m.t)).map(m => qOf(m.q)).filter(q => q != null).concat(typeof ltOutYr === "function" && ltOutYr() ? [(ltOutYr() - 2027) * 4 + 3] : []).sort((a, b) => a - b).pop(); // leaving at a term limit writes no "Lost" line, so the last day counts too
   const end = off == null ? n : Math.max(1, Math.min(n, off - q0 + 1)), S = A.slice(0, end), live = live0 != null ? live0 : Math.round(S[S.length - 1]), lo = Math.min(...S), hi = Math.max(...S);
   const X = i => i / (n - 1) * 100, Y = v => (1 - (v - LO) / (HI - LO)) * 100;
   const pts = S.map((v, i) => `${X(i).toFixed(2)},${Y(v).toFixed(2)}`).join(" ");
