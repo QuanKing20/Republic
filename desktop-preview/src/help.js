@@ -276,7 +276,8 @@ ${gAskGrid()}
 {id:"s-history",c:"scr",t:"History",k:"history almanac archive world events",h:GU(`
 <p>Two books in one: your own career, and the almanac of the country.</p>
 <details><summary>Your career</summary><p>Your offices, the votes you cast, your milestones and what your laws did. On the first day it is short, and it fills as you serve.</p></details>
-<details><summary>The almanac</summary><p>Notable and landmark events from all 50 states, with the people involved. Filter by kind of event, search names, laws and places, pick a state, or show notable events only. Landmark entries are kept permanently.</p></details>`)},
+<details><summary>The almanac</summary><p>Notable and landmark events from all 50 states, with the people involved. Filter by kind of event, search names, laws and places, pick a state, or show notable events only. Landmark entries are kept permanently.</p></details>
+<details><summary>How a career ends</summary><p>Press Retire beside Your career and you can leave on any day. If you hold office you can also make this your last term: you keep your desk until it runs out, and your career ends with it. You can take that back until you have left.</p><p>From age 75, your health can end a career too. A doctor warns you at least ten quarters ahead, and again a year before. Keeping one schedule slot free for rest buys a year and a half. If you stay in office against that advice, you may die there.</p><p>An ended career opens on its closing page whenever you load it, and it cannot be played on.</p></details>`)},
 
 {id:"legend",c:"ref",t:"Icons and indicators",k:"icons indicators legend badge dots pips bars colors gold red green",h:GU(`
 <table class="gt"><tr><td><b>Gold number on Office</b></td><td>That many matters are waiting on your desk.</td></tr>

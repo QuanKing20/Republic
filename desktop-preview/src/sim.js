@@ -309,13 +309,14 @@ function advBar(){if(!ADV||!G||MN.on)return"";const br=advBrief(ADV.k);if(!br||b
 function advGo(){if(!ADV)return;const k=ADV.k,br=advBrief(k);if(br)for(const it of G.inbox)if(br.ids.includes(it.id))it.bd=1;ADV.go=1;nq(k);ADV=null}
 function advReview(){ADV=null;tab="Office";PRO=null;const b=deskOpen()[0];if(b&&typeof dkSel==="function"){DKS="b"+b.id;DKQ=(G.pws||0)+":"+G.n.q}render()}
 function nq(k){
+ if(epOver()){render();return} // the career is over (ending.js)
  if(typeof saveBrowserQueueFull==="function"&&saveBrowserQueueFull()){saveBrowserQueueNotice();return}
  if(!(ADV&&ADV.go)){const br=advBrief(k);if(br){ADV={sig:br.sig,k};render();return}}
  // A year skip should not silently expire an urgent item that is already
  // on its final playable quarter. A deliberate one-quarter advance remains.
  const warning=k>1?nqStop(true):null;
  if(warning){msg=dt()+": advance stopped — "+warning.t+" (0 of "+k+" quarters). Resolve it or advance one quarter to let it expire.";render();return}
- G.intro=0;
+ G.intro=0;epiStart();
  // The digest prepends entries and drops old ones at 40. Its length can stay flat.
  const previous=(G.dig||[])[0],en0=G.en;
  const QS0=typeof qrSnap==="function"?qrSnap():null;
@@ -323,6 +324,7 @@ function nq(k){
  try{
   for(let i=0;i<k;i++){
    tick(1);advanced++;
+   if(epiAfter())break;
    if(i<k-1){
     if(G.en&&G.en!==en0&&!G.en.seen&&!G.en.none){stop={t:"election night: your result is in"};break}
     if(G.sx&&G.sx.halt){stop=G.sx.halt;break}
@@ -332,6 +334,7 @@ function nq(k){
    }
   }
  }finally{sv("A",1)}
+ if(epOver()){msg="";render();epFocus("ep-h");return}
  if(stop){
   msg=dt()+": advance stopped — "+stop.t+" ("+advanced+" of "+k+" quarters).";
   try{const hl=[];for(const entry of G.dig||[]){if(entry===previous)break;hl.push(entry.t);if(hl.length===4)break}

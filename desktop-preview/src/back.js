@@ -1,7 +1,7 @@
 // The place a page stands in, drawn across the whole window instead of a strip in the corner (pictures: tools/scenes/wide.js, styles: back.css).
 // Only looks: it reads the page that was drawn, creates nobody, draws no random number and saves nothing.
 const BK_WIDE = k => `url("assets/scenes/wide-${k}.webp")`;
-const bkRoom = () => G.off === 2 ? "president" : G.off === 1 ? "governor" : G.off < 0 ? "home" : "legislator";
+const bkRoom = () => { const o = officeSceneOff(G.off); return o === 2 ? "president" : o === 1 ? "governor" : o < 0 ? "home" : "legislator"; };
 function bkOffice(m) {
   const head = m.querySelector(".dk-hero"), body = m.querySelector(".dk-triage"); if (!head || !body) return;
   const b = document.createElement("div"); b.className = "bk bk-desk"; b.setAttribute("aria-hidden", "true"); b.dataset.room = bkRoom();

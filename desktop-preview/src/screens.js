@@ -432,7 +432,7 @@ const isEmerg=s=>!!s&&s.k==="frc"&&G.off===2&&s.stg===0,emergItem=i=>!!i&&i.k===
 const sigRank=b=>(G.act||{})["x"+b.id]===undefined?200:30;
 // the story of a bill whose signature row is already on the desk
 const sigStory=s=>s.k==="pvs"&&(G.bills||[]).some(b=>b.id===s.d.bid&&b.st==="exec"&&G.off===(b.lvl=="F"?2:1));
-const officeRoom=()=>G.off===2?"The White House":G.off===1?"Governor’s Mansion":G.off===4?"House of Representatives":G.off===5?"United States Senate":G.off===3?"State Senate":G.off===0?"State legislature":G.me&&G.me.held?"Returning to public life":G.me&&G.me.cit===2?"Community organizing":"Your political journey";
+const officeRoom=()=>G.off===2||G.off<0&&ltOff()===2?"The White House":G.off===1||G.off<0&&ltOff()===1?"Governor’s Mansion":G.off===4?"House of Representatives":G.off===5?"United States Senate":G.off===3?"State Senate":G.off===0?"State legislature":G.me&&G.me.held?"Returning to public life":G.me&&G.me.cit===2?"Community organizing":"Your political journey";
 // One plain sentence about the player's actual situation, never a second scoreboard.
 // A governor or President whose approval moved four points or more since last quarter is told what did it.
 function apprSay(){const A=G.apH||[];if(A.length<2||typeof apprSince!=="function")return"";const d=Math.round(A[A.length-1]-A[A.length-2]);if(Math.abs(d)<4)return"";const w=apprSince(G.n.q-1,d);
@@ -444,6 +444,7 @@ function officeSituation(){
   const two=(l==="S"?["SH","SS"]:["USH","USS"]).filter(c=>members(c).length),won=two.filter(c=>members(c).filter(m=>m.p===G.me.p).length*2>members(c).length),E0=(L=>{const o=e=>(/^Elected: ([^,]+)/.exec(e.t)||[])[1];let i=L.length-1;while(i>0&&o(L[i-1])===o(L[i]))i--;return L[i]})((G.me.car||[]).filter(e=>/^Elected: /.test(e.t))),y=E0?Math.max(0,Math.floor((G.n.q-E0.q-1)/4)):Math.floor(G.yrs||0)/* years in this office, not in all of them together */;
   return`${y<1?"This is your first year in office":`${y} year${y===1?"":"s"} in office`}. ${won.length===two.length?`Your party holds ${two.length>1?"both chambers":"the "+CHN[two[0]]}.`:won.length?`Your party holds only the ${CHN[won[0]]}.`:`The other party holds ${two.length>1?"both chambers":"the "+CHN[two[0]]}.`} ${vac?"":"Every department has a confirmed head."/* open posts stand on the list below, as one of the decisions */} ${cs?`${cs} case${cs>1?"s":""} before the courts.`:""} ${ord?`${ord} order${ord>1?"s":""} in force.`:""}${ap}`.replace(/ {2,}/g," ").trim()}
  if(G.off>=0&&typeof lastMonths=="function"){const lm=lastMonths();if(lm)return lm}
+ if(epLast())return`This is your last term. ${epLastTxt()}`;
  if(G.off>=0){const mine=G.bills.filter(b=>b.sp.id==0&&!b.req),ch=pch(),nxt2=calendar().find(e=>e.k=="elect"),ten=G.yrs>=1?`${Math.floor(G.yrs)} year${Math.floor(G.yrs)==1?"":"s"} in office`:"In your first year in office";
   return`${ten}${nxt2?`; the next general election is ${nxt2.lab}`:""}. ${mine.length?`${mine.length==1?"One of your bills is":`${mine.length} of your bills are`} moving through the ${(C=>C.length==1?CHN[C[0]]:0)([...new Set(mine.map(b=>b.ch))])||"legislature"}.`: "No bill of yours is moving yet."}`}
  if(G.me&&G.me.cit)return`You hold no office. ${nxt?`The next election is ${nxt.lab}.`:"Build a base and watch for the next opening."}`;

@@ -11,15 +11,15 @@ const SCENE_PAINT = {
     "file": "governor-office.webp",
     "width": 1600,
     "height": 900,
-    "bytes": 23698,
-    "sha256": "b13c966ca6072f9c27c81e7a3da97ad4e8ab5f4ce7770b9c6c4ebfee4d99670e"
+    "bytes": 24886,
+    "sha256": "098b7e42d2a09b1fc142ad8741ecd00db7c2e7b527b665bcd4fbad8fe89208b4"
   },
   "legislative-office": {
     "file": "legislative-office.webp",
     "width": 1600,
     "height": 900,
-    "bytes": 27490,
-    "sha256": "5dabbcfc9ca269ad0b488916281ec8fc4277f36bd52aac39f3c653470494fb0d"
+    "bytes": 27174,
+    "sha256": "4367c00ef8d6fab87bb09451e3c812899f888d1c994176896fb5439afff2a062"
   },
   "justice-institution": {
     "file": "justice-institution.webp",
@@ -39,29 +39,29 @@ const SCENE_PAINT = {
     "file": "house-office.webp",
     "width": 1600,
     "height": 900,
-    "bytes": 32066,
-    "sha256": "fcb4af79945825f9cdcb3e7440b16ff317bae46ec6fe8e6aaf4e13dd9a17d612"
+    "bytes": 34356,
+    "sha256": "6015ffc516b235f5cabaf9d894a38449ba8ca708c6cfb7838ad4eb7eb38bb1b6"
   },
   "senate-office": {
     "file": "senate-office.webp",
     "width": 1600,
     "height": 900,
-    "bytes": 40846,
-    "sha256": "3cdaf520443f78116565447a9ecbe1eaa6894322575c097b87a2900a3a4ccb88"
+    "bytes": 41860,
+    "sha256": "f89101089c5284bf36fceab1612d3d3a7e1922e49465350dce6b9c7bd9eaba0f"
   },
   "president-office": {
     "file": "president-office.webp",
     "width": 1600,
     "height": 900,
-    "bytes": 32532,
-    "sha256": "ece9b94808b987695bef176f733b5c0c2c11a24fff055301dab8e9eb9aa0c088"
+    "bytes": 55254,
+    "sha256": "c4f445798f8a718cfc1a48e9da959443434a65e920217e4cbbfb5494214c31a5"
   },
   "campaign-hq": {
     "file": "campaign-hq.webp",
     "width": 1600,
     "height": 900,
-    "bytes": 35942,
-    "sha256": "54480248cc6f90ddfa1cd64b98ddc91bce1e7ab089eab95c6306a74b5242c7a5"
+    "bytes": 57602,
+    "sha256": "1fb546f7f80f2ba1c84494f868bc0c5e6fa7c3fcd4dd865a71213f718ecc1aa2"
   },
   "legislative-chamber": {
     "file": "legislative-chamber.webp",
@@ -130,8 +130,8 @@ const SCENE_PAINT = {
     "file": "people-hall.webp",
     "width": 1600,
     "height": 900,
-    "bytes": 51496,
-    "sha256": "40564963e0e104ae79b469e862defda53d8f78eb6d90224aa52193425bc90cc9"
+    "bytes": 54328,
+    "sha256": "7a5316fce228df44c2a70d149f2d8e71a884a8539a2157d47bf6cbf76258aa8d"
   },
   "situation-room": {
     "file": "situation-room.webp",
@@ -207,8 +207,8 @@ const SCENE_PAINT = {
     "file": "wide-corridor.webp",
     "width": 2700,
     "height": 1140,
-    "bytes": 73328,
-    "sha256": "8c8d2597403fb28904104349c07b2d851c6b8a5e320050741d167150d7f2a98a"
+    "bytes": 73596,
+    "sha256": "08b243defcecb87a122ff9983437d6f2bea5472058b3f94125bd5327f71076b1"
   },
   "wide-court": {
     "file": "wide-court.webp",
@@ -328,5 +328,68 @@ const SCENE_PAINT = {
     "height": 300,
     "bytes": 47682,
     "sha256": "6e1e24f04ef1f83f1f8cb9a33fec87797ed2b09c01a5312895b4c252c7356955"
+  },
+  "wide-evening": {
+    "file": "wide-evening.webp",
+    "width": 2400,
+    "height": 1350,
+    "bytes": 50024,
+    "sha256": "d237975e9abe4190d70455fd9c8ddcd750934e82be8348a49282499f073e9a97"
+  },
+  "wide-flag": {
+    "file": "wide-flag.webp",
+    "width": 2400,
+    "height": 1350,
+    "bytes": 49870,
+    "sha256": "848665a148363eba64f9889d6540beff94eeeab05c611e85050297877b574ee9"
+  },
+  "wide-school": {
+    "file": "wide-school.webp",
+    "width": 2400,
+    "height": 1350,
+    "bytes": 59928,
+    "sha256": "51c4894d65b5eff7cea8e9704bf8cb4245cccaee691f5d645941f799da313446"
+  },
+  "wide-clinic": {
+    "file": "wide-clinic.webp",
+    "width": 2400,
+    "height": 1350,
+    "bytes": 39162,
+    "sha256": "84cc0f660a49a8485559b72b3119bcee86d6135cb52b97662cbeb8b4de621cec"
+  },
+  "wide-shop": {
+    "file": "wide-shop.webp",
+    "width": 2400,
+    "height": 1350,
+    "bytes": 36000,
+    "sha256": "f055667391b25679708e061a457accdb60ecf27722fcf209bb7d0626e50645a1"
+  },
+  "wide-hall-chairs": {
+    "file": "wide-hall-chairs.webp",
+    "width": 2400,
+    "height": 1350,
+    "bytes": 61720,
+    "sha256": "742caed83e310966539c968cb126c3649438dab7a79b6e92ffdc0cb32a014544"
+  },
+  "wide-kitchen": {
+    "file": "wide-kitchen.webp",
+    "width": 2400,
+    "height": 1350,
+    "bytes": 53604,
+    "sha256": "ab9e9f640fb882605e28e4cb242bd9b42f9835877376657f97365c5d8fae24f9"
+  },
+  "wide-window": {
+    "file": "wide-window.webp",
+    "width": 2400,
+    "height": 1350,
+    "bytes": 53100,
+    "sha256": "8d670a8ca0117ad7a092b3d45b17c03384447a70eae9876d332f13ad82d35eaa"
+  },
+  "wide-span": {
+    "file": "wide-span.webp",
+    "width": 2400,
+    "height": 1350,
+    "bytes": 55696,
+    "sha256": "f951ab156706545bc293a2b8bbca38fa82f72cba140ba08bfaad01255dc604af"
   }
 };

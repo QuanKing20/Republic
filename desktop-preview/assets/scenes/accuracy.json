@@ -11,10 +11,10 @@
    "credit": "Carol M. Highsmith, Library of Congress, Prints and Photographs Division",
    "rights": "No known restrictions on publication.",
    "matches": [
-    "South front: curved portico with columns, two wings, balustrade, lawn"
+    "South front, measured on the photograph: half-round portico with six columns with scrolled tops, the Truman Balcony, ground floor arches, curved stairs on both sides, balustrade, four chimneys, the low top floor with the flagstaff, fountain on the lawn"
    ],
    "gaps": [
-    "Fewer windows than the building has; no flag on the roof; the Oval Office itself is not shown",
+    "Fewer windows and balusters than the building has; the staff is shorter and the fountain nearer and lower; the flag is larger than in life (its 50 stars, 13 stripes and 1.9 to 1 shape follow Executive Order 10834); the Oval Office itself is not shown",
     "Drawn by hand as flat shapes with the photograph as the model, in the game's own colors (tools/scenes/draw.js); it stands for a kind of place and is never captioned as the player's own"
    ],
    "status": "simplified",
@@ -111,6 +111,47 @@
    "status": "simplified",
    "checked": "2026-12-29"
   },
+  "wide-evening": {
+   "real": "A Victorian cottage in Stoystown, Pennsylvania",
+   "links": [
+    "https://www.loc.gov/item/2019690721/"
+   ],
+   "photo": "LC-DIG-highsm-58297",
+   "credit": "Carol M. Highsmith, Library of Congress, Prints and Photographs Division",
+   "rights": "No known restrictions on publication.",
+   "matches": [
+    "Gabled wooden house with a front porch"
+   ],
+   "gaps": [
+    "Night, the lit windows, the ladder, the smoke and the mailbox are added; the sign on the real porch is left out",
+    "Drawn by hand as flat shapes with the photograph as the model, in the game's own colors (tools/scenes/wide-places.js); it stands for a kind of place and is never captioned as the player's own"
+   ],
+   "status": "simplified",
+   "checked": "2027-01-02"
+  },
+  "wide-flag": {
+   "real": "The flag at half-staff, as the United States Code defines it",
+   "links": [
+    "https://www.law.cornell.edu/uscode/text/4/7"
+   ],
+   "matches": [
+    "The flag's middle is halfway between the top and the bottom of its staff, as 4 U.S.C. 7(m) says",
+    "50 stars, 13 stripes, 1.9 to 1 (Executive Order 10834)"
+   ],
+   "gaps": [
+    "The roofs are no particular town",
+    "For a state legislator the governor decides whether the flag is lowered; the game always lowers it"
+   ],
+   "status": "simplified",
+   "checked": "2027-01-02"
+  },
+  "wide-school": {"real": "A reading corner in a grade school; no single school", "links": [], "matches": ["Two small chairs at a low table, a chalkboard, an alphabet strip, a globe and a low bookcase, which are common classroom furnishings"], "gaps": ["The strip stops at L because the wall does; the globe's land is a rough shape", "Drawn by hand as flat shapes in the game's own colors (tools/scenes/wide-places.js)"], "status": "generic", "reason": "It closes a career begun in any of the fifty states, so it stands for a kind of place and is never captioned as the player's own", "checked": "2027-01-02"},
+  "wide-clinic": {"real": "A small clinic on a street; no single building", "links": [], "matches": ["A one-story brick building with a canopy over glass doors, a handrail and a car at the curb"], "gaps": ["It shows no red cross, because that emblem is protected; the car is no particular make", "Drawn by hand as flat shapes in the game's own colors (tools/scenes/wide-places.js)"], "status": "generic", "reason": "It closes a career begun in any of the fifty states, so it stands for a kind of place and is never captioned as the player's own", "checked": "2027-01-02"},
+  "wide-shop": {"real": "Behind the counter of a small shop; no single shop", "links": [], "matches": ["Shelves of jars and boxes, a keyed cash register, a counter bell and a sign in the door"], "gaps": ["No goods or brands are real; an old register is shown because it reads at a glance", "Drawn by hand as flat shapes in the game's own colors (tools/scenes/wide-places.js)"], "status": "generic", "reason": "It closes a career begun in any of the fifty states, so it stands for a kind of place and is never captioned as the player's own", "checked": "2027-01-02"},
+  "wide-hall-chairs": {"real": "A union hall set for a meeting; no single local", "links": [], "matches": ["Folding chairs, a coffee urn on a table, a notice board and a banner"], "gaps": ["The banner names no union; the notices cannot be read", "Drawn by hand as flat shapes in the game's own colors (tools/scenes/wide-places.js)"], "status": "generic", "reason": "It closes a career begun in any of the fifty states, so it stands for a kind of place and is never captioned as the player's own", "checked": "2027-01-02"},
+  "wide-kitchen": {"real": "A kitchen in the evening; no single home", "links": [], "matches": ["A stove with a kettle, a tiled wall, a hanging lamp and a table with two mugs and a letter"], "gaps": ["The letter cannot be read", "Drawn by hand as flat shapes in the game's own colors (tools/scenes/wide-places.js)"], "status": "generic", "reason": "It closes a career begun in any of the fifty states, so it stands for a kind of place and is never captioned as the player's own", "checked": "2027-01-02"},
+  "wide-window": {"real": "A sitting room in the evening; no single home", "links": [], "matches": ["An armchair, a radio on a side table, a lamp, curtains and a bookcase"], "gaps": ["Nobody is shown in the chair", "Drawn by hand as flat shapes in the game's own colors (tools/scenes/wide-places.js)"], "status": "generic", "reason": "It closes a career begun in any of the fifty states, so it stands for a kind of place and is never captioned as the player's own", "checked": "2027-01-02"},
+  "wide-span": {"real": "A suspension bridge seen from the side; no single bridge", "links": [], "matches": ["Two towers on piers, main cables that run over the tower tops, hangers that drop from the cables to the road, and a stiffening truss under it"], "gaps": ["Not to scale; it stands for laws on roads and transit in any state and copies no real bridge", "Drawn by hand as flat shapes in the game's own colors (tools/scenes/wide-places.js)"], "status": "generic", "reason": "It stands beside the laws of a career in any of the fifty states, so it copies no particular bridge", "checked": "2027-01-02"},
   "campaign-hq": {
    "real": "A block on the Carroll County Courthouse square, Delphi, Indiana",
    "links": [
@@ -123,7 +164,7 @@
     "A block of brick storefronts with arched windows and cornices"
    ],
    "gaps": [
-    "Awnings, bunting and the lit shop windows are added; no signs are drawn",
+    "Awnings, a rope of pennants across the street, the lit shop windows with their goods, the people, cats and plants at the windows and the shop names are added; none is a real business",
     "Drawn by hand as flat shapes with the photograph as the model, in the game's own colors (tools/scenes/draw.js); it stands for a kind of place and is never captioned as the player's own"
    ],
    "status": "simplified",

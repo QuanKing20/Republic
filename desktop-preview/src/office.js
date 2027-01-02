@@ -467,6 +467,7 @@ function inboxAct(id,oid,actor,quote){const it=G.inbox.find(i=>i.id==id);if(!it|
  if(typeof mcAct=="function"&&it.sub=="mccarry"&&MCOPS.has(oid)){done(mcAct(it,oid));msg=it.res;return render()}
  if(typeof mfAct=="function"&&it.sub=="mfold"&&MCOPS.has(oid)){done(mfAct(it,oid));msg=it.res;return render()}
  if(typeof mhAct=="function"&&it.sub=="mhear"&&MCOPS.has(oid)){done(mhAct(it,oid));msg=it.res;return render()}
+ if(EPOPS.has(oid)&&/^ep/.test(it.sub||"")){if(oid=="epask")return epOpen();/* looking decides nothing: the card stays */done(epiAct(it,oid));msg=it.res;return render()}
  if(typeof ltAct=="function"&&/^lt/.test(it.sub||"")&&(LTOPS.has(oid)||/^ltb\d+$/.test(oid))){done(ltAct(it,oid));msg=it.res;return render()}
  if(typeof fbAct=="function"&&/^fb/.test(it.sub||"")&&FBOPS.has(oid)){done(fbAct(it,oid));msg=it.res;return render()}
  if(it.sub=="fbd"&&/^[ts]\d+$/.test(oid)){const bb=G.bills.find(x=>x.id==+oid.slice(1));if(!bb||!FBL[bb.id]){done("That bill is no longer in the other chamber.");msg=it.res;return render()}
@@ -1063,7 +1064,7 @@ const execOff=()=>G.off===1||G.off===2,
  staffLabel=()=>execOff()?"Senior aides":G.off===4||G.off===5?"Added staff":"Office staff",
  staffVal=()=>execOff()?(G.stf||0)+" of "+STAFFMAX:String(G.stf||0),
  staffTip=()=>execOff()?"Your closest aides. "+(G.off===2?"Several hundred more staff work in the White House Office behind them.":"The governor’s office staff work behind them.")+" Aides you hire beyond the ones the office comes with give you more schedule slots.":G.off===4?"A House Member may employ up to 18 permanent staff (2 U.S.C. 5321). Your standing office is already paid for; this counts only the extra staff you hire, who add schedule slots.":G.off===5?"Your standing Senate staff is already in place; this counts only the extra staff you hire, who add schedule slots.":"Staff on payroll";
-const inhStf=()=>(typeof OFFSTF!=="undefined"&&OFFSTF[G.off])||0,slotMax=()=>4+Math.max(0,(G.stf||0)-inhStf()),fileMax=()=>2+Math.max(0,(G.stf||0)-inhStf());
+const inhStf=()=>(typeof OFFSTF!=="undefined"&&OFFSTF[G.off])||0,slotMax=()=>4-epRest()+Math.max(0,(G.stf||0)-inhStf()),fileMax=()=>2+Math.max(0,(G.stf||0)-inhStf());
 function canFile(){if((G.fl||0)>=fileMax()){msg=`Your staff can prepare only ${fileMax()} bill${fileMax()==1?"":"s"} a quarter${G.stf<STAFFMAX&&OFFB[G.off]?"; hiring another staffer raises that":""}.`;return false}return true}
 function hire(){if(!OFFB[G.off]){msg="Without an office there is no payroll to put staff on.";return render()}if(G.stf>=STAFFMAX){msg="The office has no room for more staff.";return render()}G.stf++;msg=`You hired a staffer. Salaries cost ${omny(SAL)} a quarter from your office budget.`;render()}
 function letGo(){if(G.stf>0){G.stf--;G.cap=Math.min(G.cap,slotMax());msg="You let a staffer go."}render()}

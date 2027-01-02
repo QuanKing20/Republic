@@ -415,6 +415,10 @@ pdHs("camp", /^(.+) switches to the (Democratic|Republican) Party$/, 6.5, [3, 2.
 pdHs("camp", /^(?!Gov\. )(.+) resigns$/, 6, [2.8, 2.4, 2.4], pdLk("people", "legislative-chamber", PDWHO), (m, x, l) => [`${m[1]} gives up the seat`, `${l} steps down`, `${l} quits`]);
 pdHs("camp", /^(.+) named to the Senate$/, 5.5, [2.8, 2, 2], pdLk("chamber", "legislative-chamber", PDWHO), (m, x, l) => ["", `${m[1]} will fill an empty Senate seat`, `By appointment: ${l} goes to the Senate`]);
 pdHs("camp", /^(.+) to resign from the Senate$/, 5.5, [2.8, 2, 2], pdLk("chamber", "legislative-chamber", PDWHO), (m, x, l) => ["", `${l} is leaving the Senate. Who speaks for the state next?`, `Senate seat opens as ${m[1]} steps down`]);
+// The player’s own way out (ending.js). A death in office is told by the rule "died".
+pdHs("camp", /^(.+) will not run again$/, 6, [3, 2.2, 2.4], pdLk("people", "people-hall", PDWHO), (m, x, l) => ["", `${l} decides that one more term is enough`, `Open seat ahead: ${m[1]} is serving a last term`]);
+pdHs("camp", /^(.+) steps down for health reasons$/, 7, [3, 2.6, 2.4], pdLk("people", "people-hall", PDWHO), (m, x, l) => ["", `${l} leaves on a doctor’s advice`, `Poor health ends ${pdOwn(m[1])} career`]);
+pdHs("camp", /^(.+) leaves public life$/, 6, [3, 2.4, 2.4], pdLk("people", "people-hall", PDWHO), (m, x, l) => ["", `${l} says goodbye and goes home`, `${m[1]} walks away from politics`]);
 pdHs("endorse", /^(.+) backs (.+) for governor$/, 4, [2, 1.6, 1.6], pdLk("handshake", "campaign-hq"), m => ["", `${pdLast(m[2])} has a friend in the race for governor: ${pdLast(m[1])}`, `${pdLast(m[1])} puts a name behind ${m[2]}`]);
 pdHs("endorse", /^The editorial board backs (.+)$/, 4.5, [2, 1.8, 1.8], pdLk("ballot", "campaign-hq", PDWHO), (m, x, l) => [`Editorial board endorses ${m[1]}`, `An endorsement for ${l}`, `Editors pick ${l}. Voters get the last word`]);
 pdHs("endorse", /^(.+) endorses (.+)$/, 4, [1.8, 1.8, 1.8], pdLk("handshake", "campaign-hq"), m => ["", `${pdLast(m[2])} wins the backing of ${m[1]}`, `${m[1]} lines up behind ${pdLast(m[2])}`]);

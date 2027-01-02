@@ -247,13 +247,13 @@ function askSave(k){if(!G||MN.v!=="ask"||!askSlotEmpty(k)){MN.saveError=msg="Tha
  if(typeof SB!=="undefined"&&SB.enabled)return saveBrowserThenProceed(k);
  if(sv(k,1))proceed();else{MN.saveError=msg="Save failed. Your current career has been kept. Cancel and export a file before continuing.";render()}}
 function askCancel(){MN.saveError="";MN.v=MN.ask=="replace"?"new":MN.ask=="load"||MN.ask=="imp"?"load":"main";MN.ask=null;MN.txt=null;render()}
-function askH(){if(!G)return mainH();const m=G.me,k=["1","2","3"].find(askSlotEmpty),what=MN.ask=="replace"?"Begin a new career":MN.ask=="imp"?"Import this file":"Load that save";
+function askH(){if(!G)return mainH();const m=G.me,done=epOver()/* a finished career has nothing left to lose but its closing page */,k=["1","2","3"].find(askSlotEmpty),what=MN.ask=="replace"?"Begin a new career":MN.ask=="imp"?"Import this file":"Load that save";
  const to=MN.ask=="load"&&MN.arg!=null?slotMeta(String(MN.arg)):null;
- return`<div class="mn mn-ask">${typeof prRoomH==="function"?prRoomH("archives"):""}<div class="pane ask-pane"><div class="ask-face">${portrait(m,420)}</div><div class="ask-t"><h2>Replace your current career?</h2><p class="ask-now"><b>${esc(m.nm)}</b> is open now. ${esc(OFF())}, ${sn(G.home)}, ${dt()}.</p>
+ return`<div class="mn mn-ask">${typeof prRoomH==="function"?prRoomH("archives"):""}<div class="pane ask-pane"><div class="ask-face">${portrait(m,420)}</div><div class="ask-t"><h2>${done?"Keep this career before you go on?":"Replace your current career?"}</h2><p class="ask-now"><b>${esc(m.nm)}</b> ${done?`${G.epi.how=="died"?"died in office":"left public life"} in ${epYr(G.epi.q)}. The career is over, and its closing page is open now.`:`is open now. ${esc(OFF())}, ${sn(G.home)}, ${dt()}.`}</p>
  ${to&&!to.bad&&to.nm?`<div class="ask-to">${metaPort(to,46)}<span><small>${MN.arg==="A"?"Autosave":/^R/.test(MN.arg)?"Kept automatically":"Slot "+esc(String(MN.arg))} · You are about to open</small><b>${esc(to.nm)}</b><i>${esc([to.off,to.when].filter(Boolean).join(" · "))}</i></span></div>`:""}
  ${MN.saveError?`<p role="alert">${esc(MN.saveError)}</p>`:""}
- <p class="ask-why">Only one career is open at a time. Save this one first and you can come back to this exact moment. If you don’t, the last autosave is kept while a slot is free, and anything you did after it is lost.</p>
- <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">${k?`<button onclick="askSave('${k}')">Save this career to Slot ${k}, then continue</button>`:`<p role="status">No empty manual save slot is available. Existing archives will not be overwritten from this prompt. Export a file copy, cancel to manage the archive, or continue without saving.</p>`}<button class="s" onclick="exportSave()">Export this career to file</button><button class="s ask-discard" onclick="proceed()">${what} without saving</button><button class="s" onclick="askCancel()">Cancel: keep my career</button></div></div></div></div>`}
+ <p class="ask-why">Only one career is open at a time. Save this one first and you can come back to ${done?"its closing page any time":"this exact moment"}. ${done?"If you don’t, the last autosave is kept while a slot is free.":"If you don’t, the last autosave is kept while a slot is free, and anything you did after it is lost."}</p>
+ <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">${k?`<button onclick="askSave('${k}')">Save this career to Slot ${k}, then continue</button>`:`<p role="status">No empty manual save slot is available. Existing archives will not be overwritten from this prompt. Export a file copy, cancel to manage the archive, or continue without saving.</p>`}<button class="s" onclick="exportSave()">Export this career to file</button><button class="s ask-discard" onclick="proceed()">${what} without saving</button><button class="s" onclick="askCancel()">${done?"Back to the closing page":"Cancel: keep my career"}</button></div></div></div></div>`}
 function impPick(inp){importSave(inp)}
 function impDo(){
  const desktop=typeof SB!=="undefined"&&SB.enabled;
@@ -276,7 +276,7 @@ function slotMeta(k){if(typeof SB!=="undefined"&&SB.enabled)return SB.metas[Stri
  if(!m){const t=unpackText(raw);if(t==null)return{bad:1};m=saveMetaFrom(t,null);if(m.bad)return m}return m}
 function saveMetaFrom(raw,m){if(!m){try{const g=JSON.parse(raw).G,me=g.me||g.leg.find(x=>x.P),q=g.n.q;m={nm:me.nm,off:OFFN(g),home:g.home,when:"Q"+(q%4+1)+" "+(2027+Math.floor(q/4)),p:me.p,app:me.app||null,age:me.age0!=null?me.age0+Math.floor(q/4):null,ap:null}}catch(e){return{bad:1}}}return m}
 function metaOf(){
- const m=G.me,meta={nm:m.nm,off:OFF(),home:G.home,when:dt(),p:m.p,app:m.app||null,age:ageFor(m),ap:G.off>=0&&typeof pwJob=="function"&&pwJob()?appr():null,ts:Date.now()};
+ const m=G.me,meta={nm:m.nm,off:epLabel()||OFF(),home:G.home,when:dt(),p:m.p,app:m.app||null,age:ageFor(m),ap:G.off>=0&&typeof pwJob=="function"&&pwJob()?appr():null,ts:Date.now()};
   {const id=typeof careerIdOf==="function"?careerIdOf(G):null;if(id)meta.careerId=id}
  if(typeof SB!=="undefined"&&SB.enabled){
   // Reserve order before the worker runs. Only committed metadata is
@@ -396,7 +396,7 @@ function dwTrap(e){const dr=hasDom()&&document.querySelector(MODAL);if(!dr||e.ke
  const F=Array.from(dr.querySelectorAll('button,[href],input,select,textarea,summary,[tabindex]:not([tabindex="-1"])')).filter(x=>!x.disabled&&x.offsetParent!==null);if(!F.length)return false;
  const f=F[0],l=F[F.length-1],a=document.activeElement,out=!dr.contains(a);
  if(out||(e.shiftKey&&a===f)||(!e.shiftKey&&a===l)){e.preventDefault();(e.shiftKey&&!out?l:f).focus();return true}return false}
-function onKey(e){if(typeof SB!=="undefined"&&SB.enabled&&SB.busy){e.preventDefault();return}if(dwTrap(e))return;if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,tn=t&&t.tagName,typing=tn=="INPUT"&&!/^(range|checkbox|radio|button)$/.test(t.type)||tn=="TEXTAREA"||tn=="SELECT";
+function onKey(e){if(typeof SB!=="undefined"&&SB.enabled&&SB.busy){e.preventDefault();return}if(G&&epKey(e))return;if(dwTrap(e))return;if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,tn=t&&t.tagName,typing=tn=="INPUT"&&!/^(range|checkbox|radio|button)$/.test(t.type)||tn=="TEXTAREA"||tn=="SELECT";
  // CH98: dismiss the focused Poll Watch tooltip before the game menu.
  if(e.key=="Escape"&&typeof document!=="undefined"&&document.documentElement.dataset.ch98==="1"&&!MN.on&&PRO==null&&!HLP&&!MNU){const el=t?.closest?.('main.view[data-screen="News"] .pwc[data-t]'),tip=document.getElementById("tip");if(el&&tip?.getAttribute("aria-hidden")==="false"&&tip.textContent===el.getAttribute("data-t")){e.preventDefault();if(typeof tipHide==="function")tipHide();return}}
  if(e.key=="Escape"&&typeof document!=="undefined"&&document.documentElement.dataset.ch95&&t?.closest?.('main.view[data-screen="Office"] .hp')&&document.getElementById("tip")?.getAttribute("aria-hidden")==="false"){e.preventDefault();if(typeof tipHide==="function")tipHide();return}

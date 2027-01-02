@@ -149,7 +149,7 @@ const sceneArt2b=sceneArt;sceneArt=function(kind,seed){return sceneArt3(kind,see
 
 // Optional original painted office assets. Never store art in a career save.
 // Missing or corrupt art falls back to a quiet CSS surface, never the rejected vector scenery.
-const OPTIONAL_SCENE_KEYS=["campaign-hq","legislative-chamber","judicial-chamber","news-room","archives","national-atlas","economic-office","power-grid","justice-institution","press-desk","drafting-room","law-library","people-hall","situation-room"];
+const OPTIONAL_SCENE_KEYS=["wide-evening","wide-flag","wide-street","wide-span","wide-school","wide-clinic","wide-shop","wide-hall-chairs","wide-kitchen","wide-window","campaign-hq","legislative-chamber","judicial-chamber","news-room","archives","national-atlas","economic-office","power-grid","justice-institution","press-desk","drafting-room","law-library","people-hall","situation-room"];
 // Banner strips crop a 16:9 painting to a wide band: say which band shows the subject.
 const SCENE_FOCUS={"people-hall":"50% 52%","situation-room":"50% 52%","justice-institution":"50% 80%"};
 const officeSceneKey=off=>off===2?"president-office":off===1?"governor-office":off<0?"citizen-office":off===4?"house-office":off===5?"senate-office":"legislative-office";
@@ -161,7 +161,9 @@ function scenePaintH(key,cls="scene-paint"){
  const priority=["judicial-chamber","archives","power-grid"].includes(key)?' fetchpriority="high"':"";
  return `<img class="${cls}" data-scene="${key}"${priority} style="--scene-w:${asset.width}px${SCENE_FOCUS[key]?`;object-position:${SCENE_FOCUS[key]} !important`:""}" src="assets/scenes/${key}.webp" alt="" aria-hidden="true" decoding="async" draggable="false" onload="this.classList.add('is-ready')" onerror="this.remove()">`;
 }
-function officeSceneH(off,kind,seed){return scenePaintH(officeSceneKey(off))}
+// Until the oath, the office is still the player's: the room stays the one they held.
+const officeSceneOff=off=>off<0&&typeof ltOff==="function"?ltOff():off;
+function officeSceneH(off,kind,seed){return scenePaintH(officeSceneKey(officeSceneOff(off)))}
 // Keep the retired vector renderer available solely as a negative calibration fixture.
 function decorativeSceneH(kind){const distinct={hq:"campaign-hq",chamber:"legislative-chamber",draft:"drafting-room",laws:"law-library",nation:"national-atlas",press:"press-desk",people:"people-hall",crisis:typeof G!=="undefined"&&G&&G.off===2?"situation-room":typeof G!=="undefined"&&G&&G.off<0?"campaign-hq":"citizen-office"}[kind];if(distinct){const paint=scenePaintH(distinct);if(paint)return paint}const key=kind==="people"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):kind==="chamber"||kind==="draft"||kind==="laws"?"legislative-office":kind==="office"||kind==="ceremony"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):null;return key?scenePaintH(key):""}
-function gameplayStageH(screen){return screen==="Office"||screen==="People"?scenePaintH(officeSceneKey(typeof G!=="undefined"&&G?G.off:-1),"view-stage"):screen==="Legislature"?scenePaintH("legislative-office","view-stage"):""}
+function gameplayStageH(screen){return screen==="Office"||screen==="People"?scenePaintH(officeSceneKey(typeof G!=="undefined"&&G?officeSceneOff(G.off):-1),"view-stage"):screen==="Legislature"?scenePaintH("legislative-office","view-stage"):""}
