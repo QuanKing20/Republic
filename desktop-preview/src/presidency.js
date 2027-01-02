@@ -199,10 +199,13 @@ SXC.pag=["#c9a24e","book","Agenda"];
 // exClemReport (exec.js) reports a freed person's first year in the news. When a President freed them, the story now reaches the desk with a decision, and the card says whose decision it was.
 if(typeof exClemReport==="function"){const c0=exClemReport;exClemReport=function(c){const q=G.n.q,top=(G.pub||[])[0],n0=(G.pub||[]).length;c0.apply(this,arguments);
  const e=(G.pub||[])[0];if(EXD()&&c&&c.l===EXL()&&e&&e.q===q&&e!==top&&/whom you freed/.test(e.t||"")&&typeof sxMake==="function"){const bad=/arrested again/.test(e.t),pn=c.pn;
-  const t=sxMake("pcb",G.home,{},{pn:{nm:pn.nm,off:pn.off},bad:bad?1:0,full:c.full?1:0,res:0},bad?`${pn.nm}, whom you ${c.full?"pardoned":"released early"} three quarters ago, was convicted of ${pn.off}, and is facing new charges. Reporters are asking who advised you.`:`${pn.nm}, whom you ${c.full?"pardoned":"released early"} three quarters ago, has a job and has had no trouble with the law.`,{});
+  const t=sxMake("pcb",G.home,{},{pn:{nm:pn.nm,off:pn.off},n:((G.sx&&G.sx.st)||[]).reduce((a,x)=>x.k==="pcb"&&!x.d.bad===!bad?Math.max(a,(x.d.n||0)+1):a,0),bad:bad?1:0,full:c.full?1:0,res:0},bad?`${pn.nm}, whom you ${c.full?"pardoned":"released early"} three quarters ago, was convicted of ${pn.off}, and is facing new charges. Reporters are asking who advised you.`:`${pn.nm}, whom you ${c.full?"pardoned":"released early"} three quarters ago, has a job and has had no trouble with the law.`,{});
   sxLog(t,bad?`${pn.nm}, whom you freed, was arrested again.`:`${pn.nm}, whom you freed, is working.`);t.t=STY.pcb.title(t)}}}
 if(typeof exClemency==="function"){const e0=exClemency;exClemency=function(){if(G.ex&&G.ex.clx!=null&&G.n.q<G.ex.clx)return;return e0.apply(this,arguments)}}
-STY.pcb={gap:99,title:s=>s.d.bad?`${s.d.pn.nm}, whom you freed, is back in court`:`${s.d.pn.nm}, whom you freed, is working`,
+// four headlines each way: a President who frees many people does not read one of them over and over
+const PCBT=[[n=>`${n}, whom you freed, is working`,n=>`A job and a clean record for ${n}`,n=>`${n} is doing well after your decision`,n=>`Nine months free: how ${n} is getting on`],[n=>`${n}, whom you freed, is back in court`,n=>`New charges against ${n}, whom you freed`,n=>`You freed ${n}. Now there is another arrest`,n=>`${n} is arrested again, and reporters call you`]],
+ PCBM=[n=>`You met ${n}. Photographs ran in the local paper.`,n=>`${n} showed you around the shop floor, and the foreman would not stop shaking your hand.`,n=>`You had coffee with ${n} and a parent who had written to you twice.`,n=>`${n} came to Washington on a day off. You talked about the first week out, and how hard it is to rent a room.`,n=>`You met ${n} at a church hall. Most of the questions came from people with a relative still inside.`];
+STY.pcb={gap:99,title:s=>PCBT[s.d.bad?1:0][(s.d.n||0)%4](s.d.pn.nm),
  scan:()=>[],urgent:()=>false,
  step(s){if(!EXD()){sxEnd(s,"You left the Presidency.");return}if(s.d.res&&G.n.q-s.t0>=1)sxEnd(s);else if(!s.d.res&&G.n.q-s.t0>=3)sxEnd(s,"The story ran without you.")},
  ask(s){const d=s.d;if(!EXD()||d.res)return null;
@@ -212,7 +215,7 @@ STY.pcb={gap:99,title:s=>s.d.bad?`${s.d.pn.nm}, whom you freed, is back in court
   if(oid==="stand"){d.res="stand";pub("ethics",-.8,`You stood by freeing ${d.pn.nm}`);return"You stood by your decision. Critics will keep quoting it."}
   if(oid==="admit"){d.res="admit";pub("ethics",-.4,`You admitted freeing ${d.pn.nm} was a mistake`);return"You said it was a mistake. The story lost some of its heat."}
   if(oid==="pause"){if(!sxSlot())return false;d.res="pause";G.ex.clx=G.n.q+8;const a=agOf(EXL(),"jus");if(a)a.hx=(a.hx||0)+6;pub("ethics",-.3,"You paused clemency after someone you freed was arrested again");return"You paused clemency for two years and sent the Justice Department to review the files."}
-  if(oid==="meet"){if(!sxSlot())return false;d.res="meet";pub("ethics",.6,`You met ${d.pn.nm}, whom you freed`);return`You met ${d.pn.nm}. Photographs ran in the local paper.`}
+  if(oid==="meet"){if(!sxSlot())return false;d.res="meet";pub("ethics",.6,`You met ${d.pn.nm}, whom you freed`);return PCBM[(d.n||0)%PCBM.length](d.pn.nm)}
   return""},
  auto:()=>"The story ran without a word from you."};
 SXC.pcb=["#9a8ac9","gavel","Your decision"];

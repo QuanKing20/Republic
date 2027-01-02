@@ -379,7 +379,7 @@ const WDL = [
   [/You decided to vote (Yea|Nay)\./, ["Your vote will be $1.", "$1 it is.", "You told the whip to count you as a $1."]],
   [/You left it to your own judgment\./, ["You made no promise either way."]],
   [/Your office took the case\. Expect a report on it next quarter\./, ["A caseworker has the file. You will hear next quarter.", "Your staff is on it and will report next quarter."]],
-  [/They have called twice since, and they know most of their street\./, ["They are well known on their street, and they have called twice since."]],
+  [/They have called twice since, and they know most of their street\./, ["They are well known on their street, and they have called twice since.", "They want to help, and they know who on their street votes.", "They left a phone number, and then called before anybody could use it.", "They have already told three neighbors about it.", "They asked what they could do, and meant it."]],
   [/Nobody came, and they have been telling neighbors so\./, ["No one showed up, and the neighbors have heard about it."]],
   [/The claim: that it ([^.]+)\./, ["The challengers say it $1.", "According to the lawsuit, it $1.", "The complaint says it $1."]],
   [/Last time you chose to (.+?)\./, ["A year ago you chose to $1."]],

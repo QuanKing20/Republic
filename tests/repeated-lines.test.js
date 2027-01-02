@@ -82,10 +82,42 @@ test("two people who left do not write about one law, and a bill signed after th
   assert.match(r.A, /Keystone Bridges Act/); assert.ok(!r.B || !/Keystone/.test(r.B), r.B); assert.ok(r.y.startsWith("In " + r.want + ","), r.y);
 });
 test("somebody who came back for a box introduces the player by telephone, not down the hall", () => {
-  const g = start("GA", 8), r = json(g, `[0,1,2].map(n=>[gbVouch({nm:"A B"},{n,q:5,oq:5},"C D"),gbVouch({nm:"A B"},{n,q:9,oq:5},"C D")])`);
+  const g = start("GA", 8), r = json(g, `[0,1,2].map(n=>{G.bye=Array.from({length:n},(_,i)=>({id:900+i,a:"vouch"}));return[gbVouch({nm:"A B"},{n,q:5,oq:5},"C D"),gbVouch({nm:"A B"},{n,q:9,oq:5},"C D")]})`);
   assert.equal(new Set(r.flat()).size, 6); for (const [, late] of r) assert.doesNotMatch(late, /down the hall|cloakroom|come by/);
 });
 test("nobody writes about a law seven years later as if it had just passed", () => {
   const g = start("GA", 8), n = json(g, `(()=>{conLaw=()=>({s:{t:"Old Act",id:9,q:0},st:{v:{k:"flat"},g:[],b:[]},mine:0});let n=0,all=0;for(let q=28;q<60;q++){G.n.q=q;G.inbox=G.inbox.filter(i=>i.st!="open");genCon();for(const i of G.inbox)if(i.k=="con"&&i.q===q){all++;if(/Old Act/.test(i.body))n++}}return[n,all]})()`);
   assert.equal(n[0], 0); assert.ok(n[1] > 4, n[1] + " letters");
+});
+// ---- found by a career played to President, 2027-01-02
+test("eight people of one kind end up in eight different jobs, and nobody runs a charity for a budget word", () => {
+  const g = start("GA", 8), R = json(g, `(()=>{const o={};for(const T of ${JSON.stringify(KINDS)}){G.bye=[];o[T]=members("SH").filter(m=>!m.P).slice(0,8).map((m,i)=>{m.chr=T;G.bye.push({id:m.id,T,n:i,j8:1});return[gbNow(m,0),gbNow(m,1),gbSay(m,"w")]})}return o})()`);
+  for (const T of KINDS) for (const k of [0, 1, 2]) assert.equal(new Set(R[T].map(x => x[k])).size, 8, T + ": " + R[T].map(x => x[k]).join(" | "));
+  assert.doesNotMatch(JSON.stringify(R), /charity for (welfare|healthcare|housing|education|infrastructure)|%[a-z]/);
+  const old = json(g, `(()=>{const m=members("SH").find(m=>!m.P);m.chr="keeper";return[0,3].map(n=>{G.bye=[{id:m.id,T:"keeper",n}];return gbNow(m,0)})})()`); assert.equal(old[0], old[1], "somebody who left in an older save keeps the job they had");
+});
+test("five introductions and four funerals are told in their own words", () => {
+  const g = start("GA", 8), r = json(g, `(()=>{const v=[],s=[];G.bye=[];for(let i=0;i<8;i++){const e={id:900+i,q:5,oq:5,n:0,a:"vouch"};G.bye.push(e);v.push(gbVouch({nm:"A B"},e,"C D"))}
+   const [m,f]=members("SH").filter(x=>!x.P);for(let i=0;i<4;i++){G.bye=G.bye.filter(x=>x.id!==m.id);for(let k=0;k<i;k++)G.bye.push({id:950+i*9+k,a:"sit"});const e={id:m.id,q:5,oq:5,n:0,f:[f.id],a:""};G.bye=G.bye.filter(x=>x.a!="sit").concat(Array.from({length:i},(_,k)=>({id:800+k,a:"sit"})),e);gbAct({mid:m.id,sub:"funeral",opts:[{id:"sit"}]},"sit",m,t=>s.push(t))}return[v,s]})()`);
+  assert.equal(new Set(r[0]).size, 8, r[0].join(" | ")); assert.equal(r[1].length, 4); assert.equal(new Set(r[1]).size, 4, r[1].join(" | "));
+});
+test("each kind of crisis abroad is talked over and ends in its own words", () => {
+  const g = start("GA", 8), r = json(g, `(()=>{const f=frInit();return Object.keys(FRK).map(ty=>[frFx({d:{ty,sev:1}},"talks"),...FREND[ty]])})()`);
+  assert.ok(r.length >= 7); assert.equal(new Set(r.flat()).size, r.length * 3); for (const t of r.flat()) assert.ok(t.length > 30, t);
+});
+test("people a President freed do not all get one headline and one meeting", () => {
+  const g = start("GA", 8), r = json(g, `[0,1].flatMap(bad=>[0,1,2,3].map(n=>STY.pcb.title({d:{bad,n,pn:{nm:"Keith Bartlett"}}}))).concat(PCBM.map(f=>f("Keith Bartlett")))`);
+  assert.equal(new Set(r).size, r.length); for (const t of r) assert.match(t, /Keith Bartlett/);
+});
+test("a state where homes are cheap is not told that it is expensive", () => {
+  const g = start("GA", 8), r = json(g, `(()=>{const L=Object.keys(G.S).sort((a,b)=>G.S[a].h-G.S[b].h);return[L[0],L[L.length-1]].map(st=>{const s=STY.hou.mk(st);return[sn(st),s.log[0].t,s.why]})})()`);
+  assert.match(r[0][1], /still cost less than in most states/); assert.doesNotMatch(r[0][1], /climb/); assert.match(r[1][1], /costs climb/); for (const x of r) assert.doesNotMatch(x[2], /the game/);
+});
+test("four lawsuits on one ground are argued four ways, and one lawsuit keeps its words", () => {
+  const g = start("GA", 8), r = json(g, `["text","purp","prec","def"].map(a=>[1,2,3,4].map(id=>argSay({id,claim:"ultra"},a)))`);
+  for (const L of r) assert.equal(new Set(L).size, 4, L.join(" | ")); assert.equal(g.run(`argSay({id:3,claim:"taking"},"text")===argSay({id:3,claim:"taking"},"text")&&argSay({id:1,claim:"none"},"text")===argSay({id:1,claim:"ultra"},"text")`), true);
+});
+test("five people who ask about a new law do not send one letter", () => {
+  const g = start("GA", 8), L = json(g, `(()=>{G.inbox=[];const o=[];for(let i=0;i<5;i++){const t=conLawQ({id:i,iss:"hou",town:"Oakton"},{s:{t:"Fair Day’s Pay Act",id:9,q:G.n.q},st:{},mine:1});o.push(t);G.inbox.push({k:"con",body:t})}return o})()`);
+  assert.equal(new Set(L).size, 5, L.join(" | "));
 });

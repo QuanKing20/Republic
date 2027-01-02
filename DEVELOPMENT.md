@@ -77,6 +77,8 @@ Fourth fresh scores: large window about 3.3, small window about 3.0, best Justic
 - In new careers each state has its own name for its laws (`ALTN`, `alNamed`, almanac.js); what a law does is unchanged. The history gives a returning governor's approval. Letters from voters have three kinds of title, and two neighbors no longer begin alike. Test: `tests/repeated-lines.test.js`.
 - **Open.** "Passed the State House on third reading" is always the same sentence.
 
+Third round (2027-01-02, from a career played by hand to President): eight jobs and seven to eight goodbye lines for each kind of person (three or four before), introductions counted over everybody, each kind of crisis abroad talked over and ended in its own words, four ways to argue each ground an executive defends most (two for the rest), pardons with four headlines, and a state where homes are cheap is not told that it is expensive. Eight 48-quarter careers are unchanged. Not done: the number of goodbye visits itself, which would change careers.
+
 ## Real spread of names (2027-01-01)
 
 New careers (`G.fnm` 2) draw surnames and first names from Census and Social Security counts: `src/names.js`, made by `tools/names/build.py`; sources and simplifications in [docs/research/names.md](docs/research/names.md). In a new Ohio career 4% of the state house shares a surname (72% before; real chambers 0% to 14%). The same start keeps the same faces, each name fits the person's painted skin tone and state, and nobody gets a real member of Congress's full name. Careers begun before keep the old lists: three of them, played 14 quarters on the old and new build, came out identical.
