@@ -1,3 +1,16 @@
+## No words past the right edge (2027-01-02)
+- Energy's headline wraps when it is long (it was held on one line and ran off the edge at 1138x613 in 14 states and at 778x745 in 30), and Executive's line about the weakest department wraps so "Open the governor's file" stays whole. Source: tools/scenes/back-css.py. Test: tests/launcher-words-inside-0102.test.js measures the words of every page in five states at both sizes.
+- Stories: below 1600 wide the facts under the headline ran over the bright part of the picture ("they choose" stood cream on a cream post). The shade now reaches as far as the words; the same test file measures contrast at five sizes.
+
+## Round seventeen: every page's second views (2027-01-02)
+
+- **Poll Watch could not be read.** Redrawing the Press page gave all four papers light paper, but Poll Watch kept its cream words. No test opened it. All three parts and all four charts now use dark ink, and the bars and lines dark colors.
+- The same mistake was looked for behind every page's first view (everything unfolded, every list row pressed) and fixed in: the judges' Background notes; the "you can weigh in" buttons and the notes under an answer on Stories; the "in force" mark on Executive; the labels on Laws.
+- Words that ran onto the bright part of a picture at wide windows now stop before it (Stories, Laws, Economy, People). The list of rule labels on Laws no longer runs off the right edge.
+- Chamber: with a bill of your own filed, the other members' bills stand in three columns under both halves. They used to leave a tall empty half on the left.
+- `tests/launcher-second-views-0102.test.js` opens all of these; four of its five parts were run against the version before this round and its reading parts fail there.
+- Not done: no fresh reviewer has scored this round. Words over pictures at heights other than the usual windows were only looked at, not measured.
+
 ## The rules are true (2027-01-02)
 - Every mark "to verify" in the notes and code was read (141) and settled, moved to a listed simplification, or named as open: [docs/research/rules-check-2027-01.md](docs/research/rules-check-2027-01.md).
 - A state chamber now passes a bill by the home state's own rule (`PASSP`, `passRule`, `carried(ch, r, provisions)`, `passLab` for the words). Seventeen states count those voting or present. The roll call keeps its rule (`pr`), so an older career's record does not change. Sources for all 50: docs/research/state-votes.md; test: tests/state-votes.test.js.
@@ -85,6 +98,12 @@ Three older weak spots showed up once real names shuffled the careers, and are f
 - `node tools/qa/planted-faults.js` breaks each rule on who may run, in memory, and checks that a test notices. Add a line there with every new rule. tests/govlimits.test.js reads the frozen copy, so it never saw the shipped rule: tests/term-rules-live-0101.test.js does.
 - `AGENTS.md` sends Codex to CLAUDE.md and docs/OWNER-DIRECTIVE.md, which it does not load by itself. `main` has its own AGENTS.md: keep both texts when the lines meet.
 - Impeccable pass on seven pages: docs/screens/impeccable-0101.md.
+
+## The screens before the first day (2027-01-01)
+- Title, load page, six setup steps and a new arrival picture share one light and one desk: `startart.js`, `start.css`, notes at the end of docs/research/opening.md.
+- A test that starts a career through the setup pages must press `#st-go` after Begin.
+- Rooms and small prints are painted in the portraits' style by `handpaint.js`; a campaign storefront stands behind the setup pages; the hall and the street have real faces beside the player.
+- **Known.** Fifty rounds, each scored by two fresh reviewers who see only pictures: from 3.0 to about 3.9 (round 49: 3.93 and 3.95; round 50: 3.88 and 3.90). Ten to sixteen of 21 pictures get a full 4 from one reviewer or the other, but never all from both. Small windows about 3.5. Scores and reasons: docs/research/opening.md.
 
 ## Rounds one to four, election night and the pop-ups (2027-01-02)
 - Executive, People, Chamber, History, state races and the Drafting analysis now stand in drawn rooms like the first ten pages. Five more rooms: wide-corridor, wide-archive, wide-chamber, wide-campaign, wide-district (accuracy.json).

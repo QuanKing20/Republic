@@ -474,8 +474,8 @@ test("launcher: after a real defeat the desk says who won, by how much and what 
 test("launcher: the review step is a titled file (beliefs table, platform chips, first office with the state) and its seat promise matches the district the game deals", async () => {
   await withGame(1440, 900, async p => {
     const r = await p.evaluate(() => { MN.on = 1; MN.v = "new"; MN.step = 5; NG.nm = "Marcus Hale"; NG.st = "OH"; NG.pa = "D"; NG.pri = ["edu", "hlt"]; NG.start = "office"; NG.se = "up"; render(); return { h: document.querySelector("#stp h2").textContent, dt: [...document.querySelectorAll("#stp .wz-tbl dt")].map(x => x.textContent), dd: document.querySelector("#stp .wz-tbl dd").textContent, chips: document.querySelectorAll("#stp .wz-chips .plat-chip").length, map: !!document.querySelector("#stp .wz-map svg path"), txt: document.querySelector("#stp .wz-office").innerText }; });
-    assert.match(r.h, /^Review your candidacy$/); assert.ok(r.dt.length >= 5 && r.dt.every(x => /^[A-Z]/.test(x)), "capital labels " + r.dt); assert.match(r.dd, /^[A-Z]/); assert.equal(r.chips, 2); assert.ok(r.map, "the state is drawn");
-    assert.match(r.txt, /uphill seat, leaning about 10 points against your party/);
+    assert.match(r.h, /^Review your candidacy$/); assert.ok(r.dt.length === 3 && r.dt.every(x => /^[A-Z]/.test(x)), "capital labels " + r.dt); assert.match(r.dd, /^[A-Z]/); assert.equal(r.chips, 2); assert.ok(r.map, "the state is drawn");
+    assert.match(r.txt, /uphill seat, leaning about 10 points against my party/);
     // the wording is true: the game deals the district it promises
     const lean = await p.evaluate(() => { const o = {}; for (const se of ["safe", "comp", "up"]) { MN.on = 0; startFresh(); newGame({ st: "OH", pt: "D", sd: 4, ix: -40, se, nm: "A B", age: 40, bg: "teacher", pri: [], start: "office" }); o[se] = G.me.dl; } return o; });
     assert.ok(lean.safe > 15 && lean.safe < 26, "safe about +20: " + lean.safe); assert.ok(Math.abs(lean.comp) < 3, "competitive close to even: " + lean.comp); assert.ok(lean.up < -7 && lean.up > -13, "uphill about -10: " + lean.up);
@@ -498,10 +498,10 @@ test("launcher: a lost primary is announced in the quarter it happens, and Novem
 });
 test("launcher: wizard polish — professions say what they give, the state map is tinted by lean, side facts start with capitals, the seed is folded under Advanced", async () => {
   await withGame(1440, 900, async p => {
-    const r = await p.evaluate(() => { MN.on = 1; MN.v = "new"; MN.step = 3; NG.nm = "Marcus Hale"; NG.pl = 1; NG.app.pid = [...pfIdx().keys()][0]; render(); const lines = [...document.querySelectorAll("#stp .pz-job .pz-give")].map(x => x.textContent); const side = document.querySelector("#pv").innerText;
+    const r = await p.evaluate(() => { MN.on = 1; MN.v = "new"; MN.step = 3; NG.nm = "Marcus Hale"; NG.pl = 1; NG.app.pid = [...pfIdx().keys()][0]; render(); const lines = [...document.querySelectorAll("#stp .pz-job .pz-jt")].map(x => x.innerText.replace(/\s*\n\s*/g, " / ")); const side = document.querySelector("#pv").innerText;
       MN.step = 4; render(); const fills = new Set([...document.querySelectorAll("#stp .usmap path[data-id]")].map(e => e.getAttribute("fill"))).size, tiles = document.querySelectorAll("#stp .stat3>div").length;
-      MN.step = 5; render(); const adv = document.querySelector("#stp details.wz-adv"), sd = !!document.querySelector("#ng-sd"); return { lines, side, fills, tiles, adv: !!adv && !adv.open, sd }; });
-    assert.ok(r.lines.length >= 7 && r.lines.every(l => /^Field: .+Ally: ./.test(l)), "each profession names its field and an ally " + JSON.stringify(r.lines)); assert.match(r.side, /Public school teacher/); assert.ok(r.fills > 10, "the state map is tinted by lean, not one grey");
+      MN.step = 5; render(); const adv = document.querySelector(".pr details.wz-adv"), sd = !!document.querySelector("#ng-sd"); return { lines, side, fills, tiles, adv: !!adv && !adv.open, sd }; });
+    assert.ok(r.lines.length >= 7 && r.lines.every(l => /Trusted on [a-z ,&]+ \/ (Friends: |\+\d+ )?[A-Z][\w’'& ]+(Union|Federation|Commerce|Builders|Alliance|Association|Advocates)/.test(l)), "each profession names its field and an ally " + JSON.stringify(r.lines)); assert.match(r.side, /Public school teacher/); assert.ok(r.fills > 10, "the state map is tinted by lean, not one grey");
     assert.equal(r.tiles, 4); assert.ok(r.adv && r.sd, "world seed is in a closed Advanced section");
   });
 });

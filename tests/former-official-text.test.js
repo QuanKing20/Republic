@@ -11,7 +11,7 @@ test("save card shows no approval for someone out of office",()=>{
 });
 test("the career archive no longer says Return to office",()=>{
  const fs=require("fs");const s=fs.readFileSync(path.join(__dirname,"..","desktop-preview","src","opening.js"),"utf8");
- assert.ok(!/Return to office/.test(s));assert.ok(/Continue your career/.test(s));
+ assert.ok(!/Return to office/.test(s));assert.ok(/Your careers/.test(s));
 });
 test("History heading for a former official names no current job approval",()=>{
  const fs=require("fs");const s=fs.readFileSync(path.join(__dirname,"..","desktop-preview","src","elections.js"),"utf8");

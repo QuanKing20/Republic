@@ -114,7 +114,7 @@ function fbEnd(b,ch){try{if(!b||b.req||!b.sp||b.sp.id!=0||!b.org||ch==b.org||!b.
  parts.push(`It had passed the ${CHN[b.org]}${v?", "+v:""}${car?`, and ${fbNm(car,ch)} (${car.p}) carried it in the ${CHN[ch]}`:""}.`);
  if(b.hist.some(h=>h.ev=="markup"||h.ev=="calendar")&&b.hist.some(h=>h.ev=="passage"&&h.ch==ch))return"";
  if(/Committee/.test(b.why||"")&&chair&&!chair.P){if(car&&car.id==chair.id)parts.splice(0,1,`It had passed the ${CHN[b.org]}${v?", "+v:""}. Chair ${chair.nm} (${chair.p}) carried it, and the ${C.nm} Committee that ${chair.nm} chairs voted it down anyway.`);else parts.push(`Chair ${chair.nm} (${chair.p}) led the ${C.nm} Committee that stopped it.`)}
- else{const h=b.fbh&&who(b.fbh);if(h&&!h.P)parts.push(`${fbNm(h,ch)} (${h.p}) was the vote within reach and did not come.`)}
+ else{const h=b.fbh&&who(b.fbh);if(h&&!h.P&&!(car&&car.id===h.id)/* whoever carried the bill was not its missing vote */)parts.push(`${fbNm(h,ch)} (${h.p}) was the vote within reach and did not come.`)}
  return" "+parts.join(" ")}catch(e){return""}}
 
 // An amendment in plain words, finishing the sentence "would vote for it if ...". The provision is named by what it does, never by the editor's label.

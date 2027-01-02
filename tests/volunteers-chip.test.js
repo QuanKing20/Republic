@@ -18,7 +18,7 @@ test("the Volunteers chip shows a whole number and the stored value is unchanged
     await p.click('[data-g="pa"][data-v="R"]'); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="owner"]'); await p.click("#wnext");
     await p.locator('[data-g="start"][data-v="organizer"]').click(); await p.locator("#ng-st").selectOption("WA"); await p.locator("#wnext").click();
     await p.evaluate(() => { const d = document.querySelector("details.wz-adv"); if (d) d.open = true; }); await p.locator("#ng-sd").fill("61"); await p.locator("#wnext").click();
-    await p.locator("#main-content").waitFor({ state: "visible" });
+    await p.locator("#main-content").waitFor({ state: "visible" }); await p.locator("#st-go").click();
     for (let i = 0; i < 3; i++) { await p.evaluate(() => { QREP = null; render(); }); await advClick(p); await p.waitForTimeout(300); }
     await p.evaluate(() => { G.me.oo.org = 8.46; render(); }); await p.waitForTimeout(300);
     const txt = await p.evaluate(() => [...document.querySelectorAll("*")].filter(e => e.children.length === 0 && /^Volunteers$/.test(e.textContent.trim())).map(e => e.parentElement.textContent.replace(/\s+/g, " ").trim())[0]);

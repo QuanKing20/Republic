@@ -75,7 +75,7 @@
   }
 
   function findByOnclick(desc) {
-    var v = view(), list = v.querySelectorAll("button[onclick],a[onclick]"), best = null, i, cand;
+    var v = view(), list = v.querySelectorAll("button[onclick],a[onclick],[role=button][onclick]"), best = null, i, cand;
     for (i = 0; i < list.length; i++) {
       cand = list[i];
       if (cand.getAttribute("onclick") !== desc.onclick || !visible(cand)) continue;
@@ -212,7 +212,7 @@
       return;
     }
     if (a && a !== document.body && a.isConnected) { cancel(); return; }
-    var scroll = !t.room && !t.still && (t.scroll || !inViewport(t.el));
+    var scroll = !t.room && !t.still && (t.scroll || !inViewport(t.el)) && !(first && pending.closing); /* after a window closes, the page behind it is still being put together: a later pass looks again */
     pending.el = t.el;
     if (focusQuiet(t.el, scroll)) {
       pending.focused = true; pending.scrolled = true;
@@ -224,7 +224,7 @@
 
   function schedule(before, closing) {
     cancel();
-    if (!before || !before.screen || !SCREENS[before.screen]) return;
+    if (!before || !before.screen || (!closing && !SCREENS[before.screen])) return;
     var t = targetFor(before, closing);
     if (!t || !t.el) return;
     pending = { before: before, closing: !!closing, screen: before.screen, el: t.el, focused: false, until: Date.now() + 700 };
@@ -241,14 +241,17 @@
   }
 
   /* The profile drawer returns focus to the control that opened it. */
-  document.addEventListener("click", function (e) {
+  function noteOpener(e) {
+    if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return; /* a seat on the chamber map opens its file on the key itself, without a click */
     var el = e.target && e.target.closest ? e.target.closest("button, a[href], [role=button]") : null;
     if (!el) return;
     var v = view();
-    if (!v || !SCREENS[v.dataset.screen] || !v.contains(el)) return;
+    if (!v || !v.contains(el)) return; /* a person's file opens from nearly every page, so this part is not only for the three screens above */
     var oc = el.getAttribute("onclick") || "";
     if (/openPro\s*\(/.test(oc) || el.id === "lgx-profile") drawerOpener = describe(el);
-  }, true);
+  }
+  document.addEventListener("click", noteOpener, true);
+  document.addEventListener("keydown", noteOpener, true);
 
   /* Once the player presses a key or clicks, stop repairing focus. */
   document.addEventListener("keydown", function () { cancel(); }, true);

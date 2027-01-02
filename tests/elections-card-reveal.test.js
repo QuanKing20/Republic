@@ -15,7 +15,7 @@ async function startCareer(p) {
     await p.click('[data-g="pa"][data-v="R"]'); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="owner"]'); await p.click("#wnext");
     await p.locator('[data-g="start"][data-v="office"]').click(); await p.locator("#ng-st").selectOption("AL"); await p.locator("#wnext").click();
     await p.evaluate(() => { const d = document.querySelector("details.wz-adv"); if (d) d.open = true; }); await p.locator("#ng-sd").fill("21"); await p.locator("#wnext").click();
-    await p.locator("#main-content").waitFor({ state: "visible" });
+    await p.locator("#main-content").waitFor({ state: "visible" }); await p.locator("#st-go").click();
 }
 test("the reveal helper is wired to card selection and declaration", () => {
   const src = fs.readFileSync(path.join(ROOT, "desktop-preview/src/candidacy.js"), "utf8");

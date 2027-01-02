@@ -82,7 +82,7 @@ const Opening = (() => {
   function nav(){
     const i=MN.step,locked=wzAllowed(i+1)!==i+1,full=i===5&&typeof keptFullNote==="function"?keptFullNote():"",hint=i===5&&!full&&typeof keptHint==="function"?keptHint():"";
     return `<button class="op-prev" onclick="${i?"wzGo(-1)":"mnGo('main')"}">← ${i?"Back":"Menu"}</button>
-      <span class="op-stat" role="status">${full?`<b>${esc(full)}</b> <button type="button" onclick="mnGo('load')">Open Load career</button>`:locked?(i===0&&pfOn()?"Select a portrait to continue":i===2?"Pick a party to continue":"Enter a name to continue"):`Step ${i+1} of 6`+(hint?" · "+esc(hint):"")}</span>
+      <span class="op-stat${hint||full?" keep":""}" role="status">${full?`<b>${esc(full)}</b> <button type="button" onclick="mnGo('load')">Open Load career</button>`:locked?(i===0&&pfOn()?"Select a portrait to continue":i===2?"Pick a party to continue":"Enter a name to continue"):`Step ${i+1} of 6`+(hint?" · "+esc(hint):"")}</span>
       ${staged()&&MN.rv&&i>0&&i<5&&!locked?`<button type="button" class="op-rv" onclick="wzSet(5)">Back to review</button>`:""}<button id="wnext" onclick="${i===5?"Opening.begin()":"wzGo(1)"}" ${locked||full?"disabled":""}>${i===5?"Begin your career":labels()[i+1]} →</button>`;
   }
   // Retain the original controls and bindings, including the alternate procedural editor.
@@ -95,7 +95,7 @@ const Opening = (() => {
       "Enter office now or earn your first seat. Then pick a state and district.",
       "This is who you will be on day one. Change anything before you begin."];
     if(pfOn()&&i===0){
-      return index+`<h2>${titles[0]}</h2><p class="lede">${C?`Point at a face to see it large. A number means more faces like that one, ${pfList(PFF_DEF()).length} in all.`:subtitles[0]}</p><div id="pfg">${pfGridH()}</div>`;
+      return index+`<h2>${titles[0]}</h2><p class="lede">${C?`${pfList(PFF_DEF()).length} faces. Point at one to see it large.`:subtitles[0]}</p><div id="pfg">${pfGridH()}</div>`;
     }
     if(C)return pzStep(i); // steps 2 to 6 of the default opening: steps.js
     if(i===4)return index+conH()
@@ -163,13 +163,13 @@ const Opening = (() => {
     if(!load&&staged())return prChoiceH(stage());
     host.innerHTML=load?loadH():newChoiceH();
     const pane=host.querySelector(".pane"), slots=host.querySelectorAll(".slotc");
-    const title=load?{A:"Your careers",B:"The archives",C:G?"Save or load":loadNone()?"Load career":"Continue your career"}[mode]:"New career";
+    const title=load?{A:"Your careers",B:"The archives",C:G?"Save or load":"Your careers"}[mode]:"New career";
     pane.querySelector("h2").textContent=title;
     slots.forEach((slot,i)=>{
       const lab=slot.querySelector("b"),name=lab?lab.textContent.toLowerCase():(i?"slot "+i:"autosave");
       slot.querySelectorAll("button").forEach(b=>b.setAttribute("aria-label",b.textContent+" · "+name));
     });
-    return (load&&staged()?prRoomH("archives"):"")+heading()+host.innerHTML;
+    return (load&&staged()?prRoomH(loadNone()?"start-desk-new":"start-desk"):"")+heading()+host.innerHTML;
   }
   function screen(){
     if(!["main","new","load","newchoice"].includes(MN.v))return "";
@@ -177,10 +177,12 @@ const Opening = (() => {
     return `<div class="op op-${mode} op-${MN.v}">${view}</div>`;
   }
   function begin(){
-    if(G||ST.rm||!ST.fx||!document.startViewTransition||matchMedia("(prefers-reduced-motion: reduce)").matches)return wzBegin();
-    if($("wnext").disabled)return;
-    const go=$("wnext");go.disabled=true;go.classList.add("busy");go.textContent="Starting your career…"; // the world takes a moment to build: say so instead of turning grey
-    document.startViewTransition(()=>wzBegin());
+    if(G)return wzBegin(); // a career is open: wzBegin asks first
+    const go=$("wnext");if(go&&go.disabled)return;
+    const start=()=>{wzBegin();if(G&&!MN.on&&staged())stArrive()};
+    if(ST.rm||!ST.fx||!document.startViewTransition||matchMedia("(prefers-reduced-motion: reduce)").matches)return start();
+    go.disabled=true;go.classList.add("busy");go.textContent="Starting your career…"; // the world takes a moment to build: say so instead of turning grey
+    document.startViewTransition(start);
   }
   {
     // Only the separate preview entry loads this adapter. Leave gameplay renderers alone.

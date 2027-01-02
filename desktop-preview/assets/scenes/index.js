@@ -186,8 +186,8 @@ const SCENE_PAINT = {
     "file": "wide-street.webp",
     "width": 2700,
     "height": 1140,
-    "bytes": 147624,
-    "sha256": "bcbe226b2db7971c1b7c8e0161702b4df7e662201139f72c8a42dad621602945"
+    "bytes": 76384,
+    "sha256": "a966f25d7c653802cb274f00207a1e8b1decb9836e4fbb98d7882ea2a7707b77"
   },
   "wide-plant": {
     "file": "wide-plant.webp",
@@ -286,6 +286,55 @@ const SCENE_PAINT = {
     "height": 300,
     "bytes": 74022,
     "sha256": "167fa92e3fade3ecd06f75d02b299c898bff17a7d0601c4cf2279d946be4ebd3"
+  },
+  "start-dawn": {
+    "file": "start-dawn.webp",
+    "width": 1920,
+    "height": 1034,
+    "bytes": 57412,
+    "sha256": "1410bb6c44722ae494b82309fd5e802dfd72bb944099fba00d617387b5eee4a3"
+  },
+  "start-chamber": {
+    "file": "start-chamber.webp",
+    "width": 1920,
+    "height": 1034,
+    "bytes": 70968,
+    "sha256": "ba5a537fe9fcf81105838532c7def98c35754cb1424b327377c1e90788d5a4e4"
+  },
+  "start-hall": {
+    "file": "start-hall.webp",
+    "width": 1920,
+    "height": 1034,
+    "bytes": 65730,
+    "sha256": "48cce3b824348001026933b8357b390be5093601fc2693294059b0708ae7ee32"
+  },
+  "start-desk": {
+    "file": "start-desk.webp",
+    "width": 1920,
+    "height": 1034,
+    "bytes": 53378,
+    "sha256": "fbe54fd855be404a821557018d874499c4da47e3141d442c50aab1ed805c97c1"
+  },
+  "start-desk-new": {
+    "file": "start-desk-new.webp",
+    "width": 1920,
+    "height": 1034,
+    "bytes": 67232,
+    "sha256": "bd4eff92f4d80d341eaa09b23bff17886c2f28d2a99cc0f7ea263296d105ba87"
+  },
+  "start-office": {
+    "file": "start-office.webp",
+    "width": 1920,
+    "height": 1034,
+    "bytes": 28736,
+    "sha256": "1bc8aa7ce20647272bf3a9af817324658d41035222f86da19dcadf23cf136de5"
+  },
+  "start-street": {
+    "file": "start-street.webp",
+    "width": 2880,
+    "height": 1551,
+    "bytes": 98922,
+    "sha256": "5a474992943051da1a98c19cb93ddb535427f0baf90dcde4b3d5ed075889a889"
   },
   "wide-home": {
     "file": "wide-home.webp",

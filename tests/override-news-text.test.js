@@ -18,7 +18,7 @@ test("a veto override reads as an override in the news and the governor's record
     await p.click('[data-g="pa"][data-v="D"]'); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="owner"]'); await p.click("#wnext");
     await p.locator('[data-g="start"][data-v="office"]').click(); await p.locator("#ng-st").selectOption("OH"); await p.locator("#wnext").click();
     await p.evaluate(() => { const d = document.querySelector("details.wz-adv"); if (d) d.open = true; }); await p.locator("#ng-sd").fill("80"); await p.locator("#wnext").click();
-    await p.locator("#main-content").waitFor({ state: "visible" });
+    await p.locator("#main-content").waitFor({ state: "visible" }); await p.locator("#st-go").click();
     await p.evaluate(() => { G.off = 1; syncSeat(); setExec("gov", G.me); render(); });
     const news = [];
     for (let q = 0; q < 8; q++) {

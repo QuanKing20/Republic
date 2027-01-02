@@ -17,7 +17,7 @@ async function game(browser, st, party, seed) {
   await p.click(`[data-g="pa"][data-v="${party}"]`); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="owner"]'); await p.click("#wnext");
   await p.locator('[data-g="start"][data-v="office"]').click(); await p.locator("#ng-st").selectOption(st); await p.locator("#wnext").click();
   await p.evaluate(() => { const d = document.querySelector("details.wz-adv"); if (d) d.open = true; }); await p.locator("#ng-sd").fill(String(seed)); await p.locator("#wnext").click();
-  await p.locator("#main-content").waitFor({ state: "visible" });
+  await p.locator("#main-content").waitFor({ state: "visible" }); await p.locator("#st-go").click();
   await p.evaluate(() => { G.off = 1; syncSeat(); setExec("gov", G.me); render(); });
   for (let i = 0; i < 12; i++) {
     if (await p.evaluate(() => !!(G.ex.bud && G.ex.bud.st === "draft"))) break;

@@ -17,7 +17,7 @@ test("a rejected nominee's message gives the reason, and the odds are unchanged"
     await p.click('[data-g="pa"][data-v="D"]'); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="owner"]'); await p.click("#wnext");
     await p.locator('[data-g="start"][data-v="office"]').click(); await p.locator("#ng-st").selectOption("OH"); await p.locator("#wnext").click();
     await p.evaluate(() => { const d = document.querySelector("details.wz-adv"); if (d) d.open = true; }); await p.locator("#ng-sd").fill("101"); await p.locator("#wnext").click();
-    await p.locator("#main-content").waitFor({ state: "visible" });
+    await p.locator("#main-content").waitFor({ state: "visible" }); await p.locator("#st-go").click();
     // Which nominees the Senate rejects depends on the random path of the career, so look for the first of a few seeds where it rejects someone.
     let r = null;
     for (const sd of [101, 102, 103, 104, 105, 106, 107, 108]) {

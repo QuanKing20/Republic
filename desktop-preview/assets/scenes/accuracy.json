@@ -807,6 +807,115 @@
    "status": "generic",
    "reason": "Plain paper used under text on the page; it shows no place",
    "checked": "2027-01-01"
+  },
+  "start-dawn": {
+   "real": "The West Virginia Capitol in Charleston",
+   "links": [
+    "https://www.loc.gov/item/2011633221/"
+   ],
+   "photo": "LC-DIG-highsm-15028",
+   "credit": "Carol M. Highsmith, Library of Congress, Prints and Photographs Division",
+   "rights": "No known restrictions on publication.",
+   "matches": [
+    "A gold dome on a ring of columns, a columned porch with a triangular gable, and long wings of two rows of windows",
+    "Broad steps lead up to the porch"
+   ],
+   "gaps": [
+    "The ribs, lantern and carving of the dome are simplified, and the clouds, trees and lit windows are added for the early hour",
+    "Drawn by hand as flat shapes with the photograph as the model, in the game's own colors (tools/scenes/start-places.js); it stands for a kind of place and is never captioned as the player's own"
+   ],
+   "status": "simplified",
+   "checked": "2027-01-01"
+  },
+  "start-chamber": {
+   "real": "The Georgia House of Representatives chamber, Atlanta",
+   "links": [
+    "https://www.loc.gov/item/2017884166/"
+   ],
+   "photo": "LC-DIG-highsm-47535",
+   "credit": "Carol M. Highsmith, Library of Congress, Prints and Photographs Division",
+   "rights": "No known restrictions on publication.",
+   "matches": [
+    "Rows of wooden desks on both sides of a wide center aisle, tall windows between pilasters, a wood rail across the room"
+   ],
+   "gaps": [
+    "Seen from the front toward the doors, with members at their desks; the windows are arched and the carpet is plain red",
+    "Every desk seats one member",
+    "The chamber's leader of this career sits at the nearest desk as a portrait (src/startart.js); in a real chamber the presiding officer stands at the front",
+    "Drawn by hand as flat shapes with the photograph as the model, in the game's own colors (tools/scenes/start-places.js); it stands for a kind of place and is never captioned as the player's own"
+   ],
+   "status": "simplified",
+   "checked": "2027-01-01"
+  },
+  "start-hall": {
+   "real": "The gymnasium of Westminster College, Fulton, Missouri, where Winston Churchill gave a public speech in 1946",
+   "links": [
+    "https://www.loc.gov/item/2021756073/"
+   ],
+   "photo": "LC-DIG-highsm-67852",
+   "credit": "Carol M. Highsmith, Library of Congress, Prints and Photographs Division",
+   "rights": "No known restrictions on publication.",
+   "matches": [
+    "Open roof trusses with hanging lights, plain walls and arched windows in a hall that also holds public meetings"
+   ],
+   "gaps": [
+    "A crowd, a double door and a night outside are added; the bleachers, banners and court are left out",
+    "Drawn by hand as flat shapes with the photograph as the model, in the game's own colors (tools/scenes/start-places.js); it stands for a kind of place and is never captioned as the player's own"
+   ],
+   "status": "simplified",
+   "checked": "2027-01-01"
+  },
+  "start-desk": {
+   "real": "No particular place: a wooden desk top seen from above",
+   "status": "generic",
+   "links": [],
+   "matches": [
+    "Things of daily political work lie on it: a legal pad, a fountain pen, a cup of coffee and two campaign buttons"
+   ],
+   "gaps": [
+    "Nothing here copies a real desk, document or button; the notes are invented and the buttons name no one"
+   ],
+   "checked": "2027-01-01",
+   "reason": "The page lays the saved careers on it as folders, so it is a working surface and not a place the player visits."
+  },
+  "start-desk-new": {
+   "real": "No particular place: a wooden desk top seen from above",
+   "status": "generic",
+   "links": [],
+   "matches": [
+    "Things of daily political work lie on it: a legal pad, a fountain pen, a cup of coffee, two campaign buttons, reading glasses, note cards and a folded road map"
+   ],
+   "gaps": [
+    "Nothing here copies a real desk, document or button; the notes are invented, and the map shows no real county"
+   ],
+   "checked": "2027-01-01",
+   "reason": "The page lays the saved careers on it as folders, so it is a working surface and not a place the player visits."
+  },
+  "start-office": {
+   "real": "No particular place: a rented storefront used as a first campaign office, after hours",
+   "status": "generic",
+   "links": [],
+   "matches": [
+    "A desk, paneled walls and a window over a small state capital at night"
+   ],
+   "gaps": [
+    "Invented room and town; the lit dome outside is no real capitol"
+   ],
+   "checked": "2027-01-02",
+   "reason": "The setup pages are read over it, so it is kept dark and plain and shows no place the player can visit."
+  },
+  "start-street": {
+   "real": "No particular place: two row houses in an American town, a brick one and one with painted boards, with two darker houses across a gap, after work",
+   "status": "generic",
+   "links": [],
+   "matches": [
+    "Brick laid in running bond, sash windows, a paneled door with a lit transom, two steps to the pavement"
+   ],
+   "gaps": [
+    "Invented houses and street; the same picture is shown whatever the state"
+   ],
+   "checked": "2027-01-02",
+   "reason": "It only says that the player begins at a door nobody has opened yet."
   }
  }
 }

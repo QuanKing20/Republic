@@ -23,7 +23,7 @@ html body .op #stp .cw-t{position:relative;display:block;width:100%;min-width:0;
 html body .op #stp .cw-t img{display:block;width:100%;height:100%;object-fit:cover;border:0;border-radius:0;transition:scale .35s ease}
 html body .op #stp .cw-t:hover{transform:translateY(-3px);box-shadow:0 0 0 2px #f4cd8599,0 12px 24px #000a}
 html body .op #stp .cw-t:hover img{scale:1.05}
-html body .op #stp .cw-t.on{background:#1a212b;box-shadow:0 0 0 3px var(--accent),0 12px 26px #000b}
+html body .op #stp .cw-t.on{background-color:#1a212b;box-shadow:0 0 0 3px var(--accent),0 12px 26px #000b}
 html body .op #stp .cw-t.on:after{content:"✓";position:absolute;left:7px;top:7px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--inverse);font:700 14px/24px var(--sans);text-align:center}
 html body .op #stp .cw-k{position:absolute;right:6px;bottom:6px;padding:3px 7px;border-radius:10px;background:#0b1019d9;color:#fff4d9;font:600 12px/1.2 var(--sans)}
 html body .op #stp .cw-n{margin:0 0 12px;color:var(--soft);font-size:.9em}

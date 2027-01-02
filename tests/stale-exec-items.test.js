@@ -19,7 +19,7 @@ test("state briefings expire when the player becomes President", { skip: pw ? fa
     await p.click('[data-g="pa"][data-v="D"]'); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="owner"]'); await p.click("#wnext");
     await p.locator('[data-g="start"][data-v="office"]').click(); await p.locator("#ng-st").selectOption("OH"); await p.locator("#wnext").click();
     await p.evaluate(() => { const d = document.querySelector("details.wz-adv"); if (d) d.open = true; }); await p.locator("#ng-sd").fill("80"); await p.locator("#wnext").click();
-    await p.locator("#main-content").waitFor({ state: "visible" });
+    await p.locator("#main-content").waitFor({ state: "visible" }); await p.locator("#st-go").click();
     const r = await p.evaluate(() => {
       G.off = 1; syncSeat(); setExec("gov", G.me);
       const st = post("exec", { key: "t-state", sub: "adr", t: "State matter", body: "x", opts: [{ id: "ok", l: "Noted" }], dl: 4 });

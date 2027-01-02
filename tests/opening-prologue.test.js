@@ -59,7 +59,7 @@ nodeTest("on every page of the wizard a chosen painting is the same painting, fo
 });
 nodeTest("looking at the opening changes nothing: no seeded random draw, no change to an open career", () => {
   const run = wiz(); run("ngPid('pilot3001');NG.nm='Dana Reyes';wzBegin();var before=JSON.stringify(G)");
-  run("prTitleH({wings:'',switcher:''});prChoiceH({wings:'',switcher:''});for(let i=0;i<6;i++){prStepRoom(i);prEffects(i)}");
+  run("prTitleH({wings:'',switcher:''});prChoiceH({wings:'',switcher:''});for(let i=0;i<6;i++){prEffects(i)};stMany();stArriveText()");
   assert.equal(run("JSON.stringify(G)===before"), true);
 });
 let chromium = null; try { chromium = require("playwright").chromium; } catch (e) { /* skip */ }
@@ -71,8 +71,10 @@ nodeTest("launcher: no word is cut off on the ready-made cards, from a narrow wi
     const p = await browser.newPage();
     for (const width of [1440, 1181, 1100, 960, 901, 900, 840, 839, 700, 600, 480, 390]) {
       await p.setViewportSize({ width, height: 800 }); await p.goto(game.origin + "/"); await p.waitForSelector(".pr-pp b"); await p.evaluate(() => document.fonts.ready);
-      const r = await p.evaluate(() => [...document.querySelectorAll(".pr-ppt")].map(t => { const R = document.createRange(), box = t.closest(".pr-pp").getBoundingClientRect(); R.selectNodeContents(t); const q = [...R.getClientRects()]; return Math.max(...q.map(x => x.right)) <= box.right && Math.max(...q.map(x => x.bottom)) <= box.bottom + 1; }));
+      const r = await p.evaluate(() => [...document.querySelectorAll(".pr-ppt")].map(t => { const R = document.createRange(); const q = [...t.querySelectorAll("b,small")].flatMap(e => { R.selectNodeContents(e); return [...R.getClientRects()]; }).filter(x => x.width); /* the longer line opens on pointing */ return q.length > 2 && Math.max(...q.map(x => x.right)) <= innerWidth && Math.min(...q.map(x => x.left)) >= 0 && Math.max(...q.map(x => x.bottom)) <= innerHeight; }));
       assert.deepEqual(r, [true, true, true, true], width + " pixels wide");
+      const over = await p.evaluate(() => { const B = [...document.querySelectorAll(".pr-ppt b,.pr-ppt small,.op-foot button,.op-play button")].map(e => { const R = document.createRange(); R.selectNodeContents(e); return [e.textContent, R.getBoundingClientRect(), e.closest("button")]; }), out = []; B.forEach(([a, x, p], i) => B.slice(i + 1).forEach(([b, y, q]) => { if (p !== q && x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom) out.push(a + " / " + b); })); return out; });
+      assert.deepEqual(over, [], width + " pixels wide: no name lies on another or on a button");
     }
   } finally { await browser.close(); game.server.close(); if (game.server.closeAllConnections) game.server.closeAllConnections(); }
 });
@@ -91,6 +93,7 @@ nodeTest("launcher: two clicks from the title to the first day, the same face th
     await page.waitForFunction(() => typeof G !== "undefined" && G && !document.querySelector(".op"));
     const faces = await page.evaluate(() => [...document.querySelectorAll('img[alt="Portrait of Nora Whitlock"]')].map(i => i.getAttribute("src")));
     assert.ok(faces.length && faces.every(s => /c102_25/.test(s)), "the first page shows the chosen face: " + faces);
+    assert.match(await page.locator("#st-arr").innerText(), /Nora Whitlock/, "the arrival names them"); await page.locator("#st-go").click(); await page.locator("#st-arr").waitFor({ state: "detached", timeout: 3000 });
     await page.evaluate(() => { sv("1"); mnGo("main"); }); await page.waitForSelector(".pr-has");
     assert.match(await page.locator(".pr-heroface img").getAttribute("src"), /c102_25/);
     await page.evaluate(() => startFresh()); await page.waitForSelector(".cw-t");

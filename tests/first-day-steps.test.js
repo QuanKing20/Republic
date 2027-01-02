@@ -17,7 +17,7 @@ async function open(b) {
   await p.click('[data-g="pa"][data-v="D"]'); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="owner"]'); await p.click("#wnext");
   await p.locator('[data-g="start"][data-v="office"]').click(); await p.locator("#ng-st").selectOption("OH"); await p.locator("#wnext").click();
   await p.evaluate(() => { const d = document.querySelector("details.wz-adv"); if (d) d.open = true; }); await p.locator("#ng-sd").fill("80"); await p.locator("#wnext").click();
-  await p.locator("#main-content").waitFor({ state: "visible" });
+  await p.locator("#main-content").waitFor({ state: "visible" }); await p.locator("#st-go").click();
   return p;
 }
 test("the first-day briefing only asks for the inbox when something waits, steps are buttons, shortcuts are not counts", { skip: pw ? false : "playwright is not installed", timeout: 120000 }, async () => {

@@ -35,7 +35,7 @@ async function play(b, st, pt, seed) {
     await p.click(`[data-g="pa"][data-v="${pt}"]`); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="owner"]'); await p.click("#wnext");
     await p.locator('[data-g="start"][data-v="office"]').click(); await p.locator("#ng-st").selectOption(st); await p.locator("#wnext").click();
     await p.evaluate(() => { const d = document.querySelector("details.wz-adv"); if (d) d.open = true; }); await p.locator("#ng-sd").fill(String(seed)); await p.locator("#wnext").click();
-    await p.locator("#main-content").waitFor({ state: "visible" });
+    await p.locator("#main-content").waitFor({ state: "visible" }); await p.locator("#st-go").click();
     for (let q = 0; q < 28; q++) {
       const o = await p.evaluate(() => { G.cap = 4; tick(1); return [...(G.news || []).slice(0, 30).flatMap(x => [x.h, x.b]), ...(G.inbox || []).flatMap(x => [x.t || x.h || x.title, x.b || x.body, x.why]), ...((G.al && G.al.log) || []).slice(-30).map(x => x.t || x.x), ...(G.dig || []).map(x => x.t)]; });
       out.push(...o);

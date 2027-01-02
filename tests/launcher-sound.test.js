@@ -47,7 +47,7 @@ test("music starts on the first click, can be muted, remembers it, and never cha
   await p.evaluate(() => { const b = document.createElement("button"); b.id = "t-1"; b.style = "position:fixed;left:880px;top:280px;width:60px;height:60px;z-index:99999"; document.body.append(b); });
   await p.mouse.click(900, 300); assert.equal(await p.evaluate(() => SND.log[0]), "tap1", "the very first press is heard"); await p.evaluate(() => document.getElementById("t-1").remove()); await playing(p, "title"); const off = () => p.evaluate(() => SND._().out.gain.value);
   await p.click("#snd-b"); await p.waitForFunction(() => SND._().out.gain.value === 0); assert.match(await p.innerText("#snd-b"), /off/);
-  await p.reload(); await p.waitForFunction(() => document.getElementById("snd-b")); await p.mouse.click(900, 300); await sleep(600); assert.equal(await off(), 0, "still off after a restart");
+  await p.reload(); await p.waitForFunction(() => document.getElementById("snd-b")); await p.mouse.click(3, 300); await sleep(600); assert.equal(await off(), 0, "still off after a restart");
   await p.click("#snd-b"); await p.waitForFunction(() => SND._().out.gain.value > .9); await career(p); await playing(p, "play-office");
   const same = await p.evaluate(() => { const a = JSON.stringify(G); SND.sync(); for (const n in SND.FX) SND.fx(n); SND.sync(); return a === JSON.stringify(G); }); assert.ok(same);
   await p.click('.nv[aria-label="Chamber"]'); await playing(p, "play-chamber"); assert.equal(await p.evaluate(() => SND.state().room), "room-chamber");
