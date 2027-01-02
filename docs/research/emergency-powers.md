@@ -10,7 +10,7 @@ Scope: how long a governor's emergency declaration lasts in the game, and how a 
 
 ## Rules in the game
 
-- A governor's declaration lasts **two quarters** by default (the top of the 5-day to 6-month range) and **one quarter** in Virginia, West Virginia and North Carolina (`EMDUR` in `exec.js`). The other states' exact limits are **to verify**; they use the default.
+- A governor's declaration lasts **two quarters** by default (the top of the 5-day to 6-month range) and **one quarter** in Virginia, West Virginia and North Carolina (`EMDUR` in `exec.js`). Ten more states were added from the table below; all others use the default, a listed simplification.
 - The legislature may extend by **one quarter** at a time (a friendly chamber always agrees; otherwise it refuses with a 35 percent exception).
 - Orders issued under the emergency lapse with it.
 - Federal disaster aid requires the governor's request; the President's approval odds (90 percent same party, 50 percent otherwise) are a deliberate simplification.
@@ -21,7 +21,7 @@ Real limits are measured in days; the game is quarterly, so durations round to w
 
 ## Fixed limits by state (added in the governing accuracy audit; source read)
 
-Source: NCSL, "Legislative Oversight of Emergency Executive Powers" (26 Sept 2022), Appendix A, read as reproduced in the Wyoming Legislative Service Office fact sheet "Limits on Executive Authority in Other States" (https://wyoleg.gov/InterimCommittee/2024/07-2024042215-03LimitsonExecutiveAuthorityinOtherStatesFactSheet.pdf). The NCSL page itself returned 403. Laws have changed since 2022: every row is **to verify** against current statute.
+Source: NCSL, "Legislative Oversight of Emergency Executive Powers" (26 Sept 2022), Appendix A, read as reproduced in the Wyoming Legislative Service Office fact sheet "Limits on Executive Authority in Other States" (https://wyoleg.gov/InterimCommittee/2024/07-2024042215-03LimitsonExecutiveAuthorityinOtherStatesFactSheet.pdf). The NCSL page itself returned 403. Laws have changed since 2022: the rows for Kansas, Michigan, Minnesota, Montana, North Carolina, South Carolina, Washington, Virginia (45 days) and West Virginia (60 days) were read again in the current statutes on 2027-01-02 and agree (links in the facts `emergency.limit.*`). Alaska, Utah and Wisconsin rest on the 2022 table (the statute sites refused); Kentucky on a news summary.
 
 | State | Limit without legislative action | Game |
 |---|---|---|
@@ -36,6 +36,7 @@ Source: NCSL, "Legislative Oversight of Emergency Executive Powers" (26 Sept 202
 | Utah | 30 days | 1 |
 | Washington | 30 days for waivers of statutory obligations | 1 |
 | Wisconsin | 60 days | 1 |
-| Virginia, West Virginia | earlier audit entry; no source re-read | 1 |
+| Virginia | 45 days ([Va. Code 44-146.17](https://law.lis.virginia.gov/vacode/title44/chapter3.2/section44-146.17/)) | 1 |
+| West Virginia | 60 days ([W. Va. Code 15-5-6](https://code.wvlegislature.gov/15-5-6/)) | 1 |
 
 Florida limits each order to 60 days but allows renewal, and Maine's 30 days can be renewed by the governor, so neither ends the emergency: default. Georgia requires a special session for public-health emergencies; Oklahoma, New Hampshire (90-day address), North Dakota (public health only) and the Virgin Islands are not a fixed end. In Alabama, Arizona, Arkansas, California, Colorado, Connecticut, Delaware, Hawaii, Louisiana, Massachusetts, Mississippi, Nevada, New Jersey, New Mexico, New York, Ohio, Pennsylvania, Rhode Island, South Dakota, Tennessee, Texas, Vermont, Wyoming and others the compilation lists only termination powers or no relevant provision: the game's two-quarter span is a **simplification**, not a sourced figure.

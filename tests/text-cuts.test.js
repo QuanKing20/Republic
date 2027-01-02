@@ -10,7 +10,7 @@ test("a colleague's request names one provision, not the whole bill", () => {
 });
 test("explainers that repeat a screen are short", () => {
   assert.ok(words(between("stories.js", "Calling works", "\",dl:3")) <= 36, "constituent case explainer");
-  assert.ok(words(between("drafting.js", "Taxes, credits, housing", "</p>")) <= 36, "drafting help");
+  assert.ok(words(between("drafting.js", "taxes, credits, grants", "</p>")) <= 36, "drafting help");
   assert.ok(words(between("ui.js", "current tax rates, wage floor and terms of office", "</p>")) <= 28, "rules-in-force note");
   // the letter explainer is built from the situation: measured as the player reads it, plain and at its longest
   const g = require("../tools/qa/play/preview-load").previewLoader()(); g.run(`MN.on=0;newGame({st:"OH",pt:"R",sd:3,nm:"QA",start:"office",age:44});G.intro=0`);

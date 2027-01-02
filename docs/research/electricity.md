@@ -11,7 +11,7 @@
 - Retail rates are set by state public utility commissions in rate cases that follow a utility's costs and allowed return; fuel costs are passed through a fuel-adjustment clause. Federal government regulates wholesale markets and reactor licensing, not retail rates or plant siting.
 - Planning reserve margins of about 15–20% are the usual reliability target; coal and gas retirements outpace replacements in several regions.
 
-## Baseline data (rounded; **to verify against EIA tables**)
+## Baseline data (rounded; starting prices for all 50 states were replaced on 2027-01-02 by EIA's 2024 averages, https://www.eia.gov/electricity/state/; the figures below are the first version's)
 Generation mix by state (`EMIX`) and retail price (`EPR`) in `src/energy.js` are rounded approximations of EIA state profiles, not downloaded values.
 
 ## Design decisions

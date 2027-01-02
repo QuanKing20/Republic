@@ -1,10 +1,10 @@
 # National intelligence screens (Chamber 16): research and design note
 
-Status: design research for presentation only. No institution is newly simulated; every figure shown is read from the existing model (`G.S`, `G.n`, `G.F`, `s.en`, `s.jx`, `G.al`). Facts below are marked **read** (opened and read) or **to verify**.
+Status: design research for presentation only. No institution is newly simulated; every figure shown is read from the existing model (`G.S`, `G.n`, `G.F`, `s.en`, `s.jx`, `G.al`). Facts below are marked **read** (opened and read) or **search summary**. They are design references, not rules of the game.
 
 ## Sources and what was applied
-- Paradox, Victoria 3 dev diary 29 (user experience): pillars "right information at the right time", nested tooltips, colorblind modes. **Read via search summary only; full page to verify.** Applied: every chart carries per-quarter hover text; colors are never the only carrier (ranks, labels and values are printed).
-- Philadelphia DA, "Data story: go with the flow" (Sankey visuals for incidents, arrests, charges, outcomes). **Read via search summary; to verify.** Applied: Justice shows offenses, arrests, convictions and prison as proportional bands by offense kind, with counts at each stage.
+- Paradox, Victoria 3 dev diary 29 (user experience): pillars "right information at the right time", nested tooltips, colorblind modes. **Read via search summary only; the full page was not opened.** Applied: every chart carries per-quarter hover text; colors are never the only carrier (ranks, labels and values are printed).
+- Philadelphia DA, "Data story: go with the flow" (Sankey visuals for incidents, arrests, charges, outcomes). **Read via search summary.** Applied: Justice shows offenses, arrests, convictions and prison as proportional bands by offense kind, with counts at each stage.
 - U.S. Bureau of Justice Statistics criminal justice flowchart (process, not proportional). **Listed, not read.** Applied only as the reminder that stages must be named in the order a case moves.
 - Equal-area tile maps of the states (NPR-style grid) and small multiples with a shared time axis: **no source was opened in this session**; they are standard techniques used here from general knowledge, so treat the choice as a design judgment, not a cited finding.
 

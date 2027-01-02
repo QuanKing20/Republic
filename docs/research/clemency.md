@@ -3,7 +3,7 @@
 Status: **sources read 2026-12-28**.
 
 ## Federal
-The President "shall have Power to Grant Reprieves and Pardons for Offences against the United States, except in Cases of Impeachment" (U.S. Constitution, Art. II, sec. 2, cl. 1). To verify: quoted from memory, not re-read this time.
+The President "shall have Power to Grant Reprieves and Pardons for Offences against the United States, except in Cases of Impeachment" (U.S. Constitution, Art. II, sec. 2, cl. 1; read at https://www.archives.gov/founding-docs/constitution-transcript, 2027-01-02).
 
 ## States
 Main source for all 50: Collateral Consequences Resource Center, "50-State Comparison: Pardon Policy & Practice", sections 3 and 4, https://ccresourcecenter.org/state-restoration-profiles/50-state-comparisoncharacteristics-of-pardon-authorities-2/ (its long chart is marked July 2024 and "not updated recently"; section 3 has no date of its own).

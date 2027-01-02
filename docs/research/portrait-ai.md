@@ -35,7 +35,7 @@ Verdict: **far above** the 3D and SVG results for faces. Not yet acceptable with
 - **Fallback.** The SVG painter stays as the fallback and for tiny sizes.
 
 ## Verification status
-Model licences: read from the model cards. Speed and quality: measured here. Legal review of the OpenRAIL-M use restrictions: to verify before release (the restrictions are about misuse, not about game portraits, but the owner should read them). In-game integration, tag matching and the final 200-image curation: not done.
+Model licences: read from the model cards. Speed and quality: measured here. Legal review of the OpenRAIL-M use restrictions: to be read by the owner before release (the restrictions are about misuse, not about game portraits, but the owner should read them). In-game integration, tag matching and the final 200-image curation: not done.
 
 Tools: `tools/portraits_ai/specs.py` (prompt grid with tags), `tools/portraits_ai/gen.py` (generator; needs `torch`, `diffusers`, `transformers`, `peft`).
 

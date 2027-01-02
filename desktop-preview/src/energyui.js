@@ -110,7 +110,7 @@ const ENM={clean:["Clean power share",s=>enPct(s.en.g,["win","sol","hyd","nuc"])
 const en107On=()=>document.documentElement.dataset.ch107==="1";
 const en107Rows=[
  ["price","Retail price","¢/kWh",e=>e.p,1],
- ["rm","Reserve margin","%",e=>e.rm*100,1],
+ ["rm","Spare capacity","%",e=>e.rm*100,1],
  ["clean","Clean generation","%",e=>enPct(e.g,["win","sol","hyd","nuc"]),0],
  ["coal","Coal generation","%",e=>enPct(e.g,["coal"]),0],
  ["co2","Emissions per person","tons/person/year",(e,s)=>e.co2/s.pop,1],

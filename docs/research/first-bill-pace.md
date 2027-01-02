@@ -2,7 +2,7 @@
 
 **Problem.** A player's small first bill in a state where their party runs the legislature took about nine game quarters to become law (introduced, hearing set, hearing, markup, calendar, floor vote, then the same again in the second chamber).
 
-**Real practice (to verify against each chamber's rules).** Uncontested bills are commonly heard and marked up in one committee meeting, and non-controversial bills reach the floor on a consent or short calendar without a separate scheduling delay. Contested bills take the long route.
+**Real practice (general practice, not a rule of any one chamber).** Uncontested bills are commonly heard and marked up in one committee meeting, and non-controversial bills reach the floor on a consent or short calendar without a separate scheduling delay. Contested bills take the long route.
 
 **Simplification.** Two shortcuts, applied only to a player's first bill, only when it is small (two provisions or fewer), only when the sponsor's party holds both chambers, and only when the sponsor has pressed it within the last two quarters (`pressOK`):
 1. `easyMark` (congress.js): after the hearing, the committee marks the bill up the same quarter when at least 60% of its members already lean Yea.

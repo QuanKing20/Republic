@@ -22,4 +22,4 @@ FEC, "2026 Congressional Primary Dates and Candidate Filing Deadlines for Ballot
 - Independent and third-party petition deadlines (the FEC's last column) are not modelled; the game uses the primary deadline for every route.
 
 ## Verification
-Table values are facts `filing.<state>.deadline` and `filing.<state>.primary`, reviewed by 2027-12-01 (the 2028 table will replace them). To verify: whether state offices share these dates, and independent deadlines.
+Table values are facts `filing.<state>.deadline` and `filing.<state>.primary`, reviewed by 2027-12-01 (the 2028 table will replace them). Whether state offices share these dates was not checked state by state; the game uses one date for all (a listed simplification).

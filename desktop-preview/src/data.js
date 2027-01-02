@@ -36,9 +36,9 @@ const BGS=[
  {id:"cpa",n:"Accountant and auditor",job:"accountant",d:"The Taxpayers Association vouches for you, and numbers are your authority.",g:{tpa:22,cha:6},x:"inf"},
  {id:"advocate",n:"Tenant advocate",job:"tenant advocate",d:"Renters’ groups and seniors know your name; you know housing and welfare.",g:{ten:22,sen:6},x:"hou"}
 ];
-// ---- political geography (M11). REAL baseline: approximate share of each state's people living in urban areas (US Census 2020, rounded).
+// ---- political geography (M11). REAL baseline: share of each state's people living in urban areas, 2010 Census, in whole percent, each within one point (https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt, opened 2027-01-02; the 2020 Census counts towns under 5,000 people as rural, so its shares are not comparable).
 // GENERATED fiction: district names, exact leans, local priorities and demographics are invented for the game, shaped by these real tendencies.
-const URB={AL:59,AK:66,AZ:90,AR:56,CA:95,CO:86,CT:88,DE:83,FL:91,GA:75,HI:92,ID:70,IL:88,IN:72,IA:64,KS:74,KY:58,LA:73,ME:39,MD:87,MA:92,MI:75,MN:73,MS:49,MO:71,MT:56,NE:73,NV:94,NH:61,NJ:94,NM:77,NY:88,NC:66,ND:56,OH:78,OK:66,OR:81,PA:78,RI:91,SC:67,SD:57,TN:67,TX:85,UT:90,VT:39,VA:76,WA:84,WV:49,WI:70,WY:65};
+const URB={AL:59,AK:66,AZ:90,AR:56,CA:95,CO:86,CT:88,DE:83,FL:91,GA:75,HI:92,ID:70,IL:88,IN:72,IA:64,KS:74,KY:58,LA:73,ME:39,MD:87,MA:92,MI:75,MN:73,MS:49,MO:71,MT:56,NE:73,NV:94,NH:61,NJ:94,NM:77,NY:88,NC:66,ND:60,OH:78,OK:66,OR:81,PA:78,RI:91,SC:67,SD:57,TN:67,TX:85,UT:90,VT:39,VA:76,WA:84,WV:49,WI:70,WY:65};
 // archetypes: off = lean offset in points toward Democrats before calibration, tr = realignment drift per two-year cycle, ind = likely industries (IND indexes)
 const DK=[{k:"core",n:"urban core",off:34,tr:.1,inc:.92,pri:["hou","wel","hlt"],ind:[4,5,6,7],dem:"young renters, immigrants and long-time residents",nm:["Riverside","Old Market","Union Square","Harbor Ward","Midtown"]},
  {k:"inner",n:"inner suburbs",off:12,tr:.9,inc:1.12,pri:["edu","hou","hlt"],ind:[5,6,4],dem:"professionals, teachers and young families",nm:["Maple Heights","Elm Park","College Hill","Parkview","Lakeside"]},
@@ -47,10 +47,14 @@ const DK=[{k:"core",n:"urban core",off:34,tr:.1,inc:.92,pri:["hou","wel","hlt"],
  {k:"farm",n:"farm country",off:-30,tr:-1.1,inc:.84,pri:["inf","hlt","edu"],ind:[0,1],dem:"farm families, small-town workers and an aging population",nm:["Prairie County","Red Hill","Oak Valley","Dry Fork","the Bottomlands"]},
  {k:"resort",n:"retirement and resort communities",off:-12,tr:-.2,inc:1.0,pri:["hlt","hou","inf"],ind:[7,2],dem:"retirees, seasonal workers and second-home owners",nm:["Sandy Point","Lake Haven","Pelican Bay","Summit Springs","Eagle Shore"]}];
 const DSIG=28; // spread of district leans around the state lean: calibrated so chambers resemble real ones (AL House ~ 75% R, CA Senate ~ 80% D), not 100%
-// VETO OVERRIDE AND PASSAGE RULES BY STATE (docs/research/legislative-procedure.md).
+// VETO OVERRIDE AND PASSAGE RULES BY STATE (docs/research/state-votes.md has the clause, link and date for each state; read in the constitutions themselves on 2027-01-02).
 // OVR[state] = [numerator, denominator, basis]; basis "e" = members elected to each chamber, "p" = members present and voting with a quorum.
 // Default is two-thirds of members elected. Majority of members elected: AL AR IN KY TN WV. Three-fifths: DE IL MD NE OH (elected); NC RI (present).
-const OVR={AL:[1,2,"e"],AR:[1,2,"e"],IN:[1,2,"e"],KY:[1,2,"e"],TN:[1,2,"e"],WV:[1,2,"e"],DE:[3,5,"e"],IL:[3,5,"e"],MD:[3,5,"e"],NE:[3,5,"e"],OH:[3,5,"e"],NC:[3,5,"p"],RI:[3,5,"p"],FL:[2,3,"p"],ID:[2,3,"p"],MT:[2,3,"p"],NH:[2,3,"p"],NM:[2,3,"p"],OR:[2,3,"p"],TX:[2,3,"p"],VT:[2,3,"p"],WA:[2,3,"p"],WI:[2,3,"p"],VA:[2,3,"p"]};
-// Two thirds of members present and voting (not elected): FL ID MT NH NM OR TX VT WA WI, and VA (two thirds present including a majority of those elected: modelled as present) - Wikipedia, "Veto power in the United States", read 2026-12-25.
-// States whose constitution passes a bill by a majority of members PRESENT (with a quorum); every other state needs a majority of members elected.
-const PASSP={NM:1,WI:1};
+const OVR={AL:[1,2,"e"],AR:[1,2,"e"],IN:[1,2,"e"],KY:[1,2,"e"],TN:[1,2,"e"],WV:[1,2,"e"],DE:[3,5,"e"],IL:[3,5,"e"],MD:[3,5,"e"],NE:[3,5,"e"],OH:[3,5,"e"],NC:[3,5,"p"],RI:[3,5,"p"],FL:[2,3,"p"],ID:[2,3,"p"],ME:[2,3,"p"],MA:[2,3,"p"],MS:[2,3,"p"],MT:[2,3,"p"],NH:[2,3,"p"],NM:[2,3,"p"],OR:[2,3,"p"],SC:[2,3,"p"],TX:[2,3,"p"],VT:[2,3,"p"],WA:[2,3,"p"],WI:[2,3,"p"],VA:[2,3,"p"]};
+// Two thirds of members present and voting (not elected): FL ID ME MA MS MT NH NM OR SC TX VT WA WI, and VA (two thirds present including a majority of those elected: modelled as present).
+// How a state chamber passes a bill. A state that is not listed needs a majority of all members elected.
+// b "v": more Yeas than Nays among those voting, with a quorum. b "p": a majority of the members present, so a Present vote works like a Nay.
+// Kentucky and Virginia also ask for two fifths of the members elected (min), and for a majority of all members elected when the bill has one of the provisions in `full`:
+// Kentucky for spending (Const. s. 46), Virginia for spending and taxes (art. IV s. 11).
+const PASSP={...Object.fromEntries("AL CT FL ME MA MS MT NH NC SC TX VT".split(" ").map(k=>[k,{b:"v"}])),ID:{b:"p"},NM:{b:"p"},WI:{b:"p"},
+ KY:{b:"v",min:.4,full:["sp","program","grant","housing"]},VA:{b:"v",min:.4,full:["sp","program","grant","housing","tax","bracket","credit","exempt"]}};

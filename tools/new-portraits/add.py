@@ -3,6 +3,7 @@
 The batch file names each approved person and what the drawing shows (h: hair, skin and color as in CW_LOOKS of castwall.js; g: glasses 0/1;
 f: first age with facial hair, 0 for always, null for none; ages: the file letters from 22 to 80, read from the review PDF). Nothing is written unless every person has all seven ages at full size.
 A person who is already in keeps the same names, so a corrected picture simply replaces the older one. Masters stay outside the repository.
+People the game never had also need a catalog entry in the list "new": {"i": name, "g": 0 woman or 2 man, "sk": skin tones 0-7, "hc": hair 0 black 1 brown 2 red 3 blond, "fh", "gl": 0/1, "b": [0,1,2,3,4,5,6], "n": 7}.
 Afterwards run: node tools/new-portraits/index.js"""
 import json, re, sys
 from pathlib import Path
@@ -13,7 +14,8 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "desktop-preview/assets/portraits-new"
 
 def main(batch, folder):
-    people = json.loads(Path(batch).read_text())["people"]
+    data = json.loads(Path(batch).read_text())
+    people, fresh = data["people"], {e["i"] for e in data.get("new", [])}
     old = {p.stem for p in (ROOT / "desktop-preview/assets/portraits").glob("*.webp")} | {p.stem for p in (ROOT / "desktop-preview/assets/judges/portraits").glob("*.webp")}
     bad, todo = [], []
     for who, lab in people.items():
@@ -22,7 +24,7 @@ def main(batch, folder):
         if sorted(lab.get("ages", "")) != sorted("defg" if who.startswith("bench") else "abcdefg"): bad.append(f"{who}: give the file letters in age order (ages)")
         for letter in "defg" if who.startswith("bench") else "abcdefg":
             f = Path(folder) / f"{who}{letter}.webp"
-            if who + letter not in old: bad.append(f"{f.name}: nobody in the game has this name")
+            if who + letter not in old and who not in fresh: bad.append(f"{f.name}: nobody in the game has this name")
             elif not f.is_file(): bad.append(f"{f.name}: missing")
             elif Image.open(f).size != SIZE: bad.append(f"{f.name}: {Image.open(f).size}, expected {SIZE}")
             else: todo.append(f)

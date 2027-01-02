@@ -142,14 +142,16 @@ function kill(b,ch,why){if(b.cred&&typeof mfDead=="function")mfDead(b);b.st="dea
 // ROLL CALLS (docs/research/legislative-procedure.md). Each member is recorded as Yea (1), Nay (0), Present (2) or Not Voting (3).
 // Present counts toward a quorum but not toward a majority of those voting; Not Voting counts for neither. Congress passes bills by a majority of those
 // voting with a quorum (a majority of the membership) present; most state constitutions instead require a majority of ALL members elected, so there a
-// Present vote or an absence works like a Nay. Cloture needs 60 Yeas (three-fifths of senators sworn). Overrides need two-thirds of those voting (federal)
-// or of the members elected (states).
+// Present vote or an absence works like a Nay. The states that count otherwise are in PASSP (data.js; docs/research/state-votes.md). Cloture needs 60 Yeas
+// (three-fifths of senators sworn). Overrides need two-thirds of those voting (federal), or the state's own share in OVR.
 const tally=(M,yes)=>{const t={D:[0,0],R:[0,0]};M.forEach(m=>{if(m.v===2||m.v===3||!t[m.p])return;t[m.p][1]++;if(yes.has(m.id))t[m.p][0]++});return t},ts=t=>`D ${t.D[0]}–${t.D[1]-t.D[0]}, R ${t.R[0]}–${t.R[1]-t.R[0]}`,
  isFedCh=ch=>ch=="USH"||ch=="USS",
- // does a vote carry? simple majority rules by chamber
- // does a vote carry? Congress: quorum and Yeas over Nays. States: a majority of members elected (PASSP: of members present, with a quorum)
+ // does a vote carry? Congress: quorum and Yeas over Nays. States: a majority of members elected, unless PASSP says otherwise. P: the provisions voted on (Kentucky and Virginia ask more of money bills)
  quorum=r=>r.y+r.n+r.p>=Math.floor(r.M.length/2)+1,
- carried=(ch,r)=>isFedCh(ch)?(quorum(r)&&r.y>r.n):PASSP[G.home]?(quorum(r)&&r.y>=Math.floor((r.y+r.n+r.p)/2)+1):r.y>=Math.floor(r.M.length/2)+1,
+ passRule=(ch,P)=>{if(isFedCh(ch))return{b:"v"};const s=PASSP[G.home];return s&&!(s.full&&(P||[]).some(p=>s.full.includes(p.t)))?s:{b:"e"}},
+ passMin=(s,r)=>Math.max(s.min?Math.ceil(r.M.length*s.min):0,Math.floor((s.b=="e"?r.M.length:r.y+r.n+(s.b=="p"?r.p||0:0))/2)+1), // Yeas this roll call needed
+ carriedBy=(s,r)=>(s.b=="e"||quorum(r))&&r.y>=passMin(s,r),carried=(ch,r,P)=>carriedBy(passRule(ch,P),r),
+ passLab=(ch,P)=>{const s=passRule(ch,P);return s.b=="e"?"a majority of all members elected":(s.b=="p"?"a majority of the members present":"a majority of those voting")+(s.min?", and at least two fifths of all members":"")+(s.full&&!P?`; a ${s.full.includes("tax")?"spending or tax":"spending"} bill needs a majority of all members elected`:"")},
  // Senate: the Vice President votes only on a tie and only when a quorum is present; no tie-break on cloture or overrides
  vpTie=(ch,r,b)=>ch=="USS"&&quorum(r)&&r.y==r.n&&r.y>0,
  vpYea=(b,bb)=>{const v=typeof vpOf=="function"?vpOf():null,gap=Math.abs((v?v.ideo:G.prs?G.prs.ideo:0)-bb.i);return gap<.45||(b.sp.p==(v?v.p:G.n.pp)&&gap<1)},
@@ -173,7 +175,7 @@ function favSettle(M,b){for(const f of (G.fav||[]).slice()){if(f.bill!=b.id||f.c
 // A vote that decides the result is said so: if the player had voted the other way the outcome would have flipped. Allies who stood with the player, rivals who lost, the sponsor and the district all remember it.
 function decisiveVote(M,b){const me=M.find(m=>m.P);if(!me||me.v>1||b.ch!==pch())return;
  const c=v=>M.filter(m=>m.v===v).length,r0={M,y:c(1),n:c(0),p:c(2),nv:c(3)},yea=me.v===1,r1=yea?{...r0,y:r0.y-1,n:r0.n+1}:{...r0,y:r0.y+1,n:r0.n-1};
- const won=carried(b.ch,r0);if(won===carried(b.ch,r1))return;
+ const PV=b.ver[b.ch]||b.p,won=carried(b.ch,r0,PV);if(won===carried(b.ch,r1,PV))return;
  const w=yea?"Yea":"Nay",res=`${b.t} ${won?"passed":"failed"} ${r0.y}–${r0.n}`;
  digest(`Your ${w} decided it: ${res}.`);
  // the record follows how the vote sits at home: a pledge kept or broken on this bill decides it, otherwise the district's own lean against the bill
@@ -192,7 +194,7 @@ function relUpdate(M,b,yes){const hist=dlHistory(M,b);if(b.sp.id===0&&b.cmt)for(
  else{const me=M.find(m=>m.P);if(!me)return;const sp=who(b.sp.id),pv=me.v,w=pv===1?"for":pv===2?"Present on":"against";if(b.fv)pub("vote",pv===1?.3:pv===2?0:-.2,`You voted ${w} ${b.t}`);
   if(sp&&!sp.P){const close=Math.abs(G.me.ideo-b.i)<.6;remember(sp,"vote",pv===1?2:pv===2?(close?-.6:-.2):(close?-1.5:-.5),`you voted ${w} their ${b.t}`,b.id);
   // a Nay that decided the roll call is remembered far longer than one more vote on the losing side
-  if(pv===0){const c=v=>M.filter(m=>m.v===v).length,r0={M,y:c(1),n:c(0),p:c(2),nv:c(3)},r1={...r0,y:r0.y+1,n:r0.n-1};if(!carried(b.ch,r0)&&carried(b.ch,r1))remember(sp,"slight",-6,`your Nay decided the vote and killed their ${b.t}`,b.id)}}}}
+  if(pv===0){const c=v=>M.filter(m=>m.v===v).length,r0={M,y:c(1),n:c(0),p:c(2),nv:c(3)},r1={...r0,y:r0.y+1,n:r0.n-1};if(!carried(b.ch,r0,b.ver[b.ch]||b.p)&&carried(b.ch,r1,b.ver[b.ch]||b.p))remember(sp,"slight",-6,`your Nay decided the vote and killed their ${b.t}`,b.id)}}}}
 // ---- committee
 // A press buys a session of urgency, not permanent immunity: work the bill, its chair, or the public in the last two quarters
 // and the leader and committee chair treat it as live. Older saves that only carry the old flag keep it until they are worked.
@@ -340,7 +342,7 @@ function schedule(ch,only){const cal=G.bills.filter(b=>b.st=="calendar"&&b.ch==c
   if(disch&&!ok)b.disch=1;if(ok||disch)out.push([given?2e6:disch&&!ok?9:(ym+lv+(b.req?.4:0)+(b.sp.id==ld.lead?.3:0)),b])}
  out.sort((a,b)=>b[0]-a[0]||a[1].id-b[1].id).slice(0,Math.max(SLOTS[ch]-(only?G.fused&&G.fused[ch]||0:0),out.filter(x=>x[0]===2e6).length)).forEach(x=>{const b=x[1]; /* a date a leader gave is kept however full the quarter is */
   const w0=b.sp.id!=0&&pch()==ch&&!b.fv&&!b.disch&&!lastQ(b)?whipN(b,ch):null,contested=w0&&w0.y>=w0.tot*.38&&w0.y<=w0.tot*.62&&G.inbox.filter(i=>i.k=="vote"&&i.st=="open").length<2;
-  if(contested){const lk=voteLook(b,ch,w0),own=V(G.me,bv(b,b.ver[ch]||b.p));b.fv=G.n.q+1;log(b,ch,"calendar",`${lk.k=="close"?"A close floor vote":"A floor vote"} is set for next quarter (${w0.yf} Yea, ${w0.nf} Nay, ${w0.u} undecided).`);post("vote",{key:"v"+b.id,bill:b.id,ch,t:`${lk.k=="close"?"Close vote":"Floor vote"} next quarter: ${b.t}`,cnt:[w0.yf,w0.nf,w0.u,w0.need],body:`${lk.t} ${nmOf(b.sp.id)} (${b.sp.p}) sponsors it: ${(b.ver[ch]||b.p).map(p=>D(p,h0(),b.lvl=="F")).join("; ")}. ${myPledge(b)?myPledge(b)+" ":""}${voteMind(b,ch)}Your own instinct is ${own>0?"to vote Yea":"to vote Nay"}. ${isFedCh(ch)?"A Present vote helps neither side.":"A Present vote counts like a Nay."}`,why:"",dl:1,opts:[{id:"y",l:"Vote Yea"},{id:"n",l:"Vote Nay"},{id:"p",l:"Vote Present"},{id:"auto",l:"Follow your instincts"}],pri:3});return}
+  if(contested){const lk=voteLook(b,ch,w0),own=V(G.me,bv(b,b.ver[ch]||b.p));b.fv=G.n.q+1;log(b,ch,"calendar",`${lk.k=="close"?"A close floor vote":"A floor vote"} is set for next quarter (${w0.yf} Yea, ${w0.nf} Nay, ${w0.u} undecided).`);post("vote",{key:"v"+b.id,bill:b.id,ch,t:`${lk.k=="close"?"Close vote":"Floor vote"} next quarter: ${b.t}`,cnt:[w0.yf,w0.nf,w0.u,w0.need],body:`${lk.t} ${nmOf(b.sp.id)} (${b.sp.p}) sponsors it: ${(b.ver[ch]||b.p).map(p=>D(p,h0(),b.lvl=="F")).join("; ")}. ${myPledge(b)?myPledge(b)+" ":""}${voteMind(b,ch)}Your own instinct is ${own>0?"to vote Yea":"to vote Nay"}. ${isFedCh(ch)?"A Present vote helps neither side.":passRule(ch,b.ver[ch]||b.p).b=="v"?"A Present vote helps neither side.":"A Present vote counts like a Nay."}`,why:"",dl:1,opts:[{id:"y",l:"Vote Yea"},{id:"n",l:"Vote Nay"},{id:"p",l:"Vote Present"},{id:"auto",l:"Follow your instincts"}],pri:3});return}
   if(b.sp.id==0&&!b.req&&!b.fv&&!b.disch&&(lastQ(b)||easyFloor(b,ch))){const w=whipN(b,ch);b.fv=G.n.q;log(b,ch,"calendar",`The leader called the bill up at once; ${lastQ(b)?`the ${sessName(b)} is ending and there is no later date`:"nobody was organizing against it"}. Current count: ${w.yf} Yea, ${w.nf} Nay (${w.u} undecided; ${w.need} needed).`);b.sched=1;return}
   if(b.sp.id==0&&!b.req&&!b.fv&&!b.disch){b.fv=G.n.q+1;const w=whipN(b,ch);log(b,ch,"calendar",`The leader set a floor vote for next quarter. Current count: ${w.yf} Yea, ${w.nf} Nay (${w.u} undecided; ${w.need} needed).`);
    post("floor",{key:"fl"+b.id,bill:b.id,t:`Floor vote next quarter: ${b.t}`,body:`${["The leader has put your bill on the calendar","The chamber votes next quarter","The calendar is set for a floor vote"][Math.floor(hn(b.id,5)*3)%3]}: ${w.yf} Yea, ${w.nf} Nay, ${w.u} undecided; ${w.need} needed. Use the quarter to win the undecided or fix objections; a leader pulls a vote that looks short if nobody is pressing for the bill.`,/* a count nobody can upset asks nothing of the player: it is news, not a decision */nt:safeFloorCount(w)?1:0,res:`The vote is next quarter and the count is safe: ${w.yf} Yea, ${w.nf} Nay (${w.need} needed).`,why:"This is your last chance to change the outcome: the vote happens when you advance time.",dl:1,opts:[{id:"go",l:"Whip the vote"},{id:"ok",l:"Let it ride"}],pri:3});return}
@@ -352,15 +354,16 @@ function schedWhy(b,ch,L,ld){const w=whipN(b,ch);if(w.yf>=w.need)return;const s=
  log(b,ch,"calendar",`${why}, though the count is short (${c}).`)}
 // Each chamber's latest roll call stays on record with its names: b.rcl is the latest of all, b.rco the other chamber's. rclView gives a bill as one chamber last voted on it (null when it never did); it is a copy to read, never to change.
 const rclView=(b,ch)=>!b?null:b.rcl&&b.rcl.ch===ch?b:b.rco&&b.rco.ch===ch?Object.assign({},b,{rcl:b.rco,rc:(b.rc||[]).filter(r=>r.ch===ch)}):null;
-// Whether the vote rclView shows carried, by the rule of its own kind: an override and a suspension of the rules need more than a majority, and the Vice President may break a Senate tie.
+// Whether the vote rclView shows carried, by the rule it was taken under (pr on the record, read by rcPr; a record without one was decided by members elected, or present in NM and WI): an override and a suspension of the rules need more than a majority, and the Vice President may break a Senate tie.
+const rcPr=(ch,c)=>c.pr||{b:isFedCh(ch)?"v":G.home=="NM"||G.home=="WI"?"p":"e"},rcNeed=(ch,c)=>{const N=x=>Array.isArray(x)?x.length:x||0,y=N(c.y),n=N(c.n),p=N(c.p);return passMin(rcPr(ch,c),{y,n,p,M:{length:y+n+p+N(c.nv)}})};
 function rclWon(b,ch){const v=rclView(b,ch);if(!v)return null;const c=v.rcl,N=k=>(c[k]||[]).length,r={y:N("y"),n:N("n"),p:N("p"),nv:N("nv")};r.M={length:r.y+r.n+r.p+r.nv};
- return c.kind=="override"?overrides(ch,r):c.kind=="suspension"?suspOK(r):carried(ch,r)||ch=="USS"&&r.y==r.n&&!!(b.pass&&b.pass[ch])}
+ return c.kind=="override"?overrides(ch,r):c.kind=="suspension"?suspOK(r):carriedBy(rcPr(ch,c),r)||ch=="USS"&&r.y==r.n&&!!(b.pass&&b.pass[ch])}
 const rclStamp=(b,ch)=>{const v=rclView(b,ch),w=rclWon(b,ch);return v.rcl.kind=="override"?w?b.st=="law"?"Veto overridden":"Voted to override":"Override failed":w?"Passed":"Failed"},rclRule=(b,ch)=>{const k=rclView(b,ch).rcl.kind;return k=="override"?ovLab(ch)+" needed":k=="suspension"?"two-thirds of those voting needed":""};
 function chamberVote(b,ch,P,kind,need){const M=members(ch),bb=bv(b,P),yes=ballots(M,bb,b),L=b._bl,y=L.y.length,n=L.n.length,p=L.p.length,nv=L.nv.length,t=tally(M,yes);
- const rc={q:dt(),ch,kind,y,n,p,nv,t:ts(t)};b.rc.push(rc);if(b.rcl&&b.rcl.ch!==ch)b.rco=b.rcl;b.rcl={ch,kind,y:[...L.y],n:[...L.n],p:[...L.p],nv:[...L.nv]};if(b.rc.length>12)b.rc.shift();return{yes,y,n,p,nv,t,M,rc}}
+ const S=passRule(ch,P),pr=()=>S.b===rcPr(ch,{}).b&&!S.min?{}:{pr:S.min?{b:S.b,min:S.min}:{b:S.b}},rc={q:dt(),ch,kind,y,n,p,nv,t:ts(t),...pr()};/* pr is kept only where it is not what rcPr assumes, and each record has its own copy: a save notes which objects are shared */b.rc.push(rc);if(b.rcl&&b.rcl.ch!==ch)b.rco=b.rcl;b.rcl={ch,kind,y:[...L.y],n:[...L.n],p:[...L.p],nv:[...L.nv],...pr()};if(b.rc.length>12)b.rc.shift();return{yes,y,n,p,nv,t,M,rc}}
 // House floor paths (CRS 98-314, House Practice): broadly supported bills move under suspension of the rules (40 minutes, no amendments, two thirds of those voting); the rest need a special rule from the Rules Committee and then a majority
 const suspOK=r=>quorum(r)&&r.y+r.n>0&&r.y*3>=(r.y+r.n)*2,fpath=b=>b.ch=="USH"&&!b.disch?(b.sc&&b.sc.all>=.7&&!b.susp?"susp":"rule"):null;
-function floor(b){const ch=b.ch;if(G.fused)G.fused[ch]=(G.fused[ch]||0)+1;const V=b.ver[ch]||b.p,ld=G.ld[ch],path=fpath(b);b.sched=0;const r=chamberVote(b,ch,V,path=="susp"?"suspension":"passage"),tie=path=="susp"?false:vpTie(ch,r,b)&&vpYea(b,bv(b,V)),pass=path=="susp"?suspOK(r):carried(ch,r)||tie;
+function floor(b){const ch=b.ch;if(G.fused)G.fused[ch]=(G.fused[ch]||0)+1;const V=b.ver[ch]||b.p,ld=G.ld[ch],path=fpath(b);b.sched=0;const r=chamberVote(b,ch,V,path=="susp"?"suspension":"passage"),tie=path=="susp"?false:vpTie(ch,r,b)&&vpYea(b,bv(b,V)),pass=path=="susp"?suspOK(r):carried(ch,r,V)||tie;
  if(path=="susp"&&!pass){b.susp=1;relUpdate(r.M,b,r.yes);log(b,ch,"calendar",`Failed under suspension of the rules: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}); two thirds of those voting were needed. The bill returns to the calendar and may come up again under a special rule from the Rules Committee, which needs only a majority.`);b.st="calendar";return}
  if(ch=="USS"&&r.y<60&&!b.clo){const nays=r.M.filter(m=>m.v===0),np=nays.filter(m=>m.p=="D").length*2>=nays.length?"D":"R";
   {
@@ -417,7 +420,7 @@ function conference(b){if(b.gut){const g=b.gut;for(const i of G.inbox)if(i.st===
  finalVotes(b,final)}
 // both chambers vote on the final text
 function finalVotes(b,final){const o=oth(b.org),chs2=[b.org,o].filter(c=>c&&members(c).length);
- for(const c of chs2){const r=chamberVote(b,c,final,"conference report");settle(r.M,b,r.yes);/* a promise made after the first floor vote is tested by the conference report, the last vote the member casts on the bill */const tie=vpTie(c,r,b)&&vpYea(b,bv(b,final));if(!carried(c,r)&&!tie){return kill(b,c,`The conference report failed in the ${CHN[c]}: Yeas ${r.y}, Nays ${r.n}${rcNote(r)}.`)}
+ for(const c of chs2){const r=chamberVote(b,c,final,"conference report");settle(r.M,b,r.yes);/* a promise made after the first floor vote is tested by the conference report, the last vote the member casts on the bill */const tie=vpTie(c,r,b)&&vpYea(b,bv(b,final));if(!carried(c,r,final)&&!tie){return kill(b,c,`The conference report failed in the ${CHN[c]}: Yeas ${r.y}, Nays ${r.n}${rcNote(r)}.`)}
   if(c=="USS"&&r.y<60&&r.n>=41-r.nv&&b.sp.p!=G.ld[c].maj){return kill(b,c,`The conference report was filibustered in the Senate: cloture failed, Yeas ${r.y}, Nays ${r.n}.`)}
   log(b,c,"conference vote",`Conference report adopted by the ${CHN[c]}: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).${tie?" The Vice President voted Yea to break the tie.":""}`)}
  b.fin=final;b.ver[b.ch]=final;b.st="exec"}
@@ -455,7 +458,7 @@ const chamberNeed=ch=>Math.floor(members(ch).length/2)+1,
  gutBack=(b,P)=>[...mainLost(b,P).map(m=>({...(((b.ver&&b.ver[b.org])||[]).find(p=>sameProv(p,m))||m)})),...P.map(p=>({...p}))];
 // a: "obj" force a vote, "drop" ask the leaders to set it aside, "ok" accept. like: would the sponsor still vote for what is left (named politicians only)
 function gutEnd(b,P,conf,a,like){const f=b.lvl=="F",mine=b.sp.id==0&&!b.req,nm=mine?"You":nmOf(b.sp.id),lost=gutSay(b,P);b.gk=1;delete b.gut;
- if(a=="obj"){const R=gutBack(b,P),old=b.rcl,oldo=b.rco,r=chamberVote(b,b.org,R,"restore"),ok=carried(b.org,r);
+ if(a=="obj"){const R=gutBack(b,P),old=b.rcl,oldo=b.rco,r=chamberVote(b,b.org,R,"restore"),ok=carried(b.org,r,R);
   log(b,b.org,"objection",`${nm} objected that the bill no longer did what it was filed for, and forced a vote to restore the provision ${lost}. ${ok?"The motion carried":"The motion failed"}: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).`);
   if(mine)digest(ok?`The ${CHN[b.org]} voted ${r.y}–${r.n} to restore the main point of ${b.t}.`:`The ${CHN[b.org]} refused, ${r.y}–${r.n}, to restore the main point of ${b.t}.`);
   if(ok)return finalVotes(b,R);
@@ -595,7 +598,7 @@ function pruneOtherStateLaws(){
 // U.S. bills die at the end of the two-year Congress (January of odd years). In states, the Book of the States (Council of State Governments, 2023, table 3.14) lists
 // whether bills carry over between years: those that carry live to the end of the two-year session; the others lose every pending bill at the end of each annual session.
 // New Jersey and Virginia carry from even to odd years (NCSL, via MultiState 2027 session chart). Montana, Nevada, North Dakota and Texas meet in odd years only.
-// Delaware and Pennsylvania are carry states here although the 2023 table marks them otherwise (two-year General Assemblies; FiscalNote 2025 list): to verify.
+// Delaware and Pennsylvania are carry states here although the 2023 table marks them otherwise: Pennsylvania's is "a continuing body" for its two-year term (Const. art. II s. 4, read 2027-01-02) and Delaware's legislature says so itself (facts carryover.DE, carryover.PA).
 const CARRY=new Set("AK CA DE GA HI IL IA KS ME MA MI MN NE NH NJ NY NC OH OK PA SC TN VT VA WA WI".split(" "));
 function sessCfg(b){if(b.lvl=="F")return[8,0];const s=G.home;if(CARRY.has(s))return s=="NJ"||s=="VA"?[8,4]:[8,0];return["MT","NV","ND","TX"].includes(s)?[8,0]:[4,0]}
 // quarters until this bill's session ends (1 = this is the last quarter it can pass in); older saves without a filing quarter keep the nine-quarter rule

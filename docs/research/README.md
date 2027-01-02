@@ -16,4 +16,4 @@ Every system in Federalis that imitates a real institution has a note here **bef
 | [ai-look.md](ai-look.md) | What makes work look AI-made | Measured in `tools/ailook/` (2027-01-01) |
 | [criminal-justice.md](criminal-justice.md) | Policing, courts, prisons | Implemented in `src/justice.js` (M14) |
 
-Honesty rule: a note says "verified" only for facts read from the cited source in this repository's history. Facts written from background knowledge are marked **to verify** and are checked the next time the system is touched.
+Honesty rule: a note says "verified" only for facts read from the cited source in this repository's history. Facts written from background knowledge are marked **to verify** and are checked the next time the system is touched. All marks were gone through on 2027-01-02: see [rules-check-2027-01.md](rules-check-2027-01.md).

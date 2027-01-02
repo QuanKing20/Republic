@@ -9,7 +9,10 @@ Opened 2026-12-28. Only states whose text was read are in the game's list (`NOIN
 | Texas | Art. VIII, s. 24-a | "The legislature may not impose a tax on the net incomes of individuals, including an individual's share of partnership and unincorporated association income. (Added Nov. 5, 2019.)" | https://tlc.texas.gov/docs/legref/TxConst.pdf |
 | Tennessee | Art. II, s. 28 | "...the Legislature shall not levy, authorize or otherwise permit any state or local tax upon payroll or earned personal income or any state or local tax measured by payroll or earned personal income..." | https://www.capitol.tn.gov/Bills/108/Bill/SJR0001.pdf (the resolution sent to voters in November 2014) |
 
-Tennessee's text was read in the resolution that proposed it. Its adoption is from https://en.wikipedia.org/wiki/State_income_tax ("Voters approved a 2014 amendment"); the consolidated constitution could not be opened (to verify).
+Tennessee's text was read in the resolution that proposed it. Its adoption is from https://en.wikipedia.org/wiki/State_income_tax ("Voters approved a 2014 amendment"); and the article was read in the constitution's current text on 2027-01-02 (https://50constitutions.org/tn/constitution).
+
+## A cap, not a ban: North Carolina (opened 2027-01-02)
+Article V, Section 2(6): "The rate of tax on incomes shall not in any case exceed three and one-half percent." Voters lowered it from seven percent on November 3, 2026; it applies to tax years from January 1, 2027 (Session Law 2026-4, https://ncleg.gov/EnactedLegislation/SessionLaws/HTML/2025-2026/SL2026-4.html; result: https://fortune.com/2026/11/03/north-carolina-voters-approve-tax-limits-income-property/, read in a search result). The cap covers personal and corporate income. In the game (`INCCAP`) a bill that would take either rate above 3.5% is refused with the article named.
 
 ## Not in the list
 - **Alaska, New Hampshire, South Dakota, Washington**: no broad personal income tax in the game's data, and no ban read. A bill can still create one.

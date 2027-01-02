@@ -66,9 +66,9 @@ define({ id: "mem.premature", system: "relationships", sev: "medium", title: "A 
   } });
 
 define({ id: "leg.rollcall", system: "legislature", sev: "high", title: "Recorded roll call does not follow the chamber's rule",
-  src: ["src/congress.js:carried", "src/congress.js:chamberVote", "src/congress.js:quorum"], expect: "Federal: quorum (more than half of members voting Yea, Nay or Present) and Yeas > Nays. State: Yeas are a majority of all members elected. A recorded passage that carried must satisfy this; vote codes are Yea=1, Nay=0, Present=2, Not Voting=3.",
+  src: ["src/congress.js:carried", "src/congress.js:chamberVote", "src/congress.js:quorum"], expect: "Federal: quorum (more than half of members voting Yea, Nay or Present) and Yeas > Nays. State: Yeas are a majority of all members elected, or of those voting or present where the state says so. A recorded passage that carried must satisfy this; vote codes are Yea=1, Nay=0, Present=2, Not Voting=3.",
   run(P, R) {
-    const all = [...P.G.bills, ...P.G.done], PASSP = { NM: 1, WI: 1 };
+    const all = [...P.G.bills, ...P.G.done];
     for (const b of all) for (const rc of b.rc || []) {
       for (const k of ["y", "n", "p", "nv"]) if (!Number.isInteger(rc[k]) || rc[k] < 0) R("count", `bill ${b.id} roll call has ${k} = ${rc[k]}`);
       const tot = rc.y + rc.n + rc.p + rc.nv; const size = P.members(rc.ch).length;
@@ -76,8 +76,10 @@ define({ id: "leg.rollcall", system: "legislature", sev: "high", title: "Recorde
     }
     for (const b of all) { if (!b.pass) continue;
       for (const ch of Object.keys(b.pass)) { if (!b.pass[ch]) continue; const rcs = (b.rc || []).filter(r => r.ch === ch && (r.kind === "passage")); const rc = rcs[rcs.length - 1]; if (!rc) continue;
+        // pr is the state's own counting rule, kept with the vote (docs/research/state-votes.md): v of those voting, p of those present, e of members elected; an older record has none
+        const stateOk = (r, n, q) => { const s = r.pr || { b: ["NM", "WI"].includes(P.G.home) ? "p" : "e" }, of = s.b === "e" ? n : r.y + r.n + (s.b === "p" ? r.p : 0); return (s.b === "e" || q) && r.y >= Math.max(s.min ? Math.ceil(n * s.min) : 0, Math.floor(of / 2) + 1); };
         const tot = rc.y + rc.n + rc.p + rc.nv, quorum = rc.y + rc.n + rc.p >= Math.floor(tot / 2) + 1;
-        let ok = fedCh(ch) ? (quorum && (rc.y > rc.n || (ch === "USS" && rc.y === rc.n))) : (PASSP[P.G.home] ? (quorum && rc.y >= Math.floor((rc.y + rc.n + rc.p) / 2) + 1) : rc.y >= Math.floor(tot / 2) + 1);
+        let ok = fedCh(ch) ? (quorum && (rc.y > rc.n || (ch === "USS" && rc.y === rc.n))) : stateOk(rc, tot, quorum);
         if (!ok && rc.q !== undefined) R("passed-without-votes:" + ch, `bill ${b.id} "${b.t}" is recorded as passed in ${ch} on Yeas ${rc.y}, Nays ${rc.n}, Present ${rc.p}, Not Voting ${rc.nv}`); } }
     for (const ch of P.CHALL) for (const m of P.members(ch)) if (m.v !== undefined && ![0, 1, 2, 3].includes(m.v)) R("vote-code", `${ch} member ${m.id} has vote code ${m.v}`);
   } });
