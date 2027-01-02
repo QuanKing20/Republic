@@ -130,8 +130,8 @@ const SCENE_PAINT = {
     "file": "people-hall.webp",
     "width": 1600,
     "height": 900,
-    "bytes": 51496,
-    "sha256": "40564963e0e104ae79b469e862defda53d8f78eb6d90224aa52193425bc90cc9"
+    "bytes": 54328,
+    "sha256": "7a5316fce228df44c2a70d149f2d8e71a884a8539a2157d47bf6cbf76258aa8d"
   },
   "situation-room": {
     "file": "situation-room.webp",
@@ -347,22 +347,22 @@ const SCENE_PAINT = {
     "file": "wide-school.webp",
     "width": 2400,
     "height": 1350,
-    "bytes": 59750,
-    "sha256": "23227bf41085604f15899b4c5e91a6bba097dfdf5450bcb17e8d6dc2c3e38d1e"
+    "bytes": 59928,
+    "sha256": "51c4894d65b5eff7cea8e9704bf8cb4245cccaee691f5d645941f799da313446"
   },
   "wide-clinic": {
     "file": "wide-clinic.webp",
     "width": 2400,
     "height": 1350,
-    "bytes": 39658,
-    "sha256": "0f816c7237f4639693160c6899fe626fc2d3f7088b61de686cc3dd9e9c9194a5"
+    "bytes": 39162,
+    "sha256": "84cc0f660a49a8485559b72b3119bcee86d6135cb52b97662cbeb8b4de621cec"
   },
   "wide-shop": {
     "file": "wide-shop.webp",
     "width": 2400,
     "height": 1350,
-    "bytes": 35964,
-    "sha256": "aa74ade4b1d8b9408bed5d24a16c81dd6a947a866c1777fd90fa94a9f13e9a6a"
+    "bytes": 36000,
+    "sha256": "f055667391b25679708e061a457accdb60ecf27722fcf209bb7d0626e50645a1"
   },
   "wide-hall-chairs": {
     "file": "wide-hall-chairs.webp",
@@ -382,14 +382,14 @@ const SCENE_PAINT = {
     "file": "wide-window.webp",
     "width": 2400,
     "height": 1350,
-    "bytes": 53122,
-    "sha256": "8ba843dc0d4185ab7416b950fb269083f4d14936948b0487bc60a9a8258a2169"
+    "bytes": 53100,
+    "sha256": "8d670a8ca0117ad7a092b3d45b17c03384447a70eae9876d332f13ad82d35eaa"
   },
   "wide-span": {
     "file": "wide-span.webp",
     "width": 2400,
     "height": 1350,
-    "bytes": 55698,
-    "sha256": "50f695cee35bb9e63d03604ceadccacb004e91713142f73116129c14d90dac4f"
+    "bytes": 55696,
+    "sha256": "f951ab156706545bc293a2b8bbca38fa82f72cba140ba08bfaad01255dc604af"
   }
 };

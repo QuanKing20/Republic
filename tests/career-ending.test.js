@@ -185,7 +185,7 @@ test("the last page is a book: parts are shared over as few pages as fit, none i
 
 test("a law says what it does, and an act passed again and again is added up", () => {
   const g = start(); g.run(`(()=>{const s=h0();G.me.acc=[];for(let i=0;i<3;i++){const P=[{t:"sp",k:"inf",d:2}],L=enact(s,{p:P,t:"Roads and Bridges Act"},"Roads and Bridges Act",G.n.q);G.me.acc.push({q:G.n.q,t:"Roads and Bridges Act",iss:["inf"],ch:"SH"})}})()`);
-  const h = g.run("epLawsH()"); assert.match(h, /three times in 20\d\d/); assert.equal(g.run(`epYrs([2028,2030,2054])`), "The first in 2028, the third in 2054"); assert.equal(g.run(`epNth(22)`), "22nd"); assert.match(h, /<small>About \$[\d.]+ (million|billion) more a year for infrastructure\.<\/small>/);
+  const h = g.run("epLawsH()"); assert.match(h, /Three times in 20\d\d/); assert.equal(g.run(`epYrs([2028,2030,2054])`), "The first in 2028, the third in 2054"); assert.equal(g.run(`epNth(22)`), "22nd"); assert.match(h, /<small>About \$[\d.]+ (million|billion) more a year for infrastructure\.<\/small>/);
   const one = g.run("D({t:'sp',k:'inf',d:6},h0())").match(/\$[\d.]+ \w+/)[0]; assert.ok(h.includes(one), "three times two points is six points");
 });
 
