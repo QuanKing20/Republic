@@ -27,6 +27,7 @@ function saveBrowserStatusH(){const problems=Object.entries(SB.errors),pending=S
  const blocked=!pending&&!unsaved&&!SB.errors.A&&SBUnsavedAutosaves.has(G);
  let notice=blocked?'<div class="c" role="alert">Your latest progress is not saved. <button class="s" onclick="mnGo(\'load\')">Choose a save slot</button></div>':unsaved?'<div class="c" role="status" style="margin:8px 12px"><b>Imported career is not saved in this browser.</b> Save it to a slot before closing. '+
   (MN.on?"":'<button class="s" onclick="mnGo(\'load\')">Choose a save slot</button>')+"</div>":"";
+ if(G&&SB.keptShow&&SB.keptQ!==undefined&&SB.keptQ!==G.n.q){SB.keptShow="";SB.keptQ=undefined}/* read once: the note leaves with the next quarter */
  const kept=G&&SB.keptShow?'<div class="c" role="status" style="margin:8px 12px">'+esc(SB.keptShow)+' <button class="s" onclick="SB.keptShow=\'\';render()">OK</button></div>':"";
  if(kept)notice=kept+notice;
  // Only speak about storage while a write is running or something went wrong; "nothing to save" is not news.
@@ -324,7 +325,7 @@ async function saveBrowserWrite(k,q){
   SB.metas[k]=meta;
   if(Number.isSafeInteger(committed?.revision))SBDisplayed[k]=committed.revision;
   delete SBUnreadable[k];
-  if(SB.latest[k]===request){delete SB.errors[k];if(k==="A"&&career===G){SVWARN=0;SVFAIL=""}if(!q&&career===G)msg="Saved to slot "+k+".";if(SB.keptNote&&career===G){SB.keptShow=SB.keptNote;msg=SB.keptNote}SB.keptNote=""}
+  if(SB.latest[k]===request){delete SB.errors[k];if(k==="A"&&career===G){SVWARN=0;SVFAIL=""}if(!q&&career===G)msg="Saved to slot "+k+".";if(SB.keptNote&&career===G){SB.keptShow=SB.keptNote;SB.keptQ=G.n.q;msg=SB.keptNote}SB.keptNote=""}
   return true;
  }catch(e){
   // Display the conflicting slot without authorizing overwrite from the stale career.
@@ -419,7 +420,7 @@ async function saveBrowserLoad(k,expected){
     const a=await SB.store.peek("A"),am=a&&saveMetaFrom(a.text,a.meta),id=careerIdOf(G);
     if(am&&!am.bad&&id&&am.careerId===id){const aq=saveQuarterOf(a.text);
      if(aq!==null&&aq>G.n.q){SBNewerAuto.set(G,aq);const now=saveMetaFrom(record.text,record.meta).when;
-      msg="Loaded "+(SB_KEPT.includes(k)?"your kept career":"slot "+k)+" ("+now+"). The autosave of this career is further along ("+am.when+"). It will be kept in Load career when you play on, so nothing is lost.";SB.keptShow=msg}}
+      msg="Loaded "+(SB_KEPT.includes(k)?"your kept career":"slot "+k)+" ("+now+"). The autosave of this career is further along ("+am.when+"). It will be kept in Load career when you play on, so nothing is lost.";SB.keptShow=msg;SB.keptQ=G.n.q}}
    }catch(e){}
   }
   return true;
