@@ -291,8 +291,8 @@ const SCENE_PAINT = {
     "file": "start-dawn.webp",
     "width": 1920,
     "height": 1034,
-    "bytes": 58322,
-    "sha256": "c53538a743bdfa3e1c3644973a184b5b2f712f1103a06f08fa544671284bceaa"
+    "bytes": 57412,
+    "sha256": "1410bb6c44722ae494b82309fd5e802dfd72bb944099fba00d617387b5eee4a3"
   },
   "start-chamber": {
     "file": "start-chamber.webp",

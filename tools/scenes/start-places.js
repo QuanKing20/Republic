@@ -23,11 +23,10 @@ module.exports = ({ S, op, grad, glow, U }) => {
   // A state capitol at first light, seen from its lawn
   S["start-dawn"] = { w: 1920, h: 1034, d: () => `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14233f"/><stop offset=".3" stop-color="#34547f"/><stop offset=".5" stop-color="#8d87a0"/><stop offset=".64" stop-color="#e9a873"/><stop offset=".74" stop-color="#ffd596"/></linearGradient>` + glow("sun", "#ffe2a4", 1) + grad("lawn", ["#3c4a5e"], ["#121b2c"]) + `<linearGradient id="lf"><stop offset="0" stop-color="#0c1526"/><stop offset=".32" stop-color="#0c1526" stop-opacity=".55"/><stop offset=".56" stop-color="#0c1526" stop-opacity="0"/></linearGradient>`,
     s: () => { const cx = 1275, hy = 660; return R(0, 0, 1920, 1034, U("sky"))
-      // light in flat planes, as behind the people in the portraits
-      + N(15, i => { const a = (-172 + i * 12.2) * Math.PI / 180, b = a + 6.1 * Math.PI / 180, r = 2200; return op(i % 2 ? .1 : .055, P(`M1640 640L${f(1640 + r * Math.cos(a))} ${f(640 + r * Math.sin(a))}L${f(1640 + r * Math.cos(b))} ${f(640 + r * Math.sin(b))}z`, "#ffe6b8")); })
       + op(.24, P("M0 0H760L0 860z", "#0b1529")) + op(.16, P("M0 0H1180L300 1034H0z", "#0b1529"))
       + EL(1640, 620, 700, 430, U("sun"))
-      + cloud(560, 250, 1.1, "#5b6f92", "#7f8aa6") + cloud(930, 120, 1, "#a58f9c", "#eab88e") + cloud(300, 430, 1.5, "#566a8c", "#8a88a0")
+      // low morning clouds: long flat banks, lit from below where the sun comes up
+      + [[1180, 92, 520, 15, .5], [760, 170, 430, 12, .25], [1560, 214, 620, 20, .85], [1010, 292, 560, 16, .5], [420, 330, 460, 14, .12], [1500, 372, 720, 22, 1], [820, 428, 520, 15, .45]].map(([x, y, w, h, t]) => { const top = ["#4b638b", "#6f7397", "#a58a9b", "#cf9d8f"][Math.min(3, Math.round(t * 3))], lit = ["#64789c", "#a08ba0", "#e0a987", "#ffcb8c"][Math.min(3, Math.round(t * 3))]; return P(`M${x - w / 2} ${y}l${f(w * .16)} ${-h * .8} ${f(w * .2)} ${h * .2} ${f(w * .15)} ${-h * .9} ${f(w * .19)} ${h * .5} ${f(w * .14)} ${-h * .2} ${f(w * .16)} ${h * 1.2}z`, top) + P(`M${x - w / 2} ${y}h${w}l${f(-w * .2)} ${h * .5}h${f(-w * .46)}z`, lit); }).join("")
       // the town behind
       + P(`M0 ${hy}v-52l70-14 40-26 90 22 60-40 110 34 80-18 120 30 90-20 140 26v58z`, "#5a6480") + P(`M1920 ${hy}v-70l-60-20-60 24-70-34-90 40-80-14v74z`, "#c08a73")
       // the building: wings, then the middle
