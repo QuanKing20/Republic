@@ -3,10 +3,10 @@
 // On Office and Courts the place was lost, and so was a seat on the chamber map opened with Enter.
 const test = require("node:test"), assert = require("node:assert/strict");
 const { openLauncher } = require("./helpers/launcher.js");
-const L = require("../tools/qa/screens/lib.js");
+let chromium = null; try { chromium = require("playwright").chromium; } catch (e) { /* the shards without a browser skip it; browser-tests runs it */ }
 
-test("Escape on a person's file returns to what opened it, on every page that opens one", async () => {
-  const { chromium } = require("playwright"), l = await openLauncher(), b = await chromium.launch();
+test("Escape on a person's file returns to what opened it, on every page that opens one", { skip: chromium ? false : "playwright is not installed" }, async () => {
+  const L = require("../tools/qa/screens/lib.js"), l = await openLauncher(), b = await chromium.launch();
   try {
     const p = await b.newPage({ viewport: { width: 1280, height: 720 } }); await p.goto(l.url); await p.waitForTimeout(1200);
     await L.career(p, "legislator"); await L.adv(p, 3);
