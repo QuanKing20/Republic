@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "kind": "federalis-kaggle-collector",
-  "observedAt": "2027-01-02T10:52:37.864552+00:00",
+  "observedAt": "2027-01-02T14:46:09.229301+00:00",
   "source": "hosted",
   "jobs": {
     "office-art-v1": {
@@ -81,9 +81,9 @@
     ]
   },
   "provenance": {
-    "runId": 53287067230,
+    "runId": 53312552540,
     "runAttempt": 1,
     "commitSha": "04f05190f6669e339b02c505e15d2d0cf26c3f5f",
-    "event": "schedule"
+    "event": "workflow_dispatch"
   }
 }
