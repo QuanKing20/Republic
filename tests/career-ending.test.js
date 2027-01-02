@@ -253,10 +253,10 @@ test("when a President resigns, the paper knows who is President now", () => {
 });
 
 test("the election that began the career is counted, and a letter after a death is about the player, not to them", () => {
-  const g = start({ sd: 21 }); play(g, 9); g.run(`(()=>{for(const c of CHALL)for(const m of members(c)){m.mem=[];m.rel=0;m.rv=0}const M=CHALL.flatMap(members).filter(m=>!m.P).slice(0,3);M.forEach((m,i)=>{m.rel=i<2?60:-50;m.mem=[{q:1+i,k:i<2?"help":"slight",w:i<2?6:-7,t:i<2?"you voted for their "+(i?"Clean Water":"Farm Roads")+" Act":"you voted against their Parks Act"}]})})()`);
+  const g = start({ sd: 21 }); play(g, 9); g.run(`(()=>{for(const c of CHALL)for(const m of members(c)){m.mem=[];m.rel=0;m.rv=0}const M=CHALL.flatMap(members).filter(m=>!m.P).slice(0,3);M.forEach((m,i)=>{m.rel=i<2?60:-50;m.mem=[{q:1+i,k:i<2?"help":"slight",w:i<2?14:-16,t:i<2?"you voted for their "+(i?"Clean Water":"Farm Roads")+" Act":"you voted against their Parks Act"}]})})()`);
   g.run("epDo('now')"); const won = g.run("epRaces().won"), s = g.run("epStory().join(' ')"), n = g.run(`epNum(${won + 1})`);
   assert.ok(s.includes(`won ${n} election`), s);
-  const alive = JSON.parse(g.run("JSON.stringify(epPeople().map(o=>o.q))")); assert.equal(alive.length, 3); assert.match(alive.join(" "), /\byou\b/i);
+  const alive = JSON.parse(g.run("JSON.stringify(epPeople().map(o=>o.q))")); assert.equal(alive.length, 3); assert.match(alive.join(" "), /\byou\b/i); assert.match(g.run(`(()=>{const m=CHALL.flatMap(members).filter(m=>!m.P)[9];epx().rc=[{y:2028,k:"seat",w:1,n:m.nm}];return epFoe(m,{t:"you defeated me for the legislative seat"})})()`), /^You took that race from me in 2028\./);
   g.run("G.epi.how='died'"); const dead = JSON.parse(g.run("JSON.stringify(epPeople().map(o=>o.q))")); assert.equal(dead.length, 3); assert.equal(new Set(dead).size, 3);
   for (const q of dead) { assert.doesNotMatch(q, /\byou(r|rs)?\b|[%$]/i, q); assert.match(q, /\bW\b/); assert.ok(!alive.includes(q)); } assert.match(g.run("epPeopleH()"), /Remembering D W/);
 });
