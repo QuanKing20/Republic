@@ -185,16 +185,17 @@ test("the last page is a book: parts are shared over as few pages as fit, none i
 
 test("a law says what it does, and an act passed again and again is added up", () => {
   const g = start(); g.run(`(()=>{const s=h0();G.me.acc=[];for(let i=0;i<3;i++){const P=[{t:"sp",k:"inf",d:2}],L=enact(s,{p:P,t:"Roads and Bridges Act"},"Roads and Bridges Act",G.n.q);G.me.acc.push({q:G.n.q,t:"Roads and Bridges Act",iss:["inf"],ch:"SH"})}})()`);
-  const h = g.run("epLawsH()"); assert.match(h, /three of them/); assert.match(h, /<small>About \$[\d.]+ (million|billion) more a year for infrastructure\.<\/small>/);
+  const h = g.run("epLawsH()"); assert.match(h, /three times in 20\d\d/); assert.equal(g.run(`epYrs([2028,2030,2054])`), "The first in 2028, the third in 2054"); assert.equal(g.run(`epNth(22)`), "22nd"); assert.match(h, /<small>About \$[\d.]+ (million|billion) more a year for infrastructure\.<\/small>/);
   const one = g.run("D({t:'sp',k:'inf',d:6},h0())").match(/\$[\d.]+ \w+/)[0]; assert.ok(h.includes(one), "three times two points is six points");
 });
 
-test("every part of the last page has a picture of its own that the game ships, and the farewell has the evening or the flag at wide-flag", () => {
-  const g = start(); g.run("epDo('now')"); const h = g.run("epPageH()"), rooms = [...h.matchAll(/class="ep-b" data-room="([^"]+)"/g)].map(m => m[1]);
-  assert.ok(new Set(rooms).size >= 3, rooms.join()); assert.equal(rooms.at(-1), "wide-evening");
-  for (const k of rooms) assert.ok(h.includes(`<div class="ep-rm" data-room="${k}"`) && g.run(`scenePaintH(${JSON.stringify(k)})`).includes(k + ".webp"), k + " draws nothing");
-  g.run("G.epi.how='died'"); assert.match(g.run("epPageH()"), /data-room="wide-flag"/); assert.ok(g.run("scenePaintH('wide-flag')"));
-  for (const k of ["wide-river", "wide-street", "national-atlas"]) assert.ok(g.run(`scenePaintH("${k}")`), k);
+test("every part of the last page has a picture of its own that the game ships, and each calling goes home to its own place", () => {
+  const g = start(); g.run("epDo('now')"); const rooms = () => [...g.run("epPageH()").matchAll(/class="ep-b" data-room="([^"]+)"/g)].map(m => m[1]), draws = k => g.run(`scenePaintH(${JSON.stringify(k)})`).includes(k + ".webp");
+  const h = g.run("epPageH()"), R = rooms(); assert.ok(new Set(R).size >= 3, R.join()); for (const k of R) assert.ok(h.includes(`<div class="ep-rm" data-room="${k}"`) && draws(k), k + " draws nothing");
+  const bg = JSON.parse(g.run("JSON.stringify(Object.keys(EPAFT))")), home = bg.map(b => { g.run(`G.me.bg='${b}'`); const k = rooms().at(-1); assert.ok(draws(k), b + " " + k); return k; });
+  assert.equal(bg.length, 7); assert.equal(new Set(home).size, 7, home.join());
+  g.run("G.epi.how='health'"); assert.equal(rooms().at(-1), "wide-window"); g.run("G.epi.how='died'"); assert.equal(rooms().at(-1), "wide-flag");
+  for (const k of ["wide-window", "wide-flag", "wide-span", "wide-street", "wide-evening", "national-atlas"]) assert.ok(draws(k), k);
 });
 
 test("two raises of the minimum wage read as one sum", () => {

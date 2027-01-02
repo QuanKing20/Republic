@@ -207,8 +207,8 @@ const SCENE_PAINT = {
     "file": "wide-corridor.webp",
     "width": 2700,
     "height": 1140,
-    "bytes": 73328,
-    "sha256": "8c8d2597403fb28904104349c07b2d851c6b8a5e320050741d167150d7f2a98a"
+    "bytes": 73596,
+    "sha256": "08b243defcecb87a122ff9983437d6f2bea5472058b3f94125bd5327f71076b1"
   },
   "wide-court": {
     "file": "wide-court.webp",
@@ -333,14 +333,63 @@ const SCENE_PAINT = {
     "file": "wide-evening.webp",
     "width": 2400,
     "height": 1350,
-    "bytes": 259530,
-    "sha256": "f44817c77814c99af9b5518c72c078f1aaf39dea1ddb4263c451e39f9d5ffb7f"
+    "bytes": 50024,
+    "sha256": "d237975e9abe4190d70455fd9c8ddcd750934e82be8348a49282499f073e9a97"
   },
   "wide-flag": {
     "file": "wide-flag.webp",
     "width": 2400,
     "height": 1350,
-    "bytes": 275568,
-    "sha256": "6d6c1eea27c8bb193fb5975a7d4850e712ab3548a8ecc39fdaa15fbb67844e6d"
+    "bytes": 49870,
+    "sha256": "848665a148363eba64f9889d6540beff94eeeab05c611e85050297877b574ee9"
+  },
+  "wide-school": {
+    "file": "wide-school.webp",
+    "width": 2400,
+    "height": 1350,
+    "bytes": 59750,
+    "sha256": "23227bf41085604f15899b4c5e91a6bba097dfdf5450bcb17e8d6dc2c3e38d1e"
+  },
+  "wide-clinic": {
+    "file": "wide-clinic.webp",
+    "width": 2400,
+    "height": 1350,
+    "bytes": 39658,
+    "sha256": "0f816c7237f4639693160c6899fe626fc2d3f7088b61de686cc3dd9e9c9194a5"
+  },
+  "wide-shop": {
+    "file": "wide-shop.webp",
+    "width": 2400,
+    "height": 1350,
+    "bytes": 35964,
+    "sha256": "aa74ade4b1d8b9408bed5d24a16c81dd6a947a866c1777fd90fa94a9f13e9a6a"
+  },
+  "wide-hall-chairs": {
+    "file": "wide-hall-chairs.webp",
+    "width": 2400,
+    "height": 1350,
+    "bytes": 61720,
+    "sha256": "742caed83e310966539c968cb126c3649438dab7a79b6e92ffdc0cb32a014544"
+  },
+  "wide-kitchen": {
+    "file": "wide-kitchen.webp",
+    "width": 2400,
+    "height": 1350,
+    "bytes": 53604,
+    "sha256": "ab9e9f640fb882605e28e4cb242bd9b42f9835877376657f97365c5d8fae24f9"
+  },
+  "wide-window": {
+    "file": "wide-window.webp",
+    "width": 2400,
+    "height": 1350,
+    "bytes": 53122,
+    "sha256": "8ba843dc0d4185ab7416b950fb269083f4d14936948b0487bc60a9a8258a2169"
+  },
+  "wide-span": {
+    "file": "wide-span.webp",
+    "width": 2400,
+    "height": 1350,
+    "bytes": 55698,
+    "sha256": "50f695cee35bb9e63d03604ceadccacb004e91713142f73116129c14d90dac4f"
   }
 };
