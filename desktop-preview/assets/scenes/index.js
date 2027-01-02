@@ -18,8 +18,8 @@ const SCENE_PAINT = {
     "file": "legislative-office.webp",
     "width": 1600,
     "height": 900,
-    "bytes": 27630,
-    "sha256": "4024215ca41ef0742c2d34a2d4e0b97b7034f60cb374f7a2dae7b97f7bd714f2"
+    "bytes": 27526,
+    "sha256": "f3edefe28509eb2df3d41185af4b6d16c4ffd51c33459cf2959d714cba6f06b0"
   },
   "justice-institution": {
     "file": "justice-institution.webp",
@@ -53,15 +53,15 @@ const SCENE_PAINT = {
     "file": "president-office.webp",
     "width": 1600,
     "height": 900,
-    "bytes": 36854,
-    "sha256": "631a8c3694f09990a8cf1ba06587f935b28c83a5e3c045e201e781fc4555b7d9"
+    "bytes": 56590,
+    "sha256": "777e119006765a10f83520f74797cb61d43a64e160fe7973f94cd678fc4e7b87"
   },
   "campaign-hq": {
     "file": "campaign-hq.webp",
     "width": 1600,
     "height": 900,
-    "bytes": 38184,
-    "sha256": "36e9bd6b71245f98eef5592d698d358baf1885292785e84802a32c21e5702688"
+    "bytes": 45312,
+    "sha256": "3f2cf65fde5e72897b4787df969a22505f2de8d86495c1045a48be36c2b7f7db"
   },
   "legislative-chamber": {
     "file": "legislative-chamber.webp",

@@ -168,3 +168,9 @@ test("a finished career is not asked about as if it were still running", () => {
   const g = start(); play(g, 2); g.run("epOpen('now');epGo()"); g.run("MN.ask='replace'");
   const h = g.run("askH()"); assert.doesNotMatch(h, /Replace your current career/); assert.match(h, /closing page/);
 });
+
+test("three ways to begin the story, one office without a bar, and no holes beside the promises", () => {
+  const seen = new Set();
+  for (let sd = 5; sd < 30 && seen.size < 3; sd++) { const g = start({ sd }); play(g, 1); g.run("epOpen('now');epGo()"); const s = g.run("epStory()[0]"); assert.match(s, /Ohio/); assert.match(s, /2027/); assert.match(s, /40/); seen.add(s.slice(0, 8)); assert.equal(g.run("epRoadH()"), ""); }
+  assert.equal(seen.size, 3);
+});

@@ -6,6 +6,7 @@ html body .op .ep{position:relative;height:var(--high);width:100%;display:grid;o
 .ep .pr-room{z-index:0}
 /* beside the portrait, not behind it */
 .ep .pr-room .pr-paint{object-position:64% 50%}
+.ep-poster.ep-at-president-office .pr-room .pr-paint{object-position:77% 50%}
 .ep .pr-room:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a0e15 9%,#0a0e15e0 24%,transparent 46%)}
 .ep-poster{position:relative;grid-area:poster;overflow:hidden;background:#0a0e15;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(18px,2.2vw,42px) clamp(18px,2.8vh,34px)}
 .ep-face{position:relative;z-index:1;flex:0 0 auto;width:min(62%,300px,36vh);aspect-ratio:4/5;margin:0 0 clamp(14px,2.4vh,24px);overflow:hidden;background:#f3ead8;border:clamp(6px,.55vw,9px) solid #f3ead8;box-shadow:0 2px 3px #0009,0 18px 34px #000b}
@@ -91,11 +92,12 @@ html body .subnav .ep-link,html body .nv-tabs .ep-link{background:none!important
 @media(max-width:860px){
  html body .op .ep{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(150px,26%) minmax(0,1fr) auto;grid-template-areas:"poster" "page" "bar"}
  .ep-poster{flex-direction:row;justify-content:flex-start;align-items:center;gap:22px;padding:14px 22px}
- .ep .pr-room:after{background:linear-gradient(90deg,#0a0e15eb 34%,#0a0e15a6 58%,transparent 82%)}
+ .ep .pr-room:after{background:linear-gradient(90deg,#0a0e15f7 46%,#0a0e15b8 58%,transparent 78%)}
  /* the face on the left: the launcher prints its Build label at the top right */
  .ep-face{width:auto;height:100%;margin:0}
  /* a low, wide band: keep the roofs in it */
  .ep-poster:is(.ep-at-president-office,.ep-at-citizen-office,.ep-at-house-office,.ep-at-senate-office,.ep-at-campaign-hq) .pr-room .pr-paint{object-position:50% 16%}
+ .ep-poster.ep-at-president-office .pr-room .pr-paint{object-position:50% 2%}
 
  .ep-two{grid-template-columns:minmax(0,1fr)}
 }
@@ -110,3 +112,6 @@ html body .subnav .ep-link,html body .nv-tabs .ep-link{background:none!important
 .ep-note .chance span{color:#55452b}
 html body .op .ep .ep-races li{grid-template-columns:minmax(150px,220px) minmax(0,1fr)}
 .ep-races li span{text-align:left}
+/* a narrow card: every answer under its promise, not some beside and some below */
+@media(min-width:861px) and (max-width:1300px){.ep-note li{display:block}.ep-note li :is(b,span){display:block}.ep-laws:not(.ep-races) li{display:block}.ep-laws:not(.ep-races) li :is(b,span){display:block;text-align:left}}
+html body .op .ep .ep-more{margin-left:auto;color:var(--accent)}html body .op .ep .ep-more+.ep-go{margin-left:8px}html body .op .ep .ep-more[hidden]{display:none}html body .op .ep .ep-more[hidden]+.ep-go{margin-left:auto}
