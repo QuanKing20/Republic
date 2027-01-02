@@ -6,6 +6,7 @@
 ## A file on People opens at once (2027-01-02)
 - A name pressed on the People page drew the whole page again before its file came into view: on a slow computer half a second and more with the file below the screen. It now opens beside the list directly (`S80quick`, ch80.js, asked by `openPro`). Closing it gives the place back however slow the computer is (from the rules round). Tests: tests/launcher-people-file-1229.test.js.
 - Office: a last name under a small face ("Rasmuss / en") is no longer broken; the column grows to the word.
+- Closing a file opened from a name froze the game for one to four seconds in a small window, in every earlier build too: every button of the page was asked for its width. Only the pressed name is measured now (`same`, ch80.js). Found by the reviewer.
 - The hosted browser run is shared by two machines, because one needed 39 to 45 of its 45 minutes. Every file still runs, once (tests/browser-parts.test.js).
 
 ## No words past the right edge (2027-01-02)

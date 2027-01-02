@@ -409,8 +409,9 @@
     if (!one && Math.abs(am.scrollTop - at) > 4) return false;
     // The page may have become shorter or longer meanwhile (far rows get their true height only when they are seen), so what was pressed
     // goes back to the height on the screen where it was pressed.
-    const f = S.from, all = () => [...document.querySelectorAll("main.view[data-screen='People'] button")].filter(e => e.offsetWidth && !e.closest(".drawer"));
-    const it = () => f && (f.row ? ws.querySelector(`[data-r80-row="${f.row}"]`) : op && all().filter(e => e.getAttribute("onclick") === op).sort((x, y) => Math.abs(x.getBoundingClientRect().top - f.top) - Math.abs(y.getBoundingClientRect().top - f.top))[0]);
+    const f = S.from, /* the name that was pressed is found first and only then measured: asking every row far down the list for its width made the browser lay out each one, two to four seconds in a small window */
+      same = () => [...document.querySelectorAll("main.view[data-screen='People'] button")].filter(e => e.getAttribute("onclick") === op && !e.closest(".drawer") && e.offsetWidth);
+    const it = () => f && (f.row ? ws.querySelector(`[data-r80-row="${f.row}"]`) : op && same().sort((x, y) => Math.abs(x.getBoundingClientRect().top - f.top) - Math.abs(y.getBoundingClientRect().top - f.top))[0]);
     const put = e => { if (e && e.isConnected) am.scrollTop += e.getBoundingClientRect().top - f.top; };
     am.scrollTop = back; const e0 = it(); put(e0);
     if (e0) {

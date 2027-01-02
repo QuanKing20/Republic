@@ -91,3 +91,17 @@ test("a name on the People page opens its file without drawing the page again", 
   await p.evaluate(() => { PRO = null; tab = "People"; render(); }); await p.waitForTimeout(700); await p.evaluate(() => openPro(0)); await p.waitForTimeout(700);
   assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll(".drawer")].filter(e => e.offsetWidth).map(e => e.querySelector("h2").textContent.includes(G.me.nm))), [true], "your own file opens");
 });
+// 2027-01-02: closing a file opened from a name asked every button of the page for its width, rows far down the list included, and the browser laid each of them out: one to four seconds without an answer in a small window.
+test("closing a file measures the name that was pressed, not every row of the list", { skip: chromium ? false : "playwright is not installed", timeout: 120000 }, async t => {
+  const L = require("../tools/qa/screens/lib.js"), l = await openLauncher(), b = await chromium.launch(); t.after(async () => { await b.close(); l.close(); });
+  const p = await (await b.newContext({ viewport: { width: 1138, height: 613 } })).newPage(); await p.goto(l.url); await p.waitForTimeout(1200); await L.career(p, "legislator"); await L.adv(p, 3);
+  await p.evaluate(() => { G.mm = []; QREP = null; PRO = null; tab = "People"; render(); }); await p.waitForSelector("main.view .r80-row"); await p.waitForTimeout(500);
+  const r = await p.evaluate(async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms)), e = [...document.querySelectorAll(".r80-ledger button.lnk")].find(e => /^(openPro|S80open)\(/.test(e.getAttribute("onclick") || "")); e.scrollIntoView({ block: "center" }); await wait(400); e.click(); await wait(600);
+    const x = [...document.querySelectorAll(".drawer .x")].find(x => x.offsetWidth), D = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetWidth"), far = new Set(); // rows outside the window that are asked for their width
+    Object.defineProperty(HTMLElement.prototype, "offsetWidth", { configurable: true, get() { if (this.matches(".r80-row,.r80-row *,.r80-list button")) far.add(this); return D.get.call(this); } });
+    x.click(); const now = far.size; await wait(600); Object.defineProperty(HTMLElement.prototype, "offsetWidth", D);
+    return { rows: document.querySelectorAll(".r80-row").length, far: now, closed: ![...document.querySelectorAll(".drawer")].some(d => d.offsetWidth), back: document.activeElement === e };
+  });
+  assert.ok(r.rows > 50, "a long list: " + r.rows); assert.equal(r.closed, true); assert.equal(r.back, true, "the keyboard is back on the name"); assert.ok(r.far <= 6, r.far + " rows were measured to close one file");
+});
