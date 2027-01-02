@@ -30,7 +30,7 @@ Measured race by race in 12 careers: President in 12 of 12; nominated in 22 of 2
 - Momentum is kept in the race (`cs(C,c).mo`), not on the person.
 - `HOMEBACK`: rivals in a primary for President or the Senate start with supporters of their own. `PARTYBACK`: once nominated for President, senator or governor, the player's November opponent has the party's leaders behind them.
 - A party's officials stay with its own sitting president or senator, so challengers inside that party get no `HOMEBACK`. Without this an idle President was renominated in 4 of 32 careers; with it, 27 of 32, the same as before this work. Five of 32 is still more often than history, where it happened once; those Presidents did not campaign at all. Presidents who campaigned were renominated in all 22 careers measured.
-- `rivalRecord`: "Opponent's record", up to 2.6 points for President and 1.5 for senator and governor, by years in office. A sitting opponent is left out, because "Incumbent's record" already counts theirs.
+- `rivalRecord`: "Opponent's record", up to 1.4 points for President (2.6 until the approval work of the same day, see below) and 1.5 for senator and governor, by years in office. A sitting opponent is left out, because "Incumbent's record" already counts theirs.
 - `stdTerm`: a full checklist is worth 0; a thin one still costs.
 - `senateRivals`: two rivals join a Senate primary unless a sitting senator of the party is in it. House members from the state who want the seat come first.
 - `RIVMEET`: nominees for President, senator and governor hold town halls in the fall.
@@ -61,3 +61,14 @@ A slower script (starts as a citizen, waits for good openings) became President 
 What this does not show: a script campaigns every quarter without tiring, but it does not read the race, pick its moment or repair a weakness the defeat card names. A careful person may do better and a casual one will do worse. With 48 careers, 54% could honestly be anything from about 40% to 68%.
 
 The first set was played again after the correction for a party's own sitting president: 12 of 24 again.
+
+## Measured again after the approval work (2027-01-02)
+Small laws no longer earn a member of Congress the credit of a big one ([governor-approval.md](governor-approval.md), [law-effects.md](law-effects.md)). That took about .9 of a point off the player's "Public record" in a race for President, and the climb became slower. Same script, 40 years, 24 careers in each set.
+| | President |
+|---|---|
+| Joined copy with the rivals above, before the approval work | 15 and 14 of 24 |
+| With the approval work, nothing else changed | 8 and 8 of 24 |
+| With `RIVREC` for President at 1.4 | 6 and 10 of 24 |
+| And rivals' record in a presidential primary at .8, not 1 (`recTerm`) | 11 and 11 of 24, on two new sets |
+
+The last row is what ships: 22 of 48, near the goal of half. The rivals' two figures were set against a player who was credited too much, so they came down with the credit. Both are judgments fitted to the goal. A sitting President won again in 4 of 19 careers in the last row and 21 of 50 over all sets with the approval work, against 14 of 29 before. The slower script: 0 of 12.

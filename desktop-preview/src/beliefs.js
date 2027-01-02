@@ -94,12 +94,15 @@ function voterItem(p,cost){const d=p.d||0,up=d>0,u1=up?1:-1,sz=(x,k)=>cl(Math.ab
  return null}
 // The lean (+ = Democratic, in points of margin) of the voters who judge the player: the nation for a President, the state for a governor, the district for a member.
 const voterLean=()=>G.off==2?0:G.off==1?(h0().lean||0):(G.me.dl||0);
-// Getting something done is worth 2 by itself, less the more voters dislike it.
+// Getting something done is worth up to 2 by itself, less the more voters dislike it, and in step with the size of what was done: until 2027-01-02 a state program of $2 a person
+// earned as much credit as one of $40. `size` is 0 to 1; a law no poll covers is sized by its cost, or counts in full when it is not about money.
+const lawBit=(p,c)=>["sp","program","grant"].includes(p.t)?cl(Math.abs(c||p.d||0)/30,.15,1):1;
 // How a law sits with those voters: net from -1 (nearly all against) to 1 (nearly all for), w its size in approval points, and the parts they liked and disliked most.
-function voterMood(P,pc,lean){const D=cl(.5+(lean||0)/200,.1,.9),L=[];let n=0,sum=0;
- for(const p of P||[]){let c=0;try{c=pc?pc(p):0}catch(e){}const it=voterItem(p,c);if(!it)continue;const[a,b,x,y]=it[0],v=it[1]*((a-b)*D+(x-y)*(1-D))/100;L.push([it[3],v*it[2],v]);n+=v*it[2];sum+=it[2]}
+function voterMood(P,pc,lean){const D=cl(.5+(lean||0)/200,.1,.9),L=[];let n=0,sum=0,size=0;
+ for(const p of P||[]){let c=0;try{c=pc?pc(p):0}catch(e){}const it=voterItem(p,c);size+=it?it[2]:lawBit(p,c);if(!it)continue;const[a,b,x,y]=it[0],v=it[1]*((a-b)*D+(x-y)*(1-D))/100;L.push([it[3],v*it[2],v]);n+=v*it[2];sum+=it[2]}
  const net=n/Math.max(1,sum),by=[...L].sort((a,b)=>b[1]-a[1]),t=by[0],b=by[by.length-1];
- return{net,w:+cl(2*(1+2*Math.min(0,Math.max(net,-.5)))+5*net,-2,5).toFixed(1),like:t&&t[2]>.1?t[0]:"",dis:b&&b[2]<-.1?b[0]:""}}
+ size=L.length||(P||[]).length?Math.min(1,size):1;
+ return{net,size,w:+cl(2*size*(1+2*Math.min(0,Math.max(net,-.5)))+5*net,-2,5).toFixed(1),like:t&&t[2]>.1?t[0]:"",dis:b&&b[2]<-.1?b[0]:""}}
 const voterMoodOf=(P,f)=>{const s=f?natView(h0()):h0();return voterMood(P,p=>stat(s,[p]),voterLean())};
 // The same reading as a clause for a sentence about the law; empty when voters have no strong view.
 const voterSay=m=>m.like&&m.dis?`voters liked ${m.like} but not ${m.dis}`:m.like?`voters liked ${m.like}`:m.dis?`voters did not want ${m.dis}`:"";

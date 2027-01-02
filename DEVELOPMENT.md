@@ -1,3 +1,12 @@
+## A governor answers for the state (2027-01-02)
+
+- Finding (career played by hand, then measured): a governor's approval moved about .7 of a point for each point of unemployment, forced budget cuts cost nothing, and a $20 million law earned most of what a $500 million law did.
+- Change: `econAppr` and `cutAppr` (office.js), `voterMood` sized credit (beliefs.js), `lawEcho` (congress.js). Now about 3.5 points for each point of unemployment; California's governor lost 3.9 from 2007 to 2010. Note: `docs/research/governor-approval.md`. Tests: `tests/governor-approval-0102.test.js`. Script: `tools/qa/play/governor-approval.js`.
+- One company's closing is its own size, up to about 5,000 jobs (`CLOMAX`, stories.js; `docs/research/plant-closings.md`). It was a share of the whole industry, 189,340 jobs in one case.
+- Poll Watch names every cause of approval in words (`pwKind`).
+- The odds of becoming President were measured again and two rival figures adjusted: 22 of 48 careers (`docs/research/road-to-the-presidency.md`).
+- Known limits: a governor who does nothing ends near 44%, below the real average of about 54%. A sitting President won again in 21 of 50 careers.
+
 ## Winning the presidency is earned (2027-01-02)
 
 - Finding: a script that always runs for the next office up became President in nearly every career measured (12 of 12 here, 15 of 15 in the finish-line check, 15 of 16 on the joined copy). Causes: rivals in the player's Senate and presidential primaries were unknowns with no money, backers or record; momentum from one race carried into the next; a strong public record gave votes while an opponent's record gave nothing.

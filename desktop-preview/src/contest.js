@@ -231,7 +231,7 @@ const doorShare=(C,s)=>s&&s.met&&doorRace(C)?Math.min(DOORMAX,s.met/doorVoters(C
 const holdExp=(C,x)=>C.seat&&C.seat===G.me&&C.k!=="pres"?Math.max(0,x):x;
 // The player's laws, service and friends among the interest groups count in November ("Public record", "Interest groups", "Experience"). An experienced opponent for President, senator or governor has a
 // record and friends too; before this they counted for nothing. It grows with years in office, each year adding less, the same curve as recTerm in the primary. Sizes are a judgment (docs/research/road-to-the-presidency.md).
-const RIVMEET={pres:1,uss:.95,gov:.95},RIVREC={pres:2.6,uss:1.5,gov:1.5};
+const RIVMEET={pres:1,uss:.95,gov:.95},RIVREC={pres:1.4,uss:1.5,gov:1.5};
 function rivalRecord(C,D,R,k){if(C.depth!==1||!RIVREC[k]||!D||!R||!(D.P||R.P))return 0;const o=D.P?R:D;if(C.seat===o)return 0;/* a sitting opponent already has "Incumbent's record" */return +((D.P?-1:1)*RIVREC[k]*(1-Math.pow(.85,Math.max(0,o.yrs||0)))).toFixed(2)}
 // Reach belongs to one campaign. Spending in the final rush creates exposure,
 // but cannot buy the relationships built at events or by field organizers.
@@ -310,7 +310,7 @@ function stdTerm(C){const k=C&&contestOffice(C),w=STDK[k];if(!w||typeof ready!="
 const prepTerm=s=>Math.min(2,s.prep||0)*.06;
 // A record helps, but each further law adds less than the one before (a primary voter knows a candidate for a few things, not for a list), and rivals for governor or President run on records of their own.
 const recLaws=n=>.45*(1-Math.pow(.6,Math.max(0,n)));
-const recTerm=(C,c)=>c.P?(appr()-50)/40+recLaws((G.me.acc||[]).length):C.k==="pres"||C.k==="gov"?+((C.k==="pres"?1:.25)*(1-Math.pow(.85,c.yrs||0))).toFixed(3):0;
+const recTerm=(C,c)=>c.P?(appr()-50)/40+recLaws((G.me.acc||[]).length):C.k==="pres"||C.k==="gov"?+((C.k==="pres"?.8:.25)*(1-Math.pow(.85,c.yrs||0))).toFixed(3):0;
 // Momentum belongs to one race: a round won carries into the next round of the same contest, never into another year's race.
 // It used to be kept on the person for life, so a career politician brought every primary they had ever won (docs/research/road-to-the-presidency.md).
 function pScore(C,c,p){const s=cs(C,c);return primScore(c,p)*.8+s.nid/100*1.4+s.fav/50+Math.log10(1+s.ad)*1.2+s.gnd/100*1.3+campaignReach(s)*.105+s.end*.5+(C.seat===c?incHold(c,C):0)+recTerm(C,c)+(c.P?stdTerm(C)-(C.away?AWAYPRIM:0):0)+(s.mo||0)-ageDoubt(c)*.4+prepTerm(s)-(psys(C)?1.2*Math.abs(c.ideo+C.dl/40*.6):0)}
