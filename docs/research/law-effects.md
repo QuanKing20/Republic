@@ -74,7 +74,7 @@ Simplifications, on purpose:
 - Pew says no more than about a quarter would cut any program, so 25 stands for "against" more spending. The poll's real figures are lower for popular programs.
 - Two figures are our estimates to fit the published totals: Democrats who want more immigration (41) and Republicans who want more business rules (6).
 - The game's $200,000 and up counts as "high income" (the poll asked about $400,000). Approval of legal marijuana stands in for ending arrests, and the question about corporate carbon taxes for the power-plant carbon price.
-- A law no poll covers, such as state-built homes, leaves voters neutral; the player still gets a little credit for getting something done.
+- A law no poll covers, such as state-built homes, leaves voters neutral; the player still gets a little credit for getting something done. Since 2027-01-02 that credit (up to 2 points) follows the size of the law, as the reaction always did: $30 a person or more counts in full, a law that is not about money counts in full, and nothing counts for less than 15%. A promise kept in the platform is sized the same way.
 - Voters are the district for a member, the state for a governor and the nation for a President, split by party lean. Independents are not separate.
 - How many approval points a reaction is worth (from -2 to +5) is a game choice, set so an ordinary popular law gives about what every law gave before (+3).
 

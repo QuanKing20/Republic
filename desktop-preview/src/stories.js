@@ -44,6 +44,10 @@ function sxSettleRetention(s,lost){
   (refund?" The reserve recovered "+sxM(refund)+".":"");
 }
 // ============================================================ major employer in trouble
+// One company's closing is a few thousand jobs at most: the beef plant closed in Lexington, Nebraska, in January 2026 had about 3,200 (docs/research/plant-closings.md). Until 2027-01-02
+// the size was a share of the state's whole industry, 36,840 factory jobs in Ohio and 189,340 office jobs in California at one firm.
+// So it is the size of the company itself, bending toward CLOMAX.
+const CLOMAX=5000;
 STY.clo={title:s=>`${sxWho(s,"b").nm} weighs closing its ${sn(s.sc)} operations`,
  scan(){
   const o=[];
@@ -60,7 +64,7 @@ STY.clo={title:s=>`${sxWho(s,"b").nm} weighs closing its ${sn(s.sc)} operations`
  },
  mk(st,i,gap=0){const s=G.S[st],z=s.ec.ind[i],dv=sxDrv(st,i);let b=G.sx.biz.filter(x=>x.st==st&&x.ind==i).sort((a,c)=>c.emp-a.emp)[0]||sxNewBiz(st,i);const emp=s.pop*1e6*s.ls*(1-s.u/100)*z.sh;
   // A missed contract affects this supplier, not the statewide minimum for a major closure.
-  const jobs=gap?b.emp:Math.max(150,Math.round(Math.min(Math.max(b.emp,emp*.05),emp*.14)/10)*10);
+  const jobs=gap?b.emp:Math.max(150,Math.round(Math.min(CLOMAX*(1-Math.exp(-b.emp/CLOMAX)),emp*.14)/10)*10);
   if(!gap)b.emp=Math.max(b.emp,jobs);
   const g=sxGov(st);
   const t=sxMake("clo",st,{b:{k:"b",id:b.id},g:{k:"p",id:g.id},u:{k:"g",id:IGRP[IND[i][0]]=="lab"?"lab":"lab"}},{i,jobs,...(gap?{contractGap:gap}:{}),drv:gap?"demand":dv[0],inc:0,meet:0,pr:0,need:Math.round(jobs*(18+14*(1-z.d))/1000)},`${sxAutoBrief(st,i,b)}${gap?`A missed order puts about ${Math.round(gap*100)}% of the plant’s normal profit at risk. `:""}${IND[i][1]} margins in ${sn(st)} are ${f1(z.m)}% against a normal ${IND[i][4]}%: ${dv[2]}.`,{her:"Workers say they were the last to find out.",dis:"Business owners say the state’s costs left the company little choice."});

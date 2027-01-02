@@ -82,13 +82,13 @@ test("fees and signatures read on 2026-12-28: Alabama, Illinois, South Carolina,
   start("AR"); assert.equal(run('balText("ss")'), "a filing fee of about $2,500", "Democratic Party of Arkansas, July 31, 2023"); assert.equal(run('balText("gov")'), "a filing fee of about $5,000"); start("AR", { pt: "R" }); assert.equal(run('balText("gov")'), "a filing fee of about $40,000");
 });
 
-// A Mississippi primary for governor with three candidates; the player's strength is set so that the first ballot is known.
+// A Mississippi primary for governor with three candidates; the player's strength is set so that the first ballot is known. Strengths 0 to 2 give 12 or more runoffs since 2027-01-02 (momentum from an earlier race no longer counts); 2 to 4 gave three.
 const runoff = (sd, b) => { start("MS", { pt: "R", sd, nm: "Pat Vale", age: 44 }); run(`G.cash=900;G.me.nid=80;cdFile("gov");var rs=cs(G.camp,G.me);rs.nid=80;rs.end=${b};rs.gnd=60;rs.mo=${b};G.mm=[];tick(1);G.camp.log=G.camp.log.map(e=>({...e}))`); return JSON.parse(run("JSON.stringify(G.camp.prim.R)")); };
 const seen = () => run("JSON.stringify([G.mm,G.inbox.map(i=>[i.t,i.body]),G.camp.log,qrCamp({q:0})])");
 
 test("a runoff is told as a runoff, to the leader and to the second candidate", () => {
   let lead = 0, second = 0;
-  for (let sd = 1; sd <= 25; sd++) for (const b of [2, 3, 4]) {
+  for (let sd = 1; sd <= 25; sd++) for (const b of [0, 1, 2]) {
     const pr = runoff(sd, b), id = run("G.me.id"); if (pr.rounds.length < 2) continue;
     const at = pr.rounds[0].res.findIndex(x => x.id === id); if (at > 1) continue;
     assert.ok(pr.rounds[0].res[0].sh < 50, "a majority needs no runoff"); assert.equal(pr.rounds[1].res.length, 2);

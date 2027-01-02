@@ -1,3 +1,20 @@
+## A governor answers for the state (2027-01-02)
+
+- Finding (career played by hand, then measured): a governor's approval moved about .7 of a point for each point of unemployment, forced budget cuts cost nothing, and a $20 million law earned most of what a $500 million law did.
+- Change: `econAppr` and `cutAppr` (office.js), `voterMood` sized credit (beliefs.js), `lawEcho` (congress.js). Now about 3.5 points for each point of unemployment; California's governor lost 3.9 from 2007 to 2010. Note: `docs/research/governor-approval.md`. Tests: `tests/governor-approval-0102.test.js`. Script: `tools/qa/play/governor-approval.js`.
+- One company's closing is its own size, up to about 5,000 jobs (`CLOMAX`, stories.js; `docs/research/plant-closings.md`). It was a share of the whole industry, 189,340 jobs in one case.
+- Poll Watch names every cause of approval in words (`pwKind`).
+- The odds of becoming President were measured again and two rival figures adjusted: 22 of 48 careers (`docs/research/road-to-the-presidency.md`).
+- Second round of hand-play finds: a state's lean was counted twice in a race for President (`mid`, `termsOf`); seats in a legislature are won by no more than real ones (`legShare`; 127 Minnesota races in `docs/research/data/`); a President answers for jobs (`PRESJOBS`); election night names the opponent's gains as the opponent's (`RIV_WORD`). Tests: `tests/second-round-0102.test.js`. A party stands behind its own President (`ownPresident`, docs/research/presidential-reelection.md). Odds on fresh careers: 20, 25 and, with that, 22 of 48; 89 of 192 over all batches.
+- Known limits: a governor who does nothing ends near 44%, below the real average of about 54%. A sitting President won again in 21 of 50 careers.
+
+## Winning the presidency is earned (2027-01-02)
+
+- Finding: a script that always runs for the next office up became President in nearly every career measured (12 of 12 here, 15 of 15 in the finish-line check, 15 of 16 on the joined copy). Causes: rivals in the player's Senate and presidential primaries were unknowns with no money, backers or record; momentum from one race carried into the next; a strong public record gave votes while an opponent's record gave nothing.
+- Change (`desktop-preview/src/contest.js`): known rivals in Senate primaries (`senateRivals`), home-state and party backing for both sides (`homeBacking`, `partyUnites`), "Opponent's record" as a vote term (`rivalRecord`), rivals hold their own town halls (`RIVMEET`), momentum belongs to one race. The defeat card names what hurt most and what the player could do better (`lossWhy` in `career.js`).
+- Measured after: President in 26 of 48 careers; 27% of tries for President won; a sitting President won again 11 of 22 times. Rules, sources, simplifications and the full table: `docs/research/road-to-the-presidency.md`. Tests: `tests/road-to-presidency.test.js`.
+- Known limits: the sizes of these terms are set by measurement, not by a source; the slower script won in only 1 of 16 careers. One test is red on this change: `casting-careers.test.js`, Georgia seed 10, where a committee chair has no portrait from quarter 63. The elections fall differently there; over 36 long careers the gaps are no more frequent than before (353 quarters against 443). A larger hold-back was tried and only moved the gap to people met earlier, so it was taken out; the question goes to the owner.
+
 ## The rules are true (2027-01-02)
 - Every mark "to verify" in the notes and code was read (141) and settled, moved to a listed simplification, or named as open: [docs/research/rules-check-2027-01.md](docs/research/rules-check-2027-01.md).
 - A state chamber now passes a bill by the home state's own rule (`PASSP`, `passRule`, `carried(ch, r, provisions)`, `passLab` for the words). Seventeen states count those voting or present. The roll call keeps its rule (`pr`), so an older career's record does not change. Sources for all 50: docs/research/state-votes.md; test: tests/state-votes.test.js.

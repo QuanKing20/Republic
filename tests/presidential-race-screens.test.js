@@ -3,7 +3,7 @@
 const test=require("node:test"),assert=require("node:assert/strict"),{newGame}=require("./desktop-hourly-harness.js");
 // A sitting governor files for president and, when asked, is carried to the general election.
 const start=(sd,pt="D")=>{const g=newGame("PA",pt,sd);g.run(`(()=>{const me=G.me,ix=G.leg.findIndex(m=>m.P);retire(G.gov,"left");seatIn(G.leg,ix,{w:freshFor("SH",me.dl,me.p)},G.leg[ix],"SH");setExec("gov",me,"left");me.tm=1;G.off=1;me.nid=40;tick(1);G.inbox=[]})()`);return g};
-const general=g=>g.run(`(()=>{setRun("pres");for(let i=0;i<8&&G.camp&&G.camp.ph==="prim"&&!G.camp.dead;i++){const s=cs(G.camp,G.me);s.end=3;s.nid=95;s.gnd=90;G.inbox=[];G.mm=[];tick(1)}return !!(G.camp&&!G.camp.dead&&G.camp.ph!=="prim"&&!G.camp.res)})()`);
+const general=g=>g.run(`(()=>{setRun("pres");for(let i=0;i<8&&G.camp&&G.camp.ph==="prim"&&!G.camp.dead;i++){const s=cs(G.camp,G.me);s.end=3;s.nid=95;s.gnd=90;G.inbox=[];G.mm=[];tick(1)}return !!(G.camp&&G.camp.k==="pres"&&inRace(G.camp)&&!G.camp.dead&&G.camp.ph!=="prim"&&!G.camp.res)})()`);// a nomination can be lost since 2027-01-02, so callers try several careers
 
 test("one figure for how many voters nationwide know a governor, before and after filing",()=>{
  const g=start(5),a=JSON.parse(g.run(`JSON.stringify([pwNidFor("pres"),viab("pres").items.find(i=>i.t==="National name recognition").have])`));
@@ -50,7 +50,7 @@ test("the bottom bar never names another election while the player is running, o
  g.run("G.me.tm=2");assert.equal(g.run("ownElecLab(calendar()[0])"),"");g.run(`G.me.tm=1;setRun("pres")`);assert.equal(g.run("ownElecLab(calendar()[0])"),"");
 });
 test("the quarter report keeps the race standing when it has not moved, and tells the campaign in the past tense",()=>{
- const g=start(13);assert.ok(general(g));
+ let g=null;for(let sd=13;sd<25&&!g;sd++){const x=start(sd);if(general(x))g=x}assert.ok(g,"one of twelve careers is nominated");
  const r=JSON.parse(g.run(`(()=>{const s0=qrSnap();G.camp.log.unshift({q:G.n.q,t:"you pitch local papers, radio and stations"},{q:G.n.q,t:"volunteers knock on doors for you"},{q:G.n.q,t:"Ann Example attacks you on low approval"});const r=qrBuild(s0,1,0,[],"");return JSON.stringify([r.rows.map(x=>x.lab),r.camp])})()`));
  assert.ok(r[0].includes("Projected electoral votes"),r[0].join());assert.match(r[1],/You pitched local/);assert.match(r[1],/Volunteers knocked on doors/);assert.match(r[1],/attacked you on low approval/);
 });

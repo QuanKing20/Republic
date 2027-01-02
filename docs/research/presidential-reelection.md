@@ -54,3 +54,30 @@ In life 15 of 21 won again (71%), and approval in June of the election year aver
 - A President who ignores every card is refused the nomination in 3 of 99 careers. No sitting President who sought it has been since 1884; in practice the weak ones (1952, 1968) stepped aside.
 - No steady decline over the term is built in.
 - A floor: under 35% each further loss counts for less, and approval never goes below 20% (`apprLow`, office.js). Gallup's lowest reading for any President is 22%, Truman, 9 to 14 February 1952: [Gallup, "Update on Gallup's Lowest Presidential Job Approval Rating"](https://news.gallup.com/poll/23302/Update-Gallups-Lowest-Presidential-Job-Approval-Rating.aspx), opened 2026-12-28. 35 and the way losses shrink are our own choice. Governors have no such floor; no source for them has been opened.
+
+## A party behind its own President (2027-01-02)
+Found in careers played by hand and in the long-run script: Presidents with 54% and 55% approval trailed in the polls.
+
+Opened 2027-01-02:
+- Gallup's table: https://news.gallup.com/poll/311825/presidential-job-approval-related-reelection-historically.aspx : "all incumbents with an approval rating of 50% or higher have won reelection". Last reading before the vote: Eisenhower 68, Carter 37, Reagan 58, George H. W. Bush 34, Clinton 54, George W. Bush 48, Obama 52.
+- Popular vote in those seven elections: https://en.wikipedia.org/wiki/List_of_United_States_presidential_elections_by_popular_vote_margin . Worked out from the two: a President at 50% approval gets 52.2% of the two-party vote, and each point of approval goes with .42 points of vote.
+- The Republican National Committee gave Trump an informal endorsement on January 25, 2019 and voted him "undivided support" the next month: https://en.wikipedia.org/wiki/2020_Republican_Party_presidential_primaries
+
+Cause: when nominations were settled, a party lined up behind the challenger (`partyUnites`, contest.js) but never behind a player who was President. That cost about 1.7 points. Now it does both (`ownPresident`), by the same draw. Only a sitting President gets this; every other player still asks for endorsements by hand.
+
+| Second terms, same 140 or so careers | Before | Now |
+|---|---|---|
+| Won with 50% approval or more | 35 of 54 | 39 of 54 |
+
+On 137 other careers, with the national vote counted this time:
+
+| | Real, seven elections | Game, party's first term | Game, party's third term or later |
+|---|---|---|---|
+| Vote at 50% approval | 52.2% | 53.3% | 49.5% |
+| Vote for each point of approval | .42 | .50 | .56 |
+| Won at 50% or more | 5 of 5 | 45 of 47 | 9 of 15 |
+
+So approval was not made to count for more: it already counts a little more than in life. The losses that remain at 50% or more are mostly Presidents whose party is asking for a third term or later (`time-for-change.md`). Of the seven, only George H. W. Bush stood in that place, at 34%, so there is no real case to compare.
+
+Simplification: a challenger's party and the President's get the same draw, though a party that fought over its nomination may unite less.
+

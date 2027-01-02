@@ -45,9 +45,20 @@ const apprX=()=>cl(Math.round(50+(G.pub||[]).reduce((a,e)=>a+(e.k=="econ"?0:wt(e
 // Voters hold whoever runs an economy to account for it: a governor for the state's, a president for the nation's. Each quarter the sentiment index of that economy (the same
 // one the election reads: wages against prices and jobs) is added to approval as an "econ" event. A governor is held less responsible than a president (state economies follow
 // the nation, so 0.6 of it). Everyone else is judged on their own record. Pure with respect to random numbers; writes only G.pub. The text appears once a year so the lists stay readable.
-function econAppr(){if(G.off!=1&&G.off!=2)return;const gv=G.off==1,s=gv?G.S[G.home]:G.n;if(!s||!Number.isFinite(s.mood))return;const w=+(.5*(gv?.6:1)*s.mood).toFixed(2);if(Math.abs(w)<.05)return;
+// A governor also answers for jobs themselves: California from January 2007 to January 2010 went from 4.9% to 12.4% unemployment and its governor from 61% to 32% approval, 3.9
+// points for each point of joblessness, and a study of many states found about 3.4 (docs/research/governor-approval.md). GOVJOBS and the sentiment index together give about 3.3.
+// A President answers for the nation's jobs too: Reagan went from 60% to 37% between July 1981 and January 1983 while unemployment rose from 7.2% to 10.4%, and back to 52 to 55% as it
+// fell to 7.5% (docs/research/presidential-approval.md). With the doubling of a President's news and the sentiment index, .8 makes about 4 points for each point.
+const GOVJOBS=2.6,PRESJOBS=.8;
+function econAppr(){if(G.off!=1&&G.off!=2)return;const gv=G.off==1,s=gv?G.S[G.home]:G.n;if(!s||!Number.isFinite(s.mood))return;const H=gv?null:s.hist||[],du=gv?(Number.isFinite(s.du)?s.du:0):H.length>1?s.u-H[H.length-2][4]:0,w=+(.5*(gv?.6:1)*s.mood-(gv?GOVJOBS:PRESJOBS)*du).toFixed(2);if(Math.abs(w)<.05)return;
  const where=gv?sn(G.home):"the nation",ue=`unemployment is ${f1(s.u)}%`+(gv?"":`, inflation ${f1(G.n.inf)}%`);
- pub("econ",w,G.n.q%4==0?(s.mood>=.6?`The economy of ${where} is strong: ${ue}`:s.mood<=-.6?`The economy of ${where} is weak: ${ue}`:`The economy of ${where} is steady: ${ue}`):"")}
+ const u0=gv&&(s.hist||[]).length>4?s.hist[s.hist.length-5][0]:s.u,yd=Math.round(s.u*10)/10-Math.round(u0*10)/10;/* a year's change in jobs is the news when it is half a point or more */
+ pub("econ",w,G.n.q%4==0?(Math.abs(yd)>=.5?`Unemployment in ${where} ${yd>0?"rose":"fell"} from ${f1(u0)}% to ${f1(s.u)}% in a year`:s.mood>=.6?`The economy of ${where} is strong: ${ue}`:s.mood<=-.6?`The economy of ${where} is weak: ${ue}`:`The economy of ${where} is steady: ${ue}`):"")}
+// When the reserve is gone the balanced-budget rule cuts every program (stepS, economy.js), and residents blame the governor: Connecticut's fell from 32% to 24% over the eight months
+// of an $820 million cut. .35 of a point for each percent cut, 3 points a quarter at most. The text appears when cuts start and once a year after that.
+const GOVCUT=.35;
+function cutAppr(h){if(G.off!==1||!(h.cutq>.01))return;const k=h.cutn||1;
+ pub("budget",-Math.min(3,+(GOVCUT*100*h.cutq).toFixed(2)),k===1?`The reserve ran out and every state program was cut`:k%4===0?`State programs are still being cut to balance the budget`:"")}
 // Standing for keeping promises counts only the last six years (credOf), the same window colleagues use when they decide whether to trust a commitment.
 // The lifetime tally G.rep is kept for the record, but it must not follow a member forever: a record repaired by keeping your word is repaired.
 const word=()=>{const c=credOf();return(c.k+1)/(c.k+c.b*2+2)};
