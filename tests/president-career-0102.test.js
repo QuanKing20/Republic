@@ -69,3 +69,12 @@ test("a sentence said twice in one report line is said once", () => {
   const r = career({ st: "OH", sd: 7 }); assert.equal(r(`onceSay("You sat it out. The U.S. House voted. You sat it out.")`), "You sat it out. The U.S. House voted.");
   assert.equal(r(`agNm("S","com")`), "State Department of Commerce");
 });
+test("a sitting President gets no petition names for an office they once thought about", () => {
+  const r = career({ st: "OH", sd: 7 }); r("filingOpen=()=>true;G.camp=null;G.run='none';G.me.ptk='ss';G.me.pet={};");
+  const n = off => J(r, `G.off=${off};G.me.pet={};balVolTick();return G.me.pet.ss||0`); assert.ok(n(0) > 0, "a State House member may collect for the State Senate"); assert.equal(n(2), 0);
+});
+test("a rule approved by this President is not proposed again in the same presidency", () => {
+  const r = career({ st: "OH", sd: 7 }); r(`setExec("pres",G.me,"defeated");G.me.tm=1;G.off=2;syncSeat();exStale();G.me.fd={q:G.n.q,off:2}`);
+  const o = J(r, `const a=agOf("F","hou"),L=exRules("F",a),R=L[0];exRuleSet("F",R,1);G.n.q+=30;const again=exRules("F",a).some(x=>x[0]===R[0]);G.me.fd.q=G.n.q;return{n:L.length,again,next:exRules("F",a).some(x=>x[0]===R[0])}`);
+  assert.ok(o.n > 0); assert.equal(o.again, false); assert.equal(o.next, true, "a later presidency may take it up again");
+});
