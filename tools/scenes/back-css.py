@@ -1627,7 +1627,7 @@ c+=R("""
 c+='@media (max-height:760px){'+R("""
 .lgx-own .bc>.stg {margin:0}
 """,KP('Legislature',60))+R("""
-.ch76-lead>h3 {max-width:none;font-size:27px;line-height:34px;text-wrap:nowrap}
+.ch76-lead>h3 {max-width:none;font-size:27px;line-height:34px;white-space:normal;text-wrap:balance}
 .ch76-lead>p {margin:2px 0 4px;font-size:16px}
 .ch76-lead {padding:0;margin:0;min-height:0;display:block}
 .c107-metrics {margin:0 0 8px}
@@ -1987,7 +1987,7 @@ c+='@media (min-width:1000px) and (max-height:760px){'+R("""
 # Energy: what can be done stands under the sentence that asks for it
 c+='@media (min-width:1240px) and (min-height:761px){'+R("""
 .ch76-lead {grid-template-columns:minmax(0,1fr)}
-.ch76-lead>h3 {font-size:36px;line-height:42px;max-width:none;white-space:nowrap}
+.ch76-lead>h3 {font-size:36px;line-height:42px;max-width:none;white-space:normal;text-wrap:balance}
 .ch76-lead>.ch76-act {grid-column:1;grid-row:3;flex-direction:row;width:auto;justify-self:start;gap:12px}
 .ch76-lead>.ch76-act>button {width:auto;padding-inline:22px}
 """,KP('Energy',61))+'}\n'
@@ -2553,7 +2553,8 @@ c+='@media (min-width:1240px){'+R("""
 .rk-next {min-height:0;padding-bottom:14px}
 .vs-verdict {margin:20px 0 16px}
 """,KP('Elections',86))+R("""
-.xg-from>.xg-sh>h3 {font-size:20px;line-height:26px;white-space:nowrap}
+.xg-from>.xg-sh {min-width:0}
+.xg-from>.xg-sh>h3 {font-size:20px;line-height:26px;white-space:normal;text-wrap:balance}
 """,KP('Executive',86))+R("""
 #cp-first-t {font-size:22px;line-height:28px}
 """,KP('History',86))+'}\n'

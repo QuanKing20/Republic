@@ -1,3 +1,6 @@
+## No words past the right edge (2027-01-02)
+- Energy's headline wraps when it is long (it was held on one line and ran off the edge at 1138x613 in 14 states and at 778x745 in 30), and Executive's line about the weakest department wraps so "Open the governor's file" stays whole. Source: tools/scenes/back-css.py. Test: tests/launcher-words-inside-0102.test.js measures the words of every page in five states at both sizes.
+
 ## Round seventeen: every page's second views (2027-01-02)
 
 - **Poll Watch could not be read.** Redrawing the Press page gave all four papers light paper, but Poll Watch kept its cream words. No test opened it. All three parts and all four charts now use dark ink, and the bars and lines dark colors.
