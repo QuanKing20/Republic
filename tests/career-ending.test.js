@@ -185,6 +185,19 @@ test("the last page is a book: parts are shared over as few pages as fit, none i
 
 test("a law says what it does, and an act passed again and again is added up", () => {
   const g = start(); g.run(`(()=>{const s=h0();G.me.acc=[];for(let i=0;i<3;i++){const P=[{t:"sp",k:"inf",d:2}],L=enact(s,{p:P,t:"Roads and Bridges Act"},"Roads and Bridges Act",G.n.q);G.me.acc.push({q:G.n.q,t:"Roads and Bridges Act",iss:["inf"],ch:"SH"})}})()`);
-  const h = g.run("epLawsH()"); assert.match(h, /<small>The three together add about \$[\d.]+ (million|billion) a year for infrastructure\.<\/small>/);
-  const one = g.run("D({t:'sp',k:'inf',d:6},h0())"); assert.ok(h.includes("The three together " + one), "three times two points is six points");
+  const h = g.run("epLawsH()"); assert.match(h, /three of them/); assert.match(h, /<small>About \$[\d.]+ (million|billion) more a year for infrastructure\.<\/small>/);
+  const one = g.run("D({t:'sp',k:'inf',d:6},h0())").match(/\$[\d.]+ \w+/)[0]; assert.ok(h.includes(one), "three times two points is six points");
+});
+
+test("every part of the last page has a picture of its own that the game ships, and the farewell has the evening or the flag at wide-flag", () => {
+  const g = start(); g.run("epDo('now')"); const h = g.run("epPageH()"), rooms = [...h.matchAll(/class="ep-b" data-room="([^"]+)"/g)].map(m => m[1]);
+  assert.ok(new Set(rooms).size >= 3, rooms.join()); assert.equal(rooms.at(-1), "wide-evening");
+  for (const k of rooms) assert.ok(h.includes(`<div class="ep-rm" data-room="${k}"`) && g.run(`scenePaintH(${JSON.stringify(k)})`).includes(k + ".webp"), k + " draws nothing");
+  g.run("G.epi.how='died'"); assert.match(g.run("epPageH()"), /data-room="wide-flag"/); assert.ok(g.run("scenePaintH('wide-flag')"));
+  for (const k of ["wide-river", "wide-street", "national-atlas"]) assert.ok(g.run(`scenePaintH("${k}")`), k);
+});
+
+test("two raises of the minimum wage read as one sum", () => {
+  const g = start(); g.run(`(()=>{const s=h0();G.me.acc=[];for(let i=0;i<2;i++){enact(s,{p:[{t:"mw",d:1}],t:"Living Wage Act"},"Living Wage Act",G.n.q);G.me.acc.push({q:G.n.q,t:"Living Wage Act",iss:["wel"],ch:"SH"})}})()`);
+  assert.match(g.run("epLawsH()"), /Raised the minimum wage by \$2\.00 in all, to \$[\d.]+\./);
 });

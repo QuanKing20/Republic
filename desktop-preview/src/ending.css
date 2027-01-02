@@ -5,7 +5,7 @@ html body .op .ep{position:relative;height:var(--high);width:100%;display:grid;o
 /* the place, seen clearly, and the portrait on it as a framed picture: at full size the painting showed its flaws (two picture reviewers, 2027-01-02) */
 .ep .pr-room{z-index:0}
 /* beside the portrait, not behind it */
-.ep .pr-room .pr-paint{object-position:64% 50%}
+.ep .pr-room .pr-paint{object-position:64% 50%}.ep-poster.ep-at-campaign-hq .pr-room .pr-paint{object-position:75% 50%}.ep-rm[hidden]{display:none}
 .ep-poster.ep-at-president-office .pr-room .pr-paint{object-position:77% 50%}
 .ep .pr-room:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a0e15 9%,#0a0e15e0 24%,transparent 46%)}
 .ep-poster{position:relative;grid-area:poster;overflow:hidden;background:#0a0e15;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(18px,2.2vw,42px) clamp(18px,2.8vh,34px)}
@@ -117,7 +117,7 @@ html body .op .ep .ep-races li{grid-template-columns:minmax(150px,220px) minmax(
 html body .op .ep .ep-more{margin-left:auto;color:var(--accent)}html body .op .ep .ep-more+.ep-go{margin-left:8px}html body .op .ep .ep-more[hidden]{display:none}html body .op .ep .ep-more[hidden]+.ep-go{margin-left:auto}
 /* the last page is a book: see epLay() */
 html body:has(.op .ep) #rp-build{visibility:hidden} /* the test label has no business on a farewell, as on the screens before the game */
-.ep-book{display:flex;flex-direction:column;justify-content:safe center;gap:clamp(26px,4.4vh,46px);padding-top:clamp(18px,3.4vh,40px);padding-bottom:clamp(18px,3.4vh,40px)}
+.ep-last .ep-book{justify-content:safe center}.ep-book{display:flex;flex-direction:column;gap:clamp(26px,4.4vh,46px);padding-top:clamp(18px,3.4vh,40px);padding-bottom:clamp(18px,3.4vh,40px)}
 .ep-b{display:flow-root;flex:0 0 auto;width:100%}.ep-b[hidden]{display:none}
 .ep-b>section:first-child,.ep-b>.ep-two:first-child{margin-top:0!important;padding-bottom:0}
 .ep-count{margin-left:auto;font:400 1rem/1.3 var(--sans);color:#d0c6b3;padding:0 8px}
@@ -130,3 +130,20 @@ html body .op .ep .ep-count~.ep-go{margin-left:8px}html body .op .ep .ep-bar [hi
 .ep-bar button,.ep-count{white-space:nowrap}.ep-two>div[hidden]{display:none}.ep-b .ep-two>div>section:first-child{margin-top:0!important}
 /* a large window gets larger words, not more empty page */
 @media(min-width:1280px) and (min-height:800px){.ep-book.ep-big>.ep-b{zoom:1.18}html body .op .ep.ep-rank3 h1{font-size:clamp(2.7rem,calc(var(--u)*62),4.4rem)}}
+/* after the first page the picture has the poster to itself */
+.ep-bare .ep-face{display:none}
+.ep-poster.ep-at-wide-river .pr-room .pr-paint{object-position:66% 50%}.ep-poster.ep-at-wide-street .pr-room .pr-paint{object-position:80% 50%}.ep-poster.ep-at-legislative-chamber .pr-room .pr-paint{object-position:74% 50%}.ep-poster.ep-at-people-hall .pr-room .pr-paint{object-position:60% 50%}
+/* the farewell: one picture over the whole window, the words on its dark side */
+html body .op .ep.ep-last{grid-template-columns:minmax(0,47%) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"page ." "bar bar"}
+.ep-last .ep-poster{grid-area:1/1/-1/-1}.ep-last .ep-plate{display:none}
+.ep .ep-last .pr-room:after,.ep.ep-last .pr-room:after{background:linear-gradient(90deg,#0a0e15f2 0,#0a0e15cc 30%,#0a0e1566 46%,transparent 62%),linear-gradient(0deg,#0a0e15 0,transparent 24%)}
+.ep.ep-last .pr-room .pr-paint,.ep.ep-last .ep-poster .pr-room .pr-paint{object-position:100% 50%}
+.ep.ep-last .ep-bar{background:none;border-color:transparent}
+html body .op .ep.ep-last h2{font-size:clamp(2rem,calc(var(--u)*50),3.2rem);margin-bottom:16px}
+html body .op .ep.ep-last .ep-after p{font-size:clamp(1.24rem,calc(var(--u)*24),1.6rem);line-height:1.55}
+html body .op .ep .ep-after .ep-sign{margin-top:28px;font:400 1.06rem/1.5 var(--sans);color:#eadfcb}html body .op .ep.ep-last .ep-after .ep-sign{font:400 1.06rem/1.5 var(--sans)}
+.ep-sign b{display:block;font:400 1.5rem/1.3 var(--serif);color:var(--ink)}
+@media(max-width:860px){html body .op .ep.ep-last{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"page" "bar"}.ep-last .ep-book{justify-content:flex-end}.ep.ep-last .pr-room:after{background:linear-gradient(0deg,#0a0e15 0,#0a0e15eb 46%,transparent 72%)}.ep.ep-last .ep-poster .pr-room .pr-paint{object-position:78% 50%}}
+/* one or two people have room for a larger picture */
+@media(min-width:1280px) and (min-height:800px){html body .op .ep .ep-people:not(:has(figure:nth-child(3))) figure{grid-template-columns:132px minmax(0,1fr);gap:24px}html body .op .ep .ep-people:not(:has(figure:nth-child(3))) figure>:is(img,svg){width:132px!important;height:160px!important}.ep-people:not(:has(figure:nth-child(3))) q{font-size:1.32rem}.ep-people:not(:has(figure:nth-child(3)))>div{gap:28px}}
+html body .op .ep.ep-last .ep-after p{text-wrap:wrap}@media(min-width:861px){html body .op .ep.ep-last{grid-template-columns:minmax(0,43%) minmax(0,1fr)}}

@@ -53,15 +53,15 @@ const SCENE_PAINT = {
     "file": "president-office.webp",
     "width": 1600,
     "height": 900,
-    "bytes": 56252,
-    "sha256": "08f089ffd1d29efdc75744217fe23040efcaa4d165a95cac0ed8d0fde3530a0a"
+    "bytes": 55254,
+    "sha256": "c4f445798f8a718cfc1a48e9da959443434a65e920217e4cbbfb5494214c31a5"
   },
   "campaign-hq": {
     "file": "campaign-hq.webp",
     "width": 1600,
     "height": 900,
-    "bytes": 54954,
-    "sha256": "048ebcb1bddcae8f7c26af60a1784001423cabbddb54e63122a3c620e2923804"
+    "bytes": 57602,
+    "sha256": "1fb546f7f80f2ba1c84494f868bc0c5e6fa7c3fcd4dd865a71213f718ecc1aa2"
   },
   "legislative-chamber": {
     "file": "legislative-chamber.webp",
@@ -328,5 +328,19 @@ const SCENE_PAINT = {
     "height": 300,
     "bytes": 47682,
     "sha256": "6e1e24f04ef1f83f1f8cb9a33fec87797ed2b09c01a5312895b4c252c7356955"
+  },
+  "wide-evening": {
+    "file": "wide-evening.webp",
+    "width": 2400,
+    "height": 1350,
+    "bytes": 259530,
+    "sha256": "f44817c77814c99af9b5518c72c078f1aaf39dea1ddb4263c451e39f9d5ffb7f"
+  },
+  "wide-flag": {
+    "file": "wide-flag.webp",
+    "width": 2400,
+    "height": 1350,
+    "bytes": 275568,
+    "sha256": "6d6c1eea27c8bb193fb5975a7d4850e712ab3548a8ecc39fdaa15fbb67844e6d"
   }
 };

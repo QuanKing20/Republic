@@ -1,6 +1,6 @@
 "use strict";
 // The places behind a whole panel, 1800 by 760, in the manner of wide.js: flat planes, three values to a surface, one light. The subject stands right of the middle and in the upper half; cards cover the rest.
-const { R, C, EL, P, L, N, G } = require("./draw.js");
+const { R, C, EL, P, L, N, G, tree, flagWave } = require("./draw.js");
 module.exports = ({ S, op, grad, glow, U, rn, seed, head, crowd, books, shelf, flag, spot, buntings, frame, lampG }) => {
   const W = 1800, H = 760, full = f => R(0, 0, W, H, f);
   const sky = (a, b) => full(U("sky")) + N(6, i => op(.16, P(`M${i * 360 - 200} 0h180l-420 ${H}h-180z`, i % 2 ? a : b)));
@@ -187,4 +187,23 @@ module.exports = ({ S, op, grad, glow, U, rn, seed, head, crowd, books, shelf, f
     + R(1470, -20, 330, 300, "#8f6140") + R(1486, -20, 298, 284, U("sk")) + G(1640, 262, 1, P("M-120 0v-40h240V0z", "#e9dfc6") + P("M0-40h120V0H0z", "#cfc2a2") + R(-62, -66, 124, 28, "#f3ead2") + N(7, i => R(-56 + i * 18, -62, 6, 24, "#b9ab88")) + P("M-46-66q0-62 46-62t46 62z", "#f3ead2") + P("M0-128q46 0 46 62H0z", "#d3c5a3") + R(-7, -146, 14, 20, "#e9dfc6") + R(-1.500, -166, 3, 22, "#c99a47")) + R(1628, -20, 9, 284, "#8f6140") + R(1486, 92, 298, 7, "#8f6140") + R(1456, 262, 358, 14, "#a0673d")
     + G(1930, 148, .92, C(0, 0, 84, "#c99a47") + C(0, 0, 76, "#24466b") + C(0, 0, 54, "#efe3c8") + N(13, i => { const t = i * Math.PI * 2 / 13; return C(65 * Math.cos(t), 65 * Math.sin(t), 4, "#efe3c8"); }) + P("M-34 22h68v8h-68zM-24 22V-4h8v26zM-4 22V-4h8v26zM16 22V-4h8v26zM-36-8L0-32 36-8z", "#24466b"))
     + G(2150, 300, 1, R(-50, -76, 100, 76, "#7f5334") + R(-58, -86, 116, 12, "#a0673d") + P("M-40-86q2-36 28-42v-16h24v16q26 6 28 42z", "#e6dcc3") + P("M0-144h12v16q26 6 28 42H0z", "#c2b593") + EL(0, -172, 27, 34, "#e6dcc3") + P("M0-206a27 34 0 0 1 0 68z", "#c2b593") + P("M-29-178q-2-34 29-34t29 34l-8-12q-22-8-42 0z", "#d3c5a3") + P("M-3-176h-8l4 14h8z", "#c2b593")) + shelf(2270, -40, 200, 4, 82, 77) + R(0, 284, 2400, 16, "#24150d") };
+
+  // The same cottage at nightfall, for the last page of a career: the lamps are lit and somebody sits at the window.
+  S["wide-evening"] = { w: 1600, h: 900, d: () => "", s: () => { const pane = (x, y, w, h, lit) => R(x - 7, y - 7, w + 14, h + 14, "wood") + R(x, y, w, h, lit ? "gold" : "ink") + R(x + w / 2 - 2, y, 4, h, "wood") + R(x, y + h / 2 - 2, w, 4, "wood");
+    return R(0, 0, 1600, 900, "deep") + P("M0 300Q800 190 1600 300V900H0z", "navy") + P("M0 420Q800 330 1600 420V900H0z", "blue") + P("M0 520Q800 450 1600 520V900H0z", "#8a5a55") + P("M0 575Q800 520 1600 575V900H0z", "#c98a5a") + C(300, 150, 34, "cream") + C(316, 142, 30, "deep")
+    + [[90, 90], [205, 250], [420, 70], [560, 190], [700, 60], [1420, 90], [1540, 190], [860, 130]].map(([x, y]) => C(x, y, 2.6, "cream")).join("")
+    + P("M0 640Q240 540 520 610T1100 600 1600 590V900H0z", "ink") + P("M0 690Q500 610 1600 640V900H0z", "#16322f")
+    // the house: gable, side wall in shade, chimney with a little smoke
+    + R(1262, 196, 44, 100, "dark") + L("M1284 180q-26-26 2-50t-6-54", "steel", 7) + P("M826 356 1080 122l254 234z", "dark") + P("M862 356 1080 156l218 200z", "#b9a98c") + P("M1080 122l254 234h60L1146 122z", "ink") + R(862, 352, 498, 300, "#b9a98c") + R(1270, 352, 90, 300, "#8d7f68")
+    + pane(1046, 238, 68, 92, true) + pane(1290, 400, 44, 104, false)
+    // the big front window and the person at it, seen from behind the lamp
+    + R(886, 396, 150, 150, "wood") + R(894, 404, 134, 134, "gold") + P("M894 404h30q2 70-16 134h-14z", "cream") + P("M1028 404h-30q-2 70 16 134h14z", "cream") + C(964, 462, 19, "dark") + P("M928 538q0-54 36-54t36 54z", "dark") + R(959, 404, 4, 20, "wood") + P("M944 424h34l8 16h-50z", "cream")
+    // porch
+    + P("M1040 430h350l44 42h-430z", "dark") + R(1004, 470, 430, 11, "wood") + R(1060, 481, 330, 172, "#3a4f5f") + R(1130, 500, 74, 153, "rust") + R(1142, 512, 50, 50, "gold") + C(1194, 584, 5, "gold") + pane(1244, 510, 84, 68, true) + R(1100, 496, 12, 20, "gold") + [1026, 1216, 1400].map(x => R(x, 481, 13, 176, "cream")).join("") + R(1216, 590, 190, 8, "cream") + N(13, i => R(1230 + i * 14, 598, 5, 50, "cream")) + R(1004, 648, 430, 16, "wood") + R(1118, 664, 98, 14, "sand") + R(1108, 678, 118, 14, "cream")
+    // light from the door and the window on the grass, the path, trees
+    + P("M1112 692h110l150 208H900z", "#6d6a4f") + P("M1130 692h74l70 208H1010z", "sand") + P("M890 664h146l-60 90H780z", "#2f5040") + tree(812, 520, .95, "ink", "#1d3a38") + EL(1520, 548, 90, 44, "ink") + tree(1520, 420, 1.7, "ink", "#1d3a38") + R(700, 648, 10, 66, "ink") + R(676, 622, 64, 32, "rust", 8) + R(734, 606, 5, 24, "gold"); } };
+  // The flag at half-staff, one half of the way up (4 U.S.C. 7(m)), over the roofs of a town at nightfall.
+  S["wide-flag"] = { w: 1600, h: 900, d: () => "", s: () => R(0, 0, 1600, 900, "deep") + P("M0 300Q800 190 1600 300V900H0z", "navy") + P("M0 420Q800 330 1600 420V900H0z", "blue") + P("M0 540Q800 470 1600 540V900H0z", "#8a5a55") + P("M0 610Q800 550 1600 610V900H0z", "#c98a5a")
+    + R(1096, 84, 12, 660, "pale") + R(1103, 84, 5, 660, "steel") + C(1102, 76, 13, "gold") + flagWave(1108, 326, 176)
+    + P("M0 720h120v-50l60-40 60 40v50h90v-80h110v80h70l70-56 70 56h120v-96h16v-40h24v40h16v96h110v-60h130v60h220l60-46 60 46v-70h120v70h174v190H0z", "ink") + [[166, 690], [350, 668], [392, 668], [562, 704], [960, 690], [1000, 690], [1362, 684], [1410, 684]].map(([x, y]) => R(x, y, 16, 22, "gold")).join("") + R(0, 744, 1600, 156, "ink") };
 };
