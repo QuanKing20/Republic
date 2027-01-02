@@ -186,13 +186,13 @@ test("the inside pages: parts are shared over as few pages as fit, in order, non
 
 test("a law says what it does, and an act passed again and again is added up", () => {
   const g = start(); g.run(`(()=>{const s=h0();G.me.acc=[];for(let i=0;i<3;i++){const P=[{t:"sp",k:"inf",d:2}],L=enact(s,{p:P,t:"Roads and Bridges Act"},"Roads and Bridges Act",G.n.q);G.me.acc.push({q:G.n.q,t:"Roads and Bridges Act",iss:["inf"],ch:"SH"})}})()`);
-  const h = g.run("epLawsH()"); assert.match(h, /Three times in 20\d\d/); assert.equal(g.run(`epYrs([2028,2030,2054])`), "The first in 2028, the third in 2054"); assert.equal(g.run(`epNth(22)`), "22nd"); assert.match(h, /<small>About \$[\d.]+ (million|billion) more a year for infrastructure\.<\/small>/);
+  const h = g.run("epLawsH()"); assert.match(h, /Three times in 20\d\d/); assert.equal(g.run(`epYrs([2028,2030,2054])`), "Three times, 2028 to 2054"); assert.equal(g.run(`epNth(22)`), "22nd"); assert.match(h, /<small>About \$[\d.]+ (million|billion) more a year for infrastructure, all three together\.<\/small>/);
   const one = g.run("D({t:'sp',k:'inf',d:6},h0())").match(/\$[\d.]+ \w+/)[0]; assert.ok(h.includes(one), "three times two points is six points");
 });
 
 test("the paper's two pictures are ones the game ships, with a caption, and each calling goes home to its own place", () => {
   const g = start(); g.run("epDo('now')"); const draws = k => g.run(`scenePaintH(${JSON.stringify(k)})`).includes(k + ".webp"), h = () => g.run("epPageH()"), last = () => g.run("epLastRoom()");
-  const both = () => { const a = g.run("epRoom()"), b = last(), x = h(); assert.notEqual(a, b); for (const k of [a, b]) assert.ok(draws(k) && x.includes(k + ".webp"), k + " draws nothing"); assert.ok(g.run(`EPCAP[${JSON.stringify(a)}]`), a + " has no caption"); };
+  const both = () => { const a = g.run("epRoom()"), b = last(), x = h(); assert.notEqual(a, b); for (const k of [a, b]) assert.ok(draws(k) && x.includes(k + ".webp"), k + " draws nothing"); assert.match(g.run(`epCap(${JSON.stringify(a)})`), /^[A-Z][^$]+\.$/, a + " has no caption"); for (const k of [a, b]) assert.ok(g.run(`!!EPSEE[${JSON.stringify(k)}]`), k + " has no crop"); };
   both(); const bg = JSON.parse(g.run("JSON.stringify(Object.keys(EPAFT))")), home = bg.map(b => { g.run(`G.me.bg='${b}'`); both(); assert.ok(h().includes("Where W is now")); return last(); });
   assert.equal(bg.length, 7); assert.equal(new Set(home).size, 7, home.join());
   g.run("G.epi.how='health'"); assert.equal(last(), "wide-window"); both(); g.run("G.epi.how='died'"); assert.equal(last(), "wide-flag"); both(); assert.match(h(), /Flags at half-staff/);
@@ -237,8 +237,34 @@ test("the closing page counts every gap, and names the opponent who won one and 
   g.run(`(()=>{G.n.q=88;epx().op=[[0,0],[15,-1],[23,0],[31,-1],[39,5],[55,2],[87,-1]];G.me.hy={0:6,5:4,2:8};G.off=-1;
     globalThis.SA=CHALL.flatMap(members).filter(m=>!m.P)[3];epx().rc=[{y:2034,k:"gov",w:0,n:SA.nm,a:47,b:53},{y:2040,k:"pres",w:1,n:SA.nm}]})()`);
   g.run("epOpen('now');epGo()"); const s = g.run("epStory().join(' ')"), nm = g.run("SA.nm");
-  assert.match(s, /out of office twice, for four years in all, and came back both times/); assert.doesNotMatch(s, /years once/);
+  assert.match(s, /There were two stretches out of office, four years in all, and a way back from both/); assert.doesNotMatch(s, /years once/);
   assert.ok(s.includes(`${nm} beat W for governor in 2034. In 2040 the two ran against each other for President, and W won.`), s);
   const P = JSON.parse(g.run("JSON.stringify(epPeople().map(o=>[o.m.nm,o.tie,o.q]))")), x = P.find(p => p[0] === nm);
   assert.equal(P.filter(p => p[0] === nm).length, 1); assert.equal(x[1], "Ran against you in 2034 and 2040"); assert.match(x[2], /2034|2040/);
+});
+
+// Named by two reviewers on 2027-01-02.
+test("when a President resigns, the paper knows who is President now", () => {
+  const g = start(); play(g, 9); g.run(`globalThis.VP=CHALL.flatMap(members).filter(m=>!m.P)[5];VP.now="Vice President";VP.rel=80;VP.mem=[{q:2,k:"help",w:9,t:"you gave them a real portfolio"}];G.vp=VP.id;G.off=2;G.prs=G.me;G.me.hy={0:2,2:1};epx().op=[[0,0],[5,2]];epx().rc=[{y:2028,k:"pres",w:1,n:"Julius Boyd"}];h0().laws=h0().laws.filter(l=>!l.fed);enact(h0(),{p:[{t:"sp",k:"inf",d:2}],t:"Bridge Repair Act"},"[Federal] Bridge Repair Act",6);h0().laws.at(-1).fed=1;h0().laws.at(-1).q=6`);
+  g.run("epDo('health')"); const h = g.run("epPageH()"), s = g.run("epStory().join(' ')"), nm = g.run("VP.nm");
+  assert.equal(g.run("epNow(VP)"), "the new President"); assert.doesNotMatch(h.match(/<section class="ep-mail">.*?<\/section>/s)[0], /Vice President/);
+  assert.ok(s.includes(`resigned as President, and Vice President ${nm} was sworn in`), s); assert.match(s, /In 2028 W beat Julius Boyd for President\./); assert.match(s, /As President, W signed the Bridge Repair Act\./);
+  g.run("G.epi.how='term'"); assert.equal(g.run("epNow(VP)"), "Vice President", "a finished term is another matter: the voters chose");
+});
+
+test("the election that began the career is counted, and a letter after a death is about the player, not to them", () => {
+  const g = start({ sd: 21 }); play(g, 9); g.run(`(()=>{for(const c of CHALL)for(const m of members(c)){m.mem=[];m.rel=0;m.rv=0}const M=CHALL.flatMap(members).filter(m=>!m.P).slice(0,3);M.forEach((m,i)=>{m.rel=i<2?60:-50;m.mem=[{q:1+i,k:i<2?"help":"slight",w:i<2?6:-7,t:i<2?"you voted for their "+(i?"Clean Water":"Farm Roads")+" Act":"you voted against their Parks Act"}]})})()`);
+  g.run("epDo('now')"); const won = g.run("epRaces().won"), s = g.run("epStory().join(' ')"), n = g.run(`epNum(${won + 1})`);
+  assert.ok(s.includes(`won ${n} election`), s);
+  const alive = JSON.parse(g.run("JSON.stringify(epPeople().map(o=>o.q))")); assert.equal(alive.length, 3); assert.match(alive.join(" "), /\byou\b/i);
+  g.run("G.epi.how='died'"); const dead = JSON.parse(g.run("JSON.stringify(epPeople().map(o=>o.q))")); assert.equal(dead.length, 3); assert.equal(new Set(dead).size, 3);
+  for (const q of dead) { assert.doesNotMatch(q, /\byou(r|rs)?\b|[%$]/i, q); assert.match(q, /\bW\b/); assert.ok(!alive.includes(q)); } assert.match(g.run("epPeopleH()"), /Remembering D W/);
+});
+
+test("a picture is cropped around its subject: the box stays whole in any frame that can hold it, and never past the edge", () => {
+  const g = load(), C = (b, w, h) => JSON.parse(g.run(`JSON.stringify(epCrop(${JSON.stringify(b)},${w},${h}))`));
+  for (const b of Object.values(JSON.parse(g.run("JSON.stringify(EPSEE)")))) for (const [w, h] of [[676, 400], [500, 550], [535, 470], [900, 400], [300, 600]]) {
+    const [x, y, cw, ch] = C(b, w, h); assert.ok(x >= 0 && y >= 0 && x + cw <= 1.0001 && y + ch <= 1.0001, [b, w, h].join()); assert.ok(Math.abs(cw * 16 / 9 / ch - w / h) < .001, "no stretching");
+    if (cw >= b[2] - b[0] && ch >= b[3] - b[1]) assert.ok(x <= b[0] + .001 && x + cw >= b[2] - .001 && y <= b[1] + .001 && y + ch >= b[3] - .001, `${b} in ${w}x${h}: ${[x, y, cw, ch]}`);
+  }
 });

@@ -88,7 +88,7 @@ html body .op .ep .ep-text p+p{text-indent:1.3em}
 html body .op .ep .ep-text p:first-child:first-letter{float:left;font-size:3.35em;line-height:.82;padding:.06em .09em 0 0;font-weight:700}
 html body .op .ep.ep-end:is(.ep-rank2,.ep-rank3) .ep-text p{font-size:1.16rem}
 /* a smaller career is told inside the paper: the person first, the words beside, the place last and smaller */
-:is(.ep-rank0,.ep-rank1) .ep-lead{grid-template-columns:auto minmax(0,1fr) minmax(0,1.08fr)}:is(.ep-rank0,.ep-rank1) .ep-photo{order:-1}:is(.ep-rank0,.ep-rank1) .ep-text{order:0;border-left:0;padding-left:0}:is(.ep-rank0,.ep-rank1) .ep-place{order:1}:is(.ep-rank0,.ep-rank1) .ep-place .ep-pic .pr-paint{transform-origin:60% 0}.ep-rank0 .ep-place .ep-pic .pr-paint{transform:scale(1.22)}
+:is(.ep-rank0,.ep-rank1) .ep-lead{grid-template-columns:auto minmax(0,1fr) minmax(0,1.08fr)}:is(.ep-rank0,.ep-rank1) .ep-photo{order:-1}:is(.ep-rank0,.ep-rank1) .ep-text{order:0;border-left:0;padding-left:0}:is(.ep-rank0,.ep-rank1) .ep-place{order:1}
 .ep-front .ep-b{padding:clamp(12px,2vh,18px) 0 0}.ep-front .ep-b:before{content:"";display:block;border-top:3px double var(--ni);margin-bottom:10px}
 /* the offices, one road from first day to last */
 .ep-road{margin-top:clamp(10px,1.8vh,18px);padding-top:clamp(8px,1.5vh,14px);border-top:1px solid var(--nr)}
@@ -132,3 +132,7 @@ html body .op .ep.ep-end .ep-tight h1{font-size:clamp(1.9rem,3.05vw,3rem);margin
 html body .op .ep .ep-sheet .ep-state :is(th,td)+:is(th,td){padding-left:12px}
 .ep-front .ep-note ul{columns:2 290px;column-gap:28px}.ep-front .ep-note li{break-inside:avoid}
 .ep-half .ep-cols{flex-grow:1.15}.ep-half .ep-b-now,.ep-row.ep-half:has(.ep-few) .ep-b-now{flex-grow:1}
+.ep-dead .ep-place .ep-pic{filter:grayscale(1)}.ep-mail figure{grid-template-rows:auto 1fr}.ep-mail figcaption{align-self:start}html body .op .ep .ep-note p{font:400 .94rem/1.4 var(--sans);margin-top:8px}
+.ep-fill{margin-top:12px;background:url(../assets/scenes/wide-chamber.webp) 84% 60%/cover}/* a chamber, for an inside page that would stay half empty */.ep-fill[hidden]{display:none}html body .op .ep.ep-end .ep-big .ep-text p{font-size:1.2rem}.ep-big{--z:1}html body .op .ep .ep-sheet .ep-big :is(.ep-note li b,.ep-laws li b){font-size:1.18rem}html body .op .ep .ep-sheet .ep-big :is(.ep-laws li small,.ep-laws p,.ep-note li span){font-size:1.08rem}.ep-big .ep-laws li span{font-size:1.02rem}.ep-big .ep-note li,.ep-big .ep-laws li{padding:8px 0}
+@media(max-height:760px){.ep-road ul{column-gap:14px}html body .op .ep .ep-road ul b{font-size:.94rem}.ep-road ul small{font-size:.86rem}.ep-road ul i{margin-right:5px}.ep-road ul small{padding-left:17px}}
+@media(max-height:760px){html body .op .ep .ep-roomy .ep-mail figure>:first-child{width:104px!important;height:129px!important}.ep-roomy .ep-mail figure{grid-template-columns:104px minmax(0,1fr)}html body .op .ep .ep-roomy .ep-mail blockquote{font-size:1.28rem}}
