@@ -404,7 +404,9 @@ function compromise(b,V0,M,need){let P=V0,names=[];for(let k=0;k<2;k++){const ba
   names.push(`${flip.nm} (${flip.p}, ${FNAME(flip.fac)}) offered an amendment: ${best.a.d}`);P=best.Q}
  return{P,names}}
 // ---- setup and upgrade of the office layer (new games and old saves)
-const JOBC={wel:["home-care aide","single parent of two","retired postal worker"],hou:["renter","landlord","restaurant owner"],edu:["high-school teacher","community-college student"],hlt:["night-shift nurse","retired veteran"],inf:["truck driver","small-farm owner","machinist"]};
+const JOBC={wel:["home-care aide","single parent of two","retired postal worker","hotel housekeeper","grocery cashier","food-bank volunteer"],hou:["renter","landlord","restaurant owner","bank teller","line cook","roofer"],edu:["high-school teacher","community-college student","school-bus driver","school librarian","crossing guard"],hlt:["night-shift nurse","retired veteran","pharmacy clerk","dental assistant","ambulance driver"],inf:["truck driver","small-farm owner","machinist","mail carrier","electrician","delivery driver"]};
+// one of these for each of the ten people who write: the draw picks a place in the list, and somebody already on the list passes it on to the next job
+const jobFor=(k,x)=>{const L=JOBC[k],u=new Set((G.con||[]).map(c=>c.job)),i=Math.max(0,L.indexOf(x));for(let j=0;j<L.length;j++){const y=L[(i+j)%L.length];if(!u.has(y))return y}return Object.values(JOBC).flat().find(y=>!u.has(y))||x};
 const TOWN=()=>pick(["Maple","River","Oak","Cedar","Lake","Fair","Green","Stone","Pine"])+pick(["ton","field","ville","port","burg","dale","ford"]);
 // What voters care about, for every line that ranks the five issues. Three parts: the steady share of adults who call it a top priority (Pew Research Center, January 2023: health care costs 60,
 // education 57, problems of poor people 47, roads, bridges and transit 42; housing 47 is worked out from the June 2026 University of Texas poll, see docs/research/issue-priorities.md), how the state stands on it,
@@ -416,7 +418,7 @@ const careTop=l=>Object.keys(CATS).sort((a,b)=>voterCare(b,l)-voterCare(a,l));
 function issueNow(){const h=h0(),w={hou:.5+Math.max(0,h.h-4.5),wel:.5+Math.max(0,h.pov-9)*.5,edu:.7,hlt:.7,inf:.5+Math.max(0,h.u-5)*.6};for(const k in w)w[k]+=(G.sal[k]||0)*.5;let r=rnd()*Object.values(w).reduce((a,b)=>a+b,0);for(const k in w){r-=w[k];if(r<=0)return k}return"edu"}
 function initOffice(){G.me=G.me||G.leg.find(m=>m.P)||G.leg[0];Object.assign(G,{pub:G.pub||[],rep:G.rep||{k:0,b:0},inbox:G.inbox||[],dl:G.dl||[],sto:G.sto||[],dig:G.dig||[],sal:G.sal||{},did:G.did||1,iid:G.iid||1,trk:G.trk||0,arch:G.arch||[],ms:G.ms||[],lov:G.lov||{},snap:G.snap||[],nlaws:G.nlaws||[]});
  G.grp=G.grp||Object.fromEntries(GROUPS.map(g=>[g[0],{rel:0}]));
- if(!G.con){G.con=[];for(let i=0;i<10;i++){const k=issueNow();G.con.push({id:i+1,nm:newName(i+1,G.home),job:pick(JOBC[k]),town:TOWN(),iss:k,mood:0})}}
+ if(!G.con){G.con=[];for(let i=0;i<10;i++){const k=issueNow();G.con.push({id:i+1,nm:newName(i+1,G.home),job:jobFor(k,pick(JOBC[k])),town:TOWN(),iss:k,mood:0})}}
  for(const c of CHALL)for(const m of members(c)){if(m.P)continue;if(!m.ties){const m0=m.mem;m.mem=[];dec(m);if(m0&&m0.length)m.mem=m0}
   m.mem=(m.mem||[]).map(e=>typeof e=="string"?{q:G.n.q,k:"old",w:0,t:e,b:0}:e);if(m.mem.length)relOf(m)}
  chairGoal();G.of=1}
@@ -698,14 +700,21 @@ function conLawQ(c,L){const s=L.s,st=L.st,k=st.v&&st.v.k,mine=L.mine!==0;
   if(k=="bad")return`The ${s.t} was supposed to fix ${CATS[c.iss]}, and it did not: ${conDot((st.b||[])[0])||"nothing I can see has changed."} Whoever wrote it should answer for it.`;
   // no verdict yet: the resident names the law, reports what they can see, and does not claim the law caused it.
   // No family writes the same paragraph twice: the count of earlier letters about this law picks the phrasing.
-  const prev=Math.max((G.inbox||[]).filter(i=>i.k=="con"&&i.sid===s.id).length,(c.lc||1)-1)+(c.id||0)*5+(s.id||0)/* neighbors do not all begin with the same sentence */;
+  const prev=(c.id||0)*3+(s.id||0)+(c.lc||1)/* neighbors do not all begin with the same sentence */,told=(G.inbox||[]).filter(i=>i.k=="con"&&!i.sub).map(i=>i.body||"").join(" ");
   const hh=h0(),age=Math.max(1,G.n.q-s.q),cond=({hou:`A home here costs ${f1(hh.h)} years of income`,wel:`Poverty here is ${f1(hh.pov)}%`,inf:`Unemployment here is ${f1(hh.u)}%`,hlt:`People here wait months for a routine appointment`,edu:`Class sizes here are still growing`})[c.iss]||`Nothing here looks different`;
-  return [`The ${s.t} went through ${spanQ(age)} ago, and ${cond.replace(/^./,x=>x.toLowerCase())}. I cannot tell whether the two are connected, and nobody in this town can.`,
+  const T=[`The ${s.t} went through ${spanQ(age)} ago, and ${cond.replace(/^./,x=>x.toLowerCase())}. I cannot tell whether the two are connected, and nobody in this town can.`,
    `They passed the ${s.t}. ${cond}. If that is the result, it is not enough, and if it is not, nobody has explained why.`,
    `The ${s.t} passed ${spanQ(age)} ago. ${cond}. People ask me what changed, and I have no answer.`,
    `I voted for people who said the ${s.t} would help. ${cond}, ${spanQ(age)} later. I would like somebody to check.`,
    `When the ${s.t} passed, they held a ceremony. ${cond}. Nobody has come back to look.`,
-   `My sister says to give the ${s.t} time. It has been ${spanQ(age)}, and ${cond.replace(/^./,x=>x.toLowerCase())}.`][prev%6]}
+   `My sister says to give the ${s.t} time. It has been ${spanQ(age)}, and ${cond.replace(/^./,x=>x.toLowerCase())}.`,
+    `I looked up the ${s.t} at the library. ${cond}, and the librarian and I could not work out what it was meant to change.`,
+    `${cond}. I keep hearing about the ${s.t}, and I would like to hear from somebody who has felt it.`,
+    `My neighbor swears by the ${s.t}. I have seen nothing either way, and ${cond.replace(/^./,x=>x.toLowerCase())}.`,
+    `It has been ${spanQ(age)} since the ${s.t} passed. ${cond}. Is anyone in your office keeping track?`],
+   /* the end of each, by which a letter already in the drawer is known: what one person wrote, another does not write again while there is something else to say */
+   K=["whether the two are connected","nobody has explained why","and I have no answer","I would like somebody to check","come back to look","My sister says to give","could not work out what it was meant","from somebody who has felt it","My neighbor swears by","keeping track?"],
+   used=K.map(k=>told.split(k).length-1),low=Math.min(...used);for(let j=0;j<T.length;j++)if(used[(prev+j)%T.length]===low)return T[(prev+j)%T.length]}
  if(k=="good")return`The ${s.t} was meant to help with ${CATS[c.iss]}. From where I sit, ${conDot((st.g||[])[0])||"it is making a difference."} I did not expect to say that.`;
  if(k=="bad")return`The ${s.t} was supposed to fix ${CATS[c.iss]}. Instead ${conDot((st.b||[])[0])||"nothing I can see has changed."}`;
  return`The ${s.t} passed, but I cannot tell yet whether it reached ${c.town}. People here are still asking when it will.`}
@@ -751,8 +760,8 @@ function genCon(){if(G.off<0)return;if(G.inbox.filter(i=>i.k=="con"&&i.st=="open
   hlt:[`My clinic has a waiting list for basic care, and people are going without.`,`I have a treatable condition and the appointment is eight months out.`,`The nearest emergency room is 40 minutes away since the hospital cut its wing.`,`My mother splits her pills to make them last, and she will not tell the doctor.`,`I pay for insurance every month and still cannot afford to use it.`],
   inf:[`The road past my house has been patched so often that the patches have patches.`,`The bridge on my route has been down to one lane for two years.`,`There is a pothole on my street that has bent two of my wheels.`,`Our water has been brown twice this year, and the notice came after we drank it.`,`The last bus leaves ${c.town} before my shift ends.`]},
   said=G.inbox.filter(i=>i.k=="con"&&!i.sub).slice(-12).map(i=>i.body).join(" "),fresh=(L,k)=>{for(let j=0;j<L.length;j++){const x=L[(k+j)%L.length];if(!said.includes(x))return x}return L[k%L.length]},/* two letters near each other never use the same sentence */
-  /* a retired writer has a pension, not shifts or raises, and a worker the other way round; people who work for themselves have no shifts either, and a student writes about school as one */ LJ=L[c.iss].filter(x=>!(/student/.test(c.job)&&/\bmy kids\b|^My (daughter|son)\b/i.test(x))&&(/^retired|owner|farmer/.test(c.job)?!/\bshift\b|two jobs|My hours|small raise/.test(x):!/^My (pension|check)/.test(x))),T=CL?conLawQ(c,CL):fresh(LJ,Math.floor(hn(c.id,G.n.q+c.iss.length)*LJ.length)),Q=fresh(CONQ,Math.floor(hn(CL?c.id:c.id+7,3)*CONQ.length)+(c.lc||0)),sv=CL&&(CL.st.v||{}).k=="bad"?CL.s:null;
- post("con",{key:"c"+c.id,cid:c.id,lawId:sv?sv.id:null,sid:CL?CL.s.id:null,t:LET?`${c.nm} of ${c.town} writes again`:[`Letter from ${c.nm} of ${c.town}`,`${c.nm} writes about ${CATS[c.iss]}`,`${c.town}: a letter about ${CATS[c.iss]}`][(c.id+c.lc)%3],body:`${c.nm}, ${aAn(c.job)} ${c.job}, writes about ${CATS[c.iss]}: “${vxConPast(c)}${T} ${Q}”`,why:sv?`This resident is judging ${CL.mine!==0?"the measured result of your own law":"a law another member carried, so the result is not yours, but the answer is"}. A pledge to amend it opens the drafting desk with the law named, and the promise is due in six quarters; taking the case is a favor a resident remembers.`:LET?`You broke a pledge to them. ${plSays(c.iss,c)}`:plSays(c.iss,c),dl:3,opts:[{id:"pledge",l:LET?`Promise again to act on ${CATS[c.iss]}`:sv?`Pledge to amend the ${sv.t}`:`Pledge to act on ${CATS[c.iss]}`},{id:"help",l:"Have your office take their case"},{id:"ign",l:"Don’t reply"}]})}
+  /* a retired writer has a pension, not shifts or raises, and a worker the other way round; people who work for themselves have no shifts either, and a student writes about school as one */ LJ=L[c.iss].filter(x=>!(/student/.test(c.job)&&/\bmy kids\b|^My (daughter|son)\b/i.test(x))&&(/^retired|owner|farmer/.test(c.job)?!/\bshift\b|two jobs|My hours|small raise/.test(x):!/^My (pension|check)/.test(x))),/* two letters in a year about a law nobody can judge yet are enough: after that they write about the trouble itself */CQ=CL&&!/good|bad/.test((CL.st.v||{}).k)&&G.inbox.filter(i=>i.k=="con"&&!i.sub&&i.sid===CL.s.id&&G.n.q-i.q<4).length>=2?null:CL,T=CQ?conLawQ(c,CQ):fresh(LJ,Math.floor(hn(c.id,G.n.q+c.iss.length)*LJ.length)),Q=fresh(CONQ,Math.floor(hn(CL?c.id:c.id+7,3)*CONQ.length)+(c.lc||0)),sv=CL&&(CL.st.v||{}).k=="bad"?CL.s:null;
+ post("con",{key:"c"+c.id,cid:c.id,lawId:sv?sv.id:null,sid:CQ?CQ.s.id:null,t:LET?`${c.nm} of ${c.town} writes again`:[`Letter from ${c.nm} of ${c.town}`,`${c.nm} writes about ${CATS[c.iss]}`,`${c.town}: a letter about ${CATS[c.iss]}`][(c.id+c.lc)%3],body:`${c.nm}, ${aAn(c.job)} ${c.job}, writes about ${CATS[c.iss]}: “${vxConPast(c)}${T} ${Q}”`,why:sv?`This resident is judging ${CL.mine!==0?"the measured result of your own law":"a law another member carried, so the result is not yours, but the answer is"}. A pledge to amend it opens the drafting desk with the law named, and the promise is due in six quarters; taking the case is a favor a resident remembers.`:LET?`You broke a pledge to them. ${plSays(c.iss,c)}`:plSays(c.iss,c),dl:3,opts:[{id:"pledge",l:LET?`Promise again to act on ${CATS[c.iss]}`:sv?`Pledge to amend the ${sv.t}`:`Pledge to act on ${CATS[c.iss]}`},{id:"help",l:"Have your office take their case"},{id:"ign",l:"Don’t reply"}]})}
 // What an interest group says when a bill reaches the calendar: the same position, told three ways, so the
 // tenth appearance is not the first paragraph again. The wording is a pure function of the bill, the group
 // and their current relationship (no random numbers, nothing saved).
@@ -984,7 +993,9 @@ function lawReview(){trRec();for(const s of G.snap){for(const k of[2,12])if(!(s.
 // difference-in-differences against the other states, the same placebo bands and the same evidence grade. A clear result then
 // moves the sponsor's standing, judges the player's recorded vote on the bill, keeps a failed issue on the public's mind and puts
 // the question in the press. Nothing here draws a random number, and a verdict needs two signals plus moderate evidence.
-function npcLawReview(){
+// Laws whose review could not say anything share one line of the quarter's report, so three of them do not print one sentence three times. Each keeps its own story in the papers and the history.
+function noVerdict(L,n){if(!L.length)return;const w=n>6?"Twelve":"Six";digest(L.length===1?`The ${L[0].t}: ${w.toLowerCase()} quarters on, ${L[0].why}. No verdict.`:`${w} quarters on, the record still cannot say what ${L.length===2?"either of two laws":`any of ${CHNUM[L.length]||L.length} laws`} did: ${andList(L.map(x=>"the "+x.t))}.`)}
+function npcLawReview(){const late=[];
  for(const r of G.nlaws||[]){if(!r||(r.state&&r.state!==G.home))continue;
   for(const k of[2,12])if(!(r.lg&&r.lg[k])&&G.n.q>=r.q+k)lawLedger(r,k);
   if(r.done||G.n.q<r.q+6)continue;r.done=1;const e=lawLedger(r,6),st=lgStory(r);if(!st||st.early)continue;
@@ -1002,7 +1013,7 @@ function npcLawReview(){
    if(sp&&!sp.P)remember(sp,"note",0,`the record could not show what their ${r.t} did`,r.id||0);
    if(typeof alog=="function")alog("state",`${sn(G.home)}: six quarters on, the record cannot yet say what the ${r.t} did: ${why}. Its sponsor is ${nm}.`,{w:1,st:G.home,ids:sp&&!sp.P?[sp.id]:[]});
    news(`${sn(G.home)}’s ${r.t} six quarters on: ${kk=="flat"?"no clear effect":dir?(dir>0?"early signs are good":"early signs are poor"):kk=="mixed"?"the record is mixed":"the record is too thin to judge"}`,kk=="flat"?`No measure moved beyond the normal swing of the other states. Its sponsor was ${nm}.`:`Conditions were measured against the other states: ${why}. Nothing here shows the law failed; it shows that the record cannot yet say. Its sponsor is ${nm}.`);
-   digest(`The ${r.t}: six quarters on, ${why}. No verdict.`);continue}
+   late.push({t:r.t,why});continue}
   // a clear verdict, or one signal with nothing contradicting it: the second moves the sponsor at less than half
   // weight and is described as an early sign, never as a result
   const cf=Math.max(.3,lgConf(r).w),fig=`unemployment ${sg(e.du)} points against the national trend, poverty ${sg(e.dp)}, housing costs ${sg(e.dh)}`;
@@ -1016,12 +1027,12 @@ function npcLawReview(){
   // an issue a law visibly failed on stays on the public's mind
   if(clear&&v<0)for(const k of r.iss||[])if(CATS[k])G.sal[k]=cl((G.sal[k]||0)+.7,0,3);
   news(`${sn(G.home)}’s ${r.t} six quarters on: ${clear?(v>0?"it is working":"it is backfiring"):(v>0?"early signs are good":"early signs are poor")}`,`Its sponsor was ${sp?sp.nm+" ("+sp.p+")":"a member who has since left"}. ${fig.charAt(0).toUpperCase()+fig.slice(1)}.`,undefined,sp);
- }}
+ }noVerdict(late,6)}
 // Twelve quarters on, the same record is read again. Only an early result can be confirmed or fade, so a review that
 // ended without a verdict is not reopened. A result that holds moves the sponsor again at half weight; one that reverses
 // moves them the other way at half weight; one that fades into the normal swing moves nothing, because the twelve-quarter
 // figures cannot confirm the law and cannot show it failed either. The second reading is always written down.
-function npcLawTwelve(){
+function npcLawTwelve(){const late=[];
  for(const r of G.nlaws||[]){if(!r||(r.state&&r.state!==G.home)||r.done12||!r.done||G.n.q<r.q+12)continue;r.done12=1;
   if(G.n.q!==r.q+12)continue; // a loaded save does not replay old checks
   const T=lgTwelve(r);if(!T||T.state=="none")continue;const e=r.lg[12],sp=r.sp&&r.sp.id!=null?who(r.sp.id):null,
@@ -1034,10 +1045,10 @@ function npcLawTwelve(){
   if(sp&&!sp.P&&typeof chron=="function"&&T.state!="unclear")chron(sp,T.state=="held"?`The ${r.t} held at twelve quarters`:`The ${r.t} did not hold at twelve quarters`);
   if(T.state==="unclear"){if(sp&&!sp.P)remember(sp,"note",0,`the twelve-quarter reading of their ${r.t} went both ways`,r.id||0);
    if(typeof alog=="function")alog("state",`${sn(G.home)}: twelve quarters on, the measures on the ${r.t} went in both directions, so the early result is neither confirmed nor denied. Its sponsor is ${nm}.`,{w:1,st:G.home,ids:sp&&!sp.P?[sp.id]:[]});
-   digest(`The ${r.t}: twelve quarters on, the measures went in both directions. No verdict.`);continue}
+   late.push({t:r.t,why:"the measures went in both directions"});continue}
   if(typeof alog=="function")alog("state",T.state==="faded"?`${sn(G.home)}: twelve quarters on, the early result of the ${r.t} has faded into the normal swing of the other states. Its sponsor is ${nm}.`:`${sn(G.home)}: twelve quarters on, the ${r.t} ${say}. Its sponsor, ${nm}, ${T.state=="held"?(T.d6>0?"keeps the credit":"carries it still"):"has to answer for the turn"}.`,{w:1,st:G.home,ids:sp&&!sp.P?[sp.id]:[]});
   news(`${r.t} twelve quarters on`,T.state==="faded"?`The six-quarter result did not hold: the twelve-quarter figures are inside the normal swing of the other states, so nothing can be confirmed or denied. ${fig.charAt(0).toUpperCase()+fig.slice(1)}.`:`Twelve quarters on, the ${r.t} ${say}. ${fig.charAt(0).toUpperCase()+fig.slice(1)}.`);
-  digest(`The ${r.t}: twelve quarters on, ${T.state==="held"?"the result held":T.state==="reversed"?"the result reversed":"the early result did not hold"}.`)}}
+  digest(`The ${r.t}: twelve quarters on, ${T.state==="held"?"the result held":T.state==="reversed"?"the result reversed":"the early result did not hold"}.`)}noVerdict(late,12)}
 // Nobody goes on wanting the gavel they hold: once in the chair, the goal is what they do with it. Checked every quarter and on the first day.
 function chairGoal(note){for(const c of CHALL)for(const x of(G.cm&&G.cm[c])||[]){const m=x.chair?who(x.chair):null;if(!m||m.P||!m.obj||m.obj.k!=="chair"||m.obj.com!==x.id)continue;if(note)remember(m,"note",0,`became chair of a ${CHN[c]} committee`,0);m.obj={k:"policy",cat:m.cat,t:`is using the gavel to push ${CATS[m.cat]} reform`}}}
 function objTick(){chairGoal(1);if(G.n.q%4)return;for(const c of CHALL)for(const m of members(c)){if(m.P||!m.obj)continue;

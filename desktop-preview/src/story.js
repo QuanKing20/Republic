@@ -176,7 +176,7 @@ function sxInbox(it,oid,done,actor,quote){const s=G.sx.st.find(x=>x.id==it.sid);
  if(it.st==="open"&&!(s.open&&s.pend))done(r||"Decision closed.")}
 function sxExpire(it){const s=G.sx.st.find(x=>x.id==it.sid);if(!sxReceiptMatches(s,it)){it.res=it.res||"This decision is no longer current.";return}
  s.pend=0;delete s.askId;if(G.sx.halt&&G.sx.halt.sid==s.id)G.sx.halt=null;
- if(s.acted){it.res=`You acted on “${s.t||"the story"}”, then let the rest of the deadline pass.`;return}s.ign++;const T=STY[s.k];const r=T&&T.auto?T.auto(s):"";if(s.k!="out")sxLog(s,"You let the moment pass"+(r?": "+r.replace(/^The /,"the "):"."),1);it.res=`You let the moment pass${s.t?` on “${typeof inQ==="function"?inQ(s.t):s.t}”`: ""}. ${r||"The matter went forward without you."}`}
+ if(s.acted){it.res=`You acted on “${s.t||"the story"}”. The time to do more about it has passed.`;return}s.ign++;const T=STY[s.k];const r=T&&T.auto?T.auto(s):"";if(s.k!="out")sxLog(s,"You let the moment pass"+(r?": "+r.replace(/^The /,"the "):"."),1);it.res=`You let the moment pass${s.t?` on “${typeof inQ==="function"?inQ(s.t):s.t}”`: ""}. ${r||"The matter went forward without you."}`}
 // ---- the quarterly tick
 function sxTick(){sxInit();return sxRng(sxTick0)}
 function sxTick0(){const X=G.sx;X.halt=null;if(typeof pfAssign=="function")pfAssign();const q=G.n.q;

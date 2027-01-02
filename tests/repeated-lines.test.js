@@ -28,3 +28,48 @@ test("the Energy page lists a state's laws, never bills that were vetoed or fail
   const g = start("GA", 8), h = g.run(`(()=>{const f=(t,r)=>({i:9000,q:0,a:"env",sd:0,t,r,st:"active",x:"x"});alInit().lb.TX=[f("Vetoed Power Act","vetoed"),f("Failed Power Act","failed"),f("Signed Power Act","signed")];return enLawsH("TX")})()`);
   assert.match(h, /Signed Power Act/); assert.doesNotMatch(h, /Vetoed|Failed/);
 });
+
+// ---- found in careers played by hand, 2027-01-02
+const KINDS = ["keeper", "dealer", "fighter", "loyalist", "climber", "crusader", "homebody"];
+test("four people of one kind say goodbye in four different ways", () => {
+  const g = start("GA", 8), R = json(g, `(()=>{const o={};for(const T of ${JSON.stringify(KINDS)}){G.bye=[];const M=members("SH").filter(m=>!m.P).slice(0,4);o[T]=M.map((m,i)=>{m.chr=T;G.bye.push({id:m.id,T,n:i});m.mem=[1,2].map(k=>({q:k*4,k:"help",w:3,t:"stood with you to pass the "+["Oak","Elm"][k-1]+" Act",b:k}));return[gbSay(m,"w"),...gbLines(m,0).split(/(?<=\\.) /).map(s=>s.replace(/^In \\d+, |^The same year, /,"").replace(/the (Oak|Elm) Act/,"%b"))]})}return o})()`);
+  for (const T of KINDS) { assert.equal(new Set(R[T].map(x => x[0])).size, 4, T + ": " + R[T].map(x => x[0]).join(" | "));
+    for (let i = 1; i < 4; i++) for (const s of R[T][i].slice(1)) assert.ok(!R[T][i - 1].includes(s), T + " twice running: " + s); }
+});
+test("the third time somebody speaks for you is not told like the first two", () => {
+  const g = start("GA", 8), L = json(g, `(()=>{const m=members("SH").find(x=>!x.P),e={id:m.id,q:0,T:"keeper",n:0};G.bye=[e];m.mem=[{q:0,k:"help",w:3,t:"stood with you to pass the Oak Act",b:1}];G.run="ss";G.camp=buildContest("ss",Y0()+1);const C=G.camp;C.hop[G.me.p]=C.hop[G.me.p].concat(G.me).filter((x,i,a)=>a.indexOf(x)===i);return[1,2,3,4,5].map(n=>{let r="";gbStump({race:C.id,mid:m.id},"yes",m,e,t=>r=t);return r})})()`);
+  assert.ok(L.every(x => x.length > 20 && !/over\.$/.test(x)), L.join(" | ")); assert.equal(new Set(L).size, 5, L.join(" | "));
+});
+test("a law with no verdict brings two letters a year, each in its own words", () => {
+  const g = start("GA", 8), L = json(g, `(()=>{const o=[],s={t:"Fair Wages Act",id:40,q:0};conLaw=()=>({s,st:{v:{k:"flat"},g:[],b:[]},mine:0});G.inbox=[];for(let q=1;q<13;q++){G.n.q=q;for(let k=0;k<4;k++)genCon();for(const i of G.inbox)if(i.k=="con"&&i.st=="open"){i.st="done";if(!i.sub)o.push([q,i.body])}}return o})()`);
+  const on = L.filter(x => /Fair Wages Act/.test(x[1])); assert.ok(L.length > 6, L.length + " letters");
+  for (const [q] of on) assert.ok(on.filter(x => x[0] > q - 4 && x[0] <= q).length <= 2, "a year up to quarter " + q + ": " + on.filter(x => x[0] > q - 4 && x[0] <= q).map(x => x[1]).join(" | "));
+  const end = on.map(x => (/no answer|whether the two are connected|nobody has explained why|somebody to check|come back to look|to give the/.exec(x[1]) || [x[1]])[0]); assert.equal(new Set(end).size, end.length, end.join(" | "));
+});
+test("the people who write do not share a handful of jobs", () => {
+  const n = [["GA", 8], ["OH", 1], ["TX", 9]].map(([st, sd]) => new Set(json(start(st, sd), "G.con.map(c=>c.job)")).size); assert.ok(n.every(x => x >= 9), n.join(", ") + " different jobs among ten people");
+});
+test("a quarter's report gathers the laws nobody can judge yet into one line", () => {
+  const g = start("GA", 8), D = json(g, `(()=>{G.dig=[];noVerdict(["Oak Act"].map(t=>({t,why:"the first sign is favorable, but 3 other state laws took effect"})),6);const a=G.dig.map(x=>x.t);G.dig=[];noVerdict(["Oak Act","Elm Act","Ash Act"].map(t=>({t,why:"x"})),6);return[a,G.dig.map(x=>x.t)]})()`);
+  assert.match(D[0][0], /Oak Act.*first sign is favorable/); assert.equal(D[1].length, 1); for (const t of ["Oak", "Elm", "Ash"]) assert.ok(D[1][0].includes(t + " Act")); assert.match(D[1][0], /six quarters on/i);
+});
+test("three unsafe structures get three headlines, and each still gets its own picture", () => {
+  const g = start("GA", 8), T = json(g, `["The Carter Street Bridge","The Millbrook Dam","The Eastside Levee"].map(nm=>{const s={k:"inf",id:0,d:{nm}};s.t=STY.inf.title(s);G.sx.st.push(s);return s.t})`);
+  assert.equal(new Set(T.map(t => t.replace(/[Tt]he (Carter Street Bridge|Millbrook Dam|Eastside Levee)/, "N"))).size, 3, T.join(" | "));
+});
+test("one person who chairs the committee and carries the bill is named once", () => {
+  const g = start("GA", 8), [t, nm] = json(g, `(()=>{const C=G.cm.SS.find(c=>who(c.chair)&&!who(c.chair).P);return[fbRow({sp:{id:0},org:"SH",ch:"SS",cm:C.id,pass:{SH:1},carry:C.chair}),who(C.chair).nm]})()`), s = JSON.stringify(t);
+  assert.equal(s.split(nm).length - 1, 1, s); assert.match(s, /reported it from committee and carried it through/);
+});
+test("a story that was answered does not say the player let the deadline pass", () => {
+  const g = start("GA", 8), r = g.run(`(()=>{const s={id:900,t:"The empty seat",acted:1,k:"vac",open:1,pend:1,stg:0,due:G.n.q};G.sx.st.push(s);const it={k:"sx",sid:900,stage:0,q:G.n.q,dl:0};sxExpire(it);return it.res})()`);
+  assert.match(r, /You acted on “The empty seat”/); assert.doesNotMatch(r, /let the rest/);
+});
+test("the analysis says once when a provision ends, and never gives a range from nothing to nothing", () => {
+  const g = start("GA", 8); g.run(`TXT="Spend $20 million on housing. It takes effect in 2 years and expires in 6 years.";an()`);
+  const h = g.run("rDfiscal()").replace(/<[^>]+>/g, ""); assert.equal((h.match(/expir/g) || []).length, 1, (h.match(/.{40}expir.{20}/g) || []).join(" | ")); assert.equal((h.match(/in 2 years/g) || []).length, 1);
+  assert.equal(g.run("rangeSay('poverty',-.01,.02)"), ""); assert.match(g.run("rangeSay('poverty',-.2,.1)"), /poverty ends [-−]0\.2 to \+0\.1 points/);
+});
+test("a bill of real size is not called local", () => {
+  const g = start("GA", 8); g.run(`TXT="Spend $140 million on housing.";an()`); const h = g.run("cpDraftH()").replace(/<[^>]+>/g, ""); assert.doesNotMatch(h, /effect is local/);
+});

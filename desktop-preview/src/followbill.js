@@ -105,8 +105,10 @@ function fbAmendAct(it,oid){const b=G.bills.find(x=>x.id==it.bill);if(!b)return"
 
 // The people behind a bill once the executive has acted: one row for the signing moment (lawOf) and the veto moment (deskMoment).
 function fbRow(b){try{if(!b||b.req||!b.sp||b.sp.id!=0||!b.org||!b.pass||!b.pass[b.org])return null;const second=b.ch!=b.org,car=b.carry&&who(b.carry),C=second?cmte(b.ch,b.cm):null,chair=C&&who(C.chair),h=b.fbh&&who(b.fbh),yea=!!(h&&b.rcl&&(b.rcl.y||[]).includes(h.id)),parts=[];
- if(car)parts.push(`${fbNm(car,oth(b.org))} carried it through the ${CHN[oth(b.org)]}`);
- if(chair&&!chair.P)parts.push(`Chair ${chair.nm} (${chair.p}) ${b.fba===1?(b.fbd?"moved it with the amendment you accepted":"moved it with the amendment your staff accepted"):"reported it from committee"}`);
+ const one=car&&chair&&!chair.P&&car.id===chair.id,rep=b.fba===1?(b.fbd?"moved it with the amendment you accepted":"moved it with the amendment your staff accepted"):"reported it from committee";
+ if(one)parts.push(`Chair ${chair.nm} (${chair.p}) ${rep} and carried it through the ${CHN[oth(b.org)]}`);
+ else if(car)parts.push(`${fbNm(car,oth(b.org))} carried it through the ${CHN[oth(b.org)]}`);
+ if(chair&&!chair.P&&!one)parts.push(`Chair ${chair.nm} (${chair.p}) ${rep}`);
  if(h&&!h.P&&yea)parts.push(`${fbNm(h,oth(b.org))} was the vote within reach and voted Yea`);
  return parts.length?["The people behind it:",parts.join("; ")+"."]:null}catch(e){return null}}
 // A bill that dies in the second chamber: who carried it there and who stood in the way, added to the "failed" card.

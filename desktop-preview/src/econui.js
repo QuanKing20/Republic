@@ -91,14 +91,16 @@ function ecFed(){const F=G.F,r=F.rev,o=F.out,P=F.gdp,n=G.n;
  <p class="m">${vsStart("Defense spending",F.dfx)} ${vsStart("Spending on other programs",F.ndx)} ${(F.tar||0)>.05?`Tariffs are ${f1(F.tar)} points above normal.`:"Tariffs are at their normal level."} ${Math.abs(G.n.im||0)<.5?"Legal immigration is at its usual level.":`Legal immigration is ${Math.round(Math.abs(G.n.im))}% ${G.n.im>0?"above":"below"} its usual level.`} ${typeof frLine=="function"?frLine():""} ${(G.F.cons||0)>.02?`Congress is in a debt reckoning and has trimmed defense, nondefense programs and grants by up to ${Math.round(G.F.cons*100)}%. `:""}The more Washington borrows, the more mortgages cost for everyone.</p></div>`}
 // ---- bill analysis: who gains and loses, which industries, how uncertain, what Washington pays
 // What the summary above it does not say: which groups and industries move, how sure the estimate is, and how long it takes.
+// a range that rounds to nothing at both ends is not a range
+const rangeSay=(w,a,b)=>{const x=sg(a),y=sg(b);return !+a.toFixed(1)&&!+b.toFixed(1)?"":`${w} ends ${x===y?"":x+" to "}${y} points`};
 function impactH(d,grp){const A=d.A,B=d.B,h=G.S[G.home],hh=B.ec.hh.map((z,c)=>[QN5[c],(z.disp/Math.max(1,A.ec.hh[c].disp)-1)*100]),L=grp||[],say=(t,f)=>{const n=L.filter(f).map(x=>x[0].toLowerCase()+(x[2]?` (${x[2]})`:""));return n.length?`<b>${t}:</b> ${n.join("; ")}. `:""};
  const ind=B.ec.ind.map((z,i)=>[IND[i][1],(z.e/Math.max(1e-6,A.ec.ind[i].e)-1)*100]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).filter(x=>Math.abs(x[1])>.15).slice(0,4);
- const rg=d.rng,fed=d.fed;
+ const rg=d.rng,fed=d.fed,rs=rg?[rangeSay("unemployment",rg.lo.u-A.u,rg.hi.u-A.u),rangeSay("poverty",rg.lo.pov-A.pov,rg.hi.pov-A.pov)].filter(Boolean).join(", "):"";
  return`<div class="doc draft-impact"><div class="ch">${ic("people",13)} Who it reaches, and how sure this is <small class="m" style="margin-left:auto;text-transform:none;letter-spacing:0">after two years</small></div>
  ${L.length?`<p class="m">${say("Better off",x=>x[1]>0)}${say("Worse off",x=>x[1]<0)}</p>`:""}
  ${(vm=>vm.like||vm.dis?`<p class="m"><b>Voters ${G.off==2?"nationwide":G.off==1||G.off<0?"in "+sn(G.home):"you represent"}:</b> ${[vm.like&&"most would welcome "+esc(vm.like),vm.dis&&"most would not want "+esc(vm.dis)].filter(Boolean).join(", but ")}.</p>`:"")(voterMoodOf(d.P,d.fed))}
  ${ind.length?`<p class="m"><b>Industries:</b> ${ind.map(x=>`${esc(x[0])} jobs ${sg(+x[1].toFixed(2))}%`).join("; ")}.</p>`:""}
- ${rg&&(Math.abs(B.u-A.u)>=.05||Math.abs(B.pov-A.pov)>=.05||!hh.every(x=>Math.abs(x[1])<.05))?`<p class="m"><b>Uncertainty:</b> depending on how much people and firms change what they do, unemployment ends ${sg(+(rg.lo.u-A.u).toFixed(2))} to ${sg(+(rg.hi.u-A.u).toFixed(2))} points, poverty ${sg(+(rg.lo.pov-A.pov).toFixed(2))} to ${sg(+(rg.hi.pov-A.pov).toFixed(2))} points.</p>`:""}
+ ${rs&&(Math.abs(B.u-A.u)>=.05||Math.abs(B.pov-A.pov)>=.05||!hh.every(x=>Math.abs(x[1])<.05))?`<p class="m"><b>Uncertainty:</b> depending on how much people and firms change what they do, ${rs}.</p>`:""}
  ${fed?`<p class="m"><b>Federal budget:</b> ${(v=>v?`this ${v>0?"costs":"raises"} ${usdM(Math.abs(v))} a year across the nation; `:"")(Math.round(provFin(d.P,h,true).reduce((a,x)=>a+x.v,0)))}it is paid by Washington, not by ${sn(G.home)}; deficits raise the term premium and mortgage rates.`:""}
  <p class="m">Implementation takes time: programs ramp up over several quarters, administration costs come first, and some money is lost to errors or fraud unless audits are funded.</p></div>`}
 // ---- developments from the economy turn into news, letters and lobbying (bounded by cooldowns)
