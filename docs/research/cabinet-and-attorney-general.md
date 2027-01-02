@@ -27,3 +27,6 @@ Found by the reviewer in careers played by hand. Each point was checked before i
 
 ## Checked and right as it was
 - Virginia's short petition window: names count "on and after January 1" of the election year (Va. Code 24.2-506, https://law.lis.virginia.gov/vacode/title24.2/chapter5/section24.2-506/ ). The way through is a petition firm: see ballot-access-50-states.md.
+
+## Heads from the other party (measured 2027-01-02)
+A President career on an older build had five of seven heads from the other party. Real Presidents since Kennedy had 0 to 3 (PolitiFact, 10 February 2009, as cited in `tests/cabinet-own-party.test.js`). With the new votes, twelve careers of 20 years, looked at every second year: 0 to 3 of seven in every one of 120 looks at the President's cabinet and the governors' too, 6% of all posts. Nothing more was changed.

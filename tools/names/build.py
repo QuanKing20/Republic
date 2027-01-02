@@ -6,7 +6,7 @@
 The folder holds: Names_2010Census.csv (Census surnames), baby.csv (Social Security first names by year),
 first_names_race.csv (first names by group), states.csv (Census state population), cur.json / hist.json / ex.json
 (members of Congress and Presidents, only used to keep their full names out of the game)."""
-import csv, json, sys, collections
+import csv, json, os, sys, collections
 D = sys.argv[1].rstrip("/") + "/"
 G = "WBHA"                       # White, Black, Hispanic, Asian or Pacific Islander: the Census surname file's four largest groups
 KEEP = {"W": 2200, "B": 900, "H": 800, "A": 400}
@@ -83,6 +83,12 @@ def real(S, F):
             n = m["name"]; l = n["last"].split()[-1]
             for a in {n["first"], n.get("nickname") or n["first"], (n.get("official_full") or n["first"]).split()[0]}:
                 if a in fst and l in last: out.add(a + " " + l)
+    # Governors, Vice Presidents, Cabinet members and justices who served since 1985 (famous.txt, from Wikidata), with the short or long form of the first name as well.
+    LONG = {v: k for k, v in SHORT.items()}
+    for n in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "famous.txt"), encoding="utf8").read().splitlines():
+        w = n.split(); f, l = w[0], w[-1]
+        for a in {f, SHORT.get(f, f), LONG.get(f, f)}:
+            if a in fst and l in last: out.add(a + " " + l)
     return sorted(out)
 
 S, F = sur(), first(); R = real(S, F)
@@ -93,5 +99,5 @@ print("const NMS={" + ",\n ".join(f'{g}:"{" ".join(S[g])}"' for g in G) + "},")
 print(" NMG={" + ",\n ".join(f'{k}:"{" ".join(v)}"' for k, v in F.items()) + "},")
 print("// Adults of each state in percent, W B H A (Census estimates for 2023)")
 print(" NMST=" + json.dumps(states(), separators=(",", ":")) + ",")
-print("// Full names of people who have sat in Congress or been President since 1985: nobody in the game is given one of them")
+print("// Full names of people who have sat in Congress, or been President, Vice President, a governor, a Cabinet member or a Supreme Court justice, since 1985: nobody in the game is given one of them")
 print(' NMREAL=new Set("' + "|".join(R) + '".split("|"));')

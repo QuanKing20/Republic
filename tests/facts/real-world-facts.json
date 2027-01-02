@@ -16440,6 +16440,16 @@
    "source": "https://news.ballotpedia.org/?p=39722",
    "asOf": "2027-01-02",
    "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "primary.losers-may-run",
+   "what": "States where the loser of a primary may still run in November (Connecticut and New York)",
+   "check": "LOSERRUN.length",
+   "value": 2,
+   "tol": 0,
+   "source": "https://news.ballotpedia.org/2025/08/01/which-states-let-primary-losers-run-in-the-general-election/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
   }
  ],
  "simplifications": [
@@ -16637,6 +16647,16 @@
    "id": "president.ballot-access",
    "what": "A candidate for President needs no signatures",
    "reason": "Each state party and state sets its own rule for its presidential primary, from a fee to a petition; the game treats the national party as handling all of them."
+  },
+  {
+   "id": "primary.losers-filing-dates",
+   "what": "In Connecticut and New York the independent run is decided after the primary is lost",
+   "reason": "The real papers are due before or about the day of the primary; the game plays one quarter at a time and has no separate filing for a second line."
+  },
+  {
+   "id": "rules.no-sunset",
+   "what": "A department's rule never runs out in any state",
+   "reason": "True of federal rules. Some states end or review rules after a number of years, and each state's law was not read."
   }
  ],
  "knownGaps": [

@@ -563,14 +563,14 @@ function runAnswer(it,oid,done){
  if(G.off>=0){done("You hold office again.");return}
  if(oid=="pet"){const had=petHave("seat");balDrive("seat");if(petHave("seat")==had)return;runDress(it);if(!runPet()&&it.sub=="file"&&G.run=="seat")done(`You have the ${balOf(G.home,"seat").sig} signatures you need, and your name goes on the ballot when filing closes.`);return}
  const C=G.camp&&!G.camp.dead?G.camp:null,nominee=!!(C&&C.ph=="gen"&&inRace(C));
- if(oid=="yes"){if(nominee){done(C.k!="seat"?`You hold the ${PN(G.me.p)} nomination for ${kn(contestOffice(C))}, so you cannot enter another race this year.`:`You hold the ${PN(G.me.p)} nomination for ${kn(contestOffice(C))}, so your name stays on the November ballot.`);return}
+ if(oid=="yes"){if(nominee){done(C.k!="seat"?`You hold the ${PN(G.me.p)} nomination for ${C.k=="seat"?"a ":""}${kn(contestOffice(C))}, so you cannot enter another race this year.`:`You hold the ${PN(G.me.p)} nomination for ${C.k=="seat"?"a ":""}${kn(contestOffice(C))}, so your name stays on the November ballot.`);return}
   const other=C&&C.k!="seat"&&C.ph=="prim"&&G.run!="none"&&inRace(C)?C:null;
   msg="";const why=setRun("seat")||"";const c=G.camp&&!G.camp.dead?G.camp:null;
   if(G.run=="seat"&&c&&c.k=="seat"&&inRace(c)){done(other?`You announced your candidacy. Your campaign for ${kn(other.k)} is set aside.${filingOpen()?" You may return to it until the filing deadline.":" After the filing deadline you cannot return to it."}`:"You announced your candidacy.");digest("You announced a comeback campaign.")}
   else if(why){msg=why+" This offer stays open until the filing deadline: collect signatures or raise the fee under Elections, then announce.";return}
   else{done("You are not a candidate for your old seat this year.");}
   return}
- if(nominee){done(`You hold the ${PN(G.me.p)} nomination for ${kn(contestOffice(C))}, so your name stays on the November ballot.`);return}
+ if(nominee){done(`You hold the ${PN(G.me.p)} nomination for ${C.k=="seat"?"a ":""}${kn(contestOffice(C))}, so your name stays on the November ballot.`);return}
  const otherLive=C&&C.k!="seat"&&G.run!="none"&&inRace(C)?C:null;
  if(otherLive){done(`You declined to run for your old seat. Your campaign for ${kn(otherLive.k)} is not affected.`);return}
  const live=C&&G.run!="none"?C:null;if(G.run!="none")setRun("none");

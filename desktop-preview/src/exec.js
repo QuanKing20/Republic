@@ -210,13 +210,17 @@ function exTake(l,part,n){if(l=="F"){const m=Math.round((40+360*hn(n||1,careerSa
 const OFFS=[["wage theft at a chain of warehouses","lab","cha"],["price-fixing among regional landlords","ten","rea"],["dumping by a manufacturer","lab","cha"],["falsified billing at a hospital network","sen","hos"],["bid-rigging on road contracts","tpa","cha"]];
 // A big case comes at most every three quarters, and the same case not again for three years: the file that was closed or tried is not found a second time.
 const offFree=()=>{const O=(G.ex&&G.ex.of)||{},q=G.n.q;return Object.values(O).some(x=>q-x<3)?[]:OFFS.filter((o,i)=>O[i]==null||q-O[i]>=12)};
-// Rules a department can still propose. One you approved is in force and is not proposed again while it lasts (16 quarters, the life of the rule it creates); one you shelved comes back only after two years. A new executive starts fresh (exTransition).
+// Rules a department can still propose. One you approved stays in force until somebody revokes it, a court strikes it down or the department replaces it with its opposite, so it is not proposed again (docs/research/agency-rules.md); one you shelved comes back only after two years. A new executive starts fresh, but the rules already approved stay (exTransition). In careers begun before 2027-01-02 a rule ends after 16 quarters and may be proposed again then, as may one that was struck down or revoked.
 // The record E.rm is written when you decide (exAct); a rule already in force in an older save is recognized by its name in the list of orders.
 const RULE_LIFE=16,RULE_SHELF=8;
 // Rules that undo each other. A department whose head had one approved does not come back with the other while that administration lasts (E.rm is cleared when it ends).
 const RULEOPP=[["Easier test for hiring independent contractors","Stricter test for hiring independent contractors"],["Tighter conditions on charter-school grants","Fewer conditions on charter-school grants"],["Streamlined benefit enrollment","Benefit work-verification requirement"]],
  ruleOpp=n=>{const p=RULEOPP.find(p=>p.includes(n));return p?p[p[0]===n?1:0]:null};
-function exRules(l,a){const E=G.ex,q=G.n.q,M=E.rm||{},mine=n=>E.ord.some(o=>o.l==l&&o.st=="active"&&o.by===(chief(l).P?0:chief(l).id)&&typeof o.nm=="string"&&(o.full||o.nm).endsWith("ule: "+n));return ruleSet(l,a.id).filter(R=>{const op=ruleOpp(R[0]);if(op&&((M[l+":"+op]||[])[1]||mine(op)))return false;const k=M[l+":"+R[0]];if(k&&q-k[0]<(k[1]?RULE_LIFE:RULE_SHELF))return false;return!E.ord.some(o=>o.l==l&&o.st=="active"&&o.by===(chief(l).P?0:chief(l).id)&&typeof o.nm=="string"&&(o.full||o.nm).endsWith("ule: "+R[0]))})}
+function exRules(l,a){const E=G.ex,q=G.n.q,M=E.rm||{},mine=n=>E.ord.some(o=>o.l==l&&o.st=="active"&&o.by===(chief(l).P?0:chief(l).id)&&typeof o.nm=="string"&&(o.full||o.nm).endsWith("ule: "+n));return ruleSet(l,a.id).filter(R=>{const op=ruleOpp(R[0]),ok=op&&M[l+":"+op];if(op&&(ok&&ok[1]&&!ok[2]||mine(op)))return false;if(ruleOn(l,R[0]))return false;const k=M[l+":"+R[0]];return!(k&&(k[1]&&!R[1]/* no order records it */||q-k[0]<(k[1]?RULE_LIFE:RULE_SHELF)))})}
+// A rule in force, whoever approved it.
+function ruleOn(l,n){return G.ex.ord.find(o=>o.l==l&&o.st=="active"&&typeof o.nm=="string"&&(o.full||o.nm).endsWith("ule: "+n))}
+// A department that approves the opposite of a rule in force repeals the old one: two rules that say contrary things cannot both stand.
+function ruleReplace(l,n){const op=ruleOpp(n),E=G.ex;if(!op)return"";if(E.rm)delete E.rm[l+":"+op];const r=ruleOn(l,op);if(!r)return"";for(const[sid,lid]of r.refs)repealLaw(G.S[sid],lid);r.st="revoked";r.end=G.n.q;if(typeof ctMoot=="function")ctMoot(r.id,"order");return" It replaces the earlier rule, “"+op+"”."}
 function exRuleSet(l,R,ok){const E=G.ex;(E.rm=E.rm||{})[l+":"+R[0]]=[G.n.q,ok?1:0]}
 function exBrief(){const l=exLv();if(!l)return;const E=G.ex,q=G.n.q,open=openI().filter(i=>i.k=="exec").length;if(open>=3)return;const A=ags(l),ev=[];
  for(const a of A){if(q-a.lq<3&&a.lq>=0)continue;const h=headOf(a);
@@ -267,8 +271,8 @@ function exAct(it,oid,exp){if(it.sub==="cvote"){const n=G.ex.nom.find(x=>x.id===
    return done(`You named ${CATS[k]} the year’s priority. Members will hear from voters, and the press will check what you do about it.`)}
   return done("You gave a general report and set no priority.")}
  if(sub=="rule"){const R=it.rule;exRuleSet(l,R,oid=="fin"||oid=="soft");exRuleMemory(R,h,a,oid);if(oid=="shelve"||oid=="auto"){if(h&&Math.sign(h.ideo)==Math.sign(R[1]||0)-0)a.mor=Math.max(0,a.mor-4);return done(`You shelved “${R[0]}”.`+(oid=="shelve"?" The groups that lobbied for it will remember.":""))}
-  const f=oid=="soft"?.5:1,gr=R[2].map(x=>[x[0],Math.round(x[1]*f)]);if(R[1]){const r=mkOrder(l,{nm:(f<1?"Revised rule: ":"Rule: ")+R[0],doc:"ultra",key:"reg",P:()=>[{t:"reg",d:+(R[1]*f).toFixed(2),len:16,o:1}],proc:1,ag:a.id,dir:R[1]>0?-.5:.5,kind:"rule",g:gr});news(`${agNm(l,a.id)} finalizes: ${R[0]}`,`${AGT[l][a.id]} ${h.nm} announced the rule after notice and comment. ${ruleSides(R)}`,undefined,h);return done(`Rule finalized: legal authority ${Math.round(r.au*100)}%.`)}
-  for(const g of gr)G.grp[g[0]].rel=cl(G.grp[g[0]].rel+g[1],-100,100);return done(`${agNm(l,a.id)} finalized the rule.`)}
+  const f=oid=="soft"?.5:1,gr=R[2].map(x=>[x[0],Math.round(x[1]*f)]),rep=ruleReplace(l,R[0]);if(R[1]){const r=mkOrder(l,{nm:(f<1?"Revised rule: ":"Rule: ")+R[0],doc:"ultra",key:"reg",P:()=>[{t:"reg",d:+(R[1]*f).toFixed(2),o:1}],proc:1,ag:a.id,dir:R[1]>0?-.5:.5,kind:"rule",g:gr});news(`${agNm(l,a.id)} finalizes: ${R[0]}`,`${AGT[l][a.id]} ${h.nm} announced the rule after notice and comment. ${ruleSides(R)}`,undefined,h);return done(`Rule finalized: legal authority ${Math.round(r.au*100)}%.${rep}`)}
+  for(const g of gr)G.grp[g[0]].rel=cl(G.grp[g[0]].rel+g[1],-100,100);return done(`${agNm(l,a.id)} finalized the rule.${rep}`)}
  if(sub=="enf"){const o=it.off,ev=it.ev+(agOf(l,"jus").perf-62)/250;
   if(oid=="pro"){E.cr.push({k:"case",due:q+2,ev,off:o,l});return done("Prosecutors will bring the case; a verdict is due in two quarters.")}
   if(oid=="settle"){const m=exTake(l,.5,it.id);G.grp[o[1]].rel=cl(G.grp[o[1]].rel+1,-100,100);G.grp[o[2]].rel=cl(G.grp[o[2]].rel-1,-100,100);return done(`A settlement brought ${usdM(m)} into ${l=="F"?"the U.S. Treasury":"the state treasury"}; ${GNAME(o[1])} called it a slap on the wrist.`)}
@@ -299,7 +303,7 @@ function exAct(it,oid,exp){if(it.sub==="cvote"){const n=G.ex.nom.find(x=>x.id===
  if(sub=="probe")return exProbeAct(it,oid,done);
  if(sub=="emx")return exEmAct(it,oid,done);
  done("Noted.")}
-function exTransition(){const E=G.ex;for(const l of["F","S"]){const c=chief(l),id=c.id||0;if(E.ch[l]===id)continue;E.ch[l]=id;for(const k in E.rm||{})if(k[0]==l)delete E.rm[k];const out=[];
+function exTransition(){const E=G.ex;for(const l of["F","S"]){const c=chief(l),id=c.id||0;if(E.ch[l]===id)continue;E.ch[l]=id;for(const k in E.rm||{})if(k[0]==l){if(E.rm[k][1])E.rm[k][2]=1/* approved before this administration: still in force, and its opposite may now be proposed */;else delete E.rm[k]}const out=[];
   for(const a of ags(l)){const h=headOf(a);if(h&&h.p!=c.p&&!ownAG(l,a)){out.push(a);const n=h.nm;h.out={q:G.n.q,how:"resigned"};delete h.now;chron(h,`Left ${AGT[l][a.id]} as the administration changed`);a.head=null;a.mor=Math.max(0,a.mor-6)}}
   IX=null;if(out.length)news(`${c.nm} reshapes the ${lvN(l)} government`,`${out.length} department head${out.length>1?"s":""} from the previous administration ${out.length>1?"leave":"leaves"}, among them ${out.slice(0,3).map(a=>AGT[l][a.id]).join(", ")}.`,undefined,c);
   for(const a of out)if(c.P)openNom(l,a);else npcAppoint(l,a);if(c.P)cabItem(l)}}

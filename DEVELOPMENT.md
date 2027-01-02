@@ -1,3 +1,12 @@
+## Rules found wrong in a President career (2027-01-02)
+- The loser of a primary may run in November only in Connecticut and New York (`LOSERRUN`, contest.js): docs/research/sore-loser-laws.md.
+- A bill that crosses to the other chamber of Congress is given to that chamber's own committee (`comIn`, congress.js). A House minimum-wage bill used to land in Senate Agriculture.
+- A department's rule stays in force until revoked, struck down or replaced by its opposite (`ruleOn`, `ruleReplace`, exec.js); it is never proposed twice. Notes: docs/research/agency-rules.md.
+- Nobody is named like a real governor, Cabinet member or justice since 1985 (`tools/names/famous.txt`).
+- People page: closing a file gives the place back on a slow computer too (`goBack`, ch80.js; it was held for 300 ms and only if the file opened within 1.5 seconds). Found because an online check failed once; repeated here with the browser slowed four and eight times.
+- Executive in a small window: the line above "Who should run Education?" can be read over the picture's window.
+- Tests: tests/president-career-rules.test.js, the last test in tests/launcher-people-file-1229.test.js.
+
 ## More rules checked, from careers played by hand (2027-01-02)
 - The attorney general is elected in 43 states, so a governor there no longer names, replaces or sends one to the Senate (`AGSEL`, `ownAG`, `agTurn`, exec.js). Cabinet votes: a chamber of the other party confirms about three in four names, not one in twenty (`CABW`). Notes: docs/research/cabinet-and-attorney-general.md.
 - Candidates for governor are people of the state. Signatures are collected only for an office on the next ballot (`balUp`); a petition firm can be hired (`balFirm`, `balHire`), without which Virginia and New Jersey could not be reached from outside office.
