@@ -497,4 +497,4 @@ const rushHint=()=> "Unspent funds buy election-week ads at "+Math.round((RUSH-1
 function blitz(C){const targets=C.k=="pres"?adTargets(C):null,own=targets&&C.player&&G.hq&&G.hq.mgr?adTargets(C,1):null;for(const c of[C.nom.D,C.nom.R,C.ind]){if(!c)continue;const s=cs(C,c),amt=c.P?G.cash*(typeof fpShare=="function"?fpShare(C):1):s.cash;if(amt<=0)continue;const am=amt/RUSH;
   if(C.k=="pres"){const mg=c.P&&own,near=(mg||targets)(c).slice(0,8);
    if(c.P){buyAds(C,c,am*(mg?.35:1),"nat");if(mg)near.forEach(id=>buyAds(C,c,am*.65/8,id))}else{buyAds(C,c,am*.4,"nat");near.slice(0,6).forEach(id=>buyAds(C,c,am*.6/6,id))}}
-  else buyAds(C,c,am);s.sp+=amt-am; if(c.P)G.cash-=amt;else s.cash=0}}
+  else buyAds(C,c,am);s.sp+=amt-am; if(c.P){const had=G.cr;G.cash-=amt;C.fps=Math.round((had-G.cr)*1000)/* dollars, said on the result and on the card about what is left */}else s.cash=0}}

@@ -326,7 +326,7 @@ function nq(k){
    tick(1);advanced++;
    if(epiAfter())break;
    if(i<k-1){
-    if(G.en&&G.en!==en0&&!G.en.seen&&!G.en.none){stop={t:"election night: your result is in"};break}
+    if(G.en&&G.en!==en0&&!G.en.seen&&!G.en.none){stop={t:G.en.myShare!=null?"election night: your result is in":"election night: the results are in"};break}
     if(G.sx&&G.sx.halt){stop=G.sx.halt;break}
     stop=nqStop();if(stop)break;
     // a bill never becomes law or dies on the player's desk inside a year skip without a chance to decide it

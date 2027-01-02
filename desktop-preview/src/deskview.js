@@ -147,7 +147,7 @@ function dkStack(Q){
   ?`<div class="dk-read" aria-live="polite"><small class="dk-kick">${esc(x.tag)}${Q.length>1?` · ${i+1} of ${Q.length}`:""}</small>${x.h.replace(`<small class="tag">${esc(x.tag)}</small>`,"")}</div>`
   :`<button class="dk-line" onclick="dkSel('${x.k}')">${x.face?portrait(x.face,36):`<span class="dk-qi" aria-hidden="true">${dk89Icon(x.tag)}</span>`}<span><small>${esc(x.tag)}</small><b>${esc(x.t)}</b></span><em>${x.due?esc(/quarter/.test(x.due)?x.due+" left":x.due[0].toUpperCase()+x.due.slice(1)):""}</em><i aria-hidden="true">Open</i></button>`).join("")}</div>`}
 // The top bar already carries the schedule and the money; one line adds what it does not say.
-const dkLineH=()=>{const inc=OFFB[G.off]||0;return`<p class="dk-note">${[G.off>=0?`${G.stf||0} of ${STAFFMAX} ${execOff()?"senior aides":"staff"} hired${G.stf?"":", so you answer everything yourself"}`:"",inc?`${budLabel()} grows by ${omny(inc)} a quarter`:"",G.off===1||G.off===2?"":`a rally costs ${mny(8)}`].filter(Boolean).map(t=>esc(t[0].toUpperCase()+t.slice(1))).join(". ")}.</p>`};
+const dkLineH=()=>{const inc=OFFB[G.off]||0;return`<p class="dk-note">${[G.off>=0?`${G.stf||0} of ${STAFFMAX} ${execOff()?"senior aides":"staff"} hired${G.stf?"":", so you answer everything yourself"}`:"",inc?`${budLabel()} grows by ${omny(inc)} a quarter${G.stf?`, less ${omny(SAL*G.stf)} in salaries`:""}, and holds at most ${omny(Math.max(0,inc*2-SAL*(G.stf||0)))}`:"",G.off===1||G.off===2?"":`a rally costs ${mny(8)}`].filter(Boolean).map(t=>esc(t[0].toUpperCase()+t.slice(1))).join(". ")}.</p>`};
 
 // ================= B · Day sheet =================
 function dkB(W){
