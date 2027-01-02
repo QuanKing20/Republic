@@ -58,7 +58,7 @@ function chxCame(s0){const out=[],put=(w,x)=>out.push({w,...x}),q0=s0.q,me=G.me,
   const L=N.filter(e=>/[.!?”]$/.test(e.t)||e.t.length>40);if(!L.length)continue;const labs=[...new Set(A.map(a=>cxmLab(a.t)))].slice(-2),now=String(L[L.length-1].t).replace(/ ?Your steps: .*?\.(?= [A-Z]|$)/,"").replace(/ ?You took no action\./,"").trim();if(!now)continue;const pc=Object.values(s.cast||{}).find(c=>c.k=="p"&&who(c.id));
   put(s.open?2:4,{ask:`${qlab(A[A.length-1].q)}, you chose: ${labs.join("; ")}`,on:s.t||"",now,id:pc?pc.id:null,sid:s.id})}
  // the votes the player decided at the desk, and later what became of those bills
- const dec=id=>G.inbox.find(i=>i.k=="vote"&&i.bill==id&&/^You decided to vote/.test(i.res||"")),V=me.vr||[],cw=["Nay","Yea","Present"];
+ const dec=id=>G.inbox.find(i=>i.k=="vote"&&i.bill==id&&/^You decided to vote/.test(wdPlain(i,"res"))),V=me.vr||[],cw=["Nay","Yea","Present"];
  for(const[q,id,c]of V){if(c>2)continue;const b=billBy(id);if(!b)continue;
   if(q>q0&&dec(id)&&!said.has(id)){const L=(b.rc||[]).filter(r=>r.kind=="passage"||r.kind=="suspension"),r=L.find(x=>x.ch==pch())||L[L.length-1];if(!r)continue;said.add(id);const ok=!!(b.pass&&b.pass[r.ch])||b.st=="law"||b.st=="exec",need=rcPr(r.ch,r).b=="e"?Math.floor(members(r.ch).length/2)+1:null,min=rcNeed(r.ch,r);
    put(5,{ask:`You voted ${cw[c]}`,on:b.t,id:b.sp&&b.sp.id?b.sp.id:null,now:`${ok?"It passed":"It failed"} the ${CHN[r.ch]}, ${r.y} to ${r.n}${!isFedCh(r.ch)&&!ok&&r.y>r.n&&r.y<min?`; it needed ${min} Yeas`:""}.${need&&ok&&c===1&&r.y===need?" Without your vote it would have failed.":need&&!ok&&c!==1&&r.y===need-1?" One more Yea would have passed it.":""}`.replace("It failed the","It failed in the")})}

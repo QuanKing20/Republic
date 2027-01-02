@@ -79,7 +79,7 @@ function lvEarned(m,laws,owed){const out=[],P=m.p=="D"?"Democrats":"Republicans"
  if((m.kept||0)>=LVRULE.GOLD&&!m.wb)put("gold",20+m.kept,`${lvBigNum(m.kept)} promises to colleagues and to you, every one of them kept.`);
  if((m.hb||[]).length>=LVRULE.HELD)put("cork",25+m.hb.length,`As a committee chair, held up ${lvNum(m.hb.length)} bills that most of their own side supported. The latest was ${m.hb[m.hb.length-1]}.`);
  if(!(m.aff==="I")){if(tot>=LVRULE.HOLD[0]&&br/tot>=LVRULE.HOLD[1])put("holdout",20*br/tot+10,`Broke with the ${P} on ${br} of ${tot} party-line votes.`);if(tot>=LVRULE.STRAIGHT&&!br)put("straight",tot*.1,`${tot} party-line votes, and not once against the ${P}.`)}
- const w=laws.get(m.id);if(w&&w.length>=LVRULE.LAWS)put("closer",15+w.length,`${lvBigNum(w.length)} of their bills became law. The latest was ${w[w.length-1]}.`);
+ const w=laws.get(m.id);if(w&&w.length>=LVRULE.LAWS)put("closer",15+w.length,`${lvBigNum(w.length)} of their bills became law. The latest was the ${w[w.length-1]}.`);
  {const L=m.car||[],i=L.findIndex(e=>/^Lost the .+ seat to /.test(e.t||"")),c=i>=0&&L.slice(i+1).find(e=>/^Comeback: won /.test(e.t||""));if(c&&G.n.q-c.q<8)put("back",18,`${L[i].t} in ${lvYr(L[i].q)}, and won their way back in ${lvYr(c.q)}.`)}
  const d=owed.get(m.id);if(d&&d.length>=LVRULE.BANK)put("bank",10+d.length,`In ${lvYr(G.n.q)}, ${lvNum(d.length)} colleagues owed them a favor at once${d.length>4?", including ":": "}${lvAnd(d.slice(0,4).map(x=>x.nm))}.`);
  return out.sort((a,b)=>b.s-a.s||(a.k<b.k?-1:1))}

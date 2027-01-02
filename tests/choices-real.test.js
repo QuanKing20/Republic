@@ -143,7 +143,7 @@ test("a plant search says who is in front and why, and the law it offers really 
   for (let i = 0; i < 40; i++) { const r = J(g, `(()=>{const b=sxNewBiz(Object.keys(G.S)[${i}],[1,3,5,7][${i}%4]),s=sxRng(()=>STY.site.mk(b));if(!s.d.fin.includes(G.home)||s.sc!=G.home){s.open=0;return null}sxRng(()=>sxAsk(s,0));
     const a=sxStatus(s).a,w=siteWhy(s),o=a.opts.find(o=>o.id=="bill"),z=G.S[G.home];let up=null;if(o){const c=sxSite(G.home,b,0,s.d.jobs),e=structuredClone(z);for(const p of parse(w.fix,z).P)ap(z,p,1);up=sxSite(G.home,b,0,s.d.jobs)-c;G.S[G.home]=e}s.open=0;return{gap:w.gap,body:a.body,o:!!o,fix:w.fix,up,top:sn(w.top)}})()`);
     if (!r) continue; assert.doesNotMatch(r.body, /degree/);
-    if (r.gap > .03) { way++; assert.ok(r.body.includes(`In the way: ${r.top} is in front`)); assert.match(r.body, /Money alone would have to be about \$/); assert.ok(r.o, "a way to act"); bill++; assert.ok(r.up > .02, r.fix + " " + r.up); } else { front++; assert.match(r.body, /Where it stands: Pennsylvania is/); assert.ok(!r.o); } }
+    if (r.gap > .03) { way++; assert.ok(r.body.includes(`For now ${r.top} is in front`)); assert.match(r.body, /Money alone would have to be about \$/); assert.ok(r.o, "a way to act"); bill++; assert.ok(r.up > .02, r.fix + " " + r.up); } else { front++; assert.match(r.body, /Where it stands: Pennsylvania is/); assert.ok(!r.o); } }
   assert.ok(way >= 3 && front >= 1 && bill >= 3, `${way} ${front}`);
 });
 

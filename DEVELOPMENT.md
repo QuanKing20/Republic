@@ -1,3 +1,11 @@
+## The game repeats itself less (2027-01-02)
+- `desktop-preview/src/wording.js` words each report and letter by how many of its kind the player has had: 12% to 16% of newspaper lines and 16% of letter lines are now old lines with new names, from about 44%. Nothing draws from the random stream: four 12-year careers play out the same as before.
+- Explanations are read once, then wait behind a fold on the letter. Bills in the player's own legislature and in Congress take turns with 4 to 6 names a subject (`BLNM`, `blName`, `blBase`, politics.js).
+- Measure: `node tools/ailook/career.js`. Test: `tests/wording.test.js`. Sources and limits: [docs/research/repetition.md](docs/research/repetition.md).
+- **Open.** The aim was 10%. Four fresh readers scored letters 2, 2, 2.5, 2.5 and newspapers 2, 2.5, 2.5, 2 (3 passes). Most faults they named are fixed; each new career still shows new ones. A story that says no more than its headline now gets the next fact from its report (`wdMore`): 85 of 1,458 such stories before, 53 after.
+
+From careers played by hand: goodbyes of one kind of person have four openings and six ways to tell a law; letters about an unjudged law stop at two a year and do not share a sentence; the ten residents have different jobs; laws nobody can judge yet share one line of the report; structures in trouble get different headlines; one person who chairs and carries a bill is named once; the desk says an end date once. Careers play out the same.
+
 ## The rules are true (2027-01-02)
 - Every mark "to verify" in the notes and code was read (141) and settled, moved to a listed simplification, or named as open: [docs/research/rules-check-2027-01.md](docs/research/rules-check-2027-01.md).
 - A state chamber now passes a bill by the home state's own rule (`PASSP`, `passRule`, `carried(ch, r, provisions)`, `passLab` for the words). Seventeen states count those voting or present. The roll call keeps its rule (`pr`), so an older career's record does not change. Sources for all 50: docs/research/state-votes.md; test: tests/state-votes.test.js.
@@ -67,7 +75,9 @@ Fourth fresh scores: large window about 3.3, small window about 3.0, best Justic
 
 ## Fewer repeated lines (2027-01-01)
 - In new careers each state has its own name for its laws (`ALTN`, `alNamed`, almanac.js); what a law does is unchanged. The history gives a returning governor's approval. Letters from voters have three kinds of title, and two neighbors no longer begin alike. Test: `tests/repeated-lines.test.js`.
-- **Open.** The player's own legislature still reuses the same few bill titles (`BL`, politics.js), and "Passed the State House on third reading" is always the same sentence.
+- **Open.** "Passed the State House on third reading" is always the same sentence.
+
+Third round (2027-01-02, from a career played by hand to President): eight jobs and seven to eight goodbye lines for each kind of person (three or four before), introductions counted over everybody, each kind of crisis abroad talked over and ended in its own words, four ways to argue each ground an executive defends most (two for the rest), pardons with four headlines, and a state where homes are cheap is not told that it is expensive. Eight 48-quarter careers are unchanged. Not done: the number of goodbye visits itself, which would change careers.
 
 ## Real spread of names (2027-01-01)
 

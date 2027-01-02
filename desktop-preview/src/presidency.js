@@ -91,7 +91,7 @@ STY.pcl={gap:8,title:s=>{const a=who(s.cast.a.id),b=who(s.cast.b.id);return`${a?
  scan(){if(!PDF||!EXD()||G.n.q<2)return[];return pcPairs().map(p=>({key:"pcl"+p.a.id+p.b.id,sc:G.home,w:p.w,cool:14,go:()=>STY.pcl.mk(p)}))},
  mk(p){const {a,b,ha,hb}=p,topic=Math.floor(hn(ha.id+hb.id,G.n.q)*PCT.length),
   t=sxMake("pcl",G.home,{a:{k:"p",id:ha.id},b:{k:"p",id:hb.id}},{ag:[a.id,b.id],tp:topic,p0:[Math.round(a.perf),Math.round(b.perf)],res:0,up:0},
-   `${ha.nm}, ${AGT[EXL()][a.id]} (department at ${Math.round(a.perf)}/100, ${Math.round(a.stf)}% staffed, morale ${Math.round(a.mor)}), and ${hb.nm}, ${AGT[EXL()][b.id]} (${Math.round(b.perf)}/100, ${Math.round(b.stf)}% staffed, morale ${Math.round(b.mor)}), are fighting over ${pcTop(topic)}. ${p.gap>=.7?"They disagree about much more than money.":"Staff say it is spilling into meetings."} Both are waiting to see whom you back.`,
+   `${ha.nm}, ${AGT[EXL()][a.id]} (whose department ${pcShape(a)}), and ${hb.nm}, ${AGT[EXL()][b.id]} (whose department ${pcShape(b)}), are fighting over ${pcTop(topic)}. ${p.gap>=.7?"They disagree about much more than money.":"Staff say it is spilling into meetings."} Both are waiting to see whom you back.`,
    {her:`Staff say the two ${pcSec(2)} have stopped speaking.`,dis:"Critics say the administration cannot manage its own cabinet."});
   sxLog(t,`${ha.nm} and ${hb.nm} are in open conflict.`);return t},
  urgent:()=>false,
@@ -167,6 +167,8 @@ SXC.pcn=["#c9a24e","gavel","Congress"];
 // ---- Your agenda -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 // With nothing of yours before Congress, the Chief of Staff names the issue voters care about most, who runs each chamber, and the first move. Drafting a bill opens the real drafting desk (the same `sxDraft` the other stories use).
 const paOpen=()=>(G.bills||[]).some(b=>b.req&&b.lvl===EXL()&&["committee","calendar","conference","exec"].includes(b.st));
+// How a department is doing, in words.
+const pcShape=a=>`is ${a.perf>=75?"well run":a.perf>=55?"run about as well as most":"badly run"}${a.stf<85?`${a.perf>=55?" but":" and"} has only ${Math.round(a.stf)}% of`:" and has nearly all"} its staff${a.mor<45?", who are unhappy":""}`;
 const paList=L=>L.length<2?L.join(""):L.slice(0,-1).join(", ")+" and "+L[L.length-1],paDone=k=>agDone(EXL(),k,G.sx?pdStart():0).slice(-3);
 // the issue the executive has already named as the year's priority comes first
 // otherwise the issue voters raise most among those the staff did not name in its last two agendas, so the same one does not come back every year (G.ex.pgk, optional in older saves)
@@ -174,7 +176,7 @@ function paIssue(){const A=G.ex&&G.ex.adr;if(A&&A.l===EXL()&&CATS[A.k])return A.
 STY.pag={gap:8,title:s=>`Your agenda in ${s.d.l==="F"?"Congress":"the legislature"}: ${CATS[s.d.k]}`,
  scan(){/* a President sends Congress an agenda in the spring, after the annual address and the budget request; fall belongs to the budget vote */const F=EXL()==="F";if(!PDF||!EXD()||G.n.q<2||paOpen()||F&&G.n.q%4!==1)return[];return[{key:"pag"+Math.floor(G.n.q/6),sc:G.home,w:F?6:2.5,cool:10,go:()=>STY.pag.mk()}]},
  mk(){const k=paIssue(),rk=careTop(EXL()).indexOf(k);G.ex.pgk=[...(G.ex.pgk||[]),k].slice(-2);const l=EXL(),c1=l==="F"?"USH":"SH",c2=l==="F"?"USS":"SS",H=who(G.ld[c1]&&G.ld[c1].lead),S=G.ld[c2]&&c2!==c1&&members(c2).length?who(G.ld[c2].lead):null,p=chief(l).p,own=[c1,c2].filter(c=>G.ld[c]&&members(c).length&&G.ld[c].maj===p).length,tot=[c1,c2].filter(c=>G.ld[c]&&members(c).length).length,cast={};if(H)cast.h={k:"p",id:H.id};if(S)cast.s={k:"p",id:S.id};
-  const body=l==="F"?"Congress":"the legislature",t=sxMake("pag",G.home,cast,{k,l,res:0},`${(A=>A&&A.l===l&&A.k===k?`You named ${CATS[k]} the priority of the year. `:"")(G.ex.adr)}${(D=>D.length?`On ${CATS[k]} since you took office: ${paList(D)}. No new bill of yours is before ${body}, and voters still raise it. `:`No bill of yours is before ${body}, and ${["voters raise "+CATS[k]+" more than any other issue","only one issue comes up more often with voters than "+CATS[k]][rk]||"voters still ask about "+CATS[k]}. `)(paDone(k))}${own===tot?`Your party holds ${tot>1?"both chambers":"the chamber"}.`:own===0?`The other party holds ${tot>1?"both chambers":"the chamber"}.`:`Your party holds one chamber; the other party controls the other.`} ${H?`${pnWho(H)} runs the ${CHN[c1]}. `:""}${S?`${pnWho(S)} runs the ${CHN[c2]}.`:""}`,{her:"Advocates ask what the administration will send.",dis:"Critics say the administration has no agenda."});
+  const body=l==="F"?"Congress":"the legislature",t=sxMake("pag",G.home,cast,{k,l,res:0},`${(A=>A&&A.l===l&&A.k===k?`You named ${CATS[k]} the priority of the year. `:"")(G.ex.adr)}${(D=>D.length?`Since you took office you have acted on ${CATS[k]}: ${paList(D)}. No new bill of yours is before ${body}, and voters still raise it. `:`No bill of yours is before ${body}, and ${["voters raise "+CATS[k]+" more than any other issue","only one issue comes up more often with voters than "+CATS[k]][rk]||"voters still ask about "+CATS[k]}. `)(paDone(k))}${own===tot?`Your party holds ${tot>1?"both chambers":"the chamber"}.`:own===0?`The other party holds ${tot>1?"both chambers":"the chamber"}.`:`Your party holds one chamber; the other party controls the other.`} ${H?`${pnWho(H)} runs the ${CHN[c1]}. `:""}${S?`${pnWho(S)} runs the ${CHN[c2]}.`:""}`,{her:"Advocates ask what the administration will send.",dis:"Critics say the administration has no agenda."});
   sxLog(t,`Your staff asked what you want ${l==="F"?"Congress":"the legislature"} to do about ${CATS[k]}.`);return t},
  urgent:()=>false,
  step(s){if(!EXD()||EXL()!==s.d.l){sxEnd(s,"You left the office.");return}if(paOpen()&&(!s.d.res||s.d.res==="bill")){sxEnd(s,`A bill of yours is now before ${s.d.l==="F"?"Congress":"the legislature"}.`);return}
@@ -197,10 +199,13 @@ SXC.pag=["#c9a24e","book","Agenda"];
 // exClemReport (exec.js) reports a freed person's first year in the news. When a President freed them, the story now reaches the desk with a decision, and the card says whose decision it was.
 if(typeof exClemReport==="function"){const c0=exClemReport;exClemReport=function(c){const q=G.n.q,top=(G.pub||[])[0],n0=(G.pub||[]).length;c0.apply(this,arguments);
  const e=(G.pub||[])[0];if(EXD()&&c&&c.l===EXL()&&e&&e.q===q&&e!==top&&/whom you freed/.test(e.t||"")&&typeof sxMake==="function"){const bad=/arrested again/.test(e.t),pn=c.pn;
-  const t=sxMake("pcb",G.home,{},{pn:{nm:pn.nm,off:pn.off},bad:bad?1:0,full:c.full?1:0,res:0},bad?`${pn.nm}, whom you ${c.full?"pardoned":"released early"} three quarters ago, was convicted of ${pn.off}, and is facing new charges. Reporters are asking who advised you.`:`${pn.nm}, whom you ${c.full?"pardoned":"released early"} three quarters ago, has a job and has had no trouble with the law.`,{});
+  const t=sxMake("pcb",G.home,{},{pn:{nm:pn.nm,off:pn.off},n:((G.sx&&G.sx.st)||[]).reduce((a,x)=>x.k==="pcb"&&!x.d.bad===!bad?Math.max(a,(x.d.n||0)+1):a,0),bad:bad?1:0,full:c.full?1:0,res:0},bad?`${pn.nm}, whom you ${c.full?"pardoned":"released early"} three quarters ago, was convicted of ${pn.off}, and is facing new charges. Reporters are asking who advised you.`:`${pn.nm}, whom you ${c.full?"pardoned":"released early"} three quarters ago, has a job and has had no trouble with the law.`,{});
   sxLog(t,bad?`${pn.nm}, whom you freed, was arrested again.`:`${pn.nm}, whom you freed, is working.`);t.t=STY.pcb.title(t)}}}
 if(typeof exClemency==="function"){const e0=exClemency;exClemency=function(){if(G.ex&&G.ex.clx!=null&&G.n.q<G.ex.clx)return;return e0.apply(this,arguments)}}
-STY.pcb={gap:99,title:s=>s.d.bad?`${s.d.pn.nm}, whom you freed, is back in court`:`${s.d.pn.nm}, whom you freed, is working`,
+// four headlines each way: a President who frees many people does not read one of them over and over
+const PCBT=[[n=>`${n}, whom you freed, is working`,n=>`A job and a clean record for ${n}`,n=>`${n} is doing well after your decision`,n=>`Nine months free: how ${n} is getting on`],[n=>`${n}, whom you freed, is back in court`,n=>`New charges against ${n}, whom you freed`,n=>`You freed ${n}. Now there is another arrest`,n=>`${n} is arrested again, and reporters call you`]],
+ PCBM=[n=>`You met ${n}. Photographs ran in the local paper.`,n=>`${n} showed you around the shop floor, and the foreman would not stop shaking your hand.`,n=>`You had coffee with ${n} and a parent who had written to you twice.`,n=>`${n} came to Washington on a day off. You talked about the first week out, and how hard it is to rent a room.`,n=>`You met ${n} at a church hall. Most of the questions came from people with a relative still inside.`];
+STY.pcb={gap:99,title:s=>PCBT[s.d.bad?1:0][(s.d.n||0)%4](s.d.pn.nm),
  scan:()=>[],urgent:()=>false,
  step(s){if(!EXD()){sxEnd(s,"You left the Presidency.");return}if(s.d.res&&G.n.q-s.t0>=1)sxEnd(s);else if(!s.d.res&&G.n.q-s.t0>=3)sxEnd(s,"The story ran without you.")},
  ask(s){const d=s.d;if(!EXD()||d.res)return null;
@@ -210,7 +215,7 @@ STY.pcb={gap:99,title:s=>s.d.bad?`${s.d.pn.nm}, whom you freed, is back in court
   if(oid==="stand"){d.res="stand";pub("ethics",-.8,`You stood by freeing ${d.pn.nm}`);return"You stood by your decision. Critics will keep quoting it."}
   if(oid==="admit"){d.res="admit";pub("ethics",-.4,`You admitted freeing ${d.pn.nm} was a mistake`);return"You said it was a mistake. The story lost some of its heat."}
   if(oid==="pause"){if(!sxSlot())return false;d.res="pause";G.ex.clx=G.n.q+8;const a=agOf(EXL(),"jus");if(a)a.hx=(a.hx||0)+6;pub("ethics",-.3,"You paused clemency after someone you freed was arrested again");return"You paused clemency for two years and sent the Justice Department to review the files."}
-  if(oid==="meet"){if(!sxSlot())return false;d.res="meet";pub("ethics",.6,`You met ${d.pn.nm}, whom you freed`);return`You met ${d.pn.nm}. Photographs ran in the local paper.`}
+  if(oid==="meet"){if(!sxSlot())return false;d.res="meet";pub("ethics",.6,`You met ${d.pn.nm}, whom you freed`);return PCBM[(d.n||0)%PCBM.length](d.pn.nm)}
   return""},
  auto:()=>"The story ran without a word from you."};
 SXC.pcb=["#9a8ac9","gavel","Your decision"];

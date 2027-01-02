@@ -22,12 +22,22 @@ function frTick(){const f=frInit(),F=G.F,n=G.n;if(!F)return;
  f.tn=cl(f.tn+.06*(38-f.tn)+(frH(f,1,n.q)-.5)*14+.18*Math.max(0,(n.tf||0)-3)-.05*(f.rd-50)-.04*(f.al-60),5,95)}
 // the President (player or not) is the face of the response
 const frPres=()=>G.prs&&who(G.prs.id)?G.prs:null,PLPRES=()=>G.off==2;
+// What talking looks like, and how it ends, for each kind of crisis: a border clash and a cyberattack are not settled in the same sentence.
+const FRTALK={border:"Envoys go back and forth between the two capitals for weeks. Allies agree to watch the frontier, so that neither side can claim the other fired first.",
+ cyber:"Your diplomats show allies the evidence and ask them to say together who did it. The hackers’ government denies everything, and is told what will happen the next time.",
+ oil:"Diplomats press both sides of the war to let tankers through, and allies with stores of oil agree to share them.",
+ test:"Envoys meet in a third country for weeks. Neighboring allies take part, and hear from you before they hear from anybody else.",
+ chem:"Your diplomats ask for international inspectors to be let into the town. Allies carry the demand to governments that do not answer your calls.",
+ embassy:"The talks go through a neutral government, one telephone call at a time, and the staff inside are told what is being said.",
+ ally:"Your envoy goes to the ally first and to its neighbor second. Other allies send envoys of their own, so nobody at the table thinks the ally is alone."},
+FREND={border:["The guns on the frontier have been quiet for months.","Patrols still glare at each other across the frontier, but nobody is shooting."],cyber:["No new attack has come through the networks.","Hackers still probe the networks, but nothing has gone dark again."],oil:["Tankers are using the route again.","The route is still dangerous, though shipping has found ways around it."],
+ test:["There has been no second nuclear test.","The weapons program goes on, but there has been no second test."],chem:["There has been no second gas attack.","The civil war goes on, without another gas attack."],embassy:["The crowd is gone, and the embassy is open again.","The embassy works behind closed gates, and the staff are safe."],ally:["The troops across the ally’s border have gone back to their bases.","The buildup across the ally’s border has stopped growing, but it has not gone away."]};
 function frFx(s,o){const d=s.d,F=G.F,n=G.n,f=frInit(),sv=d.sev,ally=Math.max(.3,f.al/60);let t="";
  if(o=="deploy"){const c=Math.round(10*sv*(1.4-f.rd/100)*10)/10;fxOneOff(c);f.tn=cl(f.tn-9*sv*(f.rd/100+.35),5,95);f.rd=cl(f.rd-6*sv,5,100);f.al=cl(f.al+4,0,100);Object.assign(s.d,{dq:G.n.q,wp:1,c});sxStage(s,1);t=`Forces deploy. The operation costs about $${c} billion and wears on readiness. The President's report to Congress is due within 48 hours, and the 60-day War Powers clock is running.`}
  // An attack through a network is answered through a network, not with ships: no troops go in, so no 60-day clock; the committees get a written notice within 48 hours (10 U.S.C. 395; docs/research/crises-abroad.md).
  else if(o=="strike"){const c=Math.round(sv*10)/10;fxOneOff(c);f.tn=cl(f.tn-4.5*sv*(f.rd/100+.35),5,95);f.rd=cl(f.rd-sv,5,100);f.al=cl(f.al+1,0,100);t=`The military’s cyber force shuts down the hackers’ networks for several days. It costs about $${c} billion. The Armed Services committees of Congress get a written notice within 48 hours.`}
  else if(o=="sanction"){n.sk=(n.sk||0)+.22*sv;f.tn=cl(f.tn-5*sv*ally,5,95);f.al=cl(f.al-3,0,100);t="Sanctions take effect. They squeeze the rival, and the disruption raises prices at home."}
- else if(o=="talks"){f.tn=cl(f.tn-8*sv*ally,5,95);f.al=cl(f.al+2,0,100);t="Diplomats work the problem for weeks. Allies, trusted to share the burden, hold the line."}
+ else if(o=="talks"){f.tn=cl(f.tn-8*sv*ally,5,95);f.al=cl(f.al+2,0,100);t=FRTALK[d.ty]||FRTALK.border}
  else{f.tn=cl(f.tn+6*sv,5,95);f.al=cl(f.al-4,0,100);pub("foreign",-.4*sv,"The White House waited as a foreign crisis deepened");t="No response. The crisis deepens and allies question American resolve."}
  s.d.res=o;return t}
 // ---- War Powers Resolution (50 U.S.C. 1541-1548; see docs/research/war-powers.md). A deployment into hostilities starts a 60-day clock (about one quarter here); unless Congress authorizes it the forces must come home, and
@@ -70,7 +80,7 @@ STY.frc={title:s=>s.d.t,gap:8,
   if(!s.d.res&&!PLPRES()&&age>=2){const o=f.rd>=20&&(f.rd>=55||frH(f,3,G.n.q)<.35)?s.d.ty==="cyber"?"strike":"deploy":"talks";sxLog(s,frFx(s,o))}
   if(!s.d.res&&PLPRES()&&age>=3){sxLog(s,frFx(s,"none"))}
   if(s.d.res=="deploy")wpStep(s);
-  if(s.d.res&&age>=4&&(s.d.truth==null||s.d.rev||!PLPRES()))sxEnd(s,f.tn<40?"Tension eased.":"The standoff continues but has stopped escalating.")},
+  if(s.d.res&&age>=4&&(s.d.truth==null||s.d.rev||!PLPRES()))sxEnd(s,(FREND[s.d.ty]||["Tension eased.","The standoff continues but has stopped escalating."])[f.tn<40?0:1])},
  ask(s){const d=s.d;if(PLPRES()&&d.res==="deploy"&&!d.wpd&&(d.wp===1||d.wp===3)&&G.n.q>d.dq){const f=frInit(),ref=d.wp===3,opts=[];
   if(!ref)opts.push({id:"auth",l:"Ask Congress to authorize the deployment (1 slot)",lock:sxLock(G.cap>=1,"your schedule is full")});
   opts.push({id:"own",l:ref?"Continue without authorization":"Continue on your own constitutional authority"});opts.push({id:"recall",l:"Withdraw the forces"});

@@ -107,6 +107,41 @@ const BL=[["Minimum Wage Act",-.9,s=>s.mw<11*rPower(1.025,G.n.q/4)?1.3:-1.2,s=>[
  ["Trade Enforcement Act",.6,s=>s.inv<1?.9:.4,s=>[{t:"tariff",d:5}],"F"],
  ["Open Markets Act",-.3,()=>.3,s=>[{t:"tariff",d:-4}],"F"],
  ["Legal Immigration Act",-.5,s=>s.u<4.5?1.1:.35,s=>[{t:"immig",d:15}],"F"]];
+// Legislators do not all give the same idea the same name. In careers begun since 2027-01-01 (G.fnm 2) each new bill on one of these subjects takes the next name on its list, so the names come round slowly; a name in use, or in force, is passed over.
+// The text and effect are unchanged, and a law in force still keeps its idea off the agenda whatever it was called (blBase). Names are of a kind with those real legislatures use; none claims something the bill does not do.
+const BLNM={"Minimum Wage Act":["Fair Wage Act","Paycheck Security Act","Better Pay Act","Hourly Workers Act","Working People’s Raise Act"],
+ "Wage Uniformity Act":["One Wage Standard Act","Statutory Wage Act","Uniform Pay Standards Act"],
+ "Taxpayer Relief Act":["Income Tax Relief Act","Lower Rates Act","Family Tax Cut Act","Middle-Class Tax Cut Act","Bigger Paychecks Act"],
+ "Jobs Competitiveness Act":["Business Growth Act","Employer Tax Reduction Act","Job Creation Act","Invest Here Act","Competitive Tax Act"],
+ "Housing Supply Reform Act":["Homebuilding Act","Permit Reform Act","Build More Homes Act","Housing Construction Act","Simpler Zoning Act"],
+ "Schools Investment Act":["Strong Schools Act","Student Success Act","Education Funding Act","Teachers and Classrooms Act","School Improvement Act"],
+ "Infrastructure Jobs Act":["Roads and Bridges Act","Public Works Act","Build and Repair Act","Transportation Improvement Act","Jobs in Construction Act"],
+ "Family Support Act":["Family Assistance Act","Helping Families Act","Household Security Act","Families in Need Act","Basic Needs Act"],
+ "Affordable Homes Act":["Housing Affordability Act","Homes Within Reach Act","Housing Assistance Act","A Place to Live Act","Affordable Housing Fund Act"],
+ "Health Access Act":["Care for All Families Act","Medical Care Access Act","Community Health Act","Health Security Act","See a Doctor Act"],
+ "Property Tax Relief Act":["Homeowner Relief Act","Property Tax Cut Act","Homestead Relief Act","Lower Property Taxes Act"],
+ "Safe Streets Act":["Police Support Act","Neighborhood Safety Act","Violent Offenders Act","Community Policing Act","Crime Reduction Act"],
+ "Justice Reinvestment Act":["Crime Prevention Act","Reentry and Recovery Act","Alternatives to Prison Act","Rehabilitation Act","Sentencing Reform Act"],
+ "Rural Broadband Act":["Broadband Expansion Act","Connected Communities Act","High-Speed Internet Act","Last Mile Act"],
+ "Community Schools Act":["Neighborhood Schools Act","School Support Act","Public Education Act","Schools First Act"],
+ "Child Care Access Act":["Working Parents Act","Child Care Assistance Act","Early Years Act","Affordable Child Care Act"],
+ "Small Business Relief Act":["Main Street Act","Small Business Tax Act","Local Employers Act","Shopkeepers Act"],
+ "Sales Tax Relief Act":["Sales Tax Reduction Act","Lower Prices at the Register Act","Shoppers’ Relief Act"],
+ "Rent Stabilization Act":["Renters’ Protection Act","Fair Rent Act","Rent Limits Act","Tenant Stability Act"],
+ "Public Housing Renewal Act":["Public Housing Construction Act","New Homes Act","Public Homes Act"],
+ "Regulatory Relief Act":["Business Paperwork Act","Regulatory Reform Act","Simpler Rules Act","Regulatory Streamlining Act"],
+ "Border Security Act":["Secure Border Act","Border Enforcement Act","Border Patrol Act"],
+ "Defense Readiness Act":["Military Readiness Act","National Defense Act","Armed Forces Support Act"],
+ "Trade Enforcement Act":["American Industry Act","Fair Trade Act","Import Duties Act"],
+ "Open Markets Act":["Tariff Reduction Act","Freer Trade Act","Trade Expansion Act"],
+ "Legal Immigration Act":["Visa Reform Act","Immigration Modernization Act","Work Visas Act"]};
+const BLB=Object.fromEntries(Object.entries(BLNM).flatMap(([b,L])=>L.map(t=>[t,b])));
+const blBase=t=>BLB[t]||t;
+// What a law is remembered by when the game asks "was there one like this lately?": its subject, not the name it happened to get.
+const lawBase=L=>{const f=/^\[Federal\]\s*/;return(f.test(L.title)?"[Federal] ":"")+blBase(L.title.replace(f,""))};
+// called once, as a politician's bill is filed: never while a bill is only being weighed
+function blName(b,fed){const L=BLNM[b.t];if(!L||!nmNew())return b;const A=[b.t,...L],W=G.wd=G.wd||{},k="b:"+(fed?"F":"S")+b.t,used=new Set([...G.bills||[],...(h0().laws||[]).filter(l=>l.st!="repealed").map(l=>({t:l.title.replace(/^\[Federal\] /,"")}))].map(x=>x.t));
+ let n=W[k]===undefined?Math.floor(hn(b.t.length*7+(fed?3:0),11)*A.length):W[k]+1;for(let i=0;i<A.length&&used.has(A[n%A.length]);i++)n++;W[k]=n%A.length;b.t=A[W[k]];return b}
 // Congress levies no general sales tax and no property tax, so it does not file bills to cut them, and a federal health bill is paid for with the federal income tax at about the same yield. A "sales" item in a federal bill is the federal excise tax (policy.js FBK) and is worded so.
 // Source: IRS, Understanding Taxes, "Federal/State/Local Taxes" ("most federal revenue comes from income taxes"; transaction and property taxes are listed as state and local sources), https://apps.irs.gov/app/understandingTaxes/teacher/whys_thm04_les01.jsp, read 2026-12-28.
 const STATE_TAX_TITLES=["Property Tax Relief Act","Sales Tax Relief Act"],fedParts=p=>p.map(x=>x.t==="tax"&&x.k==="prop"?{...x,k:"inc",d:.2}:x);

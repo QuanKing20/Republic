@@ -4,7 +4,7 @@ const src = f => fs.readFileSync(path.join(__dirname, "..", "desktop-preview/src
 const words = s => s.replace(/<[^>]+>/g, " ").trim().split(/\s+/).length;
 const between = (f, a, b) => { const s = src(f), i = s.indexOf(a); assert.ok(i >= 0, a); return s.slice(i, s.indexOf(b, i + a.length)); };
 test("a colleague's request names one provision, not the whole bill", () => {
-  const t = between("office.js", "is sponsoring “${b.t}”", "Your own instinct");
+  const t = between("office.js", "is sponsoring “${b.t}”", "You lean toward it");
   assert.ok(!t.includes(".join(\"; \")"), "the provisions are not all listed in the inbox item");
   assert.ok(t.includes("more provision"), "the rest is counted, not dropped silently");
 });

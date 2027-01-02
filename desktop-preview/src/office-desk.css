@@ -250,3 +250,6 @@ html[data-graphics-sprint="1"][data-graphics-sprint="1"][data-graphics-sprint="1
   html[data-graphics-sprint="1"][data-graphics-sprint="1"] body .shell #main-content#main-content[data-screen="Office"]:is(main,#_#_#_#_#_) .dk-hero.dk-hero{grid-template-columns:max-content minmax(0,1fr)!important}
   html[data-graphics-sprint="1"][data-graphics-sprint="1"] body .shell #main-content#main-content[data-screen="Office"]:is(main,#_#_#_#_#_) .dk-hero .office-head-figs{grid-row:2!important;grid-column:1/-1!important;justify-content:start!important;flex-wrap:wrap!important;max-width:100%!important}
 }
+
+/* earlier explanations, kept one press away (wording.js) */
+.why-past{margin:6px 0 2px;font-size:.92em}.why-past>summary{cursor:pointer;opacity:.78;width:fit-content}.why-past>summary:hover,.why-past>summary:focus-visible{opacity:1;text-decoration:underline}.why-past>p{margin:4px 0 0;opacity:.85}
