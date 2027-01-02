@@ -1,8 +1,8 @@
 "use strict";
 
 const fs = require("node:fs");
-const REPO = "QuanKing20/Republic";
-const PATHS = new Set(["qa","test","windows-compatibility","integration-gate","career-interface","secret-scan","codeql","republic-diagnostics","kaggle-report-bridge"].map(x=>".github/workflows/"+x+".yml"));
+const REPO = "QuanKing20/Federalis";
+const PATHS = new Set(["qa","test","windows-compatibility","integration-gate","career-interface","secret-scan","codeql","federalis-diagnostics","kaggle-report-bridge"].map(x=>".github/workflows/"+x+".yml"));
 const STATES = new Set(["success","failure","cancelled","skipped","timed_out","action_required","neutral","stale","startup_failure"]);
 const positive = n => Number.isSafeInteger(n) && n > 0;
 const slug = name => typeof name === "string" && name.length > 0 && name.length <= 250 && !/[\x00-\x1f\x7f]/.test(name);
@@ -70,7 +70,7 @@ function change(current,previous) {
 
 async function main() {
   const token = process.env.GH_TOKEN;
-  if (!token || (process.env.GITHUB_REPOSITORY && process.env.GITHUB_REPOSITORY!==REPO)) throw Error("Read-only GitHub token for Republic required");
+  if (!token || (process.env.GITHUB_REPOSITORY && process.env.GITHUB_REPOSITORY!==REPO)) throw Error("Read-only GitHub token for Federalis required");
   const api = async route => {
     const res = await fetch("https://api.github.com/repos/"+REPO+route,{redirect:"error",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}});
     if (!res.ok) throw Error("GitHub metadata request returned "+res.status);

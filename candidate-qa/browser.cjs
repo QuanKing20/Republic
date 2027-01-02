@@ -9,7 +9,7 @@ try{
  const open=async (cfg,width=1440,height=900)=>{const c=await browser.newContext({viewport:{width,height}}),p=await c.newPage();
   p.on("pageerror",e=>report.errors.push(String(e)));p.on("response",r=>{if(r.status()>=400)report.errors.push(r.status()+" "+r.url())});
   await p.goto(server.url);await p.waitForFunction(()=>typeof newGame==="function"&&(typeof SB==="undefined"||!SB.enabled||(SB.ready&&!SB.pending&&!SB.busy)));
-  await p.evaluate(cfg=>{newGame({...cfg,ix:-40,se:"comp",nm:"Republic browser QA",start:"office",pri:["edu","hlt"]});G.intro=0;MN.on=0;tab="Office";render()},cfg);
+  await p.evaluate(cfg=>{newGame({...cfg,ix:-40,se:"comp",nm:"Federalis browser QA",start:"office",pri:["edu","hlt"]});G.intro=0;MN.on=0;tab="Office";render()},cfg);
   return {c,p}
  };
  const goto=async(p,t)=>{await p.locator('nav button.nv').nth(tabs.indexOf(t)).click();await p.locator('main.view[data-screen="'+t+'"]').waitFor();await p.waitForTimeout(110)};
@@ -29,7 +29,7 @@ try{
          await p.locator(".r80-row").first().click();await p.waitForSelector(".r80-doss .drawer .x");const panel=await p.evaluate(()=>{const d=document.querySelector(".r80-doss"),x=d.querySelector(".drawer .x"),grid=document.querySelector(".r80-grid"),r=d.getBoundingClientRect(),b=x.getBoundingClientRect();return {mode:d.querySelector(".r80-dossbody").dataset.mode,areas:getComputedStyle(grid).gridTemplateAreas,inside:b.left>=r.left-2&&b.right<=r.right+2&&b.top>=r.top-2&&b.bottom<=r.bottom+2,visible:r.top<innerHeight&&r.bottom>0}});console.log("DOSSIER",JSON.stringify(panel));assert.ok(panel.inside&&panel.visible&&panel.mode==="drawer"&&panel.areas.startsWith('\"dossier list\"'),"Selected dossier must be visible and close control contained");await p.locator(".r80-doss .drawer .x").click();
        }
 
-       if(process.env.REPUBLIC_SHOTS){fs.mkdirSync(process.env.REPUBLIC_SHOTS,{recursive:true});await p.screenshot({path:path.join(process.env.REPUBLIC_SHOTS,t+"-"+width+".png")})}
+       if(process.env.FEDERALIS_SHOTS){fs.mkdirSync(process.env.FEDERALIS_SHOTS,{recursive:true});await p.screenshot({path:path.join(process.env.FEDERALIS_SHOTS,t+"-"+width+".png")})}
     }
    }finally{await c.close()}
  }

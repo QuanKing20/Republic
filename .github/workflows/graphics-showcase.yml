@@ -27,12 +27,12 @@ jobs:
       - name: Install the pinned browser
         shell: bash
         run: |
-          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
-          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
-          node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          npm install --prefix "$RUNNER_TEMP/federalis-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/federalis-browser/node_modules" >> "$GITHUB_ENV"
+          node "$RUNNER_TEMP/federalis-browser/node_modules/playwright/cli.js" install --with-deps chromium
       - name: Capture actual before and after frames and review interactions
         env:
-          REPUBLIC_FRAME_LOG: '1'
+          FEDERALIS_FRAME_LOG: '1'
         run: node candidate-qa/graphics-showcase/graphics-review.cjs desktop-preview
   compatibility:
     if: contains(github.event.head_commit.message, '[qualify]')
@@ -53,12 +53,12 @@ jobs:
       - name: Install the pinned browser
         shell: bash
         run: |
-          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
-          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          npm install --prefix "$RUNNER_TEMP/federalis-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/federalis-browser/node_modules" >> "$GITHUB_ENV"
           if [ "$RUNNER_OS" = "Linux" ]; then
-            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+            node "$RUNNER_TEMP/federalis-browser/node_modules/playwright/cli.js" install --with-deps chromium
           else
-            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install chromium
+            node "$RUNNER_TEMP/federalis-browser/node_modules/playwright/cli.js" install chromium
           fi
       - name: Preserve the existing portrait and desktop acceptance checks
         run: node candidate-qa/browser-studio.cjs desktop-preview graphics-compatibility.json

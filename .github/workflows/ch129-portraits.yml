@@ -26,18 +26,18 @@ jobs:
       - name: Verify exact candidate before browser installation
         shell: bash
         run: |
-          git worktree add --detach ../republic-parent 4ec96f171e262e2b193dee1b1338f2e42dec9347
-          node candidate-qa/verify-ch129-portraits.cjs desktop-preview ../republic-parent/desktop-preview
+          git worktree add --detach ../federalis-parent 4ec96f171e262e2b193dee1b1338f2e42dec9347
+          node candidate-qa/verify-ch129-portraits.cjs desktop-preview ../federalis-parent/desktop-preview
       - name: Preserve exact parent save portrait assignments
         shell: bash
         run: |
-          git worktree add --detach ../republic-2040 41d7f71cff1aaa5160b415fed101e351b3397cc0
-          git worktree add --detach ../republic-2034 efd9cbbf88890807314fa4f99cfec288c77e37a9
-          node candidate-qa/studio-2041-cross-save.cjs ../republic-2034/desktop-preview desktop-preview
-          node candidate-qa/studio-2041-cross-save.cjs ../republic-2040/desktop-preview desktop-preview
-          node candidate-qa/studio-2041-cross-save.cjs ../republic-parent/desktop-preview desktop-preview
-          git worktree add --detach ../republic-549 45b50fbd99c4e2d27ac9adf96c98eebcf297cd69
-          node candidate-qa/studio-2041-cross-save.cjs ../republic-549/desktop-preview desktop-preview
+          git worktree add --detach ../federalis-2040 41d7f71cff1aaa5160b415fed101e351b3397cc0
+          git worktree add --detach ../federalis-2034 efd9cbbf88890807314fa4f99cfec288c77e37a9
+          node candidate-qa/studio-2041-cross-save.cjs ../federalis-2034/desktop-preview desktop-preview
+          node candidate-qa/studio-2041-cross-save.cjs ../federalis-2040/desktop-preview desktop-preview
+          node candidate-qa/studio-2041-cross-save.cjs ../federalis-parent/desktop-preview desktop-preview
+          git worktree add --detach ../federalis-549 45b50fbd99c4e2d27ac9adf96c98eebcf297cd69
+          node candidate-qa/studio-2041-cross-save.cjs ../federalis-549/desktop-preview desktop-preview
       - name: Natural campaign, legacy endorsements and deterministic replay
         run: node candidate-qa/campaign-depth-desktop.cjs desktop-preview
       - name: Paired effort calibration across six naturally resolved elections
@@ -48,12 +48,12 @@ jobs:
         id: browser_install
         shell: bash
         run: |
-          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
-          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          npm install --prefix "$RUNNER_TEMP/federalis-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/federalis-browser/node_modules" >> "$GITHUB_ENV"
           if [ "$RUNNER_OS" = "Linux" ]; then
-            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+            node "$RUNNER_TEMP/federalis-browser/node_modules/playwright/cli.js" install --with-deps chromium
           else
-            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install chromium
+            node "$RUNNER_TEMP/federalis-browser/node_modules/playwright/cli.js" install chromium
           fi
       - name: Actual Chromium allocation parity and scale
         if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
@@ -62,7 +62,7 @@ jobs:
         if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
         env:
           STUDIO_SHOTS: studio-shots
-          REPUBLIC_SHOTS: studio-shots/all-tabs
+          FEDERALIS_SHOTS: studio-shots/all-tabs
         run: node candidate-qa/studio-2041-browser.cjs desktop-preview browser-receipt.json
       - name: Native campaign endorsement panel and profile
         if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
@@ -89,7 +89,7 @@ jobs:
         if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
         env:
           STUDIO_SHOTS: studio-shots
-        run: node candidate-qa/studio-2034-creator-geometry.cjs desktop-preview ../republic-2040/desktop-preview
+        run: node candidate-qa/studio-2034-creator-geometry.cjs desktop-preview ../federalis-2040/desktop-preview
       - name: Recover the same portrait through all seven paintings
         if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
         run: node candidate-qa/studio-2041-portrait-recovery.cjs desktop-preview patched

@@ -82,13 +82,13 @@ test("fees and signatures read on 2026-12-28: Alabama, Illinois, South Carolina,
   start("AR"); assert.equal(run('balText("ss")'), "a filing fee of about $2,500", "Democratic Party of Arkansas, July 31, 2023"); assert.equal(run('balText("gov")'), "a filing fee of about $5,000"); start("AR", { pt: "R" }); assert.equal(run('balText("gov")'), "a filing fee of about $40,000");
 });
 
-// A Mississippi primary for governor with three candidates; the player's strength is set so that the first ballot is known.
+// A Mississippi primary for governor with three candidates; the player's strength is set so that the first ballot is known. Strengths 0 to 2 give 12 or more runoffs since 2027-01-02 (momentum from an earlier race no longer counts); 2 to 4 gave three.
 const runoff = (sd, b) => { start("MS", { pt: "R", sd, nm: "Pat Vale", age: 44 }); run(`G.cash=900;G.me.nid=80;cdFile("gov");var rs=cs(G.camp,G.me);rs.nid=80;rs.end=${b};rs.gnd=60;rs.mo=${b};G.mm=[];tick(1);G.camp.log=G.camp.log.map(e=>({...e}))`); return JSON.parse(run("JSON.stringify(G.camp.prim.R)")); };
 const seen = () => run("JSON.stringify([G.mm,G.inbox.map(i=>[i.t,i.body]),G.camp.log,qrCamp({q:0})])");
 
 test("a runoff is told as a runoff, to the leader and to the second candidate", () => {
   let lead = 0, second = 0;
-  for (let sd = 1; sd <= 25; sd++) for (const b of [2, 3, 4]) {
+  for (let sd = 1; sd <= 25; sd++) for (const b of [0, 1, 2]) {
     const pr = runoff(sd, b), id = run("G.me.id"); if (pr.rounds.length < 2) continue;
     const at = pr.rounds[0].res.findIndex(x => x.id === id); if (at > 1) continue;
     assert.ok(pr.rounds[0].res[0].sh < 50, "a majority needs no runoff"); assert.equal(pr.rounds[1].res.length, 2);
@@ -132,9 +132,9 @@ test("November runoffs are held on the day the law sets: four weeks later in Geo
   for (const st of run("Object.keys(GENRUN).join()").split(",")) assert.ok(run(`RODAYS.${st}`), st);
 });
 
-// Whole Mississippi campaigns for governor that nobody wins outright, one winning the runoff and one losing it. Any change to the simulation shifts the vote, so the careers are searched for, not named.
+// Whole Mississippi campaigns for governor that nobody wins outright, one winning the runoff and one losing it. Try known full campaigns first, then search again if a simulation change shifts their results.
 const played = (sd, weak) => { run('window.__NIGHT_VARIANT__="A"'); start("MS", { pt: "R", sd, nm: "Pat Vale", age: 44 }); run('G.mm=[];G.cash='+(weak?250:900)+';G.me.nid='+(weak?42:60)+';cdFile("gov");G.camp.hop.R=[G.me];cs(G.camp,G.me).nid='+(weak?42:60)+';var k9=0;while(!G.en&&k9++<9)tick()'); /* a little-known candidate with a thin fund loses more often: only 1 lost runoff in 80 otherwise */ };
-const inRunoff = want => { for (let sd = 1; sd <= 80; sd++) { played(sd, want === false); if (run("!!(G.en&&G.en.ro&&G.en.ro.k===\"run\")") && (want == null || run("G.en.w===\"Pat Vale\"") === want)) return; } assert.fail("no runoff in 80 careers"); };
+const inRunoff = want => { for (const sd of new Set([want === false ? 21 : 126, ...Array.from({length:160},(_,i)=>i+1)])) { played(sd, want === false); if (run("!!(G.en&&G.en.ro&&G.en.ro.k===\"run\")") && (want == null || run("G.en.w===\"Pat Vale\"") === want)) return; } assert.fail("no matching runoff in 160 careers"); };
 for (const won of [true, false]) test(`a governor's race settled in a runoff is told as one on election night, in the papers and in History (${won ? "won" : "lost"})`, () => {
   inRunoff(won); const en = JSON.parse(run("JSON.stringify(G.en)")), ro = en.ro; assert.ok(ro, "nobody passed half"); assert.equal(ro.k, "run"); assert.equal(ro.day, "November 23, 2027");
   assert.ok(Object.values(en.shares).every(x => x <= .5)); assert.ok(Math.abs(ro.ws + ro.ls - 100) < 1e-6 && ro.ws > 50); assert.equal(en.w === "Pat Vale", won);

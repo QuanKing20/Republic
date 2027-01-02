@@ -121,7 +121,7 @@ the same runner returns `ok:false` with duplicates every cycle and writes **`nom
 accepted file; the browser test runs the same code with `write:false`, so a test run cannot replace the evidence.
 
 Two guards keep the evidence honest. `tests/nominee-browser.test.js` now also checks the committed JSON: schema
-`republic.save.nominee-browser/1`, `ok:true`, no page errors, a named clean revision, five cycles, both nominee kinds,
+`federalis.save.nominee-browser/1`, `ok:true`, no page errors, a named clean revision, five cycles, both nominee kinds,
 and `execShared`/`judgeShared` true with no duplicates in every cycle. `nominee-browser.js` records `revision` and
 `dirty` on every run and exits non-zero on failure.
 

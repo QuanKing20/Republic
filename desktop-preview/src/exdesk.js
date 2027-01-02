@@ -135,7 +135,7 @@
     const memoranda = d.decisions.length
       ? d.decisions.map((it, i) => `<article class="xp-B-memo"><h4>Memorandum ${String(i + 1).padStart(2, "0")} — ${esc(it.t)}</h4>
           <p class="xp-B-due">Decision ${it.due - G.n.q <= 0 ? "due this quarter" : "due in " + (it.due - G.n.q) + " quarter" + (it.due - G.n.q === 1 ? "" : "s")}</p>
-          <p>${esc(it.body)}</p>${it.why ? `<p class="xp-B-why">${esc(it.why)}</p>` : ""}
+          <p>${esc(it.body)}</p>${it.why ? `<p class="xp-B-why">${esc(it.why)}</p>` : ""}${whyPastH(it)}
           <div class="xp-B-actions">${it.opts.map((o, k) => `<button class="${k ? "s" : ""}" onclick="inboxAct(${it.id},'${o.id}')">${esc(optL(it,o))}</button>`).join(" ")}</div></article>`).join("")
       : `<p class="xp-empty">Nothing requires your decision. The departments are running.</p>`;
     const roster = d.A.map(a => {
@@ -241,7 +241,7 @@
   };
   const decisionList = (d, cls) => d.decisions.length
     ? d.decisions.map(it => `<article class="${cls}"><header><h4>${esc(it.t)}</h4><small>${it.due - G.n.q <= 0 ? "due this quarter" : "due in " + (it.due - G.n.q) + " quarter" + (it.due - G.n.q === 1 ? "" : "s")}</small></header>
-        <p>${esc(it.body)}</p>${it.why ? `<p class="xq-why">${esc(it.why)}</p>` : ""}
+        <p>${esc(it.body)}</p>${it.why ? `<p class="xq-why">${esc(it.why)}</p>` : ""}${whyPastH(it)}
         <div class="xq-acts">${it.opts.map((o, k) => `<button class="${k ? "s" : ""}" onclick="inboxAct(${it.id},'${o.id}')">${esc(optL(it,o))}</button>`).join(" ")}</div></article>`).join("")
     : `<p class="xq-note">Nothing is waiting for a decision.</p>`;
 
@@ -266,7 +266,7 @@
     return `<div class="xp xp-D">
       <header class="xp-D-mast">
         <div class="xp-D-top"><span>Vol. ${G.n.y || "—"} · No. ${G.n.q + 1}</span><span>Washington · Federal edition</span><span>${esc(dt())}</span></div>
-        <h2 class="xp-D-name">The Republic</h2>
+        <h2 class="xp-D-name">Federalis</h2>
         <div class="xp-D-sub"><span>${esc(qlab(G.n.q))}</span><span>${esc(d.me ? d.me.nm : "The administration")} holds the office</span><span>${d.A.length - d.acting} of ${nn(d.A.length,"department")} confirmed</span></div>
       </header>
       <div class="xp-D-body">
@@ -560,7 +560,7 @@
       <header class="xp-K-mhead"><span class="xp-K-idx">${pad(i + 1)}</span>
         <div><h3>${esc(it.t)}</h3><p class="xp-K-due">${esc(due(it))}</p></div></header>
       <p class="xp-K-copy">${esc(it.body)}</p>
-      ${it.why ? `<p class="xp-K-why"><span>Why it matters</span>${esc(it.why)}</p>` : ""}
+      ${it.why ? `<p class="xp-K-why"><span>Why it matters</span>${esc(it.why)}</p>` : ""}${whyPastH(it)}
       <div class="xp-K-choice" role="group" aria-label="Decision: ${esc(it.t)}">
         ${it.opts.map(o => `<button type="button" class="xp-K-opt" onclick="inboxAct(${it.id},'${o.id}')">${esc(optL(it, o))}</button>`).join("")}
       </div></article>`;
@@ -674,7 +674,7 @@
             <div class="xp-L-choice" role="group" aria-label="Decision: ${esc(it.t)}">
               ${it.opts.map(o => `<button type="button" class="xp-L-opt" onclick="inboxAct(${it.id},'${o.id}')">${esc(optL(it, o))}</button>`).join("")}
             </div></div>
-          ${it.why ? `<aside class="xp-L-why"><span>Why it matters</span>${esc(it.why)}</aside>` : ""}
+          ${it.why ? `<aside class="xp-L-why"><span>Why it matters</span>${esc(it.why)}</aside>` : ""}${whyPastH(it)}
         </div></article>`;
     };
     const matterList = ordered.length
@@ -803,7 +803,7 @@
             <div class="xp-L2-choice" role="group" aria-label="Decision: ${esc(it.t)}">
               ${it.opts.map(o => `<button type="button" class="xp-L2-opt" onclick="inboxAct(${it.id},'${o.id}')">${esc(optL(it, o))}</button>`).join("")}
             </div></div>
-          ${it.why ? `<aside class="xp-L2-why"><span>Why it matters</span>${esc(it.why)}</aside>` : ""}
+          ${it.why ? `<aside class="xp-L2-why"><span>Why it matters</span>${esc(it.why)}</aside>` : ""}${whyPastH(it)}
         </div></article>`;
     }).join("")}</div>`;
   }
@@ -926,7 +926,7 @@
       { no: "02", t: "Bills awaiting your signature", c: d.bills.length ? d.bills.length + " bill" + (d.bills.length === 1 ? "" : "s") : "none", id: "xp-L2-signature", body: l2Signature(d) },
       { no: "03", t: "The cabinet", c: (d.A.length - d.acting) + " of " + d.A.length, id: "xp-L2-cabinet", body: l2Cabinet(d) },
       { no: "04", t: "Vacancies and nominees", c: d.acting ? d.acting + " acting" : "none acting", id: "xp-L2-appointments", body: noms },
-      { no: "05", t: "Appropriations", c: d.B ? "FY" + d.B.fy : "no request", id: "xp-L2-budget", body: budget },
+      { no: "05", t: "Appropriations", c: d.B?.fy && d.B.l === d.l ? "FY" + d.B.fy : "no request", id: "xp-L2-budget", body: budget },
       { no: "06", t: "Executive orders", c: d.orders.length + " in force", id: "xp-L2-orders", body: l2Orders(d) },
       { no: "07", t: "Your legislative program", c: "requests", id: "xp-L2-program", body: dark(progH(l)) },
     ];

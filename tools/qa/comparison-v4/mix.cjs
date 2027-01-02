@@ -83,7 +83,7 @@ const {runToNight}=require("./election-night-fixtures.js");
    const nightStable=nightState===saveText(),nightSameQuarter=G.n.q===nightQ;
    return {seen,execSeen,nightSeen,findings,stable,sameQuarter,execStable,execSameQuarter,nightStable,nightSameQuarter};
   },{save:fs.readFileSync(process.env.LEGACY,"utf8"),nightSave:night.save});
-  const out={schema:"republic-graphics-comparison-v4",data,errors};
+  const out={schema:"federalis-graphics-comparison-v4",data,errors};
   if(process.env.LOG)fs.writeFileSync(process.env.LOG,JSON.stringify(out,null,2)+"\n");
   console.log(JSON.stringify(out,null,2));
   assert.deepEqual(errors,[]);assert.deepEqual(data.findings,[]);assert.ok(data.stable);assert.ok(data.sameQuarter);

@@ -10,12 +10,12 @@ const sizes = [[1280, 720], [1440, 900], [1920, 1080], [2560, 1600]];
 const zooms = [1.25, 1.5, 2];
 const GUIDANCE = "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed.";
 (async () => {
-  const work = fs.mkdtempSync(path.join(os.tmpdir(), "republic-ch37-zoom-"));
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), "federalis-ch37-zoom-"));
   const ext = path.join(work, "ext"), profile = path.join(work, "profile");
   fs.mkdirSync(ext, { recursive: true }); fs.mkdirSync(profile, { recursive: true });
-  fs.writeFileSync(path.join(ext, "manifest.json"), JSON.stringify({ manifest_version: 3, name: "Republic zoom QA", version: "1.0", permissions: ["tabs"], host_permissions: ["<all_urls>"], background: { service_worker: "bg.js" } }));
+  fs.writeFileSync(path.join(ext, "manifest.json"), JSON.stringify({ manifest_version: 3, name: "Federalis zoom QA", version: "1.0", permissions: ["tabs"], host_permissions: ["<all_urls>"], background: { service_worker: "bg.js" } }));
   fs.writeFileSync(path.join(ext, "bg.js"), "self.addEventListener('install',()=>self.skipWaiting());\n");
-  const out = { schema: "republic-ch37-real-zoom/2", method: "Actual Chromium browser page zoom via chrome.tabs.setZoom (local MV3 helper extension), headed Chromium channel", game: root, sizes, zooms, matrix: { original: ["Elections", "Legislature", "News"], foundation: ["Office", "State"] }, rows: [], failures: 0, axeViolations: 0, errors: [] };
+  const out = { schema: "federalis-ch37-real-zoom/2", method: "Actual Chromium browser page zoom via chrome.tabs.setZoom (local MV3 helper extension), headed Chromium channel", game: root, sizes, zooms, matrix: { original: ["Elections", "Legislature", "News"], foundation: ["Office", "State"] }, rows: [], failures: 0, axeViolations: 0, errors: [] };
   let browser;
   try {
     browser = await chromium.launchPersistentContext(profile, { headless: false, channel: "chromium", viewport: { width: 1280, height: 720 }, args: ["--disable-extensions-except=" + ext, "--load-extension=" + ext] });

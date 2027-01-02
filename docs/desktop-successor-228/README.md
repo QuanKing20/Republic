@@ -137,7 +137,7 @@ proves the status is real, recovery changes nothing, and a blank checkpoint is r
 The archive keeps the spoiler-free layout (only `index.html`, `HOW_TO_PLAY.txt`, `src/` and `assets/`). The byte count and
 hash differ from the #227 archive because gameplay and CSS changed, as expected.
 
-`node tools/qa/package-acceptance.js --zip=dist/Republic.zip --os-extract --browsers=msedge,chromium`:
+`node tools/qa/package-acceptance.js --zip=dist/Federalis.zip --os-extract --browsers=msedge,chromium`:
 **9 / 9 steps pass** — readable ZIP with the recorded hash; portable structure with every referenced file; Node
 extraction with per-file CRC into a path containing a space and `ü`; the operating system's own extraction compared
 byte for byte; Edge and Chromium open offline with no page, console or request errors; each starts a career, plays

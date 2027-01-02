@@ -44,7 +44,7 @@ test("big moments: a price in a bill's title is never drawn as a vote; a real vo
   assert.equal(await bars([["Who vetoed it:", "Governor Ruiz returned Build 500 homes over 3 years at $200,000 each unsigned."]]), 0);
   assert.equal(await bars([["The vote it passed by:", "State House 52–47."]]), 1); assert.equal(await bars([["The vote:", "30 to convict, 8 to acquit; two thirds were needed."]]), 1);
   await p.evaluate(() => { G.mm = []; moment("veto2", "Your bill was vetoed", "Build 500 homes over 3 years at $200,000 each", [["What next:", "Try again."]]); render(); });
-  const o = await p.evaluate(() => { const a = document.querySelector(".mmh-seal").getBoundingClientRect(), b = document.querySelector(".mmh .kick").getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(document.querySelector(".mmh .kick")); const c = r.getBoundingClientRect(); return !(a.right <= c.left || a.left >= c.right || a.bottom <= c.top || a.top >= c.bottom); }); assert.equal(o, false, "the seal covers no words");
+  const o = await p.evaluate(() => { const a = document.querySelector(".mmh .folio-mark, .mmh .mmh-seal").getBoundingClientRect(), b = document.querySelector(".mmh .kick").getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(document.querySelector(".mmh .kick")); const c = r.getBoundingClientRect(); return !(a.right <= c.left || a.left >= c.right || a.bottom <= c.top || a.top >= c.bottom); }); assert.equal(o, false, "the seal covers no words");
 }));
 test("a save that failed says so and offers both ways out; quiet storage says nothing", () => game(async p => {
   await career(p); await p.evaluate(() => { SVFAIL = "Browser storage is full."; }); await show(p, "Office");

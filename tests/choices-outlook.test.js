@@ -38,7 +38,20 @@ test("a corruption card reads the same whether the official is guilty or not, an
 
 test("following your instincts says only how you would vote", () => {
   let n = 0;
-  for (const sd of [3, 4, 5, 8]) for (let g = start("OH", "R", sd), q = 0; q < 14; q++) { g.run(next); for (const id of J(g, `G.inbox.filter(i=>i.st=="open"&&i.k=="vote").map(i=>i.id)`)) { n++; assert.match(words(g.run(`chxBodyH(chxNow("i:${id}:auto"),"")`)), /^(You would vote (Yea|Nay|Present) ?\.|You have not made up your mind\. It could go either way\.)$/); assert.match(words(g.run(`chxNextH(G.inbox.find(i=>i.id==${id}))`)), /^(Yea \d+ Nay \d+ Undecided \d+ Needed to pass \d+ )At stake: whether the .* passes it\. If it does, it goes to the /); } }
+  for (const sd of [3, 4, 5, 8]) for (let g = start("OH", "R", sd), q = 0; q < 14; q++) { g.run(next); for (const id of J(g, `G.inbox.filter(i=>i.st=="open"&&i.k=="vote").map(i=>i.id)`)) { n++; assert.match(words(g.run(`chxBodyH(chxNow("i:${id}:auto"),"")`)), /^(You would vote (Yea|Nay|Present) ?\.|You have not made up your mind\. It could go either way\.)$/);
+    const panel=words(g.run(`chxNextH(G.inbox.find(i=>i.id==${id}))`));
+    const count=J(g,`(()=>{const it=G.inbox.find(i=>i.id==${id}),b=G.bills.find(x=>x.id===it.bill);
+      if(b.ch!==pch())return {fallback:it.cnt};
+      const w=whipN(b,b.ch);return {yea:w.yf,nay:w.nf,undecided:w.u,needed:w.need}})()`);
+    if(count.fallback){
+      const [y,n,u,k]=count.fallback;
+      assert.ok(panel.startsWith(`Yea ${y} Nay ${n} Undecided ${u} Needed to pass ${k} `),panel);
+    }else{
+      // One count on the card, and it is today's (docs/JOINED-COPIES.md), not the one taken when the card was written.
+      assert.ok(panel.startsWith(`Yea ${count.yea} Nay ${count.nay} Undecided ${count.undecided} Needed to pass ${count.needed} `),panel);
+      assert.equal(panel.match(/Needed to pass|needed to pass/g).length,1);
+    }
+    assert.match(panel,/At stake: whether the .* passes it\. If it does, it goes to the /); } }
   assert.ok(n >= 2);
 });
 test("a broken promise, the group it was made to and the voters are one line", () => {

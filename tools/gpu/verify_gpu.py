@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify that this machine can run Republic's GPU-assisted art tools (PyTorch + CUDA) on an NVIDIA RTX 50-series laptop GPU.
+"""Verify that this machine can run Federalis's GPU-assisted art tools (PyTorch + CUDA) on an NVIDIA RTX 50-series laptop GPU.
 
 Acceptance test for scripts/windows/setup-python-gpu.ps1. It changes nothing and needs no network.
 Exit code 0 = ready; 1 = problem (the message says what to do); 2 = PyTorch is not installed.

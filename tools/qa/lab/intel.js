@@ -115,8 +115,8 @@ function TARGETS(bid) {
 /** Campaign budget reality: what an advertisement or field operation for this race costs. */
 function COSTS() {
   return `(()=>{const C=G.camp&&!G.camp.dead?G.camp:null,k=C?C.k:"seat";let ad=0,field=0;
-   try{ad=adAmt(C||{k,st:G.home},"rec")}catch(e){}
-   try{field=adAmt(C||{k,st:G.home},"rec")}catch(e){}
+   if(C&&typeof adAmt==="function")ad=adAmt(C,0,"nat");
+   if(C&&typeof fieldOffer==="function"&&C.cs?.[G.me.id])field=fieldOffer(C,C.cs[G.me.id],0).cost;
    return{k,ph:C?C.ph:null,cash:G.cash,ad,field,slots:G.cap}})()`;
 }
 
@@ -273,13 +273,26 @@ class Brain {
     const floor = near ? ad * 1.5 : Math.max(20, ad * 1.2);
     if (C.cash < floor) { b.act("fund", "fund()"); return 1; }
     let done = 0;
+    // Count a purchase only when money moved, and a visit only when a slot was used.
+    const buy = (name, action) => {
+      if (done >= max) return;
+      const before = b.call("campaign cash", "G.cash");
+      b.act(name, action);
+      if (b.call("campaign cash", "G.cash") < before) done++;
+    };
+    const visit = (name, action) => {
+      const before = cap();
+      if (done >= max || before < 1) return;
+      b.act(name, action);
+      if (cap() < before) done++;
+    };
     if (near) {
-      if (C.cash >= ad * 1.2) { b.act("adBuy", 'adBuy("rec",0)'); done++; }
-      if (done < max && cap() >= 1) { b.act("outreach", "outreach()"); done++; }
-      if (done < max && cap() >= 1 && (b.call("net", "(G.me.nid||0)") < 45)) { b.act("fieldBuy", "fieldBuy(0)"); done++; }
+      if (C.cash >= ad * 1.2) buy("adBuy", 'adBuy("rec",0)');
+      visit("outreach", "outreach()");
+      if (C.field > 0 && b.call("campaign cash", "G.cash") >= C.field) buy("fieldBuy", "fieldBuy(0)");
     } else {
-      b.act("prepDebate", "prepDebate()"); done++;
-      if (done < max && cap() >= 1) { b.act("outreach", "outreach()"); done++; }
+      visit("prepDebate", "prepDebate()");
+      visit("outreach", "outreach()");
     }
     return done;
   }

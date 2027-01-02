@@ -7,7 +7,7 @@
 //     confirmed | contradicted | uncertain. A candidate left out is an error, not a pass.
 //  3. Open-ended model criticism is used for subjective matters only (design consistency, art direction, information architecture) and is recorded as opinion.
 //  4. An empty, truncated, malformed or partial answer is the status "no-decision". It is never evidence that a screen is acceptable, and a model can never approve.
-const PACK = "republic.visual.inspection-pack/1", ANSWER = "republic.visual.inspection-answer/1";
+const PACK = "federalis.visual.inspection-pack/1", ANSWER = "federalis.visual.inspection-answer/1";
 const VERDICTS = ["confirmed", "contradicted", "uncertain"];
 const QUESTIONS = {
   "occlusion.hit-test": c => `Is the control "${c.text}" in the crop partly or fully covered by another element (a bar, panel or overlay)?`,

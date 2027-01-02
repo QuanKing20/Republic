@@ -4,7 +4,7 @@
 
 ## What changed
 
-`tools/qa/comparison-v8_4_1/` is a copy of the V8.4 CH47 tooling with schema `republic-graphics-comparison-v8_4_1`, root `dist/ChamberV841/Game`, name `Chamber Consolidated V8.4.1`. The five transferred overlays (`chamber-ch40.css/js`, `chamber-ch42.css`, `chamber-ch42-info.css`, `chamber-ch42.js`) and the CH43 chart files are carried byte-exact with the same hashes. One new overlay script is added and loaded last, after `chamber-ch42.js`:
+`tools/qa/comparison-v8_4_1/` is a copy of the V8.4 CH47 tooling with schema `federalis-graphics-comparison-v8_4_1`, root `dist/ChamberV841/Game`, name `Chamber Consolidated V8.4.1`. The five transferred overlays (`chamber-ch40.css/js`, `chamber-ch42.css`, `chamber-ch42-info.css`, `chamber-ch42.js`) and the CH43 chart files are carried byte-exact with the same hashes. One new overlay script is added and loaded last, after `chamber-ch42.js`:
 
 | Overlay | SHA-256 | Role |
 | --- | --- | --- |
@@ -46,15 +46,15 @@ All browser evidence is author-collected with Playwright Chromium on one Windows
 
 ## ZIP
 
-- **V8.4.1 ZIP:** `dist/Republic-Chamber-V8.4.1-1217.zip` — 39,658,945 bytes, SHA-256 `9f604565437d590733ee4f9684449a65046f1efe968fa50a8d1877a60185fa03`, manifest revision `0d8c0848dd53b40a151dd2c652e2b3b45f61decd` (commit at which `bundle.py` built the ZIP; a later commit only fixes verification tooling and docs, not payload files), 802 entries. Fresh extraction with Python `zipfile` to `D:\Documents\Republic\Freebuff-PoliticalIntelligence\qa-report\ch51\extract-V841`; `node tools/qa/comparison-v8_4_1/verify.cjs <extract>` passed **801 payload hashes**, 170 screenshot images, manifest schema and pins (including #326 `12e99171`, #321 `5b492b05`, #325 absent), Opening C lock, V7/V6/V5 preservation, CH19/CH22 national screens, CH27 playability and visible legislative guidance, shell/Executive hierarchy/People/Courts/Stories/Laws/Drafting and refinement interactions, CH43 corrections, CH47 creator/info overlays and CH51 default-creator scroll focus (no extra tab stop when the preview does not scroll).
-- **V8.4 ZIP preserved unchanged:** `..\chamber-v84-creator-integration\dist\Republic-Chamber-V8.4-1217.zip`, 39,655,398 bytes, SHA-256 `a0987ff3ff2db9a29798400811234a64c56b982548232fe5d76f4e3b0bfe6be2`. V8.3 and earlier packages/ZIPs remain untouched.
+- **V8.4.1 ZIP:** `dist/Federalis-Chamber-V8.4.1-1217.zip` — 39,658,945 bytes, SHA-256 `9f604565437d590733ee4f9684449a65046f1efe968fa50a8d1877a60185fa03`, manifest revision `0d8c0848dd53b40a151dd2c652e2b3b45f61decd` (commit at which `bundle.py` built the ZIP; a later commit only fixes verification tooling and docs, not payload files), 802 entries. Fresh extraction with Python `zipfile` to `D:\Documents\Federalis\Freebuff-PoliticalIntelligence\qa-report\ch51\extract-V841`; `node tools/qa/comparison-v8_4_1/verify.cjs <extract>` passed **801 payload hashes**, 170 screenshot images, manifest schema and pins (including #326 `12e99171`, #321 `5b492b05`, #325 absent), Opening C lock, V7/V6/V5 preservation, CH19/CH22 national screens, CH27 playability and visible legislative guidance, shell/Executive hierarchy/People/Courts/Stories/Laws/Drafting and refinement interactions, CH43 corrections, CH47 creator/info overlays and CH51 default-creator scroll focus (no extra tab stop when the preview does not scroll).
+- **V8.4 ZIP preserved unchanged:** `..\chamber-v84-creator-integration\dist\Federalis-Chamber-V8.4-1217.zip`, 39,655,398 bytes, SHA-256 `a0987ff3ff2db9a29798400811234a64c56b982548232fe5d76f4e3b0bfe6be2`. V8.3 and earlier packages/ZIPs remain untouched.
 
 ## How to open the package (plain steps)
 
 1. Extract the entire ZIP once into a new folder (for example on the Desktop). Do not run it from inside the ZIP.
 2. Open `START HERE.html` in desktop Chrome or Edge. The game runs offline by double-clicking files; no server or install is needed.
 3. Use the V8.4 cards to preview Creator A, Creator B, Office R and People R. Inside the game, `?ch42=A|B|off` or Alt+Shift+C switches the creator, `?ch42i=R` switches the R information candidate (which turns on CH40 A), and `?ch40=A|B|off` or Alt+Shift+K switches CH40.
-4. Pick a look and start a career as usual. The package saves in its separate `republic.compare12.*` preview namespace and does not touch normal saves or earlier preview slots.
+4. Pick a look and start a career as usual. The package saves in its separate `federalis.compare12.*` preview namespace and does not touch normal saves or earlier preview slots.
 
 ## Limitations (stated plainly)
 

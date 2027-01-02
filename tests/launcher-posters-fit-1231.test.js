@@ -8,7 +8,7 @@ nodeTest.before(async () => { if (SKIP) return; game = start(path.join(__dirname
 nodeTest.after(async () => { await browser?.close(); game?.server.close(); });
 async function open(viewport = { width: 1706, height: 919 }) {
   const p = await browser.newPage({ viewport }), errs = []; p.on("pageerror", e => errs.push(e.message)); p.errs = errs;
-  await p.goto(game.origin + "/"); await p.waitForFunction(() => typeof castPlate === "function");
+  await p.goto(game.origin + "/"); await p.waitForFunction(() => typeof castPlate === "function" && typeof SB !== "undefined" && SB.ready);
   await p.evaluate(() => { startFresh(); newGame({ sd: 7, st: "OH" }); G.intro = 0; MN.on = 0; tab = "People"; render(); });
   return p;
 }
@@ -32,6 +32,8 @@ test("an initials card is a pale poster card with dark, readable initials on eve
 });
 test("with the painted portraits chosen, the initials cards keep the dark painted look", async () => {
   const p = await open(); await p.evaluate(() => { ST.pst = "old"; render(); });
+  await p.waitForFunction(() => ST.pst === "old" && [...document.querySelectorAll("#main-content .pf-plate")].filter(e => e.getClientRects().length && e.querySelector("b")).length >= 5);
+  await p.evaluate(() => document.fonts.ready.then(() => true));
   const L = await plates(p); assert.ok(L.length >= 5); for (const x of L) { assert.equal(x.pp, ""); assert.ok(!(x.solid && x.bg > .4), "dark card"); }
   await p.close();
 });

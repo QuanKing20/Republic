@@ -2,7 +2,7 @@
 import sys,pathlib,zipfile,hashlib
 root,out=map(pathlib.Path,sys.argv[1:])
 assert root.is_dir() and not out.exists() and not out.is_relative_to(root)
-name="Republic-Integrated-Technology-Lab/"
+name="Federalis-Integrated-Technology-Lab/"
 with zipfile.ZipFile(out,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
  for p in sorted(root.rglob("*")):
   assert not p.is_symlink()

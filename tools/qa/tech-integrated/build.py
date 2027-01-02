@@ -41,21 +41,21 @@ const TF_POWER_ON=TN_POWER_MODE==="1"||TN_POWER_MODE==="partition";''')
   d[ui]=u;d[util]=p.encode()
  # All game paths verified by a new manifest, old CH108 intact in original archive.
  gm=json.loads(d["CH108-RUNTIME-GAME.json"]);req(set(gm["files"])=={k for k in d if k.startswith("Game/")},"game inventory")
- gm["schema"]="republic.tech-integrated.game/1";gm["files"]={k:sha(d[k]) for k in gm["files"]}
+ gm["schema"]="federalis.tech-integrated.game/1";gm["files"]={k:sha(d[k]) for k in gm["files"]}
  manifest=(json.dumps(gm,indent=2)+"\n").encode();d["TECH-INTEGRATED-GAME.json"]=manifest
- launch=d["START-CH108.cjs"].decode().replace("47720","47721").replace("ea0f2b34f7691d62ff526fbca8eb928ef9d727b9f1da4cda68ffbb16fe071916",sha(manifest)).replace("CH108-RUNTIME-GAME.json","TECH-INTEGRATED-GAME.json").replace("republic.ch108.game/1","republic.tech-integrated.game/1")
+ launch=d["START-CH108.cjs"].decode().replace("47720","47721").replace("ea0f2b34f7691d62ff526fbca8eb928ef9d727b9f1da4cda68ffbb16fe071916",sha(manifest)).replace("CH108-RUNTIME-GAME.json","TECH-INTEGRATED-GAME.json").replace("federalis.ch108.game/1","federalis.tech-integrated.game/1")
  launch=once(launch,"{testPort=port,worker=true}={}","{testPort=port,worker=true,ui=false,power=\"off\"}={}")
  launch=once(launch,"assert.ok(Number.isInteger(testPort)","assert.ok([\"off\",\"partition\",\"scalar\"].includes(power)&&typeof ui===\"boolean\"&&typeof worker===\"boolean\");\n assert.ok(Number.isInteger(testPort)")
  launch=once(launch,'+(worker?"&saveworker=1":"");','+(worker?"&saveworker=1":"")+(ui?"&tfui=1":"")+(power!=="off"?"&tfpower="+power:"");')
  begin=launch.index("if(require.main===module)")
- launch=launch[:begin]+'''if(require.main===module){try{const a=process.argv.slice(2);assert.ok(a.length===new Set(a).size&&a.every(x=>["--sync","--ui","--power=partition","--power=scalar"].includes(x))&&a.filter(x=>x.startsWith("--power=")).length<=1,"options: --sync --ui --power=partition OR --power=scalar");const power=a.find(x=>x.startsWith("--power="))?.split("=")[1]||"off";const lab=start(__dirname,{worker:!a.includes("--sync"),ui:a.includes("--ui"),power});lab.listen().then(url=>console.log("Republic isolated technology lab. Use a dedicated test browser profile, no automatic migration. Wait for saves before closing.\\n"+url)).catch(e=>{console.error(e.message);process.exitCode=1})}catch(e){console.error(e.message);process.exitCode=1}}
+ launch=launch[:begin]+'''if(require.main===module){try{const a=process.argv.slice(2);assert.ok(a.length===new Set(a).size&&a.every(x=>["--sync","--ui","--power=partition","--power=scalar"].includes(x))&&a.filter(x=>x.startsWith("--power=")).length<=1,"options: --sync --ui --power=partition OR --power=scalar");const power=a.find(x=>x.startsWith("--power="))?.split("=")[1]||"off";const lab=start(__dirname,{worker:!a.includes("--sync"),ui:a.includes("--ui"),power});lab.listen().then(url=>console.log("Federalis isolated technology lab. Use a dedicated test browser profile, no automatic migration. Wait for saves before closing.\\n"+url)).catch(e=>{console.error(e.message);process.exitCode=1})}catch(e){console.error(e.message);process.exitCode=1}}
 module.exports={start,port};
 '''
  d["START-TECH.cjs"]=launch.encode()
  # Retire old launcher in this new package because its old pin intentionally rejects the new source files.
  d["START-CH108.cjs"]=b'"use strict";console.error("This is the newer integrated package. Run node START-TECH.cjs instead. Original CH108 archive is unchanged.");process.exitCode=1;\n'
  d["START-CH108.txt"]=b"Use START-TECH.txt for the integrated package. The original CH108 archive was preserved separately.\n"
- d["START-TECH.txt"]=b'''REPUBLIC INTEGRATED TECHNOLOGY LAB (not production release)
+ d["START-TECH.txt"]=b'''FEDERALIS INTEGRATED TECHNOLOGY LAB (not production release)
 Extract the whole ZIP once. Open PowerShell here.
 node START-TECH.cjs                    CH108 background save, standard renderer/power (recommended comparison)
 node START-TECH.cjs --ui --power=partition    experimental integrated renderer and partition cache
@@ -71,7 +71,7 @@ Double-click START-TECH.cmd (standard) or START-TECH-EXPERIMENTAL.cmd (opt-in re
  d["START-TECH-EXPERIMENTAL.cmd"]=b'@echo off\r\ncd /d "%~dp0"\r\nnode START-TECH.cjs --ui --power=partition\r\npause\r\n'
  orig=load_archive(ch108,CH108,"CH108-MANIFEST.json");changed={k:{"before":sha(orig[k]),"after":sha(v)} for k,v in d.items() if k in orig and orig[k]!=v};added=sorted(set(d)-set(orig))
  req(set(changed)=={ui,util,"START-CH108.cjs","START-CH108.txt"},"unexpected source change")
- receipt={"schema":"republic.tech-integrated/1","archive":CH108,"sourceArchive":CH106,"changed":changed,"added":added,"unchanged":len(orig)-len(changed),"files":{k:sha(v) for k,v in sorted(d.items())}}
+ receipt={"schema":"federalis.tech-integrated/1","archive":CH108,"sourceArchive":CH106,"changed":changed,"added":added,"unchanged":len(orig)-len(changed),"files":{k:sha(v) for k,v in sorted(d.items())}}
  d["TECH-INTEGRATED-MANIFEST.json"]=(json.dumps(receipt,indent=2)+"\n").encode()
  out.mkdir(parents=True)
  for k,v in d.items():f=out/k;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(v)

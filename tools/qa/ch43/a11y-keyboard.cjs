@@ -13,7 +13,7 @@ const fixture = `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitfiel
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
   const axeSrc = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
-  const out = { schema: "republic-ch43-keyboard/1", game: root, sizes, rows: [], failures: 0, axeViolations: 0, screenshots: [], limitations: ["Author-collected Playwright Chromium keyboard and axe checks on one machine with a fixed fixture; contrast is covered separately by contrast.cjs and compare.cjs."] };
+  const out = { schema: "federalis-ch43-keyboard/1", game: root, sizes, rows: [], failures: 0, axeViolations: 0, screenshots: [], limitations: ["Author-collected Playwright Chromium keyboard and axe checks on one machine with a fixed fixture; contrast is covered separately by contrast.cjs and compare.cjs."] };
   const browser = await chromium.launch({ headless: true });
   try {
     for (const [w, h, dpr] of sizes) {

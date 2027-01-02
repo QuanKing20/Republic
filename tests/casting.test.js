@@ -421,8 +421,9 @@ test("a missing painted frame retries with the replacement crop",()=>{
 });
 
 // Seven to nine minor figures of one presentation, gone 70 quarters, each with a painting; `mark` makes some of them people who keep theirs.
-const minorFigures = `G.n.q=80;const C=G.cast,K0=castKnown(),L=[...members("SS"),...members("SH")].filter(m=>!m.P&&!C.pin[m.id]&&!K0.has(m.id)&&C.f[m.id]==null&&(lookOf(m).g||0)===2).slice(0,9),F=PFL.filter(e=>e.g===2&&!castHold().has(e.i)&&!PF_OUT.has(e.i)&&e.i!==castPlayerFace()).slice(0,9);
-   L.forEach((m,i)=>{for(const k of["SS","SH"]){const A=members(k),j=A.indexOf(m);if(j>=0)A.splice(j,1)}m.mem=[];m.rel=0;m.nk=null;m.now=null;m.car=[{q:1,t:"Retired from the State Senate"}];m.out={q:10,how:"retired"};G.pool[m.id]=m;C.f[m.id]=F[i].i;C.pin[m.id]=1;C.seen[m.id]=10});IX=null;`;
+// Give synthetic retirees separate identities and keep all active legislators in their seats.
+const minorFigures = `G.n.q=80;const C=G.cast,K0=castKnown(),L=[...members("SS"),...members("SH")].filter(m=>!m.P&&!C.pin[m.id]&&!K0.has(m.id)&&C.f[m.id]==null&&(lookOf(m).g||0)===2).slice(0,9).map(m=>({...m,id:G.pid++})),F=PFL.filter(e=>e.g===2&&!castHold().has(e.i)&&!PF_OUT.has(e.i)&&e.i!==castPlayerFace()).slice(0,9);
+   L.forEach((m,i)=>{m.mem=[];m.rel=0;m.nk=null;m.now=null;m.car=[{q:1,t:"Retired from the State Senate"}];m.out={q:10,how:"retired"};G.pool[m.id]=m;C.f[m.id]=F[i].i;C.pin[m.id]=1;C.seen[m.id]=10});IX=null;`;
 test("the last resort for a new chair is the painting of a minor figure gone 15 years; significant people and everybody the player dealt with keep theirs", () => {
   const run = game(2, 2);
   // 60 quarters is 15 years. The first eight keep their painting, each for its own reason; the ninth gives it up.
@@ -434,8 +435,7 @@ test("the last resort for a new chair is the painting of a minor figure gone 15 
 });
 test("a painting passes on only when a quarter goes by: opening a career, a page or a person's file changes no face, and a reloaded career goes on the same", () => {
   const run = game(2, 2);
-  run(`(()=>{${minorFigures}const ch=who(G.cm.SS.map(c=>c.chair).find(id=>id>0&&(lookOf(who(id)).g||0)===2)||G.cm.USH.map(c=>c.chair).find(id=>id>0&&(lookOf(who(id)).g||0)===2));globalThis.CHR=ch.id;delete C.f[ch.id];delete C.old[ch.id];delete C.pin[ch.id];const h=new Set(Object.values(C.f));for(const e of PFL)if(!h.has(e.i))C.rel[e.i]=[80,0,60,-1];globalThis.MIN=L.map(m=>m.id);
-   /* a seat never stays empty in play, and a save with empty seats is refused: nine newcomers sit where the nine retired */L.forEach((m,i)=>G.sen.push({...JSON.parse(JSON.stringify(m)),id:90001+i,out:undefined,car:[]}))})()`);
+  run(`(()=>{${minorFigures}const ch=who(G.cm.SS.map(c=>c.chair).find(id=>id>0&&(lookOf(who(id)).g||0)===2)||G.cm.USH.map(c=>c.chair).find(id=>id>0&&(lookOf(who(id)).g||0)===2));globalThis.CHR=ch.id;delete C.f[ch.id];delete C.old[ch.id];delete C.pin[ch.id];const h=new Set(Object.values(C.f));for(const e of PFL)if(!h.has(e.i))C.rel[e.i]=[80,0,60,-1];globalThis.MIN=L.map(m=>m.id)})()`);
   assert.equal(run("members('SS').length"), 33); const faces = r => r("JSON.stringify(G.cast.f)"), before = faces(run), text = run("saveText()"), id = run("CHR"), min = J(run, "MIN");
   run(`for(const t of["Office","People","Legislature","Stories","History"]){tab=t;render()}proH(who(MIN[8]));proH(who(CHR))`); assert.equal(faces(run), before, "looking changes nothing");
   const two = game(2, 2); assert.equal(two(`loadText(${JSON.stringify(text)})`), true); assert.equal(faces(two), before, "opening the career changes nothing");

@@ -15,7 +15,7 @@ const GUIDANCE = "Work the legislation you have introduced, or draft a new propo
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
   const axePath = require.resolve("axe-core/axe.min.js"), axeSrc = fs.readFileSync(axePath, "utf8");
-  const out = { schema: "republic-ch37-compare/1", v81: g81, v82: g82, sizes, shots: [], rows: [], axeViolationsNew: 0, failures: 0, errors: [], limitations: ["Author-collected on one Windows machine with fixture state; default national means the original renderer (national screens off), which is unchanged in both builds.", "Inherited axe findings present identically in V8.1 and V8.2 at 2560x1600 are recorded separately and are not new CH37 faults."] };
+  const out = { schema: "federalis-ch37-compare/1", v81: g81, v82: g82, sizes, shots: [], rows: [], axeViolationsNew: 0, failures: 0, errors: [], limitations: ["Author-collected on one Windows machine with fixture state; default national means the original renderer (national screens off), which is unchanged in both builds.", "Inherited axe findings present identically in V8.1 and V8.2 at 2560x1600 are recorded separately and are not new CH37 faults."] };
   const browser = await chromium.launch({ args: ["--disable-gpu"] });
   try {
     for (const [w, h, dpr] of sizes) {

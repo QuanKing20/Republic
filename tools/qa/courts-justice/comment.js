@@ -4,8 +4,8 @@
 const fs = require("node:fs"), path = require("node:path"), { execSync } = require("node:child_process");
 const REPO = path.resolve(__dirname, "../../..");
 const OUT = path.join(REPO, "QA", "screenshots", "courts-justice");
-const SHA = process.env.REPUBLIC_SHA || execSync("git rev-parse HEAD", { cwd: REPO, encoding: "utf8" }).trim();
-const REPO_SLUG = "QuanKing20/Republic";
+const SHA = process.env.FEDERALIS_SHA || execSync("git rev-parse HEAD", { cwd: REPO, encoding: "utf8" }).trim();
+const REPO_SLUG = "QuanKing20/Federalis";
 const a = JSON.parse(fs.readFileSync(path.join(OUT, "after", "manifest.json"), "utf8"));
 const before = path.join(OUT, "before", "manifest.json");
 const b = fs.existsSync(before) ? JSON.parse(fs.readFileSync(before, "utf8")) : null;

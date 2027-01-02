@@ -6,7 +6,7 @@ const { runToNight } = require("./election-night-fixtures.js");
 const root = path.resolve(process.argv[2] || "dist/ChamberV6"), out = path.join(root, "Screens");
 fs.mkdirSync(out, { recursive: true });
 const LOG = process.env.LOG || "docs/chamber-v6/browser.json";
-const log = { schema: "republic-graphics-comparison-v6", runs: [], errors: [] }, errors = log.errors;
+const log = { schema: "federalis-graphics-comparison-v6", runs: [], errors: [] }, errors = log.errors;
 const url = pathToFileURL(path.join(root, "Game/index.html")).href;
 const PRESETS = ["original", "ink", "studio", "dusk"];
 const LEGS = ["original", "M1", "M2", "A", "B"];
@@ -48,8 +48,8 @@ async function run(b, width, height, dpr, initial, nightFixture) {
  p.on("request", r => { if (/^https?:/.test(r.url())) errors.push(r.url()); });
  const loc = s => p.locator(s), click = s => loc(s).first().click(), act = s => click('[onclick="' + s + '"]'), nav = s => click('.rail [aria-label="' + s + '"]');
  await p.goto(url + "?look=" + initial);
- const sentinel = () => p.evaluate(() => ["rpsA", "rps1", "rpm1", "rpsSet", "rpsLast"].every(k => localStorage.getItem(k) === "protected") && ["compare09", "compare08", "compare07", "compare06", "compare05"].every(ns => localStorage.getItem("republic." + ns + ".rps1") === "protected-" + ns));
- await p.evaluate(() => { for (const k of ["rpsA", "rps1", "rpm1", "rpsSet", "rpsLast"]) localStorage.setItem(k, "protected"); for (const ns of ["compare09", "compare08", "compare07", "compare06", "compare05"]) localStorage.setItem("republic." + ns + ".rps1", "protected-" + ns); });
+ const sentinel = () => p.evaluate(() => ["rpsA", "rps1", "rpm1", "rpsSet", "rpsLast"].every(k => localStorage.getItem(k) === "protected") && ["compare09", "compare08", "compare07", "compare06", "compare05"].every(ns => localStorage.getItem("federalis." + ns + ".rps1") === "protected-" + ns));
+ await p.evaluate(() => { for (const k of ["rpsA", "rps1", "rpm1", "rpsSet", "rpsLast"]) localStorage.setItem(k, "protected"); for (const ns of ["compare09", "compare08", "compare07", "compare06", "compare05"]) localStorage.setItem("federalis." + ns + ".rps1", "protected-" + ns); });
  if (width === 1280) await p.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
  async function capture(name, scope, opts = {}) {
   await p.evaluate(() => { window.scrollTo(0, 0); for (const el of document.querySelectorAll("*")) if (el.scrollTop) el.scrollTop = 0; });
@@ -203,12 +203,12 @@ async function run(b, width, height, dpr, initial, nightFixture) {
  row.campaign = { capBefore: cap, capAfter: await p.evaluate(() => G.cap), cash: await p.evaluate(() => G.cash) };
  const q0 = await p.evaluate(() => G.n.q);
  await click("#bar button.big"); await p.waitForFunction(q => G.n.q === q + 1, q0);
- row.quarter = { before: q0, after: await p.evaluate(() => G.n.q), autosavePrefix: await p.evaluate(() => !!localStorage.getItem("republic.compare10.rpsA")) };
+ row.quarter = { before: q0, after: await p.evaluate(() => G.n.q), autosavePrefix: await p.evaluate(() => !!localStorage.getItem("federalis.compare10.rpsA")) };
  assert(row.quarter.autosavePrefix, "quarter autosave uses compare10 namespace");
  await p.evaluate(() => { sv("1", 1); sessionStorage.verify = saveText(); });
  await p.reload(); await act("mnGo('load')"); await act("mnLoad('1')");
  assert(await p.evaluate(() => saveText() === sessionStorage.verify), "slot roundtrip");
- assert(await p.evaluate(() => !!localStorage.getItem("republic.compare10.rps1")), "slot stored in compare10");
+ assert(await p.evaluate(() => !!localStorage.getItem("federalis.compare10.rps1")), "slot stored in compare10");
  await p.reload(); await act("mnGo('load')"); await loc("#imp").setInputFiles(path.resolve(process.env.LEGACY || "qa-report/legacy-264.json"));
  await p.waitForFunction(() => !!G && !MN.on);
  assert(await p.evaluate(t => saveText() === t, fs.readFileSync(process.env.LEGACY || "qa-report/legacy-264.json", "utf8")), "legacy #264 save import roundtrip");
@@ -402,11 +402,11 @@ async function importPreviousCheck(b) {
   await p.evaluate(({ legacy, ns, slot }) => {
    for (const k of ["rpsA", "rps1", "rpm1", "rpsSet", "rpsLast"]) localStorage.setItem(k, "protected");
    for (const prev of ["compare09", "compare08", "compare07", "compare06", "compare05"]) {
-    localStorage.setItem("republic." + prev + ".rps1", "protected-" + prev);
-    localStorage.setItem("republic." + prev + ".rpm1", JSON.stringify({ nm: "Seed Career " + prev, off: "State Representative", when: "Q2 2027", ts: 100 }));
+    localStorage.setItem("federalis." + prev + ".rps1", "protected-" + prev);
+    localStorage.setItem("federalis." + prev + ".rpm1", JSON.stringify({ nm: "Seed Career " + prev, off: "State Representative", when: "Q2 2027", ts: 100 }));
    }
-   localStorage.setItem("republic." + ns + ".rps" + slot, legacy);
-   localStorage.setItem("republic." + ns + ".rpm" + slot, JSON.stringify({ nm: "Preview " + ns, off: "State Senator", when: "Q3 2027", ts: 12345 }));
+   localStorage.setItem("federalis." + ns + ".rps" + slot, legacy);
+   localStorage.setItem("federalis." + ns + ".rpm" + slot, JSON.stringify({ nm: "Preview " + ns, off: "State Senator", when: "Q3 2027", ts: 12345 }));
   }, { legacy, ns, slot });
   assert.ok(await p.evaluate(() => typeof G === "undefined" || !G), "previous previews are not auto-loaded");
   assert.equal(await p.evaluate(k => slotMeta(k), slot), null, ns + " slot empty before explicit import");
@@ -420,8 +420,8 @@ async function importPreviousCheck(b) {
   assert.equal(await match.count(), 1, "label present for " + ns); assert.match(await match.innerText(), new RegExp("Preview " + ns));
   await match.click(); await p.waitForFunction(() => !!G && !MN.on);
   assert(await p.evaluate(t => saveText() === t, legacy), ns + " preview imported explicitly");
-  assert(await p.evaluate(({ ns, legacy, slot }) => localStorage.getItem("republic." + ns + ".rps" + slot) === legacy && localStorage.getItem("republic." + ns + ".rpm" + slot) !== null, { ns, legacy, slot }), ns + " copy left intact");
-  assert(await p.evaluate(({ ns, legacy, slot }) => localStorage.getItem("republic.compare10.rps" + slot) === legacy && localStorage.getItem("republic.compare10.rpm" + slot) === localStorage.getItem("republic." + ns + ".rpm" + slot), { ns, legacy, slot }), ns + " copied into compare10 with meta");
+  assert(await p.evaluate(({ ns, legacy, slot }) => localStorage.getItem("federalis." + ns + ".rps" + slot) === legacy && localStorage.getItem("federalis." + ns + ".rpm" + slot) !== null, { ns, legacy, slot }), ns + " copy left intact");
+  assert(await p.evaluate(({ ns, legacy, slot }) => localStorage.getItem("federalis.compare10.rps" + slot) === legacy && localStorage.getItem("federalis.compare10.rpm" + slot) === localStorage.getItem("federalis." + ns + ".rpm" + slot), { ns, legacy, slot }), ns + " copied into compare10 with meta");
   assert(await p.evaluate(() => ["rpsA", "rps1", "rpm1", "rpsSet", "rpsLast"].every(k => localStorage.getItem(k) === "protected")), "normal namespace untouched by import");
   if (ns === "compare09") {
    // Importing again while a career is loaded must use the real replace confirmation.

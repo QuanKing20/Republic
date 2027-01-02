@@ -1,5 +1,5 @@
 "use strict";
-// Repository intelligence for Republic: a symbol / dependency / caller map built without a parser package.
+// Repository intelligence for Federalis: a symbol / dependency / caller map built without a parser package.
 // The game is classic scripts sharing one global scope, so the useful facts are: which file defines a name, which
 // files call it, the load order from index.html, and which tests name it. Strings, comments, template text and
 // regular-expression literals are blanked (newlines kept) so a word inside text is never reported as a symbol.

@@ -52,10 +52,10 @@ jobs:
           cp docs/ch71/manifest.json qa-report/ch71-manifest.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: republic-ch73-package-gate-keyboard
+          name: federalis-ch73-package-gate-keyboard
           path: |
-            dist/Republic-CH73-Package-Gate-Keyboard-1219.zip
-            dist/Republic-CH71-Combined-CH70-1218.zip
+            dist/Federalis-CH73-Package-Gate-Keyboard-1219.zip
+            dist/Federalis-CH71-Combined-CH70-1218.zip
             docs/ch73/package.json
             docs/ch73/manifest.json
             docs/ch73/verify.json

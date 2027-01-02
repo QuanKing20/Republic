@@ -2,7 +2,7 @@
 
 This successor combines the exact delivered CH108 #414 e13d7e447a9d6ce60a6e09eaef5cf58f3d955af6 archive (Library libfile_4a61c18558148191ad6645ab0e147743, SHA256 133a4073e587193b0e0c8afd416ab1400671ce70792f4be029e8b04de3e115a5) with the #413 incremental shell and the partition/scalar source alternatives. Its original UI/util hashes match CH106 precisely. Both builders invoked from exact #413 sources using pinned CH106 archive. No copy from guesswork; exact 898-member CH108 input verified, 894 unchanged, only two game JS sources changed, old START-CH108 launcher/text replaced with explicit redirect notice, five new files (+ manifest). Original CH108 archive intact. CH108 runtime/energy, art and assets preserved. One normal ZIP, no nested ZIP.
 
-**Deliverable**: Republic-Integrated-Technology-Lab.zip, 19,620,413 bytes, SHA256 c8332613c3495dcacb325e7a888f830f3d540ec46aa8c0fc8d00a7f3ee79b46e, Library libfile_b8b1847f5f948191900fcd80f1fe3449 version 0; exact 904 ZIP member bytes re-read and CRC verified. Publisher's Linux Chromium tests, no actual owner Windows run. Extract once. Double-click START-TECH-EXPERIMENTAL.cmd or PowerShell:
+**Deliverable**: Federalis-Integrated-Technology-Lab.zip, 19,620,413 bytes, SHA256 c8332613c3495dcacb325e7a888f830f3d540ec46aa8c0fc8d00a7f3ee79b46e, Library libfile_b8b1847f5f948191900fcd80f1fe3449 version 0; exact 904 ZIP member bytes re-read and CRC verified. Publisher's Linux Chromium tests, no actual owner Windows run. Extract once. Double-click START-TECH-EXPERIMENTAL.cmd or PowerShell:
 ```powershell
 node START-TECH.cjs --ui --power=partition
 ```
@@ -28,10 +28,10 @@ Exact first parent #413 5d55a35110e75fb0f763d42fb5379e0dad5ee03e, second parent 
 ## Reproduction (scratch)
 ```sh
 python "$LAB/build.py" CH108.zip CH106.zip candidate
-node "$LAB/play.cjs" exact/Republic-CH76-Qualified-Combined-1219 candidate /path/to/tech-next/natural-walk.json
+node "$LAB/play.cjs" exact/Federalis-CH76-Qualified-Combined-1219 candidate /path/to/tech-next/natural-walk.json
 node "$LAB/switch.cjs" candidate /path/to/tech-next/natural-walk.json
 node "$LAB/backlog.cjs" candidate
-node "$LAB/gate.cjs" exact/Republic-CH76-Qualified-Combined-1219 candidate /path/to/evidence /path/to/tech-next/natural-walk.json
-python "$LAB/pack.py" candidate Republic-Integrated-Technology-Lab.zip
+node "$LAB/gate.cjs" exact/Federalis-CH76-Qualified-Combined-1219 candidate /path/to/evidence /path/to/tech-next/natural-walk.json
+python "$LAB/pack.py" candidate Federalis-Integrated-Technology-Lab.zip
 ```
 LAB absolute tools/qa/tech-integrated; exact extract CH108 once; Node 24.24.0/Playwright local Chromium (CHROMIUM_EXECUTABLE default /tmp/chromium), 1440x900. Fixed ports 47720/47721 free, unrelated servers untouched. No owner data or new spending. Do not merge unreviewed drafts. Independent full desktop atlas, Windows, complete combined hosted suite, crash/quota/legacy migration gates still pending.

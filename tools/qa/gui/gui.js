@@ -4,6 +4,7 @@
 // keyboard order and focus visibility, tooltips, dialogs (focus, Escape, stacking), responsive layouts, and numbers on screen that contradict the game state.
 // Every finding keeps a screenshot with the offending element outlined, and steps to reproduce.
 const fs = require("node:fs"), path = require("node:path");
+const { startFailureTrace } = require("./failure-trace");
 const ROOT = path.resolve(__dirname, "../../..");
 const URL = "file://" + path.join(ROOT, "index.html");
 const VIEWS = { quick: [[1280, 800], [420, 860]], full: [[1440, 900], [1024, 768], [768, 1024], [420, 860]], long: [[1920, 1080], [1440, 900], [1024, 768], [768, 1024], [420, 860], [360, 640]] };
@@ -165,6 +166,7 @@ async function commandBarSelfTest(browser) {
 async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = {}) {
   const { chromium } = require("playwright");
   const shots = path.join(outDir, "screens"); fs.mkdirSync(shots, { recursive: true });
+  const highViews = new Set();
   const F = new Map(), cov = [], limits = [], log = (...a) => { if (!quiet) console.log("  gui:", ...a); };
   const began=Date.now();const phase=(s)=>log(`[${Math.round((Date.now()-began)/1000)}s] ${s}`);
   let shotN = 0;
@@ -173,6 +175,7 @@ async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = 
   const cfg = { ...CFG, sd: sd || CFG.sd };
   const repro = (tab, w, extra) => `Open index.html at ${w}px wide. Start a career (State: Ohio, party: Democrat, seed ${cfg.sd}; console shortcut: newGame(${JSON.stringify({ st: cfg.st, pt: cfg.pt, sd: cfg.sd, nm: cfg.nm, ix: cfg.ix, start: cfg.start, se: cfg.se })})). ${tab ? `Open the "${tab}" tab. ` : ""}${extra || ""}Or run: node tools/qa/qa.js gui --tab="${tab || ""}" --width=${w} --sd=${cfg.sd} --headed`;
   async function record(page, check, d, ctx) {
+    if (d.sev === "high") highViews.add(ctx.w);
     const GLOBAL = /^gui\.(no-name|mouse-only|tiny-text|small-target|duplicate-id|document|focus-ring|image|truncated)$/, key = check + "|" + (d.sel || "") + "|" + (check === "gui.focus-ring" || check === "gui.tiny-text" || check === "gui.no-name" ? "" : GLOBAL.test(check) ? (d.text || "").slice(0, 30) : ctx.tab); let f = F.get(key);
     if (f) { f.views.add(ctx.w); f.count++; if (d.text && f.samples.length < 5 && !f.samples.includes(d.text.slice(0, 36))) f.samples.push(d.text.slice(0, 36)); return; }
     let shot = ""; if (shotN < 60) { try { shot = `screens/${String(++shotN).padStart(2, "0")}-${check.replace(/\W+/g, "-")}-${ctx.w}-${(ctx.tab || "x").replace(/\W+/g, "")}.png`; if (d.sel) await page.evaluate(([s]) => { try { const e = document.querySelector(s.includes(" > ") ? s.split(" > ").pop() : s); if (e) { e.scrollIntoView({ block: "center" }); e.style.outline = "3px solid #ff2d55"; e.style.outlineOffset = "2px" } } catch (x) { } }, [d.sel]).catch(() => { }); await page.screenshot({ path: path.join(outDir, shot) }); } catch (e) { shot = ""; } }
@@ -182,7 +185,9 @@ async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = 
 
   for (const [w, h] of views) {
     phase(`${w}x${h}: main menu and character creation`);
-    const ctx = await browser.newContext({ viewport: { width: w, height: h } }), page = await ctx.newPage(); page.setDefaultTimeout(4000);
+    const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+    const trace = await startFailureTrace(ctx, { directory: process.env.FEDERALIS_QA_TRACE_DIR, width: w, height: h, seed: cfg.sd, warn: m => limits.push(m) });
+    const page = await ctx.newPage(); page.setDefaultTimeout(4000);
     const errs = [];
     page.on("pageerror", e => errs.push("page error: " + e.message + " @ " + String(e.stack || "").split("\n")[1]));
     page.on("console", m => { if (m.type() === "error") errs.push("console error: " + m.text().slice(0, 200)); });
@@ -212,6 +217,7 @@ async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = 
       await page.evaluate(() => { tab = "Office"; render(); });
       await flush("end");
     } catch (e) { await record(page, "gui.runner", { sev: "high", msg: "graphical run aborted: " + String(e.message).split("\n")[0], sel: "" }, { w, tab: "run" }); }
+    await trace.finish(highViews.has(w));
     await ctx.close(); log(`${w}x${h} done`);
   }
   await browser.close();
@@ -359,7 +365,7 @@ async function flows(page, w, record, flush, cov, cfg) {
     listed += list.length;
     for (const c of list) {
       if (SKIP.test(c.t) || SKIP.test(c.k)) continue;
-      const st = () => page.evaluate(() => { let g = ""; try { g = JSON.stringify(G) } catch (e) { g = String(Math.random()) } let h = 0; for (let i = 0; i < g.length; i += 7) h = (h * 31 + g.charCodeAt(i)) | 0; return { h, len: g.length, dom: (document.getElementById("app") || document.body).innerHTML.length + "|" + document.querySelectorAll("div.drawer").length, msg: String(typeof msg !== "undefined" ? msg : ""), tab, y: Math.round(window.scrollY) }; });
+      const st = () => page.evaluate(() => { let g = ""; try { g = JSON.stringify(G) } catch (e) { g = String(Math.random()) } let h = 0; for (let i = 0; i < g.length; i += 7) h = (h * 31 + g.charCodeAt(i)) | 0; return { h, len: g.length, dom: (document.getElementById("app") || document.body).innerHTML.length + "|" + Array.from(document.querySelectorAll("#app [aria-pressed=true]"), e => e.getAttribute("aria-label") || e.textContent).join("|") + "|" + document.querySelectorAll("div.drawer").length, msg: String(typeof msg !== "undefined" ? msg : ""), tab, y: Math.round(window.scrollY) }; });
       await page.evaluate(() => document.querySelectorAll("#app details").forEach(d => { d.open = true })).catch(() => { }); const sel = `#app [onclick="${c.k.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"]`; let el = await page.$(sel + ":visible"); if (!el) { await page.evaluate(i => { try { closeDw() } catch (e) { } tab = i; PRO = null; HLP = 0; MNU = 0; render(); document.querySelectorAll("#app details").forEach(d => { d.open = true }) }, id).catch(() => { }); el = await page.$(sel + ":visible"); } if (!el || !(await el.isVisible().catch(() => false))) { miss++; if (miss <= 3) why["miss:" + c.k.slice(0, 40)] = 1; continue; }
       try { await el.scrollIntoViewIfNeeded({ timeout: 1500 }); } catch (e) { /* actual click below reports failures */ } const a = await st(); try { await el.click({ timeout: 1500 }); } catch (e) { failed++; const m = String(e.message).split("\n")[0].slice(0, 60); why[m] = (why[m] || 0) + 1; await page.evaluate(() => { try { closeDw() } catch (x) { } }).catch(() => { }); continue; } await page.waitForTimeout(90); clicked++;
       const b = await st();

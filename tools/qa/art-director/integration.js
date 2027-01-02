@@ -287,7 +287,7 @@ function measure() {
   const verdict = C.functionalGate(receipts);
   const head = execSync("git rev-parse HEAD", { cwd: ROOT }).toString().trim();
   const evidence = {
-    schema: "republic.art.executive-integration/1",
+    schema: "federalis.art.executive-integration/1",
     at: new Date().toISOString(),
     contract: { source: "PR #187 tools/qa/institutional-design/contract.js", gates: C.COMMON_GATES, viewports: C.DESKTOP, workspace: C.workspaceSpec("Executive") },
     head, reference: C.L_REFERENCE,

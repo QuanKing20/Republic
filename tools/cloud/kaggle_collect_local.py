@@ -1,4 +1,4 @@
-"""Republic cloud result collector: read-only Kaggle commands, local artifact archive,
+"""Federalis cloud result collector: read-only Kaggle commands, local artifact archive,
 sanitized public GitHub diagnostics. Never submits jobs or reads token files.
 Run with the existing Kaggle virtual environment's Python.
 """
@@ -6,20 +6,20 @@ import argparse, base64, csv, datetime as dt, hashlib, io, json, os, re, shutil,
 from pathlib import Path
 from kaggle_failures import parse_marker
 
-HOME=Path(os.environ.get("REPUBLIC_HOME",r"D:\Documents\Republic"))
+HOME=Path(os.environ.get("FEDERALIS_HOME",r"D:\Documents\Federalis"))
 HOSTED=os.environ.get("GITHUB_ACTIONS")=="true"
 CLI="kaggle" if HOSTED else HOME/"OwnerTools"/"kaggle-env"/"Scripts"/"kaggle.exe"
-REMOTE="https://github.com/QuanKing20/Republic.git"
+REMOTE="https://github.com/QuanKing20/Federalis.git"
 REF="refs/heads/qa-cloud-reports"
 REPORT="kaggle/collector.json"
-JOBS=[("office-art-v1","dquannking/republic-office-art-v1",1,"republic-office-art-results.zip","kaggle-office-art-v1")]
-PILOT_JOB=("office-art-pilot","dquannking/republic-office-art-pilot",1,
-           "republic-office-pilot-results.zip","kaggle-office-art-pilot")
+JOBS=[("office-art-v1","dquannking/federalis-office-art-v1",1,"federalis-office-art-results.zip","kaggle-office-art-v1")]
+PILOT_JOB=("office-art-pilot","dquannking/federalis-office-art-pilot",1,
+           "federalis-office-pilot-results.zip","kaggle-office-art-pilot")
 OFFICE_KINDS={"kaggle-office-art-v1","kaggle-office-art-pilot"}
 PILOT_NAMES={f"{scene}-{i}.webp" for scene in ("citizen-office","campaign-hq") for i in (1,2)}
 # Historic SDXL pilot already retrieved by owner; its Kaggle version is unverified.
-TASKS=[("republic-office-reasoning-v1",["gemini-3.8-flash"],"republic-office-reasoning-v1",12),
-       ("republic-office-source-trace-v2",["gemini-3.8-flash","gpt-6.2-astra","claude-opus-5-5-default"],"republic-office-source-trace-v2",16)]
+TASKS=[("federalis-office-reasoning-v1",["gemini-3.8-flash"],"federalis-office-reasoning-v1",12),
+       ("federalis-office-source-trace-v2",["gemini-3.8-flash","gpt-6.2-astra","claude-opus-5-5-default"],"federalis-office-source-trace-v2",16)]
 STATE=re.compile(r"KernelWorkerStatus\.([A-Z_]+)")
 HEX=re.compile(r"^[0-9a-f]{64}$")
 ART=re.compile(r"^(?:citizen-office|campaign-hq|legislative-office|governor-office|president-office|former-office)-[1-4]\.webp$")
@@ -152,18 +152,18 @@ def recover_artwork(versioned,dest,filename,kind):
         return {"integrity":"no-images"}
     except (ValueError,OSError,KeyError,TypeError,AttributeError,zipfile.BadZipFile):
         return {"integrity":"not-verified"}
-SLUG=re.compile(r"^republic-[a-z0-9][a-z0-9-]{0,74}$")
+SLUG=re.compile(r"^federalis-[a-z0-9][a-z0-9-]{0,74}$")
 def discover():
-    # Query only owned Republic-prefixed work; do not publish titles, descriptions or private paths.
+    # Query only owned Federalis-prefixed work; do not publish titles, descriptions or private paths.
     kernels={};tasks={}
-    rc,s=cli("kernels","list","--mine","--search","Republic","--page-size","50","--csv")
+    rc,s=cli("kernels","list","--mine","--search","Federalis","--page-size","50","--csv")
     if rc==0:
         for row in csv.DictReader(io.StringIO(s)):
             ref=row.get("ref","")
             if ref.startswith("dquannking/") and SLUG.fullmatch(ref.split("/",1)[1]):
                 kernels[ref.split("/",1)[1]]=ref
     kernel_state="available" if rc==0 else "unavailable"
-    rc,s=cli("benchmarks","tasks","list","--name-regex","^republic-")
+    rc,s=cli("benchmarks","tasks","list","--name-regex","^federalis-")
     if rc==0:
         for line in s.splitlines():
             words=line.split()
@@ -264,7 +264,7 @@ def previews(dest,artifact,*,pilot=False):
     return result
 def generic_summary(kernel,root):
     # Automatically collect only conventional report.json outputs for newly discovered
-    # Republic jobs; do not publish arbitrary report text, logs, paths, or raw output files.
+    # Federalis jobs; do not publish arbitrary report text, logs, paths, or raw output files.
     try:
         with tempfile.TemporaryDirectory(dir=root) as tmp:
             rc,_=cli("kernels","output",kernel,"-p",tmp,"--file-pattern",r"(^|/)report\.json$",timeout=90)
@@ -277,7 +277,7 @@ def generic_summary(kernel,root):
                 if num(data.get(key)) is not None:summary[key]=num(data[key])
             for key in ("checkpointSha256","toolSha256","archiveSha256"):
                 if isinstance(data.get(key),str) and HEX.fullmatch(data[key]):summary[key]=data[key]
-            if isinstance(data.get("kind"),str) and re.fullmatch(r"(?:republic|kaggle)-[a-z0-9-]{1,70}",data["kind"]):summary["kind"]=data["kind"]
+            if isinstance(data.get("kind"),str) and re.fullmatch(r"(?:federalis|kaggle)-[a-z0-9-]{1,70}",data["kind"]):summary["kind"]=data["kind"]
             dest=root/"generic"/kernel.split("/",1)[1]/summary["reportSha256"]
             dest.mkdir(parents=True,exist_ok=True);shutil.copy2(matches[0],dest/"report.json")
             return summary
@@ -291,14 +291,14 @@ def generic_score(log,task):
     return None
 def collect():
     root=HOME/"KaggleResults"/"AutoCollector";root.mkdir(parents=True,exist_ok=True)
-    out={"schema":2,"kind":"republic-kaggle-collector","observedAt":now(),"source":"hosted" if HOSTED else "local","jobs":{},"benchmarks":{},"quota":{}}
+    out={"schema":2,"kind":"federalis-kaggle-collector","observedAt":now(),"source":"hosted" if HOSTED else "local","jobs":{},"benchmarks":{},"quota":{}}
     kernels,tasks,discovery=discover();out["discovery"]=discovery
     out["discoveredKernels"]={};out["discoveredTasks"]={}
     # The completed pilot is pinned. The first discovery page can omit it.
     jobs=[*JOBS,PILOT_JOB]
     for name,ref in sorted(kernels.items()):
-        if re.fullmatch(r"republic-office-art-v[1-9][0-9]{0,3}",name) and ref not in {j[1] for j in jobs}:
-            jobs.append((name.removeprefix("republic-"),ref,1,"republic-office-art-results.zip","kaggle-office-art-v1"))
+        if re.fullmatch(r"federalis-office-art-v[1-9][0-9]{0,3}",name) and ref not in {j[1] for j in jobs}:
+            jobs.append((name.removeprefix("federalis-"),ref,1,"federalis-office-art-results.zip","kaggle-office-art-v1"))
     for name,ref in sorted(kernels.items())[:20]:
         if ref not in {j[1] for j in jobs}:
             rc,txt=cli("kernels","status",ref)
@@ -458,7 +458,7 @@ def export_office_art():
         if len(certificate)>8192:raise SystemExit("Export certificate exceeds the allowed size")
         cert=tmp/"recipient.pem"
         cert.write_bytes(base64.b64decode(certificate,validate=True))
-        out=Path(os.environ["RUNNER_TEMP"])/"republic-office-art.cms"
+        out=Path(os.environ["RUNNER_TEMP"])/"federalis-office-art.cms"
         rc,_=run(["openssl","cms","-encrypt","-binary","-aes-256-gcm","-in",archive,
                   "-outform","DER","-out",out,cert],timeout=30)
         if rc or not out.is_file():raise SystemExit("Could not encrypt verified Office assets")
@@ -484,7 +484,7 @@ def verify_existing_preview(existing,expected):
 def hosted_publish(out,records):
     token=os.environ.get("GH_TOKEN")
     if not token:raise RuntimeError("GitHub publication authorization missing")
-    base="https://api.github.com/repos/QuanKing20/Republic/contents/"
+    base="https://api.github.com/repos/QuanKing20/Federalis/contents/"
     def request(path,body=None):
         req=urllib.request.Request(base+path+("?ref=qa-cloud-reports" if body is None else ""),data=None if body is None else json.dumps(body).encode(),headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","Content-Type":"application/json"},method="GET" if body is None else "PUT")
         with urllib.request.urlopen(req,timeout=35) as res:return json.load(res)
@@ -499,15 +499,15 @@ def hosted_publish(out,records):
             existing=json.loads(base64.b64decode(old["content"]))
             verify_existing_preview(existing,obj)
             return
-        body={"message":"Republic cloud evidence","branch":"qa-cloud-reports","content":base64.b64encode(data).decode()}
+        body={"message":"Federalis cloud evidence","branch":"qa-cloud-reports","content":base64.b64encode(data).decode()}
         if old:body["sha"]=old["sha"]
         request(path,body)
     for path,record in records.items():put(path,record,True)
     put("kaggle/hosted.json",out)
 def publish(out,records=None):
     # Preserve other reports on the branch. No checkout of development worktrees.
-    env={**os.environ,"GIT_TERMINAL_PROMPT":"0","GIT_AUTHOR_NAME":"Republic QA","GIT_AUTHOR_EMAIL":"republic-qa@users.noreply.github.com","GIT_COMMITTER_NAME":"Republic QA","GIT_COMMITTER_EMAIL":"republic-qa@users.noreply.github.com"}
-    with tempfile.TemporaryDirectory(prefix="republic-cloud-") as t:
+    env={**os.environ,"GIT_TERMINAL_PROMPT":"0","GIT_AUTHOR_NAME":"Federalis QA","GIT_AUTHOR_EMAIL":"federalis-qa@users.noreply.github.com","GIT_COMMITTER_NAME":"Federalis QA","GIT_COMMITTER_EMAIL":"federalis-qa@users.noreply.github.com"}
+    with tempfile.TemporaryDirectory(prefix="federalis-cloud-") as t:
         p=Path(t)
         def git(*args):
             rc,s=run(["git","-c",f"core.hooksPath={p/'no-hooks'}",*args],60,p,env)
@@ -523,7 +523,7 @@ def publish(out,records=None):
             if not re.fullmatch(r"kaggle/previews/[0-9a-f]{64}\.json",name):raise ValueError("preview path")
             write(p/name,record);files.append(name)
         git("add","--",*files)
-        tree=git("write-tree");commit=git("-c","commit.gpgsign=false","commit-tree",tree,"-p",parent,"-m","Republic sanitized Kaggle collector report")
+        tree=git("write-tree");commit=git("-c","commit.gpgsign=false","commit-tree",tree,"-p",parent,"-m","Federalis sanitized Kaggle collector report")
         if not re.fullmatch(r"[0-9a-f]{40}",commit):raise RuntimeError("bad commit")
         git("push",REMOTE,commit+":"+REF)
 def self_test():
@@ -538,10 +538,10 @@ def self_test():
     assert classify_error("ModuleNotFoundError: unknown")=="dependency-import"
     assert classify_error("CUDA out of memory")=="gpu-memory"
     assert not SLUG.fullmatch("unrelated-private-task")
-    assert SLUG.fullmatch("republic-office-art-v1")
+    assert SLUG.fullmatch("federalis-office-art-v1")
     assert status("KernelWorkerStatus.SENSITIVEVALUE")=="unavailable"
-    assert generic_score('{"kind":"republic-test","correct":1,"total":1,"cases":{"01":true},"raw":"private"}',"republic-test")=={"correct":1,"total":1,"cases":{"01":True},"formatValid":True}
-    assert generic_score('{"kind":"unrelated","correct":1,"total":1,"cases":{"01":true}}', "republic-test") is None
+    assert generic_score('{"kind":"federalis-test","correct":1,"total":1,"cases":{"01":true},"raw":"private"}',"federalis-test")=={"correct":1,"total":1,"cases":{"01":True},"formatValid":True}
+    assert generic_score('{"kind":"unrelated","correct":1,"total":1,"cases":{"01":true}}', "federalis-test") is None
     assert log_evidence('Traceback\n  File "/private/secret.py", line 42, in run\nValueError: confidential token')=={"errorClass":"python-runtime","logState":"available","exceptionType":"ValueError","tracebackLine":42}
     assert log_evidence("NameError: hidden")["exceptionType"]=="NameError"
     assert "hidden" not in json.dumps(log_evidence("NameError: hidden"))
@@ -549,31 +549,31 @@ def self_test():
     from unittest.mock import patch
     with tempfile.TemporaryDirectory() as t:
         def fake_cli(*args,**kwargs):
-            assert args[2]=="owner/republic-test/1"
+            assert args[2]=="owner/federalis-test/1"
             if args[1]=="logs":return 0,"unknown private content"
             assert args[1]=="output" and args[-1]==r"(^|/)worker-[01]\.log$"
             (Path(args[4])/"worker-0.log").write_text("RuntimeError: CUDA out of memory secret",encoding="utf-8")
             return 0,""
         with patch("__main__.cli",side_effect=fake_cli):
-            evidence=failure_evidence("owner/republic-test/1",t)
+            evidence=failure_evidence("owner/federalis-test/1",t)
             assert evidence["errorClass"]=="gpu-memory" and evidence["logSource"]=="kernels-worker-output"
             assert "secret" not in json.dumps(evidence)
-            evidence=failure_evidence("owner/republic-test/1",t,"Failure message: CUDA out of memory")
+            evidence=failure_evidence("owner/federalis-test/1",t,"Failure message: CUDA out of memory")
             assert evidence["errorClass"]=="gpu-memory" and evidence["logSource"]=="kernels-status"
-        marker='REPUBLIC_FAILURE {"stage":"load","errorClass":"gpu-memory","detail":"private-value"}'
+        marker='FEDERALIS_FAILURE {"stage":"load","errorClass":"gpu-memory","detail":"private-value"}'
         with patch("__main__.cli",side_effect=[(0,"unclassified"),(0,marker)]):
-            evidence=failure_evidence("owner/republic-test/1",t)
+            evidence=failure_evidence("owner/federalis-test/1",t)
             assert evidence["stage"]=="load" and evidence["logSource"]=="kernels-log-stream"
             assert "private-value" not in json.dumps(evidence)
         denied="Access kernel owner/private was denied. Private details."
         with patch("__main__.cli",return_value=(1,denied)):
-            evidence=failure_evidence("owner/republic-test/1",t)
+            evidence=failure_evidence("owner/federalis-test/1",t)
             assert evidence["retrievalError"]=="access-denied"
             assert "Private details" not in json.dumps(evidence)
     with tempfile.TemporaryDirectory() as t:
         from PIL import Image
         dest=Path(t)
-        filename="republic-office-art-results.zip"
+        filename="federalis-office-art-results.zip"
         kind="kaggle-office-art-v1"
         buffer=io.BytesIO()
         Image.new("RGB",(1152,640),"white").save(buffer,format="WEBP")
@@ -584,7 +584,7 @@ def self_test():
                   "workers":[{"images":[{"file":image,"sha256":hashlib.sha256(payload).hexdigest()}]}]}
 
         def recovery_cli(*args,**kwargs):
-            assert args[:3]==("kernels","output","owner/republic-test/1")
+            assert args[:3]==("kernels","output","owner/federalis-test/1")
             with zipfile.ZipFile(Path(args[4])/filename,"w") as archive:
                 archive.writestr("report.json",json.dumps(manifest))
                 archive.writestr(image,payload)
@@ -592,15 +592,15 @@ def self_test():
             return 0,""
 
         with patch("__main__.cli",side_effect=recovery_cli):
-            recovery=recover_artwork("owner/republic-test/1",dest,filename,kind)
+            recovery=recover_artwork("owner/federalis-test/1",dest,filename,kind)
             assert recovery["integrity"]=="recovered-verified" and recovery["candidates"]==1
             assert [p.name for p in dest.rglob("*") if p.is_file()]==[image]
             manifest["workers"][0]["images"][0]["sha256"]="0"*64
-            assert recover_artwork("owner/republic-test/1",dest,filename,kind)=={"integrity":"not-verified"}
+            assert recover_artwork("owner/federalis-test/1",dest,filename,kind)=={"integrity":"not-verified"}
             manifest["workers"][0]["images"].clear()
-            assert recover_artwork("owner/republic-test/1",dest,filename,kind)=={"integrity":"no-images"}
+            assert recover_artwork("owner/federalis-test/1",dest,filename,kind)=={"integrity":"no-images"}
         with patch("__main__.cli",return_value=(0,"")):
-            assert recover_artwork("owner/republic-test/1",dest,filename,kind)=={"integrity":"archive-missing"}
+            assert recover_artwork("owner/federalis-test/1",dest,filename,kind)=={"integrity":"archive-missing"}
     with tempfile.TemporaryDirectory() as t:
         dest=Path(t)
         rows=[]

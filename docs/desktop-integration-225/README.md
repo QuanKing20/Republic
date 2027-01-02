@@ -20,12 +20,12 @@ Hosted checks on the exact head all pass:
 
 | Workflow | Result | Run / job |
 | --- | --- | --- |
-| Regression shards 1–4 | pass (3m29s, 3m16s, 5m19s, 3m09s) | [49153291451](https://github.com/QuanKing20/Republic/actions/runs/49153291451) |
-| quick | pass (4m58s) | [49153291667](https://github.com/QuanKing20/Republic/actions/runs/49153291667) |
-| windows | pass (8m39s) | [49153291506](https://github.com/QuanKing20/Republic/actions/runs/49153291506) |
-| desktop-package | pass (1m26s) | [49153291506](https://github.com/QuanKing20/Republic/actions/runs/49153291506) |
-| inventory | pass (41s) | [49153291459](https://github.com/QuanKing20/Republic/actions/runs/49153291459) |
-| test | pass | [49153291451](https://github.com/QuanKing20/Republic/actions/runs/49153291451) |
+| Regression shards 1–4 | pass (3m29s, 3m16s, 5m19s, 3m09s) | [49153291451](https://github.com/QuanKing20/Federalis/actions/runs/49153291451) |
+| quick | pass (4m58s) | [49153291667](https://github.com/QuanKing20/Federalis/actions/runs/49153291667) |
+| windows | pass (8m39s) | [49153291506](https://github.com/QuanKing20/Federalis/actions/runs/49153291506) |
+| desktop-package | pass (1m26s) | [49153291506](https://github.com/QuanKing20/Federalis/actions/runs/49153291506) |
+| inventory | pass (41s) | [49153291459](https://github.com/QuanKing20/Federalis/actions/runs/49153291459) |
+| test | pass | [49153291451](https://github.com/QuanKing20/Federalis/actions/runs/49153291451) |
 
 The deep, integrated, endurance and graphics jobs are deliberately skipped by the PR-label policy; they are not
 failures and are replaced by the local gates below. The PR is draft, `mergeable/CLEAN`, and was already reviewed as
@@ -75,9 +75,9 @@ system's own tool and byte comparison; Edge and Chromium open the extracted `fil
 console or request errors and no broken images; each browser starts a career, plays eight quarters, saves, closes,
 reopens the same profile, loads, and reports quarter 8 with **1,449,937 saved characters identical**.
 
-The archive contains only `Republic/index.html`, `Republic/HOW_TO_PLAY.txt`, `Republic/src/` (63 JS, 8 CSS, 1 JSON)
-and `Republic/assets/` (517 files, 514 WebP). It contains no tests, QA material, screenshots, research, development
-notes or embedded saves, so it is spoiler-free. Build output: `dist/Republic.zip`; checksum: `Republic.zip.sha256` in
+The archive contains only `Federalis/index.html`, `Federalis/HOW_TO_PLAY.txt`, `Federalis/src/` (63 JS, 8 CSS, 1 JSON)
+and `Federalis/assets/` (517 files, 514 WebP). It contains no tests, QA material, screenshots, research, development
+notes or embedded saves, so it is spoiler-free. Build output: `dist/Federalis.zip`; checksum: `Federalis.zip.sha256` in
 this folder (also copied beside the archive).
 
 ## Instrument corrections (not gameplay)
@@ -108,7 +108,7 @@ only).
 
 ## How to play
 
-1. Rebuild the archive with `node tools/package.js`, or use `dist/Republic.zip` from this machine.
-2. Verify it: `sha256sum -c Republic.zip.sha256` beside the archive (expected `7c35d3d6…`).
-3. Extract `Republic.zip` anywhere, open the `Republic` folder, and double-click `index.html`.
+1. Rebuild the archive with `node tools/package.js`, or use `dist/Federalis.zip` from this machine.
+2. Verify it: `sha256sum -c Federalis.zip.sha256` beside the archive (expected `7c35d3d6…`).
+3. Extract `Federalis.zip` anywhere, open the `Federalis` folder, and double-click `index.html`.
 4. The game runs offline in a modern browser; careers save in that browser on this computer.

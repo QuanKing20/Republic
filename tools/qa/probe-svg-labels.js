@@ -117,7 +117,7 @@ async function run() {
   await b.close();
   const flat = runs.flatMap(r => r.rows);
   const sum = { runs: runs.length, views: new Set(runs.map(r => r.scenario)).size, labels: flat.length, pass: flat.filter(r => r.verdict === "pass").length, passEdge: flat.filter(r => r.verdict === "pass-edge").length, fail: flat.filter(r => r.verdict === "fail").length, covered: flat.filter(r => r.verdict === "covered").length, unmeasurable: flat.filter(r => r.verdict === "unmeasurable").length, collisions: runs.reduce((n, r) => n + r.collisions.length, 0), errors };
-  const doc = { schema: "republic.visual.svg-labels/1", revision: (() => { try { return require("node:child_process").execSync("git rev-parse HEAD", { cwd: ROOT, stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch (e) { return null; } })(), thresholds: { text: 4.5, large: 3 }, summary: sum, runs };
+  const doc = { schema: "federalis.visual.svg-labels/1", revision: (() => { try { return require("node:child_process").execSync("git rev-parse HEAD", { cwd: ROOT, stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch (e) { return null; } })(), thresholds: { text: 4.5, large: 3 }, summary: sum, runs };
   fs.writeFileSync(path.join(OUT, "svg-labels.json"), JSON.stringify(doc, null, 1) + "\n");
   if (arg("json")) console.log(JSON.stringify(doc.summary));
   else {

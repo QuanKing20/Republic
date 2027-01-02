@@ -39,7 +39,7 @@ const url = (root, q = "") => pathToFileURL(path.join(root, "index.html")).href 
 const sha = b => crypto.createHash("sha256").update(b).digest("hex");
 fs.mkdirSync(SHOTS, { recursive: true });
 const out = {
-  schema: "republic-ch65-verify/1", startedAt: new Date().toISOString(),
+  schema: "federalis-ch65-verify/1", startedAt: new Date().toISOString(),
   method: "Author-collected Playwright Chromium on one Windows machine, offline file://; real clicks/keyboard; axe WCAG A/AA on main content; pixel/state parity vs frozen V8.4.2 and V8.4.4 builds.",
   captures: [], failures: [], parity: { rows: [], failures: 0 }, ch63Parity: { rows: [], failures: 0 },
   stateParity: { modes: [], failures: [] }, axe: { rows: [], failures: [] }, journeys: {}, contracts: {}, summary: {}
@@ -519,7 +519,7 @@ async function runAxe(p) {
     };
     out.endedAt = new Date().toISOString();
     fs.writeFileSync(path.join(OUT, "verify.json"), JSON.stringify(out, null, 2) + "\n");
-    fs.writeFileSync(path.join(OUT, "captures.json"), JSON.stringify({ schema: "republic-ch65-captures/1", generated: out.endedAt, captures: out.captures }, null, 2) + "\n");
+    fs.writeFileSync(path.join(OUT, "captures.json"), JSON.stringify({ schema: "federalis-ch65-captures/1", generated: out.endedAt, captures: out.captures }, null, 2) + "\n");
     console.log(JSON.stringify(out.summary, null, 2));
     if (out.failures.length) process.exitCode = 1;
   } finally { await browser.close(); }

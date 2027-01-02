@@ -5,7 +5,7 @@ const path = require("node:path"), fs = require("node:fs"), crypto = require("no
 const assert = require("node:assert/strict"), { chromium } = require("playwright");
 const root = path.resolve(process.argv[2] || "desktop-preview");
 const receiptPath = path.resolve(process.argv[3] || "graphics-review.json");
-const shotsPath = path.resolve(process.env.REPUBLIC_SHOTS || path.join(path.dirname(receiptPath), "graphics-frames"));
+const shotsPath = path.resolve(process.env.FEDERALIS_SHOTS || path.join(path.dirname(receiptPath), "graphics-frames"));
 const tabs = ["Office", "Stories", "People", "Elections", "Legislature", "Draft", "Laws", "Executive", "Courts", "Justice", "State", "Economy", "Energy", "News", "History"];
 const shown = ["Office", "Executive", "People", "Courts", "Economy", "Energy"];
 const configurations = [[1280, 800, 100, 100], [1440, 900, 125, 120], [1920, 1080, 100, 100]];
@@ -116,7 +116,7 @@ function differentKeys(a, b) {
     const textSample = selector => [...v.querySelectorAll(selector)].filter(visible).slice(0, 16).map(e => {
       const s = getComputedStyle(e); return { text: e.textContent.trim().replace(/\s+/g, " ").slice(0, 65), font: s.fontFamily, size: parseFloat(s.fontSize), lineHeight: s.lineHeight, weight: s.fontWeight };
     });
-    const fontFaces = [...document.fonts].filter(f => /Republic/.test(f.family)).map(f => ({ family: f.family, weight: f.weight, status: f.status }));
+    const fontFaces = [...document.fonts].filter(f => /Federalis/.test(f.family)).map(f => ({ family: f.family, weight: f.weight, status: f.status }));
     const h = v.querySelector("h2");
     const typography = selector => { const e = v.querySelector(selector); if (!e) return null; const s = getComputedStyle(e); return {font:s.fontFamily,size:parseFloat(s.fontSize),weight:s.fontWeight,transform:s.textTransform,decoration:s.textDecorationLine}; };
     const graphics = {
@@ -132,7 +132,7 @@ function differentKeys(a, b) {
       images: images.length, decoded: images.length - failedImages.length, failedImages,
       portraits, bodySamples: textSample("p,.dk-body,.dk-read p,.xintro p,.r80-who small,.ch76-trend p"), labelSamples: textSample(".r80-who b,.kp small,.ch76-head h3,.xg-sh h3"),
       heading: h ? { text: h.textContent.trim(), font: getComputedStyle(h).fontFamily, size: parseFloat(getComputedStyle(h).fontSize) } : null,
-      fontsReady: document.fonts.status === "loaded", sansReady: document.fonts.check('400 14px "Republic Sans"'), serifReady: document.fonts.check('400 20px "Republic Serif"'), fontFaces, graphics
+      fontsReady: document.fonts.status === "loaded", sansReady: document.fonts.check('400 14px "Federalis Sans"'), serifReady: document.fonts.check('400 20px "Federalis Serif"'), fontFaces, graphics
     };
   });
   const frame = async (p, screen, mode, extra = false) => {
@@ -141,7 +141,7 @@ function differentKeys(a, b) {
     const bytes = await p.screenshot({ path: path.join(shotsPath, filename), type: "jpeg", quality: 86, fullPage: false, animations: "disabled" });
     const row = { screen, mode, filename, ...p.viewportSize(), bytes: bytes.length, sha256: digest(bytes), metrics };
     (extra ? report.extraFrames : report.frames).push(row); console.log("FRAME_METRICS " + JSON.stringify(row));
-    if (process.env.REPUBLIC_FRAME_LOG === "1") {
+    if (process.env.FEDERALIS_FRAME_LOG === "1") {
       const chunks = bytes.toString("base64").match(/.{1,4500}/g);
       for (let n = 0; n < chunks.length; n++) console.log("FRAME " + screen + "-" + mode + " " + n + "/" + chunks.length + " " + chunks[n]);
     }
@@ -266,7 +266,7 @@ function differentKeys(a, b) {
   for (const screen of shown) assert.notEqual(report.frames.find(f=>f.screen===screen&&f.mode==="before").sha256,report.frames.find(f=>f.screen===screen&&f.mode==="after").sha256,screen+" must show an actual visual change");
   for (const row of report.tabs.filter(t=>t.screen==="Courts")) {
     const h=row.graphics.courtHeading,n=row.graphics.courtName;
-    assert.ok(h&&n&&h.font.includes("Republic Serif")&&n.font.includes("Republic Serif")&&h.weight==="400"&&n.weight==="400"&&h.transform==="none"&&n.decoration.includes("underline"),"Courts must use the intended readable typography and link affordance");
+    assert.ok(h&&n&&h.font.includes("Federalis Serif")&&n.font.includes("Federalis Serif")&&h.weight==="400"&&n.weight==="400"&&h.transform==="none"&&n.decoration.includes("underline"),"Courts must use the intended readable typography and link affordance");
   }
   for (const row of report.tabs.filter(t=>t.screen==="Energy")) {
     const tops=row.graphics.energyPlotTops;

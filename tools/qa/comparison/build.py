@@ -41,11 +41,11 @@ game=root/'Game'
 src=game/'src'
 if root.exists(): raise ValueError('Move the previous comparison aside first')
 sp.run(['node','tools/package.js'],check=True)
-shutil.copytree('dist/Republic',game)
+shutil.copytree('dist/Federalis',game)
 for f in ['office.js','career.js']:
  if (src/f).read_text()!=blob(267,'src/'+f): raise ValueError(f)
 sources={
- 'schema':'republic-graphics-comparison-v2',
+ 'schema':'federalis-graphics-comparison-v2',
  'base':'264',
  'pins':pins,
  'treatments':{
@@ -64,7 +64,7 @@ sources={
   'reason':'Delay closed details content (routine bill cards, division names, resolved/full record) until opened; reduces initial DOM and render cost without changing visible design, controls or state.',
   'handlers':['LGX.openBreakdown','LGX.openRoutine','LGX.openRecord']
  }],
- 'namespace':{'preview':'republic.compare06.','previousPreview':'republic.compare05.','normalGame':'unchanged'}
+ 'namespace':{'preview':'federalis.compare06.','previousPreview':'federalis.compare05.','normalGame':'unchanged'}
 }
 write(root/'SOURCES.json',json.dumps(sources,indent=2))
 for pr,folder,names in [

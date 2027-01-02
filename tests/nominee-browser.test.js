@@ -16,7 +16,7 @@ const skip = pw ? false : "playwright is not installed";
 
 test("the committed browser evidence is a passing five-cycle run", () => {
   const e = committedEvidence();
-  assert.equal(e.schema, "republic.save.nominee-browser/1", "wrong evidence schema");
+  assert.equal(e.schema, "federalis.save.nominee-browser/1", "wrong evidence schema");
   assert.equal(e.ok, true, "the committed evidence is a failed run: regenerate it, never hand-edit it");
   assert.match(String(e.revision || ""), /^[0-9a-f]{7,40}$/, "the evidence must name the revision that produced it");
   assert.equal(e.dirty, false, "the evidence was produced from a dirty tree");

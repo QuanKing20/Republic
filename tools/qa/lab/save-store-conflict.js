@@ -4,7 +4,7 @@
 const assert=require("node:assert/strict"),http=require("node:http"),path=require("node:path"),pw=require("playwright");
 const browserName=(process.argv.find(a=>a.startsWith("--browser="))||"--browser=chromium").split("=")[1];
 const source=path.resolve(__dirname,"../../../src/save-store.js");
-const dbName="republic-stale-write-fixture";
+const dbName="federalis-stale-write-fixture";
 const server=http.createServer((req,res)=>{res.writeHead(200,{"Content-Type":"text/html"});res.end("<!doctype html><title>Storage conflict fixture</title>")});
 const read=(p,k)=>p.evaluate(k=>testStore.read(k),k);
 const write=(p,k,text,q)=>p.evaluate(async({k,text,q})=>{try{return {ok:true,value:await testStore.write(k,text,{q})}}catch(e){return {ok:false,name:e.name,message:e.message}}},{k,text,q});
@@ -16,7 +16,7 @@ const assertConflict=r=>{assert.equal(r.ok,false);assert.equal(r.name,"SaveConfl
   browser=await pw[browserName].launch({headless:true});ctx=await browser.newContext();
   const a=await ctx.newPage(),b=await ctx.newPage(),url="http://127.0.0.1:"+server.address().port+"/";
   const errors=[];
-  for(const p of [a,b]){p.on("pageerror",e=>errors.push(e.message));await p.goto(url);await p.addScriptTag({path:source});await p.evaluate(name=>{globalThis.testStore=RepublicSaveStore.create({name,requireObserved:true})},dbName)}
+  for(const p of [a,b]){p.on("pageerror",e=>errors.push(e.message));await p.goto(url);await p.addScriptTag({path:source});await p.evaluate(name=>{globalThis.testStore=FederalisSaveStore.create({name,requireObserved:true})},dbName)}
   // Unknown slot must be read before it can be written.
   assertConflict(await write(a,"A","must-not-write",1));assert.equal(await read(a,"A"),null);
   // A legacy slot is not deleted or replaced in localStorage.

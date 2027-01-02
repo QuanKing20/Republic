@@ -1,0 +1,19 @@
+name: Federalis release asset clearance
+on:
+  push:
+    tags: ['v*', 'release-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test tests/asset-clearance.test.js
+      - run: node tools/asset-clearance.cjs desktop game

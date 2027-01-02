@@ -3,7 +3,7 @@
 const fs=require("fs"),path=require("path"),{pathToFileURL}=require("url"),assert=require("assert/strict");
 const root=path.resolve(process.argv[2]||"dist/Comparison"),out=path.join(root,"Screens");
 fs.mkdirSync(out,{recursive:true});
-const log={schema:"republic-graphics-comparison-v2",runs:[],errors:[]},errors=log.errors;
+const log={schema:"federalis-graphics-comparison-v2",runs:[],errors:[]},errors=log.errors;
 const url=pathToFileURL(path.join(root,"Game/index.html")).href;
 const PRESETS=["original","ink","studio","dusk"];
 const LEGS=["original","M1","M2","A","B"];
@@ -119,12 +119,12 @@ async function run(b,width,height,dpr,initial){
  // Real quarter advance from the command bar, then slot save/reload.
  const q0=await p.evaluate(()=>G.n.q);
  await click("#bar button.big");await p.waitForFunction(q=>G.n.q===q+1,q0);
- row.quarter={before:q0,after:await p.evaluate(()=>G.n.q),autosavePrefix:await p.evaluate(()=>!!localStorage.getItem("republic.compare06.rpsA"))};
+ row.quarter={before:q0,after:await p.evaluate(()=>G.n.q),autosavePrefix:await p.evaluate(()=>!!localStorage.getItem("federalis.compare06.rpsA"))};
  assert(row.quarter.autosavePrefix,"quarter autosave uses compare06 namespace");
  await p.evaluate(()=>{sv("1",1);sessionStorage.verify=saveText()});
  await p.reload();await act("mnGo('load')");await act("mnLoad('1')");
  assert(await p.evaluate(()=>saveText()===sessionStorage.verify),"slot roundtrip");
- assert(await p.evaluate(()=>!!localStorage.getItem("republic.compare06.rps1")),"slot stored in compare06");
+ assert(await p.evaluate(()=>!!localStorage.getItem("federalis.compare06.rps1")),"slot stored in compare06");
  await p.reload();await act("mnGo('load')");await loc("#imp").setInputFiles(path.resolve(process.env.LEGACY));
  await p.waitForFunction(()=>!!G&&!MN.on);
  assert(await p.evaluate(t=>saveText()===t,fs.readFileSync(process.env.LEGACY,"utf8")),"legacy #264 save import roundtrip");
@@ -182,8 +182,8 @@ async function importPreviousCheck(b){
  const legacy=fs.readFileSync(process.env.LEGACY,"utf8");
  await p.evaluate(t=>{
   for(const k of ["rpsA","rps1","rpm1","rpsSet","rpsLast"])localStorage.setItem(k,"protected");
-  localStorage.setItem("republic.compare05.rps2",t);
-  localStorage.setItem("republic.compare05.rpm2",JSON.stringify({nm:"Previous Preview Career",off:"State Representative",when:"Q2 2027",ts:12345}));
+  localStorage.setItem("federalis.compare05.rps2",t);
+  localStorage.setItem("federalis.compare05.rpm2",JSON.stringify({nm:"Previous Preview Career",off:"State Representative",when:"Q2 2027",ts:12345}));
  },legacy);
  assert.ok(await p.evaluate(()=>typeof G==="undefined"||!G),"previous preview is not auto-loaded");
  assert.equal(await p.evaluate(()=>slotMeta("2")),null,"compare06 slot 2 is empty before explicit import");
@@ -194,8 +194,8 @@ async function importPreviousCheck(b){
  await p.locator("#prev-import-list .prev-slot").click();
  await p.waitForFunction(()=>!!G&&!MN.on);
  assert(await p.evaluate(t=>saveText()===t,legacy),"previous preview imported explicitly");
- assert(await p.evaluate(t=>localStorage.getItem("republic.compare05.rps2")===t&&localStorage.getItem("republic.compare05.rpm2")!==null,legacy),"compare05 copy left intact");
- assert(await p.evaluate(()=>!!localStorage.getItem("republic.compare06.rps2")),"copied into compare06");
+ assert(await p.evaluate(t=>localStorage.getItem("federalis.compare05.rps2")===t&&localStorage.getItem("federalis.compare05.rpm2")!==null,legacy),"compare05 copy left intact");
+ assert(await p.evaluate(()=>!!localStorage.getItem("federalis.compare06.rps2")),"copied into compare06");
  assert(await p.evaluate(()=>["rpsA","rps1","rpm1","rpsSet","rpsLast"].every(k=>localStorage.getItem(k)==="protected")),"normal namespace untouched by import");
  // Export the loaded career through the real Save & Load export control.
  await p.evaluate(()=>{mnGo("load")});

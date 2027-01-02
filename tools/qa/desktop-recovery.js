@@ -5,11 +5,21 @@ const {pathToFileURL}=require("node:url");
 const path=require("node:path"),fs=require("node:fs"),os=require("node:os");
 const assert=require("node:assert/strict");
 const cfg={st:"OH",pt:"D",sd:42,nm:"Profile Tester",ix:-40,start:"office",se:"comp",pri:["edu","hlt"]};
+function expectedUpgrade(txt){
+  const prior=JSON.parse(txt);
+  assert.equal(prior.v,11);
+  assert.equal(prior.app,"republic");
+  // Only the application marker changes on import. Compare every other
+  // byte, including the saved career and random stream, again on restart.
+  const expected=txt.replace(/^\{"app":"republic",/,'{"app":"federalis",');
+  assert.equal(JSON.parse(expected).app,"federalis");
+  return expected;
+}
 async function verify(oldDir,newDir,channel){
   assert.ok(oldDir&&newDir&&["chromium","msedge"].includes(channel));
   const [oldURL,url]=[oldDir,newDir].map(d=>pathToFileURL(path.resolve(d,"index.html")).href);
   assert.notEqual(url,oldURL);
-  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"republic-transfer-"));
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"federalis-transfer-"));
   const profile=path.join(tmp,"profile"),errors=[],report={channel};
   let ctx,p;
   const open=async target=>{
@@ -36,13 +46,13 @@ async function verify(oldDir,newDir,channel){
     await p.evaluate(()=>{for(let i=0;i<3;i++)tick(1);render()});
     await button("Save and load").click();
     const file=await exportFile("prior.json"),txt=fs.readFileSync(file,"utf8");
-    assert.equal(JSON.parse(txt).v,11);
+    const expected=expectedUpgrade(txt);
     await ctx.close();await open(url);
     await p.getByRole("button",{name:/^Load career/i}).click();
     await p.locator("#imp").setInputFiles(file);
     await button("Save and load").waitFor();
-    assert.equal(await p.evaluate(t=>saveText()===t,txt),true);
-    report.upgrade={quarter:3,characters:txt.length,identical:true};
+    assert.equal(await p.evaluate(t=>saveText()===t,expected),true);
+    report.upgrade={quarter:3,characters:txt.length,appRenamed:true,careerIdentical:true};
     await button("Save and load").focus();await p.keyboard.press("Enter");
     await p.locator("#sl").selectOption("1");await button("Save").click();
     assert.ok(await p.evaluate(()=>slotText("1")===saveText()));
@@ -51,7 +61,7 @@ async function verify(oldDir,newDir,channel){
     await ctx.close();await open(url);await p.getByRole("button",{name:/^Load career/i}).click();
     await p.locator('button[onclick="mnLoad(\'1\')"]').click();
     await button("Save and load").waitFor();
-    assert.equal(await p.evaluate(t=>saveText()===t,txt),true);
+    assert.equal(await p.evaluate(t=>saveText()===t,expected),true);
     report.restart=true;
     // Compare the next tick with a second load on the same revision.
     assert.ok(await p.evaluate(t=>{tick(1);const after=saveText();if(!loadText(t))return false;tick(1);render();return saveText()===after},txt));
@@ -137,7 +147,7 @@ async function verify(oldDir,newDir,channel){
       await button("Save and load").click();
       const file=await exportFile("career-"+q+".json");
       await p.keyboard.press("Escape");
-      careers.push({file,q,k:String(careers.length+1),text:fs.readFileSync(file,"utf8")});
+      careers.push({file,q,k:String(careers.length+1),text:expectedUpgrade(fs.readFileSync(file,"utf8"))});
     }
     report.packed=[];
     for(const {file,q,k,text} of careers){

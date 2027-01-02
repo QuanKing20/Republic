@@ -1,5 +1,5 @@
 {
-  "schema": "republic-chamber-v7-tests/1",
+  "schema": "federalis-chamber-v7-tests/1",
   "claimBase": "a7fea483b899b25fc5620e9e42a3676898dfa9f1",
   "environment": {
     "node": "v26.14.0",
@@ -102,7 +102,7 @@
   },
   "browser": {
     "evidence": "docs/chamber-v7/browser.json",
-    "schema": "republic-graphics-comparison-v7",
+    "schema": "federalis-graphics-comparison-v7",
     "sizes": [
       [
         1280,
@@ -139,7 +139,7 @@
   },
   "contrast": {
     "evidence": "docs/chamber-v7/contrast.json",
-    "schema": "republic-comparison-contrast-v7",
+    "schema": "federalis-comparison-contrast-v7",
     "screens": 76,
     "failures": 0,
     "errors": 0,
@@ -165,7 +165,7 @@
     "400% (320 CSS px) browser zoom not run; desktop-design test confirms shared reflow layer; shell tests cover 200% and 125/150% interface scale"
   ],
   "zip": {
-    "path": "D:/Documents/Republic/Republic-worktrees/chamber-v7/dist/Republic-Chamber-V7-1216.zip",
+    "path": "D:/Documents/Federalis/Federalis-worktrees/chamber-v7/dist/Federalis-Chamber-V7-1216.zip",
     "bytes": 36438747,
     "sha256": "d305422001d81d1b487deb33238fe8b411adc9c209200272d04c15aa09afb24e",
     "manifestRevision": "05e6089ce4b47c0442fee91643a3963030562df1",
@@ -174,5 +174,5 @@
     "verifyExit": 0,
     "note": "Host verify assertion for theme-original journey updated to expect chosen Ledger shell; ZIP payload unchanged."
   },
-  "pr": "https://github.com/QuanKing20/Republic/pull/303"
+  "pr": "https://github.com/QuanKing20/Federalis/pull/303"
 }

@@ -38,7 +38,7 @@ nodeTest("launcher: campaign moves say what they do, one poll figure, public eth
       const load = () => { G = JSON.parse(base); cashInit(); IX = null; relinkMe(); }, live = G;
       const share = () => { const x = pollAsMe(G.camp).sh; return G.me.p === "D" ? x : 100 - x; };
       for (const k of ["vol", "press"]) { load(); const d = rkData(), o = rkTry(d, k), a = share(); ({ vol: volunteerDrive, press: localPress })[k](); out.push([k, o.now, share() - a]); }
-      for (const k of ["rec", "att", "fld"]) { load(); const m = rkMoves(rkData()).find(x => x.k === k), a = share(); const c0 = G.cash; (k === "fld" ? () => fieldBuy(2) : () => adBuy(k, 2))(); G.cash = c0; /* unspent money counts as election-week ads, a separate line on the page */ out.push([k, m.tiers[2].see.now, share() - a]); }
+      for (const k of ["rec", "att", "fld"]) { load(); const m = rkMoves(rkData()).find(x => x.k === k), a = share(); const c0 = G.cash; (k === "fld" ? () => fieldBuy(2) : () => adBuy(k, 2))(); if(!(G.cash<c0))throw Error(k+" did not debit the campaign"); /* Measure the net effect, including the reduction in projected late ads. */ out.push([k, m.tiers[2].see.now, share() - a]); }
       load(); const k = contestOffice(G.camp), lo = fundAmt(k, 0), hi = fundAmt(k, 1), c = G.cash; fund(); const got = G.cash - c;
       load(); const n0 = G.camp.cs[0].nid, say = pressGain(G.camp.cs[0]).dn; localPress(); const nid = G.camp.cs[0].nid - n0;
       const town = []; for (const w of ["promise", "nothing", "law"]) { load(); const C = G.camp, k0 = townPlan(C).k; G.plat = w === "promise" ? [k0] : []; G.me.acc = w === "law" ? [{ iss: [k0] }] : []; const f = townPlan(C).f, b = C.cs[0].fav; outreach(); town.push([w, f, G.camp.cs[0].fav - b]); }

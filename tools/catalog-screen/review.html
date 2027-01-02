@@ -1,8 +1,8 @@
-<!doctype html><html lang=en><meta charset=utf-8><title>Republic · Portrait review</title>
+<!doctype html><html lang=en><meta charset=utf-8><title>Federalis · Portrait review</title>
 <style>
 body{background:#101a23;color:#f3e8d5;max-width:1040px;margin:40px auto;font:16px/1.45 system-ui}h1{font:42px Georgia;margin:8px 0 22px}small,aside{color:#dcb87e;letter-spacing:2px}button,select{background:#1d3040;color:inherit;padding:9px 15px;border:1px solid #476172;border-radius:5px;cursor:pointer;font:inherit}button:hover,button:focus-visible{border-color:#efc988;outline:2px solid #efc988}img{vertical-align:middle;border-radius:3px}article{padding:12px 0;border-top:1px solid #344555}section{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}section img{width:100%;aspect-ratio:4/5;object-fit:cover}main{text-align:center;padding:20px}main button{margin:8px}main img{width:120px;height:150px;object-fit:cover}main.compact img{width:48px;height:60px;object-view-box:inset(2% 8% 14% 8%)}nav{position:sticky;top:0;background:#101a23;padding:12px 0;z-index:1}footer{margin-top:20px;color:#c2cbd0}b{font-family:Georgia;font-size:20px}output{padding:10px}p{color:#d4dbe0}
 </style>
-<aside>REPUBLIC &nbsp; / &nbsp; ART REVIEW</aside><h1>Seven ages, one identity</h1>
+<aside>FEDERALIS &nbsp; / &nbsp; ART REVIEW</aside><h1>Seven ages, one identity</h1>
 <nav><button id="browse">All portraits</button> <button id="changes">Revisions</button> <button id="start">Blind match</button> <label><input id="compact" type="checkbox"> 48 px test</label> <button id="save" disabled>Export results</button></nav>
 <div id="panel"></div>
 <script src="review-data.js"></script>
@@ -22,5 +22,5 @@ function distance(e){return Math.abs(e.sk[0]-target.sk[0])+2*(e.gl!==target.gl)+
 const compact=$('compact').checked;
 panel.innerHTML='<main class="'+(compact?'compact':'')+'"><small>TRIAL '+(turn+1)+' / 24</small><h2>Who is the same person at '+ages[b]+'?</h2><p>Reference at '+ages[a]+'</p><img alt="Reference" src="'+src(target.id,target.order[a])+'"><p>Choose one portrait</p>'+options.map((e,i)=>'<button disabled><img alt="Choice '+(i+1)+'" src="'+src(e.id,e.order[b])+'"></button>').join('')+'</main>';
 const buttons=[...panel.querySelectorAll('button')];Promise.all([...panel.querySelectorAll('img')].map(i=>i.decode())).then(()=>buttons.forEach((el,i)=>{el.disabled=false;el.onclick=()=>{answers.push({type:turn%2?'Career':'Adjacent',compact,target:target.id,from:a,to:b,options:options.map(x=>x.id),choice:options[i].id,correct:options[i]===target});$('save').disabled=false;turn++;trial()}})).catch(()=>panel.textContent='Missing painting. Session stopped.')}
-$('browse').onclick=()=>gallery();$('changes').onclick=()=>gallery(true);$('start').onclick=()=>{deck=shuffle(catalog.slice()).slice(0,24);turn=0;trial()};$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(answers,null,2)],{type:'application/json'}));a.download='Republic-matches.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};gallery();
+$('browse').onclick=()=>gallery();$('changes').onclick=()=>gallery(true);$('start').onclick=()=>{deck=shuffle(catalog.slice()).slice(0,24);turn=0;trial()};$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(answers,null,2)],{type:'application/json'}));a.download='Federalis-matches.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};gallery();
 </script></html>

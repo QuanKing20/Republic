@@ -1,6 +1,6 @@
 # CH74 — Technical evidence
 
-Mission: Republic #65 comment `7868164774`. Intake: #63 comment `7868164628`. Branch `freebuff/ch74-regression-closure-1219`, base #356 `a12db965674d5192788520e3b895c4451d33cee9`. Draft PR #361 targets `freebuff/ch69-regression-gates-1218` so the delta is portable and contains no production merge, default change, spending, seed/threshold weakening or pinned overlay/production-source edit.
+Mission: Federalis #65 comment `7868164774`. Intake: #63 comment `7868164628`. Branch `freebuff/ch74-regression-closure-1219`, base #356 `a12db965674d5192788520e3b895c4451d33cee9`. Draft PR #361 targets `freebuff/ch69-regression-gates-1218` so the delta is portable and contains no production merge, default change, spending, seed/threshold weakening or pinned overlay/production-source edit.
 
 ## 1. Hosted failures reproduced
 

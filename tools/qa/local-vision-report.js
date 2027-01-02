@@ -3,7 +3,7 @@
 // prompts, saves, model text, filesystem paths, credentials, or personal browser data.
 const fs=require("node:fs"),os=require("node:os"),path=require("node:path"),cp=require("node:child_process");
 const {promisify}=require("node:util"),exec=promisify(cp.execFile);
-const REMOTE="https://github.com/QuanKing20/Republic.git",REF="refs/heads/qa-local-reports";
+const REMOTE="https://github.com/QuanKing20/Federalis.git",REF="refs/heads/qa-local-reports";
 const STATES=["running","stopped","model-stopped","step-budget-reached","stalled","error","incomplete"];
 const KINDS=["click","fill","select","hover","scroll","key","note","done"];
 const OFFICES=["Private citizen","Community organizer","Former official","State Representative","State Senator","U.S. Representative","U.S. Senator","Governor","President","State legislator"];
@@ -81,7 +81,7 @@ function failureEvidence(r){
   evidence:["report.json","trace.zip"],replayStatus:"not-replayed"};
 }
 function localReproPlan(){
- const root=path.resolve(process.env.REPUBLIC_LOCAL_QA_HOME||path.join(process.env.LOCALAPPDATA||os.tmpdir(),"Republic","local-qa"));
+ const root=path.resolve(process.env.FEDERALIS_LOCAL_QA_HOME||path.join(process.env.LOCALAPPDATA||os.tmpdir(),"Federalis","local-qa"));
  const ptr=JSON.parse(fs.readFileSync(path.join(root,"latest.json"),"utf8"));
  if(typeof ptr.dir!=="string")throw Error("Missing run directory");
  const dir=fs.realpathSync(ptr.dir),realRoot=fs.realpathSync(root);
@@ -103,8 +103,8 @@ function localReproPlan(){
 }
 
 async function publish(r){
- const dir=fs.mkdtempSync(path.join(os.tmpdir(),"Republic-telemetry-"));
- const env={...process.env,GIT_TERMINAL_PROMPT:"0",GCM_INTERACTIVE:"Never",GIT_AUTHOR_NAME:"Republic QA",GIT_AUTHOR_EMAIL:"republic-qa@users.noreply.github.com",GIT_COMMITTER_NAME:"Republic QA",GIT_COMMITTER_EMAIL:"republic-qa@users.noreply.github.com"};
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),"Federalis-telemetry-"));
+ const env={...process.env,GIT_TERMINAL_PROMPT:"0",GCM_INTERACTIVE:"Never",GIT_AUTHOR_NAME:"Federalis QA",GIT_AUTHOR_EMAIL:"federalis-qa@users.noreply.github.com",GIT_COMMITTER_NAME:"Federalis QA",GIT_COMMITTER_EMAIL:"federalis-qa@users.noreply.github.com"};
  // Never run git against the primary checkout. No force pushes, no checkout of remote content.
  const git=async(args)=>(await exec("git",args,{cwd:dir,env,timeout:20000,windowsHide:true,maxBuffer:1024*1024})).stdout.trim();
  try{
@@ -117,7 +117,7 @@ async function publish(r){
   await git(["-c","core.hooksPath="+path.join(dir,"no-hooks"),"add","--","latest.json"]);
   const tree=await git(["write-tree"]),args=["-c","commit.gpgsign=false","commit-tree",tree];
   if(parent)args.push("-p",parent);
-  args.push("-m","Republic local QA diagnostic snapshot");
+  args.push("-m","Federalis local QA diagnostic snapshot");
   const commit=await git(args);
   await git(["-c","core.hooksPath="+path.join(dir,"no-hooks"),"push",REMOTE,commit+":"+REF]);
   return commit;
@@ -157,7 +157,7 @@ function diskInventory(root){
  return {schema:1,scope:"local generated QA run/replay folders only",pointer,...totals,runs,note:"Logical file sizes, not actual disk allocation. Live runs may change during scan. Nothing deleted."};
 }
 function localDiskUsage(){
- const root=path.resolve(process.env.REPUBLIC_LOCAL_QA_HOME||path.join(process.env.LOCALAPPDATA||os.tmpdir(),"Republic","local-qa"));
+ const root=path.resolve(process.env.FEDERALIS_LOCAL_QA_HOME||path.join(process.env.LOCALAPPDATA||os.tmpdir(),"Federalis","local-qa"));
  console.log(JSON.stringify(diskInventory(root),null,2));
 }
 
@@ -177,7 +177,7 @@ function selfTest(){
  assert.equal(c.strategy,"coverage");assert.equal(c.handlerCounts.fund,3);assert.equal(c.changedHandlerCounts.fund,1);assert.equal(summary({strategy:"PRIVATE"}).strategy,null);
  const e=failureEvidence({revision:"b".repeat(40),state:"error",history:[{step:4,stage:"model/validation",error:"Unknown current action choice "+secret},{step:5,action:{kind:"click",value:secret},handler:"fund",beforeState:"c".repeat(24),afterState:"d".repeat(24),result:"action failed: timeout "+secret},{step:6,action:{kind:"click"},handler:"nq",result:"ok",observedChange:true}],errors:[{step:5,kind:"pageerror",message:secret},{kind:"console",message:secret}]});
  assert.ok(!JSON.stringify(e).includes(secret));assert.equal(e.modelCategories["unknown-control-id"],1);assert.equal(e.actionFailures.length,1);assert.equal(e.actionFailures[0].observation,"005.json");assert.equal(e.actionFailures[0].beforeState,"c".repeat(24));assert.equal(e.browserFailures[0].screenshot,"005.png");assert.equal(e.browserFailures[1].step,null);assert.equal(e.browserFailures[1].screenshot,null);assert.deepEqual(e.coverage.changed,["nq"]);assert.ok(e.coverage.notAttempted.includes("inboxAct"));assert.equal(e.replayStatus,"not-replayed");assert.equal(failureEvidence({revision:secret}).revision,null);
- const root=fs.mkdtempSync(path.join(os.tmpdir(),"republic-disk-test-"));
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),"federalis-disk-test-"));
  try{
   const run=path.join(root,"run-fixture"),replay=path.join(root,"replay-fixture"),unrelated=path.join(root,"unrelated");
   for(const p of [run,replay,unrelated])fs.mkdirSync(p);

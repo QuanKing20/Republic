@@ -7,7 +7,7 @@ const OLog = process.env.LOG || "docs/chamber-v81/zoom.json";
 const sizes = [[1280, 720], [1440, 900], [1920, 1080], [2560, 1600]];
 const tabs = ["State", "Economy", "Energy", "Justice", "History"];
 (async () => {
-  const out = { schema: "republic-comparison-zoom-v8_1", emulation: "200% zoom: CSS viewport = half desktop size, deviceScaleFactor 2", sizes: [], screens: [], failures: 0, errors: [] };
+  const out = { schema: "federalis-comparison-zoom-v8_1", emulation: "200% zoom: CSS viewport = half desktop size, deviceScaleFactor 2", sizes: [], screens: [], failures: 0, errors: [] };
   const browser = await chromium.launch({ args: ["--disable-gpu"] });
   try {
     for (const [w, h] of sizes) {

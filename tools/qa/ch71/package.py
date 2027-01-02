@@ -1,7 +1,7 @@
 """Package the CH71 combined CH70 successor candidate into one extraction ZIP.
 
 Usage: python tools/qa/ch71/package.py
-Output: dist/Republic-CH71-Combined-CH70-1218.zip and docs/ch71/package.json (+ docs/ch71/manifest.json copy).
+Output: dist/Federalis-CH71-Combined-CH70-1218.zip and docs/ch71/package.json (+ docs/ch71/manifest.json copy).
 Clearly labeled INTERNAL COMPARISON CANDIDATE — NOT AN APPROVED RELEASE. No production source is modified.
 """
 from pathlib import Path
@@ -20,8 +20,8 @@ def put(z, name, data):
 
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / 'dist' / 'ChamberV848'
-ZIP = ROOT / 'dist' / 'Republic-CH71-Combined-CH70-1218.zip'
-TOP = 'Republic-CH71-Combined-CH70-1218'
+ZIP = ROOT / 'dist' / 'Federalis-CH71-Combined-CH70-1218.zip'
+TOP = 'Federalis-CH71-Combined-CH70-1218'
 DOCDIR = ROOT / 'docs' / 'ch71'
 DOC = DOCDIR / 'package.json'
 sha = lambda b: hashlib.sha256(b).hexdigest()
@@ -44,7 +44,7 @@ readme = (ROOT / 'tools' / 'qa' / 'ch71' / 'PACKAGE-README.txt').read_text(encod
 sums_txt = '\n'.join(sums) + '\n'
 dist_manifest = json.loads((SRC / 'CH71-MANIFEST.json').read_text(encoding='utf8'))
 manifest = {
-    'schema': 'republic-ch71-package/1',
+    'schema': 'federalis-ch71-package/1',
     'label': 'INTERNAL COMPARISON — NOT AN APPROVED RELEASE',
     'branch': 'freebuff/ch71-combined-ch70-1218',
     'base': '37e070bf14bc53ca61661eef3a16fde43b0700d5',

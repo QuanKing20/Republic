@@ -6,7 +6,7 @@ const fs = require("node:fs"), path = require("node:path"), os = require("node:o
 const ROOT = path.resolve(__dirname, "../..");
 const WORK = path.join(ROOT, "qa-report", "orchestrator");
 const PY = path.join(ROOT, ".venv", "Scripts", "python.exe");
-const ART = "D:\\Documents\\Republic\\Run-Portraits.py";
+const ART = "D:\\Documents\\Federalis\\Run-Portraits.py";
 const PV = require("../qa/lab/provenance");
 const RES = require("../qa/lab/resources");
 function parse(argv) {

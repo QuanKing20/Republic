@@ -1,4 +1,4 @@
-"""Read-only Kaggle polling and public-safe Republic benchmark summaries.
+"""Read-only Kaggle polling and public-safe Federalis benchmark summaries.
 Never submit jobs, expose raw remote logs, publish images, or print credentials.
 """
 import argparse
@@ -12,7 +12,7 @@ import subprocess
 import tempfile
 from datetime import datetime,timezone
 
-KERNEL="dquannking/republic-sdxl-pilot"
+KERNEL="dquannking/federalis-sdxl-pilot"
 KNOWN_CHECKPOINT="31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b"
 STATES=("QUEUED","RUNNING","COMPLETE","ERROR","CANCELLED","CANCELED")
 FIELDS=("gpuCount","baselineImages","identityImages","aggregatePortraitsPerHour","perImageMedianSeconds","baselineWallSeconds","downloadAndVerifySeconds","totalWallSeconds","width","height","steps","cfg")

@@ -32,8 +32,40 @@ function ladderQuarter(b, route, o = {}) {
     b.call("prep1", "(()=>{const K=__qaData;let l=legal(K);if(l.ok||G.cap<1)return;const r=balRoute(K),b=r&&r.b||{};if(b.fee&&G.cash<b.fee&&(!b.sig||(r.have||0)>=b.sig*0.8||G.cash>=b.fee*0.5))fund();else if(b.sig&&!r.ok)balDrive(K);else if(b.fee&&G.cash<b.fee)fund()})()", cand);
     if (b.call("prep1-ready", "legal(__qaData).ok", cand)) { const r = b.climb([cand]); if (r && r.ok) { b.m.declared = b.m.declared || []; b.m.declared.push({ q: s.q, k: cand }); return; } }
   }
+  // A statewide challenger needs a presence outside the home district. Use
+  // the same schedule slots and district visits available to a human player.
+  if (s.camp === "uss" && o.campaign !== false) {
+    b.call("statewide field work", `(()=>{
+      const C=inC(); if(!C||G.cap<1)return;
+      const team=cs(C,G.me);
+      if(typeof volunteerDrive==="function" && (team.contacts||0)<4 && G.cap>1)volunteerDrive();
+      const area=["u","s","r"].sort((a,b)=>team.pr[a]-team.pr[b])[0];
+      if(G.cap>0 && team.pr[area]<1)appear(area);
+      if(C.ph==="gen" && G.cap>1){
+        const next=["u","s","r"].sort((a,b)=>team.pr[a]-team.pr[b])[0];
+        if(team.pr[next]<1)appear(next);
+      }
+      const ally=endTargets().filter(t=>who(t.id)&&endYes(who(t.id))).sort((a,b)=>b.v-a.v)[0];
+      if(ally && G.cap>0 && team.end<3)askEnd(ally.id);
+      if(G.cap>1 && !C.debated && team.prep<2)prepDebate();
+    })()`);
+  }
   if (s.camp && o.campaign !== false) I.campaign(2); if (o.campaign !== false) I.finance();
   if (s.off >= 0 && s.off !== 2) { if (!I.file({ maxLive: 2 })) I.network(); I.work(2); }
+  if (s.camp === "uss" && o.campaign !== false) {
+    b.call("statewide closing purchases", `(()=>{
+      const C=inC(); if(!C||C.yr!==Y0())return;
+      const team=cs(C,G.me);
+      const floor=G.n.q%4===2?0:adAmt(C,0,"nat");
+      if(G.cap>0 && G.cash<floor+adAmt(C,1,"nat"))fund();
+      for(const tier of [2,1,0]){
+        const cost=adAmt(C,tier,"nat");
+        if(cost>0 && G.cash>=floor+cost){
+          if(team.gnd<40)fieldBuy(tier);else adBuy("rec",tier,"nat");
+        }
+      }
+    })()`);
+  }
   if (!cand) return;
   const p2 = b.prepare(cand) || {}; if (!p2.ready) return;
   const r = b.climb([cand]); if (r && r.ok) { b.m.declared = b.m.declared || []; b.m.declared.push({ q: b.state().q, k: cand }); }

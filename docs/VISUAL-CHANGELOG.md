@@ -111,7 +111,7 @@ No pixel of the game changed. Evidence and provenance: [`QA/screenshots/a160-svg
 7 high → 0, 8 medium → 0**, 0 page errors, `target.small` 42 → 1, all AA contrast failures cleared. Full method,
 measurements and the calibration note for Claude 2: `docs/VISUAL-SPRINT.md`.
 
-The original matched screenshots are available in [Freebuff PR #147](https://github.com/QuanKing20/Republic/pull/147). See [the sprint notes](VISUAL-SPRINT.md) for the reconciled checks.
+The original matched screenshots are available in [Freebuff PR #147](https://github.com/QuanKing20/Federalis/pull/147). See [the sprint notes](VISUAL-SPRINT.md) for the reconciled checks.
 Matched before/after (same scenario, same viewport):
 
 - governor Office — [before](QA/screenshots/sprint-before/gov-office-w1440.png) / [after](QA/screenshots/sprint-after/gov-office-w1440.png)

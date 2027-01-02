@@ -1,7 +1,8 @@
 {
  "_meta": {
   "measured": "2027-01-01",
-  "how": "ingest of GitHub Actions shard logs (hosted runner, summed per-test durations)"
+  "how": "ingest of GitHub Actions shard logs (hosted runner, summed per-test durations)",
+  "lawReview": "2027-01-01 hosted job 164757435909, summed TX and FL scenario durations before expanding TX. Lower bound."
  },
  "files": {
   "ally.test.js": 1.1,
@@ -435,7 +436,6 @@
   "launcher-posters-fit-1231.test.js": 0,
   "launcher-record-1231.test.js": 0,
   "launcher-stage-1230.test.js": 0,
-  "launcher-stage-two-1230.test.js": 0,
   "law-effects-budget.test.js": 75.7,
   "minority-routes.test.js": 3.9,
   "news-person-1228.test.js": 27.1,

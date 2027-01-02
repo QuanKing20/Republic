@@ -2,13 +2,20 @@
 const test=require("node:test"),assert=require("node:assert/strict");const {runtime,ROOT}=require("./lib/desktop-runtime.js");
 const go=(st,q=4)=>{const g=runtime(ROOT);g(`render=()=>{};startFresh();newGame({st:"${st}",pt:"D",sd:311,nm:"A B",age:42,start:"office",se:"comp"});for(let i=0;i<${q};i++){G.inbox=[];tick(1)}G.inbox=[]`);assert.equal(g("G.camp&&G.camp.k"),"seat");return g};
 const share="(()=>{const x=shareOf(G.camp,{poll:1}).sh;return G.me.p==='D'?x:100-x})()";
+const term=(g,name)=>g(`(shareOf(G.camp,{poll:1}).P.find(([label])=>label===${JSON.stringify(name)})||[null,0])[1]`);
 test("knocking on doors moves the race by 10 points for each voter met, over the voters in the district",()=>{
  const g=go("OH"),V=g("doorVoters(G.camp)");assert.ok(V>50000&&V<58000,"Ohio: 11.8 million people, 99 districts, 45% voting: "+V);
- const a=g(share),b0=g("cs(G.camp,G.me).gnd");g("volunteerDrive()");const met=g("cs(G.camp,G.me).met");assert.equal(met,600);
- const ground=1.8*(g("cs(G.camp,G.me).gnd")-b0)/100;assert.ok(Math.abs(g(share)-a-ground-10*600/V)<1e-6);
+ const a=g(share),loyalty=term(g,"Party loyalty and crossover"),b0=g("cs(G.camp,G.me).gnd");g("volunteerDrive()");const met=g("cs(G.camp,G.me).met");assert.equal(met,600);
+ const field=(g("cs(G.camp,G.me).gnd")-b0)/100;
+ assert.ok(Math.abs(field-.06)<1e-9);
+ const reach=3.6*(1-Math.exp(-.46*6/14))+1.3*field;
+ assert.ok(Math.abs(term(g,"Voters you met")-10*600/V)<1e-6);
+ const crossover=term(g,"Party loyalty and crossover")-loyalty;
+ assert.ok(Math.abs(g(share)-a-crossover-1.8*field-reach-10*600/V)<1e-6);
  const said=g("msg");assert.match(said,/about 600 voters at their doors, out of about 5\d,\d00/)});
 test("the smaller the district, the more it is worth, up to a quarter of the voters",()=>{
- const gain=st=>{const g=go(st),a=g(share);g("volunteerDrive()");return g(share)-a};const oh=gain("OH"),nh=gain("NH");assert.ok(nh>oh*5,`NH ${nh}, OH ${oh}`);
+ // Isolate the direct effect by removing only the voters met, leaving field and reach unchanged.
+ const gain=st=>{const g=go(st);g("volunteerDrive()");const after=g(share),direct=term(g,"Voters you met");g("cs(G.camp,G.me).met=0");assert.ok(after>g(share));return direct};const oh=gain("OH"),nh=gain("NH");assert.ok(Math.abs(nh-2.5)<1e-6);assert.ok(oh>0&&nh>oh*5,`NH ${nh}, OH ${oh}`);
  const g=go("NH");for(let i=0;i<9;i++)g("cs(G.camp,G.me).met=1e6");assert.equal(g("doorShare(G.camp,cs(G.camp,G.me))"),.25)});
 test("half of it fades each quarter, in the race and in the forecast",()=>{const g=go("OH");g("volunteerDrive();G.inbox=[];tick(1)");assert.equal(g("cs(G.camp,G.me).met"),300)});
 test("a race for Congress has no door-knocking by the candidate",()=>{const g=go("OH",1);g("G.camp={...G.camp,k:'ush'}");assert.equal(g("doorRace(G.camp)"),false);g("G.camp.cs[0].met=600");assert.equal(g("doorShare(G.camp,G.camp.cs[0])"),0)});

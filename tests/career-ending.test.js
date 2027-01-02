@@ -1,0 +1,124 @@
+"use strict";
+// A career has an ending (desktop-preview/src/ending.js, docs/research/career-ending.md).
+const test = require("node:test"), assert = require("node:assert/strict");
+const { previewLoader } = require("../tools/qa/play/preview-load.js");
+const load = previewLoader();
+const start = (o = {}) => { const g = load(); g.run(`newGame(${JSON.stringify({ st: "OH", pt: "D", sd: 14, nm: "D W", start: "office", age: 40, se: "safe", ...o, age: Math.min(70, o.age || 40) })})`); if (o.age > 70) g.run(`G.me.age0=${o.age}`); return g; };
+// one quarter with the player's own button, past the "matters are waiting" question
+const step = g => g.run(`(()=>{if(G.en)G.en.seen=1;G.mm=[];nq(1);if(ADV)advGo();return epOver()})()`);
+const play = (g, n, stop = "epOver()") => { let i = 0; while (i < n && !g.run(stop)) { step(g); i++; } return i; };
+
+// National Vital Statistics Reports vol. 74 no. 2, United States Life Tables 2022, table 1, total population: chance of dying within the year at 70 to 99.
+// https://www.cdc.gov/nchs/data/nvsr/nvsr74/nvsr74-02.pdf, read 2027-01-02. Life expectancy in the same table: 12.0 years at 75, 8.9 at 80, 6.4 at 85, 4.4 at 90.
+const TABLE = { 70: .020179, 75: .030467, 80: .050833, 85: .086054, 90: .148104, 95: .240942, 99: .329650 };
+test("life table: the game holds the published figures and gives back the published years of life", () => {
+  const g = load();
+  assert.equal(g.run("EPQX.length"), 30);
+  for (const [a, q] of Object.entries(TABLE)) assert.ok(Math.abs(g.run(`epQx(${a})`) - q) < .00002, "age " + a);
+  for (const [a, e] of [[75, 12], [80, 8.9], [85, 6.4], [90, 4.4]]) {
+    const mean = g.run(`(()=>{let s=0;for(let i=0;i<1000;i++)s+=epYears(${a},(i+.5)/1000);return s/1000})()`);
+    assert.ok(Math.abs(mean - e) < .35, `years left at ${a}: ${mean} against ${e}`);
+  }
+});
+
+test("retire now from office: the seat is given up, the career is over and time stops", () => {
+  const g = start(); play(g, 6);
+  const before = g.run("JSON.stringify(G)");
+  g.run("epOpen();epScreen()"); g.run("EPV=''");
+  assert.equal(g.run("JSON.stringify(G)"), before, "looking at the page changes nothing");
+  g.run("epOpen('now');epGo()");
+  assert.deepEqual(JSON.parse(g.run("JSON.stringify([G.epi.how,G.off,G.run,G.camp,G.inbox.some(i=>i.st=='open')])")), ["now", -1, "none", null, false]);
+  const q = g.run("G.n.q"); g.run("nq(4)"); assert.equal(g.run("G.n.q"), q, "the calendar stands still");
+  const h = g.run("epScreen()"); assert.match(h, /One year in the State House/); assert.match(h, /you resigned as State Representative/); assert.match(h, /Begin a new career/);
+});
+
+test("last term: the player keeps the desk until the successor is sworn in, then the career ends", () => {
+  const g = start(); play(g, 2); assert.equal(g.run("epTerm()"), ""); const yr = g.run("seatYr()");
+  play(g, 20); assert.equal(g.run("G.epi&&G.epi.how"), "term"); assert.equal(g.run("G.off"), -1);
+  const end = g.run("G.n.q"), ey = (yr - 2027) * 4 + 3; assert.ok(end > ey && end <= ey + 2, `ended ${end}, election ${ey}`);
+  assert.equal(g.run("epRaces().lost"), 0, "leaving is not a defeat");
+});
+
+test("last term: can be taken back, and running again cancels it", () => {
+  const g = start(); play(g, 1); g.run("epTerm()"); assert.ok(g.run("!!G.epx.rt")); g.run("epTermOff()");
+  assert.equal(g.run("!!G.epx.rt||!!G.me.nr"), false); play(g, 12); assert.equal(g.run("epOver()"), false);
+});
+
+// One test for each career, so they can be run side by side (--test-name-pattern="age .* 15").
+for (const sd of [14, 15, 16, 17]) test(`age: nothing before 75, two warnings, at least ten quarters, and an end, career ${sd}`, () => {
+  const g = start({ age: 74, sd }); let first = null, second = null, ended = null, n = 0;
+  while (ended === null && n++ < 160) {
+    step(g); const q = g.run("G.n.q");
+    if (first === null && g.run("!!(G.epx.hp&&G.epx.hp.s>=1)")) { first = q; assert.ok(g.run("ageOf(G.me)") >= 75); }
+    if (second === null && g.run("!!(G.epx.hp&&G.epx.hp.s>=2)")) second = q;
+    if (g.run("epOver()")) ended = q;
+  }
+  assert.ok(first !== null && second !== null && ended !== null, [first, second, ended].join()); assert.ok(ended - first >= 9 && second - first >= 5 && ended - second >= 3, [first, second, ended].join());
+  assert.equal(g.run("G.epi.how"), "health"); assert.ok(g.run("G.epi.age") < 112);
+});
+
+test("age: careers do not all end in the same quarter", () => {
+  const g = start({ age: 75 }), e = []; for (let i = 1; i < 300; i++) e.push(g.run(`G.sx.ps=${i * 7};delete G.epx;epHealth(epx(),0);G.epx.hp.e`));
+  assert.ok(new Set(e).size > 30); const mean = e.reduce((a, b) => a + b) / e.length / 4;
+  assert.ok(mean > 9 && mean < 12, "about the table's 12 years at 75, less the last two at home: " + mean);
+});
+
+test("rest costs one slot and buys six quarters, once", () => {
+  const g = start({ age: 75 }); play(g, 1); const e = g.run("G.epx.hp.e"), m = g.run("slotMax()");
+  g.run("epiAct({sub:'ephealth'},'eprest');epiAct({sub:'ephealth'},'eprest')");
+  assert.equal(g.run("G.epx.hp.e") - e, 6); assert.equal(g.run("slotMax()"), m - 1);
+});
+
+test("staying on against advice can end at the desk; only then does the page say so", () => {
+  let died = 0, n = 0;
+  for (let sd = 1; sd <= 24; sd++) { const g = start({ sd: 3, age: 76 }); g.run(`G.sx.ps=${sd*11};`+"G.n.q=8;G.epx={hp:{e:8,s:2,stay:1}}"); g.run("epiAfter()"); n++; if (g.run("G.epi.how") == "died") { died++; assert.match(g.run("epScreen()"), /You died in office at/); } else assert.doesNotMatch(g.run("epScreen()"), /died/); }
+  assert.ok(died >= 3 && died <= 15, died + " of " + n);
+  const g = start({ age: 76 }); g.run("G.epx={hp:{e:0,s:2}};epiAfter()"); assert.equal(g.run("G.epi.how"), "health", "somebody who did not insist is never killed at the desk");
+});
+
+test("an older career, player aged 100 and no record of any of this, still gets ten quarters", () => {
+  const g = start({ age: 75 }); play(g, 4); const raw = JSON.parse(g.run("JSON.stringify({v:SAVE_VER,G})")); g.run("delete G.epx;G.me.age0=100");
+  step(g); const e = g.run("G.epx.hp.e") - g.run("G.n.q"); assert.ok(e >= 10, e); assert.equal(g.run("epOver()"), false); assert.ok(raw.G);
+  play(g, 40); assert.ok(g.run("epOver()")); const h = g.run("epScreen()"); assert.doesNotMatch(h, /undefined|NaN|null/); assert.doesNotMatch(h, /then and now/, "no day-one figures, so none are shown");
+});
+
+test("an ended career survives saving and loading, byte for byte, on its closing page", () => {
+  const g = start(); play(g, 9); g.run("epDo('now')"); const page = g.run("epScreen()"), a = g.run("JSON.stringify(G)"), save = g.run("saveText?saveText():''".replace("saveText?saveText():''", "typeof saveText=='function'?saveText():JSON.stringify({v:SAVE_VER,G})"));
+  const h = load(); assert.equal(h.ctx.__x = undefined, undefined); h.ctx.__s = save; assert.ok(h.run("loadText(__s)")); assert.equal(h.run("epOver()"), true); assert.equal(h.run("epScreen()"), page); assert.ok(a.length > 1000);
+  assert.match(h.run("epLabel()"), /^Retired/); assert.equal(h.run("metaOf().off"), h.run("epLabel()"));
+});
+
+test("every start can end on day one with a complete page", () => {
+  for (const st of ["office", "citizen", "organizer"]) { const g = start({ start: st }); g.run("epDo('now')"); const h = g.run("epScreen()"); assert.doesNotMatch(h, /undefined|NaN|\bnull\b|\$\{/, st); assert.match(h, /<h1/); }
+  const g = start({ start: "citizen" }); g.run("epDo('now')"); assert.match(g.run("epScreen()"), /You never ran for office/);
+  const m = start(); m.run("epDo('now')"); const h = m.run("epScreen()"); assert.match(h, /Less than one year in the State House/); assert.match(h, /you resigned as State Representative/); assert.doesNotMatch(h, /never ran|Citizen/); assert.match(m.run("epLabel()"), /once State Representative/);
+});
+
+test("the way in and the second warning: looking at retirement answers nothing", () => {
+  const g = start({ age: 76 }); assert.match(g.run("HSUB='me';vHist()"), /class="ep-link"/); assert.doesNotMatch(g.run("HSUB='world';vHist()"), /ep-link/);
+  g.run("G.epx={hp:{e:4,s:1}};epiAfter()"); const id = g.run("G.inbox.find(i=>i.sub=='eplast').id");
+  g.run(`inboxAct(${id},'epask')`); assert.match(g.run("epScreen()"), /Leave public life/); assert.equal(g.run(`G.inbox.find(i=>i.id==${id}).st`), "open");
+  g.run(`epClose();inboxAct(${id},'epterm')`); assert.ok(g.run("!!G.epx.rt")); assert.ok(g.run("G.epx.hp.e>=(seatYr()-2027)*4+5"), "the doctor lets the term be finished");
+  g.run("epOpen()"); assert.match(g.run("epScreen()"), /This is your last term/); g.run("epOpen('back');epGo()"); assert.equal(g.run("!!G.epx.rt"), false);
+});
+
+test("a race is kept as it was decided: who, and by how much", () => {
+  const g = start({ sd: 21 }); play(g, 12, "!!(G.epx&&G.epx.rc&&G.epx.rc.length)"); const r = JSON.parse(g.run("JSON.stringify(G.epx.rc[0])"));
+  assert.equal(r.y, 2028); assert.equal(r.k, "seat"); assert.ok(r.n && r.a > 0 && r.b > 0 && r.a + r.b <= 100.2, JSON.stringify(r)); assert.equal(r.w === 1, r.a > r.b);
+  assert.equal(r.w, g.run("G.ms.some(m=>m.k=='wonseat2028')?1:0"));
+});
+
+test("names typed by the player are escaped on both pages", () => {
+  const g = start({ nm: "<img src=x onerror=1>" }); g.run("G.me.acc=[{q:0,t:'<b id=evil>',iss:['jobs'],ch:'SH'}]");
+  for (const s of ["epOpen('now')", "epDo('now')"]) { g.run(s); const h = g.run("epScreen()"); assert.doesNotMatch(h, /<img src=x|<b id=evil/); }
+});
+
+test("worlds run by tick() alone never end, and drawing the pages changes nothing", () => {
+  const g = start({ age: 90 }); g.run("for(let i=0;i<60;i++)tick(1)"); assert.equal(g.run("epOver()"), false); assert.equal(g.run("!!(G.epx&&G.epx.hp)"), false);
+  g.run("epDo('now')"); const a = g.run("JSON.stringify(G)"); g.run("epScreen();epScreen()"); assert.equal(g.run("JSON.stringify(G)"), a);
+});
+
+test("serving out a term: a member keeps a vote, a governor and a President have powers and no vote", () => {
+  const g = start(); assert.match(g.run("epAskH()"), /your staff and your vote stay yours/);
+  for (const o of [1, 2]) { const h = g.run(`(()=>{const was=G.off;G.off=${o};try{return epAskH()}finally{G.off=was}})()`); assert.match(h, /your staff and your powers stay yours/); assert.doesNotMatch(h, /your vote stay/); }
+});

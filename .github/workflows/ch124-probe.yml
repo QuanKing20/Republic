@@ -18,9 +18,9 @@ jobs:
       - name: Install native Chromium
         shell: bash
         run: |
-          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
-          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
-          node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          npm install --prefix "$RUNNER_TEMP/federalis-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/federalis-browser/node_modules" >> "$GITHUB_ENV"
+          node "$RUNNER_TEMP/federalis-browser/node_modules/playwright/cli.js" install --with-deps chromium
       - name: Exact same-state geometry and save/RNG probe
         run: node candidate-qa/ch124-graphics-browser.cjs desktop-preview ch124-graphics-receipt.json
       - uses: actions/upload-artifact@v4

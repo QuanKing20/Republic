@@ -1,5 +1,5 @@
 @echo off
-title Republic QA - speed
+title Federalis QA - speed
 cd /d "%~dp0.."
 powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\windows\qa-lab.ps1" -Task perf 
 echo.

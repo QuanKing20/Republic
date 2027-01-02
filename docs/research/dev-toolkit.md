@@ -5,7 +5,7 @@ Date: 2026-12-14. Scope: development tooling only (T1 repository intelligence, T
 
 ## Why a parser was considered
 
-Republic is 61 classic scripts in one global scope, loaded in the order `index.html` lists them, with no build step and
+Federalis is 61 classic scripts in one global scope, loaded in the order `index.html` lists them, with no build step and
 no npm dependency at runtime. The questions a developer needs answered are: *which file defines this name, who calls
 it, what must load before it, which tests name it, and what is safe to change?* A real syntax tree answers these
 exactly; a lexical scan guesses.

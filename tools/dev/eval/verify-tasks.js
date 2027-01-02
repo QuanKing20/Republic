@@ -25,7 +25,7 @@ async function api(root, repo, token, cases) {
       if (attempt) await new Promise(r => setTimeout(r, 1000));
       const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 10000);
       try {
-        const res = await fetch(url, { headers: { accept: "application/vnd.github+json", authorization: "Bearer " + token, "user-agent": "republic-toolkit-evidence" }, signal: ac.signal });
+        const res = await fetch(url, { headers: { accept: "application/vnd.github+json", authorization: "Bearer " + token, "user-agent": "federalis-toolkit-evidence" }, signal: ac.signal });
         if (res.ok) body = await res.json();
         else { last = "HTTP " + res.status; if (![403, 429, 500, 502, 503].includes(res.status)) break; }
       } catch (e) { last = e.name === "AbortError" ? "timeout" : e.message; }

@@ -1,4 +1,4 @@
-// Republic — Milestone 13: multidimensional political positions.
+// Federalis — Milestone 13: multidimensional political positions.
 // Every politician (and the player) holds a position from -2 (activist-government / left pole) to +2 (market / order / right pole) on 14 policy areas.
 // Positions are derived deterministically from id, ideology, district archetype and a personality twist (so saves need no migration), are cached on the person
 // (`m.pos`), and drive votes (`beliefs` term in V), bill-writing, coalitions, endorsements and conversation. `ideo` stays as the composite summary.

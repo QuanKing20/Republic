@@ -27,7 +27,7 @@ for w in [1280,1440]:
  for night in ['original','a','b']:
   assert assets.get(f'Screens/{w}-night-{night}.jpg'), f'missing night-{night}'
 sources=json.loads(assets['SOURCES.json'])
-assert sources.get('schema')=='republic-graphics-comparison-v4'
+assert sources.get('schema')=='federalis-graphics-comparison-v4'
 assert sources['pins'].get('273')=='f8247bdd7da41d7ffff87f56fcd5bad0c8c07f1f'
 assert sources['pins'].get('274')=='b24a51ba4a0dc5ec372cd41e6d6800541801fc90'
 assert sources['pins'].get('277')=='7b9081342c17b983a06c089bed1fee769e2ca600'
@@ -40,19 +40,19 @@ assert sources['securityClosure']['status']=='released_external'
 assert sources['pending']['272']['status']=='superseded_by_277'
 assert sources['pending']['278']['status']=='superseded_by_281'
 assert sources['pending']['281']['status']=='integrated_preview_only_runtime'
-assert sources['namespace']['preview']=='republic.compare08.'
-assert sources['namespace']['previousPreviews']==['republic.compare07.','republic.compare06.','republic.compare05.']
+assert sources['namespace']['preview']=='federalis.compare08.'
+assert sources['namespace']['previousPreviews']==['federalis.compare07.','federalis.compare06.','federalis.compare05.']
 assert 'Game/src/exgov.js' in assets and 'Game/src/exgov.css' in assets
 assert 'Game/src/nightview.js' in assets and 'Game/src/night.css' in assets
 assert 'Game/src/comparison-v4.css' in assets
 assert 'Game/src/elections.js' in assets
 assert not any(('old-save.js' in k or 'courts-judicial-classification' in k) for k in assets)
-assets['READ ME.txt']=f"""Republic | Graphics comparison V4 | {head}
+assets['READ ME.txt']=f"""Federalis | Graphics comparison V4 | {head}
 Extract the entire ZIP once. Open START HERE.html in desktop Chrome or Edge.
 Click a screenshot to enlarge it. Choose Play suggested dark or a preset.
 Use Designs or Alt+G to compare during play. No reload is needed.
 Design groups: Opening, Navigation, Elections (A/B/C), Press (Print/Broadcast), Legislature (Original/M1/M2/A/B), Executive (Original/A/B), Election night (Original/A/B).
-Separate preview slots use republic.compare08 in this browser; your normal saves and earlier previews (compare07, compare06 and compare05) are untouched. Browser quota is shared.
+Separate preview slots use federalis.compare08 in this browser; your normal saves and earlier previews (compare07, compare06 and compare05) are untouched. Browser quota is shared.
 Back up your usual careers. Import copies from Load career, or Designs -> Import previous preview save for compare07/compare06/compare05 slots.
 Export before moving folders. Original restores presentation only; campaign corrections apply across presets.
 Included: reviewed Elections refinement (#273), Legislature reconstruction (#274) with render-bounding reviewed for keyboard focus, screen reader semantics and scrolling, Executive refinement (#277), and Election Night Original/A/B (#281) as a preview-only runtime delta.
@@ -61,7 +61,7 @@ At 1280x720 the comparison puts the Elections campaign desk first so fundraising
 Career holdout remains blocked. Internal visual review only. No production merge.
 See MANIFEST.json for the exact revision, source pins and SHA-256 of every payload file.
 """.encode()
-manifest=dict(schema="republic-graphics-comparison-v4",revision=head,inputs=sources,entry='START HERE.html',
+manifest=dict(schema="federalis-graphics-comparison-v4",revision=head,inputs=sources,entry='START HERE.html',
               payloadFiles=len(assets)+1,
               sha256={k:hashlib.sha256(v).hexdigest() for k,v in assets.items()})
 assets['MANIFEST.json']=json.dumps(manifest,indent=2).encode()

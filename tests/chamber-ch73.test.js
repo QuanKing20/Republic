@@ -1,7 +1,8 @@
 "use strict";
+const {root:comparisonRoot,brand} = require("../tools/qa/historical-chamber.cjs").comparison();
 // CH73: package gate contract and Chamber keyboard overlay.
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), os = require("node:os"), path = require("node:path"), cp = require("node:child_process"), crypto = require("node:crypto");
-const ROOT = path.join(__dirname, "..");
+const ROOT = comparisonRoot;
 const read = p => fs.readFileSync(path.join(ROOT, p), "utf8").replace(/\r\n/g, "\n");
 const sha = b => crypto.createHash("sha256").update(b).digest("hex");
 const { requirePin, verifyPackage, ensureAncestry } = require("../tools/qa/ch73/gate-lib");
@@ -17,11 +18,11 @@ test("CH73 pins CH71 base, preserves CH71/CH70/CH67 pins and leaves production s
   requirePin(ROOT, "37e070bf14bc53ca61661eef3a16fde43b0700d5", { fetch: true });
   // CH76 successor imports the documented CH69/CH74 runtime delta; index.html and assets remain untouched and
   // no other production source may change.
-  const changed = cp.execFileSync("git", ["diff", "--name-only", BASE, "--", "src"], { cwd: ROOT }).toString().trim().split(String.fromCharCode(10)).filter(Boolean).sort();
+  const changed = cp.execFileSync("git", ["-C", comparisonRoot, "diff", "--name-only", BASE, "--", "src"], { cwd: ROOT }).toString().trim().split(String.fromCharCode(10)).filter(Boolean).sort();
   const allowed = ["src/alliance.js", "src/art.js", "src/courts.js", "src/econ.js", "src/economy.js", "src/energy.js", "src/exec.js", "src/justice.js", "src/lg-floor.css", "src/office.js", "src/policy.js", "src/politics.js", "src/sim.js", "src/stories.js", "src/story.js", "src/util.js"];
   assert.deepEqual(changed, allowed, "production source differs from the documented CH69/CH74 runtime delta");
-  assert.equal(cp.execFileSync("git", ["diff", "--name-only", BASE, "--", "index.html", "assets"], { cwd: ROOT }).toString().trim(), "", "index.html/assets changed");
-  const earlier = cp.execFileSync("git", ["diff", "--name-only", BASE, "--", "tools/qa/comparison-v8_4_6", "tools/qa/comparison-v8_4_5", "tools/qa/ch70", "tools/qa/ch71"], { cwd: ROOT }).toString().trim();
+  assert.equal(cp.execFileSync("git", ["-C", comparisonRoot, "diff", "--name-only", BASE, "--", "index.html", "assets"], { cwd: ROOT }).toString().trim(), "", "index.html/assets changed");
+  const earlier = cp.execFileSync("git", ["-C", comparisonRoot, "diff", "--name-only", BASE, "--", "tools/qa/comparison-v8_4_6", "tools/qa/comparison-v8_4_5", "tools/qa/ch70", "tools/qa/ch71"], { cwd: ROOT }).toString().trim();
   assert.equal(earlier, "", "previous pinned/source layer changed: " + earlier);
 });
 
@@ -60,7 +61,7 @@ test("general regression package gate: explicit exact-pin acquisition, genuine p
   const w = read(".github/workflows/test.yml"), gate = read("tools/qa/ch73/ci-package-gate.js"), pre = read("tools/qa/ch73/pin-preflight.js");
   assert.match(w, /if printf '%s\\n' "\$\{FILES\[@\]\}" \| grep -qE '\^tests\/chamber-\(ch71-combined\|ch73\)\\\.test\\\.js\$'; then/);
   assert.match(w, /node tools\/qa\/ch73\/ci-package-gate\.js --prepare/);
-  assert.match(w, /Package gate: no package test in this shard; skipping package build/);
+  if (brand === "Federalis") assert.ok(w.includes("node tools/qa/historical-chamber.cjs --init")); else assert.match(w, /Package gate: no package test in this shard; skipping package build/);
   assert.match(gate, /ensureAncestry\(ROOT\)/); assert.match(gate, /pin-preflight\.js", "--fetch"/); assert.match(gate, /tools\/qa\/ch73\/build\.js", "--force"/);
   assert.match(gate, /tools\/qa\/ch71\/package\.py/); assert.match(gate, /tools\/qa\/ch73\/package\.py/);
   assert.match(gate, /verifyPackage\(ROOT, rec\.zip, rec\.sha256, rec\.bytes\)/);
@@ -114,25 +115,25 @@ test("CH71 regression pins explicitly fetch missing exact pins fail-closed and p
 test("CH73 manifest and package receipts agree with the tree and ZIP", () => {
   const m = JSON.parse(read("docs/ch73/manifest.json")), p = JSON.parse(read("docs/ch73/package.json"));
   const dm = JSON.parse(read("dist/ChamberV849/CH73-MANIFEST.json"));
-  assert.equal(m.schema, "republic-ch73-package-gate-keyboard/1");
-  assert.equal(dm.schema, "republic-ch73-package-gate-keyboard/1");
+  assert.equal(m.schema, brand.toLowerCase() + "-ch73-package-gate-keyboard/1");
+  assert.equal(dm.schema, brand.toLowerCase() + "-ch73-package-gate-keyboard/1");
   assert.equal(m.label, "INTERNAL COMPARISON — NOT AN APPROVED RELEASE");
   assert.equal(m.branch, "freebuff/ch73-package-gate-keyboard-1219");
   assert.equal(m.base.commit, BASE);
   assert.equal(m.modes.length, 26); assert.equal(m.launcher.modes, 26);
   assert.equal(m.files["LAUNCH.html"], sha(Buffer.from(read("tools/qa/ch73/LAUNCH.html"), "utf8")));
   assert.ok(m.compatibility.every(c => c.result === "compatible"), "compatibility failed");
-  assert.equal(p.schema, "republic-ch73-package/1"); assert.equal(p.base, BASE); assert.equal(p.modes, 26);
+  assert.equal(p.schema, brand.toLowerCase() + "-ch73-package/1"); assert.equal(p.base, BASE); assert.equal(p.modes, 26);
   assert.equal(p.files, 730); assert.equal(p.verifiedExtractionFiles, 730); assert.equal(p.badFiles, 0); assert.equal(p.nestedZips, 0);
   const z = path.join(ROOT, p.zip);
-  assert.ok(fs.existsSync(z), "CH73 package ZIP missing: " + p.zip + " (run node tools/qa/ch73/ci-package-gate.js --prepare)");
+  assert.ok(fs.existsSync(z), "CH73 package ZIP missing: " + p.zip + " (run node tools/qa/historical-chamber.cjs --prepare)");
   assert.equal(sha(fs.readFileSync(z)), p.sha256); assert.equal(fs.statSync(z).size, p.bytes);
   assert.equal(verifyPackage(ROOT, p.zip, p.sha256, p.bytes).ok, true);
 });
 
 test("CH73 browser receipt: real Tab/arrow/Enter/Space/click evidence, 6/6 live action parity, full seating and 4 sizes", () => {
   const v = JSON.parse(read("docs/ch73/verify.json"));
-  assert.equal(v.schema, "republic-ch73-verify/1");
+  assert.equal(v.schema, brand.toLowerCase() + "-ch73-verify/1");
   assert.equal(v.oldFinderTabPresses, 135);
   assert.deepEqual(v.failures, []);
   assert.equal(v.rows.length, 12); assert.equal(v.keyboard.length, 6); assert.equal(v.parity.length, 12);

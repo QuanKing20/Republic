@@ -12,7 +12,7 @@ function trial(st, pt, sd, warm, law, k) {
   g0.run(`newGame({st:"${st}",pt:"${pt}",sd:${sd},nm:"D",start:"office",age:40,se:"safe"});G.intro=0;MN.on=0;render=function(){}`);
   for (let i = 0; i < warm; i++) g0.run(TICK);
   const save = g0.run("saveText()");
-  const g = L(); g.run("render=function(){}"); g.run(`loadText(${JSON.stringify(save)})`);
+  const g = L(); g.run("render=function(){}"); assert.equal(g.run(`loadText(${JSON.stringify(save)})`),true,"counterfactual starts from the saved career");
   g.run(`(()=>{const o=stepS;window.__ctl=JSON.parse(JSON.stringify(G.S[G.home]));stepS=function(s,n){const r=o.apply(this,arguments);if(s===G.S[G.home]&&window.__ctl)o(window.__ctl,n);return r}})()`);
   g.run(`(()=>{const s=G.S[G.home],r=parse(${JSON.stringify(LAW[law])},s,false),c=pch(),b=mkB("Test Act",r.P,{id:0,p:G.me.p},h0(),G.bid++);fileBill(b,c,false);b.fin=JSON.parse(JSON.stringify(r.P));b.st="exec";b.ver[c]=b.fin;lawOf(b);procTick=function(){}})()`); // no other bill becomes law in the window, in the state or federally, so the counterfactual copy differs from the real state only by this law
   for (let q = 1; q <= k; q++) g.run(TICK);
@@ -26,14 +26,17 @@ function scenario(st, pt, seeds, warm, law, k, min) {
   for (const sd of seeds) { const r = trial(st, pt, sd, warm, law, k); if (Math.abs(r.truth) > min) used.push({ ...r, sd }); }
   return used;
 }
+// TX had just three effects above 0.6 in the first twelve runs. Use four consecutive blocks of twelve, retaining every earlier seed and both error limits.
 // The small law (mw+2) moves unemployment by 0.25 to 0.35 in most seeds, so its row reads those above 0.25; with 0.35 it read only one or two chance outliers of 24.
 // The six-quarter row reads twenty-four: over twelve its median moved between 0.37 and 0.51 with unrelated changes, over twenty-four between 0.25 and 0.33.
-for (const [st, pt, sd, warm, law, k, n = 12, min = .35] of [["TX", "R", 7, 6, "mw+8", 12], ["FL", "R", 7, 6, "mw+5", 6, 24], ["FL", "R", 7, 6, "mw+2", 6, 12, .25]]) {
+for (const [st, pt, sd, warm, law, k, n = 12, min = .35] of [["TX", "R", 7, 6, "mw+8", 12, 48], ["FL", "R", 7, 6, "mw+5", 6, 24], ["FL", "R", 7, 6, "mw+2", 6, 12, .25]]) {
   test(`${st} seed ${sd}, law enacted after ${warm} quarters (${law}), review at ${k} quarters: direction and size match the counterfactual`, () => {
     const rs = scenario(st, pt, Array.from({ length: n }, (_, i) => sd + i), warm, law, k, min);
     assert.ok(rs.length >= 2, "scenario: the law really moves unemployment (|true effect| > " + min + ") in at least two of the seeds: " + rs.length);
     for (const r of rs) assert.equal(r.du, r.raw, "no pre-law trend is added on top of the comparison with other states");
     const big = rs.filter(r => Math.abs(r.truth) > .6), right = big.filter(r => Math.sign(r.du) === Math.sign(r.truth)).length;
+    assert.ok(big.length || law!=="mw+8", "the large-law direction check needs observations");
+    console.log(st,law,"direction",right,"of",big.length);
     assert.ok(right >= Math.ceil(big.length * .7), `where the true effect is above 0.6 the review has the right sign in at least 70% of seeds: ${right} of ${big.length}`);
     const err = rs.map(r => Math.abs(r.du - r.truth)).sort((x, y) => x - y), med = (err[Math.floor((err.length - 1) / 2)] + err[Math.floor(err.length / 2)]) / 2;
     assert.ok(med < .5, `median error ${med.toFixed(2)} over seeds ${rs.map(r => r.sd)}`);

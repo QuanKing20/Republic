@@ -1,6 +1,6 @@
 # Shared development coordination
 
-Republic is built by several contributors who never share a conversation: the owner (who has no programming background and decides what the game should be),
+Federalis is built by several contributors who never share a conversation: the owner (who has no programming background and decides what the game should be),
 Claude Code sessions, and ChatGPT. This file is how they avoid duplicating or undoing each other's work. Read it at the start of every session and update
 it at the end.
 
@@ -34,9 +34,9 @@ For developers with an existing authenticated GitHub CLI, use `npm run dev:hando
 
 ### Independent review and integration
 
-Quan authorizes ChatGPT to accept a documented independent technical review of the exact candidate when GitHub prevents formal self-approval. This satisfies Republic’s internal review gate for existing and future pull requests. GitHub-enforced reviews, checks, rulesets and other protections remain mandatory.
+Quan authorizes ChatGPT to accept a documented independent technical review of the exact candidate when GitHub prevents formal self-approval. This satisfies Federalis’s internal review gate for existing and future pull requests. GitHub-enforced reviews, checks, rulesets and other protections remain mandatory.
 
-ChatGPT may automatically merge an eligible pull request within the authorized integration scope after verifying the live head and base, the exact combined tree, and all applicable testing, security and integration gates. Record the independent review, revisions and results in [engineering ledger #63](https://github.com/QuanKing20/Republic/issues/63#issuecomment-7506596366) and [coordination ledger #65](https://github.com/QuanKing20/Republic/issues/65#issuecomment-7506596110). Merge one candidate at a time and verify the actual merge commit and post-merge checks. Hold when a gate is unresolved.
+ChatGPT may automatically merge an eligible pull request within the authorized integration scope after verifying the live head and base, the exact combined tree, and all applicable testing, security and integration gates. Record the independent review, revisions and results in [engineering ledger #63](https://github.com/QuanKing20/Federalis/issues/63#issuecomment-7506596366) and [coordination ledger #65](https://github.com/QuanKing20/Federalis/issues/65#issuecomment-7506596110). Merge one candidate at a time and verify the actual merge commit and post-merge checks. Hold when a gate is unresolved.
 
 ## Who owns what right now
 Update this table when you start or finish a stream of work. A stream is claimed until you remove it.

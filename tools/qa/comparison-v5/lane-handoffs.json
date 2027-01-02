@@ -1,5 +1,5 @@
 {
-  "schema": "republic.chamber-lanes/1",
+  "schema": "federalis.chamber-lanes/1",
   "theme": {
     "id": "shared-theme",
     "label": "Shared Chamber theme",
@@ -30,7 +30,7 @@
     "adapter": {
       "themes": ["chamber-a", "chamber-b"],
       "body": "body.chm + data-chm=a|b mounted and removed by Chamber adapter",
-      "scope": "CSS byte-exact from #287; standalone pill, Alt+Shift+C and republic.chamber01.mode storage are not loaded; Designs owns switching and preview storage remains republic.compare09"
+      "scope": "CSS byte-exact from #287; standalone pill, Alt+Shift+C and federalis.chamber01.mode storage are not loaded; Designs owns switching and preview storage remains federalis.compare09"
     },
     "review": "Token values match Opening C; both Office alternatives are preserved and selectable as theme adapters; owner choice A vs B is not inferred; Opening C style lock is rechecked in browser evidence."
   },

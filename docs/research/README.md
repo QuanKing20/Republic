@@ -1,6 +1,6 @@
 # Research directory
 
-Every system in Republic that imitates a real institution has a note here **before** it is implemented or changed. A note has five parts:
+Every system in Federalis that imitates a real institution has a note here **before** it is implemented or changed. A note has five parts:
 
 1. **Sources** – authoritative public links (constitutions, chamber rules, agency data, official statistics).
 2. **Findings** – how the real institution works, in plain words.

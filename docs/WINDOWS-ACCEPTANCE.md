@@ -1,6 +1,6 @@
 # Windows packaged-game acceptance
 
-What a player receives is `Republic.zip`, not the repository. This procedure checks that file on Windows, the same way every time, and says plainly what it does **not** prove.
+What a player receives is `Federalis.zip`, not the repository. This procedure checks that file on Windows, the same way every time, and says plainly what it does **not** prove.
 Tool: `tools/qa/package-acceptance.js` (pure Node; also runs on Linux and macOS). Launcher for the owner: `QA\13 Check packaged game.cmd`.
 
 ## What the hosted `windows` job does and does not cover

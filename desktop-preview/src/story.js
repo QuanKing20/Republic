@@ -140,7 +140,7 @@ function sxDo0(sid,oid,expectedStage,expectedDue,expectedId,actor,quote){const s
  if(!s||!s.open||!s.pend||s.sc!=G.home||s.due<G.n.q||(expectedStage!=null&&s.stg!==expectedStage)||(expectedDue!=null&&s.due!==expectedDue)||(expectedId!=null&&s.askId!==expectedId))return"";
  const T=STY[s.k],a=sxAskOf(s),o=a&&a.opts.find(x=>x.id==oid);
  // Something else can settle the matter, or replace a choice, while the card lies on the desk: say so instead of leaving a button that does nothing.
- if(!o){const it=G.inbox.find(i=>i.st==="open"&&sxReceiptMatches(s,i));if(!a||!a.opts.some(x=>!x.lock&&x.id!="ign")){sxRetire(s,"This was settled before you answered.");s.pend=0;delete s.askId;if(G.sx.halt&&G.sx.halt.sid==sid)G.sx.halt=null;msg="This was settled before you answered."}else{if(it){it.opts=sxReceiptOptions(a);it.body=a.body}msg="That choice is no longer open. These are the choices now."}render();return""}
+ if(!o){const it=G.inbox.find(i=>i.st==="open"&&sxReceiptMatches(s,i));if(!a||!a.opts.some(x=>!x.lock&&x.id!="ign")){sxRetire(s,"This was settled before you answered.");s.pend=0;delete s.askId;if(G.sx.halt&&G.sx.halt.sid==sid)G.sx.halt=null;msg="This was settled before you answered."}else{if(it){it.opts=sxReceiptOptions(a);it.body=wdBody(it,a.body)}msg="That choice is no longer open. These are the choices now."}render();return""}
  if(o.lock){msg="Not available: "+o.lock;render();return""}
  if(quote!=null&&quote!==sxSectorPrice(s,oid)){msg="The cost changed. Review the new price before committing funds.";render();return""}
  if(actor!=null&&actor!==o.actor){msg="The project team changed. Review who will do the work and choose again.";render();return""}
@@ -149,7 +149,7 @@ function sxDo0(sid,oid,expectedStage,expectedDue,expectedId,actor,quote){const s
  if(!s.open||s.stg!==stage||s.askId!==promptId||!s.pend){if(it){it.st="done";it.res=res||`You chose “${o.l.replace(/ \(1 slot\)$/,"").replace(/“/g,"‘").replace(/”/g,"’")}.”`;it.end=G.n.q}msg=res||"";render();return res||o.l}
  const nx=sxAskOf(s),more=nx&&nx.opts.some(x=>!x.lock&&x.id!="ign");
  if(G.sx.halt&&G.sx.halt.sid==sid)G.sx.halt=null;
- if(oid=="ign"||!more||!s.open||T.once){s.pend=0;if(oid=="ign")s.mute={stg:s.stg,q:G.n.q+4};if(it){it.st="done";it.res=res||`You chose “${o.l.replace(/ \(1 slot\)$/,"").replace(/“/g,"‘").replace(/”/g,"’")}.”`;it.end=G.n.q}}else if(it){it.opts=sxReceiptOptions(nx);it.body=nx.body}
+ if(oid=="ign"||!more||!s.open||T.once){s.pend=0;if(oid=="ign")s.mute={stg:s.stg,q:G.n.q+4};if(it){it.st="done";it.res=res||`You chose “${o.l.replace(/ \(1 slot\)$/,"").replace(/“/g,"‘").replace(/”/g,"’")}.”`;it.end=G.n.q}}else if(it){it.opts=sxReceiptOptions(nx);it.body=wdBody(it,nx.body)}
  msg=res||"";render();return res||o.l}
 // Another state's governor takes a call from Washington or from a fellow governor, not from a state legislator.
 const sxCanCall=()=>[1,2,4,5].includes(G.off);

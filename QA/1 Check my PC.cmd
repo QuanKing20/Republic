@@ -1,5 +1,5 @@
 @echo off
-title Republic QA - check my PC
+title Federalis QA - check my PC
 cd /d "%~dp0.."
 powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\windows\qa-lab.ps1" -Task doctor 
 echo.

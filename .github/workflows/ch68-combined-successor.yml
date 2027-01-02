@@ -39,9 +39,9 @@ jobs:
           cp docs/ch68/manifest.json qa-report/ch68-manifest.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: republic-ch68-combined-successor
+          name: federalis-ch68-combined-successor
           path: |
-            dist/Republic-CH68-Combined-Successor-1218.zip
+            dist/Federalis-CH68-Combined-Successor-1218.zip
             docs/ch68/package.json
             docs/ch68/manifest.json
             docs/ch68/verify.json

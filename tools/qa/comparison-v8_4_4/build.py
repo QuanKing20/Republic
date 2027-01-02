@@ -44,7 +44,7 @@ if h.count(a) != 1 or h.count(b) != 1: raise ValueError('index.html anchors chan
 h = h.replace(a, a + '\n<link rel="stylesheet" href="src/chamber-ch52.css">\n<link rel="stylesheet" href="src/chamber-ch63.css">')
 h = h.replace(b, b + '\n<script src="src/chamber-ch52.js"></script>\n<script src="src/chamber-ch63.js"></script>')
 idx.write_text(h, encoding='utf-8')
-(root / 'CH63.json').write_text(json.dumps({'schema': 'republic-ch63-overlay/1', 'base': 'dist/ChamberV843', 'ch52Commit': CH52,
+(root / 'CH63.json').write_text(json.dumps({'schema': 'federalis-ch63-overlay/1', 'base': 'dist/ChamberV843', 'ch52Commit': CH52,
   'pins': {n: {'blob': PINS[n][0], 'sha256': PINS[n][1]} for n in PINS},
   'ch52PatchedSha256': PATCHED_SHA, 'ch52PatchScript': sha((here / 'ch52-status-patch.py').read_bytes()),
   'own': {n: sha((here / n).read_bytes()) for n in ['chamber-ch63.css', 'chamber-ch63.js']},

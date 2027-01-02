@@ -263,7 +263,7 @@ async function browserPass() {
   // A local tracking branch is not guaranteed; the remote one is what this work branches from.
   const baseRevision = (() => { try { return git("rev-parse", baseBranch); } catch (e) { return git("rev-parse", "origin/" + baseBranch); } })();
   const out = {
-    schema: "republic.save.gov-integrity/1",
+    schema: "federalis.save.gov-integrity/1",
     at: new Date().toISOString(),
     head: git("rev-parse", "HEAD"),
     base: { branch: baseBranch, revision: baseRevision },

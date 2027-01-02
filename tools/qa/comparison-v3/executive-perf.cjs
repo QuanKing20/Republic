@@ -37,7 +37,7 @@ const pct=(a,p)=>{const s=a.slice().sort((x,y)=>x-y);return +s[Math.min(s.length
    const a=samples[mode];
    modes[mode]={fullMedianMs:med(a.slice()),fullP95Ms:pct(a,0.95),samples:a.length,...meta,heapAfterGC:heap};
   }
-  const out={schema:"republic-executive-perf-v3",chromium:browser.version(),viewport:"1440x900",fixture:"governor seed 5, 13 ticks, one bill on desk",modes,errors};
+  const out={schema:"federalis-executive-perf-v3",chromium:browser.version(),viewport:"1440x900",fixture:"governor seed 5, 13 ticks, one bill on desk",modes,errors};
   if(process.env.LOG)fs.writeFileSync(process.env.LOG,JSON.stringify(out,null,2)+"\n");
   console.log(JSON.stringify(out,null,2));
   if(errors.length)process.exitCode=1;

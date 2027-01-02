@@ -13,6 +13,7 @@ The point is work that looks made with care for this game. It is not about hidin
 node tools/ailook/run.js                       everything, about 30 seconds; report and page pictures in ailook-report/
 node tools/ailook/run.js screens               one part: screens, writing, names or code
 node tools/ailook/run.js file docs/plan.md     any text or code file
+node tools/ailook/career.js 40 30              how much of a 10-year career repeats, as printed, and the 30 worst lines (35 seconds)
 ```
 
 `tests/ailook.test.js` fails when a page newly reaches 4 habits or gains 2, when three or more new worn phrases appear in one part (one or two are only reported), or when repetition or shared surnames grow. Fix the cause. If the habit is right for what the page shows, add it to `FITS` in `tools/ailook/rules.js` with the real-world reason. When a fix lowers a number, lock it in with `--save "reason"`. Never use `--save` to get a worse result through.

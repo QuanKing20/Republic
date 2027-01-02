@@ -1,6 +1,6 @@
-# Republic: permanent feature catalog
+# Federalis: permanent feature catalog
 
-This is the single list of what Republic contains. Every feature has an owner module, a guide topic where it exists, and a status. The detailed acceptance
+This is the single list of what Federalis contains. Every feature has an owner module, a guide topic where it exists, and a status. The detailed acceptance
 state of each system lives in `docs/COMPLETION.md`; research notes live in `docs/research/`; the rules that keep the code consistent live in `CLAUDE.md`.
 
 **How to keep this file true.** Add a row when a feature ships, change its status when its completion state changes, and never list something that does not

@@ -1,4 +1,4 @@
-# Republic · Graphics Recovery 10 — consolidated comparison V3
+# Federalis · Graphics Recovery 10 — consolidated comparison V3
 
 **Internal visual review package. No merge, release or spending.** Branch `freebuff/graphics-comparison-v3-1215` starts from the exact released V2 `46a26c2a475d695bd3ae1c12295c306f1a5f65be`. It composes the reviewed design groups in one offline build, keeps the V2 ZIP and earlier preview saves intact, and leaves production source and the blocked career holdout untouched.
 
@@ -23,7 +23,7 @@
 - **Presets:** suggested dark = Chamber/Ledger/Elections C/Print/Legislature A/Executive A; Civic = A/A/A/A/A/A; Studio = B/B/B/B/B/B; Original = every group original. Executive values are lowercase `a`/`b` to match `ST.exg`; URL accepts `executive=`, `ex=`, or `exg=`.
 - **Live switching:** Designs opens from the footer button or **Alt+G** and applies without reload. The Settings Executive and Legislature controls and the footer Executive switch stay synchronized; selecting a or b switches the old `ST.ex2` preview off. Original restores the shipped Executive view.
 - **Load order:** `exgov.css` loads after `exdesk.css`; `exgov.js` loads after `exview.js` and before comparison `install.js`, so #277's `vX`/`banner` wrappers run on the real Executive path with no double draw. `comparison-v3.css` loads last.
-- **Namespace:** preview saves and settings use `republic.compare07.*`. Normal keys and both earlier preview namespaces (`republic.compare06.*` and `republic.compare05.*`) are never auto-loaded or overwritten. **Designs → Import previous preview save…** lists both earlier namespaces and copies a chosen slot, leaving the earlier copy intact. Legacy #264 saves import byte-for-byte.
+- **Namespace:** preview saves and settings use `federalis.compare07.*`. Normal keys and both earlier preview namespaces (`federalis.compare06.*` and `federalis.compare05.*`) are never auto-loaded or overwritten. **Designs → Import previous preview save…** lists both earlier namespaces and copies a chosen slot, leaving the earlier copy intact. Legacy #264 saves import byte-for-byte.
 - **Gallery and ZIP:** 7 scenes × 4 presets × 2 desktop sizes (1280×720 and 1440×900), plus 5 Legislature designs and 3 Executive designs at both sizes = 72 gallery images (+ 2 portrait captures). One direct extraction ZIP with `START HERE.html`, `Game/`, `Screens/`, `SOURCES.json`, `MANIFEST.json` and `READ ME.txt`; no nested archive.
 
 ## Corrections and performance work
@@ -41,8 +41,8 @@ All browser checks ran offline from `file://` against `dist/Comparison/Game` in 
 - **[Mixed layouts](mix.json):** **105 render combinations** at 1280: 3 shells × (4 Elections + 3 Press × 4 subviews + 5 Legislature + 11 other tabs) = 96 plus 3 shells × 3 Executive modes = 9. Each Executive combination verified shape, `ST.exg`, `ST.ex2=0`, no alerts and no overflow. Save and quarter unchanged; **0 findings, 0 errors**.
 - **[Gameplay interactions](engage.json):** all five Legislature designs render 203 seats and accept real Yea/Nay votes. A/B pass filter/legend, selected-bill floor count, real vote projection (95 Yea → 94 Nay), committee preference, keyboard member finder/profile, seat Enter/Escape, amendment offer (0→1, budget $120k→$118k), meeting open/close, caucus leave (8→7) and focus indicators; original/M1/M2 keep shipped controls. Elections original/A/B/C keep all shipped handlers, A/B/C use real lazy maps (52 paths only after opening), folded priorities, one header name, no duplicate portrait, and accept real Fundraise (4→3 slots, $60k→$68k) and Record ad ($68k→$57k). Executive A and B pass lazy closed levers (0 order cards built until opened), real order Sign (slot 4→3, active orders 2→3), real bill Sign/Veto (G.act 1→0), Replace vacancy (0→1), Nomination (1→0), budget step change, B tab arrow-key focus (`xgt-cabinet`), exact save/load round-trip, read-only legislator view with no executive action controls, and injected partial/whole-builder failures that show the real `.xg-err` messages and preserve the 7-row cabinet table or shipped Executive fallback. **0 errors.**
 - **[Interleaved timing](timing.json):** four presets rotated on one shared frozen save at 1440×900, 52 warm samples per view. Median Elections/Press/Legislature in ms: original 4.7/2.1/5.0; Civic 3.5/2.4/3.5; Studio 3.7/2.5/4.3; Suggested dark 3.8/2.3/3.5.
-- **[Legislature profile](legislature-perf.json):** schema `republic-legislature-perf-v3`, 120 samples/design at 1440×900 on the controlled 203-seat state house with 5 live bills, 1 recorded division and 12 archived bills: original 8.5/11.4 ms (median/p90), M1 13.4/15.3, M2 13.5/15.7, A 5.3/6.7, B 5.7/7.0. Post-GC heap 4.05–4.94 MB.
-- **[Executive profile](executive-perf.json):** schema `republic-executive-perf-v3`, 42 interleaved samples/mode at 1440×900 on the Ohio governor fixture (seed 5, 13 ticks, one bill on desk): Original 3.7 ms median/p95 6.5, A 2.7/3.4, B 1.4/1.7; nodes 276/229/39; post-GC heap ≈9.19 MB. A/B use their real hero and omit the extra generic banner.
+- **[Legislature profile](legislature-perf.json):** schema `federalis-legislature-perf-v3`, 120 samples/design at 1440×900 on the controlled 203-seat state house with 5 live bills, 1 recorded division and 12 archived bills: original 8.5/11.4 ms (median/p90), M1 13.4/15.3, M2 13.5/15.7, A 5.3/6.7, B 5.7/7.0. Post-GC heap 4.05–4.94 MB.
+- **[Executive profile](executive-perf.json):** schema `federalis-executive-perf-v3`, 42 interleaved samples/mode at 1440×900 on the Ohio governor fixture (seed 5, 13 ticks, one bill on desk): Original 3.7 ms median/p95 6.5, A 2.7/3.4, B 1.4/1.7; nodes 276/229/39; post-GC heap ≈9.19 MB. A/B use their real hero and omit the extra generic banner.
 - **[Contrast audit](contrast.json):** 18 screens at 1280×720 and 1440×900, 0 failures, 0 errors, minimum ratio 5.14.
 - **Focused Node tests:** `node --test tests/comparison-v3.test.js tests/comparison-v2.test.js tests/campaign-lifecycle.test.js` → **31 pass, 0 fail** (9 V3 contracts + 8 V2 contracts + 14 campaign lifecycle). V3 contracts run `preview.js` in a vm and pin exact revisions, #277 scope, load order, CSS overlays, gallery, bundle/verify and evidence coverage.
 - **Visual review:** 1280 screenshots were inspected for Elections dusk/ink/studio (15 action buttons above the command bar), Executive Original/A/B, and Legislature A/B; 1440 captures were generated. This is not a manual screen-reader or native Windows acceptance.
@@ -52,9 +52,9 @@ All browser checks ran offline from `file://` against `dist/Comparison/Game` in 
 - Full ~1,700-test game suite was not rerun on this isolated packaging branch; only the focused tests above and the V3 browser gates ran. No production `src/` file is edited on the branch; the built game is assembled from pinned reviewed blobs plus the scoped packaged overlays in `build.py`.
 - Career holdout stays blocked at its unchanged minimum; no threshold, seed or simulation change was made, and no gate clearance is claimed.
 - FB2 Election Night is not included; #278 remains draft/unreleased with no fixed exact revision and independent review.
-- The V2 ZIP at `D:/Documents/Republic/Republic-worktrees/graphics-comparison-v2/dist/Republic-Comparison-V2-46a26c2.zip` was preserved unchanged: 23,350,927 bytes, SHA-256 `e1c20818efbfa91b2bc7b14378902f09794ce5b91eb7c4002d21a25aa42ea37d`. Earlier preview namespaces stay untouched; V3 uses `compare07`.
+- The V2 ZIP at `D:/Documents/Federalis/Federalis-worktrees/graphics-comparison-v2/dist/Federalis-Comparison-V2-46a26c2.zip` was preserved unchanged: 23,350,927 bytes, SHA-256 `e1c20818efbfa91b2bc7b14378902f09794ce5b91eb7c4002d21a25aa42ea37d`. Earlier preview namespaces stay untouched; V3 uses `compare07`.
 - Hosted security gates and native Windows assistive-technology testing were not run. Axe coverage is scoped at 1280 only. Contrast and timing are one Windows Chromium build, not native GPU/assistive measurements.
-- GitHub's API cannot attach a binary ZIP through this tool path. The V3 ZIP is built locally at `dist/Republic-Comparison-V3-<short>.zip` from the released commit; its exact path, size and SHA-256 are in the #63/#65 handoff and `MANIFEST.json`.
+- GitHub's API cannot attach a binary ZIP through this tool path. The V3 ZIP is built locally at `dist/Federalis-Comparison-V3-<short>.zip` from the released commit; its exact path, size and SHA-256 are in the #63/#65 handoff and `MANIFEST.json`.
 
 ## Reproduction
 
@@ -80,9 +80,9 @@ LOG=qa-report/contrast-v3.json node tools/qa/comparison-v3/contrast.cjs dist/Com
 node --test tests/comparison-v3.test.js tests/comparison-v2.test.js tests/campaign-lifecycle.test.js
 
 # On a clean committed checkout: create the one direct ZIP and verify extraction
-python tools/qa/comparison-v3/bundle.py dist/Republic-Comparison-V3-<short>.zip
-unzip dist/Republic-Comparison-V3-<short>.zip -d qa-report/republic-v3-preview
-node tools/qa/comparison-v3/verify.cjs qa-report/republic-v3-preview
+python tools/qa/comparison-v3/bundle.py dist/Federalis-Comparison-V3-<short>.zip
+unzip dist/Federalis-Comparison-V3-<short>.zip -d qa-report/federalis-v3-preview
+node tools/qa/comparison-v3/verify.cjs qa-report/federalis-v3-preview
 ```
 
 `build.py` refuses to overwrite an existing `dist/Comparison`; move it aside or remove it first. `bundle.py` refuses a dirty worktree so the manifest revision is the committed release head. `verify.cjs` checks every payload hash, exact pins, pending night status, the 72 gallery image paths, 12 gallery Play links, all 5 Legislature choices, all 3 Executive choices and live preset/design switching on the extracted copy.

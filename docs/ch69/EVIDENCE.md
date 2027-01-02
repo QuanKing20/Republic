@@ -1,6 +1,6 @@
 # CH69 — Technical evidence
 
-Mission: Republic #65 comment `7853780503`. Branch `freebuff/ch69-regression-gates-1218`. Base `a0131f98988112475cf1d1e230192e51ea3d0f32` (#355). Draft PR #356 targets the #355 branch so the delta is portable and does not include an unrelated `main` merge. No production merge, no seed/threshold edit, no pinned overlay edit, no pinned production-source edit, no historical receipt rewrite.
+Mission: Federalis #65 comment `7853780503`. Branch `freebuff/ch69-regression-gates-1218`. Base `a0131f98988112475cf1d1e230192e51ea3d0f32` (#355). Draft PR #356 targets the #355 branch so the delta is portable and does not include an unrelated `main` merge. No production merge, no seed/threshold edit, no pinned overlay edit, no pinned production-source edit, no historical receipt rewrite.
 
 ## 1. Hosted baseline reproduction (#353, run 50384583835)
 

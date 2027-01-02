@@ -63,7 +63,7 @@ fs.cpSync(V842, DEST, { recursive: true });
 fs.copyFileSync(path.join(DEST, "CH58.json"), path.join(DEST, "CH58-INHERITED.json"));
 
 const manifest = {
-  schema: "republic-ch61-consolidated-comparison/1",
+  schema: "federalis-ch61-consolidated-comparison/1",
   name: "Chamber Consolidated Desktop Comparison (internal)",
   label: "INTERNAL COMPARISON — NOT AN APPROVED RELEASE",
   base: { pr: 345, head: BASE, branch: "claude/chamber-cross-screen-finish-1217", content: "V8.4.1 (#337/#51 4be6ae7b) + CH58 a78f29c4" },

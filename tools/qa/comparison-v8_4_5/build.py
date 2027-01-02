@@ -20,7 +20,7 @@ a, b = '<link rel="stylesheet" href="src/chamber-ch63.css">', '<script src="src/
 if h.count(a) != 1 or h.count(b) != 1: raise ValueError('index.html anchors changed')
 h = h.replace(a, a + '\n<link rel="stylesheet" href="src/chamber-ch67.css">').replace(b, b + '\n<script src="src/chamber-ch67.js"></script>')
 idx.write_text(h, encoding='utf-8')
-(root / 'CH67.json').write_text(json.dumps({'schema': 'republic-ch67-overlay/1', 'base': 'dist/ChamberV844',
+(root / 'CH67.json').write_text(json.dumps({'schema': 'federalis-ch67-overlay/1', 'base': 'dist/ChamberV844',
   'isolatedOutput': 'dist/ChamberV846 (CH68; avoids CH65 dist/ChamberV845 collision)',
   'overlay': {n: sha((here / n).read_bytes()) for n in ['chamber-ch67.css', 'chamber-ch67.js']},
   'switches': '?ch67s=A|B (Stories, Alt+Shift+J), ?ch67l=A|B (Lawbook, Alt+Shift+M)', 'default': 'off'}, indent=1))

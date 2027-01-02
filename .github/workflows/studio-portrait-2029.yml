@@ -28,8 +28,8 @@ jobs:
       - name: Preserve exact parent save portrait assignments
         shell: bash
         run: |
-          git worktree add --detach ../republic-parent ae43829054f095037c22e5f7bfd8abbe99bbc05f
-          node candidate-qa/studio-2029-cross-save.cjs ../republic-parent/desktop-preview desktop-preview
+          git worktree add --detach ../federalis-parent ae43829054f095037c22e5f7bfd8abbe99bbc05f
+          node candidate-qa/studio-2029-cross-save.cjs ../federalis-parent/desktop-preview desktop-preview
       - name: Natural campaign, legacy endorsements and deterministic replay
         run: node candidate-qa/campaign-depth-desktop.cjs desktop-preview
       - name: Native allocation parity and scale
@@ -37,19 +37,19 @@ jobs:
       - name: Install pinned Playwright in runner temporary directory
         shell: bash
         run: |
-          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
-          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          npm install --prefix "$RUNNER_TEMP/federalis-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/federalis-browser/node_modules" >> "$GITHUB_ENV"
           if [ "$RUNNER_OS" = "Linux" ]; then
-            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+            node "$RUNNER_TEMP/federalis-browser/node_modules/playwright/cli.js" install --with-deps chromium
           else
-            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install chromium
+            node "$RUNNER_TEMP/federalis-browser/node_modules/playwright/cli.js" install chromium
           fi
       - name: Actual Chromium allocation parity and scale
         run: node candidate-qa/portrait-ranking-2029-browser.cjs desktop-preview portrait-ranking-browser.json
       - name: Qualify decoded portraits and all desktop tabs
         env:
           STUDIO_SHOTS: studio-shots
-          REPUBLIC_SHOTS: studio-shots/all-tabs
+          FEDERALIS_SHOTS: studio-shots/all-tabs
         run: node candidate-qa/studio-2029-browser.cjs desktop-preview browser-receipt.json
       - name: Native campaign endorsement panel and profile
         env:

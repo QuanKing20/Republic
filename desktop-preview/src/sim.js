@@ -10,7 +10,7 @@ function tick(sim){homeKeep();leaveKeep();fwSettle();apClose();const n=G.n,S=G.S
   if(rnd()<rPower(s.risk,3)*.02){const da=2+2*rnd(),dk=pick(typeof hazOf=="function"?hazOf(id):["Hurricane","Wildfire","Flood","Tornado outbreak"]);s.sh+=da;if(G.ex)exDisaster(id,dk,da);news(`${dk} hits ${sn(id)}`,`Business closures lift joblessness about ${f1(s.sh)} points until rebuilding catches up; repair costs strain the state budget.`)}
   s.pend=s.pend.filter(x=>x.due>n.q||(ap(s,x.p),false));if(s.laws)sched(s,n.q);stepS(s,n);s.hist.push([s.u,s.w,s.pop,s.pov,s.h,s.res,s.rv,s.tot]);if(s.hist.length>60)s.hist.shift()}
  agg();fedPolitics();fedStep();natAgg();procTick();if(typeof fbTick=="function")fbTick();if(typeof ltTick=="function")ltTick();if(typeof mcTick=="function")mcTick();officeTick();econEvents();worldTick();exTick();ctTick();sxTick();if(typeof fbCover=="function")fbCover();
- if(h.cutq>.01){h.cutn=(h.cutn||0)+1;const k=h.cutn,pc=f1(h.cutq*100);
+ if(h.cutq>.01){h.cutn=(h.cutn||0)+1;const k=h.cutn,pc=f1(h.cutq*100);if(typeof digest=="function"&&(k==1||G.off===1||k%4==0))digest(`${sn(G.home)} ran out of savings, so the balanced-budget rule cut every state program ${pc}% this quarter${h.cutT>h.cutq+.001?`, ${f1(h.cutT*100)}% in all`:""}.`);
   if(k==1)news(`${sn(G.home)} budget shortfall forces cuts`,`Commitments exceeded revenue and the reserve ran dry, so the balanced-budget rule cut programs ${pc}%. Weaker programs feed back into jobs, poverty and housing.`);
   else if(k%4==0)news(`${sn(G.home)} budget cuts enter ${aAn(k)} ${k}th quarter`,`The reserve is still empty and programs were cut another ${pc}% this quarter. Agencies report longer waits, and the cuts keep weighing on jobs, poverty and housing.`)}
  else if(h.cutn){if(h.cutn>=3)news(`${sn(G.home)} budget back in balance`,`After ${h.cutn} quarters of automatic cuts, revenue again covers commitments and programs stop shrinking.`);h.cutn=0}
@@ -21,7 +21,7 @@ function tick(sim){homeKeep();leaveKeep();fwSettle();apClose();const n=G.n,S=G.S
  if(G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{grSworn()}catch(e){}}
  campTick();openNotice();seasonTick();rsTick();
  // cards posted earlier in this quarter may be about an office that an election or a special election has just given or taken
- staleInbox();exStale();if(typeof pnMoved=="function")pnMoved();
+ staleInbox();exStale();if(typeof pnMoved=="function")pnMoved();if(typeof wdSettle=="function")wdSettle();
  lbills();G.cap=slotMax();ooPlanRun();if(typeof runFresh=="function")runFresh();/* the comeback cards state how fast signatures come in: stories and elections above may have changed that since the card was written */apClose();workStart(G.camp);if(!sim)sv("A",1)}
 const seatUp=(o,yr)=>(o==0&&seatUpC(G.home,"SH",yr,G.me))||(o==4&&yr%2==0)||(o==3&&seatUpC(G.home,"SS",yr,G.me))||(o==5&&((members("USS").find(m=>m.P)||{}).cls==clsOf(yr)));
 function driftDist(){const seen=new Set(),f=m=>{if(!m||seen.has(m)||m.dl==null||!m.ar||(m.dst&&m.dst.sw))return;seen.add(m);const t=DK.find(k=>k.k==m.ar);if(!t)return;m.dl=cl(m.dl+t.tr*.7+(rnd()-.5)*.5,-85,85);if(m.dst)m.dst.dl=m.dl};for(const c of CHALL)members(c).forEach(f);f(G.me)}
@@ -72,7 +72,7 @@ function newGame(c){SVWARN=0;SVFAIL="";c=c&&c.st?c:ngDom();const st=c.st,pt=c.pt
 // What the office hands its holder on the day they are sworn in: the end of the seat ends the budget and staff; a new seat starts with at least its first quarter of budget, and an executive office with its standing staff.
 function officeStaffing(){if(G.off<0){G.bud=0;G.stf=0;return}if(typeof OFFB!=="undefined")G.bud=Math.max(G.bud||0,OFFB[G.off]||0);if(typeof OFFSTF!=="undefined")G.stf=Math.max(G.stf||0,OFFSTF[G.off]||0)}
 const SAVE_VER=11,MIGR={10:g=>{g.cau=g.cau||[]},9:g=>{const G0=G;G=g;g.cmo=g.cmo||{};try{sxInit()}finally{G=G0}},8:g=>{for(const id in g.S)if(!g.S[id].ec)ecInit(g.S[id]);const G0=G;G=g;natInit(g.n);fedInit();G=G0},7:g=>{g.ex=null;g.ct=null},6:g=>{g.pool={};g.hq={mgr:0,pol:0,fld:0,com:0};g.cid=0;g.camp=null;const me=g.me||g.leg.find(m=>m.P);if(me)me.acc=(g.done||[]).concat(g.arch||[]).filter(b=>b.sp&&b.sp.id==0&&b.st=="law").map(b=>({q:b.qn||0,t:b.t,iss:[],ch:b.ch}))},5:g=>{g.stf=0;g.fl=0;g.met={};g.bud=OFFB[g.off]||0;g.cap=Math.min(g.cap||4,4)},4:g=>{},3:g=>{g.floor=[]},2:g=>{g.lid=g.lid||1;for(const id in g.S){const s=g.S[id];s.laws=s.laws||[];if(s.pend&&s.pend.length){s.laws.push({id:g.lid++,title:"Earlier scheduled provisions",q:g.n.q,st:"active",items:s.pend.map(x=>({p:x.p,st:"pending",start:x.due,end:null,rt:{qa:0},out:{}}))});s.pend=[]}}},1:g=>{g.laws=g.laws||[];g.news=g.news||[];g.floor=g.floor||[];for(const id in g.S){const s=g.S[id];s.pend=s.pend||[];s.hist=s.hist||[];s.why=s.why||{};s.mn=s.mn||{}}}};
-function migrate(x){if(!x||typeof x!="object"||(x.app!=null&&x.app!=="republic")||!x.G||!x.G.S||!x.G.leg||!x.G.n||!x.G.S[x.G.home])return{err:"That save is damaged. Your current game is safe."};// A missing version is ambiguous, and guessing can erase the current person's history.
+function migrate(x){if(!x||typeof x!="object"||(x.app!=null&&x.app!=="federalis"&&x.app!=="republic")||!x.G||!x.G.S||!x.G.leg||!x.G.n||!x.G.S[x.G.home])return{err:"That save is damaged. Your current game is safe."};// A missing version is ambiguous, and guessing can erase the current person's history.
  // The original {G,R} snapshot has neither marker; a current one is restored as it is, with its retired people (ported from main's save-safety work).
  const bare=!Object.hasOwn(x,"app")&&!Object.hasOwn(x,"v")&&x.G.pool&&x.G.hq&&x.G.ct&&x.G.ex;
  if(!bare&&(!Number.isSafeInteger(x.v)||x.v<1))return{err:"That save has no valid version number. Your current game is untouched."};let v=bare?SAVE_VER:x.v;if(v>SAVE_VER)return{err:"That save is from a newer version of the game. Your current game is safe."};
@@ -101,13 +101,18 @@ function relinkShared(g,rows){if(!Array.isArray(rows))return;
  for(const r of rows){if(!Array.isArray(r))continue;const a=at(r[0]);if(!a)continue;let t=null;
   for(let i=1;i<r.length;i++){const b=at(r[i]);if(!b||b.v===a.v)continue;if(t===null)t=JSON.stringify(a.v);if(JSON.stringify(b.v)===t)b.o[b.k]=a.v}}}
 // One place builds what is written, for the direct path and for the browser's save worker (save-browser.js).
+// The mark stays the first name, so a career saved here still opens in every copy sent before the rename. Both marks are read.
 const saveSnap=()=>({app:"republic",v:SAVE_VER,G,R,sh:saveShared(G)});
 const saveText=()=>JSON.stringify(saveSnap());
 // loading is transactional: the new game is built and smoke-tested on the side, and the current career is only replaced when everything works
 // A save file is data from outside the game. Beyond the right fields it must have the right SHAPE: every loop over the states, the quarter counter and the office are
 // read as trusted by the rest of the game, so a map with an extra key, a negative or fractional quarter or an array in place of the player is refused here, before it can replace a running career.
 const plainObj=o=>!!o&&typeof o=="object"&&!Array.isArray(o);
-function saveShape(g){if(!plainObj(g.S)||!plainObj(g.me)||!plainObj(g.n))return false;const ks=Object.keys(g.S);if(!ks.length||ks.length>50)return false;for(const k of ks)if(!/^[A-Z]{2}$/.test(k)||!plainObj(g.S[k]))return false;
+function saveShape(g){if(!plainObj(g.S)||!plainObj(g.me)||!plainObj(g.n))return false;
+ // Check the full map after migration. A missing non-home state can silently
+ // remove its presidential electors even when the home chamber still loads.
+ const ids=Object.keys(SIZES);
+ if(Object.keys(g.S).length!==ids.length||!ids.every(id=>Object.hasOwn(g.S,id)&&plainObj(g.S[id])&&g.S[id].id===id))return false;
  return Number.isInteger(g.n.q)&&g.n.q>=0&&g.n.q<=40000&&Number.isInteger(g.off)&&g.off>=-1&&g.off<=5&&g.cap>=0}
 function saveCore(g){return!!(g&&typeof g=="object"&&g.S&&g.home&&g.S[g.home]&&g.me&&typeof g.me=="object"&&g.n&&Number.isFinite(g.n.q)&&Array.isArray(g.leg)&&Number.isFinite(g.cap)&&saveShape(g))}
 // JSON.parse makes "__proto__" an ordinary own key, which every `for (id in map)` loop then treats as a person, a state or a bill. A game never writes one, so a file that has one is hostile or damaged: the key is dropped (values that merely contain the word are kept).
@@ -132,10 +137,28 @@ function validObligations(g){
 // News, laws, conversations and the rest of the office desk have been in every save since the office arrived (version 5), and migration or initOffice adds them to older ones,
 // so a save without them here is damaged. It used to load, replace the career in progress and stop with an error on the next quarter.
 const saveDesk=g=>["news","laws","sto","arch","ms","con"].every(k=>Array.isArray(g[k]))&&plainObj(g.sal);
-// A chamber that lost part of its members, or a member without a number, opens without a word and stops the game at the next turn. The number of seats never changes in play (40 quarters in two states, 2027-01-01);
-// two fewer are allowed, because older versions counted one state's Senate one seat shorter.
-function saveSeats(g){const Z=SIZES[g.home]||[0,0],A=Array.isArray,full=(M,n)=>!n||A(M)&&M.length>=n-2;return Object.keys(SIZES).every(k=>g.S[k]&&typeof g.S[k]==="object")&&full(g.leg,Z[0])&&full(g.sen,Z[1])&&full(g.USH,435)&&full(g.USS,100)&&[g.leg,g.sen,g.USH,g.USS].every(M=>!A(M)||M.every(m=>m&&typeof m==="object"&&Number.isFinite(m.id)))}
-function saveOk(g){const A=Array.isArray;return!!(saveCore(g)&&saveDesk(g)&&saveSeats(g)&&validObligations(g)&&A(g.sen)&&(SIZES[g.home][1]===0||g.sen.length>0)&&A(g.USH)&&A(g.USS)&&A(g.bills)&&A(g.done)&&A(g.inbox)&&g.gov&&g.prs&&g.grp&&Number.isFinite(g.cap)&&Number.isFinite(g.off))}
+// ID 0 belongs only to the player. A legislative office has one marked seat,
+// while citizens, former officials and executives have none.
+function validSeatRosters(g){
+ const sizes=SIZES[g.home],seen=new Set(),office=OFFCH[g.off];
+ if(!sizes||g.me.id!==0||!g.me.P)return false;
+ function valid(members,size,ch){
+  if(!Array.isArray(members))return false;
+  // Before fbc6565e8 Wyoming had 30 senators. Keep these careers playable.
+  const legacy=g.home==="WY"&&ch==="SS"&&members.length===30;
+  if(members.length!==size&&!legacy)return false;
+  let seated=false;
+  for(const m of members){
+   if(!plainObj(m)||!Number.isSafeInteger(m.id)||m.id<0||seen.has(m.id))return false;
+   if((m.id===0)!==!!m.P)return false;
+   if(m.P){if(m.nm!==g.me.nm)return false;seated=true}
+   seen.add(m.id);
+  }
+  return seated===(ch===office);
+ }
+ return valid(g.leg,sizes[0],"SH")&&valid(g.sen,sizes[1],"SS")&&valid(g.USH,435,"USH")&&valid(g.USS,100,"USS");
+}
+function saveOk(g){const A=Array.isArray;return!!(saveCore(g)&&saveDesk(g)&&validSeatRosters(g)&&validObligations(g)&&A(g.sen)&&(SIZES[g.home][1]===0||g.sen.length>0)&&A(g.USH)&&A(g.USS)&&A(g.bills)&&A(g.done)&&A(g.inbox)&&g.gov&&g.prs&&g.grp&&Number.isFinite(g.cap)&&Number.isFinite(g.off))}
 // JSON writes the player once per place they appear (chamber seat, candidate list, executive office...). After loading, every copy must be the one live object again,
 // otherwise votes, campaigns and the chamber read a stale player that no longer changes (this was the source of saved games drifting from the same game played straight through).
 function relinkMe(){const me=G.me,seen=new Set(),walk=o=>{if(!o||typeof o!="object"||seen.has(o))return;seen.add(o);for(const k in o){const v=o[k];if(v&&typeof v=="object"){if(v!==me&&v.P&&v.id===0&&v.nm===me.nm&&v.st==null&&v.cls==null&&v.dist==null)o[k]=me;else walk(v)/* a federal or state-senate seat is its own record (it carries st, dist and cls: a state senator has no st but has cls and dist); only plain duplicates of the player are re-linked */}}};walk(G)}
@@ -286,13 +309,14 @@ function advBar(){if(!ADV||!G||MN.on)return"";const br=advBrief(ADV.k);if(!br||b
 function advGo(){if(!ADV)return;const k=ADV.k,br=advBrief(k);if(br)for(const it of G.inbox)if(br.ids.includes(it.id))it.bd=1;ADV.go=1;nq(k);ADV=null}
 function advReview(){ADV=null;tab="Office";PRO=null;const b=deskOpen()[0];if(b&&typeof dkSel==="function"){DKS="b"+b.id;DKQ=(G.pws||0)+":"+G.n.q}render()}
 function nq(k){
+ if(epOver()){render();return} // the career is over (ending.js)
  if(typeof saveBrowserQueueFull==="function"&&saveBrowserQueueFull()){saveBrowserQueueNotice();return}
  if(!(ADV&&ADV.go)){const br=advBrief(k);if(br){ADV={sig:br.sig,k};render();return}}
  // A year skip should not silently expire an urgent item that is already
  // on its final playable quarter. A deliberate one-quarter advance remains.
  const warning=k>1?nqStop(true):null;
  if(warning){msg=dt()+": advance stopped — "+warning.t+" (0 of "+k+" quarters). Resolve it or advance one quarter to let it expire.";render();return}
- G.intro=0;
+ G.intro=0;epiStart();
  // The digest prepends entries and drops old ones at 40. Its length can stay flat.
  const previous=(G.dig||[])[0],en0=G.en;
  const QS0=typeof qrSnap==="function"?qrSnap():null;
@@ -300,8 +324,9 @@ function nq(k){
  try{
   for(let i=0;i<k;i++){
    tick(1);advanced++;
+   if(epiAfter())break;
    if(i<k-1){
-    if(G.en&&G.en!==en0&&!G.en.seen&&!G.en.none){stop={t:"election night: your result is in"};break}
+    if(G.en&&G.en!==en0&&!G.en.seen&&!G.en.none){stop={t:G.en.myShare!=null?"election night: your result is in":"election night: the results are in"};break}
     if(G.sx&&G.sx.halt){stop=G.sx.halt;break}
     stop=nqStop();if(stop)break;
     // a bill never becomes law or dies on the player's desk inside a year skip without a chance to decide it
@@ -309,6 +334,7 @@ function nq(k){
    }
   }
  }finally{sv("A",1)}
+ if(epOver()){msg="";render();epFocus("ep-h");return}
  if(stop){
   msg=dt()+": advance stopped — "+stop.t+" ("+advanced+" of "+k+" quarters).";
   try{const hl=[];for(const entry of G.dig||[]){if(entry===previous)break;hl.push(entry.t);if(hl.length===4)break}
@@ -330,6 +356,7 @@ function nq(k){
   msg=dt()+(k>1?" (after "+k+" quarters)":"")+": "+[...headlines,inbox].join(" ");
   try{QREP=typeof qrBuild==="function"?qrBuild(QS0,k,desk,headlines,msg):null}catch(e){QREP=null}
  }
+ if(k===1&&typeof showQuarterFirst==="function"&&showQuarterFirst())return;
  render();
  if(QREP&&QREP.g===G)setTimeout(()=>{const b=document.getElementById("qr-ok");if(b)b.focus({preventScroll:true})},60);
 }
@@ -338,7 +365,7 @@ function stress(){const live=G,r0=R,dr0=DR;let lo=99,hi=0,rc=0,pp,n,h;
   for(let i=0;i<120;i++){const o=G.n.rec;tick(1);lo=Math.min(lo,G.n.u);hi=Math.max(hi,G.n.u);if(!o&&G.n.rec)rc++;if(G.n.pp!=pp[pp.length-1])pp.push(G.n.pp)}
   n=G.n;h=G.S[G.home];STX=`30 years from this save (your game is untouched): national unemployment ${f1(lo)} to ${f1(hi)}%, ${rc} recessions, inflation ends at ${f1(n.inf)}%, ${G.home} population ${f2(h.pop)}M, presidents ${pp.join(" then ")}.`}
  finally{G=live;R=r0;DR=dr0;IX=null}render()}
-function fund(){if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;const a=fundRaise();msg=`Raised ${mny(a)} from donors and allies.`;render()}
+function fund(){if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;const a=fundRaise();msg=`Raised ${mny(a)} from donors and allies.`;render();}
 function swp(){const me=G.me;me.p=me.p=="D"?"R":"D";CHALL.flatMap(members).forEach(m=>{if(!m.P&&m.p!=me.p)remember(m,'sw',-6*(.5+m.loy),'you switched parties',0)});news(`${me.nm} switches to the ${me.p=="D"?"Democratic":"Republican"} Party`,"Former colleagues call it opportunism and trust drops, most among loyal partisans. The new caucus is wary but welcomes the vote.",undefined,me);render()}
 function res(){if(G.off==1)gzMark(G.me);G.off=-1;closeOfficeItems();G.bud=0;G.stf=0;syncSeat();news(G.me.nm+" resigns","You leave office. You can run for a seat again at the next election.",undefined,G.me);render()}
 function an(){if(dfBare())return dfAskText();const h=G.S[G.home],ch=draftCh(),fed=FEDQ(ch),txt=curDraft(),r=parse(txt,h,fed);
@@ -369,4 +396,4 @@ function intro(){const d=DR;if(!d||!d.P.length)return;const opts=introOpts(),ch=
    msg=own?`You already have “${dup.t}” moving through the ${CHN[ch]}: it is ${where}. Amend that bill, or wait for a decision before filing the same provisions again.`:`“${dup.t}” (bill ${dup.id}) already does exactly this in the ${CHN[ch]}: it is ${where}. Amend that bill, or wait for a decision before filing the same provisions again.`;return render()}}
  G.fl=(G.fl||0)+1;const h=G.S[G.home],ex=G.off==1||G.off==2,me=G.me,ld=G.ld[ch],sid=ex?(ld.maj==me.p?ld.lead:ld.min):0,
   b=mkB(esc(d.title||autoTitle(d.txt||TXT))||"Custom Act",d.P,{id:sid,p:me.p},h,G.bid++);if(d.bad.length)b.drop=d.bad.map(x=>x.c);fileBill(b,ch,ex);sessWarn(b);if(DFID){G.drafts=(G.drafts||[]).filter(x=>x.id!=DFID);DFID=0}{const x=bx(bv(b,d.P));G.me.eff=G.me.eff||{};x.iss.forEach(k=>G.me.eff[k]=(G.me.eff[k]||0)+1)}DR=null;DRC=0;tab="Legislature";CHV=ch;
- if(ex){const C=cmte(ch,b.cm);msg=`${nmOf(sid)} filed your “${b.t}” in the ${CHN[ch]}. It goes first to the ${C.nm} Committee.`;const s=G.sx&&(G.sx.st||[]).find(s=>s.k==="pag"&&s.open&&s.d.res==="bill");if(s)sxLog(s,`You sent “${b.t}” to the ${CHN[ch]}.`)}render()}
+ if(ex){const C=cmte(ch,b.cm);msg=`${nmOf(sid)} filed your “${b.t}” in the ${CHN[ch]}. It goes first to the ${C.nm} Committee.${(t=>t?" "+t:"")(sessLate(b.lvl))}`;const s=G.sx&&(G.sx.st||[]).find(s=>s.k==="pag"&&s.open&&s.d.res==="bill");if(s)sxLog(s,`You sent “${b.t}” to the ${CHN[ch]}.`)}render()}

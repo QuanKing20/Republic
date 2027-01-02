@@ -1,5 +1,5 @@
 "use strict";
-// Deterministic replay adapter for Republic. Boots the real game scripts in an isolated context, runs a named action
+// Deterministic replay adapter for Federalis. Boots the real game scripts in an isolated context, runs a named action
 // sequence, and returns a stable failure signature (or null). Every run starts from a fresh context, so a sequence that
 // fails twice with the same signature is reproducible. Uses the game's own index.html load order, never a private copy.
 const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm"), crypto = require("node:crypto"), os = require("node:os");

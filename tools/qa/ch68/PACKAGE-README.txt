@@ -1,6 +1,6 @@
 INTERNAL COMPARISON CANDIDATE — NOT AN APPROVED RELEASE
 
-Republic CH68 combined successor candidate
+Federalis CH68 combined successor candidate
 Branch: freebuff/ch68-combined-successor-1218
 Base: #353 CH65 45343068927caf75cd3f88b5952b7fbe9fad7aa0
 Includes:

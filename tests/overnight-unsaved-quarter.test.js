@@ -6,7 +6,7 @@ async function fixture(){
  const store={read:async()=>null,write:async()=>{}};
  const ctx=vm.createContext({URLSearchParams,location:{protocol:"http:",search:"?storage=idb&saveworker=0"},
   window:{addEventListener:(event,fn)=>{if(event==="beforeunload")unload=fn}},
-  RepublicSaveStore:{create:()=>store},unpackText:String,render(){},G:{q:1},SVWARN:0,SVFAIL:"",msg:"",
+  FederalisSaveStore:{create:()=>store},unpackText:String,render(){},G:{q:1},SVWARN:0,SVFAIL:"",msg:"",
   metaOf:()=>({q:ctx.G.q}),saveText:()=>JSON.stringify(ctx.G)});
  const run=s=>vm.runInContext(s,ctx);
  run(source);

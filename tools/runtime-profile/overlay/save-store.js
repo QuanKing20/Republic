@@ -1,24 +1,40 @@
 "use strict";
 // Experimental BL-040 storage adapter, selected only by ?storage=idb.
 // No deletion or migration of existing localStorage saves. Never silently load stale legacy data after an IDB error.
-const RepublicSaveStore=(()=>{
+const FederalisSaveStore=(()=>{
  const slots=new Set(["A","1","2","3"]);
  const validSlot=k=>{k=String(k);if(!slots.has(k))throw Error("Invalid save slot");return k};
- function create({idb=globalThis.indexedDB,legacy=globalThis.localStorage,name="republic-careers-v1",decodeLegacy=t=>t,requireObserved=false}={}){
+ function create({idb=globalThis.indexedDB,legacy=globalThis.localStorage,name="federalis-careers-v1",decodeLegacy=t=>t,requireObserved=false}={}){
   let tail=Promise.resolve();
   const observed=new Map(),pendingReads=new Map();
   const queue=fn=>{const p=tail.then(fn);tail=p.catch(()=>{});return p};
+  // Use the installed database in place. Never copy or delete a player's existing slots.
+  let databaseName;
+  function resolveName(){
+   const prior={"federalis-careers-v1":"republic-careers-v1","federalis-techruntime-ch106-v1":"republic-techruntime-ch106-v1"}[name];
+   if(typeof prior!=="string")return name;
+   if(typeof idb.databases!=="function")return prior;
+   return idb.databases().then(list=>list.some(d=>d.name===name)?name:list.some(d=>d.name===prior)?prior:name);
+  }
   function open(){
    return new Promise((resolve,reject)=>{
     if(!idb){reject(Error("IndexedDB unavailable"));return}
     let done=false,req;
     const fail=e=>{if(!done){done=true;clearTimeout(timer);reject(e)}};
     const timer=setTimeout(()=>fail(Error("Save database open timed out")),5000);
-    try{req=idb.open(name,1)}catch(e){fail(e);return}
+    function connect(key){
+    if(done)return;
+    try{req=idb.open(key,1)}catch(e){fail(e);return}
     req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains("slots"))req.result.createObjectStore("slots")};
     req.onerror=()=>fail(req.error||Error("Save database could not open"));
     req.onblocked=()=>fail(Error("Save database blocked by another tab"));
     req.onsuccess=()=>{const db=req.result;if(done){db.close();return}done=true;clearTimeout(timer);db.onversionchange=()=>db.close();resolve(db)};
+    }
+    try{
+     if(!databaseName)databaseName=resolveName();
+     if(typeof databaseName==="string")connect(databaseName);
+     else databaseName.then(connect,e=>{databaseName=null;fail(e)});
+    }catch(e){fail(e)}
    });
   }
   function begin(db,mode){

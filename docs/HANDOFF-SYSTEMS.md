@@ -36,7 +36,7 @@ Both also fail without item 1 (at f1db73702, where a third test, number 30, fail
 5. Then keep reading every open card, each quarter, in many careers. That found most of the faults above.
 
 ## Run and check
-- Play on Windows: open `desktop-preview` and double-click `START-REPUBLIC.cmd`.
+- Play on Windows: open `desktop-preview` and double-click `START-FEDERALIS.cmd`.
 - Play elsewhere: `node desktop-preview/tools/runtime-profile/desktop.cjs`
 - After any edit under `desktop-preview`: `node tools/qa/repin.js`, or the game will not start.
 - One test file: `node --test tests/vacant-seat-1231.test.js`

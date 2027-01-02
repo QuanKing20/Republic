@@ -12,7 +12,7 @@ const STATES = ["OH", "PA", "GA", "MI", "NC", "CO", "TX", "CA", "MN", "WI", "NY"
 const FULL_TERM = 16; // quarters served when the voters decide, the first and the voting quarter included
 const setup = (sd, mode) => `(()=>{MN.on=0;startFresh();newGame({st:"${STATES[sd % 12]}",pt:"${sd % 2 ? "R" : "D"}",sd:${sd},nm:"Rae Alder",start:"office",age:50,se:"comp",bg:"lawyer",pri:["edu"]});G.intro=0;render=()=>{};window.confirm=()=>true;
  const me=G.me,mode="${mode}";G.yrs=8;setExec("gov",me,"won");G.off=1;syncSeat();exStale();me.nid=80;
- const real=termsOf;termsOf=(C,o)=>{const r=real(C,o);if(C&&C.k=="pres"&&r&&r.x)r.x.sh+=me.p=="D"?18:-18;return r};
+ const real=termsOf;termsOf=(C,o)=>{const r=real(C,o);if(C&&C.k=="pres"&&r&&r.x)r.x.flow.sh=cl(r.x.flow.sh+(me.p=="D"?18:-18),0,100);return r};
  for(let i=0;i<9&&G.off!=2;i++){me.pet={pres:999999};if(!G.camp||G.camp.k!="pres"){try{cdAsk("pres");cdFile("pres")}catch(e){}}const c=G.camp;if(c&&c.k=="pres"){if(c.hop&&c.ph!="gen")c.hop[me.p]=[me];c.dl=me.p=="D"?45:-45;const s=cs(c,me);s.nid=97;s.fav=45}G.inbox=[];G.mm=[];if(G.en)enClose();G.cap=4;tick(1)}
  termsOf=real;if(G.off!=2)return 0;
  let rn=${sd}*7;

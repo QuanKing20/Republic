@@ -46,7 +46,7 @@ test("the runner injects real failures and measures real pixels", () => {
 
 test("the evidence was measured on this revision and names the files it measured", () => {
   const e = ev();
-  assert.equal(e.schema, "republic.art.executive-optin-resilience/1");
+  assert.equal(e.schema, "federalis.art.executive-optin-resilience/1");
   assert.equal(e.base.branch, "chatgpt/integrated-alpha", "the candidate is not based on the integrated alpha");
   assert.match(e.base.revision, /^[0-9a-f]{40}$/);
   assert.match(e.head, /^[0-9a-f]{40}$/);

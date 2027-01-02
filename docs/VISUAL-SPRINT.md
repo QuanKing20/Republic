@@ -95,4 +95,4 @@ node --test tests/sprint-visual.test.js                               # 7 checks
 node tools/qa/visual-audit.js --calibrate                             # PASS
 ```
 
-Freebuff's original matched captures remain in [PR #147](https://github.com/QuanKing20/Republic/pull/147).
+Freebuff's original matched captures remain in [PR #147](https://github.com/QuanKing20/Federalis/pull/147).

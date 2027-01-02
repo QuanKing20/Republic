@@ -9,7 +9,7 @@ async function archive(){
  let unload;
  const c=vm.createContext({URLSearchParams,location:{protocol:"http:",search:"?storage=idb&saveworker=0"},
   window:{addEventListener:(k,fn)=>{if(k==="beforeunload")unload=fn}},localStorage:{getItem:()=>null},
-  RepublicSaveStore:{create:()=>store},unpackText:String,saveMetaFrom:(_,m)=>m,render(){},esc:String,
+  FederalisSaveStore:{create:()=>store},unpackText:String,saveMetaFrom:(_,m)=>m,render(){},esc:String,
   G:null,MN:{on:1},tab:"",PRO:null,msg:"",SVWARN:0,SVFAIL:"",metaOf:()=>({nm:c.G.name}),
   loadText:t=>{if(!t)return false;c.G={name:t};return true},saveText:()=>JSON.stringify(c.G)});
  const run=s=>vm.runInContext(s,c);

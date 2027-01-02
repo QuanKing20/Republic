@@ -106,7 +106,7 @@ function fbAmendAct(it,oid){const b=G.bills.find(x=>x.id==it.bill);if(!b)return"
 // The people behind a bill once the executive has acted: one row for the signing moment (lawOf) and the veto moment (deskMoment).
 function fbRow(b){try{if(!b||b.req||!b.sp||b.sp.id!=0||!b.org||!b.pass||!b.pass[b.org])return null;const second=b.ch!=b.org,car=b.carry&&who(b.carry),C=second?cmte(b.ch,b.cm):null,chair=C&&who(C.chair),h=b.fbh&&who(b.fbh),yea=!!(h&&b.rcl&&(b.rcl.y||[]).includes(h.id)),parts=[];
  if(car)parts.push(`${fbNm(car,oth(b.org))} carried it through the ${CHN[oth(b.org)]}`);
- if(chair&&!chair.P)parts.push(`Chair ${chair.nm} (${chair.p}) ${b.fba===1?(b.fbd?"moved it with the amendment you accepted":"moved it with the amendment your staff accepted"):"reported it from committee"}`);
+ if(chair&&!chair.P&&chair===car){parts.length=0;parts.push(`${fbNm(car,oth(b.org))}, who chairs the ${C.nm} Committee, took it up and carried it through the ${CHN[oth(b.org)]}`)}else if(chair&&!chair.P)parts.push(`Chair ${chair.nm} (${chair.p}) ${b.fba===1?(b.fbd?"moved it with the amendment you accepted":"moved it with the amendment your staff accepted"):"reported it from committee"}`);
  if(h&&!h.P&&yea)parts.push(`${fbNm(h,oth(b.org))} was the vote within reach and voted Yea`);
  return parts.length?["The people behind it:",parts.join("; ")+"."]:null}catch(e){return null}}
 // A bill that dies in the second chamber: who carried it there and who stood in the way, added to the "failed" card.
@@ -114,7 +114,7 @@ function fbEnd(b,ch){try{if(!b||b.req||!b.sp||b.sp.id!=0||!b.org||ch==b.org||!b.
  parts.push(`It had passed the ${CHN[b.org]}${v?", "+v:""}${car?`, and ${fbNm(car,ch)} (${car.p}) carried it in the ${CHN[ch]}`:""}.`);
  if(b.hist.some(h=>h.ev=="markup"||h.ev=="calendar")&&b.hist.some(h=>h.ev=="passage"&&h.ch==ch))return"";
  if(/Committee/.test(b.why||"")&&chair&&!chair.P){if(car&&car.id==chair.id)parts.splice(0,1,`It had passed the ${CHN[b.org]}${v?", "+v:""}. Chair ${chair.nm} (${chair.p}) carried it, and the ${C.nm} Committee that ${chair.nm} chairs voted it down anyway.`);else parts.push(`Chair ${chair.nm} (${chair.p}) led the ${C.nm} Committee that stopped it.`)}
- else{const h=b.fbh&&who(b.fbh);if(h&&!h.P)parts.push(`${fbNm(h,ch)} (${h.p}) was the vote within reach and did not come.`)}
+ else{const h=b.fbh&&who(b.fbh);if(h&&!h.P&&!(car&&car.id===h.id)/* whoever carried the bill was not its missing vote */)parts.push(`${fbNm(h,ch)} (${h.p}) was the vote within reach and did not come.`)}
  return" "+parts.join(" ")}catch(e){return""}}
 
 // An amendment in plain words, finishing the sentence "would vote for it if ...". The provision is named by what it does, never by the editor's label.

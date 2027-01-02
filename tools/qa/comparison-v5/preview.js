@@ -1,10 +1,10 @@
 "use strict";
 // GRAPHICS / CHAMBER 03 — comparison V5 foundation preview adapter.
-// Each comparison build keeps its own save namespace (republic.compare09.*) so normal careers and all earlier
+// Each comparison build keeps its own save namespace (federalis.compare09.*) so normal careers and all earlier
 // preview namespaces (compare08 V4, compare07 V3, compare06 V2, compare05) are never overwritten. Earlier preview
 // saves can be copied into this namespace only by an explicit user action (Designs -> Import previous preview save).
-const COMPARE_PREFIX = "republic.compare09.";
-const COMPARE_PREV_PREFIXES = ["republic.compare08.", "republic.compare07.", "republic.compare06.", "republic.compare05."];
+const COMPARE_PREFIX = "federalis.compare09.";
+const COMPARE_PREV_PREFIXES = ["federalis.compare08.", "federalis.compare07.", "federalis.compare06.", "federalis.compare05."];
 const comparisonStorage = Object.freeze({
   getItem: k => window.localStorage.getItem(COMPARE_PREFIX + k),
   setItem: (k, v) => window.localStorage.setItem(COMPARE_PREFIX + k, v),
@@ -62,10 +62,10 @@ const Preview = (() => {
   };
   fields.forEach((f, i) => { if (overrides[f] && valid[f].includes(overrides[f])) values[i] = overrides[f]; });
   const previousNamespaces = [
-    ["republic.compare08.", "V4 preview (compare08)"],
-    ["republic.compare07.", "V3 preview (compare07)"],
-    ["republic.compare06.", "V2 preview (compare06)"],
-    ["republic.compare05.", "Earlier preview (compare05)"]
+    ["federalis.compare08.", "V4 preview (compare08)"],
+    ["federalis.compare07.", "V3 preview (compare07)"],
+    ["federalis.compare06.", "V2 preview (compare06)"],
+    ["federalis.compare05.", "Earlier preview (compare05)"]
   ];
   function previousSlots() {
     const slots = [];
@@ -104,7 +104,7 @@ const Preview = (() => {
       if (typeof window !== "undefined" && window.CHAMBER_LANES) return window.CHAMBER_LANES;
     } catch (e) {}
     return {
-      schema: "republic.chamber-lanes/1",
+      schema: "federalis.chamber-lanes/1",
       theme: { id: "shared-theme", label: "Shared Chamber theme", owner: "Claude (Chamber 01)", pr: 287, status: "integrated_in_preview" },
       art: { id: "scene-art", label: "Scene art alternatives", owner: "Freebuff 2 (Chamber 02)", pr: 289, status: "integrated_in_preview" }
     };

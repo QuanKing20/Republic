@@ -27,7 +27,7 @@ function legFixture(){
 }
 (async()=>{
  const b=await require("playwright").chromium.launch({args:["--disable-gpu","--enable-precise-memory-info"]});
- const out={schema:"republic-graphics-comparison-v4",legislature:{},elections:{},executive:{},errors:[]},errors=out.errors;
+ const out={schema:"federalis-graphics-comparison-v4",legislature:{},elections:{},executive:{},errors:[]},errors=out.errors;
  try{
   const p=await b.newPage({viewport:{width:1440,height:900},offline:true});
   p.setDefaultTimeout(20000);

@@ -17,7 +17,7 @@ const NAT_TABS = [["State", "nation"], ["Economy", "economy"], ["Energy", "energ
   fs.mkdirSync(outDir, { recursive: true });
   const axeSrc = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
   const out = {
-    schema: "republic-ch43-compare/1", v82: g82, v83: g83, sizes, shots: [], rows: [],
+    schema: "federalis-ch43-compare/1", v82: g82, v83: g83, sizes, shots: [], rows: [],
     axeViolationsNew: 0, failures: 0, errors: [],
     limitations: [
       "Author-collected on one Windows machine with fixture state; V8.2 and V8.3 packages built from the same production source differ only by the V8.3 comparison overlay.",

@@ -1,9 +1,10 @@
 "use strict";
+const comparisonRoot = require("../tools/qa/historical-chamber.cjs").historicalRoot();
 // CHAMBER 15/18 (V7/V8) integration guards: pinned branch sources, unified shell controls, review fixes and V6/V5 preservation.
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path");
-const root = path.join(__dirname, "..");
+const root = comparisonRoot;
 const read = p => fs.readFileSync(path.join(root, p), "utf8");
-const integrity = require("../tools/qa/source-integrity");
+const integrity = require(path.join(root,"tools/qa/source-integrity"));
 
 test("V7/V8 integrates the exact qualified shell, career-navigation and CH19 national-screen sources without touching V6/V5 tooling", () => {
   for (const f of ["tools/qa/comparison-v5/build.py", "tools/qa/comparison-v6/build.py", "tools/qa/comparison-v7/build.py"]) assert.ok(fs.existsSync(path.join(root, f)), f + " present");

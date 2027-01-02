@@ -27,12 +27,12 @@ jobs:
           python-version: '3.12'
       - name: Install exact audit-only parsers
         run: |
-          npm install --prefix "$RUNNER_TEMP/republic-audit-tools" --ignore-scripts --no-audit --no-fund --save-exact acorn@8.16.0
+          npm install --prefix "$RUNNER_TEMP/federalis-audit-tools" --ignore-scripts --no-audit --no-fund --save-exact acorn@8.16.0
           python -m pip install --no-deps pillow==13.0.0
       - name: All branch tips, exact function inventory and historical image integrity
         shell: bash
         run: |
-          export NODE_PATH="$RUNNER_TEMP/republic-audit-tools/node_modules"
+          export NODE_PATH="$RUNNER_TEMP/federalis-audit-tools/node_modules"
           set +e
           node tools/qa/exhaustive-functions.js
           js_status=$?

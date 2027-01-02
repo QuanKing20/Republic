@@ -2,7 +2,7 @@
 // Local background supervisor. No task scheduler installation, no external listener, no process killing.
 const fs=require("node:fs"),path=require("node:path"),os=require("node:os"),cp=require("node:child_process");
 const {parse,requireExactRuntime}=require("./local-vision-playtest");
-const root=process.env.REPUBLIC_LOCAL_QA_HOME||path.join(process.env.LOCALAPPDATA||os.tmpdir(),"Republic","local-qa");
+const root=process.env.FEDERALIS_LOCAL_QA_HOME||path.join(process.env.LOCALAPPDATA||os.tmpdir(),"Federalis","local-qa");
 const pointer=path.join(root,"latest.json");
 function latest(){try{return JSON.parse(fs.readFileSync(pointer,"utf8"))}catch{return null}}
 function alive(pid){if(!Number.isInteger(pid)||pid<=0)return false;try{process.kill(pid,0);return true}catch(e){return e.code==="EPERM"}}
@@ -23,7 +23,7 @@ async function main(args){
    const stdout=fs.openSync(path.join(dir,"stdout.log"),"a"),stderr=fs.openSync(path.join(dir,"stderr.log"),"a");
    let child;
    try{
-    child=cp.spawn(process.execPath,[path.join(__dirname,"local-vision-playtest.js"),...opts],{cwd:path.resolve(__dirname,"../.."),detached:true,windowsHide:true,stdio:["ignore",stdout,stderr],env:{...process.env,REPUBLIC_QA_RUN_DIR:dir}});
+    child=cp.spawn(process.execPath,[path.join(__dirname,"local-vision-playtest.js"),...opts],{cwd:path.resolve(__dirname,"../.."),detached:true,windowsHide:true,stdio:["ignore",stdout,stderr],env:{...process.env,FEDERALIS_QA_RUN_DIR:dir}});
     await new Promise((resolve,reject)=>{child.once("spawn",resolve);child.once("error",reject)});
     fs.writeFileSync(pointer,JSON.stringify({pid:child.pid,dir,startedAt:new Date().toISOString(),options:opts},null,2));child.unref();
    }finally{fs.closeSync(stdout);fs.closeSync(stderr)}
@@ -36,7 +36,7 @@ async function main(args){
    if(alive(r.pid))throw Error("Worker is active; use automatic publishing on future runs or publish when it finishes.");
    const x=JSON.parse(fs.readFileSync(path.join(r.dir,"report.json"),"utf8"));
    const commit=await require("./local-vision-report").publish(x);
-   console.log("Sanitized report published:",commit,"\nhttps://github.com/QuanKing20/Republic/blob/qa-local-reports/latest.json");return;
+   console.log("Sanitized report published:",commit,"\nhttps://github.com/QuanKing20/Federalis/blob/qa-local-reports/latest.json");return;
   }
   if(cmd==="stop"){
    fs.writeFileSync(path.join(r.dir,"STOP"),"stop requested\n");

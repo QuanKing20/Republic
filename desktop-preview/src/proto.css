@@ -1,4 +1,4 @@
-/* Republic visual-system prototypes. Loaded only when ?proto=a|b (see proto.js). Scoped to html.proto-a / html.proto-b.
+/* Federalis visual-system prototypes. Loaded only when ?proto=a|b (see proto.js). Scoped to html.proto-a / html.proto-b.
    Tokens are documented in docs/design/DESIGN-SYSTEM.md. No decorative art is added; only existing data is shown. */
 .proto-switch{position:fixed;right:12px;bottom:78px;z-index:80;display:flex;gap:4px;align-items:center;padding:4px 6px;border-radius:8px;background:#0b0f14;border:1px solid #3a4553;font:12px/1 system-ui,sans-serif;color:#a9b4c2}
 .proto-switch a{color:#d5dbe2;text-decoration:none;padding:5px 8px;border-radius:5px}.proto-switch a.on{background:#3a4a5e;color:#fff}.proto-switch a:focus-visible{outline:2px solid #e3c27a}

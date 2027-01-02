@@ -39,7 +39,7 @@ async function sample(browser,game,trace,kind,w){
 }
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE});
- const a=require(path.join(old,"START-REPUBLIC.cjs")).start(old,{testPort:47931});
+ const a=require(path.join(old,"START-FEDERALIS.cjs")).start(old,{testPort:47931});
  const b=require(path.join(root,"tools/runtime-profile/launch.cjs")).start(root,{testPort:47932,desktop:true});
  try{await a.listen();await b.listen();const r=[];
  for(const state of ["OH","CA"])for(const w of [1280,1440,1920]){

@@ -10,14 +10,17 @@ concurrency:
   cancel-in-progress: true
 jobs:
   regression:
-    name: Regression shard ${{ matrix.shard }}/4
+    name: Regression shard ${{ matrix.shard }}/8
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    # Partition identically on every runner, regardless of detected CPU count.
+    env:
+      TEST_PAR: "2"
     strategy:
       fail-fast: false
       max-parallel: 4
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -28,10 +31,10 @@ jobs:
         shell: bash
         run: |
           # Fails before running anything unless every tests/*.test.js is in exactly one shard.
-          node tools/ci/shard.js verify --of=4
-          node tools/ci/shard.js plan --of=4 | sed -n 1,8p
-          mapfile -t FILES < <(node tools/ci/shard.js files --shard=${{ matrix.shard }} --of=4)
-          echo "shard ${{ matrix.shard }}/4 runs ${#FILES[@]} files"
+          node tools/ci/shard.js verify --of=8
+          node tools/ci/shard.js plan --of=8 | sed -n 1,8p
+          mapfile -t FILES < <(node tools/ci/shard.js files --shard=${{ matrix.shard }} --of=8)
+          echo "shard ${{ matrix.shard }}/8 runs ${#FILES[@]} files"
           gate=0
           if printf '%s\n' "${FILES[@]}" | grep -qE '^tests/chamber-(ch71-combined|ch73)\.test\.js$'; then
             gate=1
@@ -42,9 +45,10 @@ jobs:
           if [ "$gate" = 1 ]; then
             echo 'Package gate: this shard runs a package test; preparing exact pins and genuine ZIP artifacts'
             # Historical CH73 gate contract: node tools/qa/ch73/ci-package-gate.js --prepare (superseded by the CH76 gate below, which builds the CH65->CH76 chain and validates CH71, CH73 and CH76 receipts with the corrected runtime).
-            node tools/qa/ch76/ci-package-gate.js --prepare
+            node tools/qa/historical-chamber.cjs --prepare
+            node tools/qa/historical-chamber.cjs --check
           else
-            echo 'Package gate: no package test in this shard; skipping package build'
+            node tools/qa/historical-chamber.cjs --init
           fi
           node --test "${FILES[@]}" | tee regression-timing.log
       - name: Verify development toolkit evidence (record and commit API, no repository download)

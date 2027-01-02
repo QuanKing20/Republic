@@ -64,7 +64,7 @@ async function gc(page) {
 }
 
 async function runOnce(r, run) {
-  const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), "republic-ch146-prof-"));
+  const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), "federalis-ch146-prof-"));
   let context = null;
   try {
     context = await chromium.launchPersistentContext(profileDir, { executablePath:process.env.CHROMIUM_EXECUTABLE||undefined, viewport: { width: 1440, height: 900 }, args: ["--enable-precise-memory-info"] });
@@ -205,7 +205,7 @@ async function runOnce(r, run) {
     q12R: runs[0].end.r, q12SaveSha256: runs[0].end.saveTextSha256, reloadExact: runs.every(r => r.reload.exact), errors: [...new Set(runs.flatMap(r => r.errors))].slice(0, 5),
   };
   minDeterministic = runs.every(r => r.end.saveTextSha256 === runs[0].end.saveTextSha256);
-  const result = { schema: "republic.ch146.save-performance/1", label: LABEL, generatedAt: new Date().toISOString(), platform: process.platform, node: process.version, browser: runs[0].browserVersion || null, root, package: pkg, config: { runs: RUNS, viewport: "1440x900", career: CFG, tabs: TABS, quarters: 12, storage: "IndexedDB + save worker (launcher default)" }, medians: { ...medians, deterministicAcrossRuns: minDeterministic }, runs };
+  const result = { schema: "federalis.ch146.save-performance/1", label: LABEL, generatedAt: new Date().toISOString(), platform: process.platform, node: process.version, browser: runs[0].browserVersion || null, root, package: pkg, config: { runs: RUNS, viewport: "1440x900", career: CFG, tabs: TABS, quarters: 12, storage: "IndexedDB + save worker (launcher default)" }, medians: { ...medians, deterministicAcrossRuns: minDeterministic }, runs };
   result.evidenceSha256 = sha(Buffer.from(JSON.stringify({ medians, package: pkg, config: result.config })));
   if (OUT) { fs.mkdirSync(path.dirname(path.resolve(OUT)), { recursive: true }); fs.writeFileSync(path.resolve(OUT), JSON.stringify(result, null, 2) + "\n"); }
   console.log(JSON.stringify({ label: LABEL, medians, reloadExact: medians.reloadExact }, null, 2));

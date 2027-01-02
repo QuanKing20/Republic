@@ -12,7 +12,7 @@ function fixture(){
  const ctx=vm.createContext({Worker,location:{search:"?storage=idb",protocol:"http:"},URLSearchParams,
   setTimeout:fn=>{timers.add(fn);return fn},clearTimeout:id=>timers.delete(id),
   G:{q:1},R:42,SAVE_VER:1,SVWARN:0,SVFAIL:"",msg:"",render(){},
-  metaOf:()=>({q:ctx.G.q}),saveText:()=>JSON.stringify({app:"republic",v:1,G:ctx.G,R:42}),
+  metaOf:()=>({q:ctx.G.q}),saveText:()=>JSON.stringify({app:"federalis",v:1,G:ctx.G,R:42}),
   store:{write:async(k,text,meta)=>writes.push([k,JSON.parse(text).G.q,meta.q])}});
  const run=s=>vm.runInContext(s,ctx);
  run(source);

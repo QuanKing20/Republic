@@ -79,7 +79,7 @@ async function axTree(p) {
 (async () => {
   fs.mkdirSync(outDir, { recursive: true }); fs.mkdirSync(capDir, { recursive: true });
   const out = {
-    schema: "republic-ch51-a11y/1", baseline: baseRoot, candidate: candRoot, sizes: DESK, zoomEmulation: ZOOM, creatorCandidate: [], creatorBaseline: [], pixelEquality: [], keyboard: [], screens: [], modals: [], accessibilityTree: [], baselineScreens: [],
+    schema: "federalis-ch51-a11y/1", baseline: baseRoot, candidate: candRoot, sizes: DESK, zoomEmulation: ZOOM, creatorCandidate: [], creatorBaseline: [], pixelEquality: [], keyboard: [], screens: [], modals: [], accessibilityTree: [], baselineScreens: [],
     baselineDefects: [], remainingIssues: [], failures: 0, errors: [],
     limitations: [
       "Author-collected Playwright Chromium (headless for axe/keyboard, headed for real zoom in a separate script) on one Windows machine with fixture states and one seed; not independent measurements.",

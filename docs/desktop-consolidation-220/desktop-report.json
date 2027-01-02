@@ -9,7 +9,7 @@
    "name": "build with tools/package.js",
    "ok": true,
    "ms": 717,
-   "detail": "dist/Republic.zip"
+   "detail": "dist/Federalis.zip"
   },
   {
    "name": "read the zip",
@@ -27,7 +27,7 @@
    "name": "extract with Node, CRC-checking every file, into a path with a space and a non-ASCII letter",
    "ok": true,
    "ms": 488,
-   "detail": "588 files into C:\\Users\\dquan\\AppData\\Local\\Temp\\Republic Accept ü rwAp2Q"
+   "detail": "588 files into C:\\Users\\dquan\\AppData\\Local\\Temp\\Federalis Accept ü rwAp2Q"
   },
   {
    "name": "extract with the operating system's own tool and compare byte for byte",
@@ -67,7 +67,7 @@
   }
  ],
  "zip": {
-  "path": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\.review\\consolidate\\dist\\Republic.zip",
+  "path": "D:\\Documents\\Federalis\\Freebuff-PoliticalIntelligence\\.review\\consolidate\\dist\\Federalis.zip",
   "bytes": 14603972,
   "sha256": "7c35d3d681abbc8231b08fa25b4edd2a0a3fb743fe2967d6163fe9cfa0ba7e52",
   "entries": 588

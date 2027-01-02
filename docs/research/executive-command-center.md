@@ -1,7 +1,7 @@
 # The Executive room: what strategy games do with a head of government's desk
 
 Research note for the U5 presentation pass (December 2026). Scope: how established strategy games present a national
-dashboard, and which of their techniques Republic was missing. Companion research: `office-interface.md` (the office
+dashboard, and which of their techniques Federalis was missing. Companion research: `office-interface.md` (the office
 screen's interaction model), `editorial-visual-system.md` (type, colour and rules).
 
 ## Sources
@@ -22,7 +22,7 @@ design judgement rather than an observed behaviour it is marked *(judgement)*.
 **Crusader Kings III** puts one character at the centre of the screen: a painted portrait, then a short list of
 traits, then numbers that each open a breakdown of every contributing term. The key technique is **provenance**:
 no displayed value is unexplained — hovering opinion shows "+12 gift, −20 rival, −5 different faith". That is the
-same contract Republic already uses internally for `V()` terms; the interface was not exposing it.
+same contract Federalis already uses internally for `V()` terms; the interface was not exposing it.
 
 **Victoria 3** treats the country as a ledger and an almanac. Interest groups, laws and the budget are tables with
 consistent columns; nested tooltips explain a term without leaving the page, and every chart carries a legend and a
@@ -41,7 +41,7 @@ board's reasoning in words before the number. Every panel answers "what changed 
 **RimWorld** contributes the inspect pane: select anything and a compact, consistent card explains it, with the
 same slot order everywhere. It proves that a single component vocabulary can cover very different objects.
 
-## Deficiencies found in Republic's Executive tab
+## Deficiencies found in Federalis's Executive tab
 
 1. Content was a stack of bordered cards of equal weight, so nothing was visually first; the office was not the
    subject of its own screen.
@@ -52,7 +52,7 @@ same slot order everywhere. It proves that a single component vocabulary can cov
 6. Decisions looked like buttons rather than entries in a record, and the budget/orders registers were buried
    among cards.
 
-## Rules adopted for Republic (desktop, no new assets, no new state)
+## Rules adopted for Federalis (desktop, no new assets, no new state)
 
 - **The office is the subject.** A masthead plate (institution, office, holder, date, scope line) sits over the
   painted room; the scene is the plate's ground, not a separate banner.
@@ -70,7 +70,7 @@ same slot order everywhere. It proves that a single component vocabulary can cov
 
 ## What was deliberately not copied
 
-- Vic3's density: Republic keeps one screen per institution and moves registers below the fold rather than adding
+- Vic3's density: Federalis keeps one screen per institution and moves registers below the fold rather than adding
   more columns.
 - Suzerain's opacity: decisions keep their consequences visible.
 - CK3's character-first layout for non-person screens: Nation and Economy lead with the country, not a portrait.

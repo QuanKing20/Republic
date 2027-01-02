@@ -29,21 +29,21 @@ test("URL query overrides preset values and ignores invalid choices",()=>{
 });
 test("comparisonStorage uses only the compare06 namespace and leaves normal keys untouched",()=>{
  const {storage,store}=adapter("","rps1");
- store.set("rps1","normal");store.set("republic.compare05.rps1","older");store.set("republic.compare06.rps1","current");
+ store.set("rps1","normal");store.set("federalis.compare05.rps1","older");store.set("federalis.compare06.rps1","current");
  assert.equal(storage.getItem("rps1"),"current");
  storage.setItem("rps2","two");storage.removeItem("rps1");
- assert.equal(store.get("rps1"),"normal");assert.equal(store.get("republic.compare05.rps1"),"older");assert.equal(store.get("republic.compare06.rps1"),undefined);assert.equal(store.get("republic.compare06.rps2"),"two");
+ assert.equal(store.get("rps1"),"normal");assert.equal(store.get("federalis.compare05.rps1"),"older");assert.equal(store.get("federalis.compare06.rps1"),undefined);assert.equal(store.get("federalis.compare06.rps2"),"two");
 });
 test("previous preview saves stay isolated until an explicit import copies one",()=>{
- const seeded={"republic.compare05.rps2":"save-2","republic.compare05.rpm2":JSON.stringify({nm:"Earlier Career",off:"State Representative",when:"Q2 2027",ts:77})};
+ const seeded={"federalis.compare05.rps2":"save-2","federalis.compare05.rpm2":JSON.stringify({nm:"Earlier Career",off:"State Representative",when:"Q2 2027",ts:77})};
  const {P,store}=adapter("",seeded);
- assert.equal(store.get("republic.compare06.rps2"),undefined,"loading the adapter never auto-imports");
+ assert.equal(store.get("federalis.compare06.rps2"),undefined,"loading the adapter never auto-imports");
  assert.deepEqual(plain([...P.previousSlots()]),[{slot:"2",nm:"Earlier Career",off:"State Representative",when:"Q2 2027",ts:77}]);
  assert.equal(P.importPrevious("2"),true);
- assert.equal(store.get("republic.compare06.rps2"),"save-2");assert.equal(store.get("republic.compare06.rpm2"),seeded["republic.compare05.rpm2"]);
- assert.equal(store.get("republic.compare05.rps2"),"save-2","the earlier preview copy stays intact");
+ assert.equal(store.get("federalis.compare06.rps2"),"save-2");assert.equal(store.get("federalis.compare06.rpm2"),seeded["federalis.compare05.rpm2"]);
+ assert.equal(store.get("federalis.compare05.rps2"),"save-2","the earlier preview copy stays intact");
  assert.equal(P.importPrevious("9"),false);assert.equal(P.importPrevious("3"),false,"missing earlier slot cannot import");
- store.set("republic.compare05.rpsA","auto-save");
+ store.set("federalis.compare05.rpsA","auto-save");
  assert.deepEqual(plain([...P.previousSlots()].map(s=>s.slot)),["A","2"]);
  const unnamed=[...P.previousSlots()].find(s=>s.slot==="A");
  assert.deepEqual(plain(unnamed),{slot:"A",nm:"Saved career",off:"",when:"",ts:0});
@@ -58,8 +58,8 @@ test("builder pins exact released design revisions and composes all scoped hooks
  assert.match(b,/electionsBannerH\(\)/,"preserves the #270/#273 Elections masthead hook over #274 menu.js");
  assert.match(b,/LGX\.openRoutine\(this\)/);
  assert.match(b,/openBreakdown\(el\)[\s\S]*openRoutine\(el\)[\s\S]*openRecord\(el\)/);
- assert.match(b,/'preview':'republic\.compare06\.'/);
- assert.match(b,/'previousPreview':'republic\.compare05\.'/);
+ assert.match(b,/'preview':'federalis\.compare06\.'/);
+ assert.match(b,/'previousPreview':'federalis\.compare05\.'/);
  for(const f of ["preview.js","preview.css","install.js"])assert.ok(b.includes(f),f);
 });
 test("start gallery exposes presets, five Legislature designs and ownership limits",()=>{
@@ -68,14 +68,14 @@ test("start gallery exposes presets, five Legislature designs and ownership limi
  for(const k of ["dusk","original","ink","studio"])assert.ok(s.includes(`["${k}"`),k);
  for(const k of ["M1","M2","A","B"])assert.ok(s.includes(`["${k}"`),k);
  assert.match(s,/\?look=dusk/);
- assert.match(s,/republic\.compare06/);assert.match(s,/republic\.compare05/);
+ assert.match(s,/federalis\.compare06/);assert.match(s,/federalis\.compare05/);
  assert.match(s,/Import previous preview save/);assert.match(s,/Executive alternatives remain pending release and independent review/);
  assert.match(s,/Career holdout remains blocked/);assert.match(s,/REVISION_ID/);
  assert.equal((s.match(/<dialog /g)||[]).length,1,"one lightbox dialog");
 });
 test("package and verification scripts require one direct ZIP, exact pins and 58 gallery images",()=>{
  const b=read("bundle.py"),v=read("verify.cjs");
- assert.match(b,/republic-graphics-comparison-v2/);
+ assert.match(b,/federalis-graphics-comparison-v2/);
  assert.match(b,/if sp\.check_output\(\['git','status','--porcelain'\]\)\.strip\(\): raise ValueError\('Uncommitted changes'\)/);
  assert.match(b,/\.zip'\) or data\.startswith\(b'PK\\x03\\x04'\)/);
  assert.match(b,/for w in \[1280,1440\]:/);
@@ -84,7 +84,7 @@ test("package and verification scripts require one direct ZIP, exact pins and 58
  assert.match(b,/for leg in \['original','M1','M2','A','B'\]:/);
  assert.match(b,/ZipFile\(dest,'x'\)/);
  assert.match(b,/MANIFEST\.json/);assert.match(b,/sha256=\{k:hashlib\.sha256/);
- assert.match(v,/republic-graphics-comparison-v2/);
+ assert.match(v,/federalis-graphics-comparison-v2/);
  assert.match(v,/m\.inputs\.pins\["273"\],"f8247bdd7da41d7ffff87f56fcd5bad0c8c07f1f"/);
  assert.match(v,/m\.inputs\.pins\["274"\],"b24a51ba4a0dc5ec372cd41e6d6800541801fc90"/);
  assert.match(v,/m\.inputs\.pending\["272"\]\.status,"excluded_pending_review"/);

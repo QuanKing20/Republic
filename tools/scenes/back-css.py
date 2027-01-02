@@ -1133,7 +1133,7 @@ c+='@media(max-width:1000px){'+A('Legislature')+'.bk-on .bk-wall.bk-wall::after{
 # wide windows: the words stand on a dark side of the street, never on its windows
 c+='@media(min-width:1400px){'+A('Stories')+'.bk-on.bk-on .bk-pic.bk-pic::after{background:linear-gradient(90deg,#0a1220f5 0,#0a1220f0 58%,#0a1220b8 68%,#0a122000 82%),linear-gradient(180deg,#0a122000 500px,#0c1420 655px)!important}'+A('Stories')+'.bk-on .bst-hero h2:is(h2,#_#_#_#_),'+A('Stories')+'.bk-on .bst h3:is(h3,#_#_#_#_){max-width:800px}\n'
 c+=A('Elections')+'.bk-on[data-bk=campaign][data-bk] .bk-pic.bk-pic::after{background:linear-gradient(90deg,#0a1220f5 0,#0a1220eb 40%,#0a12208c 48%,#0a122000 56%),linear-gradient(180deg,#0a122000 84%,#0c1420 100%)!important}'+A('Elections')+'.bk-on[data-bk=campaign] .rk-next p:is(p,#_#_#_){max-width:560px!important}}\n'
-c+='@media(min-width:1400px){'+A('Stories')+'.bk-on .bst-t>h3:is(h3,#_#_#_#_){font-size:43px!important;line-height:1.12!important;max-width:760px!important}'+A('Stories')+'.bk-on .bst-t>p:is(p,#_#_#_#_){max-width:620px!important}}\n'
+c+='@media(min-width:1400px){'+A('Stories')+'.bk-on .bst-t>h3:is(h3,#_#_#_#_){font-size:43px!important;line-height:1.12!important;max-width:660px!important}'+A('Stories')+'.bk-on .bst-t>p:is(p,#_#_#_#_){max-width:620px!important}}\n'
 # ROUND FIVE. One kit for every page: the main button is gold, the second one dark (ink outline on paper), corners are square, a page's switches look the same everywhere
 def KP(s,n=46): return A(s,n)
 KITP=[['Energy','Justice','Courts','Economy','Executive','Elections','Laws','Draft','State','News','Office','Stories','People','Legislature','History']][0]
@@ -1647,8 +1647,8 @@ c+=R("""
 # Energy, small window: the headline on dark ground
 c+='@media (max-height:760px){'+KP('Energy',60)+' .bk-pic::after{background:linear-gradient(90deg,#0a1220f2 0,#0a1220e0 62%,#0a122090 74%,#0a122000 90%),linear-gradient(180deg,#0c142000 220px,#0c1420 340px)!important}}\n'
 # ROUND NINE. One sans-serif face in every window, notice, drawer and bar
-c+='html body :is(.drawer,#bar,.night,.mm,.qr-back,#toast,.toast){--serif:"Republic Serif",Georgia,serif;--sans:"Republic Sans","Segoe UI",Arial,sans-serif;font-family:"Republic Sans","Segoe UI",Arial,sans-serif}\n'
-c+='html body :is(.drawer,#bar,.night,.mm,.qr-back):not(#_#_#_#_#_) :is(button,input,select){font-family:"Republic Sans","Segoe UI",Arial,sans-serif!important}\n'
+c+='html body :is(.drawer,#bar,.night,.mm,.qr-back,#toast,.toast){--serif:"Federalis Serif",Georgia,serif;--sans:"Federalis Sans","Segoe UI",Arial,sans-serif;font-family:"Federalis Sans","Segoe UI",Arial,sans-serif}\n'
+c+='html body :is(.drawer,#bar,.night,.mm,.qr-back):not(#_#_#_#_#_) :is(button,input,select){font-family:"Federalis Sans","Segoe UI",Arial,sans-serif!important}\n'
 # The top bar: a figure stands clear of its label
 c+='html body .shell header.top.dossier-ribbon:is(header,#_#_#_#_#_#_) .dossier-resources .dossier-metric{& .dossier-label{transform:translateY(-3px)!important} & .dossier-value{transform:translateY(-2px)!important}}\n'
 # Elections: the quieter choices are light lines on the navy foot, dark lines on paper; the tag lies on the picture
@@ -1739,7 +1739,7 @@ c+=R("""
 .mmh>.mmh-seal::before {content:"";position:absolute;z-index:-1;left:18px;top:62px;width:48px;height:52px;background:#a23b34;clip-path:polygon(0 0,44% 0,44% 100%,22% 80%,0 100%,0 0,56% 0,100% 0,100% 100%,78% 80%,56% 100%,56% 0);transform:none}
 .mmh>.mmh-seal::after {content:none}
 .mmh:has(>.mmh-seal) .mmh-t {padding-right:104px}
-@self[data-mood="veto"] .mmh>.mmh-seal {width:auto;height:auto;border-radius:4px;background:none;border:4px solid #a23b34;color:#a23b34;font:700 30px/1 "Republic Sans",sans-serif;padding:8px 12px;transform:rotate(-7deg);top:40px}
+@self[data-mood="veto"] .mmh>.mmh-seal {width:auto;height:auto;border-radius:4px;background:none;border:4px solid #a23b34;color:#a23b34;font:700 30px/1 "Federalis Sans",sans-serif;padding:8px 12px;transform:rotate(-7deg);top:40px}
 @self[data-mood="veto"] .mmh>.mmh-seal::before {content:none}
 .mmh-t h2 {text-wrap:balance}
 @media (max-height:760px){
@@ -2616,6 +2616,96 @@ c+='@media (max-width:999px){'+R("""
 c+='@media (max-width:999px){'+R("""
 .cp-econ svg {overflow:visible}
 """,KP('Economy',88))+'}\n'
+# ---- Round seventeen: Poll Watch is printed on the same paper, in ink (its colors were made for a dark page) ----
+c+=R("""
+.mp-A[data-paper="watch"] {--base:#fffaf0;--ink:#1d1b17;--dim:#4a4232;--muted:#4a4232;--panel:#fffaf0;--rule:#b5a477;--line:#b5a477;--signal:#7a4300;--warm:#8c2f2c;color:#1d1b17}
+""",KP('News',90))
+W_='.mp[data-paper="watch"] '
+def W(sels): return ', '.join(W_+x for x in sels)
+c+=R(W(['.mp-facts>div','.mp-ballot','.mp-history','.mp-overview .mp-facts','.mp-method','.mp-archive>details','.mp-table','.mp-rating','.pwc','.mp-native .c','.pwold','.pwt','.rate','.viz-chart'])+""" {background:#fffaf0;border-color:#cbbb90}
+"""+W(['.mp-context'])+""" {background:#0000;color:#4a4232;padding-left:0;padding-right:0}
+"""+W(['.mp-table th','.pwt th'])+""" {background:#eee2c4;color:#5a3a05}
+"""+W(['.mp-native p','.mp-native small','.mp-native .c span','.mp-native td','.mp-native li','.viz-chart small','.viz-chart text','.rate *'])+""" {color:#3a3324;fill:#3a3324;opacity:1}
+"""+W(['.mp-native b','.mp-native h3','.mp-native strong','.viz-chart b'])+""" {color:#1d1b17}
+"""+W(['.mp-native .dn'])+""" {color:#9a2b26}
+"""+W(['.mp-native .up'])+""" {color:#1f6b3f}
+"""+W(['.mp-vote>div>div','.mp-vote.mine>div','.mp-vote.rival>div','.mp-vote.unknown>div','.stk','.mtb'])+""" {background:#ddcfa9}
+"""+W(['.mtb>i'])+""" {outline:0}
+"""+W(['.chart .gl'])+""" {stroke:#c3b48a}
+"""+W(['[stroke="#e0bd66"]'])+""" {stroke:#9a6300}
+"""+W(['[stroke="#5fbf86"]'])+""" {stroke:#1f6b3f}
+"""+W(['[stroke="#7fa6e0"]'])+""" {stroke:#2b5797}
+"""+W(['[stroke="#d8d2c0"]'])+""" {stroke:#4a4232}
+"""+W(['rect[fill="#e0bd66"]'])+""" {fill:#9a6300}
+"""+W(['rect[fill="#5fbf86"]'])+""" {fill:#1f6b3f}
+"""+W(['rect[fill="#7fa6e0"]'])+""" {fill:#2b5797}
+"""+W(['rect[fill="#d8d2c0"]'])+""" {fill:#4a4232}
+""",KP('News',90))
+c+=R(W(['.mp-context>span','.mp-row>.mp-context'])+""" {background:#0000}
+"""+W(['.mtb:not(.sg)>i'])+""" {background:#7a4300}
+"""+W(['.mtb.sg>i[style*="--ok"]','.legend i[style*="--ok"]','.stk>i[style*="--ok"]'])+""" {background:#3f8257}
+"""+W(['.mtb.sg>i[style*="--no"]','.legend i[style*="--no"]','.stk>i[style*="--no"]'])+""" {background:#b2433c}
+""",KP('News',91))
+# second views that kept a light color on paper, or a dark one on dark (found by reading every view of every page, 2027-01-02)
+c+=R("""
+.jus-more[open]>small {background:#fffaf0;color:#2b2418;border:1px solid #b9a67a;box-shadow:0 10px 18px -8px #000c}
+""",KP('Courts',88))
+c+=R("""
+.opts .chx-f i, .opts .chx-f em, .opts li i, .opts li em {color:#5a4a2a}
+.dec>.opts>button.s {color:#1d2a3a;text-shadow:none}
+.bst-story>.bst-t>header>h3 {max-width:690px;text-wrap:balance}
+""",KP('Stories',88))
+c+=R("""
+.dk-read .opts .chx-f i, .dk-read .opts li i {color:#5a4a2a}
+""",KP('Office',88))
+c+=R("""
+.xg-levers>.c {padding:14px 20px}
+.xg-levers>.c>.n {padding-left:0;padding-right:0}
+.xg-levers .pill.good {background:#1f5a3a;color:#fffaf0}
+""",KP('Executive',88))
+c+='@media (min-width:1000px){'+R("""
+.lw-side .ch67-legend>dl {grid-template-columns:minmax(0,1fr) max-content}
+""",KP('Laws',88))+'}\n'
+c+='@media (min-width:1200px){'+R("""
+.bst-law>.bst-t>.bst-lead {max-width:600px}
+""",KP('Laws',88))+R("""
+.cp-econ>header>h2 {max-width:600px;text-wrap:balance}
+""",KP('Economy',88))+R("""
+.people-head-sum p {max-width:330px}
+""",KP('People',88))+'}\n'
+c+=R("""
+.bk-pic::after {background:linear-gradient(90deg,#0a1220f2 0,#0a1220eb 50%,#0a1220c4 64%,#0a122050 80%,#0a122000 92%),linear-gradient(180deg,#0a122000 66%,#0c1420 100%)}
+""",KP('Stories',88))
+c+=R("""
+.xg-levers>.c>.n:first-child {border-top:0}
+.xg-levers>.c>.n:last-child {border-bottom:0}
+""",KP('Executive',88))
+c+='@media (min-width:1200px){'+R("""
+.cp-econ>header>h2 {padding-right:0}
+""",KP('Economy',88))+'}\n'
+# Chamber: with a bill of the player's own, the other members' bills take the full width under both columns
+c+='@media (min-width:1000px){'+R("""
+.ch70-board:has(.lgx-own .bc)>.ch70-r {display:contents}
+.ch70-board:has(.lgx-own .bc) .lgx-own {grid-column:2;grid-row:1;min-width:0;align-self:start}
+.ch70-board:has(.lgx-own .bc)>.ch70-m {grid-column:1;grid-row:1}
+.ch70-board:has(.lgx-own .bc) .lgx-biz {grid-column:1/-1;grid-row:2;min-width:0;box-shadow:none;background:none;padding-left:0;padding-right:0}
+.ch70-board:has(.lgx-own .bc) .lgx-biz-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ch70-board:has(.lgx-own .bc) .lgx-biz-row {margin:0;align-content:start}
+""",KP('Legislature',88))+'}\n'
+c+=R("""
+.ch67-legend .ch67-chip {color:#a9dcb9;border-color:#6fae86}
+.ch67-row .ch67-b .ch67-chip, .ch67-row[open]>:not(summary) .ch67-chip {color:#a9dcb9;border-color:#6fae86}
+""",KP('Laws',88))
+c+=R("""
+.ch67-detail>header .ch67-chip {color:#a9dcb9;border-color:#6fae86}
+""",KP('Laws',88))
+# The joined game's table of figures under the Economy chart stands on the same paper
+c+=R("""
+.econ-series :is(summary,caption,th,td) {color:#2a2619}
+""",KP('Economy',88))
+c+='@media (max-width:1800px){'+R("""
+.dk-read .og>.opts:not(.ox-fit):has(>:nth-child(3)) {grid-template-columns:repeat(2,minmax(0,1fr))}
+""",KP('Office',88))+'}\n'
 # nothing waiting: the same sheet of paper, and dark ink on all of it
 c+=A('Office')+""".bk-on{& .dk-read.dk-clear:not(.dk-first){"""+PAPER+"""} & .dk-read.dk-clear:not(.dk-first) :is(h2,h3,p,b,span,em,small,div){color:#1b2430!important}
   & .dk-read.dk-clear:not(.dk-first) :is(h4,.dk-kick){color:#7a4a00!important;text-transform:none!important;letter-spacing:.01em!important} & .dk-read.dk-clear:not(.dk-first) .dk-row b{opacity:1!important}

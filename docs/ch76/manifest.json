@@ -1,6 +1,6 @@
 {
-  "schema": "republic-ch76-qualified-combined/1",
-  "name": "Republic CH76 Qualified Combined Candidate (internal)",
+  "schema": "federalis-ch76-qualified-combined/1",
+  "name": "Federalis CH76 Qualified Combined Candidate (internal)",
   "label": "INTERNAL COMPARISON \u2014 NOT AN APPROVED RELEASE",
   "branch": "freebuff/ch76-qualified-combined-1219",
   "base": {
@@ -140,12 +140,12 @@
   },
   "ch73Layer": {
     "inherited": {
-      "schema": "republic-ch76-inherited-ch73/1",
+      "schema": "federalis-ch76-inherited-ch73/1",
       "pin": "0083e09ecdfc7b814cdbf8e7ca2107d84df38b62",
       "pr": 363,
       "branch": "freebuff/ch73-package-gate-keyboard-1219",
       "role": "CH73 package-only Chamber keyboard navigation and package gate, inherited unchanged",
-      "ch73ManifestSchema": "republic-ch73-package-gate-keyboard/1",
+      "ch73ManifestSchema": "federalis-ch73-package-gate-keyboard/1",
       "modes": 26,
       "inheritedManifestSha256": "c625eb59dbbd409d8b1315db27d1bdb2302e6b85b81e02ae29b5eaffc3f0cb19"
     },

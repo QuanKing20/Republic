@@ -255,11 +255,11 @@ async function storyActions(p, rec, max, prefs) {
 
 async function saveAutosave(p) {
   // The comparison package stores its slots under the compare12 namespace.
-  return await p.evaluate(() => ({ raw: localStorage.getItem("republic.compare12.rpsA"), meta: localStorage.getItem("republic.compare12.rpmA") }));
+  return await p.evaluate(() => ({ raw: localStorage.getItem("federalis.compare12.rpsA"), meta: localStorage.getItem("federalis.compare12.rpmA") }));
 }
 
 async function loadSaveInPage(p, raw) {
-  await p.evaluate(raw => { localStorage.setItem("republic.compare12.rpsA", raw); localStorage.removeItem("republic.compare12.rpmA"); }, raw);
+  await p.evaluate(raw => { localStorage.setItem("federalis.compare12.rpsA", raw); localStorage.removeItem("federalis.compare12.rpmA"); }, raw);
   await p.reload(); await p.waitForTimeout(450);
   await p.getByRole("button", { name: /Load career/i }).first().click(); await p.waitForTimeout(300);
   const loadBtn = p.locator(".slotc").first().locator("button").filter({ hasText: /^Load$/ }).first();
@@ -616,7 +616,7 @@ async function runOldSave(browser, rec) {
     if (G) { G.camp = null; G.run = "none"; G.off = -1; } else { target.camp = null; target.run = "none"; target.off = -1; }
     text = JSON.stringify(obj);
   } catch (e) { run.mutateError = String(e); }
-  const tmp = path.join(os.tmpdir(), "republic-ch66-old-save-" + process.pid + ".json");
+  const tmp = path.join(os.tmpdir(), "federalis-ch66-old-save-" + process.pid + ".json");
   fs.writeFileSync(tmp, String(text), "utf8");
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, offline: true });
   const p = await ctx.newPage(); p.setDefaultTimeout(15000);
@@ -647,15 +647,15 @@ async function runOldSave(browser, rec) {
     console.error("Could not launch Chromium:", e.message); process.exit(2);
   }
   const rec = {
-    schema: "republic-ch66-receipts/1",
+    schema: "federalis-ch66-receipts/1",
     generatedAt: new Date().toISOString(),
     branch: "freebuff/ch68-combined-successor-1218",
     mission: "CH68 CH66 mechanics verification on the combined successor candidate",
     package: {
       entry: "dist/ChamberV847/Game/index.html",
       indexSha256: fs.existsSync(INDEX) ? fileSha(INDEX) : null,
-      zip: "dist/Republic-Chamber-Consolidated-Internal-1218.zip",
-      zipSha256: fs.existsSync(path.join(ROOT, "dist/Republic-Chamber-Consolidated-Internal-1218.zip")) ? fileSha(path.join(ROOT, "dist/Republic-Chamber-Consolidated-Internal-1218.zip")) : null,
+      zip: "dist/Federalis-Chamber-Consolidated-Internal-1218.zip",
+      zipSha256: fs.existsSync(path.join(ROOT, "dist/Federalis-Chamber-Consolidated-Internal-1218.zip")) ? fileSha(path.join(ROOT, "dist/Federalis-Chamber-Consolidated-Internal-1218.zip")) : null,
       browser: "Chromium (Playwright 1.65.2) headless, viewport 1440x900, offline"
     },
     errors: [], shots: []

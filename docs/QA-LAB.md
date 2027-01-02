@@ -1,10 +1,10 @@
 # The QA laboratory (owner's guide)
 
-The laboratory is the part of Republic's QA that **thinks**: it plays careers with a planning agent, measures where careers get stuck, times the simulation, tests rules with thousands of generated inputs, remembers every result by commit, and tells you which fixes really worked. It lives in `tools/qa/lab/` and never edits the game (`src/`), never touches the portrait pipeline (`portraits_ai`, the Python environment, GPU jobs).
+The laboratory is the part of Federalis's QA that **thinks**: it plays careers with a planning agent, measures where careers get stuck, times the simulation, tests rules with thousands of generated inputs, remembers every result by commit, and tells you which fixes really worked. It lives in `tools/qa/lab/` and never edits the game (`src/`), never touches the portrait pipeline (`portraits_ai`, the Python environment, GPU jobs).
 
 ## What you do (Windows)
 
-Open the **`QA`** folder in the Republic folder and double-click:
+Open the **`QA`** folder in the Federalis folder and double-click:
 
 | File | What it does | Time |
 |---|---|---|

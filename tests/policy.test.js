@@ -126,7 +126,7 @@ test("custom bill titles", () => {
 test("laws persist through save, export and import", () => {
   const g = fresh(); enact(g, "Cap rent increases at 2%\n", "Rent Cap Act"); enact(g, "Pay $500 a year to every senior", "Senior Act"); ticks(g, 3);
   const txt = g.run("saveText()"), parsed = JSON.parse(txt);
-  assert.equal(parsed.v, g.run("SAVE_VER")); assert.equal(parsed.app, "republic");
+  assert.equal(parsed.v, g.run("SAVE_VER")); assert.equal(parsed.app, "federalis");
   const h = fresh(); assert.equal(h.run(`loadText(${JSON.stringify(txt)})`), true);
   assert.equal(h.run("G.S.OH.laws.filter(l=>!l.ord).length"), 2); assert.equal(h.run("G.S.OH.laws.filter(l=>!l.ord)[1].items[0].out.spent") > 0, true);
   ticks(h, 4); ticks(g, 4); assert.equal(S(h, "h"), S(g, "h"));

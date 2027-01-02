@@ -1,9 +1,9 @@
 {
-  "schema": "republic-ch37-p2-identity/1",
+  "schema": "federalis-ch37-p2-identity/1",
   "note": "perf-browser runs on source worktree roots; V8.2 production src is unchanged from V8.1",
   "builds": {
     "V7": {
-      "worktree": "D:/Documents/Republic/Republic-worktrees/chamber-v7",
+      "worktree": "D:/Documents/Federalis/Federalis-worktrees/chamber-v7",
       "head": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
       "files": {
         "src/screens.js": "dc67acf92ddd7118c19c06346605e026f6b86725653dddc4a5e33300552301f3",
@@ -13,7 +13,7 @@
       }
     },
     "V8": {
-      "worktree": "D:/Documents/Republic/Republic-worktrees/chamber-v8-final",
+      "worktree": "D:/Documents/Federalis/Federalis-worktrees/chamber-v8-final",
       "head": "156f6d1efd98c27453448afc173e7e9ff5dcf71f",
       "files": {
         "src/screens.js": "c89215dd86cd4c43880884f9f4c1d68ebdcfe6fd40daf14ab6f21c0fac21f26a",
@@ -23,7 +23,7 @@
       }
     },
     "V81": {
-      "worktree": "D:/Documents/Republic/Republic-worktrees/chamber-v8-playability",
+      "worktree": "D:/Documents/Federalis/Federalis-worktrees/chamber-v8-playability",
       "head": "3bdc07f2b96939666c4f3e64745ba74b1f03846b",
       "files": {
         "src/screens.js": "c89215dd86cd4c43880884f9f4c1d68ebdcfe6fd40daf14ab6f21c0fac21f26a",
@@ -33,7 +33,7 @@
       }
     },
     "V82": {
-      "worktree": "D:/Documents/Republic/Republic-worktrees/chamber-v82-coherence",
+      "worktree": "D:/Documents/Federalis/Federalis-worktrees/chamber-v82-coherence",
       "head": "ce3b957e0635fa5ed78e90e3762095f38fc854b8",
       "files": {
         "src/screens.js": "c89215dd86cd4c43880884f9f4c1d68ebdcfe6fd40daf14ab6f21c0fac21f26a",

@@ -1,4 +1,4 @@
-# Republic visual direction — modern American political drama
+# Federalis visual direction — modern American political drama
 Status: research / opt-in comparison, not a replacement art library or approved final redesign.
 Source: painted portrait stack at ff5fd2902fb90314f11374d714702a31b1aa2c09. Reviewed six actual assets: unique05a/e, new22c, cast031c, cast068c, cast089c. Sampling only; no claim of reviewing all 500.
 ## Visual pillars

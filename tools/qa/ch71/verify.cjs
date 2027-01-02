@@ -56,7 +56,7 @@ const metrics = p => p.evaluate(BAR => {
 }, BAR);
 
 (async () => {
-  const b = await chromium.launch(), R = { schema: "republic-ch71-verify/1", entry: "dist/ChamberV848/Game/index.html", entrySha256: sha(ENTRY), failures: [], captures: [], pageErrors: [], consoleErrors: [], parity: [], purity: [], sizes: [], citizen: {}, keyboard: {}, zoom: {}, save: {}, launcher: {} };
+  const b = await chromium.launch(), R = { schema: "federalis-ch71-verify/1", entry: "dist/ChamberV848/Game/index.html", entrySha256: sha(ENTRY), failures: [], captures: [], pageErrors: [], consoleErrors: [], parity: [], purity: [], sizes: [], citizen: {}, keyboard: {}, zoom: {}, save: {}, launcher: {} };
   const fail = (what, d) => { R.failures.push({ what, ...d }); };
   // ---- A. 15 tabs default + provisional full play, dense and sparse careers (all captured)
   for (const [stateName, boot] of [["dense", DENSE(11)], ["sparse", SPARSE(5)]]) for (const [modeName, query] of [["default", ""], ["full", FULL]]) {

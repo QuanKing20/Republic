@@ -12,7 +12,7 @@ async function saveBrowserInit(){
  SB.busy="Reading saved careers";render();
  try{
   let legacy=null;try{legacy=globalThis.localStorage}catch(e){}
-  SB.store=RepublicSaveStore.create({idb:globalThis.indexedDB,legacy,decodeLegacy:unpackText,requireObserved:true});
+  SB.store=FederalisSaveStore.create({idb:globalThis.indexedDB,legacy,decodeLegacy:unpackText,requireObserved:true});
   await Promise.all(["A","1","2","3"].map(async k=>{try{saveBrowserRemember(k,await SB.store.read(k))}catch(e){SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Your previous data has not been overwritten."}}));
  }catch(e){for(const k of ["A","1","2","3"]){SB.metas[k]={bad:1};SB.errors[k]="Storage is unavailable."}}
  finally{SB.ready=true;SB.busy="";render()}
@@ -37,7 +37,7 @@ function saveWorkerSnapshot(){
  return new Promise((resolve,reject)=>{
   const timer=setTimeout(()=>saveWorkerReset(w,Error("Snapshot worker timed out")),30000);
   SBWorkerPending.set(id,{worker:w,resolve,reject,timer});
-  try{w.postMessage({id,snapshot:{app:"republic",v:SAVE_VER,G,R}})}
+  try{w.postMessage({id,snapshot:{app:"federalis",v:SAVE_VER,G,R}})}
   catch(e){clearTimeout(timer);SBWorkerPending.delete(id);try{resolve(saveText())}catch(err){reject(err)}}
  });
 }

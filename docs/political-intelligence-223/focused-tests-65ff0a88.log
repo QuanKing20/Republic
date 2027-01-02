@@ -39,7 +39,7 @@
 test at tests\political-intelligence.test.js:56:1
 ✖ intel: a career with the strategist enacts laws, records deals and does not run out of campaign money (4285.2147ms)
   AssertionError [ERR_ASSERTION]: laws enacted: 1
-      at TestContext.<anonymous> (D:\Documents\Republic\Freebuff-PoliticalIntelligence\.review\pr221\tests\political-intelligence.test.js:62:10)
+      at TestContext.<anonymous> (D:\Documents\Federalis\Freebuff-PoliticalIntelligence\.review\pr221\tests\political-intelligence.test.js:62:10)
       at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
       at Test.run (node:internal/test_runner/test:1447:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)

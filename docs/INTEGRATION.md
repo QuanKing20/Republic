@@ -1,4 +1,4 @@
-# Integration-first workflow (Republic)
+# Integration-first workflow (Federalis)
 
 Authoritative development baseline: `chatgpt/integrated-alpha`. Main is a separately validated release. Use existing issue #65 for scope, review and checkpoint evidence. No other worker may independently merge.
 

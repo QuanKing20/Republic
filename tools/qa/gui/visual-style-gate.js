@@ -2,7 +2,7 @@
 // Autonomous art QA. Default requires a real local model and calibrated evidence.
 // --structural-only is an inexpensive CI gate, never a claim that model quality passed.
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),{pathToFileURL}=require("node:url");
-const ROOT=path.resolve(__dirname,"../../.."),OUT=path.join(ROOT,"qa-report","visual-style"),MODEL=process.env.REPUBLIC_STYLE_MODEL||"qwen3-vl:4b-instruct",URL="http://127.0.0.1:11434/api/chat";
+const ROOT=path.resolve(__dirname,"../../.."),OUT=path.join(ROOT,"qa-report","visual-style"),MODEL=process.env.FEDERALIS_STYLE_MODEL||"qwen3-vl:4b-instruct",URL="http://127.0.0.1:11434/api/chat";
 const DIM=["paintedCoherence","environmentCredibility","textureDetail","paletteCoherence","cartoonSeverity"];
 const SCHEMA={type:"object",additionalProperties:false,required:[...DIM,"reason"],properties:{...Object.fromEntries(DIM.map(k=>[k,{type:"integer",minimum:0,maximum:100}])),reason:{type:"string",minLength:1,maxLength:600}}};
 function valid(x){return !!x&&Object.keys(x).length===DIM.length+1&&DIM.every(k=>Number.isInteger(x[k])&&x[k]>=0&&x[k]<=100)&&typeof x.reason==="string"&&x.reason.trim().length>0&&x.reason.length<=600}

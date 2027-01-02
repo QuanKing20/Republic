@@ -23,7 +23,7 @@ const server=require(path.join(root,"tools/runtime-profile/launch.cjs")).start(r
    const open=IDBFactory.prototype.open;window.archiveOpens=0;
    IDBFactory.prototype.open=function(...args){
     const req=open.apply(this,args);
-    if(args[0]!=="republic-careers-v1"||++archiveOpens!==1)return req;
+    if(args[0]!=="federalis-careers-v1"||++archiveOpens!==1)return req;
     return new Proxy(req,{
      get(t,k){return Reflect.get(t,k,t)},
      set(t,k,v){return Reflect.set(t,k,k==="onsuccess"?function(e){setTimeout(()=>v.call(t,e),5300)}:v,t)}

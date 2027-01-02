@@ -1,4 +1,4 @@
-# Republic • Graphics Recovery 05
+# Federalis • Graphics Recovery 05
 
 **Internal visual comparison only. No merge recommendation.** Try the dark preset first. The graphic direction remains open. Original returns to the #264 presentation with preview controls, isolated save storage and the same #267 campaign fixes. Legislature reconstruction is pending. The normal Legislature renderer and existing settings remain available.
 
@@ -17,7 +17,7 @@ Implementation checkpoint 6a0550765d200b5ff7583d126498f45ef2cda358. The ZIP mani
 
 Extract once, open START HERE.html in desktop Chromium and choose Play suggested dark. Use Designs or Alt+G to combine options. The active preset uses Chamber, Ledger navigation, Elections C and Print. The launcher compares all four presets at the same point in one career per viewport. Use the screen selector and click images to enlarge. [Election comparison](elections.webp).
 
-Choices survive navigation until reload. The comparison uses a separate republic.compare05. prefix for local slots, settings and last character. The optional IndexedDB path is disabled in this build. All four choices share preview slots and browser quota. Export important careers before play, import a copy from Load career, and export before relocating the extracted folder. If storage is full, use the game's export action.
+Choices survive navigation until reload. The comparison uses a separate federalis.compare05. prefix for local slots, settings and last character. The optional IndexedDB path is disabled in this build. All four choices share preview slots and browser quota. Export important careers before play, import a copy from Load career, and export before relocating the extracted folder. If storage is full, use the game's export action.
 
 ## Integration evidence
 
@@ -39,16 +39,16 @@ Fetch the pinned PR heads, then run from the repository root with Node, Python 3
 
 ```sh
 git fetch origin refs/pull/{266,267,268,269,270}/head
-git worktree add --detach /tmp/republic-frozen 145e968aa46f916a3ae4a51c2b2bff29cf031a03
-export LEGACY=/tmp/republic-frozen.json
-(cd /tmp/republic-frozen && node -e 'const g=require("./tests/harness").newGame("OH","D",42);g.run("render=function(){};tick(1)");require("fs").writeFileSync(process.env.LEGACY,g.run("saveText()"))')
+git worktree add --detach /tmp/federalis-frozen 145e968aa46f916a3ae4a51c2b2bff29cf031a03
+export LEGACY=/tmp/federalis-frozen.json
+(cd /tmp/federalis-frozen && node -e 'const g=require("./tests/harness").newGame("OH","D",42);g.run("render=function(){};tick(1)");require("fs").writeFileSync(process.env.LEGACY,g.run("saveText()"))')
 python3 tools/qa/comparison/build.py
 node tools/qa/comparison/check.cjs
 node tools/qa/comparison/mix.cjs
 node tools/qa/comparison/measure.cjs
-python3 tools/qa/comparison/bundle.py /tmp/Republic.zip
-unzip /tmp/Republic.zip -d /tmp/republic-preview
-node tools/qa/comparison/verify.cjs /tmp/republic-preview
+python3 tools/qa/comparison/bundle.py /tmp/Federalis.zip
+unzip /tmp/Federalis.zip -d /tmp/federalis-preview
+node tools/qa/comparison/verify.cjs /tmp/federalis-preview
 node --test tests/campaign-lifecycle.test.js tests/career-holdout.test.js
 ```
 

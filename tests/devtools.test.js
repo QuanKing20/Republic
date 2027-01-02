@@ -1,10 +1,10 @@
 "use strict";
 // The development tooling makes decisions about this machine, so its rules are tested with synthetic machines and a
 // throwaway git repository. Nothing here touches the real GPU, the real lock files or the project's own git state:
-// REPUBLIC_RESOURCES is redirected to a temporary folder before the modules are loaded.
+// FEDERALIS_RESOURCES is redirected to a temporary folder before the modules are loaded.
 const fs = require("fs"), os = require("os"), path = require("path"), cp = require("child_process");
-const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "republic-devtools-"));
-process.env.REPUBLIC_RESOURCES = TMP;
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "federalis-devtools-"));
+process.env.FEDERALIS_RESOURCES = TMP;
 
 const { test } = require("node:test"), assert = require("node:assert");
 const { chooseWorkers, PER_WORKER_MB, RESERVE_MB } = require("../tools/dev/plan");
@@ -58,7 +58,7 @@ test("a missing measurement falls back to an estimate instead of guessing 15 wor
 
 // ---- fingerprint -----------------------------------------------------------------------------------------------
 function tempRepo() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "republic-fp-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "federalis-fp-"));
   const git = (...a) => cp.execFileSync("git", a, { cwd: dir, encoding: "utf8", windowsHide: true });
   git("init", "-q"); git("config", "user.email", "t@example.com"); git("config", "user.name", "t");
   fs.writeFileSync(path.join(dir, "a.js"), "one\n"); fs.writeFileSync(path.join(dir, "b.js"), "two\n");
@@ -87,7 +87,7 @@ test("fingerprint covers untracked files and the command, and is null outside a 
   fs.writeFileSync(extra, "test('y', () => {})\n");
   assert.notEqual(withNew, guard.fingerprint(["--test"], dir), "the content of an untracked file counts");
   assert.notEqual(withNew, guard.fingerprint(["--test", "--suite=quick"], dir), "a different selection counts");
-  const notRepo = fs.mkdtempSync(path.join(os.tmpdir(), "republic-norepo-"));
+  const notRepo = fs.mkdtempSync(path.join(os.tmpdir(), "federalis-norepo-"));
   assert.equal(guard.fingerprint(["--test"], notRepo), null, "outside git nothing may be cached");
 });
 
@@ -136,7 +136,7 @@ test("two processes starting at once: exactly one gets the lock", async () => {
   const label = "race-test";
   const guardPath = require.resolve("../tools/dev/guard");
   // The winner keeps running for a moment, so the loser meets a live owner rather than a lock it may reclaim.
-  const code = `process.env.REPUBLIC_RESOURCES=${JSON.stringify(TMP)};const g=require(${JSON.stringify(guardPath)});const r=g.acquire(${JSON.stringify(label)},{waitMs:0});console.log(r.ok?"ok":"no");if(r.ok){setTimeout(()=>{},1200)}`;
+  const code = `process.env.FEDERALIS_RESOURCES=${JSON.stringify(TMP)};const g=require(${JSON.stringify(guardPath)});const r=g.acquire(${JSON.stringify(label)},{waitMs:0});console.log(r.ok?"ok":"no");if(r.ok){setTimeout(()=>{},1200)}`;
   const runOne = () => new Promise(res => { const c = cp.spawn(process.execPath, ["-e", code], { windowsHide: true }); let out = ""; c.stdout.on("data", d => out += d); c.on("close", () => res(out.trim())) });
   const [a, b] = await Promise.all([runOne(), runOne()]);
   const wins = [a, b].filter(x => x === "ok").length;
@@ -197,14 +197,14 @@ test("only models loaded during our lease are unloaded on release", () => {
 });
 
 test("a one-shot acquire without a live owner pid is refused instead of leaving a dead lease", () => {
-  const out = cp.spawnSync(process.execPath, [path.join(ROOT, "tools/dev/gpu.js"), "acquire", "--job=art"], { encoding: "utf8", windowsHide: true, env: { ...process.env, REPUBLIC_RESOURCES: TMP } });
+  const out = cp.spawnSync(process.execPath, [path.join(ROOT, "tools/dev/gpu.js"), "acquire", "--job=art"], { encoding: "utf8", windowsHide: true, env: { ...process.env, FEDERALIS_RESOURCES: TMP } });
   assert.equal(out.status, 2);
   assert.match(out.stderr, /--pid/);
   assert.equal(gpu.readLease(), null);
 });
 
 test("numeric arguments are validated rather than coerced into true", () => {
-  const out = cp.spawnSync(process.execPath, [path.join(ROOT, "tools/dev/gpu.js"), "run", "--job=art", "--ttl=abc", "--", "node", "-e", ""], { encoding: "utf8", windowsHide: true, env: { ...process.env, REPUBLIC_RESOURCES: TMP } });
+  const out = cp.spawnSync(process.execPath, [path.join(ROOT, "tools/dev/gpu.js"), "run", "--job=art", "--ttl=abc", "--", "node", "-e", ""], { encoding: "utf8", windowsHide: true, env: { ...process.env, FEDERALIS_RESOURCES: TMP } });
   assert.equal(out.status, 2);
   assert.match(out.stderr, /--ttl must be a number/);
 });
@@ -228,7 +228,7 @@ test("paths.redact leaves ordinary prose and file names alone", () => {
 test("the existing launcher carries the development tasks, and the scripts it reads stay ASCII", () => {
   const lab = fs.readFileSync(path.join(ROOT, "scripts/windows/qa-lab.ps1"), "utf8");
   for (const task of ["status", "test", "bench", "gpu"]) assert.match(lab, new RegExp(`"${task}"\\s+\\{`), "qa-lab.ps1 must handle -Task " + task);
-  assert.ok(!/Republic\.ps1/.test(lab));
+  assert.ok(!/Federalis\.ps1/.test(lab));
   for (const f of ["scripts/windows/qa-lab.ps1", "tools/dev/sampler.ps1"]) {
     assert.ok(!/[^\x00-\x7F]/.test(fs.readFileSync(path.join(ROOT, f), "utf8")), f + " must be plain ASCII for powershell.exe -File");
   }
@@ -256,7 +256,7 @@ test("an unreadable Ollama list is not an empty one, and a releasing lease block
 test("two processes acquiring at once: one lease, and the loser is told who holds it", async () => {
   const gpuPath = require.resolve("../tools/dev/gpu");
   const free = { gpu: null, apps: [], models: [], comfy: { reachable: true, running: 0, pending: 0 }, comfyProc: [] };
-  const code = `process.env.REPUBLIC_RESOURCES=${JSON.stringify(TMP)};const g=require(${JSON.stringify(gpuPath)});const free=${JSON.stringify(free)};const r=g.acquire({job:process.argv[1],pid:process.pid,ttl:60},free);console.log(r.ok?"ok":"no:"+r.reason);if(r.ok){setTimeout(()=>{},1200)}`;
+  const code = `process.env.FEDERALIS_RESOURCES=${JSON.stringify(TMP)};const g=require(${JSON.stringify(gpuPath)});const free=${JSON.stringify(free)};const r=g.acquire({job:process.argv[1],pid:process.pid,ttl:60},free);console.log(r.ok?"ok":"no:"+r.reason);if(r.ok){setTimeout(()=>{},1200)}`;
   const runOne = job => new Promise(res => { const c = cp.spawn(process.execPath, ["-e", code, job], { windowsHide: true }); let out = ""; c.stdout.on("data", d => out += d); c.on("close", () => res(out.trim())) });
   let l = path.join(DIRS.locks, "gpu.json"); try { fs.unlinkSync(l) } catch (e) { }
   const [a, b] = await Promise.all([runOne("art"), runOne("qa")]);

@@ -1,4 +1,4 @@
-/* Republic — Milestone 12 design system. Loaded after style.css: tokens, controls, menu/wizard, settings, scenes. System fonts only, fully offline. */
+/* Federalis — Milestone 12 design system. Loaded after style.css: tokens, controls, menu/wizard, settings, scenes. System fonts only, fully offline. */
 :root{--r:8px;--r2:12px;--ease:cubic-bezier(.2,.7,.2,1);--sh1:0 1px 2px rgba(0,0,0,.4);--sh2:0 8px 24px rgba(0,0,0,.4);--sh3:0 24px 60px rgba(0,0,0,.55);--gold:linear-gradient(#e0bd66,#b8903a);--focus:0 0 0 2px #0d121a,0 0 0 4px #e6c878;--ts:1;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px}
 html{scrollbar-color:#3a475a #0d121a;scrollbar-width:thin}
 *::-webkit-scrollbar{width:10px;height:10px}*::-webkit-scrollbar-track{background:transparent}*::-webkit-scrollbar-thumb{background:#2f3b4d;border-radius:8px;border:2px solid #0d121a}*::-webkit-scrollbar-thumb:hover{background:#44546c}

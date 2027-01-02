@@ -1,9 +1,9 @@
 'use strict';
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');const fs=require('fs'),path=require('path'),{pathToFileURL}=require('url');
 const build=path.resolve(process.argv[2]||'dist/ChamberV84Consolidated/Game/index.html');
-const head=process.env.REPUBLIC_SOURCE_SHA; if(!/^[0-9a-f]{40}$/.test(head||'')) throw new Error('Set REPUBLIC_SOURCE_SHA to the exact built source commit');
+const head=process.env.FEDERALIS_SOURCE_SHA; if(!/^[0-9a-f]{40}$/.test(head||'')) throw new Error('Set FEDERALIS_SOURCE_SHA to the exact built source commit');
 const out=path.resolve(process.argv[3]||'qa-report/coordinator-local');fs.mkdirSync(path.join(out,'shots'),{recursive:true});
-const launchQuery=process.env.REPUBLIC_QUERY||'?look=dusk&ch58=on&ch57=B&elx=1&ofx=1';
+const launchQuery=process.env.FEDERALIS_QUERY||'?look=dusk&ch58=on&ch57=B&elx=1&ofx=1';
 const tabs=[['Office','Office'],['Stories','Stories'],['People','People'],['Elections','Elections'],['Legislature','Chamber'],['Draft','Drafting'],['Laws','Laws'],['Executive','Executive'],['Courts','Courts'],['Justice','Justice'],['State','Nation'],['Economy','Economy'],['Energy','Energy'],['News','Press'],['History','History']];
 (async()=>{const b=await chromium.launch({...(process.env.CHROMIUM_EXECUTABLE ? {executablePath:process.env.CHROMIUM_EXECUTABLE} : {}),headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});const c=await b.newContext({viewport:{width:1440,height:900},offline:true});const p=await c.newPage(); const receipt={head,entrySha256:require('crypto').createHash('sha256').update(fs.readFileSync(build)).digest('hex'),browser:b.version(),viewport:[1440,900],query:launchQuery,state:'fresh career, real clicks only; no fixture or state injection',steps:[],nav:[],errors:[],requests:[]};p.on('pageerror',e=>receipt.errors.push(String(e)));p.on('requestfailed',r=>receipt.requests.push([r.url(),r.failure()?.errorText])); const shot=async n=>p.screenshot({path:path.join(out,'shots',n+'.png'),animations:'disabled'});const record=async label=>{let t=(await p.locator('body').innerText()).slice(0,300);receipt.steps.push({label,text:t});console.log(label,t.replace(/\n/g,' | '));};try{
  await p.goto(pathToFileURL(build).href+receipt.query);await shot('00-title');await p.getByRole('button',{name:/New career/}).click();await record('New career');await shot('01-wizard');

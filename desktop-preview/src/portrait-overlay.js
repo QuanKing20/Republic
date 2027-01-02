@@ -84,7 +84,7 @@
     return out;
   };
   window.PORTRAIT_OVERLAY = Object.freeze({
-    schema: "republic.portrait-overlay.runtime/1",
+    schema: "federalis.portrait-overlay.runtime/1",
     entries: add.length,
     ids: Object.freeze(add.map(e => e.i)),
     sourceCommit: "0fce9ba41420795d7f984d53f694dadbc2a2d598",

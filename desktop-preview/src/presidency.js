@@ -91,7 +91,7 @@ STY.pcl={gap:8,title:s=>{const a=who(s.cast.a.id),b=who(s.cast.b.id);return`${a?
  scan(){if(!PDF||!EXD()||G.n.q<2)return[];return pcPairs().map(p=>({key:"pcl"+p.a.id+p.b.id,sc:G.home,w:p.w,cool:14,go:()=>STY.pcl.mk(p)}))},
  mk(p){const {a,b,ha,hb}=p,topic=Math.floor(hn(ha.id+hb.id,G.n.q)*PCT.length),
   t=sxMake("pcl",G.home,{a:{k:"p",id:ha.id},b:{k:"p",id:hb.id}},{ag:[a.id,b.id],tp:topic,p0:[Math.round(a.perf),Math.round(b.perf)],res:0,up:0},
-   `${ha.nm}, ${AGT[EXL()][a.id]} (department at ${Math.round(a.perf)}/100, ${Math.round(a.stf)}% staffed, morale ${Math.round(a.mor)}), and ${hb.nm}, ${AGT[EXL()][b.id]} (${Math.round(b.perf)}/100, ${Math.round(b.stf)}% staffed, morale ${Math.round(b.mor)}), are fighting over ${pcTop(topic)}. ${p.gap>=.7?"They disagree about much more than money.":"Staff say it is spilling into meetings."} Both are waiting to see whom you back.`,
+   `${ha.nm}, ${AGT[EXL()][a.id]} (whose department ${pcShape(a)}), and ${hb.nm}, ${AGT[EXL()][b.id]} (whose department ${pcShape(b)}), are fighting over ${pcTop(topic)}. ${p.gap>=.7?"They disagree about much more than money.":"Staff say it is spilling into meetings."} Both are waiting to see whom you back.`,
    {her:`Staff say the two ${pcSec(2)} have stopped speaking.`,dis:"Critics say the administration cannot manage its own cabinet."});
   sxLog(t,`${ha.nm} and ${hb.nm} are in open conflict.`);return t},
  urgent:()=>false,
@@ -167,6 +167,8 @@ SXC.pcn=["#c9a24e","gavel","Congress"];
 // ---- Your agenda -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 // With nothing of yours before Congress, the Chief of Staff names the issue voters care about most, who runs each chamber, and the first move. Drafting a bill opens the real drafting desk (the same `sxDraft` the other stories use).
 const paOpen=()=>(G.bills||[]).some(b=>b.req&&b.lvl===EXL()&&["committee","calendar","conference","exec"].includes(b.st));
+// How a department is doing, in words.
+const pcShape=a=>`is ${a.perf>=75?"well run":a.perf>=55?"run about as well as most":"badly run"}${a.stf<85?`${a.perf>=55?" but":" and"} has only ${Math.round(a.stf)}% of`:" and has nearly all"} its staff${a.mor<45?", who are unhappy":""}`;
 const paList=L=>L.length<2?L.join(""):L.slice(0,-1).join(", ")+" and "+L[L.length-1],paDone=k=>agDone(EXL(),k,G.sx?pdStart():0).slice(-3);
 // the issue the executive has already named as the year's priority comes first
 // otherwise the issue voters raise most among those the staff did not name in its last two agendas, so the same one does not come back every year (G.ex.pgk, optional in older saves)
@@ -174,7 +176,7 @@ function paIssue(){const A=G.ex&&G.ex.adr;if(A&&A.l===EXL()&&CATS[A.k])return A.
 STY.pag={gap:8,title:s=>`Your agenda in ${s.d.l==="F"?"Congress":"the legislature"}: ${CATS[s.d.k]}`,
  scan(){/* a President sends Congress an agenda in the spring, after the annual address and the budget request; fall belongs to the budget vote */const F=EXL()==="F";if(!PDF||!EXD()||G.n.q<2||paOpen()||F&&G.n.q%4!==1)return[];return[{key:"pag"+Math.floor(G.n.q/6),sc:G.home,w:F?6:2.5,cool:10,go:()=>STY.pag.mk()}]},
  mk(){const k=paIssue(),rk=careTop(EXL()).indexOf(k);G.ex.pgk=[...(G.ex.pgk||[]),k].slice(-2);const l=EXL(),c1=l==="F"?"USH":"SH",c2=l==="F"?"USS":"SS",H=who(G.ld[c1]&&G.ld[c1].lead),S=G.ld[c2]&&c2!==c1&&members(c2).length?who(G.ld[c2].lead):null,p=chief(l).p,own=[c1,c2].filter(c=>G.ld[c]&&members(c).length&&G.ld[c].maj===p).length,tot=[c1,c2].filter(c=>G.ld[c]&&members(c).length).length,cast={};if(H)cast.h={k:"p",id:H.id};if(S)cast.s={k:"p",id:S.id};
-  const body=l==="F"?"Congress":"the legislature",t=sxMake("pag",G.home,cast,{k,l,res:0},`${(A=>A&&A.l===l&&A.k===k?`You named ${CATS[k]} the priority of the year. `:"")(G.ex.adr)}${(D=>D.length?`On ${CATS[k]} since you took office: ${paList(D)}. No new bill of yours is before ${body}, and voters still raise it. `:`No bill of yours is before ${body}, and ${["voters raise "+CATS[k]+" more than any other issue","only one issue comes up more often with voters than "+CATS[k]][rk]||"voters still ask about "+CATS[k]}. `)(paDone(k))}${own===tot?`Your party holds ${tot>1?"both chambers":"the chamber"}.`:own===0?`The other party holds ${tot>1?"both chambers":"the chamber"}.`:`Your party holds one chamber; the other party controls the other.`} ${H?`${pnWho(H)} runs the ${CHN[c1]}. `:""}${S?`${pnWho(S)} runs the ${CHN[c2]}.`:""}`,{her:"Advocates ask what the administration will send.",dis:"Critics say the administration has no agenda."});
+  const body=l==="F"?"Congress":"the legislature",t=sxMake("pag",G.home,cast,{k,l,res:0},`${(A=>A&&A.l===l&&A.k===k?`You named ${CATS[k]} the priority of the year. `:"")(G.ex.adr)}${(D=>D.length?`Since you took office you have acted on ${CATS[k]}: ${paList(D)}. No new bill of yours is before ${body}, and voters still raise it. `:`No bill of yours is before ${body}, and ${["voters raise "+CATS[k]+" more than any other issue","only one issue comes up more often with voters than "+CATS[k]][rk]||"voters still ask about "+CATS[k]}. `)(paDone(k))}${own===tot?`Your party holds ${tot>1?"both chambers":"the chamber"}.`:own===0?`The other party holds ${tot>1?"both chambers":"the chamber"}.`:`Your party holds one chamber; the other party controls the other.`} ${H?`${pnWho(H)} runs the ${CHN[c1]}. `:""}${S?`${pnWho(S)} runs the ${CHN[c2]}.`:""}`,{her:"Advocates ask what the administration will send.",dis:"Critics say the administration has no agenda."});
   sxLog(t,`Your staff asked what you want ${l==="F"?"Congress":"the legislature"} to do about ${CATS[k]}.`);return t},
  urgent:()=>false,
  step(s){if(!EXD()||EXL()!==s.d.l){sxEnd(s,"You left the office.");return}if(paOpen()&&(!s.d.res||s.d.res==="bill")){sxEnd(s,`A bill of yours is now before ${s.d.l==="F"?"Congress":"the legislature"}.`);return}
@@ -250,12 +252,14 @@ if(typeof execStep==="function"){const xs0=execStep;execStep=function(b){const m
 // A cabinet vacancy where the Senate majority belongs to the other party and no name on your list is sure to be confirmed (exec.js `cfV`, `nomV`: a senator's vote includes "Your standing with them"). Calls change that standing for real.
 // Advice and consent: art. II, sec. 2, cl. 2 (https://www.law.cornell.edu/constitution/articleii, read 2026-12-28).
 const pnOpen=()=>(G.ex.nom||[]).filter(n=>n.l===EXL()&&n.st==="pick"&&!n.jud&&n.cands&&n.cands.length);
+// Those who would vote no today, nearest to a yes first. Pure.
+const pnClose=(nom,l)=>members(confirmationCh(l)).filter(m=>!m.P).map(m=>({id:m.id,x:nomV(m,nom,l,false).x})).filter(z=>z.x<=0).sort((a,b)=>b.x-a.x||a.id-b.id).map(z=>z.id);
 function pnHard(n){projOf(n);const best=n.proj.findIndex(r=>r.ok);return best<0?{n,best:-1}:null}
 STY.pnf={gap:4,title:s=>{const a=agOf(s.d.l,s.d.ag);return`The Senate and your ${a?AGT[s.d.l][a.id]:"cabinet"} nominee`},
  scan(){if(!PDF||!EXD()||G.n.q<2)return[];const up=confirmationCh(EXL()),maj=(G.ld[up]||{}).maj;if(!maj||maj===chief(EXL()).p)return[];
   return pnOpen().filter(n=>pnHard(n)).map(n=>({key:"pnf"+n.id,sc:G.home,w:5,cool:99,go:()=>STY.pnf.mk(n)}))},
- mk(n){const l=EXL(),a=agOf(l,n.ag),up=confirmationCh(l),ld=who(G.ld[up]&&G.ld[up].lead),r=cfV(n.cands[0],l,false),opp=(r.opp||[]).slice(0,2),cast={};if(ld)cast.l={k:"p",id:ld.id};if(opp[0])cast.a={k:"p",id:opp[0]};if(opp[1])cast.b={k:"p",id:opp[1]};
-  const t=sxMake("pnf",G.home,cast,{nid:n.id,l,ag:n.ag,res:0},`The ${upN(l)} has a ${G.ld[up].maj==="D"?"Democratic":"Republican"} majority, and none of the three names on your list for ${AGT[l][n.ag]} is sure to be confirmed. ${ld?`${pnWho(ld)} leads the chamber. `:""}${opp.length?`${opp.map(i=>pnWho(who(i))).join(" and ")} would lead the opposition to your first choice. `:""}${a&&!a.head?`The department is run by an acting official in the meantime (at ${Math.round(a.perf)}/100).`:""}`,{her:"The Senate majority is blocking the President’s nominee.",dis:"Critics say the President sent a nominee who cannot be confirmed."});
+ mk(n){const l=EXL(),a=agOf(l,n.ag),up=confirmationCh(l),ld=who(G.ld[up]&&G.ld[up].lead),r=cfV(n.cands[0],l,false),opp=pnClose(n.cands[0],l).slice(0,2),cast={};if(ld)cast.l={k:"p",id:ld.id};if(opp[0])cast.a={k:"p",id:opp[0]};if(opp[1])cast.b={k:"p",id:opp[1]};
+  const t=sxMake("pnf",G.home,cast,{nid:n.id,l,ag:n.ag,res:0},`The ${upN(l)} has a ${G.ld[up].maj==="D"?"Democratic":"Republican"} majority, and none of the three names on your list for ${AGT[l][n.ag]} is sure to be confirmed. ${ld?`${pnWho(ld)} leads the chamber. `:""}${opp.length?`${opp.map(i=>pnWho(who(i))).join(" and ")} ${opp.length>1?"are":"is"} against your first choice by the least, so a call from you could change ${opp.length>1?"their minds":"their mind"}. `:""}${a&&!a.head?`The department is run by an acting official in the meantime (at ${Math.round(a.perf)}/100).`:""}`,{her:"The Senate majority is blocking the President’s nominee.",dis:"Critics say the President sent a nominee who cannot be confirmed."});
   sxLog(t,`No nominee for ${AGT[l][n.ag]} has a sure majority in the ${upN(l)}.`);return t},
  urgent:()=>false,
  step(s){const d=s.d,n=(G.ex.nom||[]).find(x=>x.id===d.nid);if(!EXD()||EXL()!==d.l){sxEnd(s,"You left the office.");return}
@@ -269,7 +273,7 @@ STY.pnf={gap:4,title:s=>{const a=agOf(s.d.l,s.d.ag);return`The Senate and your $
   if(oid==="pick"){projOf(n);const i=n.proj.findIndex(r=>r.ok);return i<0?false:(appoint(n.id,i)||`${n.cands[i].nm} was nominated.`)}
   if(oid==="first")return appoint(n.id,0)||`${n.cands[0].nm} was nominated.`;
   if(!sxSlot())return false;
-  if(oid==="ca"||oid==="cb"){const m=who(s.cast[oid==="ca"?"a":"b"].id);remember(m,"help",2.5,`you called them yourself about your ${AGT[d.l][d.ag]} nominee`,0);projOf(n);return`${m.nm} took the call. The outlook for your first choice is now ${n.proj[0].y}–${n.proj[0].n}.`}
+  if(oid==="ca"||oid==="cb"){const m=who(s.cast[oid==="ca"?"a":"b"].id);remember(m,"help",2.5,`you called them yourself about your ${AGT[d.l][d.ag]} nominee`,0);projOf(n);const r=n.proj[0],need=Math.floor((r.y+r.n)/2)+1-r.y,yes=nomV(m,n.cands[0],d.l,false).x>0;return`${m.nm} took the call and ${yes?`would now vote for ${n.cands[0].nm}`:"is still against your first choice, though warmer toward you"}. The outlook is ${r.y}–${r.n}${r.ok?".":`, ${need} vote${need===1?"":"s"} short.`}`}
   const ld=s.cast.l&&who(s.cast.l.id);if(ld)remember(ld,"slight",-1.5,"you took the fight over a nominee to the public",0);pub("press",.3,`You took the fight over your ${AGT[d.l][d.ag]} nominee to the public`);return"You took the case to the public. The majority leader noted it."},
  auto:()=>"The department stayed in acting hands."};
 SXC.pnf=["#7a8fb5","people","The Senate"];
@@ -322,7 +326,7 @@ if(typeof STY!=="undefined")for(const k of["site","plant","rate","clo","fed"/* a
 // Company closings, site fights, housing files and casework that belonged to the seat the player has just left do not carry over onto the President's desk: each is closed with a line saying who took it over, so the first quarter belongs to the presidency.
 const PDHAND=["pcl","clo","agf","site","hou","con","pvs","plant","rate"];
 // `from` is the office held until that day. A President who is re-elected keeps every file (pdHandoff is not called); whoever follows in the old office takes over what belonged to it.
-function pdHandoff(from){if(!G.sx)return;const line=from>=0&&from!==2?`Your successor as ${OFFN({off:from,home:G.home,me:G.me})} took this file over from your old office when you were sworn in.`:"The transition staff took this file over from your old office when you were sworn in.";
+function pdHandoff(from){if(!G.sx)return;const line=from>=0&&from!==2?`Your successor as ${OFFN({off:from,home:G.home,me:G.me})} took this file over from your old office after you won the new one.`:"The transition staff took this file over from your old office after you won the new one.";
  for(const s of sxOpen().filter(x=>PDHAND.includes(x.k)))sxEnd(s,line);
  for(const k in G.sx.cl)if(/^(k:)?pag/.test(k))delete G.sx.cl[k];/* the first agenda sent to Congress does not wait for the one sent to a state legislature */
  // The district letters already in the inbox belong to the old seat too.

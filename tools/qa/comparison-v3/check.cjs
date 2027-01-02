@@ -3,7 +3,7 @@
 const fs=require("fs"),path=require("path"),{pathToFileURL}=require("url"),assert=require("assert/strict");
 const root=path.resolve(process.argv[2]||"dist/Comparison"),out=path.join(root,"Screens");
 fs.mkdirSync(out,{recursive:true});
-const log={schema:"republic-graphics-comparison-v3",runs:[],errors:[]},errors=log.errors;
+const log={schema:"federalis-graphics-comparison-v3",runs:[],errors:[]},errors=log.errors;
 const url=pathToFileURL(path.join(root,"Game/index.html")).href;
 const PRESETS=["original","ink","studio","dusk"];
 const LEGS=["original","M1","M2","A","B"];
@@ -74,7 +74,7 @@ async function run(b,width,height,dpr,initial){
  p.on("request",r=>{if(/^https?:/.test(r.url()))errors.push(r.url())});
  const loc=s=>p.locator(s),click=s=>loc(s).first().click(),act=s=>click('[onclick="'+s+'"]'),nav=s=>click('.rail [aria-label="'+s+'"]');
  await p.goto(url+"?look="+initial);
- await p.evaluate(()=>{for(const k of ["rpsA","rps1","rpm1","rpsSet","rpsLast"])localStorage.setItem(k,"protected");localStorage.setItem("republic.compare06.rps1","protected-v2");localStorage.setItem("republic.compare05.rps1","protected-v1")});
+ await p.evaluate(()=>{for(const k of ["rpsA","rps1","rpm1","rpsSet","rpsLast"])localStorage.setItem(k,"protected");localStorage.setItem("federalis.compare06.rps1","protected-v2");localStorage.setItem("federalis.compare05.rps1","protected-v1")});
  if(width===1280)await p.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
  async function capture(name,scope){
   await p.mouse.move(1,1);await p.waitForTimeout(300);
@@ -153,17 +153,17 @@ async function run(b,width,height,dpr,initial){
  // Real quarter advance from the command bar, then slot save/reload.
  const q0=await p.evaluate(()=>G.n.q);
  await click("#bar button.big");await p.waitForFunction(q=>G.n.q===q+1,q0);
- row.quarter={before:q0,after:await p.evaluate(()=>G.n.q),autosavePrefix:await p.evaluate(()=>!!localStorage.getItem("republic.compare07.rpsA"))};
+ row.quarter={before:q0,after:await p.evaluate(()=>G.n.q),autosavePrefix:await p.evaluate(()=>!!localStorage.getItem("federalis.compare07.rpsA"))};
  assert(row.quarter.autosavePrefix,"quarter autosave uses compare07 namespace");
  await p.evaluate(()=>{sv("1",1);sessionStorage.verify=saveText()});
  await p.reload();await act("mnGo('load')");await act("mnLoad('1')");
  assert(await p.evaluate(()=>saveText()===sessionStorage.verify),"slot roundtrip");
- assert(await p.evaluate(()=>!!localStorage.getItem("republic.compare07.rps1")),"slot stored in compare07");
+ assert(await p.evaluate(()=>!!localStorage.getItem("federalis.compare07.rps1")),"slot stored in compare07");
  await p.reload();await act("mnGo('load')");await loc("#imp").setInputFiles(path.resolve(process.env.LEGACY));
  await p.waitForFunction(()=>!!G&&!MN.on);
  assert(await p.evaluate(t=>saveText()===t,fs.readFileSync(process.env.LEGACY,"utf8")),"legacy #264 save import roundtrip");
  if(width===1280)await p.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
- assert(await p.evaluate(()=>["rpsA","rps1","rpm1","rpsSet","rpsLast"].every(k=>localStorage.getItem(k)==="protected")&&localStorage.getItem("republic.compare06.rps1")==="protected-v2"&&localStorage.getItem("republic.compare05.rps1")==="protected-v1"),"normal and earlier namespaces untouched");
+ assert(await p.evaluate(()=>["rpsA","rps1","rpm1","rpsSet","rpsLast"].every(k=>localStorage.getItem(k)==="protected")&&localStorage.getItem("federalis.compare06.rps1")==="protected-v2"&&localStorage.getItem("federalis.compare05.rps1")==="protected-v1"),"normal and earlier namespaces untouched");
  // Controlled, real chamber fixture for all preset and Legislature alternative captures.
  await p.evaluate(legFixture);await p.evaluate(()=>{window.legState=saveText()});
  for(const k of PRESETS){
@@ -223,7 +223,7 @@ async function run(b,width,height,dpr,initial){
   assert(await p.evaluate(()=>saveText()===window.execState),"Executive design switch mutated save");
   row.exec.push({design:ex});
  }
- assert(await p.evaluate(()=>["rpsA","rps1","rpm1","rpsSet","rpsLast"].every(k=>localStorage.getItem(k)==="protected")&&localStorage.getItem("republic.compare06.rps1")==="protected-v2"&&localStorage.getItem("republic.compare05.rps1")==="protected-v1"),"normal and earlier namespaces still untouched");
+ assert(await p.evaluate(()=>["rpsA","rps1","rpm1","rpsSet","rpsLast"].every(k=>localStorage.getItem(k)==="protected")&&localStorage.getItem("federalis.compare06.rps1")==="protected-v2"&&localStorage.getItem("federalis.compare05.rps1")==="protected-v1"),"normal and earlier namespaces still untouched");
  console.log(width,"done",JSON.stringify(errors).slice(0,400));await p.close();
 }
 async function importPreviousCheck(b){
@@ -235,10 +235,10 @@ async function importPreviousCheck(b){
  const legacy=fs.readFileSync(process.env.LEGACY,"utf8");
  await p.evaluate(t=>{
   for(const k of ["rpsA","rps1","rpm1","rpsSet","rpsLast"])localStorage.setItem(k,"protected");
-  localStorage.setItem("republic.compare06.rps2",t);
-  localStorage.setItem("republic.compare06.rpm2",JSON.stringify({nm:"V2 Preview Career",off:"State Representative",when:"Q2 2027",ts:12345}));
-  localStorage.setItem("republic.compare05.rps3",t);
-  localStorage.setItem("republic.compare05.rpm3",JSON.stringify({nm:"Earlier Preview Career",off:"State Senator",when:"Q3 2028",ts:54321}));
+  localStorage.setItem("federalis.compare06.rps2",t);
+  localStorage.setItem("federalis.compare06.rpm2",JSON.stringify({nm:"V2 Preview Career",off:"State Representative",when:"Q2 2027",ts:12345}));
+  localStorage.setItem("federalis.compare05.rps3",t);
+  localStorage.setItem("federalis.compare05.rpm3",JSON.stringify({nm:"Earlier Preview Career",off:"State Senator",when:"Q3 2028",ts:54321}));
  },legacy);
  assert.ok(await p.evaluate(()=>typeof G==="undefined"||!G),"previous previews are not auto-loaded");
  assert.equal(await p.evaluate(()=>slotMeta("2")),null,"compare07 slot 2 is empty before explicit import");
@@ -251,15 +251,15 @@ async function importPreviousCheck(b){
  await p.locator("#prev-import-list .prev-slot").nth(0).click();
  await p.waitForFunction(()=>!!G&&!MN.on);
  assert(await p.evaluate(t=>saveText()===t,legacy),"compare06 preview imported explicitly");
- assert(await p.evaluate(t=>localStorage.getItem("republic.compare06.rps2")===t&&localStorage.getItem("republic.compare06.rpm2")!==null,legacy),"compare06 copy left intact");
- assert(await p.evaluate(()=>!!localStorage.getItem("republic.compare07.rps2")),"copied into compare07 from compare06");
+ assert(await p.evaluate(t=>localStorage.getItem("federalis.compare06.rps2")===t&&localStorage.getItem("federalis.compare06.rpm2")!==null,legacy),"compare06 copy left intact");
+ assert(await p.evaluate(()=>!!localStorage.getItem("federalis.compare07.rps2")),"copied into compare07 from compare06");
  await p.keyboard.press("Alt+g");
  await p.click("#prev-import-btn");
  await p.locator("#prev-import-list .prev-slot").nth(1).click();
  await p.waitForFunction(()=>!!G&&!MN.on);
  assert(await p.evaluate(t=>saveText()===t,legacy),"compare05 preview imported explicitly");
- assert(await p.evaluate(t=>localStorage.getItem("republic.compare05.rps3")===t&&localStorage.getItem("republic.compare05.rpm3")!==null,legacy),"compare05 copy left intact");
- assert(await p.evaluate(()=>!!localStorage.getItem("republic.compare07.rps3")),"copied into compare07 from compare05");
+ assert(await p.evaluate(t=>localStorage.getItem("federalis.compare05.rps3")===t&&localStorage.getItem("federalis.compare05.rpm3")!==null,legacy),"compare05 copy left intact");
+ assert(await p.evaluate(()=>!!localStorage.getItem("federalis.compare07.rps3")),"copied into compare07 from compare05");
  assert(await p.evaluate(()=>["rpsA","rps1","rpm1","rpsSet","rpsLast"].every(k=>localStorage.getItem(k)==="protected")),"normal namespace untouched by import");
  // Export the loaded career through the real Save & Load export control.
  await p.evaluate(()=>{mnGo("load")});

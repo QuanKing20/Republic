@@ -483,7 +483,7 @@ function plateContrast(img, s, scale) {
   const source = Object.fromEntries(Object.entries(SOURCE).map(([k, f]) => [k, { file: f, gitBlob: blob(path.join(ROOT, f)) }]));
   const conclusions = Object.fromEntries(Object.entries(evidence.failures).map(([k, r]) => [k, r.production && !r.board && r.dir === null && r.restores >= 1]));
   const out = {
-    schema: "republic.art.executive-optin-resilience/1",
+    schema: "federalis.art.executive-optin-resilience/1",
     at: new Date().toISOString(),
     screen: "Executive", candidate: "L2 behind ST.ex2", base: { branch: "chatgpt/integrated-alpha", revision: base }, head,
     source, failures: evidence.failures, restoration: conclusions, matrix: evidence.matrix,

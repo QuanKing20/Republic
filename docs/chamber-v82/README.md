@@ -1,4 +1,4 @@
-# Republic · CHAMBER 37 — V8.2 COHERENCE INTEGRATION
+# Federalis · CHAMBER 37 — V8.2 COHERENCE INTEGRATION
 
 **Internal incremental review package. No production merge, owner acceptance, production security clearance, release approval or spending.** Branch `freebuff/chamber-v82-coherence-1217` starts from exact #318 head `3bdc07f2b96939666c4f3e64745ba74b1f03846b` (V8.1 package manifest `5cdabbf682794bb077e31c98f8c1d4a3f43baf57`, ZIP SHA-256 `8a6de568960a9e61e3089149a7765000876d2e3963144cc7885f796f289a48f1`). It preserves the frozen V7, V8 and V8.1 packages, tooling and ZIPs and adds one separate V8.2 comparison package.
 
@@ -11,7 +11,7 @@ Reviewed exactly: draft PR #320 head `7329462a4ae9f49b53a0fddbab5cd71c6bc6f83a` 
 3. **Unique Legislature warning preserved.** V8.1's visible guidance paragraph (`Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed.`) is untouched and stays visible in the original look where the career agenda renders. No #320 file changes `src/lg-floor.css`, `src/screens.js`, `src/help.js` or `src/encyc.js`.
 4. **Independent correction (CH37).** CH34 set the Energy grid painted band and pictogram offset to 78px. At 2560×1600 desktop auto-zoom (body zoom 1.333) subpixel rounding made the title overlap the smokestack pictogram top by ~1.6px (`titleBottom 228.8` vs `picTop 227.2` in the comparison harness). V8.2 uses an 86px band/offset and asserts title clearance at all four sizes. The corrected CSS hash is pinned in `build.py` and the test suite; the JS remains byte-exact to #320.
 
-`tools/qa/comparison-v8_2/build.py` pins #320's exact commit and four-file scope and refuses production runtime changes; the package schema is `republic-graphics-comparison-v8_2`, root `dist/ChamberV82/`.
+`tools/qa/comparison-v8_2/build.py` pins #320's exact commit and four-file scope and refuses production runtime changes; the package schema is `federalis-graphics-comparison-v8_2`, root `dist/ChamberV82/`.
 
 ## Verification (local Windows, Node v26.14.0, Playwright Chromium 159.0.8154.6)
 
@@ -45,10 +45,10 @@ Inherited axe findings present identically in V8.1 and V8.2 at larger sizes (not
 
 | Build | Package schema | SOURCES hash (12) | CH27 / CH34 pin | Overlay | Identity hash (12) |
 | --- | --- | --- | --- | --- | --- |
-| V7 | `republic-graphics-comparison-v7` | `349ffb4b8349` | — / — | false | `e6276eb0b6d7` |
-| V8 | `republic-graphics-comparison-v8` | `dc67222152a8` | — / — | false | `a73fa680d308` |
-| V8.1 | `republic-graphics-comparison-v8_1` | `d61228f47cd4` | `fe312968` / — | false | `c9c09f32827b` |
-| V8.2 | `republic-graphics-comparison-v8_2` | `c4803108c71e` | `fe312968` / `7329462a` | true | `5f1812f70a29` |
+| V7 | `federalis-graphics-comparison-v7` | `349ffb4b8349` | — / — | false | `e6276eb0b6d7` |
+| V8 | `federalis-graphics-comparison-v8` | `dc67222152a8` | — / — | false | `a73fa680d308` |
+| V8.1 | `federalis-graphics-comparison-v8_1` | `d61228f47cd4` | `fe312968` / — | false | `c9c09f32827b` |
+| V8.2 | `federalis-graphics-comparison-v8_2` | `c4803108c71e` | `fe312968` / `7329462a` | true | `5f1812f70a29` |
 
 P1 render/frame p95 (1440×900, Chromium 159.0.8154.6, 20 rounds; order Legislature/People/Elections/State):
 
@@ -80,13 +80,13 @@ V8.2 production source is unchanged from V8.1 (only the comparison overlay, docs
 
 ## Single-extraction V8.2 ZIP
 
-- **Windows path:** `D:\Documents\Republic\Republic-worktrees\chamber-v82-coherence\dist\Republic-Chamber-V8.2-1217.zip`
+- **Windows path:** `D:\Documents\Federalis\Federalis-worktrees\chamber-v82-coherence\dist\Federalis-Chamber-V8.2-1217.zip`
 - **Size:** 38,302,489 bytes
 - **SHA-256:** `01cca02b7d2d5168bbc35dd6f873497d7688bf37484b1c8c5dbdc1f37b34c385`
 - **Manifest revision:** `416f86039bf3705cf3de39832d55b943bdce55dc` (V8.2 code/evidence commit; the final branch commit changes docs only, not the payload)
 - **Contents and fresh extraction verification:** 786 payload files (785 SHA-256 entries in `MANIFEST.json` plus the manifest itself), `SOURCES.json`, `START HERE.html`, `READ ME.txt`, `Game/`, `Screens/`. Extracting the ZIP to an empty directory and running `node tools/qa/comparison-v8_2/verify.cjs <extract>` exited 0: all 785 hashes, every pin including `ch34base`/`ch34`, V8.2 gallery images and links, 14 fields, Opening C lock, V7/V6/V5 preservation, CH19/CH22 national screens, CH27 playability and visible legislative guidance, CH34/V8.2 overlay wiring, Office balance/excerpts, painted National A headers, default national original, Energy title clearance and 0 page errors. Extraction was run on commit `416f8603`; the following commit changes this README only.
 
-The frozen V7 ZIP (`../chamber-v7/dist/Republic-Chamber-V7-1216.zip`, SHA-256 `d305422001d81d1b487deb33238fe8b411adc9c209200272d04c15aa09afb24e`), V8 ZIP (`../chamber-v8-final/dist/Republic-Chamber-V8-Final-1217.zip`, SHA-256 `86523598d02513f4dd701e6314dbab1aff9b5dbe9f6778339faa5f54fad9e488`) and V8.1 ZIP (`../chamber-v8-playability/dist/Republic-Chamber-V8.1-1217.zip`, SHA-256 `8a6de568960a9e61e3089149a7765000876d2e3963144cc7885f796f289a48f1`) remain untouched.
+The frozen V7 ZIP (`../chamber-v7/dist/Federalis-Chamber-V7-1216.zip`, SHA-256 `d305422001d81d1b487deb33238fe8b411adc9c209200272d04c15aa09afb24e`), V8 ZIP (`../chamber-v8-final/dist/Federalis-Chamber-V8-Final-1217.zip`, SHA-256 `86523598d02513f4dd701e6314dbab1aff9b5dbe9f6778339faa5f54fad9e488`) and V8.1 ZIP (`../chamber-v8-playability/dist/Federalis-Chamber-V8.1-1217.zip`, SHA-256 `8a6de568960a9e61e3089149a7765000876d2e3963144cc7885f796f289a48f1`) remain untouched.
 
 ## Evidence files
 

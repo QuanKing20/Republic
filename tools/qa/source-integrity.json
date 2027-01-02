@@ -1,5 +1,5 @@
 {
-  "schema": "republic.source-integrity/1",
+  "schema": "federalis.source-integrity/1",
   "chamber": 18,
   "base": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
   "canonical": "Exact LF Git blob. A complete CRLF checkout translation is accepted; mixed line endings, lone CR, invalid UTF-8 and any content change are rejected. V8 records the V7 base blob hash under v7 for the three files that receive minimal CH19 hooks.",

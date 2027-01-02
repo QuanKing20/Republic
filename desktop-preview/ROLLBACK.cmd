@@ -1,2 +1,2 @@
 @echo off
-call "%~dp0START-REPUBLIC.cmd" --rollback
+call "%~dp0START-FEDERALIS.cmd" --rollback

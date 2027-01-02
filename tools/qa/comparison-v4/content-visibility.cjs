@@ -142,7 +142,7 @@ async function reviewDesign(p,design,cd){
 }
 (async()=>{
  const browser=await require("playwright").chromium.launch({args:["--disable-gpu","--enable-precise-memory-info"]});
- const out={schema:"republic-content-visibility-review-v4",chromium:browser.version(),viewport:"1440x900",fixture:"PA seed 417, 203-seat chamber, 4 live bills, 12 archived",designs:{},errors:[]};
+ const out={schema:"federalis-content-visibility-review-v4",chromium:browser.version(),viewport:"1440x900",fixture:"PA seed 417, 203-seat chamber, 4 live bills, 12 archived",designs:{},errors:[]};
  try{
   for(const design of ["A","B"]){
    const p=await browser.newPage({viewport:{width:1440,height:900},offline:true});

@@ -118,7 +118,7 @@ const q0=E=>G.n.q,pick2=(a,i)=>a[Math.abs(i)%a.length];
 function enTick(){const N=enNat(),q=G.n.q,X=G.sx;let cum=0;
  // fuel markets: a seeded mean-reverting walk with occasional shocks
  N.g=cl(N.g*Math.exp(.12*(Math.log(3.5/N.g))+.07*gs()),1.6,12);N.c=cl(N.c*Math.exp(.1*(Math.log(2.3/N.c))+.04*gs()),1.4,5);
- if(rnd()<.018){N.g=cl(N.g*(1.5+rnd()*.7),1.6,12);N.gm=q;alog("crisis",`Natural gas prices spike to $${f1(N.g)} per million BTU.`,{w:2});news("Natural gas prices spike",`Wholesale gas is at $${f1(N.g)} per million BTU; utilities that burn it will pass the cost to customers.`)}
+ if(rnd()<.018){N.g=cl(N.g*(1.5+rnd()*.7),1.6,12);N.gm=q;alog("crisis",`Natural gas prices spike to $${f1(N.g)} per million BTU.`,{w:2});news("Natural gas prices spike",`Wholesale gas is at $${N.g.toFixed(2)} per million BTU; utilities that burn it will pass the cost to customers.`)}
  for(const id in G.S){const s=G.S[id],E=s.en;if(!E)continue;const P=E.P||enBlank(),pop=s.pop,home=id==G.home;cum+=E.co2||0;
   // retirements: age, economics, and the law
   const g=E.g||{},hzc=.006*(1+cl(((E.mgc||0)),0,3)),cap=E.c;E.pubq=0;

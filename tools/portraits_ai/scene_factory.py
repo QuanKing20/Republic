@@ -1,4 +1,4 @@
-"""Generate review-only Republic environment candidates using existing approved paintings.
+"""Generate review-only Federalis environment candidates using existing approved paintings.
 No catalog edits, upload, or automatic promotion. Requires a separate local Python environment.
 Use --plan to inspect without importing Torch or downloading weights.
 """

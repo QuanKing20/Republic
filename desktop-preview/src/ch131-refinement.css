@@ -19,7 +19,7 @@
       drew a 406px card beside a 1191px agenda.
 */
 html[data-graphics-sprint="1"] .shell main.view {
-  --g131-serif: var(--serif, "Republic Serif", Georgia, serif);
+  --g131-serif: var(--serif, "Federalis Serif", Georgia, serif);
   --g131-sans: var(--sans, "IBM Plex Sans", "Segoe UI", sans-serif);
   --g131-soft: #c1cfdb;
   --g131-line: #314454;

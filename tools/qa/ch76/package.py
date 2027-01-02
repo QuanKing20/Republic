@@ -1,7 +1,7 @@
 """Package the CH76 qualified combined candidate into one independent extraction ZIP.
 
 Usage: python tools/qa/ch76/package.py
-Output: dist/Republic-CH76-Qualified-Combined-1219.zip and docs/ch76/package.json (+ docs/ch76/manifest.json copy).
+Output: dist/Federalis-CH76-Qualified-Combined-1219.zip and docs/ch76/package.json (+ docs/ch76/manifest.json copy).
 Clearly labeled INTERNAL COMPARISON CANDIDATE — NOT AN APPROVED RELEASE. No production source is modified.
 """
 from pathlib import Path
@@ -20,8 +20,8 @@ def put(z, name, data):
 
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / 'dist' / 'ChamberV850'
-ZIP = ROOT / 'dist' / 'Republic-CH76-Qualified-Combined-1219.zip'
-TOP = 'Republic-CH76-Qualified-Combined-1219'
+ZIP = ROOT / 'dist' / 'Federalis-CH76-Qualified-Combined-1219.zip'
+TOP = 'Federalis-CH76-Qualified-Combined-1219'
 DOCDIR = ROOT / 'docs' / 'ch76'
 DOC = DOCDIR / 'package.json'
 BASE = '0083e09ecdfc7b814cdbf8e7ca2107d84df38b62'
@@ -58,7 +58,7 @@ readme = (ROOT / 'tools' / 'qa' / 'ch76' / 'PACKAGE-README.txt').read_text(encod
 sums_txt = '\n'.join(sums) + '\n'
 runtime_files = {rel: sha((SRC / 'Game' / rel).read_bytes().replace(bytes([13, 10]), bytes([10]))) for rel in sorted(runtime)}
 manifest = {
-    'schema': 'republic-ch76-package/1',
+    'schema': 'federalis-ch76-package/1',
     'label': 'INTERNAL COMPARISON — NOT AN APPROVED RELEASE',
     'branch': 'freebuff/ch76-qualified-combined-1219',
     'base': BASE,

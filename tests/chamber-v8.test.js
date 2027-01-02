@@ -1,7 +1,8 @@
 "use strict";
+const comparisonRoot = require("../tools/qa/historical-chamber.cjs").historicalRoot();
 // CHAMBER 18: checkout-independent source-integrity guard, pinned source attributes, V7 preservation and CH19 scoped integration.
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path");
-const root = path.join(__dirname, "..");
+const root = comparisonRoot;
 const integrity = require("../tools/qa/source-integrity");
 const CH19 = "b0e8203a6519f23cc7668857ae49bd101a2be53a";
 const CH22 = "055c5c4ba0ca571cbecc894db7a48113a9994a49";

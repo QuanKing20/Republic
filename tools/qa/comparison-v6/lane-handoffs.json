@@ -1,5 +1,5 @@
 {
-  "schema": "republic.chamber-lanes/2",
+  "schema": "federalis.chamber-lanes/2",
   "theme": {
     "id": "shared-theme",
     "label": "Shared theme",
@@ -30,7 +30,7 @@
     "adapter": {
       "themes": ["chamber-a", "chamber-b"],
       "body": "body.chm + data-chm=a|b mounted and removed by Chamber adapter",
-      "scope": "CSS byte-exact from #287; standalone pill, Alt+Shift+C and republic.chamber01.mode storage are not loaded; Designs owns switching and preview storage remains republic.compare10"
+      "scope": "CSS byte-exact from #287; standalone pill, Alt+Shift+C and federalis.chamber01.mode storage are not loaded; Designs owns switching and preview storage remains federalis.compare10"
     },
     "review": "Token values match Opening C; both Office alternatives are preserved and selectable as theme adapters; owner choice A vs B is not inferred; Opening C style lock is rechecked in browser evidence."
   },
@@ -89,7 +89,7 @@
     "files": {
       "chamber/pj.css": {
         "sourceSha256": "7d2cedeba1c5d742d65fb7d03ddded3bc9e8446a8d796f13a2e008d34a2b993e",
-        "transferredSha256": "1a25f2d2500a80ab7c4a7afeb9dc2f51c9ac31e4991db93d2859719b69fd4267"
+        "transferredSha256": "28d5c8e5256e51be0e78c2ac1caf4d4108b6fce4682a7c91cf218e9f536fbf88"
       }
     },
     "transferred": {
@@ -109,7 +109,7 @@
     "adapter": {
       "fields": ["people", "courts"],
       "body": "body[data-pp]=a|b and body[data-pc]=a|b set from Designs and removed for Original",
-      "scope": "Standalone pj.js, the A/B pill, Alt+Shift+P and republic.chamber04.* storage are not loaded; Designs owns switching and preview storage remains republic.compare10"
+      "scope": "Standalone pj.js, the A/B pill, Alt+Shift+P and federalis.chamber04.* storage are not loaded; Designs owns switching and preview storage remains federalis.compare10"
     },
     "review": "All four treatments render on the real People and Courts markup; real dossier and case interactions, portraits, keyboard and save purity are rechecked in V6 browser evidence; owner choice is not inferred."
   },
@@ -124,7 +124,7 @@
     "files": {
       "chamber/sl.css": {
         "sourceSha256": "6695ff441cd84ca7cd93e421df9985aaaaae0ba840e7bdf1d4f739f21d96ca27",
-        "transferredSha256": "dd02f09472637a11cb9ce8705dac66e78964b33d833a788830973a8872b5066d"
+        "transferredSha256": "7385333f5536ce1951829d1039e675bd7926d94d9f0df34c4dd49d85b2bf4bd8"
       }
     },
     "transferred": {
@@ -145,7 +145,7 @@
     "adapter": {
       "fields": ["stories", "laws"],
       "body": "body[data-ss]=a|b and body[data-sl]=a|b set from Designs and removed for Original",
-      "scope": "Standalone sl.js, the A/B pill, Alt+Shift+S and republic.chamber05.* storage are not loaded; Designs owns switching and preview storage remains republic.compare10"
+      "scope": "Standalone sl.js, the A/B pill, Alt+Shift+S and federalis.chamber05.* storage are not loaded; Designs owns switching and preview storage remains federalis.compare10"
     },
     "review": "Stories, Laws and Drafting treatments render the game's real text; controls and documents are unchanged across treatments; typing and Analyze bill are rechecked; owner choice is not inferred."
   },

@@ -2,7 +2,7 @@
 // Verify the extracted single-folder V4 copy itself without a server.
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),{pathToFileURL}=require("node:url");
 const root=path.resolve(process.argv[2]),m=JSON.parse(fs.readFileSync(path.join(root,"MANIFEST.json")));
-assert.equal(m.schema,"republic-graphics-comparison-v4");
+assert.equal(m.schema,"federalis-graphics-comparison-v4");
 assert.match(m.revision,/^[0-9a-f]{40}$/);
 assert.equal(m.inputs.pins["273"],"f8247bdd7da41d7ffff87f56fcd5bad0c8c07f1f");
 assert.equal(m.inputs.pins["274"],"b24a51ba4a0dc5ec372cd41e6d6800541801fc90");
@@ -17,8 +17,8 @@ assert.equal(m.inputs.securityClosure.status,"released_external");
 assert.equal(m.inputs.pending["272"].status,"superseded_by_277");
 assert.equal(m.inputs.pending["278"].status,"superseded_by_281");
 assert.equal(m.inputs.pending["281"].status,"integrated_preview_only_runtime");
-assert.equal(m.inputs.namespace.preview,"republic.compare08.");
-assert.deepEqual(m.inputs.namespace.previousPreviews,["republic.compare07.","republic.compare06.","republic.compare05."]);
+assert.equal(m.inputs.namespace.preview,"federalis.compare08.");
+assert.deepEqual(m.inputs.namespace.previousPreviews,["federalis.compare07.","federalis.compare06.","federalis.compare05."]);
 assert.equal(m.inputs.nightIntegration.pin,"281");
 assert.deepEqual(m.inputs.nightIntegration.files,["src/night.css","src/nightview.js"]);
 for(const [k,hash] of Object.entries(m.sha256)){

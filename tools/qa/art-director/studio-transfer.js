@@ -124,7 +124,7 @@ function main() {
   const codeCheck = check(path.join(outDir, code.name), code.files);
   const recordsCheck = records ? check(path.join(outDir, records.name), records.files) : null;
   const manifest = {
-    schema: "republic.art.studio-transfer/1",
+    schema: "federalis.art.studio-transfer/1",
     at: new Date().toISOString(),
     head,
     base: BASE,

@@ -1,5 +1,5 @@
 @echo off
-title Republic QA - check the packaged game
+title Federalis QA - check the packaged game
 cd /d "%~dp0.."
 powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\windows\accept-package.ps1"
 echo.

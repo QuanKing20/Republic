@@ -138,8 +138,8 @@ recorded, and neither was taken with a forced collection). No tool needs a resid
 
 `tools/package.js` copies `index.html`, `src/` and `assets/` only. `tests/release-package.test.js` now also adds
 `tools/dev/eval/*`, `tools/dev/scope.js` and `tools/qa/lab/scheduler.js` as developer-only input and asserts that the
-archive bytes do not change, and that no archive entry begins with `Republic/tools/`, `Republic/tests/`,
-`Republic/docs/` or `Republic/qa-report/`.
+archive bytes do not change, and that no archive entry begins with `Federalis/tools/`, `Federalis/tests/`,
+`Federalis/docs/` or `Federalis/qa-report/`.
 
 ## 9. Limits
 

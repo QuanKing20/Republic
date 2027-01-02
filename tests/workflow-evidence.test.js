@@ -3,7 +3,7 @@ const test = require("node:test"), assert = require("node:assert/strict");
 const {snapshot,change} = require("../tools/efficiency/workflow-evidence");
 
 const run = {id:7,run_number:12,workflow_id:2,run_attempt:2,status:"completed",conclusion:"failure",head_sha:"a".repeat(40),
-  event:"pull_request",path:".github/workflows/qa.yml",head_branch:"topic",repository:{full_name:"QuanKing20/Republic"},head_repository:{full_name:"fork/Republic"}};
+  event:"pull_request",path:".github/workflows/qa.yml",head_branch:"topic",repository:{full_name:"QuanKing20/Federalis"},head_repository:{full_name:"fork/Federalis"}};
 const job = {id:8,run_id:7,run_attempt:2,head_sha:run.head_sha,name:"<ScRiPt>[unsafe](https://example.com)",status:"completed",conclusion:"failure",steps:[{number:1,name:"Assert coverage",conclusion:"failure"}]};
 test("workflow evidence is scoped, replayable and changes only when job state changes",()=>{
   const current = snapshot(run,[job]);

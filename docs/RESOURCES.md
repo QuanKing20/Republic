@@ -1,6 +1,6 @@
 # Development resources on one machine
 
-Republic is developed on a single laptop that also generates artwork and runs local models, so test runs, artwork
+Federalis is developed on a single laptop that also generates artwork and runs local models, so test runs, artwork
 batches and visual QA compete for 16 threads, 16 GB of memory and one 8 GB GPU. This page describes the tooling that
 decides how much of the machine each job may use, what it measured, and what it deliberately refuses to do.
 
@@ -11,12 +11,12 @@ loaded by `index.html`.
 
 | Path | Contents |
 |---|---|
-| `D:\Documents\Republic\Republic-Resources\reports` | benchmark JSON and Markdown, `summary.md` |
+| `D:\Documents\Federalis\Federalis-Resources\reports` | benchmark JSON and Markdown, `summary.md` |
 | `...\logs\jobs.jsonl` | one redacted record per timed job |
 | `...\locks` | the test lock and the GPU lease (advisory) |
 | `...\cache\runs.json` | fingerprints of suites that already passed on an unchanged tree |
 
-If `D:\` is absent the tools use `<project>/resources`; `REPUBLIC_RESOURCES` overrides both. Caches, checkpoints and
+If `D:\` is absent the tools use `<project>/resources`; `FEDERALIS_RESOURCES` overrides both. Caches, checkpoints and
 generated images stay where they are today, on D:, and are never deleted by this tooling.
 
 ## One launcher
@@ -85,7 +85,7 @@ pages/sec and the private bytes of the run's own process tree once a second; it 
   untracked lock/cache/log outputs are excluded, not project evidence. An incomplete/oversized snapshot runs
   without reuse. CI and full release gates never rely on this local cache. See [cache integrity](tech-cache/README.md)
   for exact limits and remaining external/time-dependence caveats.
-* Processes started outside this tooling are reported, never killed. `.\Republic.ps1 sweep` lists them.
+* Processes started outside this tooling are reported, never killed. `.\Federalis.ps1 sweep` lists them.
 
 ## Run only what changed
 
@@ -115,7 +115,7 @@ name, re-run anything or edit a test. `tools/dev/run.js test` writes TAP when gi
 ## GPU coordination
 
 `tools/dev/gpu.js` holds an advisory lease (`locks/gpu.json`: job, owner pid, expiry, models present at acquisition) so
-two Republic jobs cannot share the card:
+two Federalis jobs cannot share the card:
 
 ```powershell
 node tools/dev/gpu.js run --job=art --ttl=3600 -- python comfy_batch.py   # take, run, hand back, unload our models
@@ -137,7 +137,7 @@ ComfyUI itself is not stopped: it may be the owner's session, and stopping it is
 
 ## Reporting without leaking the machine
 
-`.\Republic.ps1 report` writes `reports/summary.md` with thread count, RAM size, GPU model, benchmark table and the last
+`.\Federalis.ps1 report` writes `reports/summary.md` with thread count, RAM size, GPU model, benchmark table and the last
 jobs. Paths outside the project, the home directory, the account name and identifier-shaped strings are replaced before
 anything is written, so the page can be pasted into an issue.
 

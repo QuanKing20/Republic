@@ -30,9 +30,9 @@ const ROLES = [
   { id: "former", label: "Former officeholder (controlled scenario)", mode: "former", setup: "", q: 15 },
 ];
 
-const VIEW_PROFILE = process.env.REPUBLIC_VIEW_PROFILE || (process.argv.includes("--desktop-only") ? "desktop" : "all");
-if (process.argv.includes("--desktop-only") && VIEW_PROFILE !== "desktop") throw Error("Conflicting desktop-only flag and REPUBLIC_VIEW_PROFILE");
-if (!["all", "desktop", "mobile"].includes(VIEW_PROFILE)) throw Error("Unknown REPUBLIC_VIEW_PROFILE: " + VIEW_PROFILE);
+const VIEW_PROFILE = process.env.FEDERALIS_VIEW_PROFILE || (process.argv.includes("--desktop-only") ? "desktop" : "all");
+if (process.argv.includes("--desktop-only") && VIEW_PROFILE !== "desktop") throw Error("Conflicting desktop-only flag and FEDERALIS_VIEW_PROFILE");
+if (!["all", "desktop", "mobile"].includes(VIEW_PROFILE)) throw Error("Unknown FEDERALIS_VIEW_PROFILE: " + VIEW_PROFILE);
 const ALL_VIEWS = [
   ["desktop", { width: 1440, height: 900 }, 100],
   ["wide-1920", { width: 1920, height: 1080 }, 100],

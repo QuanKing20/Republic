@@ -9,7 +9,7 @@ function midterm(st, off, pt = "D") {
 const PN = p => p === "D" ? "Democrats" : "Republicans";
 test("the President's midterm says who holds the House and the Senate, with the seats", () => {
   const r = midterm("PA", 2); assert.equal(r.q, "Q4 2030"); const t = r.en.chs; assert.equal(t.h, "The new Congress");
-  for (const [c, n] of [["USH", "U.S. House"], ["USS", "U.S. Senate"]]) { const s = r.s[c], o = s.maj === "D" ? "R" : "D"; assert.match(t.t, new RegExp(`${PN(s.maj)} (keep|take) the ${n.replace(/\./g, "\\.")}, ${s[s.maj]} to ${s[o]} \\(`)); }
+  for (const [c, n] of [["USH", "U.S. House"], ["USS", "U.S. Senate"]]) { const s = r.s[c], o = s.maj === "D" ? "R" : "D"; if(s.D===s.R)assert.ok(t.t.includes(`The ${n} is tied, ${s.D} to ${s.R}, and ${PN(s.maj)} lead it (`),t.t); else assert.match(t.t, new RegExp(`${PN(s.maj)} (keep|take) the ${n.replace(/\./g, "\\.")}, ${s[s.maj]} to ${s[o]} \\(`)); }
 });
 test("where the home state elects no governor that year, the President still gets the result", () => {
   const r = midterm("NC", 2); assert.ok(!r.en || r.en.none || r.en.chs); if (r.en && !r.en.none) return assert.ok(r.en.chs.t); assert.equal(r.mm.length, 1); assert.match(JSON.stringify(r.mm[0].lines), /U\.S\. House, \d+ to \d+/);

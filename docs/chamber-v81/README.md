@@ -1,4 +1,4 @@
-# Republic · CHAMBER 29 — V8.1 PLAYABILITY INTEGRATION
+# Federalis · CHAMBER 29 — V8.1 PLAYABILITY INTEGRATION
 
 **Internal incremental review package. No production merge, owner acceptance, production security clearance, release approval or spending.** Branch `freebuff/chamber-v8-playability-1217` starts from exact V8 final checkpoint `156f6d1efd98c27453448afc173e7e9ff5dcf71f` (#314, package manifest `3de1d4840793c3c0375c2f729e833a5b6eb2f183`, ZIP SHA-256 `86523598d02513f4dd701e6314dbab1aff9b5dbe9f6778339faa5f54fad9e488`). It preserves the frozen V7 and V8 packages and tooling and adds one separate V8.1 internal package.
 
@@ -57,7 +57,7 @@ All warm panel renders are far below the rubric P1 grade-3 target (p95 ≤ 33 ms
 
 ### P2 — 120-quarter endurance (OH / D / seed 42)
 
-`tools/perf-browser.js 120 OH D 42` → `docs/chamber-v81/perf-browser-{V7,V8,V81}.json`. Run against the source worktrees (`../chamber-v7`, `../chamber-v8-final`, this branch) because the packaged preview replaces `localStorage` with its isolated `republic.compare12` namespace; same gameplay/source tree as each frozen package.
+`tools/perf-browser.js 120 OH D 42` → `docs/chamber-v81/perf-browser-{V7,V8,V81}.json`. Run against the source worktrees (`../chamber-v7`, `../chamber-v8-final`, this branch) because the packaged preview replaces `localStorage` with its isolated `federalis.compare12` namespace; same gameplay/source tree as each frozen package.
 
 | Build | Quarter p50 | Quarter p95 | Tick p95 | Autosave p50 | Render p50 | Save size at Q100 | JS heap at Q100 (GC) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -75,7 +75,7 @@ Six exact autosave snapshot checkpoints passed per build; no page errors. V8 p95
 
 ## Single-extraction V8.1 ZIP
 
-- **Windows path:** `D:\Documents\Republic\Republic-worktrees\chamber-v8-playability\dist\Republic-Chamber-V8.1-1217.zip`
+- **Windows path:** `D:\Documents\Federalis\Federalis-worktrees\chamber-v8-playability\dist\Federalis-Chamber-V8.1-1217.zip`
 - **Size:** 38,294,341 bytes
 - **SHA-256:** `8a6de568960a9e61e3089149a7765000876d2e3963144cc7885f796f289a48f1`
 - **Manifest revision:** `5cdabbf682794bb077e31c98f8c1d4a3f43baf57` (V8.1 code/evidence commit; later branch commits change docs/tooling only, not the payload)
@@ -83,4 +83,4 @@ Six exact autosave snapshot checkpoints passed per build; no page errors. V8 p95
 - **Fresh extraction verification:** `qa-report/ch29-extract` passed 783 hashes, 14 Designs fields, Opening C lock, V7/V6/V5 preservation, CH19/CH22 national screens, CH27 playability and visible legislative guidance in the extracted package, shell/Executive hierarchy/People/Courts/Stories/Laws/Drafting + refinement interactions (exit 0).
 - **Representative screenshots:** `dist/ChamberV81/Screens/1440-original-legislature.jpg`, `1440-original-elections.jpg`, `1440-original-press.jpg`; `docs/chamber-v81/real-zoom/{Elections,Legislature,News}-1440-z200.jpg`; `docs/chamber-v81/review/national-A-{economy,justice,history,nation}.jpg`; ZIP copies under `Screens/1440-original-*.jpg`, `Screens/1440-national-*.jpg` and `Screens/1440-leg-original.jpg`.
 
-The frozen V7 ZIP (`../chamber-v7/dist/Republic-Chamber-V7-1216.zip`, SHA-256 `d3054220...`), V8 ZIP (`../chamber-v8-final/dist/Republic-Chamber-V8-Final-1217.zip`, SHA-256 `86523598...`) and all earlier packages remain untouched.
+The frozen V7 ZIP (`../chamber-v7/dist/Federalis-Chamber-V7-1216.zip`, SHA-256 `d3054220...`), V8 ZIP (`../chamber-v8-final/dist/Federalis-Chamber-V8-Final-1217.zip`, SHA-256 `86523598...`) and all earlier packages remain untouched.

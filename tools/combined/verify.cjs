@@ -2,7 +2,7 @@
 const fs=require("node:fs"),path=require("node:path"),os=require("node:os");
 const cp=require("node:child_process"),assert=require("node:assert/strict");
 const {build}=require("./build.cjs"),changes=require("./changes.json");
-const root=path.resolve(__dirname,"../.."), tmp=fs.mkdtempSync(path.join(os.tmpdir(),"republic-combined-"));
+const root=path.resolve(__dirname,"../.."), tmp=fs.mkdtempSync(path.join(os.tmpdir(),"federalis-combined-"));
 const out=path.join(tmp,"game");
 try {
  const hash=build(out);

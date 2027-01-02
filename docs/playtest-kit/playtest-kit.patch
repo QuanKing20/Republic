@@ -4,7 +4,7 @@ index 000000000..3732082ad
 --- /dev/null
 +++ b/QA/playtest/README.md
 @@ -0,0 +1,95 @@
-+# Republic — internal playtest (T10)
++# Federalis — internal playtest (T10)
 +
 +This folder is the playtest kit: one guide, one feedback page, one owner review page and one checker. It is for a small internal session. The game is not distributed, published or shared outside the project.
 +
@@ -30,7 +30,7 @@ index 000000000..3732082ad
 +## 3. Start the game
 +
 +1. Open this folder in File Explorer.
-+2. Double-click `Play Republic.cmd`. It builds `dist/Republic` from the game files and opens it in your browser.
++2. Double-click `Play Federalis.cmd`. It builds `dist/Federalis` from the game files and opens it in your browser.
 +3. Leave the game open in a window of 1440 wide or wider if you can. The game is desktop-first.
 +4. Keep `QA/playtest/feedback.html` open in a second tab, or open it after you stop playing.
 +
@@ -67,11 +67,11 @@ index 000000000..3732082ad
 +
 +1. Open `QA/playtest/feedback.html`.
 +2. Tick the consent box. Tick the notes box only if you want your words in the file.
-+3. Press **Export the file**. Your browser saves `republic-feedback-<time>.json`.
++3. Press **Export the file**. Your browser saves `federalis-feedback-<time>.json`.
 +4. Check it with one command:
 +
 +```
-+node tools/qa/playtest/feedback-export.js --kind=feedback --check republic-feedback-<time>.json
++node tools/qa/playtest/feedback-export.js --kind=feedback --check federalis-feedback-<time>.json
 +```
 +
 +5. Hand back the file. If the check prints an error, remove what it names and check again. The checker refuses anything that looks like an e-mail address, a home folder, a phone number or a link with a parameter.
@@ -189,12 +189,12 @@ index 000000000..14b5d5cc9
 +<head>
 +<meta charset="utf-8">
 +<meta name="viewport" content="width=device-width, initial-scale=1">
-+<title>Republic — owner artwork review</title>
++<title>Federalis — owner artwork review</title>
 +<link rel="stylesheet" href="kit.css">
 +</head>
 +<body>
 +<header class="top">
-+  <div class="kicker">Republic · owner review · internal</div>
++  <div class="kicker">Federalis · owner review · internal</div>
 +  <h1>Seven pictures in the game</h1>
 +  <p class="dim">Before and after at 1440 wide, the after copy at high density, and the numbers the studio measured. Say keep, hold or new for each one. The page sends nothing and writes one small file.</p>
 +</header>
@@ -240,14 +240,14 @@ index 000000000..1e71e7ddf
 --- /dev/null
 +++ b/QA/playtest/art-review.js
 @@ -0,0 +1,188 @@
-+// REPUBLIC — owner artwork review.
++// FEDERALIS — owner artwork review.
 +// Seven rows from model.js: the before capture, the after capture, the after
 +// capture at high density, the measured numbers and one verdict per picture.
 +// No request, no measurement, no upload.
 +(function () {
 +  "use strict";
-+  const M = window.REPUBLIC_PLAYTEST;
-+  const DRAFT_KEY = "republic.playtest.art-review/1";
++  const M = window.FEDERALIS_PLAYTEST;
++  const DRAFT_KEY = "federalis.playtest.art-review/1";
 +  const $ = (id) => document.getElementById(id);
 +  const make = (tag, cls, text) => {
 +    const n = document.createElement(tag);
@@ -368,7 +368,7 @@ index 000000000..1e71e7ddf
 +    const blob = new Blob([JSON.stringify(buildExport(), null, 1) + "\n"], { type: "application/json" });
 +    const a = document.createElement("a");
 +    a.href = URL.createObjectURL(blob);
-+    a.download = "republic-art-review-" + new Date().toISOString().slice(0, 10) + ".json";
++    a.download = "federalis-art-review-" + new Date().toISOString().slice(0, 10) + ".json";
 +    document.body.appendChild(a);
 +    a.click();
 +    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
@@ -439,12 +439,12 @@ index 000000000..9255cc852
 +<head>
 +<meta charset="utf-8">
 +<meta name="viewport" content="width=device-width, initial-scale=1">
-+<title>Republic — internal playtest feedback</title>
++<title>Federalis — internal playtest feedback</title>
 +<link rel="stylesheet" href="kit.css">
 +</head>
 +<body>
 +<header class="top">
-+  <div class="kicker">Republic · internal playtest · do not distribute</div>
++  <div class="kicker">Federalis · internal playtest · do not distribute</div>
 +  <h1>What did you find?</h1>
 +  <p class="dim">Eighteen statements in six areas, a few fixed facts about the session, and the one problem you would fix first. This page works offline and sends nothing.</p>
 +</header>
@@ -523,13 +523,13 @@ index 000000000..279f68b69
 --- /dev/null
 +++ b/QA/playtest/feedback.js
 @@ -0,0 +1,263 @@
-+// REPUBLIC internal playtest — feedback page.
++// FEDERALIS internal playtest — feedback page.
 +// Reads model.js, builds every control, keeps a local draft, writes one JSON
 +// file. It makes no request and reads nothing from the browser.
 +(function () {
 +  "use strict";
-+  const M = window.REPUBLIC_PLAYTEST;
-+  const DRAFT_KEY = "republic.playtest.draft/1";
++  const M = window.FEDERALIS_PLAYTEST;
++  const DRAFT_KEY = "federalis.playtest.draft/1";
 +  const $ = (id) => document.getElementById(id);
 +  const make = (tag, cls, text) => {
 +    const n = document.createElement(tag);
@@ -712,7 +712,7 @@ index 000000000..279f68b69
 +  });
 +
 +  $("export").addEventListener("click", () => {
-+    download("republic-feedback-" + stamp() + ".json", JSON.stringify(buildExport(), null, 1) + "\n");
++    download("federalis-feedback-" + stamp() + ".json", JSON.stringify(buildExport(), null, 1) + "\n");
 +    const s = $("status");
 +    s.textContent = "The file was saved by your browser. Send it back the way the guide says. No data left this page.";
 +    s.className = "status ok";
@@ -792,7 +792,7 @@ index 000000000..6f34b16f7
 --- /dev/null
 +++ b/QA/playtest/kit.css
 @@ -0,0 +1,125 @@
-+/* REPUBLIC internal playtest kit. No web font, no image, no request. */
++/* FEDERALIS internal playtest kit. No web font, no image, no request. */
 +:root {
 +  --ink: #f2ece0;
 +  --ink-dim: #b9b2a4;
@@ -924,7 +924,7 @@ index 000000000..62dc824ec
 +++ b/QA/playtest/model.js
 @@ -0,0 +1,255 @@
 +// ---------------------------------------------------------------------------
-+// REPUBLIC — internal playtest model.
++// FEDERALIS — internal playtest model.
 +//
 +// One file holds every question, every fixed choice and every capture the two
 +// pages show. The pages build themselves from it, and the export checker and
@@ -940,7 +940,7 @@ index 000000000..62dc824ec
 +(function (root, factory) {
 +  const api = factory();
 +  if (typeof module === "object" && module.exports) module.exports = api;
-+  else root.REPUBLIC_PLAYTEST = api;
++  else root.FEDERALIS_PLAYTEST = api;
 +})(typeof self !== "undefined" ? self : this, function () {
 +  "use strict";
 +
@@ -1141,7 +1141,7 @@ index 000000000..62dc824ec
 +  // The export shape. Nothing outside these keys is accepted, so a private
 +  // field cannot travel by accident: it would fail the check, not pass it.
 +  const FEEDBACK_SCHEMA = {
-+    schema: "republic.playtest.feedback/1",
++    schema: "federalis.playtest.feedback/1",
 +    top: ["schema", "at", "consent", "session", "areas", "biggest", "notes"],
 +    areas: SECTIONS.map(function (s) { return s.id; }),
 +    session: SESSION.map(function (s) { return s.id; }),
@@ -1150,7 +1150,7 @@ index 000000000..62dc824ec
 +  };
 +
 +  const ART_SCHEMA = {
-+    schema: "republic.playtest.art-review/1",
++    schema: "federalis.playtest.art-review/1",
 +    top: ["schema", "at", "consent", "verdicts"],
 +    rowKeys: ["screen", "scene", "asset", "verdict", "note"],
 +    noteMax: 300
@@ -1249,7 +1249,7 @@ index 000000000..fe263bed0
 +- `node tools/qa/playtest/feedback-export.js --kind=feedback --check <file>` — `{"ok":true,"errors":[],"warnings":[]}`.
 +- `node tools/qa/playtest/feedback-export.js --kind=art --check <file>` — `{"ok":true,"errors":[],"warnings":[]}`.
 +- `--summary` prints a six-row table with means, "not seen" counts and the first problem.
-+- `node tools/package.js` — the playtest package builds: `dist/Republic` 17 MB, 588 files, `index.html`, `src`, `assets`, `HOW_TO_PLAY.txt` only. No `QA/`, `tools/` or `tests/` path is in it, so a tester cannot read the answers by accident. `dist/` stays out of git.
++- `node tools/package.js` — the playtest package builds: `dist/Federalis` 17 MB, 588 files, `index.html`, `src`, `assets`, `HOW_TO_PLAY.txt` only. No `QA/`, `tools/` or `tests/` path is in it, so a tester cannot read the answers by accident. `dist/` stays out of git.
 +
 +## What was not done
 +
@@ -1426,7 +1426,7 @@ index 000000000..798cf7087
 +  let v = X.validateFeedback(d);
 +  assert.equal(v.ok, false);
 +  assert.ok(v.errors.some((e) => /private data \(email\)/.test(e)));
-+  d.notes.graphics = "saved in C:\\Users\\sam\\Documents\\republic.json";
++  d.notes.graphics = "saved in C:\\Users\\sam\\Documents\\federalis.json";
 +  v = X.validateFeedback(d);
 +  assert.equal(v.ok, false);
 +  assert.ok(v.errors.some((e) => /private data \(home-path\)/.test(e)));
@@ -1461,7 +1461,7 @@ index 000000000..798cf7087
 +
 +test("the guide states the rules the kit depends on", () => {
 +  const guide = read(path.join(KIT, "README.md"));
-+  ["consent", "private", "spoiler", "not shared", "Play Republic.cmd"].forEach((w) => {
++  ["consent", "private", "spoiler", "not shared", "Play Federalis.cmd"].forEach((w) => {
 +    assert.ok(guide.toLowerCase().includes(w.toLowerCase()), "guide must mention " + w);
 +  });
 +});
@@ -1474,7 +1474,7 @@ index 000000000..f1282eef0
 +#!/usr/bin/env node
 +"use strict";
 +// ---------------------------------------------------------------------------
-+// REPUBLIC playtest export checker.
++// FEDERALIS playtest export checker.
 +//
 +//   node tools/qa/playtest/feedback-export.js --kind=feedback --check  file.json
 +//   node tools/qa/playtest/feedback-export.js --kind=feedback --summary file.json

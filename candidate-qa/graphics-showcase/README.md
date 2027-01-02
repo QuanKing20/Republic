@@ -11,7 +11,7 @@ To rederive this candidate after an authorized graphics change, use `node candid
 
 ## Actual browser evidence
 
-Run `node candidate-qa/graphics-showcase/verify-graphics.cjs desktop-preview`, then with the pinned Playwright dependency available run `REPUBLIC_FRAME_LOG=1 node candidate-qa/graphics-showcase/graphics-review.cjs desktop-preview`.
+Run `node candidate-qa/graphics-showcase/verify-graphics.cjs desktop-preview`, then with the pinned Playwright dependency available run `FEDERALIS_FRAME_LOG=1 node candidate-qa/graphics-showcase/graphics-review.cjs desktop-preview`.
 
 The review creates an actual Ohio career, advances one quarter and imports the same serialized save into two fresh browser contexts. The `graphics=off` query disables only this new layer; the normal context enables it. Twelve native 1440×1000 frames document six before/after pairs. No screenshot compositing, replacement art or invented chart values is used.
 

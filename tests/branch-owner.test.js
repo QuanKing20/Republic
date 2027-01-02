@@ -48,7 +48,7 @@ test("unclaimed, staged, malformed, detached and locally locked work fail closed
  fail(a,...opts);pass(a,"--claim=qa-1");
  fs.writeFileSync(path.join(a,"private.txt"),"fixture");git(a,"add","private.txt");
  assert.match(fail(a,...opts),/staged/);git(a,"restore","--staged","private.txt");
- const lock=path.join(a,".git","republic-checkpoint.lock");fs.mkdirSync(lock);
+ const lock=path.join(a,".git","federalis-checkpoint.lock");fs.mkdirSync(lock);
  assert.match(fail(a,...opts),/EEXIST/);fs.rmdirSync(lock);
  pass(a,...opts);assert.equal(git(a,"ls-files","private.txt"),"");
  const f=path.join(a,"docs/CHECKPOINT.json");fs.writeFileSync(f,"{");

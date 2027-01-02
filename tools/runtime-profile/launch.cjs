@@ -1,8 +1,8 @@
 "use strict";
 // Local-only development profile. Historical root source/evidence remains untouched.
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),http=require("node:http"),cp=require("node:child_process"),assert=require("node:assert/strict");
-const MANIFEST_PIN="5fc111229b987c3ad87436100008113d411da6b7692ce77fc16cfc612a8ac5bc";
-const IMPORT_PIN="6af981a84ba3616018970466fd823d3dfa6f8650774416a1e44c5df6ee6f36ae";
+const MANIFEST_PIN="9262f42952ca570e1b538f56c89605a68f8c3ce56584c78ba5f5479ce5dcb792";
+const IMPORT_PIN="18581799369d961a7298368df31f049307aede52f51fc4a1d1335d3723012d8d";
 const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
 const gitBlob=b=>crypto.createHash("sha1").update(Buffer.from("blob "+b.length+"\0")).update(b).digest("hex");
 function lf(b){
@@ -23,22 +23,17 @@ function readSafe(root,relative){
 }
 function manifest(profileDir){
  const raw=lf(readSafe(fs.realpathSync(profileDir),"manifest.json"));assert.equal(sha(raw),MANIFEST_PIN,"Runtime profile manifest pin mismatch");
- const m=JSON.parse(raw);assert.equal(m.schema,"republic.runtime-profile/1");
+ const m=JSON.parse(raw);assert.equal(m.schema,"federalis.runtime-profile/1");
  // The original manifest still authenticates all historical base files.
  // Verify the import profile before applying the successor overlays.
  const next=lf(readSafe(fs.realpathSync(profileDir),"manifest-import.json"));
  assert.equal(sha(next),IMPORT_PIN,"Import profile manifest pin mismatch");
  const imports=JSON.parse(next);
- assert.equal(imports.schema,"republic.import-profile/1");
+ assert.equal(imports.schema,"federalis.import-profile/1");
  assert.equal(imports.parentSha256,MANIFEST_PIN);
- // Worker recovery and Continue ordering retain the original base pins.
- m.files["src/save-browser.js"].overlaySha256="ecf100a65140d2863d87765ab00924851cf23520e191b668d9a72e0791e6debe";
- m.files["src/menu.js"].overlaySha256="67863c98e69e253ec4dece29ebf80854e32ac3e39834b49cfb32335aadb31e7d";
- // Extend the verified profile in memory. Keep its original manifest and
- // historical save adapter intact for baseline and package comparisons.
  m.files["src/save-store.js"]={
-  baseSha256:"bdcfe747eabfdb47e9ad331fd13f7883d5889b547e60417ee40bf92066fb1333",
-  overlaySha256:"55b601210abe302ccbfa430efe1f4be12b1a2a046d32dd30dfd92fa69a86757c"
+  baseSha256:"8a60efa1e8d19e8cc43722865ea6c6b5780afbd653844815437329549ad12f81",
+  overlaySha256:"aae7d85d5b9eb9f98d2307b5696edb051e430a3476f305f3a269b9e83fe42d9c"
  };
  return m
 }
@@ -114,5 +109,5 @@ if(desktop)assert.equal(power,"off","Desktop uses original arithmetic");
  return {url,origin,receipt:snap.receipt,server,listen:()=>new Promise((resolve,reject)=>{server.once("error",reject);server.listen(port,"127.0.0.1",()=>{server.removeListener("error",reject);resolve(url)})})}
 }
 function parseArgs(a){assert.ok(a.length===new Set(a).size&&a.every(x=>["--baseline","--no-ui","--sync","--power=off","--power=partition","--power=scalar","--power=hybrid"].includes(x))&&a.filter(x=>x.startsWith("--power=")).length<=1,"Options: --baseline OR --no-ui --sync --power=off|partition|scalar|hybrid");return {baseLine:a.includes("--baseline"),ui:!a.includes("--no-ui"),worker:!a.includes("--sync"),power:a.find(x=>x.startsWith("--power="))?.split("=")[1]||"off"}}
-if(require.main===module){try{const lab=start(path.resolve(__dirname,"../.."),parseArgs(process.argv.slice(2)));lab.listen().then(url=>console.log("Republic isolated repository runtime profile; dedicated test profile only. Original source retained.\n"+url+"\nSnapshot "+lab.receipt.hash+" ("+lab.receipt.files+" files)")).catch(e=>{console.error(e.message);process.exitCode=1})}catch(e){console.error(e.message);process.exitCode=1}}
+if(require.main===module){try{const lab=start(path.resolve(__dirname,"../.."),parseArgs(process.argv.slice(2)));lab.listen().then(url=>console.log("Federalis isolated repository runtime profile; dedicated test profile only. Original source retained.\n"+url+"\nSnapshot "+lab.receipt.hash+" ("+lab.receipt.files+" files)")).catch(e=>{console.error(e.message);process.exitCode=1})}catch(e){console.error(e.message);process.exitCode=1}}
 module.exports={start,snapshot,parseArgs,manifest,sha,gitBlob};

@@ -65,7 +65,7 @@ function stopOldNode({platform=process.platform,exec=(f,a)=>cp.execFileSync(f,a,
  try{
   const pid=parseNetstat(exec("netstat",["-ano","-p","tcp"]),port);if(!pid)return false;
   const name=exec("tasklist",["/FI","PID eq "+pid,"/FO","CSV","/NH"]);if(!/^"node\.exe"/i.test(String(name).trim())){note("The program on the game's address is not Node, so it was left alone.");return false}
-  // Other Node programs may run on this computer: stop it only if its command line shows it is Republic's launcher.
+  // Other Node programs may run on this computer: stop it only if its command line shows it is Federalis's launcher.
   const line=String(exec("powershell",["-NoProfile","-Command","(Get-CimInstance Win32_Process -Filter 'ProcessId="+pid+"').CommandLine"]));
   if(!(/runtime-profile/i.test(line)&&/desktop\.cjs/i.test(line))){note("A different Node program is using the game's address, so it was left alone. Close that program, or restart the computer, then start Federalis again.");return false}
   exec("taskkill",["/PID",String(pid),"/F"]);return true;
@@ -92,25 +92,35 @@ function askYesNo(q){
   rl.question(q+" [Y/N] ",a=>{rl.close();resolve(/^y/i.test(String(a).trim()))});
  });
 }
+// The running game may be a copy from before the name Federalis: it answers under /__republic/ instead.
+async function askRunning(probeFn){
+ for(const name of ["federalis","republic"]){
+  const r=await probeFn("/__"+name+"/status");if(!r)return {up:false,info:null,name};
+  let info=null;try{info=r.status===200?JSON.parse(r.body):null}catch(e){}
+  if(info&&info.app===name)return {up:true,info,name};
+ }
+ return {up:true,info:null,name:"federalis"};
+}
+const stopRunning=(probeFn,name)=>probeFn("/__"+name+"/stop",{method:"POST",headers:{["x-"+name+"-stop"]:"1"}});
 // Returns "switched" (port free, start again), "same" (this build already runs), or "declined".
 async function handleBusy(build,{probeFn=probe,stopOld=a=>stopOldNode(a),ask=askYesNo,log=console.log,wait=sleep}={}){
- const r=await probeFn("/__republic/status");let info=null;try{info=r&&r.status===200?JSON.parse(r.body):null}catch(e){}
- if(info&&info.app==="republic"&&info.build===build){log("Federalis (build "+build+") is already running. Opening it again. Nothing was changed.");return "same"}
- const what=info&&info.app==="republic"?"another version of Federalis (build "+info.build+"; this one is build "+build+")":"an older version of Federalis, or another program,";
+ const {info,name}=await askRunning(probeFn);
+ if(info&&info.app==="federalis"&&info.build===build){log("Federalis (build "+build+") is already running. Opening it again. Nothing was changed.");return "same"}
+ const what=info?"another version of Federalis (build "+info.build+"; this one is build "+build+")":"an older version of Federalis, or another program,";
  log("\n"+what.charAt(0).toUpperCase()+what.slice(1)+" is still running in a different black window.\nYour saved careers are NOT affected: they live in your browser, not in this window.");
- // A running Republic can be replaced without asking: the game server holds no saves (careers live in the browser), and the open tab says so and reloads on F5.
- const known=info&&info.app==="republic"&&info.stop;
+ // A running Federalis can be replaced without asking: the game server holds no saves (careers live in the browser), and the open tab says so and reloads on F5.
+ const known=info&&info.stop;
  if(known)log("Switching to this version now. The old tab will tell you to press F5; its careers were already saved in your browser.");
  const yes=known||await ask("Close the running one and start this version instead?");
  if(!yes){log("Nothing was changed. Close the other black window (or press Ctrl+C in it), then start this again.");return "declined"}
  let stopped=false;
- if(info&&info.stop){const s=await probeFn("/__republic/stop",{method:"POST",headers:{"x-republic-stop":"1"}});stopped=!!(s&&s.status===200)}
+ if(info&&info.stop){const s=await stopRunning(probeFn,name);stopped=!!(s&&s.status===200)}
  if(!stopped)stopped=stopOld({note:m=>log(m)});
  if(!stopped){log("Nothing was closed. If it is an older Federalis window, close that black window by hand (click it, press Ctrl+C), then start this again.");return "declined"}
- for(let i=0;i<20;i++){await wait(250);if(!(await probeFn("/__republic/status")))return "switched"}
+ for(let i=0;i<20;i++){await wait(250);if(!(await probeFn("/__federalis/status")))return "switched"}
  log("The old window is still shutting down. Wait a few seconds and start this again.");return "declined";
 }
-async function run(args,{root=path.resolve(__dirname,"../.."),startRuntime=startDesktop,open=openBrowser,log=console.log,busy=b=>handleBusy(b,{log}),idleMs=Number(process.env.REPUBLIC_IDLE_MS)||10*60*1000}={}){
+async function run(args,{root=path.resolve(__dirname,"../.."),startRuntime=startDesktop,open=openBrowser,log=console.log,busy=b=>handleBusy(b,{log}),idleMs=Number(process.env.FEDERALIS_IDLE_MS)||10*60*1000}={}){
  const opt=parseDesktopArgs(args);
  if(opt.help){log("Federalis desktop candidate: double-click PLAY-FEDERALIS.cmd or npm start.\n--rollback keeps IndexedDB on the same origin, disables retained renderer and save worker.\n--no-open prints the local URL without opening a browser.\n--foreground keeps the game in this window (Ctrl+C stops it); --stop stops a running game.\nLegacy file:// saves require explicit export/import. Node 22+ and the extracted folder required.");return null}
  assert.ok(Number(process.versions.node.split(".")[0])>=22,"Node 22+ required");
@@ -157,26 +167,26 @@ async function launch(args,{root=path.resolve(__dirname,"../.."),check=r=>snapsh
  if(opt.child){try{return await run(args,{root,open,log,busy})}catch(e){logLine(root,"could not start: "+friendlyStartError(e));process.exitCode=isFatal(e)?3:1;return null}}
  if(!open)open=opt.tab?openBrowser:openApp;
  if(opt.help||opt.foreground)return run(args.filter(a=>a!=="--foreground"),{root,open,log,busy});
- if(opt.stop){const r=await probeFn("/__republic/stop",{method:"POST",headers:{"x-republic-stop":"1"}});log(r&&r.status===200?"Federalis was stopped. Your saved careers are untouched.":"No Federalis game is running (or it is an older version: close its black window).");return null}
+ if(opt.stop){const r=await stopRunning(probeFn,(await askRunning(probeFn)).name);log(r&&r.status===200?"Federalis was stopped. Your saved careers are untouched.":"No Federalis game is running (or it is an older version: close its black window).");return null}
  const build=INVENTORY_SHA.slice(0,8),url="http://127.0.0.1:"+PORT+"/";
  assert.ok(Number(process.versions.node.split(".")[0])>=22,"Node 22+ required");
  try{check(root)}catch(e){logLine(root,"refused to start: "+friendlyStartError(e));throw Error(friendlyStartError(e))}
- if(await probeFn("/__republic/status")){
+ if(await probeFn("/__federalis/status")){
   const outcome=await busy(build);
   if(outcome==="same"){if(!opt.noOpen)open(url);return null}
   if(outcome!=="switched")throw Error("Federalis was not started. No browser opened, and no other save address was chosen.");
  }
- if(!(await probeFn("/__republic/status"))&&!(await free())){logLine(root,"port "+PORT+" is used by another program");throw Error(PORT_MSG)}
+ if(!(await probeFn("/__federalis/status"))&&!(await free())){logLine(root,"port "+PORT+" is used by another program");throw Error(PORT_MSG)}
  const sargs=[__filename,"--serve",...(opt.rollback?["--rollback"]:[])];
  log("Starting Federalis…");
  let up=false,died=false,exitCode=null;
- const waitUp=async n=>{for(let i=0;i<n&&!up&&!died;i++){await wait(250);const r=await probeFn("/__republic/status");try{up=!!(r&&r.status===200&&JSON.parse(r.body).build===build)}catch(e){}}};
+ const waitUp=async n=>{for(let i=0;i<n&&!up&&!died;i++){await wait(250);const r=await probeFn("/__federalis/status");try{up=!!(r&&r.status===200&&JSON.parse(r.body).build===build)}catch(e){}}};
  // Checking thousands of files can take over a minute. Never race a live supervisor with a second one.
  const child=spawn(process.execPath,sargs,{detached:true,stdio:"ignore",windowsHide:true});
  if(child.once){child.once("exit",code=>{if(!up){died=true;exitCode=code}});child.once("error",()=>{died=true})}child.unref();
  await waitUp(tries);
  if(!up&&exitCode===0){log("Federalis closed during startup.");return null}
- if(!up&&died&&exitCode!==3&&process.platform==="win32"&&!process.env.REPUBLIC_NO_WMI){died=false;wmiStart(process.execPath,sargs,spawn,()=>{died=true});await waitUp(tries)}
+ if(!up&&died&&exitCode!==3&&process.platform==="win32"&&!process.env.FEDERALIS_NO_WMI){died=false;wmiStart(process.execPath,sargs,spawn,()=>{died=true});await waitUp(tries)}
  if(!up){const why=lastLog(root);throw Error("The game did not start."+(why?" The launcher log (launcher-log.txt, next to this program) says: "+why.replace(/^\S+\s+/,""):" Run PLAY-FEDERALIS.cmd --foreground to see the reason."))}
  log("Federalis is running (build "+build+") at "+url+"\nYou can close this window: the game keeps running in the background. It stops by itself ten minutes after you close the game tab,\nwhen you use Exit in the game, or with PLAY-FEDERALIS.cmd --stop. Your saved careers live in your browser and are never moved.");
  if(!opt.noOpen)open(url);

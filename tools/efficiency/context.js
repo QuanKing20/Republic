@@ -31,19 +31,19 @@ function brief([lane,scope,coord,knowledge,db,mode]) {
   const actor = ACTORS[lane], spec = SCOPES[scope];
   const root = pinned(coord,PILOT,["tools/coordination"]);
   const cache = path.join(process.env.LOCALAPPDATA || path.join(os.homedir(),".local","state"),
-    "Republic","Efficiency","coordination",lane,"cache");
+    "Federalis","Efficiency","coordination",lane,"cache");
   const env = {...process.env};
-  delete env.REPUBLIC_DEV; delete env.REPUBLIC_COORD_STORE;
+  delete env.FEDERALIS_DEV; delete env.FEDERALIS_COORD_STORE;
   const output = {advisory:true,lane,scope,route:spec.route,repoFiles:spec.paths,coordinationRevision:PILOT};
   try {
     output.registry = cappedExec(process.execPath,[path.join(root,"tools/coordination/cli.js"),"context","--as="+actor,
-      "--store=git:https://github.com/QuanKing20/Republic.git#coordination/registry","--cache="+cache],{cwd:root,env});
+      "--store=git:https://github.com/QuanKing20/Federalis.git#coordination/registry","--cache="+cache],{cwd:root,env});
   } catch { output.registryStatus = "unavailable; inspect the ledger before relying on assignments"; }
   if (knowledge) {
     try {
-      const repo = pinned(knowledge,KNOWLEDGE,["tools/qa/republic-knowledge.py"]);
+      const repo = pinned(knowledge,KNOWLEDGE,["tools/qa/federalis-knowledge.py"]);
       if (!fs.statSync(db).isFile()) throw Error("Expected an indexed database");
-      const args = [path.join(repo,"tools/qa/republic-knowledge.py"),"--repo",path.resolve(__dirname,"../.."),"--db",path.resolve(db),
+      const args = [path.join(repo,"tools/qa/federalis-knowledge.py"),"--repo",path.resolve(__dirname,"../.."),"--db",path.resolve(db),
         "brief",spec.topic,"--limit","4","--max-chars","3500"];
       const query = extra => cappedExec("python",[...args,...extra],{cwd:repo,env});
       if (mode==="semantic") {

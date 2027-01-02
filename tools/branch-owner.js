@@ -11,11 +11,11 @@ function lane(){
   const ref=git("symbolic-ref","HEAD"), branch=ref.replace(/^refs\/heads\//,"");
   check(ref.startsWith("refs/heads/")&&branch.includes("/")&&!/^(main|master|release|production|chatgpt\/integrated-alpha|chatgpt\/playable-integration-candidate)(\/|$)/i.test(branch),"Use an isolated development branch");
   const key=digest(branch),dir=git("rev-parse","--absolute-git-dir");
-  return {branch,ref,key,dir,file:path.join(dir,"republic-owner-"+key+".json"),head:git("rev-parse","HEAD")};
+  return {branch,ref,key,dir,file:path.join(dir,"federalis-owner-"+key+".json"),head:git("rev-parse","HEAD")};
 }
 function marker(l){
   check(git("rev-parse","--is-shallow-repository")==="false","Ownership requires full branch history");
-  const prefix="Republic-Writer-v1 "+l.key+" ";
+  const prefix="Federalis-Writer-v1 "+l.key+" ";
   const line=git("log","--first-parent","-1","--format=%s","--grep=^"+prefix);
   if(!line)return null;
   check(line.startsWith(prefix),"Invalid writer record");
@@ -61,7 +61,7 @@ function change(l,o){
     check(verify(l,owner).tip===l.head,"Publish outstanding work before release");
   }
   const data={action:claim?"claim":"release",branch:l.branch,owner,id:claim?randomUUID():old.id};
-  const msg="Republic-Writer-v1 "+l.key+" "+JSON.stringify(data);
+  const msg="Federalis-Writer-v1 "+l.key+" "+JSON.stringify(data);
   const sha=git("commit-tree",git("rev-parse",l.head+"^{tree}"),"-p",l.head,"-m",msg);
   publish(l,sha);
   git("update-ref",l.ref,sha,l.head);
@@ -69,7 +69,7 @@ function change(l,o){
   console.log(data.action,owner,l.branch,sha);
 }
 function guarded(o,callback){
-  const l=lane(),lock=path.join(l.dir,"republic-checkpoint.lock");
+  const l=lane(),lock=path.join(l.dir,"federalis-checkpoint.lock");
   fs.mkdirSync(lock);
   try{
     if(o.claim||o.release){

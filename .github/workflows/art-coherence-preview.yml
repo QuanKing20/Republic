@@ -35,7 +35,7 @@ jobs:
       - run: node tools/qa/gui/art-coherence-preview.js
       - run: node tools/qa/gui/gameplay-art-preview.js
         env:
-          REPUBLIC_VIEW_PROFILE: desktop
+          FEDERALIS_VIEW_PROFILE: desktop
       - if: github.ref_name != 'chatgpt/art-coherence-preview'
         run: |
           node tools/qa/local-vision-playtest.js --self-test
@@ -90,7 +90,7 @@ jobs:
       - run: node tools/qa/office-audit.js --tag=integrated-preview
       - run: node tools/qa/office-shots.js --tag=integrated-preview
         env:
-          REPUBLIC_VIEW_PROFILE: desktop
+          FEDERALIS_VIEW_PROFILE: desktop
       - name: Check actual role interactions
         run: |
           node - <<'NODE'

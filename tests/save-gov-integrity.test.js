@@ -46,7 +46,7 @@ test("the runner exercises the defect, can fail, and measures the real page", ()
 
 test("the evidence was measured on this revision and rejected nothing", () => {
   const e = ev();
-  assert.equal(e.schema, "republic.save.gov-integrity/1");
+  assert.equal(e.schema, "federalis.save.gov-integrity/1");
   assert.match(e.head, /^[0-9a-f]{40}$/);
   assert.match(e.base.revision, /^[0-9a-f]{40}$/);
   for (const [k, s] of Object.entries(e.source)) {

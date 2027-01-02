@@ -1,10 +1,10 @@
 "use strict";
 // GRAPHICS RECOVERY 10 — consolidated comparison v3 preview adapter.
-// Each comparison build keeps its own save namespace (republic.compare07.*) so normal careers and both earlier
-// preview namespaces (republic.compare06.* and republic.compare05.*) are never overwritten. Earlier preview saves
+// Each comparison build keeps its own save namespace (federalis.compare07.*) so normal careers and both earlier
+// preview namespaces (federalis.compare06.* and federalis.compare05.*) are never overwritten. Earlier preview saves
 // can be copied into this namespace only by an explicit user action (Designs -> Import previous preview save).
-const COMPARE_PREFIX = "republic.compare07.";
-const COMPARE_PREV_PREFIXES = ["republic.compare06.", "republic.compare05."];
+const COMPARE_PREFIX = "federalis.compare07.";
+const COMPARE_PREV_PREFIXES = ["federalis.compare06.", "federalis.compare05."];
 const comparisonStorage=Object.freeze({
  getItem:k=>window.localStorage.getItem(COMPARE_PREFIX+k),
  setItem:(k,v)=>window.localStorage.setItem(COMPARE_PREFIX+k,v),
@@ -37,7 +37,7 @@ const Preview=(()=>{
   executive:execValue(query.get("executive")||query.get("ex")||query.get("exg"))
  };
  fields.forEach((f,i)=>{if(overrides[f]&&valid[f].includes(overrides[f]))values[i]=overrides[f]});
- const previousNamespaces=[["republic.compare06.","V2 preview (compare06)"],["republic.compare05.","Earlier preview (compare05)"]];
+ const previousNamespaces=[["federalis.compare06.","V2 preview (compare06)"],["federalis.compare05.","Earlier preview (compare05)"]];
  function previousSlots(){
   const slots=[];
   for(const [prefix,label] of previousNamespaces){

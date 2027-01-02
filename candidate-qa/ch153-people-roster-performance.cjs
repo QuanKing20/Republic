@@ -85,7 +85,7 @@ const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.flo
     const end = await p.evaluate(() => ({ q: G.n.q, r: R, save: saveText() }));
     assert.deepEqual(end, start, "People presentation and scrolling do not change save or RNG");
     assert.deepEqual(errors, [], "no page errors");
-    const receipt = { schema: "republic.ch153.people-roster-performance/1", root, viewport: "1440x900", shape, cycles, medianRenderSyncMs: median(cycles.map(c => c.sync)), medianRenderPaintedMs: median(cycles.map(c => c.painted)), bottom, saveRngParity: true, errors };
+    const receipt = { schema: "federalis.ch153.people-roster-performance/1", root, viewport: "1440x900", shape, cycles, medianRenderSyncMs: median(cycles.map(c => c.sync)), medianRenderPaintedMs: median(cycles.map(c => c.painted)), bottom, saveRngParity: true, errors };
     if (out) { fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(receipt, null, 2) + "\n"); }
     console.log("PASS", JSON.stringify({ shape: { rows: shape.rows, nodes: shape.nodes, markup: shape.markup, contentVisibility: shape.contentVisibility, rowHeight: shape.rowHeight, listScrollHeight: shape.listScrollHeight }, medianRenderSyncMs: receipt.medianRenderSyncMs, medianRenderPaintedMs: receipt.medianRenderPaintedMs, bottom, saveRngParity: true, errors }));
   } finally {

@@ -5,13 +5,13 @@
 - Branch: `freebuff/consolidated-desktop-comparison-1218`
 - Base: `bcaaafd0f857ba99747239e6de187e2673faaf83` (#349 CH61-R1, on V8.4.2 #345 CH58 `a78f29c4`)
 - Corrected CH63 pin: `1a05550fe7d56157602e775a67295b3f81260a7a` (#350 CH63-R1; includes CH59-R2 `ccd4c8eef3855bf22e3cd7134d2acfe2700ee994` and CH52 `ba6473c41dc57a84904906a55f5de712b47a2c97`)
-- ZIP: `dist/Republic-Consolidated-Desktop-Internal-1218.zip` — **18,681,062 bytes**, SHA-256 **`3b45743ea6df62fd509290e56abdd523aa3bf2667f4c7dd33d68aaae6564b1e1`**, 718 entries, 0 nested ZIPs, one extraction yields the folder `Republic-Consolidated-Desktop-Internal-1218/` with `LAUNCH.html` and `Game/index.html`
+- ZIP: `dist/Federalis-Consolidated-Desktop-Internal-1218.zip` — **18,681,062 bytes**, SHA-256 **`3b45743ea6df62fd509290e56abdd523aa3bf2667f4c7dd33d68aaae6564b1e1`**, 718 entries, 0 nested ZIPs, one extraction yields the folder `Federalis-Consolidated-Desktop-Internal-1218/` with `LAUNCH.html` and `Game/index.html`
 - Manifest: `docs/ch65/manifest.json` (copy of package `CH65-MANIFEST.json`), index SHA-256 `f51a5627e116622527d90d25f824311b5286d9d346f0287fe9341b9431dc3be1`
 - Production `src/`, root `index.html` and `assets/` are unchanged; the CH65 build works only in `dist/ChamberV845` and refuses on frozen-file mismatch.
 
 ## How to run (plain steps)
 
-1. Extract `Republic-Consolidated-Desktop-Internal-1218.zip` once to a new folder (no nested archive).
+1. Extract `Federalis-Consolidated-Desktop-Internal-1218.zip` once to a new folder (no nested archive).
 2. Open `LAUNCH.html` to choose one of 16 modes, or open `Game/index.html` directly for the all-off default.
 3. The launcher does not choose a winner. Modes: Default (all off), People A/B/C, People A + catalog v2, Elections A/B/C, Office A/B/C, CH59 A/B, CH52, CH63 (CH52+CH59), CH58.
 4. Query switches: `?ch58=on`, `?ch57=A|B|C`, `?ch57cat=1`, `?elx=1|2|3`, `?ofx=1|2|3`, `?ch59=on&ch59v=A|B`, `?ch52=on`, `?ch63=on`.
@@ -44,7 +44,7 @@
 
 Raw capture metadata: `docs/ch65/captures.json`. Package receipt: `docs/ch65/package.json`. Focused tests: `tests/chamber-ch65-consolidated.test.js` (7/7 pass locally).
 
-**Hosted gates:** see the draft PR and #63/#65 comments for exact run IDs/results. The `ch65-comparison-package` workflow builds the layers, packages the ZIP and runs the focused test; it uploads `republic-ch65-consolidated-desktop` if the run succeeds. Do not treat this local evidence as hosted CI or as owner acceptance.
+**Hosted gates:** see the draft PR and #63/#65 comments for exact run IDs/results. The `ch65-comparison-package` workflow builds the layers, packages the ZIP and runs the focused test; it uploads `federalis-ch65-consolidated-desktop` if the run succeeds. Do not treat this local evidence as hosted CI or as owner acceptance.
 
 ## Visual review — per-screen defects and observations
 

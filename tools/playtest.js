@@ -1,7 +1,7 @@
 // Graphical playtest: drives the real game in Chromium like a player and saves screenshots to ./qa/screenshots.
 // Usage: node tools/playtest.js   (needs Playwright + Chromium; the game itself needs neither.)
 const { chromium } = require("playwright"), path = require("path"), fs = require("fs"), assert = require("node:assert/strict"), { pathToFileURL } = require("node:url");
-const out = path.resolve(process.env.REPUBLIC_PLAYTEST_OUT || path.join(__dirname, "..", "qa", "screenshots")); fs.mkdirSync(out, { recursive: true });
+const out = path.resolve(process.env.FEDERALIS_PLAYTEST_OUT || path.join(__dirname, "..", "qa", "screenshots")); fs.mkdirSync(out, { recursive: true });
 const url = pathToFileURL(path.join(__dirname, "..", "index.html")).href, log = [], errs = [];
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1440, height: 900 } });

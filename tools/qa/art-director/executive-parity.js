@@ -233,7 +233,7 @@ function read() {
   for (const [name, f] of Object.entries(SOURCE)) if (!fs.existsSync(path.join(TREE, f))) throw new Error("source missing: " + f);
   const source = Object.fromEntries(Object.entries(SOURCE).map(([k, f]) => [k, { file: f, gitBlob: blob(path.join(TREE, f)) }]));
   const evidence = {
-    schema: "republic.art.executive-polish/2",
+    schema: "federalis.art.executive-polish/2",
     at: new Date().toISOString(),
     screen: "Executive (preview desk)",
     role: BASELINE ? "baseline" : "polished",

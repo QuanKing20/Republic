@@ -296,3 +296,11 @@
 /* The night is already on screen: a redraw for the next batch plays no entrance again (nightview.js). */
 .night.nv-up{animation:none !important}
 .night.nv-told :is(.nva-result,.nva-result *){animation:none !important}
+
+
+/* Give the winner a whole line before the portrait and final stamp on small screens. */
+@media(max-width:560px){
+ html body .night.nv-a .nva-result .nva-result-head{gap:14px;align-items:center}
+ html body .night.nv-a .nva-result .nva-result-head>div:first-child{flex:1 0 100%}
+ html body .night.nv-a .nva-result .nva-result-head>.nva-face{width:84px!important;height:84px!important}
+}

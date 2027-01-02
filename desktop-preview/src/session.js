@@ -20,7 +20,7 @@
   }
   if(!HTTP)return;
   let built=null,fails=0,down=false;
-  const ask=()=>fetch("/__republic/status",{cache:"no-store",headers:{"x-republic-page":"1"}}).then(r=>{if(!r.ok)throw Error("status "+r.status);return r.json()});
+  const ask=()=>fetch("/__federalis/status",{cache:"no-store",headers:{"x-federalis-page":"1"}}).then(r=>{if(!r.ok)throw Error("status "+r.status);return r.json()});
   const label=s=>"Build "+s.build;
   ask().then(s=>{
    if(!s||!s.build)return;built=s.build;tag(label(s));
@@ -34,7 +34,7 @@
      if(fails>=2&&!down){down=true;note("rp-down","<b>The game window was closed.</b> This tab can no longer load pictures or save new files. Your careers are safe in this browser. Double-click <b>PLAY-FEDERALIS.cmd</b> again; this tab reconnects by itself within a few seconds.")}
     })},4000);
    // Exit in the game ends the background game as well (after the career has been saved by the game itself).
-   try{const orig=window.mnExit;if(typeof orig==="function"&&!orig.rp){const w=function(){const r=orig.apply(this,arguments),end=ok=>{if(ok===true)setTimeout(()=>fetch("/__republic/stop",{method:"POST",headers:{"x-republic-stop":"1"}}).catch(()=>{}),800)};if(r&&typeof r.then==="function")r.then(end);else end(r);return r};w.rp=1;window.mnExit=w}}catch(e){}
+   try{const orig=window.mnExit;if(typeof orig==="function"&&!orig.rp){const w=function(){const r=orig.apply(this,arguments),end=ok=>{if(ok===true)setTimeout(()=>fetch("/__federalis/stop",{method:"POST",headers:{"x-federalis-stop":"1"}}).catch(()=>{}),800)};if(r&&typeof r.then==="function")r.then(end);else end(r);return r};w.rp=1;window.mnExit=w}}catch(e){}
   }).catch(()=>{/* no launcher answered (tests, other hosts): stay silent */});
  };
  const safe=()=>{try{boot()}catch(e){/* a notice must never break the game */}};

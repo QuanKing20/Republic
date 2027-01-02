@@ -6,7 +6,7 @@ const { runToNight } = require("./election-night-fixtures.js");
 const root = path.resolve(process.argv[2] || "dist/ChamberV82"), out = path.join(root, "Screens");
 fs.mkdirSync(out, { recursive: true });
 const LOG = process.env.LOG || "docs/chamber-v82/browser.json";
-const log = { schema: "republic-graphics-comparison-v8_2", runs: [], errors: [] }, errors = log.errors;
+const log = { schema: "federalis-graphics-comparison-v8_2", runs: [], errors: [] }, errors = log.errors;
 const url = pathToFileURL(path.join(root, "Game/index.html")).href;
 const PRESETS = ["original", "ink", "studio", "dusk"];
 const LEGS = ["original", "M1", "M2", "A", "B"];
@@ -48,8 +48,8 @@ async function run(b, width, height, dpr, initial, nightFixture) {
  p.on("request", r => { if (/^https?:/.test(r.url())) errors.push(r.url()); });
  const loc = s => p.locator(s), click = s => loc(s).first().click(), act = s => click('[onclick="' + s + '"]'), nav = s => click('.rail [aria-label="' + s + '"]');
  await p.goto(url + "?look=" + initial);
- const sentinel = () => p.evaluate(() => ["rpsA", "rps1", "rpm1", "rpsSet", "rpsLast"].every(k => localStorage.getItem(k) === "protected") && ["compare11", "compare10", "compare09", "compare08", "compare07", "compare06", "compare05"].every(ns => localStorage.getItem("republic." + ns + ".rps1") === "protected-" + ns));
- await p.evaluate(() => { for (const k of ["rpsA", "rps1", "rpm1", "rpsSet", "rpsLast"]) localStorage.setItem(k, "protected"); for (const ns of ["compare11", "compare10", "compare09", "compare08", "compare07", "compare06", "compare05"]) localStorage.setItem("republic." + ns + ".rps1", "protected-" + ns); });
+ const sentinel = () => p.evaluate(() => ["rpsA", "rps1", "rpm1", "rpsSet", "rpsLast"].every(k => localStorage.getItem(k) === "protected") && ["compare11", "compare10", "compare09", "compare08", "compare07", "compare06", "compare05"].every(ns => localStorage.getItem("federalis." + ns + ".rps1") === "protected-" + ns));
+ await p.evaluate(() => { for (const k of ["rpsA", "rps1", "rpm1", "rpsSet", "rpsLast"]) localStorage.setItem(k, "protected"); for (const ns of ["compare11", "compare10", "compare09", "compare08", "compare07", "compare06", "compare05"]) localStorage.setItem("federalis." + ns + ".rps1", "protected-" + ns); });
  if (width === 1280) await p.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
  async function capture(name, scope, opts = {}) {
   await p.evaluate(() => { window.scrollTo(0, 0); for (const el of document.querySelectorAll("*")) if (el.scrollTop) el.scrollTop = 0; });
@@ -176,7 +176,7 @@ async function run(b, width, height, dpr, initial, nightFixture) {
  assert.equal(row.chamber01.off.theme, null); assert.equal(row.chamber01.off.attr, null); assert.equal(row.chamber01.off.body, false); assert.equal(row.chamber01.off.chm2, null); assert.equal(row.chamber01.off.proto, false, "Shared shell does not restore legacy proto classes"); assert.equal(row.chamber01.off.shell, "a", "Theme Original keeps the active shared Ledger shell"); assert.equal(row.chamber01.off.save, true);
  // Shared interface shell (#294/#297): Designs Navigation and Settings #shell-sel share ST.shell, legacy prototypes stay selectable.
  await choose("original"); await nav("Office");
- const shellInfo = () => p.evaluate(() => ({ st: +ST.shell || 0, shell: document.body.dataset.shell || null, proto: document.documentElement.classList.contains("proto"), pa: document.documentElement.classList.contains("proto-a"), pb: document.documentElement.classList.contains("proto-b"), stored: JSON.parse(localStorage.getItem("republic.compare12.rpsSet") || "{}").shell }));
+ const shellInfo = () => p.evaluate(() => ({ st: +ST.shell || 0, shell: document.body.dataset.shell || null, proto: document.documentElement.classList.contains("proto"), pa: document.documentElement.classList.contains("proto-a"), pb: document.documentElement.classList.contains("proto-b"), stored: JSON.parse(localStorage.getItem("federalis.compare12.rpsSet") || "{}").shell }));
  await chooseField("shell", "proto-a"); let sh = await shellInfo();
  assert.deepEqual([sh.st, sh.shell, sh.proto, sh.pa, sh.pb], [0, null, true, true, false], "proto-a legacy shell"); assert.equal(sh.stored, 0, "legacy proto-a persists Current ST.shell");
  await chooseField("shell", "proto-b"); sh = await shellInfo();
@@ -194,7 +194,7 @@ async function run(b, width, height, dpr, initial, nightFixture) {
  await p.evaluate(() => { mnGo("set"); }); await p.waitForTimeout(120);
  assert.equal(await p.locator("#shell-sel").count(), 1, "Settings shell control present");
  await p.selectOption("#shell-sel", "1"); await p.waitForFunction(() => Preview.shell === "A");
- assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem("republic.compare12.rpsSet")).shell), 1, "Settings shell change persisted");
+ assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem("federalis.compare12.rpsSet")).shell), 1, "Settings shell change persisted");
  await p.evaluate(() => { mnClose(); }); await p.waitForTimeout(150);
  sh = await shellInfo(); assert.deepEqual([sh.st, sh.shell], [1, "a"], "Settings change adopted into Designs Ledger and body shell");
  await p.evaluate(() => { mnGo("set"); }); await p.waitForTimeout(120);
@@ -274,12 +274,12 @@ async function run(b, width, height, dpr, initial, nightFixture) {
  row.campaign = { capBefore: cap, capAfter: await p.evaluate(() => G.cap), cash: await p.evaluate(() => G.cash) };
  const q0 = await p.evaluate(() => G.n.q);
  await click("#bar button.big"); await p.waitForFunction(q => G.n.q === q + 1, q0);
- row.quarter = { before: q0, after: await p.evaluate(() => G.n.q), autosavePrefix: await p.evaluate(() => !!localStorage.getItem("republic.compare12.rpsA")) };
+ row.quarter = { before: q0, after: await p.evaluate(() => G.n.q), autosavePrefix: await p.evaluate(() => !!localStorage.getItem("federalis.compare12.rpsA")) };
  assert(row.quarter.autosavePrefix, "quarter autosave uses compare12 namespace");
  await p.evaluate(() => { sv("1", 1); sessionStorage.verify = saveText(); });
  await p.reload(); await act("mnGo('load')"); await act("mnLoad('1')");
  assert(await p.evaluate(() => saveText() === sessionStorage.verify), "slot roundtrip");
- assert(await p.evaluate(() => !!localStorage.getItem("republic.compare12.rps1")), "slot stored in compare12");
+ assert(await p.evaluate(() => !!localStorage.getItem("federalis.compare12.rps1")), "slot stored in compare12");
  await p.reload(); await act("mnGo('load')"); await loc("#imp").setInputFiles(path.resolve(process.env.LEGACY || "qa-report/legacy-264.json"));
  await p.waitForFunction(() => !!G && !MN.on);
  assert(await p.evaluate(t => saveText() === t, fs.readFileSync(process.env.LEGACY || "qa-report/legacy-264.json", "utf8")), "legacy #264 save import roundtrip");
@@ -494,11 +494,11 @@ async function importPreviousCheck(b) {
   await p.evaluate(({ legacy, ns, slot }) => {
    for (const k of ["rpsA", "rps1", "rpm1", "rpsSet", "rpsLast"]) localStorage.setItem(k, "protected");
    for (const prev of ["compare11", "compare10", "compare09", "compare08", "compare07", "compare06", "compare05"]) {
-    localStorage.setItem("republic." + prev + ".rps1", "protected-" + prev);
-    localStorage.setItem("republic." + prev + ".rpm1", JSON.stringify({ nm: "Seed Career " + prev, off: "State Representative", when: "Q2 2027", ts: 100 }));
+    localStorage.setItem("federalis." + prev + ".rps1", "protected-" + prev);
+    localStorage.setItem("federalis." + prev + ".rpm1", JSON.stringify({ nm: "Seed Career " + prev, off: "State Representative", when: "Q2 2027", ts: 100 }));
    }
-   localStorage.setItem("republic." + ns + ".rps" + slot, legacy);
-   localStorage.setItem("republic." + ns + ".rpm" + slot, JSON.stringify({ nm: "Preview " + ns, off: "State Senator", when: "Q3 2027", ts: 12345 }));
+   localStorage.setItem("federalis." + ns + ".rps" + slot, legacy);
+   localStorage.setItem("federalis." + ns + ".rpm" + slot, JSON.stringify({ nm: "Preview " + ns, off: "State Senator", when: "Q3 2027", ts: 12345 }));
   }, { legacy, ns, slot });
   assert.ok(await p.evaluate(() => typeof G === "undefined" || !G), "previous previews are not auto-loaded");
   assert.equal(await p.evaluate(k => slotMeta(k), slot), null, ns + " slot empty before explicit import");
@@ -512,8 +512,8 @@ async function importPreviousCheck(b) {
   assert.equal(await match.count(), 1, "label present for " + ns); assert.match(await match.innerText(), new RegExp("Preview " + ns));
   await match.click(); await p.waitForFunction(() => !!G && !MN.on);
   assert(await p.evaluate(t => saveText() === t, legacy), ns + " preview imported explicitly");
-  assert(await p.evaluate(({ ns, legacy, slot }) => localStorage.getItem("republic." + ns + ".rps" + slot) === legacy && localStorage.getItem("republic." + ns + ".rpm" + slot) !== null, { ns, legacy, slot }), ns + " copy left intact");
-  assert(await p.evaluate(({ ns, legacy, slot }) => localStorage.getItem("republic.compare12.rps" + slot) === legacy && localStorage.getItem("republic.compare12.rpm" + slot) === localStorage.getItem("republic." + ns + ".rpm" + slot), { ns, legacy, slot }), ns + " copied into compare12 with meta");
+  assert(await p.evaluate(({ ns, legacy, slot }) => localStorage.getItem("federalis." + ns + ".rps" + slot) === legacy && localStorage.getItem("federalis." + ns + ".rpm" + slot) !== null, { ns, legacy, slot }), ns + " copy left intact");
+  assert(await p.evaluate(({ ns, legacy, slot }) => localStorage.getItem("federalis.compare12.rps" + slot) === legacy && localStorage.getItem("federalis.compare12.rpm" + slot) === localStorage.getItem("federalis." + ns + ".rpm" + slot), { ns, legacy, slot }), ns + " copied into compare12 with meta");
   assert(await p.evaluate(() => ["rpsA", "rps1", "rpm1", "rpsSet", "rpsLast"].every(k => localStorage.getItem(k) === "protected")), "normal namespace untouched by import");
   if (ns === "compare09") {
    // Importing again while a career is loaded must use the real replace confirmation.

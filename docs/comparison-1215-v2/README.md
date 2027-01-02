@@ -1,4 +1,4 @@
-# Republic • Graphics Recovery 08 — consolidated comparison V2
+# Federalis • Graphics Recovery 08 — consolidated comparison V2
 
 **Internal visual review package. No merge, release or spending.** This branch is an isolated comparison build, not a new source line. It starts from the exact #271 release `492597cce11ba748ed824009bbaba12601126968`, composes the exact released redesigns from #273 and #274, and preserves the existing game, campaign fixes, saves, portraits, artwork and original presentation.
 
@@ -21,7 +21,7 @@
 - Five design groups in one dialog and gallery: **Opening** (Original/Civic/Gazette/Chamber), **Navigation** (Original/Ledger/Horizontal), **Elections** (Original/A/B/C), **Press** (Original/Print/Broadcast), and **Legislature** (Original/M1/M2/A/B).
 - Presets: **Play suggested dark** = Chamber opening, Ledger, Elections C, Print, Legislature A. **Civic** = Civic/Ledger/Elections A/Print/A. **Studio** = Gazette/Horizontal/Elections B/Broadcast/B. **Original** restores the reference presentation with the campaign lifecycle fixes.
 - Designs opens with the footer button or **Alt+G** and applies in place without reloading. The Settings Legislature control stays in sync.
-- Preview saves and settings use a new isolated namespace, `republic.compare06.*`. Normal saves and the earlier `republic.compare05.*` namespace are never overwritten. Earlier preview slots are copied only by explicit choice: **Designs → Import previous preview save…**.
+- Preview saves and settings use a new isolated namespace, `federalis.compare06.*`. Normal saves and the earlier `federalis.compare05.*` namespace are never overwritten. Earlier preview slots are copied only by explicit choice: **Designs → Import previous preview save…**.
 - The gallery has 6 scenes × 4 presets × 2 desktop sizes (1280×720 and 1440×900) plus 5 separate Legislature designs at both sizes. Chamber screenshots use a controlled, real-game Pennsylvania chamber with live bills and a recorded division; the other scenes use one Ohio career in its 2028 primary.
 - One direct ZIP with one extraction root: `START HERE.html`, `Game/`, `Screens/`, `SOURCES.json`, `MANIFEST.json` and `READ ME.txt`, with no nested archive. The manifest records the exact released revision, source pins and SHA-256 of every payload file.
 
@@ -48,7 +48,7 @@ All checks ran offline from `file://` against `dist/Comparison/Game` in Chromium
 - Career holdout stays blocked at its unchanged minimum; no threshold, seed or simulation change was made, and no gate clearance is claimed.
 - #272 Executive alternatives are pending and absent. Election night (FB2) is not included.
 - Hosted security gates and native Windows assistive-technology testing were not run. Axe coverage is scoped at 1280 only. Measurements are one Windows machine and one Chromium build.
-- GitHub's API does not attach a binary ZIP to this reply/tool path. The ZIP is built locally at `dist/Republic-Comparison-V2-<short>.zip` in this worktree from the released HEAD; its SHA-256 and exact path are posted in the #63/#65 handoff. The reproducible builder below creates the same layout and manifest.
+- GitHub's API does not attach a binary ZIP to this reply/tool path. The ZIP is built locally at `dist/Federalis-Comparison-V2-<short>.zip` in this worktree from the released HEAD; its SHA-256 and exact path are posted in the #63/#65 handoff. The reproducible builder below creates the same layout and manifest.
 
 ## Reproduction
 
@@ -56,8 +56,8 @@ Run from this worktree (Node 26 and Python 3 are available; Playwright and axe-c
 
 ```sh
 # Legacy fixture from frozen #264 (once, in a separate checkout)
-git worktree add --detach /tmp/republic-frozen 145e968aa46f916a3ae4a51c2b2bff29cf031a03
-(cd /tmp/republic-frozen && node -e 'const g=require("./tests/harness").newGame("OH","D",42);g.run("render=function(){};tick(1)");require("fs").writeFileSync(process.env.LEGACY,g.run("saveText()"))')
+git worktree add --detach /tmp/federalis-frozen 145e968aa46f916a3ae4a51c2b2bff29cf031a03
+(cd /tmp/federalis-frozen && node -e 'const g=require("./tests/harness").newGame("OH","D",42);g.run("render=function(){};tick(1)");require("fs").writeFileSync(process.env.LEGACY,g.run("saveText()"))')
 
 # Build the single comparison folder (needs the pinned commits listed above)
 rm -rf dist && python tools/qa/comparison/build.py
@@ -73,9 +73,9 @@ node tools/qa/comparison/legislature-perf.cjs
 node --test tests/campaign-lifecycle.test.js tests/comparison-v2.test.js
 
 # On a clean committed checkout: create the one direct ZIP and verify extraction
-python tools/qa/comparison/bundle.py dist/Republic-Comparison-V2-<short>.zip
-unzip dist/Republic-Comparison-V2-<short>.zip -d qa-report/republic-preview
-node tools/qa/comparison/verify.cjs qa-report/republic-preview
+python tools/qa/comparison/bundle.py dist/Federalis-Comparison-V2-<short>.zip
+unzip dist/Federalis-Comparison-V2-<short>.zip -d qa-report/federalis-preview
+node tools/qa/comparison/verify.cjs qa-report/federalis-preview
 ```
 
 `build.py` refuses to overwrite an existing `dist/Comparison`; move it aside or remove it first. `bundle.py` refuses a dirty worktree so `MANIFEST.json` revision always equals the committed head. Logs can be written with `LOG=qa-report/<name>.json`. `verify.cjs` checks every payload hash, the pins, the 58 gallery image paths (plus the two portrait captures), the 9 gallery Play links, all 5 Legislature choices, live preset switching and the Designs dialog on the extracted copy.

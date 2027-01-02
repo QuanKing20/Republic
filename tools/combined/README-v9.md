@@ -9,4 +9,4 @@ Stack on #461 (9b2d954c7b536f57abd108f98ad9130c85fb8052). Use the original CH110
 
 Run the Dispatch suite on V8 to reproduce five failing cases. Use Designs → Dispatch and change interface and text size in Settings. At 1440×900 and 1920×900 with 150% interface and 140% text the fixed time controls crowded the metrics into a 352px header. V9 measures the scaled main column and moves metrics below the controls when needed. The header measures 157px in these two Chromium cases. The only inventory entry changed is src/lg-paper.css. The inventory and launcher pin follow it.
 
-Extract once and use START-REPUBLIC.cmd. Back up saves first. Native Windows qualification and integration with separate graphics and portrait work remain open.
+Extract once and use START-FEDERALIS.cmd. Back up saves first. Native Windows qualification and integration with separate graphics and portrait work remain open.

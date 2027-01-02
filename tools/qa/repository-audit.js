@@ -41,7 +41,7 @@ function run(){
  const revision=git("rev-parse","HEAD").trim(),tracked=git("ls-files","-z").split("\0").filter(Boolean).sort();
  const findings=[],inventory=[],groups={},caseMap=new Map(),duplicates=new Map(),external=new Map(),syntax={js:{pass:0,fail:0,unavailable:0},json:{pass:0,fail:0},python:{pass:0,fail:0,unavailable:0}},pythonFiles=[];
  const packageJson=JSON.parse(fs.readFileSync(path.join(root,"package.json"),"utf8"));
- const py=process.env.REPUBLIC_AUDIT_PYTHON||(process.platform==="win32"?"python":"python3");
+ const py=process.env.FEDERALIS_AUDIT_PYTHON||(process.platform==="win32"?"python":"python3");
  const pyReady=check(py,["--version"])==="pass";
  for(const p of tracked){
   const full=path.join(root,p),g=group(p),e=ext(p);groups[g]??={files:0,bytes:0};groups[g].files++;
@@ -64,7 +64,7 @@ function run(){
  const bytecode=inventory.filter(x=>x.extension===".pyc").map(x=>x.file),evidence=groups["historical-qa-evidence"]||{bytes:0,files:0};
  const report={schema:1,revision,trackedFiles:tracked.length,groups,syntax,dependencies,bytecode,findings,inventory,limitations:["No gameplay, model inference, dependency advisory database, semantic security analysis, license approval or rendered-art judgment was performed by this script.","Regex findings are review candidates, not confirmed bugs. Git history and untracked private files are not read."]};
  const dir=path.join(root,"qa-report","repository-audit");fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,"audit.json"),JSON.stringify(report,null,2)+"\n");
- const lines=["# Republic whole-repository audit","","Revision: "+revision,"Tracked files: "+tracked.length,"Historical QA evidence: "+(evidence.bytes/1048576).toFixed(1)+" MiB ("+evidence.files+" files)","","## Inventory","","| Area | Files | MiB |","|---|---:|---:|",...Object.entries(groups).map(([k,v])=>"| "+k+" | "+v.files+" | "+(v.bytes/1048576).toFixed(2)+" |"),"","## Syntax checks","","```json",JSON.stringify(syntax,null,2),"```","","## Review findings","",...findings.map(x=>"- "+x.severity+" / "+x.id+" / "+x.file+": "+x.evidence),"","## Limitations","",...report.limitations.map(x=>"- "+x)];
+ const lines=["# Federalis whole-repository audit","","Revision: "+revision,"Tracked files: "+tracked.length,"Historical QA evidence: "+(evidence.bytes/1048576).toFixed(1)+" MiB ("+evidence.files+" files)","","## Inventory","","| Area | Files | MiB |","|---|---:|---:|",...Object.entries(groups).map(([k,v])=>"| "+k+" | "+v.files+" | "+(v.bytes/1048576).toFixed(2)+" |"),"","## Syntax checks","","```json",JSON.stringify(syntax,null,2),"```","","## Review findings","",...findings.map(x=>"- "+x.severity+" / "+x.id+" / "+x.file+": "+x.evidence),"","## Limitations","",...report.limitations.map(x=>"- "+x)];
  fs.writeFileSync(path.join(dir,"REPORT.md"),lines.join("\n")+"\n");
  console.log(JSON.stringify({revision,trackedFiles:tracked.length,groups,syntax,findings:findings.length,high:findings.filter(x=>x.severity==="high").length},null,2));
  if(Object.values(syntax).some(x=>x.fail>0)||findings.some(x=>x.id==="case-collision"))process.exitCode=1;

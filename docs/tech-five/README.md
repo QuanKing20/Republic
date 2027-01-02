@@ -47,12 +47,12 @@ Overlap exit code 3 is advisory, requiring inspection, not proof a developer is 
 
 Actual game archive from Library; not a new ZIP for user installation. In a fresh scratch directory, place exact archive and extract immutable source once. Set LAB to absolute repository tools/qa/tech-five path and CHROMIUM_EXECUTABLE to installed Chromium (fallback /tmp/chromium). Node 24 and Playwright resolved via existing node_modules/NODE_PATH. No owner browser profile.
 ```sh
-python "$LAB/build.py" /path/Republic-CH106-Poll-Comparison.zip candidate
-python -m zipfile -e /path/Republic-CH106-Poll-Comparison.zip exact
-node "$LAB/runtime-test.cjs" exact/Republic-CH76-Qualified-Combined-1219 candidate /path/Republic-CH106-Poll-Comparison.zip
-node "$LAB/explorer.cjs" exact/Republic-CH76-Qualified-Combined-1219 candidate /path/Republic-CH106-Poll-Comparison.zip both
-node "$LAB/explorer.cjs" exact/Republic-CH76-Qualified-Combined-1219 candidate /path/Republic-CH106-Poll-Comparison.zip base explorer-walk.json
-node "$LAB/draft-recheck.cjs" exact/Republic-CH76-Qualified-Combined-1219 candidate /path/Republic-CH106-Poll-Comparison.zip
-node "$LAB/gate.cjs" exact/Republic-CH76-Qualified-Combined-1219 candidate /path/Republic-CH106-Poll-Comparison.zip runtime.json explorer-walk.json explorer-replay.json
+python "$LAB/build.py" /path/Federalis-CH106-Poll-Comparison.zip candidate
+python -m zipfile -e /path/Federalis-CH106-Poll-Comparison.zip exact
+node "$LAB/runtime-test.cjs" exact/Federalis-CH76-Qualified-Combined-1219 candidate /path/Federalis-CH106-Poll-Comparison.zip
+node "$LAB/explorer.cjs" exact/Federalis-CH76-Qualified-Combined-1219 candidate /path/Federalis-CH106-Poll-Comparison.zip both
+node "$LAB/explorer.cjs" exact/Federalis-CH76-Qualified-Combined-1219 candidate /path/Federalis-CH106-Poll-Comparison.zip base explorer-walk.json
+node "$LAB/draft-recheck.cjs" exact/Federalis-CH76-Qualified-Combined-1219 candidate /path/Federalis-CH106-Poll-Comparison.zip
+node "$LAB/gate.cjs" exact/Federalis-CH76-Qualified-Combined-1219 candidate /path/Federalis-CH106-Poll-Comparison.zip runtime.json explorer-walk.json explorer-replay.json
 ```
 PowerShell: use $LAB variable and quotes; use actual absolute paths. Local launch flags only; normal comparison and older save identities unchanged. Gate validates exact archive/source and runtime/trace evidence, 10 negative mutations rejected, does not establish external authenticity or waive visual failure. 15/16 initial pixel hashes remains a hold. Exact full hosted suite, independent review, full visual atlas, owner hardware and production integration not yet completed; no automatic merge.

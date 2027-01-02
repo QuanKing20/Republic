@@ -1,4 +1,4 @@
-# Republic desktop portrait pilot
+# Federalis desktop portrait pilot
 
 Each character uses seven original paintings in game age order, a through g.
 The three review anchors are a (18–24), d (45–54) and g (75+).
@@ -58,7 +58,7 @@ and run the following from the candidate repository root.
     node candidate-qa/studio-2047-generations-browser.cjs desktop-preview
 
 The workflow retains the previous save, campaign and desktop tests. The creator
-check also saves each timeline when REPUBLIC_AGE_SHOTS points to a directory.
+check also saves each timeline when FEDERALIS_AGE_SHOTS points to a directory.
 
 ## Final visual review
 

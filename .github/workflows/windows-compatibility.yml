@@ -8,7 +8,7 @@ on:
       - 'tools/orchestrator/**'
       - 'tools/qa/**'
       - 'tools/runtime-profile/**'
-      - 'START-REPUBLIC.cmd'
+      - 'START-FEDERALIS.cmd'
       - 'tests/tech-desktop.test.js'
       - 'tests/tech-runtime-profile.test.js'
       - 'tests/tech-default-source.test.js'
@@ -80,7 +80,7 @@ jobs:
           set -eu
           git rev-parse HEAD
           node tools/package.js
-          sha256sum dist/Republic.zip > dist/desktop.sha256
+          sha256sum dist/Federalis.zip > dist/desktop.sha256
           cat dist/desktop.sha256
       - name: Compare PowerShell output and exercise native extraction and restart
         shell: pwsh
@@ -88,7 +88,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           node tools/package.js
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          $hash = (Get-FileHash dist/Republic.zip).Hash.ToLowerInvariant()
+          $hash = (Get-FileHash dist/Federalis.zip).Hash.ToLowerInvariant()
           if ($hash -ne (Get-Content dist/desktop.sha256).Split(' ')[0]) { throw 'Archive mismatch' }
           npm install --no-save --no-audit --no-fund --ignore-scripts playwright@1.66.0
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -106,16 +106,24 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           node -e "const r=require('./qa-report/runtime-profile/report.json'); if(!r.ok || r.environment.platform!=='win32' || r.summary.routePairs!==28 || r.summary.statePairs!==32 || r.summary.continue!==2 || r.summary.rollback!==2)process.exit(1); console.log(r.summary)"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-      - name: Default desktop launcher — real process and browser restarts
+      - name: Repository runtime launcher — real process and browser restarts
         if: ${{ hashFiles('tools/runtime-profile/desktop.cjs') != '' }}
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           node --test tests/tech-desktop.test.js
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          node tools/runtime-profile/desktop-play.cjs . docs/tech-next/natural-walk.json qa-report/runtime-profile/desktop-play.json
+          # The full checkout starts the long-lived portrait server. Test the
+          # repository profile's real CMD and fixed-origin restart in its own
+          # checkout, using the same commit and unmodified runtime files.
+          $runtime=Join-Path $env:RUNNER_TEMP "federalis-runtime"
+          git worktree add --detach --no-checkout $runtime HEAD
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          node -e "const r=require('./qa-report/runtime-profile/desktop-play.json'); if(!r.ok||r.platform!=='win32'||r.launches.length!==4||r.states.length!==5||r.workerRequests<2||r.errors.length||r.launches.some(l=>l.entry!=='START-REPUBLIC.cmd')||r.states[0].hash!==r.states[1].hash||r.states[0].hash!==r.states[2].hash||r.states[3].hash!==r.states[4].hash)process.exit(1); console.log('Native desktop launch and durable restarts accepted')"
+          git -C $runtime checkout HEAD -- START-FEDERALIS.cmd index.html src assets tools/runtime-profile
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node tools/runtime-profile/desktop-play.cjs $runtime docs/tech-next/natural-walk.json qa-report/runtime-profile/desktop-play.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node -e "const r=require('./qa-report/runtime-profile/desktop-play.json'); if(!r.ok||r.platform!=='win32'||r.launches.length!==4||r.states.length!==5||r.workerRequests<2||r.errors.length||r.launches.some(l=>l.entry!=='START-FEDERALIS.cmd')||r.states[0].hash!==r.states[1].hash||r.states[0].hash!==r.states[2].hash||r.states[3].hash!==r.states[4].hash)process.exit(1); console.log('Native desktop launch and durable restarts accepted')"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ always() && hashFiles('tools/runtime-profile/manifest.json') != '' }}
@@ -135,12 +143,13 @@ jobs:
           $ErrorActionPreference = 'Stop'
           node previous-release/tools/package.js
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          # This pinned release predates the rename. Verify its original bytes.
           $prior = 'previous-release/dist/Republic.zip'
           if ((Get-FileHash $prior).Hash -ne '7d4ee6f4bb2a1f7dd109d4ed1527e10255431769825b021a342af81376f04c4f') { throw 'Previous release mismatch' }
           Expand-Archive $prior 'Prior desktop'
-          Expand-Archive dist/Republic.zip 'New desktop ü'
+          Expand-Archive dist/Federalis.zip 'New desktop ü'
           foreach ($channel in 'msedge','chromium') {
-            node tools/qa/desktop-recovery.js 'Prior desktop/Republic' 'New desktop ü/Republic' $channel
+            node tools/qa/desktop-recovery.js 'Prior desktop/Republic' 'New desktop ü/Federalis' $channel
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -152,9 +161,9 @@ jobs:
       - name: Retain the verified internal desktop package
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Republic-desktop-${{ github.event.pull_request.head.sha || github.sha }}
+          name: Federalis-desktop-${{ github.event.pull_request.head.sha || github.sha }}
           path: |
-            dist/Republic.zip
+            dist/Federalis.zip
             dist/desktop.sha256
           if-no-files-found: error
           retention-days: 14

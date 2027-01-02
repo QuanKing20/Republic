@@ -1,7 +1,8 @@
 "use strict";
+const comparisonRoot = require("../tools/qa/historical-chamber.cjs").historicalRoot();
 // CH47 — V8.4 creator and information overlay integration contract tests (comparison overlay only; production source untouched).
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
-const root = path.join(__dirname, "..");
+const root = comparisonRoot;
 const dir83 = path.join(root, "tools/qa/comparison-v8_3"), dir84 = path.join(root, "tools/qa/comparison-v8_4");
 const read = p => fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 const sha = p => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");

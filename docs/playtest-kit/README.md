@@ -31,7 +31,7 @@ node --test tests/playtest-kit.test.js                    # 16 tests
 
 ## Run a session
 
-1. Build the game-only package: `node tools/package.js`. `dist/Republic` holds the game and no tests, tools or notes,
+1. Build the game-only package: `node tools/package.js`. `dist/Federalis` holds the game and no tests, tools or notes,
    so the session stays spoiler-free.
 2. Open `QA/playtest/README.md` and give the tester four minutes with it.
 3. Serve the worktree on loopback (`python -m http.server 8137 --bind 127.0.0.1`) and open

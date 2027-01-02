@@ -10,10 +10,18 @@ function git(root, ...args) {
   assert.equal(r.status, 0, r.stderr); return r.stdout;
 }
 function fixture(t, {runner=false, script="require('node:test')('true',()=>{});"}={}) {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "republic-cache-integrity-"));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "federalis-cache-integrity-"));
   const root = path.join(tmp,"repo"), resources = path.join(tmp,"resources");
   fs.mkdirSync(root); fs.mkdirSync(resources);
-  t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
+  // Windows keeps a child process's working directory open until it exits.
+  const guards=new Set();
+  t.after(async()=>{
+    await Promise.all([...guards].map(c=>new Promise(resolve=>{
+      c.once("close",resolve);
+      if(c.exitCode===null&&c.signalCode===null)c.kill();
+    })));
+    fs.rmSync(tmp,{recursive:true,force:true,maxRetries:5,retryDelay:100});
+  });
   write(root,"tracked.txt","original\n");
   write(root,".gitignore","node_modules/\nignored/\n");
   if (runner) {
@@ -23,10 +31,10 @@ function fixture(t, {runner=false, script="require('node:test')('true',()=>{});"
   git(root,"init","-q");
   git(root,"add",".");
   git(root,"-c","user.name=Test","-c","user.email=test@example.invalid","commit","-qm","fixture");
-  return {tmp,root,resources};
+  return {tmp,root,resources,guards};
 }
 function run(f, overrides={}, root=f.root, workers=1) {
-  const env={...process.env,REPUBLIC_RESOURCES:f.resources};delete env.NODE_TEST_CONTEXT;
+  const env={...process.env,FEDERALIS_RESOURCES:f.resources};delete env.NODE_TEST_CONTEXT;
   return cp.spawnSync(process.execPath,["tools/dev/run.js","test","--workers="+workers,"--cache"],{
     cwd:root,encoding:"utf8",windowsHide:true,timeout:90000,env:{...env,...overrides}
   });
@@ -39,7 +47,7 @@ test("stable exact ordinary Git fixture produces a reusable key",t=>{
   write(root,"tracked.txt","next\n"); assert.notEqual(fingerprint(argv,root),a);
 });
 test("environment changes invalidate a fingerprint without exposing values",t=>{
-  const {root}=fixture(t); const key="REPUBLIC_CACHE_TEST_INPUT", old=process.env[key];
+  const {root}=fixture(t); const key="FEDERALIS_CACHE_TEST_INPUT", old=process.env[key];
   try {process.env[key]="opaque-alpha";const a=fingerprint(argv,root);process.env[key]="opaque-beta"; const b=fingerprint(argv,root);assert.ok(a&&b);assert.notEqual(a,b);assert.doesNotMatch(b,/opaque/);}
   finally {if(old===undefined)delete process.env[key];else process.env[key]=old;}
 });
@@ -69,13 +77,13 @@ test("ignored input budget fails closed instead of hashing an unbounded tree",t=
   assert.equal(fingerprint(argv,root),null);
 });
 test("real run cache hits unchanged input but reruns when environment changes",t=>{
-  const f=fixture(t,{runner:true,script:"require('node:test')('env',()=>require('node:assert/strict').equal(process.env.REPUBLIC_CACHE_CASE,'pass'));"}); 
-  const a=run(f,{REPUBLIC_CACHE_CASE:"pass"});pass(a);assert.equal(duplicate(a),false);assert.match(a.stdout,/tests\s+1/);
-  const b=run(f,{REPUBLIC_CACHE_CASE:"pass"});pass(b);assert.equal(duplicate(b),true);
-  const c=run(f,{REPUBLIC_CACHE_CASE:"fail"});assert.notEqual(c.status,0,c.stdout);assert.equal(duplicate(c),false);
+  const f=fixture(t,{runner:true,script:"require('node:test')('env',()=>require('node:assert/strict').equal(process.env.FEDERALIS_CACHE_CASE,'pass'));"});
+  const a=run(f,{FEDERALIS_CACHE_CASE:"pass"});pass(a);assert.equal(duplicate(a),false);assert.match(a.stdout,/tests\s+1/);
+  const b=run(f,{FEDERALIS_CACHE_CASE:"pass"});pass(b);assert.equal(duplicate(b),true);
+  const c=run(f,{FEDERALIS_CACHE_CASE:"fail"});assert.notEqual(c.status,0,c.stdout);assert.equal(duplicate(c),false);
 });
 test("real pass cannot be stored for inputs modified during execution",t=>{
-  const f=fixture(t,{runner:true,script:"require('node:test')('mutates fixture',()=>require('node:fs').writeFileSync('tracked.txt','changed during test\\n'));"}); 
+  const f=fixture(t,{runner:true,script:"require('node:test')('mutates fixture',()=>require('node:fs').writeFileSync('tracked.txt','changed during test\\n'));"});
   const a=run(f);pass(a);assert.equal(duplicate(a),false);assert.match(a.stdout,/tests\s+1/);
   write(f.root,"tracked.txt","original\n");
   const b=run(f);pass(b);assert.equal(duplicate(b),false,b.stdout);
@@ -118,8 +126,9 @@ test("project-local runner metadata does not invalidate an otherwise unchanged p
   const a=run(f);pass(a);assert.match(a.stdout,/tests\s+1/);const b=run(f);pass(b);assert.equal(duplicate(b),true,b.stdout);
 });
 function launchGuard(f, script) {
-  const env={...process.env,REPUBLIC_RESOURCES:f.resources};delete env.NODE_TEST_CONTEXT;
+  const env={...process.env,FEDERALIS_RESOURCES:f.resources};delete env.NODE_TEST_CONTEXT;
   const child=cp.spawn(process.execPath,["-e",script],{cwd:f.root,env,windowsHide:true,stdio:["pipe","pipe","pipe"]});
+  f.guards.add(child);child.once("close",()=>f.guards.delete(child));
   child.stdin.on("error",()=>{});return child;
 }
 function guardChild(f, script, observe=()=>{}) {
@@ -159,7 +168,7 @@ test("concurrent recovery of a stale lock leaves exactly one live owner",async t
 });
 test("overlapping identical real runners queue, then reuse one exact result",async t=>{
   const f=fixture(t,{runner:true,script:"require('node:test')('slow fixture',async()=>{await new Promise(r=>setTimeout(r,500))});"});
-  const env={...process.env,REPUBLIC_RESOURCES:f.resources};delete env.NODE_TEST_CONTEXT;
+  const env={...process.env,FEDERALIS_RESOURCES:f.resources};delete env.NODE_TEST_CONTEXT;
   const start=()=>cp.spawn(process.execPath,["tools/dev/run.js","test","--workers=1","--cache","--wait=5"],{cwd:f.root,env,windowsHide:true,stdio:["ignore","pipe","pipe"]});
   let second,first=start();
   t.after(()=>[first,second].forEach(c=>{if(c&&c.exitCode===null)c.kill()}));
@@ -171,13 +180,13 @@ test("overlapping identical real runners queue, then reuse one exact result",asy
 
 test("a signaled generic command cannot be reported as success",t=>{
   const f=fixture(t,{runner:true});
-  const env={...process.env,REPUBLIC_RESOURCES:f.resources};delete env.NODE_TEST_CONTEXT;
+  const env={...process.env,FEDERALIS_RESOURCES:f.resources};delete env.NODE_TEST_CONTEXT;
   const r=cp.spawnSync(process.execPath,["tools/dev/run.js","cmd","--label=fixture","--",process.execPath,"-e","process.kill(process.pid,'SIGTERM')"],{cwd:f.root,encoding:"utf8",windowsHide:true,env,timeout:30000});
   assert.notEqual(r.status,0,r.stdout+"\n"+r.stderr);
 });
 
 test("real referenced prose is not silently skipped by changed-file selection",t=>{
-  const f=fixture(t,{runner:true,script:"require('node:test')('read docs',()=>require('node:fs').readFileSync('docs/RESOURCES.md','utf8'));"}); 
+  const f=fixture(t,{runner:true,script:"require('node:test')('read docs',()=>require('node:fs').readFileSync('docs/RESOURCES.md','utf8'));"});
   write(f.root,"docs/RESOURCES.md","first");git(f.root,"add",".");git(f.root,"-c","user.name=Test","-c","user.email=test@example.invalid","commit","-qm","referenced doc");
   write(f.root,"docs/RESOURCES.md","changed");
   const d=require("../tools/dev/select").decide(f.root).decision;

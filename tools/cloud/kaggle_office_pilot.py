@@ -14,7 +14,7 @@ from kaggle_collect_local import JOBS, PILOT_JOB
 
 TIMEOUT_SECONDS = 1200
 ACCELERATOR = "NvidiaTeslaT4"
-TITLE = "Republic Office Art Pilot"
+TITLE = "Federalis Office Art Pilot"
 SOURCE = Path(__file__).with_name("kaggle_office_art.py")
 PILOT = PILOT_JOB[1]
 ORIGINAL = JOBS[0][1]

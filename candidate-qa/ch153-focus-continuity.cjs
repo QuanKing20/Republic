@@ -39,7 +39,7 @@ async function activeInfo(p) {
   await server.listen();
   const browser = await chromium.launch({ headless: true });
   const configs = [{ name: "1280x720-ts100", W: 1280, H: 720, ts: 100 }, { name: "1440x900-ts125", W: 1440, H: 900, ts: 125 }];
-  const results = { schema: "republic.ch153.focus-continuity/1", root, configs: {}, checks: [], failures: [], errors: [] };
+  const results = { schema: "federalis.ch153.focus-continuity/1", root, configs: {}, checks: [], failures: [], errors: [] };
   const check = (name, cond, detail) => { results.checks.push({ name, ok: !!cond, detail }); if (!cond) { results.failures.push({ name, detail }); console.log("FAIL", name, detail !== undefined ? JSON.stringify(detail).slice(0, 300) : ""); } };
   try {
     for (const cfg of configs) {

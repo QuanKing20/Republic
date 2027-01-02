@@ -1,0 +1,41 @@
+/* The chamber's tools: lobbying desk, hearing docket and the vote count beside a private meeting. */
+.sess{background:linear-gradient(110deg,#142736,#243e4a);border:1px solid #ac8655;border-radius:7px;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:14px;padding:12px 16px;margin:10px 0;box-shadow:inset 0 3px #c9975c;color:#f6edd9;font:14px/1.42 system-ui;text-align:left;container-type:inline-size}
+#main-content .sess small{color:#f4cd8d;font:600 12px system-ui;letter-spacing:.06em;text-transform:uppercase}
+#main-content .sess strong{display:block;color:#fff2d3;font:600 21px Georgia;margin:3px 0 6px}
+#main-content .sess summary{color:#f3c789;cursor:pointer;font:600 14px system-ui;margin-top:5px}
+#main-content .sess-call select{display:block;width:100%;max-width:100%;text-overflow:ellipsis;color:#182936;background:#fff3dc;padding:7px;font:15px system-ui}
+#main-content .sess-call p{margin:7px 0;color:#f7e9d1}
+.sess-contact{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;border-top:1px solid #ffffff35;padding:7px 0}
+
+
+.hearing-docket,.fd-flow,.fd-count{font:14px/1.45 system-ui;color:#f2e8d8;background:#132432;border:1px solid #9a8055;border-radius:7px;overflow:hidden;margin:12px 0;text-align:left;letter-spacing:normal;text-transform:none}
+.hearing-banner{padding:15px 20px;background:#142335;border-bottom:2px solid #c39455}
+#main-content .hearing-banner h3{font:bold 25px Georgia!important;margin:4px 0!important;color:#fff1ce!important}
+.hearing-docket small,.fd-group summary b{font:600 12px/1.4 system-ui;color:#f0c884;letter-spacing:.04em}
+#main-content .fd-group{margin:0;padding:0;border:0;border-bottom:1px solid #ffffff25;background:transparent;color:inherit}
+#main-content .fd-group summary{cursor:pointer;padding:11px 14px;color:#f3ebdb;font:600 15px/1.35 system-ui}
+.fd-group summary b{display:inline-block;margin-left:10px}
+.fd-group summary:hover,.fd-group[open] summary{background:#29465a}
+.fd-group summary:focus-visible{outline:2px solid #ffd791;outline-offset:-3px}
+.fd-body{padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:14px;align-items:center}
+.fd-body>div:first-child{text-align:center}
+.fd-body svg{width:100%;max-width:310px;display:block;margin:auto}
+#main-content .fd-body p{border-top:1px solid #ffffff30;padding-top:7px;color:#e6dfcf;margin:6px 0}
+#main-content .fd-body button.lnk{color:#ffcf84!important}
+.fd-flow{padding:12px 16px;border-left:4px solid #e0b776;font-variant-numeric:tabular-nums}
+#main-content .meeting-heading .fd-count{padding:6px 11px;margin:5px 0 0;font:13px/1.32 system-ui;color:#fff0d6;box-shadow:inset 3px 0 #d6a458}
+.fd-count summary{cursor:pointer}
+.fd-count b{color:#ffd692}
+.fd-count>div{display:flex;position:relative;height:6px;margin:6px 0;background:#ce7968}
+.fd-count i{background:#5fc6ae}
+.fd-count i+i{background:#877e74}
+.fd-count em{position:absolute;top:-3px;height:12px;border-left:2px solid white}
+#main-content .mt2 .meeting-transcript .bub{border-left:3px solid #bd945d!important;padding-left:12px!important}
+#main-content .mt2 .meeting-transcript .bub.me{border-color:#6ba999!important}
+
+.lgx-rosters>summary{cursor:pointer;padding:10px 0;font-weight:650}
+/* The count stands beside the kicker, so what the other person says keeps its room in a low window. */
+#main-content .meeting-heading>div:has(>.fd-count){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:14px;flex:1 1 auto;min-width:0}
+#main-content .meeting-heading>div:has(>.fd-count)>h2{grid-column:1/-1}
+#main-content .meeting-heading>div:has(>.fd-count)>.fd-count{grid-area:1/2;justify-self:start;margin:0;padding:1px 9px}
+#main-content .meeting-heading>div:has(>.fd-count)>.fd-count[open]{grid-area:3/1/4/3;justify-self:stretch;margin:5px 0 0;padding:6px 11px}

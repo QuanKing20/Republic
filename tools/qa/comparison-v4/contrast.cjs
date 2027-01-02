@@ -103,7 +103,7 @@ async function setupNight(p,txt,mode,step){
  const houseWin=runToNight(1,"OH","D","ush","strong"),presWin=runToNight(1,"OH","D","pres","strong");
  if(!houseWin||!presWin)throw Error("night fixtures unavailable");
  const browser=await chromium.launch({args:["--disable-gpu"]});
- const out={schema:"republic-comparison-contrast-v4",viewportSizes:[[1280,720],[1440,900]],screens:[],failures:0,errors:[]};
+ const out={schema:"federalis-comparison-contrast-v4",viewportSizes:[[1280,720],[1440,900]],screens:[],failures:0,errors:[]};
  try{
   for(const [w,h] of out.viewportSizes){
    const p=await browser.newPage({viewport:{width:w,height:h},offline:true});

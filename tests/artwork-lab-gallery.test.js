@@ -34,7 +34,7 @@ function courtsRecord(root, files) {
     root,
     "QA/screenshots/courts-directions/comfort.json",
     JSON.stringify({
-      schema: "republic.courts.comfort/1",
+      schema: "federalis.courts.comfort/1",
       revision: "874dba0af358769774908940d1665c3d3f447a26",
       gate: { bright95: 0.04, meanLum: 0.42, dark15: 0.15, contrast: 4.2 },
       summary: { directions: 3, distinctPairs: 3, pairs: 3, meanPairSsim: 0.339 },
@@ -53,7 +53,7 @@ function lawsRecord(root, files) {
     root,
     "QA/screenshots/game-lines/directions.json",
     JSON.stringify({
-      schema: "republic.game.directions/1",
+      schema: "federalis.game.directions/1",
       record: { revision: "84bd8fecbcdef672e67ca8a8c66ea041bcf72b89" },
       gate: { bright95: 0.04, meanLum: 0.42, dark15: 0.15, distinct: "ssim < 0.72 or dhash > 22 against every other direction" },
       screens: [
@@ -77,7 +77,7 @@ function artRecord(root, files) {
     root,
     "QA/screenshots/artwork-lab/artwork-lab.json",
     JSON.stringify({
-      schema: "republic.art.lab/1",
+      schema: "federalis.art.lab/1",
       checkpoint: { path: "models/sd_xl_base_1.0.safetensors", bytes: 6938078334, sha256: "a".repeat(64) },
       palette: { anchor: [24, 32, 44], note: "dark navy ground" },
       stability: { images: 5, secondsMean: 11.2, secondsMax: 13.4, peakReservedMiB: 5910, tempMaxC: 71 },
@@ -202,7 +202,7 @@ function artRecordWith(root, { items, pairwise }) {
     root,
     "QA/screenshots/artwork-lab/artwork-lab.json",
     JSON.stringify({
-      schema: "republic.art.lab/1",
+      schema: "federalis.art.lab/1",
       thresholds: { clipped: 0.05, spread: 0.25, castAgainstHouse: 0.09, paletteAgainstHouse: 0.4, thirdsMin: 0.2 },
       items,
       rejected: [],
@@ -316,7 +316,7 @@ function studyRecord(root, { frames, bands, agreement, variety, methods }) {
     root,
     "QA/screenshots/art-study/study.json",
     JSON.stringify({
-      schema: "republic.art.study/1",
+      schema: "federalis.art.study/1",
       scenes: [{ id: "citizen-office" }],
       frames,
       bands: { band: [1200, 282], dpr: 2, rows: bands },
@@ -647,7 +647,7 @@ test("the judgment section reports the abstention, the false approvals and the s
   const root = tmpRoot();
   artRecord(root, [png(root, "QA/screenshots/artwork-lab/primary-1.png")]);
   put(root, "QA/screenshots/art-judgment/judgment.json", JSON.stringify({
-    schema: "republic.art.judge/1",
+    schema: "federalis.art.judge/1",
     revision: "dce22a0c2",
     benchSeparation: { topiq_nr: { total: 21, of: 30, per: { blur: 5, cast: 2, contrast: 4, small: 3, jpeg: 4, desat: 3 } } },
     semantic: { correct: 17, of: 67, nearCorrect: 64, nearOf: 67 },
@@ -689,7 +689,7 @@ test("the next-generation section reports false approvals before and after the f
   artRecord(root, [png(root, "QA/screenshots/artwork-lab/primary-1.png")]);
   const shot = path.relative(root, png(root, "QA/screenshots/art-next/directions/citizen-office-hall-wide.png"));
   put(root, "QA/screenshots/art-next/next.json", JSON.stringify({
-    schema: "republic.art.next/1",
+    schema: "federalis.art.next/1",
     holdout: { summary: {
       pool: 5, cases: 75,
       clean: { n: 5, anyFault: 0 }, realism: { n: 40, anyFault: 12 }, decoy: { n: 30, anyFault: 18 },
@@ -737,7 +737,7 @@ test("the in-game section shows the banner as the game draws it, with a caption 
   artRecord(root, [png(root, "QA/screenshots/artwork-lab/primary-1.png")]);
   const shot = path.relative(root, png(root, "QA/screenshots/art-next/ingame/x-office.png"));
   put(root, "QA/screenshots/art-next/ingame/ingame.json", JSON.stringify({
-    schema: "republic.art.ingame/1", screen: "Office", width: 1440,
+    schema: "federalis.art.ingame/1", screen: "Office", width: 1440,
     summary: { candidates: 1, captionFails: 1, minRatio: 2.4, broken: 0 },
     rows: [{ file: "QA/screenshots/art-next/directions/x.png", shot, minRatio: 2.4, minNeed: 4.5, glare: 3.1, verdict: "caption-fails",
       picture: { lum: 0.42 } }],
@@ -765,7 +765,7 @@ test("the preference section states how to open the review and export, and label
   assert.match(html, /art_prefs\.py --file=/, "the command that reads the export");
 
   put(root, "QA/screenshots/art-next/prefs.json", JSON.stringify({
-    schema: "republic.art.prefs/1", source: "simulation", votes: 46,
+    schema: "federalis.art.prefs/1", source: "simulation", votes: 46,
     counts: { "agree-keep": 20, "preference-no": 5, "objective-no": 18, unsure: 3, missing: 0 },
     profile: { technical: { keep: 70.1, no: 44.8, separation: 25.3 } },
     fit: { trained: true, loocv: { correct: 38, of: 46 }, weights: { technical: 1.5 } },
@@ -781,7 +781,7 @@ test("the preference section states how to open the review and export, and label
 test("the next section states how far the paper can be dimmed and where AA breaks", () => {
   const root = tmpRoot();
   artRecord(root, [png(root, "QA/screenshots/artwork-lab/primary-1.png")]);
-  put(root, "QA/screenshots/art-next/next.json", JSON.stringify({ schema: "republic.art.next/1" }));
+  put(root, "QA/screenshots/art-next/next.json", JSON.stringify({ schema: "federalis.art.next/1" }));
   const out = path.join(root, "gallery");
   build({ base: root, out });
   const html = fs.readFileSync(path.join(out, "index.html"), "utf8");

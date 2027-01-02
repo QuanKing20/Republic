@@ -65,8 +65,8 @@ fs.cpSync(V844, DEST, { recursive: true });
 fs.copyFileSync(path.join(DEST, "CH63.json"), path.join(DEST, "CH63-INHERITED.json"));
 const ch61Man = JSON.parse(fs.readFileSync(path.join(CH61, "CH61-MANIFEST.json"), "utf8"));
 const manifest = {
-  schema: "republic-ch65-consolidated-desktop/1",
-  name: "Republic Consolidated Desktop Comparison (internal)",
+  schema: "federalis-ch65-consolidated-desktop/1",
+  name: "Federalis Consolidated Desktop Comparison (internal)",
   label: "INTERNAL COMPARISON — NOT AN APPROVED RELEASE",
   branch: "freebuff/consolidated-desktop-comparison-1218",
   base: { commit: PINS.ch61R1, pr: 349, content: "CH61-R1 on V8.4.2 (#345 CH58 a78f29c4; V8.4.1 #337 4be6ae7b)" },

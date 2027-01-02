@@ -26,7 +26,7 @@ note = '<section class="lock" aria-label="CH58 cross-screen finish"><small>Defau
 if t.count('</main>') >= 1: t = t.replace('</main>', note + '</main>', 1)
 else: t = t.replace('</body>', note + '</body>', 1)
 sh.write_text(t, encoding='utf-8')
-(root / 'CH58.json').write_text(json.dumps({'schema': 'republic-ch58-overlay/1', 'base': 'dist/ChamberV841',
+(root / 'CH58.json').write_text(json.dumps({'schema': 'federalis-ch58-overlay/1', 'base': 'dist/ChamberV841',
   'overlay': {n: sha((here / n).read_bytes()) for n in ['chamber-ch58.css', 'chamber-ch58.js']},
   'switch': '?ch58=on|off, Alt+Shift+F', 'default': 'off'}, indent=1))
 print('built', root)

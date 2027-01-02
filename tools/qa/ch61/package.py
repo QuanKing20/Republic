@@ -1,7 +1,7 @@
 """Package the CH61 internal comparison build into one extraction ZIP with a manifest checksum.
 
 Usage: python tools/qa/ch61/package.py
-Output: dist/Republic-Chamber-Consolidated-Internal-1218.zip and docs/ch61/package.json.
+Output: dist/Federalis-Chamber-Consolidated-Internal-1218.zip and docs/ch61/package.json.
 Clearly labeled INTERNAL COMPARISON — NOT AN APPROVED RELEASE. No production source is included beyond the
 game copy already built by tools/qa/ch61/build.js; original branches, gates and saves are untouched.
 """
@@ -10,8 +10,8 @@ import zipfile, hashlib, json, tempfile, shutil
 
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / 'dist' / 'ChamberV84Consolidated'
-ZIP = ROOT / 'dist' / 'Republic-Chamber-Consolidated-Internal-1218.zip'
-TOP = 'Republic-Chamber-Consolidated-Internal-1218'
+ZIP = ROOT / 'dist' / 'Federalis-Chamber-Consolidated-Internal-1218.zip'
+TOP = 'Federalis-Chamber-Consolidated-Internal-1218'
 DOC = ROOT / 'docs' / 'ch61' / 'package.json'
 sha = lambda b: hashlib.sha256(b).hexdigest()
 if not (SRC / 'Game' / 'index.html').exists():
@@ -28,7 +28,7 @@ for p in sorted(SRC.rglob('*')):
         sums.append(f'{h}  {rel}')
 readme = (ROOT / 'tools' / 'qa' / 'ch61' / 'PACKAGE-README.txt').read_text(encoding='utf8')
 sums_txt = '\n'.join(sums) + '\n'
-manifest = {'schema': 'republic-ch61-package/1', 'label': 'INTERNAL COMPARISON — NOT AN APPROVED RELEASE',
+manifest = {'schema': 'federalis-ch61-package/1', 'label': 'INTERNAL COMPARISON — NOT AN APPROVED RELEASE',
             'branch': 'freebuff/chamber-integrated-visual-review-1218', 'base': 'a78f29c4c2ed89e3c5971a58f9f09607d7660eee',
             'files': len(files), 'indexSha256': sha((SRC / 'Game' / 'index.html').read_bytes())}
 with zipfile.ZipFile(ZIP, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:

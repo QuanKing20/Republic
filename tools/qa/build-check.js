@@ -8,7 +8,7 @@ const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright");
 
 const ROOT = path.resolve(__dirname, "..", "..");
-const ENTRY = path.join(ROOT, "dist", "Republic", "index.html");
+const ENTRY = path.join(ROOT, "dist", "Federalis", "index.html");
 const SCREENSHOTS = path.join(ROOT, "qa", "screenshots", "build");
 
 async function capture(page, name) {
@@ -24,7 +24,7 @@ async function main() {
   assert.ok(!fs.existsSync(path.join(path.dirname(ENTRY), "assets", "portraits_wip")),
     "The desktop package includes experimental portraits");
   fs.mkdirSync(SCREENSHOTS, { recursive: true });
-  const width = Number(process.env.REPUBLIC_BUILD_WIDTH || 1440);
+  const width = Number(process.env.FEDERALIS_BUILD_WIDTH || 1440);
   const browser = await chromium.launch({ args: ["--allow-file-access-from-files"] });
   try {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });

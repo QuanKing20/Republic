@@ -1,6 +1,6 @@
 {
-  "schema": "republic-ch65-consolidated-desktop/1",
-  "name": "Republic Consolidated Desktop Comparison (internal)",
+  "schema": "federalis-ch65-consolidated-desktop/1",
+  "name": "Federalis Consolidated Desktop Comparison (internal)",
   "label": "INTERNAL COMPARISON — NOT AN APPROVED RELEASE",
   "branch": "freebuff/consolidated-desktop-comparison-1218",
   "base": {
@@ -340,7 +340,7 @@
   },
   "ch63Layer": {
     "manifest": {
-      "schema": "republic-ch63-overlay/1",
+      "schema": "federalis-ch63-overlay/1",
       "base": "dist/ChamberV843",
       "ch52Commit": "ba6473c41dc57a84904906a55f5de712b47a2c97",
       "pins": {

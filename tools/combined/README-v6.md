@@ -3,11 +3,11 @@ Exact #457 V5 successor. Justice > Compare states used a viewport media query th
 
 ## Reproduce
 ```
-python tools/combined/build-v6.py /path/to/CH110.zip ../RepublicUnifiedV6
+python tools/combined/build-v6.py /path/to/CH110.zip ../FederalisUnifiedV6
 node tools/combined/verify-v6.cjs /path/to/CH110.zip
-node tools/combined/v6-justice.cjs ../RepublicUnifiedV6 ../justice-shots
+node tools/combined/v6-justice.cjs ../FederalisUnifiedV6 ../justice-shots
 ```
-Set Playwright and CHROMIUM_EXECUTABLE per README-v2. Extract once and run START-REPUBLIC.cmd using Node 22+, with old instance closed, same browser/47725 save origin, and backups.
+Set Playwright and CHROMIUM_EXECUTABLE per README-v2. Extract once and run START-FEDERALIS.cmd using Node 22+, with old instance closed, same browser/47725 save origin, and backups.
 
 ## Qualification
 Actual Chromium desktop, natural OH/CA careers through Q1, Settings sliders, Justice comparison and ranking selection. All six rank metrics, all 50 state rows per metric. Seven width/scale combinations (1280/1440/1920, 100–150% interface and 100–140% text). V5 overflow at OH 1280 maximum scale: 37 CSS px list overflow, every one of 50 numeric values clipped, table extends 125 physical px beyond card; CA 1440 maximum scale: 117 physical px table overrun. V6 eliminates all measured overflows and preserves full save/RNG bytes. Wide 100% and 1920 maximum scale cases retain two panels. 142/142 focused Node tests, both desktop profile activation, bookmark and tamper checks. Seven settled screenshots captured. Shared header/footer still have crowded labels at extreme zoom; distinct follow-up, not part of this claim. Native Windows and higher-career qualification remain pending. No new art or gameplay rules; separate HOURLY #456 not integrated.

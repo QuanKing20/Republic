@@ -1,10 +1,10 @@
 --- a/HOW_TO_PLAY.txt
 +++ b/HOW_TO_PLAY.txt
 @@ -1,3 +1,8 @@
- Republic: Political Sandbox
+ Federalis: Political Sandbox
  
 -Double-click index.html to play. It works offline in any modern browser. Your career saves in the browser on this computer.
-+Extract the entire ZIP. On Windows, install Node.js 22 or newer and double-click START-REPUBLIC.cmd.
++Extract the entire ZIP. On Windows, install Node.js 22 or newer and double-click START-FEDERALIS.cmd.
 +Keep the launcher open while playing. The game runs offline at http://127.0.0.1:47725/.
 +Use the same browser profile each time. Back up careers with Save & Load > Export file.
 +For a career on port 47724, export it from the old build, import it here and save to an empty slot.
@@ -17,16 +17,16 @@
  <details open><summary>How time works</summary><p>The game runs in <b>quarters</b> (three months). Press <b>Advance a quarter</b> at the bottom of the screen to move time forward. Elections, hearings, scandals, budgets and the economy all happen on the calendar. <b>Advance a year</b> moves four quarters and stops early if something needs you.</p></details>
  <details><summary>What limits you</summary><p>There is no political capital or currency of favors. You are limited by your <b>schedule</b> (what you can do each quarter), your <b>office budget</b>, your <b>staff</b>, the <b>trust</b> others have in you and the institutions around you. Read <i>Time and resources</i> next.</p></details>
 -<details><summary>Offline and saving</summary><p>Everything runs in your browser from the folder you unzipped. No internet, account or payment is needed. Your game saves to this browser every quarter (slot A); use <b>Save &amp; Load</b> to keep several saves or to export a file.</p></details>`)},
-+<details><summary>Offline and saving</summary><p>Start the game with <b>START-REPUBLIC.cmd</b> on Windows. Keep the launcher running while you play. No internet, account or payment is needed. Your game saves to this browser every quarter (slot A); use <b>Save &amp; Load</b> to keep several saves or to export a file.</p></details>`)},
++<details><summary>Offline and saving</summary><p>Start the game with <b>START-FEDERALIS.cmd</b> on Windows. Keep the launcher running while you play. No internet, account or payment is needed. Your game saves to this browser every quarter (slot A); use <b>Save &amp; Load</b> to keep several saves or to export a file.</p></details>`)},
  {id:"time",c:"res",t:"How time passes",k:"time quarter year advance calendar date turn pause stops early inbox deadline",h:GU(`
- <p>Republic is turn-based. One turn is a <b>quarter</b>: three months. Nothing happens while you read, think or draft; time moves only when you advance it.</p>
+ <p>Federalis is turn-based. One turn is a <b>quarter</b>: three months. Nothing happens while you read, think or draft; time moves only when you advance it.</p>
  <details><summary>Advancing time</summary><p><b>Advance a quarter</b> (the <span class="kbd">N</span> key) moves one quarter. <b>Advance a year</b> (<span class="kbd">Y</span>) moves up to four quarters but stops early when something needs you: a decision with a deadline, an election night you have not seen, or a crisis.</p></details>
 @@ -22,7 +22,7 @@
  <details><summary>I cannot file a bill</summary><p>Check in order: you hold a seat that can introduce bills; the analysis is current (editing after analysis makes it out of date); rejected provisions have been corrected or accepted; your staff can still prepare a bill this quarter.</p></details>
  <details><summary>I cannot run for an office</summary><p>The Elections screen lists what is missing: age, residence, term limits or petition signatures. Only the law locks an office; your record affects how likely you are to win, not whether you may run.</p></details>
  <details><summary>Time will not advance</summary><p>An election night you have not viewed, or a decision with a deadline, can stop advancing. Open the item in the inbox or press <b>Skip</b> on election night.</p></details>
 -<details><summary>The game will not load or looks wrong</summary><p>Open <b>index.html</b> from the unzipped folder, not from inside the zip file. Use a current version of Chrome, Edge, Firefox or Safari. If a save will not load, the old game stays as it was; try another slot. Zoom or text size can be changed under <b>Settings</b>.</p></details>
-+<details><summary>The game will not load or looks wrong</summary><p>Extract the entire ZIP. On Windows, run <b>START-REPUBLIC.cmd</b> with Node.js 22 or newer installed. Keep the launcher open. Use a current version of Chrome, Edge, Firefox or Safari. If a save will not load, the old game stays as it was; try another slot. Zoom or text size can be changed under <b>Settings</b>.</p></details>
++<details><summary>The game will not load or looks wrong</summary><p>Extract the entire ZIP. On Windows, run <b>START-FEDERALIS.cmd</b> with Node.js 22 or newer installed. Keep the launcher open. Use a current version of Chrome, Edge, Firefox or Safari. If a save will not load, the old game stays as it was; try another slot. Zoom or text size can be changed under <b>Settings</b>.</p></details>
  <details><summary>The text looks cut off</summary><p>Use <b>Settings</b> to reduce the text size, or widen the window. Hover or press Tab on a chip or bar to read its full explanation.</p></details>`)},
  {id:"first",c:"start",t:"Your first quarter",k:"tutorial walkthrough begin first day checklist",h:GU(`
  <p>You do not have to follow a path, but this is a reliable first quarter for a sitting legislator.</p>
@@ -37,7 +37,7 @@
 -<details><summary>My save disappeared</summary><p>Saves live in the browser’s storage for this folder. Clearing site data, using a private window or opening the game from a different folder uses different storage. Export a file regularly.</p></details>
 -<details><summary>Can I play offline?</summary><p>Yes. Unzip the folder and open <b>index.html</b>. No internet is used.</p></details>
 +<details><summary>My save disappeared</summary><p>Use the same browser profile and launcher address as before. This build runs at <b>http://127.0.0.1:47725/</b>. For a career on the older port 47724, export it from that build and import the file here under <b>Save &amp; Load</b>. Save it to an empty slot. Clearing browser data can erase local saves. Keep an exported backup.</p></details>
-+<details><summary>Can I play offline?</summary><p>Yes. Once Node.js 22 or newer is installed, extract the ZIP and run <b>START-REPUBLIC.cmd</b> on Windows. The game runs locally.</p></details>
++<details><summary>Can I play offline?</summary><p>Yes. Once Node.js 22 or newer is installed, extract the ZIP and run <b>START-FEDERALIS.cmd</b> on Windows. The game runs locally.</p></details>
  <details><summary>The text is too small or too large</summary><p>Open Settings (press <span class="kbd">,</span>) and adjust interface scale and text size.</p></details>
  <details><summary>A button is greyed out</summary><p>Hover or focus it: greyed controls give the reason, such as a full schedule or a filing window that has closed.</p></details>`)},
  {id:"gloss",c:"ref",t:"Glossary",k:"glossary terms definitions quorum caucus whip filibuster cloture ledger",h:GU(`
@@ -108,6 +108,6 @@
 + const first=gResults(GQ)[0];
 + if(first){gGo(first.id,"search");const l=$("gl");if(l)l.scrollTop=0}
 +}
- function helpH(){return`<h2 class="gh">Republic Handbook</h2><div class="gw"><nav class="gl" aria-label="Guide topics"><input id="gq" type="search" placeholder="Search the handbook" aria-label="Search the handbook" value="${esc(GQ)}" oninput="gSearch(this.value)" onkeydown="gEnter(event)" autocomplete="off"><div id="gl">${gListH()}</div></nav><article id="gb" class="gb">${gBodyH(GCUR,GMODE)}</article></div>`}
+ function helpH(){return`<h2 class="gh">Federalis Handbook</h2><div class="gw"><nav class="gl" aria-label="Guide topics"><input id="gq" type="search" placeholder="Search the handbook" aria-label="Search the handbook" value="${esc(GQ)}" oninput="gSearch(this.value)" onkeydown="gEnter(event)" autocomplete="off"><div id="gl">${gListH()}</div></nav><article id="gb" class="gb">${gBodyH(GCUR,GMODE)}</article></div>`}
  let GMODE=0;
  // openGuide() is contextual help for the current screen (its sections open); openGuide("welcome",0) is the plain handbook index (everything closed)

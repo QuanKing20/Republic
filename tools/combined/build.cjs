@@ -44,10 +44,10 @@ function build(out) {
   "module.exports={start,snapshot};\n";
  write("tools/runtime-profile/launch.cjs",code);
  write("tools/runtime-profile/desktop.cjs",source("desktop.cjs").replace("and a committed checkout","and the extracted folder"));
- write("START-REPUBLIC.cmd",fs.readFileSync(path.join(root,"START-REPUBLIC.cmd")));
- write("ROLLBACK.cmd",'@echo off\r\ncall "%~dp0START-REPUBLIC.cmd" --rollback\r\n');
- write("READ-ME.txt", "Republic - internal combined playtest, December 20, 2026\r\n"+
-  "Extract all files first. Use Node.js 22+ and double-click START-REPUBLIC.cmd. No Git or npm install required.\r\n"+
+ write("START-FEDERALIS.cmd",fs.readFileSync(path.join(root,"START-FEDERALIS.cmd")));
+ write("ROLLBACK.cmd",'@echo off\r\ncall "%~dp0START-FEDERALIS.cmd" --rollback\r\n');
+ write("READ-ME.txt", "Federalis - internal combined playtest, December 20, 2026\r\n"+
+  "Extract all files first. Use Node.js 22+ and double-click START-FEDERALIS.cmd. No Git or npm install required.\r\n"+
   "Back up your career first. Use a separate browser profile for testing. Export and import old file saves manually.\r\n"+
   "Keep this window open. Use the same profile for Continue. Do not open index.html directly.\r\n"+
   "Stop with Ctrl+C before ROLLBACK.cmd (same saves, original renderer and synchronous saves, same gameplay).\r\n"+

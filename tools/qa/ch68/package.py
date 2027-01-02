@@ -1,7 +1,7 @@
 """Package the CH68 combined successor candidate into one extraction ZIP.
 
 Usage: python tools/qa/ch68/package.py
-Output: dist/Republic-CH68-Combined-Successor-1218.zip and docs/ch68/package.json.
+Output: dist/Federalis-CH68-Combined-Successor-1218.zip and docs/ch68/package.json.
 Clearly labeled INTERNAL COMPARISON CANDIDATE — NOT AN APPROVED RELEASE. No production source is included beyond the
 game copy already built by tools/qa/ch68/build.js; original branches, gates, earlier ZIPs and saves are untouched.
 """
@@ -21,8 +21,8 @@ def put(z, name, data):
 
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / 'dist' / 'ChamberV847'
-ZIP = ROOT / 'dist' / 'Republic-CH68-Combined-Successor-1218.zip'
-TOP = 'Republic-CH68-Combined-Successor-1218'
+ZIP = ROOT / 'dist' / 'Federalis-CH68-Combined-Successor-1218.zip'
+TOP = 'Federalis-CH68-Combined-Successor-1218'
 DOC = ROOT / 'docs' / 'ch68' / 'package.json'
 sha = lambda b: hashlib.sha256(b).hexdigest()
 if not (SRC / 'Game' / 'index.html').exists():
@@ -43,7 +43,7 @@ for p in sorted(SRC.rglob('*')):
 readme = (ROOT / 'tools' / 'qa' / 'ch68' / 'PACKAGE-README.txt').read_text(encoding='utf8')
 sums_txt = '\n'.join(sums) + '\n'
 manifest = {
-    'schema': 'republic-ch68-package/1',
+    'schema': 'federalis-ch68-package/1',
     'label': 'INTERNAL COMPARISON — NOT AN APPROVED RELEASE',
     'branch': 'freebuff/ch68-combined-successor-1218',
     'base': '45343068927caf75cd3f88b5952b7fbe9fad7aa0',

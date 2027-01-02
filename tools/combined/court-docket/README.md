@@ -7,4 +7,4 @@ Defects: legislative court decisions dismissed by executive role guard; an unans
 
 Evidence: controlled state fixtures using actual newGame, ctOpen, inboxAct, ctAdv, caseH and saveText/loadText in Node 24 VM; not a natural campaign and not pixel validation. Imported runtime manifest verifies all 852 entries; local loopback served five tested paths HTTP 200. 858 files, 6 changed (4 gameplay/UI + 2 integrity), 693 assets identical, zero added/deleted. Chromium wrapper present but binary missing; browser test not qualified. Existing full suite, independent visual review and Windows pending.
 
-Output: Republic-CH110-V12-Courts.zip; archive SHA256 ef549914e78b9c3109df908b7ef49be56d0ac9d4d4c190737aa4444095cc8522; manifest SHA256 8e3907d761e3be2ddb98e5d51ab7b315a3b0713f191c9cf25c9c4cc980e6a831.
+Output: Federalis-CH110-V12-Courts.zip; archive SHA256 ef549914e78b9c3109df908b7ef49be56d0ac9d4d4c190737aa4444095cc8522; manifest SHA256 8e3907d761e3be2ddb98e5d51ab7b315a3b0713f191c9cf25c9c4cc980e6a831.

@@ -1,5 +1,5 @@
 "use strict";
-// Only loaded by the preview. G, the campaign, and all save/advance functions belong to Republic.
+// Only loaded by the preview. G, the campaign, and all save/advance functions belong to Federalis.
 (() => {
   const original = vN;
   let mode = Preview.press;
@@ -218,7 +218,7 @@
     const compare=ballotSeries&&rows.some(x=>Number.isFinite(x.opp)&&x.f?.length!==1&&(!pw106On()||pw106Chartable(x,"opp")));
     const delta=valid.at(-1)[metric]-valid[0][metric];
     const change=delta===0?"Unchanged":(delta>0?"+":"−")+Math.abs(delta)+(Math.abs(delta)===1?" point":" points");
-    return `<section class="mp-chart"><div class="mp-row"><h3>${title}</h3><b>${change}</b></div>
+    return `<section class="mp-chart"><div class="mp-row"><h3>${title}</h3><b><span class="mp-range">${fmt(valid[0][metric])} &rarr; ${fmt(valid.at(-1)[metric])}</span>${change}</b></div>
       <svg role="img" aria-label="${title}, ${quarter(valid[0])} to ${quarter(valid.at(-1))}, ${fmt(valid[0][metric])} to ${fmt(valid.at(-1)[metric])}" viewBox="0 0 500 176">
       ${[0,25,50,75,100].map(v=>`<path d="M42 ${py(v)}H482" stroke="var(--rule)"/><text x="33" y="${py(v)+4}" text-anchor="end">${v}</text>`).join("")}
       ${compare?draw("opp",true):""}${draw(metric,false)}
@@ -328,6 +328,11 @@
     root.outerHTML=window.vN();
     const keep=mp==="metric";
     main.scrollTop=keep?scroll:0;
+    // Keep the publication switcher, tabs and results together.
+    if(mp==="filter" && v==="all" && window.innerWidth>=1050) {
+      const nav=main.querySelector(".mp-nav");
+      if(nav)nav.scrollIntoView({block:"start",behavior:"instant"});
+    }
     const target=mp==="more"?document.querySelector('[data-mp="story"][data-value="'+(limit-10)+'"]'):mp==="story"?document.getElementById("mp-headline"):mp==="back"?document.querySelector('[data-mp="filter"][aria-pressed=true]'):document.querySelector('[data-k="'+k+'"]');
     (target||document.querySelector(".mp-nav button[aria-pressed=true],.press-tabs .on")||document.getElementById("main-content")).focus({preventScroll:mp!=="more"});
   });

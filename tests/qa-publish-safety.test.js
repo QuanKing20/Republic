@@ -32,7 +32,7 @@ test("redact removes URL credentials, GitHub tokens, Authorization headers and k
   assert.equal(redact(`token ${ghp} and ${pat}`), "token *** and ***");
   assert.equal(redact("curl -H 'Authorization: Bearer abc.def-123' x"), "curl -H 'Authorization: Bearer ***' x");
   assert.equal(redact("api_key=XYZ123&x=1 password: hunter2"), "api_key=*** &x=1 password: ***".replace("*** &","***&"));
-  for (const plain of ["push failed after 3 tries: connection reset", "https://github.com/QuanKing20/Republic/pull/110", "a@b is an email, not a URL credential", 12, null]) assert.equal(redact(plain), String(plain));
+  for (const plain of ["push failed after 3 tries: connection reset", "https://github.com/QuanKing20/Federalis/pull/110", "a@b is an email, not a URL credential", 12, null]) assert.equal(redact(plain), String(plain));
 });
 test("a token in a remote URL never reaches the output or the status file (end to end; current git already hides it, the redactor covers the rest)", () => {
   const d = tmp(), dir = report(d), g = a => cp.execFileSync("git", a, { cwd: d, encoding: "utf8" });

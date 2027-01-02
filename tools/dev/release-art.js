@@ -1,6 +1,6 @@
 "use strict";
 // Called after an artwork batch. Two different things are being managed here:
-//   * cached weights on disk (D:\...\Republic-Model-Cache, Hugging Face cache, Ollama blobs) - kept, so the next job
+//   * cached weights on disk (D:\...\Federalis-Model-Cache, Hugging Face cache, Ollama blobs) - kept, so the next job
 //     starts instantly and downloads nothing;
 //   * models held in VRAM / system RAM by a running server - released, because they idle there for minutes to hours.
 // Ollama is asked to unload by name with keep_alive 0; ComfyUI is not killed (it may be the owner's session).

@@ -25,15 +25,15 @@ function openBrowser(url,{platform=process.platform,spawn=cp.spawn,warn=console.
 function startDesktop(root,options){return start(root,{...options,desktop:true})}
 async function run(args,{root=path.resolve(__dirname,"../.."),startRuntime=startDesktop,open=openBrowser,log=console.log}={}){
  const opt=parseDesktopArgs(args);
- if(opt.help){log("Republic desktop candidate: double-click START-REPUBLIC.cmd or npm start.\n--rollback keeps IndexedDB on the same origin, disables retained renderer and save worker.\n--no-open prints the local URL without opening a browser.\nLegacy file:// saves require explicit export/import. Node 22+ and a committed checkout required.");return null}
+ if(opt.help){log("Federalis desktop candidate: double-click START-FEDERALIS.cmd or npm start.\n--rollback keeps IndexedDB on the same origin, disables retained renderer and save worker.\n--no-open prints the local URL without opening a browser.\nLegacy file:// saves require explicit export/import. Node 22+ and a committed checkout required.");return null}
  assert.ok(Number(process.versions.node.split(".")[0])>=22,"Node 22+ required");
  const game=startRuntime(root,opt.rollback?{ui:false,worker:false}:{});
  try{await game.listen()}catch(e){
-  if(e.code==="EADDRINUSE")throw Error("Republic's fixed save origin is already occupied. Close the other local server and retry. No browser opened, no alternate save origin selected.");
+  if(e.code==="EADDRINUSE")throw Error("Federalis's fixed save origin is already occupied. Close the other local server and retry. No browser opened, no alternate save origin selected.");
   throw e;
  }
  const url=game.origin+"/";
- log("Republic: Political Sandbox — desktop candidate\n"+(opt.rollback?"Rollback: IndexedDB + synchronous saves, original renderer.":"Default: IndexedDB + save worker + retained renderer; original arithmetic.")+"\n"+url+"\nSnapshot "+game.receipt.hash+" ("+game.receipt.files+" files)\nUse the same browser profile for Continue. Leave this window open while playing. Ctrl+C closes the server.\nExisting file:// or other-origin saves are NOT moved automatically: export/import explicitly.");
+ log("Federalis: Political Sandbox — desktop candidate\n"+(opt.rollback?"Rollback: IndexedDB + synchronous saves, original renderer.":"Default: IndexedDB + save worker + retained renderer; original arithmetic.")+"\n"+url+"\nSnapshot "+game.receipt.hash+" ("+game.receipt.files+" files)\nUse the same browser profile for Continue. Leave this window open while playing. Ctrl+C closes the server.\nExisting file:// or other-origin saves are NOT moved automatically: export/import explicitly.");
  if(!opt.noOpen)open(url);
  return game;
 }

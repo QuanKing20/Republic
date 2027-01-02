@@ -134,7 +134,10 @@
     if (en.ro) { sh = {}; sh[en.ro.w] = en.ro.ws; sh[en.ro.l] = en.ro.ls; }
     const parts = list.map(function(c){ return [c, num(sh[c.p])]; }).filter(function(x){ return x[1] != null && x[1] > 0; });
     if (parts.length < 2) return "";
-    return '<div class="nva-split" role="img" aria-label="' + escH(parts.map(function(x){ return x[0].n + " " + f1H(x[1]) + "%"; }).join(", ")) + '">' +
+    const track = '<div class="nva-tally" aria-hidden="true">' + parts.map(function(x){
+      return '<span class="tally-' + pClass(x[0].p) + '" style="flex:' + x[1] + '"></span>';
+    }).join("") + '</div>';
+    return track + '<div class="nva-split" role="img" aria-label="' + escH(parts.map(function(x){ return x[0].n + " " + f1H(x[1]) + "%"; }).join(", ")) + '">' +
       parts.map(function(x){ return '<i class="nva-split-' + pClass(x[0].p) + '" style="flex:' + x[1] + '"><b>' + f1H(x[1]) + '%</b><span class="nva-split-who">' + faceFor(en, x[0].n, 30, x[0].p) + '<em>' + escH(x[0].n) + ' · ' + escH(pnH(x[0].p)) + '</em></span></i>'; }).join("") + '</div>';
   }
   function candidateList(en, fr) {
@@ -267,13 +270,16 @@
     const frames = env.fr.slice(0, env.T);
     const W = wide ? 640 : 340, H = wide ? 130 : 156, L = 34, R = 12, TOP = 10, BOT = 24;
     const px = function(p){ return L + (clampPct(p) / 100) * (W - L - R); };
-    // The scale runs from just under the lowest share to just over the highest, always with the 50% line in it: on a scale from 0 to 100 every race looked like two flat lines.
-    const seen = []; frames.forEach(function(f){ list.forEach(function(c){ const v = f && num(f[c.p]); if (v != null) seen.push(v); }); });
-    const lo = Math.max(0, Math.floor((Math.min.apply(null, seen.concat(50)) - 2) / 5) * 5), hi = Math.min(100, Math.ceil((Math.max.apply(null, seen.concat(50)) + 2) / 5) * 5);
-    const py = function(v){ return TOP + (1 - (clampPct(v) - lo) / (hi - lo)) * (H - TOP - BOT); };
+
     const colors = { D: "#82b5ee", R: "#e9968f", I: "#dcc38d" };
     const parties = list.map(function(c){ return c.p; }).filter(function(p){ return frames.some(function(f){ return f && num(f[p]) != null; }); });
     if (!parties.length) return '<div class="nva-chart-empty"><span>Trend</span><p>The line starts with the first report.</p></div>';
+    // Keep 50% centered. Only reported frames may affect the axis.
+    let radius = 10;
+    for (const f of frames) for (const p of parties) {
+      if (f && num(f[p]) != null) radius = Math.max(radius, Math.ceil(Math.abs(clampPct(f[p]) - 50) / 10) * 10);
+    }
+    const py = v => TOP + (50 + radius - clampPct(v)) / (2 * radius) * (H - TOP - BOT);
     const series = parties.map(function(p){
       const pts = frames.map(function(f){
         if (!f || num(f[p]) == null) return null;
@@ -285,8 +291,7 @@
     const ariaPts = series.map(function(s){ return (PARTY[s.p] || s.p) + " from " + f1H(s.pts[0][2]) + "% to " + f1H(s.pts[s.pts.length - 1][2]) + "%"; }).join(", ");
     const svg = '<svg class="nva-chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Vote-share trend by reporting progress: ' + escH(ariaPts) + '">' +
       '<line x1="' + L + '" y1="' + py(50) + '" x2="' + (W - R) + '" y2="' + py(50) + '" class="nva-chart-mid"/>' +
-      '<text x="' + (L - 4) + '" y="' + (py(50) + 3) + '" text-anchor="end" class="nva-axis">50%</text>' +
-      (py(50) - TOP > 12 ? '<text x="' + (L - 4) + '" y="' + (TOP + 6) + '" text-anchor="end" class="nva-axis">' + hi + '%</text>' : '') + (H - BOT - py(50) > 12 ? '<text x="' + (L - 4) + '" y="' + (H - BOT) + '" text-anchor="end" class="nva-axis">' + lo + '%</text>' : '') +
+      [50 + radius, 50, 50 - radius].map(v => '<text x="' + (L - 4) + '" y="' + (py(v) + 3) + '" text-anchor="end" class="nva-axis">' + v + '%</text>').join("") +
       '<line x1="' + L + '" y1="' + TOP + '" x2="' + L + '" y2="' + (H - BOT) + '" class="nva-axis-line"/>' +
       '<line x1="' + L + '" y1="' + (H - BOT) + '" x2="' + (W - R) + '" y2="' + (H - BOT) + '" class="nva-axis-line"/>' +
       '<text x="' + L + '" y="' + (H - 7) + '" class="nva-axis">0%</text><text x="' + (W - R) + '" y="' + (H - 7) + '" text-anchor="end" class="nva-axis">100% reported</text>' +
@@ -390,7 +395,7 @@
       }).slice(0, 6);
       const closestHtml = closest.map(function(id){
         const r = sd.res[id];
-        return '<li><span>' + escH(snH(id)) + '</span><b data-w="' + escH(String(r.w)) + '">' + escH(String(r.w)) + '</b><small>' + (num(r.sh) != null ? "by " + f1H(Math.abs(2 * num(r.sh) - 100)) + " points" : '—') + '</small></li>';
+        return '<li><span>' + escH(snH(id)) + '</span><b data-w="' + escH(String(r.w)) + '">' + escH(String(r.w)) + '</b><small>' + (num(r.sh) != null ? byPts(2 * num(r.sh) - 100) + " points" : '—') + '</small></li>';
       }).join("");
       return '<div class="nva-ev-wrap">' + evBoardA(env, ev, false) + '</div>' +
         '<div class="nva-pres-grid"><section class="nva-map-card"><header><h3>State of the race</h3><span>' + sd.seen.length + ' of ' + sd.total + ' called</span></header>' +
@@ -449,6 +454,13 @@
       return '<p class="nva-place">' + escH(sn(st) + d) + '</p>';
     } catch (e) { return ""; }
   }
+  function byPts(v) { return Math.abs(v) < .05 ? "by under 0.1" : "by " + f1H(Math.abs(v)); }
+  // The winner comes from the count itself: the saved note is rounded, and at 50.0 it no longer says who won.
+  function closeCallA(m, r) {
+    const sh = r ? num(r.sh) : null, v = 2 * (sh == null ? +m[2] : sh) - 100;
+    if (r && r.w && r.w !== "D" && r.w !== "R") return escH(String(r.w));
+    return (r && r.w ? r.w : v >= 0 ? "D" : "R") + " " + byPts(v);
+  }
   function finalGraphicA(env, list) {
     const en = env.en;
     if (env.pres) {
@@ -458,7 +470,7 @@
       const shares = finalSharePct(en, env.fr);
       if (shares && list.length) out += '<div class="nva-final-shares"><h4>National popular vote' + (function(){ const l = leaderOf(list, shares); return l && l.margin != null ? ' · ' + escH(l.c.n) + ' by ' + f1H(l.margin) + ' points' : ''; })() + '</h4>' + rowsA(en, list, shares, true, null) + '</div>';
       if (Array.isArray(en.close) && en.close.length) {
-        out += '<p class="nva-close"><span>Closest states</span> ' + en.close.slice(0, 6).map(function(x){ const m = /^([A-Z]{2}) ([\d.]+)$/.exec(String(x)), v = m ? 2 * m[2] - 100 : 0; return '<b>' + (m ? escH(snH(m[1])) + " (" + (v >= 0 ? "D" : "R") + " by " + f1H(Math.abs(v)) + ")" : escH(x)) + '</b>'; }).join(" · ") + '</p>';
+        out += '<p class="nva-close"><span>Closest states</span> ' + en.close.slice(0, 6).map(function(x){ const m = /^([A-Z]{2}) ([\d.]+)$/.exec(String(x)); return '<b>' + (m ? escH(snH(m[1])) + " (" + closeCallA(m, en.res && en.res[m[1]]) + ")" : escH(x)) + '</b>'; }).join(" · ") + '</p>';
       }
       return out;
     }
@@ -503,6 +515,34 @@
       }).join("") + '</details>' : '') +
       '</div>';
   }
+  // The night whose report history is open, so the fold survives a redraw.
+  let stripNight=null;
+
+  // Only read frames already displayed. The final result and the rest of the
+  // frame array must never influence the soundtrack or the live margins.
+  function countStrip(env) {
+    const unit=env.pres?" EV":" pts";
+    const rows=env.fr.slice(0,env.T).map((f,i)=>{
+      const data=env.pres?f?.ev:f;
+      const order=["D","R","I"].filter(p=>Number.isFinite(data?.[p])).sort((a,b)=>data[b]-data[a]);
+      const gap=order.length<2?null:(Math.round(data[order[0]]*10)-Math.round(data[order[1]]*10))/10;
+      const label=gap==null?"No split":gap===0?"Tied":order[0]+" +"+gap+unit;
+      return {gap,leader:gap?order[0]:null,label,i};
+    });
+    const now=rows.at(-1),last=rows.at(-2);
+    const change=now?.leader && last?.leader && last.leader!==now.leader;
+    const close=now?.gap!=null && now.gap<=(env.pres?12:3);
+    const phase=env.fin?"final":!env.T?"opening":change?"turn":close?"close":env.pct>=65?"late":"count";
+    const heading=env.fin?"Count complete":!env.T?"Awaiting returns":change?"Lead changed":close?"Close count":"Returns so far";
+    const shown=root.document?.querySelector?.(".rd-count[open]") && stripNight===env.en;
+    const extent=Math.max(1,...rows.map(r=>r.gap||0));
+    const history=rows.map(r=>'<div style="--desk-tone:'+({D:"#7abaff",R:"#f29577"}[r.leader]||"#f4c673")+'"><small>Report '+(r.i+1)+'</small><b>'+r.label+'</b><i aria-hidden="true" style="width:'+(100*r.gap/extent)+'%"></i></div>').join("");
+    return '<details class="rd-count" data-mix="'+phase+'" '+(shown?"open":"")+'><summary>'+
+      '<span><small>Election wire</small><b>'+heading+'</b></span><span class="rd-value">'+
+      (now?now.label+" · ":"")+'Report history</span></summary><div class="rd-tape">'+history+
+      '<p>'+(now?(env.pres?"Electoral votes":"Percentage points")+" separating the two leading parties at each report.":"Margins appear here as reports arrive.")+'</p></div></details>';
+  }
+
   function nightA(en) {
     callTimer();
     const env = normalize(en);
@@ -520,10 +560,10 @@
     return '<div class="night nv-a" data-night-variant="A" role="dialog" aria-modal="true" aria-label="Election night" aria-describedby="broadcast-race">' +
       '<div class="nbox nva-desk' + (pres ? ' nva-pres' : '') + '">' +
       '<header class="nva-mast"><div class="nva-brand"><span class="nva-live ' + live + '"><i aria-hidden="true"></i>' + (env.fin ? "FINAL" : called ? "DECIDED" : "LIVE") + '</span>' +
-      '<span class="nva-brandname">' + fedWord() + ' <small>Election Desk</small></span></div><span class="nva-edition">' + escH(String(en.yr == null ? "" : en.yr)) + (en.yr != null ? " · " : "") + 'Election night</span></header>' +
+      '<span class="nva-brandname">' + (typeof fedWord==='function' ? fedWord() : 'Federalis') + ' <small>Election Desk</small></span></div><span class="nva-edition">' + escH(String(en.yr == null ? "" : en.yr)) + (en.yr != null ? " · " : "") + 'Election night</span></header>' +
       '<div class="nva-race"><div><span class="nva-kicker">' + escH(raceKicker) + '</span>' +
       '<h2 id="broadcast-race">' + escH(titleOf(en)) + '</h2>' + placeA(en) + '</div><div class="nva-batch"><span>' + (env.fin ? "Count complete" : "Counting in progress") + '</span><b>' + escH(batchText(env)) + '</b></div>' + acts + '</div>' +
-      reportingA(env) + body + '<div class="nv-sr" role="status" aria-live="polite">' + escH(statusText(env)) + '</div></div></div>';
+      reportingA(env) + body + countStrip(env) + '<div class="nv-sr" role="status" aria-live="polite">' + escH(statusText(env)) + '</div></div></div>';
   }
 
   // ---------- B: political results dossier ----------
@@ -656,7 +696,7 @@
     const pctText = env.pct == null ? "—" : Math.round(env.pct) + "%";
     return '<div class="night nv-b" data-night-variant="B" role="dialog" aria-modal="true" aria-label="Election night" aria-describedby="nv-b-title">' +
       '<div class="nbox nvb-sheet">' +
-      '<header class="nvb-mast"><div class="nvb-brand"><span class="nvb-org">' + '<b>' + fedWord() + '</b> · Political Results Dossier</span><span class="nvb-sub">' + (env.fin ? "Final return" : "Count in progress") + (en.yr != null ? ' · ' + escH(String(en.yr)) : '') + '</span></div>' +
+      '<header class="nvb-mast"><div class="nvb-brand"><span class="nvb-org">' + '<b>' + (typeof fedWord==='function' ? fedWord() : 'Federalis') + '</b> · Political Results Dossier</span><span class="nvb-sub">' + (env.fin ? "Final return" : "Count in progress") + (en.yr != null ? ' · ' + escH(String(en.yr)) : '') + '</span></div>' +
       '<div class="nvb-filestrip"><div><span>Race</span><b>' + escH(knH(en.k)) + '</b></div><div><span>Reporting</span><b>' + pctText + '</b></div><div><span>Status</span><b>' + (env.fin ? "Called" : "Live count") + '</b></div></div></header>' +
       '<div class="nvb-titleblock"><span class="nvb-kicker">' + (env.fin ? "Official result" : "Live count") + '</span><h2 id="nv-b-title">' + escH(titleOf(en)) + '</h2>' +
       '<p class="nvb-deck">' + (env.fin ? 'The count is final' + (env.hasFrames ? ' after ' + batches(env) + ' reporting batches' : '') + '.' : 'Actual returns are added batch by batch; no projection is shown.') + (en.mine && !onBallot(en) ? (personalKind(en) === "primary" ? ' You were eliminated in the primary and are not on the November ballot.' : ' You were not on the November ballot.') : '') + '</p></div>' +
@@ -668,6 +708,10 @@
     let en = null;
     try { en = (typeof G !== "undefined" && G) ? G.en : null; } catch (e) {}
     const v = activeVariant();
+    const current = v === "A" && en && !en.seen && !en.none ? en : null;
+    if (stripNight !== current) {
+      stripNight = current;
+    }
     const html = !v || !en || en.seen || en.none ? BASE() : v === "A" ? nightA(en) : nightB(en);
     // Each batch redraws the page. A night already on screen must not play its opening fade again, nor a result that is already up its entrance (night.css).
     const up = typeof document !== "undefined" && document.querySelector ? document.querySelector(".night") : null;

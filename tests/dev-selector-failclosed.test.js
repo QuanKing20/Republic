@@ -4,7 +4,7 @@ const {select,changedFiles,decide}=require("../tools/dev/select");
 const files=["tests/alpha.test.js","tests/beta.test.js"];
 const put=(root,f,body="x")=>{const p=path.join(root,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,body)};
 const git=(root,...args)=>{const x=cp.spawnSync("git",args,{cwd:root,encoding:"utf8"});assert.equal(x.status,0,x.stderr);return x.stdout};
-const fixture=(fn,init=true)=>{const root=fs.mkdtempSync(path.join(os.tmpdir(),"republic-selector-"));try{for(const f of files)put(root,f);if(init){git(root,"init","-q");git(root,"add",".");git(root,"-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","-qm","baseline")}fn(root)}finally{fs.rmSync(root,{recursive:true,force:true})}};
+const fixture=(fn,init=true)=>{const root=fs.mkdtempSync(path.join(os.tmpdir(),"federalis-selector-"));try{for(const f of files)put(root,f);if(init){git(root,"init","-q");git(root,"add",".");git(root,"-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","-qm","baseline")}fn(root)}finally{fs.rmSync(root,{recursive:true,force:true})}};
 test("explicit changed test still selects only that test",()=>assert.deepEqual(select([files[0]],{testFiles:files}).files,[files[0]]));
 test("delete test is not a successful no-op",()=>{const d=select(["tests/removed.test.js"],{testFiles:files});assert.equal(d.full,true);assert.deepEqual(d.files,files)});
 test("machine-readable docs evidence and text source fail closed",()=>{for(const f of ["docs/receipts/save.json","QA/fixture.txt","src/data.txt","reports/result.json","README.js"])assert.equal(select([f],{testFiles:files}).full,true,f)});

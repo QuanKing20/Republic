@@ -1,0 +1,29 @@
+/* Inset artwork keeps the existing Union paper, headings and control order. */
+.fg-band {
+  display:flex;align-items:center;gap:12px;min-width:0;flex-wrap:wrap;
+  margin:9px 0;padding:5px 14px 5px 8px;border-radius:6px;
+  color:#fff5d9;background:linear-gradient(105deg,#244457,#102437 66%);
+  border:1px solid #9b7946;box-shadow:inset 0 0 0 3px #0b1d2a55;
+}
+.fg-band>div {flex:1 1 145px}
+.fg-band b,.fg-band span,.fg-band strong {display:block;color:#fff4d9;line-height:1.3}
+.fg-band b {font: bold 17px/1.25 Georgia,serif}
+.fg-band span {font-size:13px;color:#dbe8ec;margin-top:3px}
+.fg-band strong {color:#ffda93;font: bold 18px/1.2 Georgia,serif}
+@media(max-width:1050px){
+  .fg-band{gap:7px;padding:6px 8px}
+  .fg-band strong {font-size:15px}
+}
+@media(max-width:680px){
+  .fg-band>div {flex-basis:50%}
+  .fg-band strong {margin-left:auto}
+}
+
+.fg-band .fg-compare {flex:1 1 260px}
+.fg-row {display:grid;grid-template-columns:90px 1fr 65px;align-items:center;gap:8px}
+.fg-row+.fg-row {margin-top:4px}
+.fg-row b {text-align:right;font:700 14px/1.4 system-ui}
+.fg-row>i {position:relative;height:7px;background:#405764;border-radius:2px}
+.fg-row>i::after {content:"";position:absolute;left:50%;top:-3px;height:13px;border-left:1px solid #ffdea9}
+.fg-row i i {position:absolute;height:100%;border-radius:2px}
+}

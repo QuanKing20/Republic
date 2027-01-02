@@ -2,19 +2,19 @@
 This is a successor of #447, not a production promotion. CH110 retained all 851 manifest-listed game files, including the prior graphics, 148-identity portrait catalog, Justice screens and all visual scripts. #447's 14 gameplay changes and storage/worker/renderer fixes are composed with the CH110 file set, plus #448 repeated conference provisions, #421 single bill projection per seat-map draw, and Freebuff #429 scroll reset. All historical root files and manifests are untouched. No new portrait art, no numerical acceleration.
 
 ## Reproduce
-Obtain exact `Republic-CH110-Integrated-Desktop.zip` (Library libfile_c33ac12da97c8191a4c0abe9c7ca0e89, SHA256 54a98fc9d0cda8664cc2606662c913f29957abaf9ccaa091eaba2e61c6e63263, #419). From a clean committed checkout with Python, Node 22+ and Git:
+Obtain exact `Federalis-CH110-Integrated-Desktop.zip` (Library libfile_c33ac12da97c8191a4c0abe9c7ca0e89, SHA256 54a98fc9d0cda8664cc2606662c913f29957abaf9ccaa091eaba2e61c6e63263, #419). From a clean committed checkout with Python, Node 22+ and Git:
 ```
-python tools/combined/build-v2.py /path/to/Republic-CH110-Integrated-Desktop.zip ../RepublicUnified
-node tools/combined/verify-v2.cjs /path/to/Republic-CH110-Integrated-Desktop.zip
+python tools/combined/build-v2.py /path/to/Federalis-CH110-Integrated-Desktop.zip ../FederalisUnified
+node tools/combined/verify-v2.cjs /path/to/Federalis-CH110-Integrated-Desktop.zip
 ```
-Build uses #447's authenticated desktop snapshot, verifies CH110 archive and each manifest member, applies source changes only against expected hashes, pins actual emitted inventory. The final archive contains only the extracted game and launcher files. Git/Python are build dependencies, not player dependencies. Launch by fully extracting and double-clicking START-REPUBLIC.cmd with Node 22+. Same fixed port as #447, 47725. Export old CH110 careers at port 47724 and manually import. Rollback retains graphics and gameplay, uses synchronous saves and original shell renderer. Backup before testing.
+Build uses #447's authenticated desktop snapshot, verifies CH110 archive and each manifest member, applies source changes only against expected hashes, pins actual emitted inventory. The final archive contains only the extracted game and launcher files. Git/Python are build dependencies, not player dependencies. Launch by fully extracting and double-clicking START-FEDERALIS.cmd with Node 22+. Same fixed port as #447, 47725. Export old CH110 careers at port 47724 and manually import. Rollback retains graphics and gameplay, uses synchronous saves and original shell renderer. Backup before testing.
 
 With Playwright and Chromium installed, set CHROMIUM_EXECUTABLE to the real binary. Run the following against the output:
 ```
-node tools/combined/restart-v2.cjs ../RepublicUnified docs/tech-next/natural-walk.json restart.json
-node tools/combined/save-v2.cjs ../RepublicUnified
-node tools/combined/browser-v2.cjs ../RepublicUnified /path/to/extracted/Republic-CH110 visual-results
-node tools/combined/portrait-v2.cjs ../RepublicUnified portrait-results.json /path/to/zip
+node tools/combined/restart-v2.cjs ../FederalisUnified docs/tech-next/natural-walk.json restart.json
+node tools/combined/save-v2.cjs ../FederalisUnified
+node tools/combined/browser-v2.cjs ../FederalisUnified /path/to/extracted/Federalis-CH110 visual-results
+node tools/combined/portrait-v2.cjs ../FederalisUnified portrait-results.json /path/to/zip
 ```
 Save scenario adapter preserves original acceptance assertions, adds a wait for the actual career initialization and uses the CH110 menu button handler where visible text/naming differs. Portrait probe adapted from #420, same sample and checks. No source-pin or threshold waiver.
 

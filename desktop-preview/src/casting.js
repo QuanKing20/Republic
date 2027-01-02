@@ -322,4 +322,10 @@ fileBill=function(b){const r=_castFile.apply(this,arguments);if(b&&b.sp&&b.sp.id
 const _castTick=tick;
 function castPrint(){if(castOn()&&!CAST.quiet&&!CAST.tick&&G.n){const m=castLead();if(m&&castPrints(m.id))castMeet(m.id)}} // called by news()
 tick=function(){CAST.tick=1;try{return _castTick.apply(this,arguments)}finally{CAST.tick=0;if(CAST.SWINGQ)try{castBill(CAST.SWINGQ)}catch(e){}}};
-function castNow(m,seat){const C=G.cast,q=G.n.q;C.seen[m.id]=q;if(!seat)C.met[m.id]=1;const h=castHold(),f=castSpare(m,h)?castPick(m,h,new Map(),q,seat?"fill":"act"):null;if(f){C.f[m.id]=f;castHold()}}
+// During the first twelve years a direct meeting can use the two extra
+// reserve slots left after the retired faces were excluded. Never borrow
+// from the six leadership slots, recycle early or change a saved identity.
+function castMeetingSpare(m,h){
+ return G.n.q<=48 && G.met?.[m.id]===G.n.q && castFree(lookOf(m).g,CAST.KEEP+1,h)>CAST.KEEP;
+}
+function castNow(m,seat){const C=G.cast,q=G.n.q;C.seen[m.id]=q;if(!seat)C.met[m.id]=1;const h=castHold(),f=(castSpare(m,h)||!seat&&castMeetingSpare(m,h))?castPick(m,h,new Map(),q,seat?"fill":"act"):null;if(f){C.f[m.id]=f;castHold()}}

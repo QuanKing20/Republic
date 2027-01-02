@@ -22,7 +22,7 @@ function setup(){
   await p.goto(pathToFileURL(path.join(root,"index.html")).href);
   await p.evaluate(setup);
   const med=a=>{a.sort((x,y)=>x-y);return +a[Math.floor(a.length/2)].toFixed(2)};
-  const out={schema:"republic-legislature-perf-v2",chromium:browser.version(),viewport:"1440x900",samples:N,modes:{}};
+  const out={schema:"federalis-legislature-perf-v2",chromium:browser.version(),viewport:"1440x900",samples:N,modes:{}};
   for(const m of ["original","M1","M2","A","B"]){
    const r=await p.evaluate(async({m,N})=>{
     Preview.legislature=m;render();

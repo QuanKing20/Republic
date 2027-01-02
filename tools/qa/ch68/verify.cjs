@@ -26,7 +26,7 @@ const hashG = p => p.evaluate(() => { const j = JSON.stringify(G); let h = 7; fo
 const mainText = p => p.evaluate(() => document.getElementById("main-content").innerText.replace(/\s+/g, " ").trim());
 const scroll = p => p.evaluate(() => ({ docOverflow: document.documentElement.scrollWidth - window.innerWidth, bodyOverflow: document.body.scrollWidth - window.innerWidth }));
 (async () => {
-  const b = await chromium.launch(), R = { schema: "republic-ch68-verify/1", entry: "dist/ChamberV847/Game/index.html", entrySha256: sha(ENTRY), failures: [], captures: [], pageErrors: [], consoleErrors: [], parity: [], purity: [], save: {}, quarter: {}, overlayLabels: {} };
+  const b = await chromium.launch(), R = { schema: "federalis-ch68-verify/1", entry: "dist/ChamberV847/Game/index.html", entrySha256: sha(ENTRY), failures: [], captures: [], pageErrors: [], consoleErrors: [], parity: [], purity: [], save: {}, quarter: {}, overlayLabels: {} };
   const fail = (what, d) => R.failures.push({ what, ...d });
   // 15 tabs default + combined (Laws A / Stories B provisional) on populated and sparse states.
   for (const [stateName, boot] of [["dense", DENSE(11)], ["sparse", SPARSE(5)]]) for (const [modeName, query] of [["default", ""], ["combined", "?ch67l=A&ch67s=B"]]) {

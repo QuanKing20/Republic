@@ -1,5 +1,5 @@
 {
-  "schema": "republic.chamber-lanes/2",
+  "schema": "federalis.chamber-lanes/2",
   "theme": {
     "id": "shared-theme",
     "label": "Shared theme",
@@ -33,7 +33,7 @@
         "chamber-b"
       ],
       "body": "body.chm + data-chm=a|b mounted and removed by Chamber adapter",
-      "scope": "CSS byte-exact from #287; standalone pill, Alt+Shift+C and republic.chamber01.mode storage are not loaded; Designs owns switching and preview storage remains republic.compare10"
+      "scope": "CSS byte-exact from #287; standalone pill, Alt+Shift+C and federalis.chamber01.mode storage are not loaded; Designs owns switching and preview storage remains federalis.compare10"
     },
     "review": "Token values match Opening C; both Office alternatives are preserved and selectable as theme adapters; owner choice A vs B is not inferred; Opening C style lock is rechecked in browser evidence."
   },
@@ -115,7 +115,7 @@
         "courts"
       ],
       "body": "body[data-pp]=a|b and body[data-pc]=a|b set from Designs and removed for Original",
-      "scope": "Standalone pj.js, the A/B pill, Alt+Shift+P and republic.chamber04.* storage are not loaded; Designs owns switching and preview storage remains republic.compare10"
+      "scope": "Standalone pj.js, the A/B pill, Alt+Shift+P and federalis.chamber04.* storage are not loaded; Designs owns switching and preview storage remains federalis.compare10"
     },
     "review": "All four treatments render on the real People and Courts markup; real dossier and case interactions, portraits, keyboard and save purity are rechecked in V6 browser evidence; owner choice is not inferred."
   },
@@ -154,7 +154,7 @@
         "laws"
       ],
       "body": "body[data-ss]=a|b and body[data-sl]=a|b set from Designs and removed for Original",
-      "scope": "Standalone sl.js, the A/B pill, Alt+Shift+S and republic.chamber05.* storage are not loaded; Designs owns switching and preview storage remains republic.compare10"
+      "scope": "Standalone sl.js, the A/B pill, Alt+Shift+S and federalis.chamber05.* storage are not loaded; Designs owns switching and preview storage remains federalis.compare10"
     },
     "review": "Stories, Laws and Drafting treatments render the game's real text; controls and documents are unchanged across treatments; typing and Analyze bill are rechecked; owner choice is not inferred."
   },

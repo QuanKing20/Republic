@@ -1,5 +1,5 @@
 "use strict";
-// One snapshot of what this machine is doing right now: memory, CPU, GPU, and the jobs that matter to Republic
+// One snapshot of what this machine is doing right now: memory, CPU, GPU, and the jobs that matter to Federalis
 // (test workers, ComfyUI, Ollama, headless browsers). Windows uses CIM through PowerShell; other platforms report
 // what os/ps can give so the same tools keep working in CI.
 const cp = require("child_process"), os = require("os");
@@ -15,7 +15,7 @@ const WIN_MEM = `$m=Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory;
 $o=Get-CimInstance Win32_OperatingSystem;
 "{0}|{1}|{2}|{3}|{4}" -f [int64]$m.CommittedBytes,[int64]$m.AvailableMBytes,[int64]$m.PagesPerSec,[int64]$m.PageFaultsPerSec,[int64]$o.TotalVisibleMemorySize`;
 const WIN_PROCS = `Get-CimInstance Win32_Process | ForEach-Object { "{0}|{1}|{2}|{3}|{4}" -f $_.ProcessId,$_.ParentProcessId,$_.WorkingSetSize,$_.PageFileUsage,($_.Name -replace '\\|',' ') }`;
-// Anything whose name or command line marks it as a Republic-relevant job. Kept narrow on purpose: this is used to
+// Anything whose name or command line marks it as a Federalis-relevant job. Kept narrow on purpose: this is used to
 // decide test concurrency and GPU ownership, not to inventory the machine.
 const KINDS = [
   ["test", /node(\.exe)?\s+--test|node(\.exe)?\s+"?[^"]*node_modules[\\/](mocha|jest)/i],
