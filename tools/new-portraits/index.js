@@ -2,11 +2,11 @@
 // Writes desktop-preview/assets/portraits-new/index.js from the batch files and the pictures, then re-pins the launcher:  node tools/new-portraits/index.js
 const fs = require("fs"), path = require("path"), ROOT = path.join(__dirname, "../.."), ART = path.join(ROOT, "art/new-portraits"), DIR = path.join(ROOT, "desktop-preview/assets/portraits-new");
 function read() {
-  const labels = {}, judges = new Set();
-  for (const f of fs.readdirSync(ART).filter(f => /^batch-\d+\.json$/.test(f)).sort()) { const b = JSON.parse(fs.readFileSync(path.join(ART, f), "utf8")); Object.assign(labels, b.people); (b.judges || []).forEach(i => judges.add(i)); }
+  const labels = {}, people = [], judges = new Set();
+  for (const f of fs.readdirSync(ART).filter(f => /^batch-\d+\.json$/.test(f)).sort()) { const b = JSON.parse(fs.readFileSync(path.join(ART, f), "utf8")); Object.assign(labels, b.people); (b.judges || []).forEach(i => judges.add(i)); people.push(...(b.new || [])); } // new: catalog entries of people who were never painted
   const cast = Object.keys(labels).sort(), known = new Set([...cast, ...judges]);
   const retired = [...new Set(fs.readdirSync(DIR).filter(f => f.endsWith(".webp")).map(f => f.slice(0, -6)))].filter(i => !known.has(i)).sort();
-  return { cast, judges: [...judges].sort(), retired, labels };
+  return { cast, judges: [...judges].sort(), retired, labels, ...(people.length ? { people } : {}) };
 }
 const text = () => "const NEW_PORTRAITS=" + JSON.stringify(read()) + ";\n";
 if (require.main === module) {
