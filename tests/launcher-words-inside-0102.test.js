@@ -22,3 +22,18 @@ test("no page lets its words run off the right edge", { skip: !playwright && "Pl
     await p.close();
   });
 });
+
+test("Stories: every line of facts can be read over the picture behind it", { skip: !playwright && "Playwright is not installed" }, async t => {
+  const g = await openLauncher(), b = await playwright.chromium.launch(); t.after(async () => { await b.close(); await g.close(); });
+  for (const [width, height] of [[1138, 613], [1280, 720], [778, 745], [1440, 900], [1706, 919]]) await t.test(width + "x" + height, async () => {
+    const p = await (await b.newContext({ viewport: { width, height } })).newPage(); await p.goto(g.url); await p.waitForFunction(() => typeof newGame === "function" && document.querySelector(".pr-title"));
+    await p.evaluate(() => { MN.on = 0; startFresh(); newGame({ st: "OH", pt: "D", sd: 5, ix: -40, se: "comp", nm: "Jordan Ellis", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: "office" }); G.intro = 0; for (let i = 0; i < 3; i++) { if (G.en) enClose(); tick(1); } G.mm = []; QREP = null; tab = "Stories"; render(); }); await p.waitForTimeout(2200);
+    // where the words are, their color, and then the page without its words
+    const L = await p.evaluate(() => { const top = document.querySelector("#bar").getBoundingClientRect().top, out = []; for (const e of document.querySelectorAll("#main-content .dec>.decision-body")) { if (!e.getClientRects().length) continue; const g = document.createRange(); g.selectNodeContents(e); for (const q of g.getClientRects()) if (q.width > 4 && q.bottom < top) out.push({ t: e.textContent.trim().slice(0, 30), x: q.left, y: q.top, w: q.width, h: q.height, c: getComputedStyle(e).color.match(/[\d.]+/g).slice(0, 3).map(Number) }); } return out; });
+    assert.ok(L.length >= 3, "the facts are on the page: " + L.length); await p.addStyleTag({ content: "#main-content .dec>.decision-body{visibility:hidden!important}" });
+    const png = (await p.screenshot()).toString("base64"), low = await p.evaluate(async ([png, L]) => { const i = new Image(); i.src = "data:image/png;base64," + png; await i.decode(); const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const x = c.getContext("2d"); x.drawImage(i, 0, 0);
+      const lum = (r, g, b) => { const f = v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+      return L.map(l => { const d = x.getImageData(Math.round(l.x), Math.round(l.y), Math.round(l.w), Math.round(l.h)).data, a = lum(...l.c); let min = 99; for (let k = 0; k < d.length; k += 4) { const b = lum(d[k], d[k + 1], d[k + 2]), r = (Math.max(a, b) + .05) / (Math.min(a, b) + .05); if (r < min) min = r; } return [l.t, +min.toFixed(2)]; }); }, [png, L]);
+    assert.deepEqual(low.filter(l => l[1] < 4.5), [], "contrast at the brightest spot behind the words"); await p.close();
+  });
+});

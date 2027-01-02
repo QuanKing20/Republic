@@ -2677,6 +2677,13 @@ c+='@media (min-width:1200px){'+R("""
 c+=R("""
 .bk-pic::after {background:linear-gradient(90deg,#0a1220f2 0,#0a1220eb 50%,#0a1220c4 64%,#0a122050 80%,#0a122000 92%),linear-gradient(180deg,#0a122000 66%,#0c1420 100%)}
 """,KP('Stories',88))
+# below 1600 wide the facts under the headline reach further over the picture, so its shade reaches as far as they do
+c+='@media (max-width:1599px){'+R("""
+.bk-pic::after {background:linear-gradient(90deg,#0a1220f2 0,#0a1220ec 62%,#0a1220dc 87%,#0a122080 95%,#0a122030 100%),linear-gradient(180deg,#0a122000 66%,#0c1420 100%)}
+""",KP('Stories',90))+'}\n'
+c+='@media (max-width:999px){'+R("""
+.bk-pic::after {background:linear-gradient(90deg,#0a1220f2 0,#0a1220ec 70%,#0a1220dc 94%,#0a1220a0 100%),linear-gradient(180deg,#0a122000 66%,#0c1420 100%)}
+""",KP('Stories',92))+'}\n'
 c+=R("""
 .xg-levers>.c>.n:first-child {border-top:0}
 .xg-levers>.c>.n:last-child {border-bottom:0}

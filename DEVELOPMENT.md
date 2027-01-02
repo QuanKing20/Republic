@@ -1,5 +1,6 @@
 ## No words past the right edge (2027-01-02)
 - Energy's headline wraps when it is long (it was held on one line and ran off the edge at 1138x613 in 14 states and at 778x745 in 30), and Executive's line about the weakest department wraps so "Open the governor's file" stays whole. Source: tools/scenes/back-css.py. Test: tests/launcher-words-inside-0102.test.js measures the words of every page in five states at both sizes.
+- Stories: below 1600 wide the facts under the headline ran over the bright part of the picture ("they choose" stood cream on a cream post). The shade now reaches as far as the words; the same test file measures contrast at five sizes.
 
 ## Round seventeen: every page's second views (2027-01-02)
 
