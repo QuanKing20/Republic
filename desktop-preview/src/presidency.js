@@ -82,7 +82,7 @@ const PCT=["who gets the next round of hiring money","which department writes th
 const pcSec=n=>EXL()==="F"?n>1?"secretaries":"secretary":n>1?"department heads":"department head",pcTop=i=>EXL()==="F"?PCT[i]:PCT[i].replace("Congress asks","the legislature asks");
 // the compromise that fits each quarrel, in the same order
 const PCS=["Split the money and make them share credit","Have both departments write the rules together","Let each speak for their own part","Say both departments share the blame"];
-function pcPairs(){const A=G.ex.ag[EXL()].filter(a=>a.head&&who(a.head)&&!who(a.head).out),o=[];
+function pcPairs(){const A=G.ex.ag[EXL()].filter(a=>a.head&&!ownAG(EXL(),a)/* an elected attorney general is nobody’s cabinet */&&who(a.head)&&!who(a.head).out),o=[];
  for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){const a=A[i],b=A[j],ha=who(a.head),hb=who(b.head),gap=Math.abs((ha.ideo||0)-(hb.ideo||0)),lo=Math.max(0,1-(a.mor+b.mor)/140);
   if(gap<.3&&lo<.12)continue;o.push({a,b,ha,hb,gap,w:.3+gap*1.3+lo*2.2})}
  return o}

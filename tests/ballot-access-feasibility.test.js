@@ -12,21 +12,27 @@ function runtime(root) {
 
 const ROOT = path.join(__dirname, "..", "desktop-preview");
 const STATES = "AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ");
-test("every office that asks for signatures can be reached before filing closes, from the opening quarter", () => {
-  const rows = [], bad = [];
+// 2027-01-02: signatures are wiped after every election, so names count only from the quarter in which the office is on the NEXT ballot. This test used to count
+// every quarter since January 2027, across elections, and so missed that Virginia's governor could not be reached at all.
+test("every office that asks for signatures can be reached before filing closes, from the first quarter in which they count", () => {
+  const rows = [], bad = [], paid = [];
   for (const st of STATES) {
     const run = runtime(ROOT);
     run('render=()=>{};startFresh();newGame(' + JSON.stringify({ st, pt: "D", sd: 81, nm: "Feas", start: "office", age: 40, se: "comp" }) + ');G.intro=0;MN.on=0;G.en=null;G.inbox=[];');
     for (const k of ["ss", "ush", "uss", "gov"]) {
       const need = run(`balOf("${st}","${k}").sig`); if (!need) continue;
-      const yr = run(`calNext("${k}")`), quarters = Math.max(0, (yr - 2027) * 4 + run(`filQ("${st}",${yr})`) + 1), avail = quarters * run("slotMax()");
-      run('G.me.pet={};G.me.nid=0;G.stf=0'); let used = 0;
+      const yr = run(`calNext("${k}")`), from = run(`(()=>{const q=G.n.q;let i=0;for(;i<60;i++){G.n.q=i;if(NEXTY()===${yr})break}G.n.q=q;return i})()`), close = (yr - 2027) * 4 + run(`filQ("${st}",${yr})`), quarters = Math.max(0, close - from + 1), avail = quarters * run("slotMax()");
+      run('G.me.pet={};G.me.nid=0;G.stf=0;G.cr=0;G.n.q=' + from); let used = 0;
       const open = run("filingOpen"); run("filingOpen=()=>true");
       for (let i = 0; i < 400 && run(`petHave(balKey("${k}"))`) < need; i++) { run('G.cap=9'); run(`balDrive("${k}")`); used++; }
       // Volunteers add names each quarter on their own once the first drive has started the petition (balVolTick): the slots a candidate still needs are
       // those the volunteers do not cover. Measured with the real functions: one drive's yield, and balVol() per quarter for the quarters after the first.
       const yieldPer = need / used, vol = run(`balVol("${k}")`), covered = Math.max(0, quarters - 1) * vol, slots = Math.max(1, Math.ceil(Math.max(0, need - covered) / yieldPer));
       rows.push([st, k, need, yr, used, avail, slots, vol]);
+      run("G.n.q=0");
+      // Virginia and New Jersey vote every year, so names count for two quarters only (Virginia's law is stricter still: from January 1 of the election year, Va. Code 24.2-506).
+      // A newcomer with no staff and no name cannot do that alone there: a petition firm has to cover the rest, at a price a campaign can raise.
+      if (quarters <= 2 && used > avail) { const rest = need - Math.floor(avail * yieldPer), price = run("FIRM$") * rest; paid.push(`${st} ${k}`); assert.ok(run(`(()=>{const q=G.n.q;G.n.q=${from};G.me.pet={};const f=balFirm("${k}");G.n.q=q;return!!f})()`), `${st} ${k}: no petition firm is offered`); if (price > (need > 5000 ? 80 : 20)) bad.push(`${st} ${k}: a petition firm asks $${Math.round(price)}k for the rest`); continue; }
       if (used > avail) bad.push(`${st} ${k}: ${need} names need ${used} slots alone, ${avail} exist`);
       if (quarters > 1 && slots > avail * 0.5) bad.push(`${st} ${k}: ${slots} of ${avail} slots even with volunteers (limit half)`);
       run('filingOpen=function(){const ny=NEXTY();return G.n.q-(ny-2027)*4<=filQ(G.home,ny)}');
@@ -34,6 +40,7 @@ test("every office that asks for signatures can be reached before filing closes,
   }
   assert.ok(rows.length >= 80, "checked " + rows.length + " offices");
   assert.deepEqual(bad, [], "offices that cannot be reached in time");
+  assert.deepEqual(paid, ["NJ ush", "NJ uss", "NJ gov", "VA ush", "VA uss", "VA gov"], "only these leave two quarters, so they need a petition firm as well");
   if (process.env.FEAS_TABLE) console.log(rows.map(r => r.join(" ")).join("\n"));
 });
 test("a citizen can collect the seat's signatures before filing closes in every state", () => {
