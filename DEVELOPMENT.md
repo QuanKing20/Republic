@@ -1,3 +1,12 @@
+## Round seventeen: every page's second views (2027-01-02)
+
+- **Poll Watch could not be read.** Redrawing the Press page gave all four papers light paper, but Poll Watch kept its cream words. No test opened it. All three parts and all four charts now use dark ink, and the bars and lines dark colors.
+- The same mistake was looked for behind every page's first view (everything unfolded, every list row pressed) and fixed in: the judges' Background notes; the "you can weigh in" buttons and the notes under an answer on Stories; the "in force" mark on Executive; the labels on Laws.
+- Words that ran onto the bright part of a picture at wide windows now stop before it (Stories, Laws, Economy, People). The list of rule labels on Laws no longer runs off the right edge.
+- Chamber: with a bill of your own filed, the other members' bills stand in three columns under both halves. They used to leave a tall empty half on the left.
+- `tests/launcher-second-views-0102.test.js` opens all of these; four of its five parts were run against the version before this round and its reading parts fail there.
+- Not done: no fresh reviewer has scored this round. Words over pictures at heights other than the usual windows were only looked at, not measured.
+
 ## The rules are true (2027-01-02)
 - Every mark "to verify" in the notes and code was read (141) and settled, moved to a listed simplification, or named as open: [docs/research/rules-check-2027-01.md](docs/research/rules-check-2027-01.md).
 - A state chamber now passes a bill by the home state's own rule (`PASSP`, `passRule`, `carried(ch, r, provisions)`, `passLab` for the words). Seventeen states count those voting or present. The roll call keeps its rule (`pr`), so an older career's record does not change. Sources for all 50: docs/research/state-votes.md; test: tests/state-votes.test.js.
