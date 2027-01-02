@@ -31,10 +31,12 @@ nodeTest("launcher: the arrival closes by button, click, Enter, Space and Escape
 });
 nodeTest("the person at the nearest desk is a real member who works on the floor, by name and post, and looking changes nothing", () => {
   const run = runtime(ROOT, "?pid75=1&ch102=1&ch57cat=1"); run("render=()=>{}");
-  for (const st of ["OH", "NE", "VA"]) {
+  for (const st of ["OH", "NE", "VA", "OH", "NE", "VA", "OH", "VA"]) {
     run(`G=null;startFresh();MN.on=1;ngPid('pilot3009');NG.nm='Dana Reyes';NG.age=40;ngParty('D');NG.st='${st}';NG.start='office';wzBegin()`);
-    const was = run("JSON.stringify(G)"), h = run("stMates('start-chamber')"), me = run("effP()"), L = J(run, `(l=>[who(l.min),...G.cm.SH.map(c=>who(c.chair))].filter(Boolean).map(m=>[esc(m.nm),m.p,m.id===l.min,m.id===l.lead]))(G.ld.SH)`), said = h.match(/<b>([^<]+)<\/b>/)[1], m = L.find(x => said.endsWith(x[0]));
-    assert.equal((h.match(/class="st-mate"/g) || []).length, 1, st + " has one"); assert.ok(m && !m[3], st + ": not the Speaker, who stands at the front: " + said); assert.match(said, m[2] ? /^Minority Leader / : /^Chair /); if (L[0][1] === me) assert.ok(m[2], st + ": your own party leads the minority, so its leader sits by you"); assert.equal(run("JSON.stringify(G)"), was);
+    const was = run("JSON.stringify(G)"), h = run("stMates('start-chamber')"), me = run("effP()"), L = J(run, `(l=>[who(l.min),...G.cm.SH.map(c=>who(c.chair))].filter(Boolean).map(m=>[esc(m.nm),m.p,m.id===l.min,m.id===l.lead,ST_CASUAL.test(pfImg(m,300,""))]))(G.ld.SH)`), said = h.match(/<b>([^<]+)<\/b>/)[1], m = L.find(x => said.endsWith(x[0]));
+    assert.equal((h.match(/class="st-mate"/g) || []).length, 1, st + " has one"); assert.ok(m && !m[3], st + ": not the Speaker, who stands at the front: " + said); assert.match(said, m[2] ? /^Minority Leader / : /^Chair /); // a leader whose portrait wears a hoodie or a T-shirt gives the desk to a chair in a suit, for as long as there is one
+    if (L.some(x => !x[3] && !x[4])) assert.equal(m[4], false, st + ": nobody answers the roll in a hoodie while a colleague in a suit can: " + said);
+    if (L[0][1] === me && !L[0][4]) assert.ok(m[2], st + ": your own party leads the minority, so its leader sits by you"); assert.equal(run("JSON.stringify(G)"), was);
   }
   // the other two evenings show people of the town: two faces that nobody in this career wears, the player included
   for (const k of ["start-hall"]) { const was = run("JSON.stringify(G)"), f = [...run(`stMates('${k}')`).matchAll(/portraits-new\/(\w+?)[a-g]\.webp/g)].map(x => x[1]), used = J(run, "Object.values(G.cast.f).map(String).concat(cwPid())"); assert.equal(f.length, 2, k); assert.equal(new Set(f).size, 2); for (const i of f) assert.ok(!used.includes(i), i + " is somebody in this career"); assert.equal(run("JSON.stringify(G)"), was); } run("G=null"); assert.equal(run("stMates('start-chamber')"), "");
