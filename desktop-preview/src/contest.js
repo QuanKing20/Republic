@@ -254,6 +254,9 @@ function senateCoalition(dl,d,r){
    cl(presence,0,1)*.20+cl(campaignReach(s)/4,0,1)*.35;
  return -Math.sign(dl)*Math.min(8,Math.abs(dl)*.2)*trust;
 }
+// In a race for President the state leans are the real 2024 margins, which already hold what each state thinks of a liberal and a conservative. So "Ideology fit" is measured from the
+// middle of the country (mid: 0). Measured from each state's own middle it counted the lean twice: Florida stood 15 points from the nation instead of 12, California 28 instead of 22,
+// and a President who won by 12 points still lost Florida (docs/research/state-lean-2024.md).
 function termsOf(C,o={}){const k=contestOffice(C),st=o.st||C.st,S=G.S[st]||h0(),D=o.nom&&o.nom.D||cand(C,"D"),R=o.nom&&o.nom.R||cand(C,"R"),d=cs(C,D),r=cs(C,R),fq=k=="pres"||k=="uss"||k=="ush",mood=fq?.6*S.mood+.4*G.n.mood:.6*h0().mood+.4*G.n.mood,ps=fq?G.n.pp:G.gov.p,dl=o.dl!=null?o.dl:C.dl,sa=C.sa[st]||{D:0,R:0},bl=C.miSite&&C.bl&&st===C.st?C.bl:blocsOf(st),iss=k=="pres"?issuesOf(st):C.iss,s1=G.me.p=="D"?1:-1;
  const pb=["u","s","r"].reduce((a,b)=>a+bl[b]*(d.pr[b]-r.pr[b]),0)*2.4,isT=iss.reduce((a,x)=>a+x.sal*(ISSD[x.k]*.9+recT(C,D,x.k)-recT(C,R,x.k))*.9,0);
  const ex=[["Name recognition",1.8*(nidV(d.nid)-nidV(r.nid))/100],["Favorability",3*(d.fav-r.fav)/100],["Advertising",A_(d.ad+(sa.D||0))-A_(r.ad+(sa.R||0))],["Ground game",1.8*(d.gnd-r.gnd)/100],["Local presence",pb],["Endorsements",cl(d.end-r.end,-3,3)],["Local issues",isT]];{const dm=doorShare(C,d)-doorShare(C,r);if(dm)ex.push(["Voters you met",DOORPTS*dm])}if(C.away&&(D.P||R.P))ex.push(["Local roots",(D.P?-1:1)*AWAYPTS]);
@@ -273,14 +276,21 @@ function termsOf(C,o={}){const k=contestOffice(C),st=o.st||C.st,S=G.S[st]||h0(),
  const penalty=backlash(r,"R")-backlash(d,"D");
  if(penalty)ex.push(["Ad backlash",penalty]);
  const nz=o.poll?0:(k=="pres"?C.hid.sw+(hn(st.charCodeAt(0)*31+st.charCodeAt(1),C.hid.sd)-.5)*3.4:C.hid.nz);
- return{D,R,x:vs({dl,ci:D.ideo,oi:R.ideo,mood,ps,iD:C.seat===D,iR:C.seat===R,sD:0,sR:0,ex,nz})}}
+ return{D,R,x:vs({dl,...(k=="pres"?{mid:0}:{}),ci:D.ideo,oi:R.ideo,mood,ps,iD:C.seat===D,iR:C.seat===R,sD:0,sR:0,ex,nz})}}
 function indT(C,x,D,R,st=C.st){const I=C.ind,i=cs(C,I),sa=C.k==="pres"?(C.sa?.[st]?.I||0):0,dis=cl(-(cs(C,D).fav+cs(C,R).fav)/60,0,1),t=cl(.012-.018*Math.log2(1+(i.backlash||0)+(C.sa?.[st]?.backI||0))+.0011*i.nid+.0006*i.gnd+.009*campaignReach(i)+.012*A_(i.ad+sa)+.025*dis+.2*dis*i.nid/100*(i.gnd/100+.4)+(I.P?.015:0)+(C.seat===I?.1:0),.01,I.P||I===G.me?.62:.42),pD=1/(.2+Math.abs(I.ideo-D.ideo)),pR=1/(.2+Math.abs(I.ideo-R.ideo));return{t:I.mnr?cl(t*.25,.004,.03):t,wD:pD/(pD+pR)}}
 // An independent or minor-party candidate draws from each party's voters in proportion to the votes that party would have had and to how close
 // the candidate stands to it, and a party's nominee always keeps a core of its own voters (partisans who vote the party line): real
 // governor races show it. Colorado 2010: the Republican nominee kept 11% against a 36% independent; no nominee has finished near 2% in a statewide race.
 const CORE=.4;
 function indV(a,z){const wD=z.wD,wa=wD*a,wr=(1-wD)*(1-a),sD=wa/Math.max(1e-9,wa+wr);let lD=Math.min(z.t*sD,a*(1-CORE)),lR=Math.min(z.t*(1-sD),(1-a)*(1-CORE));return{D:a-lD,R:1-a-lR,I:lD+lR}}
-function shareOf(C,o={}){const T=termsOf(C,o),flow=T.x.flow,d=flow.sh,P=T.x.P.filter(p=>p[0]!="Campaign money"&&Math.abs(p[1])>.001);let V={D:d/100,R:1-d/100,I:0};
+// How far a candidate for a legislature can run from the district's own lean. In Minnesota in 2024 the 127 state House races with both parties stood 2.5 points (standard deviation) from the
+// vote for President in the same district, and never more than 10.5; the largest share in an even seat was 58%. So the lead beyond both the lean and half the votes bends toward 10 points:
+// who wins never changes, only by how much (docs/research/even-seats.md). The voter groups are worked out again for the new share, so every page adds up.
+const LEGCAP=10;
+function legShare(sh,dl){const b=50+dl/2,up=sh>50,ref=up?Math.max(50,b):Math.min(50,b),x=sh-ref;return up===(x>0)?ref+LEGCAP*Math.tanh(x/LEGCAP):sh}
+function legFlow(T,dl){const f=T.x.flow,sh=legShare(f.sh,dl);if(Math.abs(sh-f.sh)<.01)return f;let lo=-60,hi=160,g=f;for(let i=0;i<26;i++){const m=(lo+hi)/2;g=electorate(m,dl,T.D.ideo,T.R.ideo);if(g.sh<sh)lo=m;else hi=m}
+ const p=T.x.P.find(x=>x[0]==="Party loyalty and crossover");if(p)p[1]+=g.sh-f.sh;return T.x.flow=g}
+function shareOf(C,o={}){const T=termsOf(C,o),flow=doorRace(C)?legFlow(T,o.dl!=null?o.dl:C.dl):T.x.flow,d=flow.sh,P=T.x.P.filter(p=>p[0]!="Campaign money"&&Math.abs(p[1])>.001);let V={D:d/100,R:1-d/100,I:0};
  if(C.ind){const z=indT(C,T.x,T.D,T.R,o.st),a=cl(d/100,.005,.995),V0=indV(a,z);V=V0;if(V.I>0&&(rcvOn(C,o.st||C.st)||genRunOn(C,o.st||C.st))&&C.nom.D&&C.nom.R&&C.ind)V.w=rcvWin(V,z,C)}return{sh:d,P,V,flow,D:T.D,R:T.R}}
 const winP=V=>V.w?V.w:V.I>V.D&&V.I>V.R?"I":V.D>V.R?"D":"R";
 // An exact tie for first place is settled by a fair draw, as the law of most states provides (NCSL, "Resolving Tied Elections for Legislative Offices": drawing lots or a coin toss in many states, a recount first in some).

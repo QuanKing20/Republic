@@ -79,7 +79,7 @@ function electorate(raw,dl,ci,oi) {
  const sh=100*(blue*stayD+red*toD+free*split);
  return {blue,red,free,stayD,stayR:1-toD,split,sh};
 }
-function vs(o){const{dl,ci,oi,mood,ps,iD,iR,sD,sR,ex=[],nz}=o,m=cl(-dl/40,-1,1),P=[["Partisan lean",dl/2],["Economic mood",(ps=="D"?1:-1)*mood*3.5],["Ideology fit",4*(Math.abs(m-oi)-Math.abs(m-ci))],["Incumbency",iD?2.5:iR?-2.5:0],["Campaign money",2.2*Math.log10(1+sD/25)-2.2*Math.log10(1+sR/25)],...ex,["Local factors",nz===undefined?gs()*LOCAL_NZ:nz]];const raw=50+P.reduce((a,x)=>a+x[1],0),flow=electorate(raw,dl,ci,oi);P.push(['Party loyalty and crossover',flow.sh-raw]);return{sh:flow.sh,P,flow}}
+function vs(o){const{dl,ci,oi,mood,ps,iD,iR,sD,sR,ex=[],nz}=o,m=o.mid!=null?o.mid:cl(-dl/40,-1,1),P=[["Partisan lean",dl/2],["Economic mood",(ps=="D"?1:-1)*mood*3.5],["Ideology fit",4*(Math.abs(m-oi)-Math.abs(m-ci))],["Incumbency",iD?2.5:iR?-2.5:0],["Campaign money",2.2*Math.log10(1+sD/25)-2.2*Math.log10(1+sR/25)],...ex,["Local factors",nz===undefined?gs()*LOCAL_NZ:nz]];const raw=50+P.reduce((a,x)=>a+x[1],0),flow=electorate(raw,dl,ci,oi);P.push(['Party loyalty and crossover',flow.sh-raw]);return{sh:flow.sh,P,flow}}
 const hn=(a,b)=>{const x=Math.sin(a*12.9898+b*78.233+hnK)*43758.5453;return rndL(x-Math.floor(x))};
 // the "uniform" wage a conservative reform returns to: the 2027 federal floor, kept in step with inflation, set as a level so a late-passing bill can never push wages below it
 const MWFLOOR=()=>Math.round(7.25*rPower(1.025,G.n.q/4)*4)/4;

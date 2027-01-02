@@ -47,8 +47,10 @@ const apprX=()=>cl(Math.round(50+(G.pub||[]).reduce((a,e)=>a+(e.k=="econ"?0:wt(e
 // the nation, so 0.6 of it). Everyone else is judged on their own record. Pure with respect to random numbers; writes only G.pub. The text appears once a year so the lists stay readable.
 // A governor also answers for jobs themselves: California from January 2007 to January 2010 went from 4.9% to 12.4% unemployment and its governor from 61% to 32% approval, 3.9
 // points for each point of joblessness, and a study of many states found about 3.4 (docs/research/governor-approval.md). GOVJOBS and the sentiment index together give about 3.3.
-const GOVJOBS=2.6;
-function econAppr(){if(G.off!=1&&G.off!=2)return;const gv=G.off==1,s=gv?G.S[G.home]:G.n;if(!s||!Number.isFinite(s.mood))return;const du=gv&&Number.isFinite(s.du)?s.du:0,w=+(.5*(gv?.6:1)*s.mood-GOVJOBS*du).toFixed(2);if(Math.abs(w)<.05)return;
+// A President answers for the nation's jobs too: Reagan went from 60% to 37% between July 1981 and January 1983 while unemployment rose from 7.2% to 10.4%, and back to 52 to 55% as it
+// fell to 7.5% (docs/research/presidential-approval.md). With the doubling of a President's news and the sentiment index, .8 makes about 4 points for each point.
+const GOVJOBS=2.6,PRESJOBS=.8;
+function econAppr(){if(G.off!=1&&G.off!=2)return;const gv=G.off==1,s=gv?G.S[G.home]:G.n;if(!s||!Number.isFinite(s.mood))return;const H=gv?null:s.hist||[],du=gv?(Number.isFinite(s.du)?s.du:0):H.length>1?s.u-H[H.length-2][4]:0,w=+(.5*(gv?.6:1)*s.mood-(gv?GOVJOBS:PRESJOBS)*du).toFixed(2);if(Math.abs(w)<.05)return;
  const where=gv?sn(G.home):"the nation",ue=`unemployment is ${f1(s.u)}%`+(gv?"":`, inflation ${f1(G.n.inf)}%`);
  const u0=gv&&(s.hist||[]).length>4?s.hist[s.hist.length-5][0]:s.u,yd=Math.round(s.u*10)/10-Math.round(u0*10)/10;/* a year's change in jobs is the news when it is half a point or more */
  pub("econ",w,G.n.q%4==0?(Math.abs(yd)>=.5?`Unemployment in ${where} ${yd>0?"rose":"fell"} from ${f1(u0)}% to ${f1(s.u)}% in a year`:s.mood>=.6?`The economy of ${where} is strong: ${ue}`:s.mood<=-.6?`The economy of ${where} is weak: ${ue}`:`The economy of ${where} is steady: ${ue}`):"")}

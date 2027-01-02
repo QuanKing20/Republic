@@ -72,3 +72,6 @@ Small laws no longer earn a member of Congress the credit of a big one ([governo
 | And rivals' record in a presidential primary at .8, not 1 (`recTerm`) | 11 and 11 of 24, on two new sets |
 
 The last row is what ships: 22 of 48, near the goal of half. The rivals' two figures were set against a player who was credited too much, so they came down with the credit. Both are judgments fitted to the goal. A sitting President won again in 4 of 19 careers in the last row and 21 of 50 over all sets with the approval work, against 14 of 29 before. The slower script: 0 of 12.
+
+## A fresh batch (2027-01-02, later)
+With the state map, the President's jobs and the even seats corrected (`state-lean-2024.md`, `presidential-approval.md`, `even-seats.md`), 48 new careers gave 9 and 11 of 24. Together with the 48 before: 42 of 96, or 44%. By luck alone the true figure could lie between about 34% and 54%. Tries for President won in the new batch: 24 of 99. A sitting President won again in 9 of 17.

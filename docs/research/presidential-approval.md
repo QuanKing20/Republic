@@ -26,3 +26,8 @@ The first figures here (53 of 72, 31 of 72, 84 of 144 and 103 of 144) came from 
 - Every new President gets the same goodwill. A second term gets none.
 - A law is still worth a little more than the average of the real cases (about 1 point), so signing something people want is noticed.
 - A law that raises taxes on most households keeps its full cost for a President; none of the cases above is one.
+
+## Jobs (added 2027-01-02)
+- Reagan, Gallup: 60% on July 17, 1981, 37% on January 14, 1983, 52% to 55% in July 1984. https://www.presidency.ucsb.edu/statistics/data/ronald-reagan-public-approval . Unemployment in those months: 7.2%, 10.4%, 7.5%. https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE&cosd=1977-01-01&coed=2012-12-01 . Both opened 2027-01-02. That is 6 to 7 points for each point of unemployment.
+- Obama shows it is not always so: 49% in January 2010 at 9.8%, 45% in July 2012 at 8.2% (same two sites).
+- Rule: `PRESJOBS` .8. With the multiplier and the sentiment index a point of unemployment now costs a President about 4 points, was 2.4. A game figure between the two cases.
