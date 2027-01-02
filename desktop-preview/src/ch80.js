@@ -489,7 +489,7 @@
      half a second and more, and the file stood off the screen until it was done. Answers false where the page has to be drawn (another page, help or a menu open, nobody by that number). */
   window.S80quick = id => {
     const ws = typeof tab !== "undefined" && tab === "People" && !HLP && !MNU && document.querySelector("main.view[data-screen='People'] .r80-ws");
-    if (!ws || !who(Number(id)) || !ws.querySelector('[data-r80-dyn="doss"] .r80-nodoss')) return false;
+    if (!ws || !who(Number(id)) || who(Number(id)).P /* your own file opens over the page: the list beside it holds other people only */ || !ws.querySelector('[data-r80-dyn="doss"] .r80-nodoss')) return false;
     openDesk(ws, id); return true;
   };
   window.S80open = id => {

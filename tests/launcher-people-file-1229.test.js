@@ -87,4 +87,7 @@ test("a name on the People page opens its file without drawing the page again", 
   await p.evaluate(() => { G.mm = []; QREP = null; PRO = null; tab = "People"; render(); }); await p.waitForSelector("main.view .r80-row"); await p.waitForTimeout(500);
   const r = await p.evaluate(() => { const M = members("SH").filter(m => !m.P), view = document.querySelector("main.view"), ws = view.querySelector(".r80-ws"), out = {}; openPro(M[3].id); out.same = ws.isConnected && view.isConnected; out.one = [document.querySelector(".drawer h2").textContent, M[3].nm]; openPro(M[9].id); out.two = [[...document.querySelectorAll(".drawer")].filter(e => e.offsetWidth).map(e => e.querySelector("h2").textContent), M[9].nm]; out.pro = PRO === M[9].id; out.nobody = S80quick(-12345); tab = "Office"; out.elsewhere = S80quick(M[3].id); tab = "People"; return out; });
   assert.equal(r.same, true); assert.ok(r.one[0].includes(r.one[1]), r.one.join()); assert.equal(r.two[0].length, 1); assert.ok(r.two[0][0].includes(r.two[1]), r.two.join()); assert.equal(r.pro, true); assert.equal(r.nobody, false); assert.equal(r.elsewhere, false);
+  // the player's own name opens the player's own file, over the page as before
+  await p.evaluate(() => { PRO = null; tab = "People"; render(); }); await p.waitForTimeout(700); await p.evaluate(() => openPro(0)); await p.waitForTimeout(700);
+  assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll(".drawer")].filter(e => e.offsetWidth).map(e => e.querySelector("h2").textContent.includes(G.me.nm))), [true], "your own file opens");
 });
