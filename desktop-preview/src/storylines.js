@@ -78,7 +78,7 @@ STY.bur={gap:99,title:s=>`The file you closed: ${s.d.off[0]}`,scan:()=>[],urgent
  act(s,oid){const d=s.d,h=d.hid!=null?who(d.hid):null;
   if(s.stg===1){d.way=oid;
    if(oid==="clean"){G.grp[d.off[1]].rel=cl(G.grp[d.off[1]].rel+3,-100,100);G.grp[d.off[2]].rel=cl(G.grp[d.off[2]].rel-4,-100,100);return"You ordered the case reopened and said the first decision was wrong."}
-   if(oid==="blame"){if(h){const a=agOf("S","jus");remember(h,"betray",-6,"you blamed them for a file you let close",0);if(headOf(a)&&headOf(a).id===h.id&&typeof exLeave==="function")exLeave("S",a,"was blamed for a closed investigation")}pub("integrity",-.8,"You blamed an official for a decision your office let stand");return"You named the department head. They resigned within days."}
+   if(oid==="blame"){if(h){const a=agOf("S","jus");remember(h,"betray",-6,"you blamed them for a file you let close",0);if(ownAG("S",a)){pub("integrity",-.8,"You blamed an official for a decision your office let stand");return`You blamed ${h.nm}. ${agWho()}, so they keep the job, and they will not forget it.`}if(headOf(a)&&headOf(a).id===h.id&&typeof exLeave==="function")exLeave("S",a,"was blamed for a closed investigation")}pub("integrity",-.8,"You blamed an official for a decision your office let stand");return"You named the department head. They resigned within days."}
    if(oid==="spin"){d.denied=1;return"You defended the closure as an evidence call; the reporter kept digging."}
    if(oid==="stone")d.denied=1;return oid==="stone"?"You declined to comment.":"You said so."}
   d.res=oid;return oid==="priv"?"You asserted privilege over the memos.":"You handed the communications over."},

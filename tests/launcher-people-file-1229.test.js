@@ -52,3 +52,17 @@ for (const [width, height] of [[1706, 919], [1280, 720], [1138, 613], [778, 745]
     const y = await p.evaluate(on => [...document.querySelectorAll("main.view button")].some(x => { const r = x.getBoundingClientRect(); return x.offsetWidth && x.getAttribute("onclick") === on && r.top > 40 && r.bottom < innerHeight - 40; }), on); assert.ok(y, T + ": what was pressed is still on the screen after closing");
   }
 });
+// 2027-01-02: the place was held for 300 milliseconds and only if the file opened within a second and a half. On a computer a quarter as fast the button came back 11 pixels off, at an eighth thousands.
+test("on a slow computer closing a file still gives the place back", { skip: chromium ? false : "playwright is not installed", timeout: 180000 }, async t => {
+  const L = require("../tools/qa/screens/lib.js"), l = await openLauncher(), b = await chromium.launch(); t.after(async () => { await b.close(); l.close(); });
+  const p = await (await b.newContext({ viewport: { width: 1138, height: 613 } })).newPage(); await p.goto(l.url); await p.waitForTimeout(1200); await L.career(p, "legislator"); await L.adv(p, 3);
+  const slow = await p.context().newCDPSession(p);
+  for (const rate of [4, 8]) {
+    await slow.send("Emulation.setCPUThrottlingRate", { rate: 1 }); // the page is built at full speed: building it slowed eight times can take longer than any wait, and is not what is tested
+    await p.evaluate(() => { G.mm = []; QREP = null; PRO = null; tab = "People"; render(); appMain().scrollTop = 0; }); await p.waitForSelector("main.view .r80-row"); await p.waitForTimeout(500);
+    const h = await p.evaluateHandle(() => [...document.querySelectorAll(".r80-ledger button.lnk")].find(e => e.offsetWidth && /^(openPro|S80open)\(/.test(e.getAttribute("onclick") || ""))); assert.ok(h.asElement(), "the ledger names somebody");
+    const mid = () => h.evaluate(e => { const r = e.getBoundingClientRect(); if (r.top < 150 || r.bottom > innerHeight - 90) e.scrollIntoView({ block: "center" }); }); await mid(); await p.waitForTimeout(400); await mid(); await p.waitForTimeout(400); await slow.send("Emulation.setCPUThrottlingRate", { rate });
+    const q = await h.asElement().boundingBox(); await p.mouse.click(q.x + Math.min(q.width / 2, 60), q.y + q.height / 2); await p.locator(".drawer:visible .x").first().waitFor(); await p.waitForTimeout(450); await p.locator(".drawer:visible .x").first().click(); await p.waitForTimeout(3500);
+    const y = await p.evaluate(() => document.activeElement.getBoundingClientRect().top); assert.ok(Math.abs(y - q.y) <= 8, `${rate} times slower: pressed at ${Math.round(q.y)}, after closing it stands at ${Math.round(y)}`);
+  }
+});

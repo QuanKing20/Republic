@@ -147,3 +147,8 @@ test("the yearly review: the Ledger has the figures, the Herald pay and prices, 
       const L = r.run.filter(Boolean).map(f => sent(f.b)); for (let i = 0; i < L.length; i++) for (let k = i + 1; k < L.length; k++) assert.deepEqual(L[i].filter(z => L[k].includes(z)), [], "no sentence in two papers"); } }
   assert.equal(n, 9); assert.ok(up >= 5, "sectors named: " + up);
 });
+test("a step in the player's own career is told three ways", () => {
+  const run = runtime(ROOT); run(`render=()=>{};startFresh();newGame({st:"OH",pt:"D",sd:7,nm:"Dana Whitfield",start:"office",age:45,se:"comp"});G.intro=0;MN.on=0`);
+  for (const t of ["You became chair of the Education committee", "Your office closed its first constituent case"]) { run(`milestone(${JSON.stringify(t)},${JSON.stringify(t)});PDD.clear()`);
+    const T = JSON.parse(run(`JSON.stringify(PDO.map(o=>{const c=pdRead(G.news[0]),w=pdWrite(G.news[0],o);return pdText({...c,w:{[o]:w}},o,w.b,true)}))`)); assert.equal(new Set(T).size, 3, T.join(" | ")); assert.doesNotMatch(T.join(" "), /\b[Yy]ou\b/); }
+});

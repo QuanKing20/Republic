@@ -8,7 +8,7 @@
  const rules=source.slice(rs,re).trim().replace(/,$/,";");
  assert.ok(start>=0&&end>start&&rs>=0&&re>rs);
  const execute=new Function("G","b","rolls","vp","CHN","NUMF",source.slice(start,end)+"\n"+rules+"\n"+`
- const PASSP={},vpOf=()=>vp,oth=c=>c==="USH"?"USS":"USH",cmte=()=>({chair:1,rank:2,mem:[]}),who=id=>({id,ideo:0}),members=c=>Array.from({length:c==="USH"?435:100},(_,i)=>({id:i+100,ideo:0})),bv=(b,P)=>({...b,p:P,i:0}),vote=()=>1,log=(b,c,k,t)=>b.logs.push({c,k,t}),kill=(b,c,why)=>{b.st="dead";b.why=why},chamberVote=(b,c)=>{const [y,n,p,nv]=rolls[c];return {y,n,p,nv,M:members(c),yes:new Set(),t:{D:[0,0],R:[0,0]}}},settle=(M,b)=>b.settled.push(M.length),rcNote=()=>"";
+ const PASSP={},vpOf=()=>vp,oth=c=>c==="USH"?"USS":"USH",cmte=()=>({chair:1,rank:2,mem:[]}),comIn=()=>"fin",who=id=>({id,ideo:0}),members=c=>Array.from({length:c==="USH"?435:100},(_,i)=>({id:i+100,ideo:0})),bv=(b,P)=>({...b,p:P,i:0}),vote=()=>1,log=(b,c,k,t)=>b.logs.push({c,k,t}),kill=(b,c,why)=>{b.st="dead";b.why=why},chamberVote=(b,c)=>{const [y,n,p,nv]=rolls[c];return {y,n,p,nv,M:members(c),yes:new Set(),t:{D:[0,0],R:[0,0]}}},settle=(M,b)=>b.settled.push(M.length),rcNote=()=>"";
  conference(b);return b;`);
  for(const p of ["D","R"])for(const org of ["USH","USS"])for(const mode of ["vp-yea","vp-nay","cloture","no-quorum","house-tie","majority","senate-nay","present-tie"])test(["conference",p,org,mode].join(" "),()=>{
   const G={home:"OH",ld:{USS:{maj:mode==="cloture"?(p==="D"?"R":"D"):p}},n:{pp:p}}, CHN={USH:"U.S. House",USS:"U.S. Senate"},NUMF=["d","per","budget","total","amt","cap","lvl"];

@@ -15,6 +15,7 @@ The old lists held 70 surnames and 63 first names. In a new Ohio career 72% of t
 | First names by group | Tzioumis, "Demographic aspects of first names", Scientific Data 2018, doi:10.1038/sdata.2018.25, as packed in <https://cran.r-project.org/src/contrib/predictrace_2.0.1.tar.gz> | Which first names go with which surnames |
 | Adults of each state by group, 2023 | U.S. Census Bureau: <https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/state/asrh/sc-est2023-alldata6.csv> | How common each group's names are in each state |
 | Members of Congress and Presidents | <https://github.com/unitedstates/congress-legislators> (current, historical, executive) | Full names the game never gives anybody; the real shares of shared surnames |
+| Governors, Vice Presidents, Cabinet members and Supreme Court justices in office since 1985 (806 people) | Wikidata, <https://query.wikidata.org/>, opened 2027-01-02; the list is `tools/names/famous.txt` | Full names the game never gives anybody. Added after a President career met a nominee called "Rick Perry"; 336 names, with the short and the long form of a first name (Rick and Richard) |
 | State legislators | <https://data.openstates.org/people/current/> (CA, GA, OH, PA, TX, WI) | The real shares of shared surnames |
 
 The Social Security site itself refused our computer, so the yearly lists come from a copy. The Harvard page of the first-name data was busy, so that table comes from a package that repeats it; we did not compare the two.
@@ -24,7 +25,7 @@ The Social Security site itself refused our computer, so the yearly lists come f
 1. The same two random numbers are drawn as before, so nothing else in a career moves.
 2. The first still decides woman, man or a name for either exactly as the old list did. A person's face depends on that, so every start keeps the faces it had. What is left of the number picks the first name.
 3. The second picks a group that fits the skin tone the person is painted with and the state they come from, then a surname. Common surnames come up more often.
-4. Nobody has the player's first name or surname, nobody has a full name already taken, and nobody has the full name of a member of Congress or President who served since 1985.
+4. Nobody has the player's first name or surname, nobody has a full name already taken, and nobody has the full name of a member of Congress, President, Vice President, governor, Cabinet member or Supreme Court justice who served since 1985.
 5. The governor and the President are named before they have a face, so their name is fitted once the face exists.
 
 Careers begun before (`G.fnm` 1 or absent) keep the old lists, and loading renames nobody.
@@ -44,5 +45,5 @@ Five new careers (Ohio, California, Georgia, Texas, New York): members sharing a
 - **First names are ones used in every decade from the 1950s to the 1990s.** A name from a single decade would look wrong on many ages. So a 70-year-old and a 30-year-old draw from the same list, and very old-fashioned or very new names are missing.
 - **Three in ten people go by the short form** (Mike, Liz) where there is one. Our guess.
 - **No full name is longer than 19 characters**, the longest the old lists could make, so names still fit the cards.
-- Surnames that read as something else in a political story (House, Bill, Judge) and a few tied to one recent national figure are left out. Governors, judges and other famous people are not checked.
+- Surnames that read as something else in a political story (House, Bill, Judge) and a few tied to one recent national figure are left out. Well-known people outside politics (actors, athletes) are not checked.
 - State shares change how often a group's names appear, not how faces are painted, so a state's chamber can still look more or less diverse than the real one.

@@ -46,7 +46,7 @@ Current text of each state constitution, `https://50constitutions.org/<state>/co
 | NJ | senate 4, assembly 2 / 1 | not read |
 | NY | 5 / 1 | 5 |
 | OR | none / 1 | 3 |
-| PA | house 3 / 1 (senate not read) | not read |
+| PA | house 3 / 1 (senate not read) | 7 years (art. IV, sec. 5, read 2027-01-02) |
 | SC | none / resident at filing | 5 |
 | SD | 2 / qualified voter of the district | 2 |
 | TN | 3 / 1 | 7 (county election office page) |

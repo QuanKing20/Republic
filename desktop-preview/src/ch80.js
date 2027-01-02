@@ -394,7 +394,7 @@
      The place the player came from is kept until the file is closed. */
   function showFile(ws, slot, from) {
     const am = pageBox(), side = slot.closest(".r80-doss") || slot, bar = document.querySelector(".top.dossier-ribbon");
-    if (S.back == null) { S.back = from; S.op = pressed; S.from = pressedAt && Date.now() - pressedAt.t < 1500 ? pressedAt : null; }
+    if (S.back == null) { S.back = from; S.op = pressed; S.from = pressedAt && Date.now() - pressedAt.t < 10000 /* a slow computer needs seconds to open a file */ ? pressedAt : null; pressedAt = null; }
     side.scrollTop = 0;
     const box = side.getBoundingClientRect(), top = (bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0) + 10;
     if (am && box.height && (box.top < top - 2 || box.top > top + (am.clientHeight < 780 ? 60 : am.clientHeight * .3))) am.scrollTop += box.top - top;
@@ -416,7 +416,9 @@
       e0.focus({ preventScroll: true });
       // Rows above settle over the next moments; hold the place until then, or until the player moves.
       let own = 0; const mine = () => { own = 1; }, EV = ["wheel", "keydown", "pointerdown", "touchstart"]; EV.forEach(t => window.addEventListener(t, mine, { passive: true, once: true }));
-      const again = () => { if (!own && PRO == null) put(e0); }; requestAnimationFrame(again); [40, 100, 200, 300].forEach(t => setTimeout(again, t)); setTimeout(() => EV.forEach(t => window.removeEventListener(t, mine)), 320);
+      const again = () => { if (!own && PRO == null) put(e0); }; /* Held until nothing has moved for a third of a second, counted in time and in frames, so a slow computer gives the place back too; four seconds at most. */
+      const t0 = Date.now(); let still = 0, last = t0;
+      const hold = () => { const y = am.scrollTop, now = Date.now(), off = Math.abs(e0.getBoundingClientRect().top - f.top); again(); if (off > 1 && am.scrollTop !== y) { still = 0; last = now; } else still++; if (!own && PRO == null && e0.isConnected && now - t0 < 4000 && (still < 12 || now - last < 330)) requestAnimationFrame(hold); else EV.forEach(t => window.removeEventListener(t, mine)); }; requestAnimationFrame(hold);
     }
     return true;
   }

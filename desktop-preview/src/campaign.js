@@ -268,7 +268,7 @@ function eligP(k){const me=G.me;if(tooYoung(k))return agIn(k)?`you must be ${plM
  if(k=="gov"&&G.off!=1&&govGapLeft(me,G.home))return`${sn(G.home)} makes a governor wait after two terms in a row. You may run for governor again in ${govGapYr(me,G.home)}`
  if(k=="gov"&&G.off==2)return"a sitting President cannot also be governor";return""}
 function hopeScore(m){return m.amb*(1+m.yrs/10)+(m.hi||0)*.4+(m.cash||30)/120-(m.sc?.6:0)}
-function hopefuls(k,p,n,generate=true){const out=[],add=x=>{if(x&&!x.P&&x.p==p&&x.aff!='I'&&!out.includes(x)&&!(k=="gov"&&(x.hi||0)>=3)/* no former President has ever become a governor (docs/research/npc-character.md) */&&eligible(x,k))out.push(x)};
+function hopefuls(k,p,n,generate=true){const out=[],add=x=>{if(x&&!x.P&&x.p==p&&x.aff!='I'&&!out.includes(x)&&!(k=="gov"&&(x.hi||0)>=3)/* no former President has ever become a governor (docs/research/npc-character.md) */&&!(k=="gov"&&x.st&&x.st!==G.home)/* states ask years of residence of a governor, seven in Pennsylvania (docs/research/residency.md) */&&eligible(x,k))out.push(x)};
  if(k=="gov"){[...G.leg,...G.sen,...G.USH.filter(m=>m.st==G.home),...G.USS.filter(m=>m.st==G.home)].forEach(m=>{if(m.yrs>=3&&mdWants(m,"gov"))add(m)})}
  else{G.USS.forEach(m=>{if(m.yrs>=4&&mdWants(m,k))add(m)});add(G.gov)}
  Object.values(pool()).forEach(m=>{if(m.p==p&&m.amb>.5&&(k=="pres"?(m.hi||0)>=2:(m.hi||0)>=1||m.yrs>=3)&&!(m.out&&m.out.q>=G.n.q-1))add(m)});
