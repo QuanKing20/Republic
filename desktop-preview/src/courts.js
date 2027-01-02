@@ -180,7 +180,7 @@ function ctNarrow(c){const o=ctNarrowOrd(c);if(!o)return false;const d0=Math.abs
  ctMoot(o.id,"narrow");return true}
 const CTLATE={appeal:"The appeals judges are not known yet.",sc:"This ruling is final."};
 // ---- the player's choices in court
-function ctPlayerCase(c){const l=exLv();return c.own||c.sp===0||(l&&(c.src=="order"?(G.ex.ord.find(o=>o.id==c.ord)||{}).l==l:c.lv==l))}
+function ctPlayerCase(c){const l=exLv();return c.own||c.sp===0&&G.off>=0||(l&&(c.src=="order"?(G.ex.ord.find(o=>o.id==c.ord)||{}).l==l:c.lv==l))}
 // After the first hearing the lawyers keep the line you chose. They come back once at most, and only when it has just lost.
 function ctAskAgain(c){if(!c.arg)return true;const lost=c.own?!(c.inv||[]).length:(c.inv||[]).length>0;if(!lost||c.asked)return false;c.asked=1;return true}
 function ctDefence(c,later){const l=exLv();if(!ctPlayerCase(c))return;if(later&&!ctAskAgain(c))return;const o=c.src=="order"?G.ex.ord.find(x=>x.id==c.ord):null,pred=o&&o.by!=0&&l&&chief(l).p!=(o.by&&who(o.by)?who(o.by).p:0);c.side=c.own?"pl":null;
