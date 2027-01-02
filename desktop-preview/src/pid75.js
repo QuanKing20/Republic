@@ -154,6 +154,7 @@ const _newGame=newGame,_tick=tick,_loadText=loadText;
 // The desktop creator offers the full catalog before selection. Loading a
 // save still follows its catalog marker and preserves recorded owners.
 function p102Ensure(creator=false){
+ if(creator)pfMore(true);
  if(typeof CH102_ART==="undefined")return;
  if(creator){
   if(!p75On()||new URLSearchParams(location.search).get("ch102")!=="1")return;
@@ -185,7 +186,7 @@ function p102Prioritize(pend,R,field){
  pend.sort((a,b)=>(rank.get(a[0])??9)-(rank.get(b[0])??9));
 }
 
-function p75Safe(w){try{p102Ensure();pid75Sync(w);P75.err=null}catch(e){P75.err=String(e&&e.message||e);P75.fails=(P75.fails||0)+1;P75.last=w}}
+function p75Safe(w){try{p102Ensure();pfMore(!!(G&&G.cast&&G.cast.more)||w==="new"&&!G.cast);pid75Sync(w);P75.err=null}catch(e){P75.err=String(e&&e.message||e);P75.fails=(P75.fails||0)+1;P75.last=w}}
 newGame=function(){const r=_newGame.apply(this,arguments);if(p75On()&&typeof location!=="undefined"&&new URLSearchParams(location.search).get("ch102")==="1")G.cat102=1;p75Safe("new");return r};
 tick=function(){const r=_tick.apply(this,arguments);p75Safe("quarter");return r};
 // On a page opened as a file, a stored career without the newer record of faces (G.pf75) can only have begun there without settings.

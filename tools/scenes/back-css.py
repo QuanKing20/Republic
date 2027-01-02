@@ -2616,6 +2616,10 @@ c+='@media (max-width:999px){'+R("""
 c+='@media (max-width:999px){'+R("""
 .cp-econ svg {overflow:visible}
 """,KP('Economy',88))+'}\n'
+# The joined game's table of figures under the Economy chart stands on the same paper
+c+=R("""
+.econ-series :is(summary,caption,th,td) {color:#2a2619}
+""",KP('Economy',88))
 # nothing waiting: the same sheet of paper, and dark ink on all of it
 c+=A('Office')+""".bk-on{& .dk-read.dk-clear:not(.dk-first){"""+PAPER+"""} & .dk-read.dk-clear:not(.dk-first) :is(h2,h3,p,b,span,em,small,div){color:#1b2430!important}
   & .dk-read.dk-clear:not(.dk-first) :is(h4,.dk-kick){color:#7a4a00!important;text-transform:none!important;letter-spacing:.01em!important} & .dk-read.dk-clear:not(.dk-first) .dk-row b{opacity:1!important}

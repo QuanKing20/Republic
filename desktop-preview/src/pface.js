@@ -5,6 +5,9 @@
 let PFL=typeof PLIB!="undefined"?PLIB:[];
 const PFHC=[0,1,1,1,2,2,3,3,4,4];            // game hair colour (0-9) -> library group: 0 black, 1 brown, 2 red, 3 blond, 4 grey or white
 const pfOn=()=>PFL.length>0;
+// The people added in 2027 are for careers begun with them (G.cast.more) and for the setup screen. In every other career the catalog is exactly what it was, so no face it shows changes.
+const PF_MORE=NEW_PORTRAITS.people||[];
+function pfMore(on){if(!PF_MORE.length)return;const ids=new Set(PF_MORE.map(e=>e.i)),n=PFL.filter(e=>ids.has(e.i)).length;if(n===(on?ids.size:0))return;PFL=PFL.filter(e=>!ids.has(e.i));if(on)PFL=PFL.concat(PF_MORE);pfIdx()}
 const pfBandOf=age=>age<25?0:age<35?1:age<45?2:age<55?3:age<65?4:age<75?5:6;
 // File suffixes reflect production batches. Keep the reviewed age order
 // keyed by stable portrait ID, independent of catalog position or save age.
