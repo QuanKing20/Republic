@@ -293,5 +293,40 @@ const SCENE_PAINT = {
     "height": 300,
     "bytes": 46624,
     "sha256": "342e71b1b00249f0e672be505a8402272cb49f4c451f3a45cb45fc11232880d5"
+  },
+  "wide-chamber": {
+    "file": "wide-chamber.webp",
+    "width": 2400,
+    "height": 300,
+    "bytes": 83298,
+    "sha256": "9c312e9a08d7e34cf85032f66feda303f2082c8da33fc30f6b06a81ad965c545"
+  },
+  "wide-campaign": {
+    "file": "wide-campaign.webp",
+    "width": 2700,
+    "height": 1140,
+    "bytes": 205694,
+    "sha256": "c54c2cc523fb7c1150a9719a101c750a0187d0f669ba5d65f1e108fc0b3b95d3"
+  },
+  "wide-archive": {
+    "file": "wide-archive.webp",
+    "width": 2400,
+    "height": 300,
+    "bytes": 88104,
+    "sha256": "1acedf7f9db5901c7c08b8dac30cd254d0370a805a46949109e67e6085799656"
+  },
+  "wide-district": {
+    "file": "wide-district.webp",
+    "width": 2400,
+    "height": 660,
+    "bytes": 104202,
+    "sha256": "f342e85d400e65dba45ce232eb40735be4fd68f0d2649af831e7c73e9d86283e"
+  },
+  "wide-cabinet": {
+    "file": "wide-cabinet.webp",
+    "width": 2400,
+    "height": 300,
+    "bytes": 47682,
+    "sha256": "6e1e24f04ef1f83f1f8cb9a33fec87797ed2b09c01a5312895b4c252c7356955"
   }
 };

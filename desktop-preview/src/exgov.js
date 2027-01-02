@@ -188,7 +188,7 @@ function xgCabTable(X) {
   const { l, show, rows } = X;
   return `<ul class="xm-cab">${xgSafe("First in line", () => xgSuccH(show))}${rows.map(r => {
     const nom = r.h ? null : X.E.nom.find(n => n.l === show && n.ag === r.id && n.st === "vote"), m = nom && nom.cands ? nom.cands[nom.pick] : null, fl = r.fl.filter(f => f[0] !== "Acting head" && !/^(Failing|Struggling)$/.test(f[0])).slice(0, 2);
-    const rel = r.h && (r.h.mem || []).length ? relLbl(r.h) : "", eff = r.eff != null && Math.abs(r.eff) >= 1 ? `Its ${CATS[r.a.iss]} money goes ${Math.abs(r.eff)}% ${r.eff >= 0 ? "further" : "less far"}` : "";
+    const rel = r.h && (r.h.mem || []).length ? relLbl(r.h) : "", eff = r.eff != null && Math.abs(r.eff) >= 1 ? `Each ${CATS[r.a.iss]} dollar does ${Math.abs(r.eff)}% ${r.eff >= 0 ? "more" : "less"} than usual` : "";
     const say = r.h ? `${xmSkill(r.h)}${l && r.h.int > 0.65 ? ", clean record" : ""}` : m ? `Waits for the ${upN(show)} vote` : "";
     return `<li class="xm-card${r.h || m ? "" : " xm-open"}" data-ag="${r.id}"><div class="xm-top">${xmFace(r.h || m, r.id)}<div class="xm-t"><h4>${xgE(r.dept)}</h4><p class="xm-nm">${r.h ? `${xgNm(r.h)} ${PB(r.h.p)}` : m ? `${xgE(m.nm)} ${PB(m.p)}` : "Acting head"}</p>${say ? `<p>${say}</p>` : ""}</div></div>
       ${eff ? `<p class="xm-eff">${eff}</p>` : ""}${rel || fl.length ? `<p class="xm-fl">${rel ? `<span class="xg-fl">${xgE(rel)}</span>` : ""}${xgFl(fl)}</p>` : ""}<div class="xm-perf"><span>Performance</span>${xgPerf(r.a)}<em>${xgPerfW(r.a.perf)}</em></div>
@@ -223,7 +223,11 @@ function xgMatters(X) {
     return stgH({ k: "item", poster, kick, h: xgE(M.t), say: `<div class="xg-r-b">${r.kind === "court" ? xmCourtPick(l) : it.sub === "bud" ? `<ol class="xg-plain">${xgItem(X, r, false)}</ol>` : itemH(it)}</div>` });
   };
   const n = bills.filter(r => !sigDone(r.b)).length;
-  return em + (bills.length ? `<section class="xg-sec xg-sign" aria-labelledby="xga-b"><div class="xg-sh"><h3 id="xga-b">${n ? `Waiting for your signature <b>${n}</b>` : "You have decided these bills"}</h3>${rest.length ? "" : link}</div><ol class="xg-list xg-sheets" data-n="${bills.length}">${bills.map(r => xgRowH(X, r, false)).join("")}</ol></section>` : "")
+  const sheets = `<ol class="xg-list xg-sheets" data-n="${bills.length}">${bills.map(r => xgRowH(X, r, false)).join("")}</ol>`, said = n ? `${n} ${n === 1 ? "bill waits" : "bills wait"} for your signature` : "You have decided these bills";
+  // A bill is decided this quarter or goes its own way, so undecided bills stand open and first; once decided they fold to one line and the other matters lead.
+  const sign = !bills.length ? "" : rest.length && !n ? `<details class="xg-sec xg-sign bill-fold"${XGV.sg ? " open" : ""} ontoggle="XGV.sg=this.open"><summary><b id="xga-b">${said}</b><span>${bills.map(r => xgE(r.b.t)).join(" · ")}</span><em>Read again</em></summary>${sheets}</details>`
+    : `<section class="xg-sec xg-sign" aria-labelledby="xga-b"><div class="xg-sh"><h3 id="xga-b">${n ? `Waiting for your signature <b>${n}</b>` : said}</h3>${rest.length ? "" : link}</div>${sheets}</section>`;
+  return em + sign
     + (rest.length ? `<section class="xg-sec xg-rows xg-desk" aria-labelledby="xga-q"><div class="xg-sh"><h3 id="xga-q">Needs your decision <b>${rest.length}</b></h3>${link}</div>${rest.length > 1 ? `<div class="xg-tl" role="tablist" aria-labelledby="xga-q">${rest.map(tabOf).join("")}</div>` : ""}<div class="xg-now" data-k="${xgKey0(now)}"${rest.length > 1 ? ` role="tabpanel" aria-label="${xgE(meta(now).t)}"` : ""}>${xgSafe("This matter", () => stage(now))}</div></section>` : bills.length ? "" : `<section class="xg-sec xg-rows xg-quiet" aria-labelledby="xga-q"><div class="xg-sh"><h3 id="xga-q">Nothing here needs an answer</h3>${link}</div><p class="xg-none">Department heads come to you when they need a decision. Until then you can ask for a law, plan the budget or sign an order below.</p></section>`);
 }
 // ---- filling a post ----

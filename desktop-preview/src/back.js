@@ -9,6 +9,10 @@ function bkOffice(m) {
   m.prepend(b); m.classList.add("bk-on");
   // a vote or a signature is the act on this desk: green for yes, oxblood for no, as on the count above it
   for (const x of m.querySelectorAll(".dk-read .chx>button")) { const t = x.textContent.trim(); if (/^(Vote Yea|Sign\b)/.test(t)) x.parentElement.classList.add("bk-yes"); else if (/^(Vote Nay|Veto\b)/.test(t)) x.parentElement.classList.add("bk-no"); }
+  // voting present or by instinct is the lesser answer, and what the advisers say lies on the desk as their own notes (back.css, where the window has room)
+  for (const x of m.querySelectorAll(".dk-read .chx>button")) if (/^(Vote Present|Follow your instincts)/.test(x.textContent.trim())) x.parentElement.classList.add("bk-alt");
+  const say = [...m.querySelectorAll(".dk-read .desk-context>.say")]; if (say.length) { const w = document.createElement("div"); w.className = "bk-says"; say[0].before(w); w.append(...say); for (const p of say) { const c = p.textContent.indexOf(": “"); if (c > 0 && p.childNodes.length === 1 && c < 70) { const t = p.textContent, h = document.createElement("b"); h.textContent = t.slice(0, c + 1); p.textContent = t.slice(c + 1); p.prepend(h); } } }
+  if (m.querySelectorAll(".dk-read .opts>.chx").length > 4) m.querySelector(".dk-read .opts").classList.add("bk-many");
   const put = () => { if (b.isConnected) bkEdge(m, b, Math.round(body.getBoundingClientRect().top - m.getBoundingClientRect().top + 6)); };
   BK_PUT.push(put); if (typeof ResizeObserver !== "undefined") new ResizeObserver(put).observe(head);
 }
@@ -30,7 +34,9 @@ function bkStory(m) {
 const BK_PUT = [], BK_EDGE = {};
 // How far down the picture reaches. The last figure of the same page is used at once, because a change of it has the page laid out a second time.
 const bkEdge = (m, b, v) => { BK_EDGE[m.dataset.screen] = v; if (b.style.getPropertyValue("--edge") !== v + "px") b.style.setProperty("--edge", v + "px"); };
-const bkTop = (m, b, el, pad) => { const put = () => { if (b.isConnected) bkEdge(m, b, Math.round(el.getBoundingClientRect().bottom - m.getBoundingClientRect().top + pad)); }; BK_PUT.push(put); if (typeof ResizeObserver !== "undefined") new ResizeObserver(put).observe(el); };
+// Something above it can also go away later (a note, the strip with an answer): then the page gets shorter, so the page is watched too.
+let BK_SEE = null;
+const bkTop = (m, b, el, pad) => { const put = () => { if (b.isConnected) bkEdge(m, b, Math.round(el.getBoundingClientRect().bottom - m.getBoundingClientRect().top + pad)); }; BK_PUT.push(put); if (BK_SEE) BK_SEE.disconnect(); BK_SEE = typeof ResizeObserver !== "undefined" ? new ResizeObserver(put) : null; if (BK_SEE) { BK_SEE.observe(el); BK_SEE.observe(m); } };
 function bkPlace(m, k, el, pad = 0, desk) {
   const b = document.createElement("div"); b.className = "bk " + (desk ? "bk-desk" : "bk-stage"); b.setAttribute("aria-hidden", "true"); b.dataset.room = k;
   b.innerHTML = desk ? `<i class="bk-wall" style='background-image:${BK_WIDE(k)}'></i><i class="bk-top" style='background-image:${BK_WIDE("desk")}'></i>` : `<i class="bk-pic" style='background-image:${BK_WIDE(k)}'></i>`;
@@ -59,6 +65,7 @@ function bkEnergy(m) {
   const bar = m.querySelector(".ch76-sbar"); if (bar && !bar.querySelector(".bk-far")) { const h = document.createElement("i"); h.className = "bk-far"; h.setAttribute("aria-hidden", "true"); const mill = (x, y, k, a) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-1.500 46L-.8 0h1.600l.7 46z" fill="#e8dcc8"/><g transform="rotate(${a})" fill="#e8dcc8"><path d="M0 0l-2-24q2-5 3 0z"/><path d="M0 0l-2-24q2-5 3 0z" transform="rotate(120)"/><path d="M0 0l-2-24q2-5 3 0z" transform="rotate(240)"/></g></g>`, n = k => [...m.querySelectorAll(".ch76-seg")].some(g => g.dataset.src === k); h.innerHTML = `<svg viewBox="0 0 1410 152" preserveAspectRatio="none"><path fill="#7a5a70" opacity=".7" d="M0 118Q130 74 300 102Q460 124 640 88Q820 60 980 104Q1120 128 1230 96Q1330 74 1410 100V152H0z"/><path fill="#4a4660" opacity=".75" d="M0 132Q220 100 420 128Q640 146 840 118Q1020 98 1160 130Q1300 142 1410 122V152H0z"/></svg>` + (n("win") ? `<svg class="bk-mills" viewBox="0 0 90 60">${mill(30, 30, .7, 12)}${mill(56, 22, .86, 74)}</svg>` : ""); bar.prepend(h); }
   // the slivers of the bar are too thin to read as pictures, so the key draws them
   const thin = [...m.querySelectorAll(".ch76-seg")].filter(g => !g.querySelector("b")), key = [...m.querySelectorAll(".ch76-legend li:not(.mid)")];
+  { const seg = [...m.querySelectorAll(".ch76-seg")].filter(g => g.querySelector("b.mid")), li = [...m.querySelectorAll(".ch76-legend li.mid")]; if (seg.length === li.length) li.forEach((l, i) => { const pic = bkSrc(seg[i].dataset.src, seg[i].style.backgroundColor), d = l.querySelector("i"); if (pic && d) { d.style.backgroundImage = pic; d.classList.add("bk-keypic"); } }); }
   if (thin.length === key.length) key.forEach((l, i) => { const pic = bkSrc(thin[i].dataset.src, thin[i].style.backgroundColor), d = l.querySelector("i"); if (pic && d) { d.style.backgroundImage = pic; d.classList.add("bk-keypic"); } });
   if (pipe) { pipe.classList.add("bk-blue"); const d = document.createElement("i"); d.className = "bk-plan"; d.setAttribute("aria-hidden", "true"); d.innerHTML = `<svg viewBox="0 0 220 120"><path d="M8 104h204M20 104V58h84v46M20 58l14-12h84l-14 12M104 104V58l14-12v46zM38 46V14h11v32M62 46V14h11v32M86 46V14h11v32M36 22h15M60 22h15M84 22h15M30 70h12v10H30zM50 70h12v10H50zM70 70h12v10H70zM118 84h22v-10h12"/><circle cx="174" cy="74" r="22"/><path d="M160 91l-4 13M188 91l4 13M152 74h44" /><path class="bk-dim" d="M20 114h98M20 110v8M118 110v8M206 52v52M202 52h8M202 104h8"/></svg>`; pipe.append(d); }
 }
@@ -87,6 +94,8 @@ function bkJustice(m) {
     return `<svg viewBox="0 0 300 108"><path class="bk-grid" d="M40 16H300M40 47H300M40 78H300"/><text x="32" y="21" text-anchor="end">${hi}%</text><text x="32" y="82" text-anchor="end">${lo}%</text>${hi - lo === 10 ? `<text x="32" y="51" text-anchor="end">${lo + 5}%</text>` : ""}<path d="M${P.map(q => q.join(" ")).join("L")}"/><circle cx="${P[0][0]}" cy="${P[0][1]}" r="4"/><circle class="bk-now" cx="${z[0]}" cy="${z[1]}" r="6"/><text x="40" y="102">${qlab(Math.max(0, G.n.q - H.length))}</text><text x="300" y="102" text-anchor="end">now</text></svg>`; })() : "";
   rise.innerHTML = ink;
   // what the headline and the hundred people already say stays small in the file
+  // fifty bunks, each one in fifty of the state's prison beds, slept in or free
+  { const J = typeof G !== "undefined" && G && G.S && G.S[G.home] && G.S[G.home].jx, cell = r.querySelectorAll(".cpj-s")[3]; if (J && J.oc > 0 && cell) { const full = Math.min(50, Math.round(J.oc * 50)), d = document.createElement("i"); d.className = "bk-beds"; d.setAttribute("aria-hidden", "true"); d.innerHTML = `<svg viewBox="0 0 400 150">${Array.from({ length: 50 }, (_, i) => { const on = i < full, x = i % 10 * 40 + 2, y = (i / 10 | 0) * 30 + 2; return `<path d="M${x} ${y}v22M${x + 34} ${y + 8}v14M${x} ${y + 17}h34" fill="none" stroke="${on ? "#5b4a33" : "#b9a985"}" stroke-width="2.5"/>` + (on ? `<path d="M${x + 11} ${y + 15}q2-8 10-8h11v8z" fill="#8a4b00"/><circle cx="${x + 6.5}" cy="${y + 10}" r="4" fill="#8a4b00"/>` : ""); }).join("")}</svg>`; cell.append(d); } }
   const told = (m.querySelector(".cpj-hundred p b") || {}).textContent; for (const c of r.querySelectorAll(".cpj-s")) if (told && parseInt(c.querySelector("b").textContent, 10) === +told && /bad|warn/.test(c.className)) { c.classList.add("bk-told"); if (rise.firstChild) { c.append(rise); c.classList.add("bk-trend"); const e = c.querySelector("em"), w = /^(Up|Down) from (\d+)% in (\d+)/.exec(e.textContent), n = w && Math.abs(told - w[2]); if (n) e.textContent = `${w[1]} ${n} point${n === 1 ? "" : "s"} since ${w[3]}`; } c.querySelector("b").append(pen("bk-ring", "M68 1C34-4 5 8 3 32 2 57 36 66 72 62 109 57 125 42 121 24 115 3 74-5 34 3", "0 0 124 66")); }
   // property crime is a figure of its own, so it gets a line of its own where the file is large enough
   const off = r.querySelector(".cpj-s em"), px = off && /^(.*?)\. Property crime: ([\d,]+)$/.exec(off.textContent);
@@ -145,7 +154,7 @@ function bkNation(m) {
 }
 // Drafting: with nothing analyzed yet, the help lies on the desk as a slip, a legal pad and a route slip.
 function bkDraft(m) {
-  const cols = m.querySelector(".draft-columns"); if (cols) { const e = document.createElement("i"); e.className = "bk-deskpen"; e.setAttribute("aria-hidden", "true"); e.innerHTML = `<svg viewBox="0 0 60 190"><path fill="#0006" d="M16 16l20-6 20 120-9 46-14-43z"/><path fill="#1c3a5c" d="M10 12q0-9 10-11t13 6l14 84-21 4z"/><path fill="#3a6490" d="M10 12q0-9 7-10l15 92-6 1z"/><path fill="#c99a47" d="M25 90l22-4 1 7-22 4z"/><path fill="#14202e" d="M26 97l22-4 3 28-15 3z"/><path fill="#c99a47" d="M36 124l15-3 0 20-7 30-8-28z"/><path fill="#8a6528" d="M44 123l7-2 0 20-7 30z"/><path fill="#c99a47" d="M30 6l5-1 9 48-4 1z"/></svg>`; cols.append(e); }
+  const cols = m.querySelectorAll(".draft-analysis .step").length === 4 && m.querySelector(".draft-columns"); /* the pen lies between the sheets; an analysis fills that place */ if (cols) { const e = document.createElement("i"); e.className = "bk-deskpen"; e.setAttribute("aria-hidden", "true"); e.innerHTML = `<svg viewBox="0 0 60 190"><path fill="#0006" d="M16 16l20-6 20 120-9 46-14-43z"/><path fill="#1c3a5c" d="M10 12q0-9 10-11t13 6l14 84-21 4z"/><path fill="#3a6490" d="M10 12q0-9 7-10l15 92-6 1z"/><path fill="#c99a47" d="M25 90l22-4 1 7-22 4z"/><path fill="#14202e" d="M26 97l22-4 3 28-15 3z"/><path fill="#c99a47" d="M36 124l15-3 0 20-7 30-8-28z"/><path fill="#8a6528" d="M44 123l7-2 0 20-7 30z"/><path fill="#c99a47" d="M30 6l5-1 9 48-4 1z"/></svg>`; cols.append(e); }
   bkPlace(m, "draft", m.querySelector("header.scene"), 24, 1);
   const a = m.querySelector(".draft-analysis"); if (a && a.children.length === 3 && a.querySelectorAll(".step").length === 4) a.classList.add("bk-desk-help");
 }
@@ -174,15 +183,55 @@ function bkExec(m) {
 // Press: the front page carries a picture of what its first story is about, printed in newspaper ink.
 function bkPress(m) {
   bkPlace(m, "press", m.querySelector("header.scene"), 92, 1);
+  { const hd = m.querySelector(".mp-A #mp-headline"); if (hd) for (const x of m.querySelectorAll(".mp-A .mp-index>button")) { const t = x.querySelector("strong"); if (t && t.textContent.trim() === hd.textContent.trim()) x.classList.add("bk-open"); } } // the story on the front page is one small line in the list beside it
   const c = m.querySelector(".mp-A .mp-lead .pd-body"), h = m.querySelector("#mp-headline"), t = m.querySelector(".mp-lead .mp-tag"); if (!c || !h || c.querySelector(".bk-cut")) return;
   const k = /econom/i.test(t ? t.textContent : "") ? "factory" : stgArtOf(h.textContent, t ? t.textContent : ""), f = document.createElement("i"); f.className = "bk-cut"; f.setAttribute("aria-hidden", "true"); f.innerHTML = paArt(k) + (k === "factory" ? `<svg class="bk-shift" viewBox="0 0 240 150">${[[40, 152, 1.5, 1], [99, 153, 1.72, 0], [166, 152, 1.56, 2]].map(([x, y, k, n]) => `<g transform="translate(${x} ${y}) scale(${k})"><path fill="#1b1814" d="M-19 0q0-22 11-27l6-2h7l6 2q10 5 10 27z"/><path fill="#5f5949" d="M-19 0q0-22 11-27l4-1 4 12-5 16z"/><path fill="#d8ceb3" d="M-6-29l6 9 6-9-2-5h-8z"/><path fill="#8d8470" d="M-3.500-38h8v6l-3.500 5-4.500-5z"/><path fill="#d9cfb5" d="M-7.500-52q0-5 7.500-5t8 5l-.5 8q-1 5-4.500 7.500H-2q-4-2.500-5-7.500z"/><path fill="#a0967f" d="M2-57q6 0 6 5l-.5 8q-1 5-4.500 7.500H1q3-4 2.500-9-2-5-1.500-11.500z"/><path fill="#a0967f" d="M0-49l-1.800 5 2.300.6z"/><path fill="#1b1814" d="M-6-50.600q2-1.300 4.200-.3l-.2 1q-2-.7-4 .2zM2.400-50.900q2-1 4.200.3v.9q-2-.9-4-.2z"/><path fill="#1b1814" d="M-5.200-48.300q1.600-1.200 3.200 0-1.600 1-3.200 0zM3-48.300q1.600-1.200 3.200 0-1.600 1-3.200 0z"/><path fill="none" stroke="#4a4436" stroke-width=".8" stroke-linecap="round" d="${n ? "M-2.600-40.300q2.800 1.600 5.600-.2" : "M-2.600-40.400h5.400"}"/>${n === 2 ? '<path fill="#1b1814" d="M-8.400-47q-2.600-13 8.400-13.500 11.500 0 9 13.500l-1.600-5q-4-.5-6.400-3-3 3-7.400 3z"/><path fill="#1b1814" d="M-8.400-50q-3 9 0 15l3.400 2q-3-8-2-16zM8.800-50q2.600 9-.6 15l-3 2q3-8 2-16z"/>' : '<path fill="#1b1814" d="M-8-53h1.300v6zM8.400-53H7v6z"/><path fill="#efe6cf" d="M-8.600-53q-.4-10 8.800-10.300Q9.400-63 9-53z"/><path fill="#a99f88" d="M2-63.200q7.400 1 7 10.200H3.500q1-5-1.500-10.200z"/><path fill="#efe6cf" d="M-11-53.600q11-2.600 22 0l.3 1.700q-11.300-2-22.600 0z"/><path fill="#1b1814" opacity=".5" d="M-8-51.900q8-1.200 16.400 0l-.3 1q-8-1.100-15.900 0z"/>'}</g>`).join("")}</svg>` : ""); c.prepend(f); c.classList.add("bk-news");
 }
+// Elections before and during a race: the home district when two names stand side by side, the campaign office when the next step is the whole story.
+function bkElect(m) {
+  if (m.querySelector(".pc-ev")) return bkRace(m);
+  const vs = m.querySelector(".el-vs"), nx = m.querySelector(".rk-next");
+  if (vs) { bkPlace(m, "district", vs, 0); m.querySelector(":scope>.bk").classList.add("bk-vs");
+    // one plan leads: the one that adds most to the vote this quarter
+    const L = [...m.querySelectorAll(".camp-plan")].map(c => [c, parseFloat(((c.querySelector(".cp-fig") || {}).textContent || "").replace("\u2212", "-").replace(/^[^+\-\d$]*/, "")), /^\D*\+[\d.]+\s*point/.test((c.querySelector(".cp-fig") || {}).textContent || "")]).filter(x => x[2] && x[1] > 0).sort((a, b) => b[1] - a[1]);
+    if (L.length > 1 && L[0][1] > L[1][1]) { L[0][0].classList.add("bk-best"); L[0][0].parentElement.classList.add("bk-led"); } return; }
+  if (!nx) return bkPet(m);
+  bkPlace(m, "campaign", nx, 40);
+  const figs = m.querySelector(".el-hero .elh-figs"), to = nx.querySelector(".rk-next-go");
+  if (figs && figs.children.length && to) { const c = figs.cloneNode(true); c.classList.add("bk-figs"); to.after(c); m.querySelector(".el-hero").classList.add("bk-off"); }
+}
+// Before any office: the kitchen table at home, and the petition as the sheet that is carried from door to door, one line to a signature.
+function bkHome(m) { bkPlace(m, "home", m.querySelector(".office-head"), 14, 1); m.classList.add("bk-homely"); }
+function bkPet(m) {
+  const hero = m.querySelector(".el-hero"); if (!hero) return;
+  bkPlace(m, "district", hero, 30); m.querySelector(":scope>.bk").classList.add("bk-vs", "bk-pets");
+  const pet = m.querySelector("#petition.fd"), bar = pet && pet.querySelector(".fd-track"); if (!bar) return;
+  const have = +bar.getAttribute("aria-valuenow"), need = +bar.getAttribute("aria-valuemax"); if (!(need > 0 && need <= 100)) return;
+  const per = 25, rows = Math.ceil(need / per), pen = i => `M${4 + i % 3} ${13 - i % 4}c${5 + i % 4}-${9 + i % 5} ${9 + i % 3}-${7 + i % 4} ${8 + i % 5} ${i % 3}s${6 + i % 6} ${3 + i % 3} ${11 + i % 4}-${4 + i % 5}q${4 + i % 5} ${7 + i % 3} ${14 + i % 7} ${1 + i % 3}t${8 + i % 9}-${i % 4}`;
+  const e = document.createElement("i"); e.className = "bk-sigs"; e.setAttribute("aria-hidden", "true");
+  e.innerHTML = `<svg viewBox="0 0 ${per * 68} ${rows * 32}">${Array.from({ length: need }, (_, i) => `<g transform="translate(${i % per * 68} ${Math.floor(i / per) * 32 + 8})"><path class="bk-rule" d="M0 20H60"/>${i < have ? `<path class="bk-ink" d="${pen(i * 7)}"/>` : ""}</g>`).join("")}</svg>`;
+  bar.after(e);
+}
+// History: the record lies open on a table in the archive; a row of five zeros says nothing yet.
+function bkPast(m) {
+  bkPlace(m, "archive", m.querySelector(".economic-report .subnav"), 62, 1);
+  const t = [...m.querySelectorAll(".vrtile-v")]; if (m.querySelector(".cp-first") && t.length && t.every(e => /^(0|None|No .*|—)$/.test(e.textContent.trim()))) m.querySelector(".vrtiles").closest(".c").classList.add("bk-off");
+}
+// The cabinet room: the department the headline names is the one marked on the table.
+function bkCab(m) {
+  bkPlace(m, "cabinet", m.querySelector(".xhero"), 12, 1);
+  const L = [...m.querySelectorAll(".xm-card")].map(c => [c, parseFloat((c.querySelector(".xg-perf b") || {}).textContent)]).filter(x => Number.isFinite(x[1])); if (L.length < 2) return;
+  for (const [c] of L) if (/^strong$/i.test(((c.querySelector(".xm-perf em") || {}).textContent || "").trim())) c.classList.add("bk-high");
+  const lo = Math.min(...L.map(x => x[1])), low = L.filter(x => x[1] === lo); if (low.length === 1) { const c = low[0][0], u = c.parentElement; c.classList.add("bk-low"); if (u && u.firstElementChild !== c) u.prepend(c); /* first to the eye, so first for the keyboard too */ }
+}
 const bkRep = (k, pad) => m => bkPlace(m, k, m.querySelector(".economic-report .subnav"), pad);
 // Pages mount their parts after the first drawing, so the place is put in when they stand, and again when the open story changes. What it needs is there before the window is painted.
-const BK_AT = { Office: [".dk-triage", bkOffice], Stories: [".sty-pane [data-sk]", bkStory], Energy: [".economic-report", bkEnergy], Justice: [".economic-report", bkJustice], Economy: [".economic-report", bkRep("economy", 470)],
-  Courts: [".court-report", m => bkPlace(m, "court", m.querySelector(".ct-lead") || m.querySelector(".court-nav"), 90)], Laws: [".ch67-la", m => bkPlace(m, "law", m.querySelector(".ch67-la>.bst") || m.querySelector(".ch67-bar"), 60)], Elections: [".pc-ev", bkRace],
-  Executive: [".xg-wrap .xg-tl,.xg-wrap .xg-now", bkExec],
-  Draft: [".draft-workspace", bkDraft], State: [".nation-map-caption", bkNation], News: [".mp-spread,.mp-A", bkPress] };
+const BK_AT = { Office: [".dk-triage,.office-front", m => m.querySelector(".dk-triage") ? bkOffice(m) : bkHome(m)], Stories: [".sty-pane [data-sk]", bkStory], Energy: [".economic-report", bkEnergy], Justice: [".economic-report", bkJustice], Economy: [".economic-report", bkRep("economy", 470)],
+  Courts: [".court-report", m => bkPlace(m, "court", m.querySelector(".ct-lead") || m.querySelector(".court-nav"), 90)], Laws: [".ch67-la", m => bkPlace(m, "law", m.querySelector(".ch67-la>.bst") || m.querySelector(".ch67-bar"), 60)], Elections: [".pc-ev,.el-vs,.rk-next,.el-hero", bkElect],
+  Legislature: [".cir-mast", m => bkPlace(m, "chamber", m.querySelector(".cir-mast"), 2, 1)],
+  Executive: [".xg-wrap .xg-tl,.xg-wrap .xg-now,.xm-chief", m => m.querySelector(".xm-chief") && !m.querySelector(".xg-wrap .xg-tl,.xg-wrap .xg-now") ? bkCab(m) : bkExec(m)],
+  People: ["html[data-ch80] .bst-people", m => bkPlace(m, "corridor", m.querySelector(".bst-people"), 6)],
+  Draft: [".draft-workspace", bkDraft], History: [".history-report", bkPast], State: [".nation-map-caption", bkNation], News: [".mp-spread,.mp-A", bkPress] };
 // back.css holds one block to a page; only the block of the page in view is on, so no draw tests the other pages' rules.
 let bkBlocks = null, bkOn = null;
 function bkSheet(k) {
@@ -199,7 +248,7 @@ function bkGo() {
     // is written on the page itself (data-bk, data-bkx): a :has() on the whole page makes the browser check every element again at each small change.
     if (has) has.remove(); bkFor = e; BK_PUT.length = 0; m.classList.add("bk-on"); a[1](m);
     const b = m.querySelector(":scope>.bk"); if (!b) { m.classList.remove("bk-on"); return; } if (BK_EDGE[m.dataset.screen] != null) b.style.setProperty("--edge", BK_EDGE[m.dataset.screen] + "px"); m.dataset.bk = b.dataset.room || "";
-    m.dataset.bkx = [[".pc-ev", "ev"], [".xm-chief", "chief"], [".bk-speech", "speech"], [".arrival", "arr"], [":scope>.c[role]", "note"]].filter(x => m.querySelector(x[0])).map(x => x[1]).join(" ");
+    m.dataset.bkx = [[".pc-ev", "ev"], [".xm-chief", "chief"], [".bk-speech", "speech"], [".arrival", "arr"], [":scope>.c[role]", "note"], [".j109-pair", "pair"]].filter(x => m.querySelector(x[0])).map(x => x[1]).join(" ");
     for (const f of BK_PUT) f();
   } catch (e) { console.error("back", e); }
 }

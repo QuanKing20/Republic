@@ -67,7 +67,7 @@ function natAgg(){const n=G.n,A=Object.values(G.S),g=A.reduce((a,s)=>a+(s.ec?s.e
 
 
 // The recession label follows measured activity, not the latent output gap (which sits below zero on average and kept the label on for years while output grew). A recession begins when real output has fallen two quarters
-// in a row or unemployment has risen 0.8 points above its low of the past year (after the Sahm rule, <https://fred.stlouisfed.org/series/SAHMREALTIME>, which uses 0.5 points on 3-month averages — **to verify**; the model's quarterly figure is noisier, and 0.8 gave 24% of quarters in recession and 7.9 episodes per 40 years against the U.S. 14% and 6.4); it ends when output has grown two quarters
+// in a row or unemployment has risen 0.8 points above its low of the past year (after the Sahm rule, <https://fred.stlouisfed.org/series/SAHMREALTIME>, which uses 0.5 points on 3-month averages; the model's quarterly figure is noisier, and 0.8 gave 24% of quarters in recession and 7.9 episodes per 40 years against the U.S. 14% and 6.4); it ends when output has grown two quarters
 // in a row and unemployment is within 0.5 of that low. The label is descriptive: no mechanism reads it.
 function natRec(n){const h=n.hist;if(h.length<5)return;const L=h.slice(-3).map(r=>r[1]),lo=Math.min(...h.slice(-5).map(r=>r[4])),sahm=n.u-lo,fall=L[2]<L[1]&&L[1]<L[0],rise=L[2]>L[1]&&L[1]>L[0];
  if(!n.rec&&(fall||sahm>=.8)){n.rec=1;n.recq=n.q;news("Recession begins",`${fall?"Real output has fallen for two quarters":"Joblessness has risen sharply"}: unemployment is ${f1(n.u)}%, ${f1(sahm)} points above its low of the past year, with the policy rate at ${f1(n.r)}% and inflation at ${f1(n.inf)}%. Rate-sensitive states with cyclical industries shed jobs first.`)}

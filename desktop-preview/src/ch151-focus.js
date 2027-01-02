@@ -212,7 +212,7 @@
       return;
     }
     if (a && a !== document.body && a.isConnected) { cancel(); return; }
-    var scroll = !t.room && !t.still && (t.scroll || !inViewport(t.el));
+    var scroll = !t.room && !t.still && (t.scroll || !inViewport(t.el)) && !(first && pending.closing); /* after a window closes, the page behind it is still being put together: a later pass looks again */
     pending.el = t.el;
     if (focusQuiet(t.el, scroll)) {
       pending.focused = true; pending.scrolled = true;

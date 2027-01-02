@@ -70,7 +70,7 @@ const legView = (() => {
   function ruleOf(ch) {
     if (ch === "USS") return "Cloture needs 60 of 100; fiscal bills may use budget reconciliation (51 votes) once a year; the Vice President’s party breaks ties.";
     if (fed(ch)) return "The Speaker controls the floor; the majority usually needs most of its own caucus.";
-    return "Simple majority; the governor may veto and an override needs " + ovLab(ch) + ".";
+    return "A bill needs " + passLab(ch) + ". The governor may veto; an override needs " + ovLab(ch) + ".";
   }
 
   /** The most recent recorded division in this chamber, read from the bills that carry one. */
@@ -414,7 +414,7 @@ const legView = (() => {
           const label = G.me.nm + " · Your vote: " + (action === 1 ? "yea" : action === 0 ? "nay" : "present");
           seat.setAttribute("aria-label", label);
           seat.querySelector("title").textContent = label;
-          seat.querySelector(".seat-tile").setAttribute("fill", action === 1 ? "#86bba0" : action === 0 ? "#d68b82" : "#8c9aa7");
+          seat.querySelector(".seat-tile").setAttribute("fill", action === 1 ? "#8fd6ae" : action === 0 ? "#cf5a4b" : "#26323e");
         }
         names.push([seat.getAttribute("aria-label"), id]);
       }

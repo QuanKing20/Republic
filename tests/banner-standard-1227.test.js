@@ -36,7 +36,7 @@ test("Office: the room is the page background, decisions are papers, figures are
     // (with two figures in the header the painting stands aside: window-fit.css), so the change in approval is left out
     await p.evaluate(() => { G.apH = []; members("SH").find(m => !m.P).rel = 20; render(); }); await p.waitForTimeout(800);
     const r = await p.evaluate(() => {
-      const v = document.querySelector("main.view[data-screen=Office]"), cs = getComputedStyle(v), it = document.querySelector(".office-desk .it"), ics = getComputedStyle(it), f = [...document.querySelectorAll(".office-head-figs dd")], m = document.querySelector(".dist-map svg"), fig = document.querySelector(".office-head-figs");
+      const v = document.querySelector("main.view[data-screen=Office]"), cs = getComputedStyle(v.querySelector(":scope>.bk i") || v), it = document.querySelector(".office-desk .it"), ics = getComputedStyle(it), f = [...document.querySelectorAll(".office-head-figs dd")], m = document.querySelector(".dist-map svg"), fig = document.querySelector(".office-head-figs");
       return { bgImg: cs.backgroundImage, att: cs.backgroundAttachment, paper: ics.backgroundImage, ink: ics.color, nf: f.length, fs: f.length ? parseFloat(getComputedStyle(f[0]).fontSize) : 0, mapW: m ? m.getBoundingClientRect().width : 0, labels: [...document.querySelectorAll(".office-head-figs dt")].map(e => e.textContent), repeats: /job approval|campaign funds|budget/i.test(fig ? fig.textContent : "") && !/since last quarter/i.test(fig.textContent) };
     });
     assert.match(r.bgImg, /assets\/scenes\/[a-z-]+\.webp/, "the scene painting is the page background: " + r.bgImg);
@@ -70,9 +70,9 @@ test("Elections, Chamber, Drafting, Laws and People use their scene painting at 
     const bad = [];
     for (const t of ["Elections", "Legislature", "Draft", "Laws", "People", "Stories", "State", "News"]) {
       await p.evaluate(x => { tab = x; render(); }, t); await p.waitForTimeout(700);
-      const r = await p.evaluate(() => { const own = document.querySelector("main.view>.bk i"), cs = getComputedStyle(own || document.querySelector("main.view")); /* since 2027-01-01 a page's place is a layer of its own, back.js */ return { img: cs.backgroundImage, att: cs.backgroundAttachment, race: !!document.querySelector(".el-vs"), stage: [...document.querySelectorAll("#main-content .bst .bst-pic")].some(e => e.offsetWidth > 150 && e.offsetHeight > 150 && e.querySelector("img,svg")) }; });
-      if (t === "Elections" && r.race) { if (r.img !== "none") bad.push("a race under way starts at the top, so no strip of a picture shows behind it"); continue; }
-      if (["People", "Stories"].includes(t) && r.stage) { if (r.img !== "none") bad.push(t + ": a person stands large on the stage, so no strip of a picture shows behind"); continue; } // stage.js
+      const r = await p.evaluate(() => { const room = document.querySelector("main.view>.bk"), own = room && (room.querySelector("i") || room), high = own ? own.getBoundingClientRect().height : 0, cs = getComputedStyle(own || document.querySelector("main.view")); /* since 2027-01-01 a page's place is a layer of its own, back.js */ return { img: cs.backgroundImage, att: cs.backgroundAttachment, high, race: !!document.querySelector(".el-vs"), stage: [...document.querySelectorAll("#main-content .bst .bst-pic")].some(e => e.offsetWidth > 150 && e.offsetHeight > 150 && e.querySelector("img,svg")) }; });
+      if (t === "Elections" && r.race) { if (r.img !== "none" && r.high < 500) bad.push("a race under way starts at the top, so no strip of a picture shows behind it"); continue; } // a whole place that the race is run in is not a strip
+      if (["People", "Stories"].includes(t) && r.stage) { if (r.img !== "none" && r.high < 500) bad.push(t + ": a person stands large on the stage, so no strip of a picture shows behind"); continue; } // stage.js
       if (!/assets\/scenes\/[a-z-]+\.webp/.test(r.img) || r.att !== "scroll") bad.push(t + ": " + r.img.slice(0, 80) + " " + r.att);
     }
     assert.deepEqual(bad, [], bad.join("; "));

@@ -61,7 +61,7 @@ test("a career moved from PLAY-FEDERALIS by Export and Import shows the same 15 
       });
     };
     const tabs = await L.evaluate(() => TABS.map(t => t[0])); assert.equal(tabs.length, 15);
-    for (const t of tabs) { const [x, y] = [await page(L, t), await page(F, t)]; assert.ok(x.html.length > 500, t + " is empty"); for (const k of ["html", "data", "boxes"]) { if (x[k] === y[k]) continue; let i = 0; while (x[k][i] === y[k][i]) i++; const near = s => s.slice(Math.max(0, i - 200), i + 200); assert.fail(`${t}: ${k} differs between PLAY-FEDERALIS and index.html. PLAY-FEDERALIS: ${near(x[k])} ||| index.html: ${near(y[k])}`); } }
+    for (const t of tabs) { const [x, y] = [await page(L, t), await page(F, t)]; assert.ok(x.html.length > 500, t + " is empty"); for (const k of ["html", "data", "boxes"]) { if (x[k] === y[k]) continue; let i = 0; while (x[k][i] === y[k][i]) i++; const near = s => s.slice(Math.max(0, i - 40), i + 70)/* short, because the online log keeps only the first 300 letters */; assert.fail(`${t}: ${k} differs between PLAY-FEDERALIS and index.html. PLAY-FEDERALIS: ${near(x[k])} ||| index.html: ${near(y[k])}`); } }
     assert.deepEqual(errs, []);
   } finally { await b.close(); g.server.close(); g.server.closeAllConnections(); }
 });

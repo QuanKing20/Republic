@@ -113,7 +113,7 @@
   // ---- Stories B: one story at a time, like the Office. The list stands on the left; the chosen story is told on the right: what happened, who is in it, what is at stake.
   // A decision that waits on the Office desk is answered there (or here, behind one press), so the two pages do not show the same answers twice.
   let pickQ = null, lastSx = null;
-  const lead = s => { const pc = Object.values(s.cast || {}).find(c => c.k === "p" && who(c.id)); return pc ? who(pc.id) : null; };
+  const lead = s => { const pc = Object.values(s.cast || {}).find(c => c.k === "p" && who(c.id) && (who(c.id) !== G.me || ["out", "gre", "spe", "sig"].includes(s.k))); return pc ? who(pc.id) : null; };
   const onDesk = s => G.off >= 0 && officeWork().dec.includes(s);
   const relSay = e => { const r = e.o && !(e.o.out !== undefined && e.o.beat && !e.o.met && G.off < 0 && !(G.me.held)) ? relLbl(e.o) : ""; return !r || /^has not dealt/.test(r) ? "" : "Toward you: " + r.replace(/ (to|toward|of|by) you$/, ""); };
   // Everybody in the story except the person already shown large, and not an office beside the person who holds it.
@@ -300,9 +300,9 @@
       stick();
     }
     narrow.addEventListener("change", function moved() { if (ws.isConnected) place(); else narrow.removeEventListener("change", moved); });
-    const count = ws.querySelector(".ch67-count"), sub = ws.querySelectorAll(".ch67-group");
+    const reg = ws.querySelector(".ch67-reg"), count = ws.querySelector(".ch67-count"), sub = ws.querySelectorAll(".ch67-group");
     function apply() {
-      const q = LQ.trim().toLowerCase(); let shown = 0, firstId = null;
+      const q = LQ.trim().toLowerCase(); if (reg) reg.classList.toggle("ch67-whole", !q && LF === "all"); let shown = 0, firstId = null;
       for (const r of rows) { const l = byId.get(r.dataset.law), ok = (LF === "all" || (LF === "mixed" ? l.cats.length > 1 : LF === "court" ? suing(l.L) : l.cats.includes(LF))) && (!q || hs.get(r.dataset.law).includes(q)); r.hidden = !ok; if (ok) { shown++; if (!firstId) firstId = r.dataset.law; } }
       for (const g of sub) g.hidden = ![...g.querySelectorAll("[data-law]")].some(r => !r.hidden);
       if (selL == null || !rows.some(r => r.dataset.law === String(selL) && !r.hidden)) selL = !ws.classList.contains("ch67-la") || shown === 1 ? firstId : null; /* the list opens closed; the only match of a search opens by itself */
@@ -387,11 +387,12 @@
     ws.innerHTML = `<div class="ch67-bar"><div>${data.length ? leadH(data) : `<small class="ch67-kick">The lawbook · ${E(lawPlace())}</small>`}</div></div>`;
     if (!data.length) return firstLaws(ws, orig);
     // The law to know first: your own newest, otherwise one a court could still strike down, otherwise the newest.
+    let firstId = null;
     const words = t => new Set(String(t).toLowerCase().replace(/<[^>]*>/g, "").match(/[a-z]{3,}|\d+/g) || []), same = (a, b) => { const A = words(a), B = [...words(b)]; return B.length > 0 && B.filter(w => A.has(w) || A.has(w.replace(/s$/, ""))).length / B.length >= .6; }; // a title that already says what the law does is not said twice
     { const sinceOf = L => { try { const s = (G.snap || []).concat(G.nlaws || []).find(x => (!x.state || x.state === G.home) && policyLaw(x, G.S[G.home]) === L), v = s && typeof lgStory === "function" ? lgStory(s).v : null; return v && !/^(Inconclusive|Too early)/i.test(v.l) ? E(v.l.replace(/^One favorable signal, not yet convincing$/, "Early signs are good").replace(/^One troubling signal, not yet convincing$/, "Early signs are bad")) : ""; } catch (e) { return ""; } };
       const voteOf = L => { const b = (G.done || []).find(x => x && x.t === L.title.replace(/^\[Federal\]\s*/, "") && x.st === "law" && x.rcl && x.rcl.y && x.rcl.n); return b ? `${b.rcl.y.length} to ${b.rcl.n.length} in the ${E(CHN[b.rcl.ch] || "chamber")}` : ""; };
       const reach = L => { const o = L.items.flatMap(outsOf)[0]; return o ? E(cap1(o)) : ""; };
-      const own = l => l.L.by === 0 || l.L.sp === 0 || (G.me.acc || []).some(a => a.t === l.L.title), f = data.find(own) || data[0], L = f.L, sue = suing(L), c = sue && suits(L).find(x => x.st !== "closed"), nm = L.title.replace(/^\[Federal\]\s*/, ""), t = el("template");
+      const own = l => l.L.by === 0 || l.L.sp === 0 || (G.me.acc || []).some(a => a.t === l.L.title), f = data.find(own) || data[0], L = (firstId = f.L.id, f.L), sue = suing(L), c = sue && suits(L).find(x => x.st !== "closed"), nm = L.title.replace(/^\[Federal\]\s*/, ""), t = el("template");
       t.innerHTML = stgH({ k: "law", scene: "law-library", poster: stgPrintH(nm + " " + gist(L), own(f) ? "Your law" : lvl(L), "Since " + Q(L.q), stgArtOf(L.title, gist(L))), kick: own(f) ? "Your name is on this one" : f.cats.includes("struck") ? (sue ? "A court struck this down; the case goes on" : "A court struck this down") : sue ? "A court could still strike this down" : "The newest law", h: E(nm), say: same(nm, gist(L)) ? "" : `<p class="bst-lead">${gist(L)}.</p>`,
         facts: [["What it has done", reach(L)], ["What it comes to", E(felt(L))], ["Who uses it", (o => o ? big(o[1]) + (o[0] === "homesCompleted" ? " homes finished" : " people") : "")(L.items.flatMap(it => Object.entries(it.out || {})).find(x => ["claims", "enrolled", "homesCompleted"].includes(x[0]) && x[1] > 0))], ["Since it passed", sinceOf(L)], ["Final vote", voteOf(L)], ["Now", f.cats.length === 1 && f.cats[0] === "inforce" ? "" : f.cats.map(k => E(lab(k))).join(", ")], ["In court", c ? `${E(c.nm)}<br>Next ruling ${E(Q(Math.max(c.due, G.n.q)))}` : ""]],
         acts: [{ main: 1, t: "Read this law", n: "Every provision, and what has changed since.", on: `const r=document.querySelector('.ch67-row[data-law=&quot;${L.id}&quot;]');if(r.getAttribute('aria-expanded')!=='true')r.click();bringIn(r)` }, { t: "Write a bill", n: "Add to the lawbook, or change what is in it.", on: "tab='Draft';render()" }] }); ws.append(t.content.firstElementChild); }
@@ -401,6 +402,8 @@
     data.forEach(l => { const b = el("button", "ch67-row"); b.type = "button"; b.dataset.law = l.L.id;
       b.innerHTML = `<i class="ch67-art" data-subject="${stgArtOf(l.L.title, gist(l.L))}" aria-hidden="true" style="${E(paVars(G.me && G.me.p))}">${paTall(stgArtOf(l.L.title, gist(l.L)))}</i><span class="ch67-t">${E(l.L.title.replace(/^\[Federal\]\s*/, ""))}${l.L.ord ? " <small>(order)</small>" : ""}<small class="ch67-gist">${gist(l.L).replace(/(?:regulation|rules) by [\d.]+ points?/, "$& on a scale of 10")}</small>${felt(l.L) ? `<small class="ch67-felt">${E(felt(l.L))}</small>` : ""}</span><span>${E(Q(l.L.q))}</span><span>${E(lvl(l.L).replace(" law", ""))}</span><span>${l.cats.length ? l.cats.map(k => chip(k, lab(k))).join(" ") : chip("none", "No provisions")}${suing(l.L) ? " " + chip("susp", "In court") : ""}</span>`; reg.append(b); });
     reg.append(el("p", "m ch67-none", "No law matches. Clear the search or choose All laws.")); reg.querySelector(".ch67-none").hidden = true;
+    // the law at the head of the page is not listed again under it, until the list is searched or the law is opened
+    if (data.length > 2 && firstId != null) { const r = [...reg.querySelectorAll(".ch67-row")].find(r => r.dataset.law === String(firstId)); if (r) { r.classList.add("ch67-first"); reg.prepend(el("p", "ch67-restk", "The rest of the lawbook")); } }
     const det = el("div", "ch67-detail-wrap");
     // The eager path is retained only as a paired browser benchmark control.
     const lazyDetails=!window.__ch152EagerLawbook;

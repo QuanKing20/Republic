@@ -57,7 +57,7 @@ test("election night says what the last quarter's work was worth, and the same s
   assert.deepEqual(again, doors, "the same moves from the same save give the same result");
   const idle = play(""); assert.equal(idle.lw, 0); assert.equal(idle.say, "", "a player who did nothing is not told their work cost votes");
   // Since the two copies were joined, a first field team reaches new voters and is worth about as much as visits (docs/JOINED-COPIES.md), so each is held against doing nothing.
-  assert.ok(doors.share > idle.share + .3 && visits.share > idle.share + .3 && visits.share !== doors.share, "the last move changes the vote");
+  assert.ok(doors.share > idle.share + .3 && visits.share > idle.share + .3 && Math.abs(visits.share - doors.share) > .02, "the last move changes the vote");
   for (const r of [doors, visits]) { assert.ok(Math.abs(r.lw - r.moved) <= .051, "the figure is the estimate's own change"); assert.match(r.say, new RegExp("added about " + r.lw.toFixed(1).replace(".", "\\.") + " points")); assert.match(r.why, /After that poll: /); }
   assert.equal(run('lastWorkSay({lw:1.3,myShare:50.1})'), "Your campaign work in the last quarter added about 1.3 points. You won by less than that, so it decided the race.");
   assert.doesNotMatch(run('lastWorkSay({lw:1.3,myShare:53})'), /decided/); assert.doesNotMatch(run('lastWorkSay({lw:1.3,myShare:49.9})'), /decided/);

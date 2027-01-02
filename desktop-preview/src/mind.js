@@ -110,7 +110,7 @@ function mdChallenger(ch,p,inc){const k=MDCH[ch],low=ch=="SS"?[["SH",G.leg]]:ch=
 // How each state fills a U.S. Senate vacancy: S = special election only (no gubernatorial appointment), P = the governor must appoint someone of the departed senator's party,
 // L = the governor picks from a list the departed senator's party (Utah: the legislature) supplies, so the party holds the seat; every other state lets the governor appoint freely.
 // Sources: Pew Research Center, "How do states fill vacancies in the U.S. Senate?" (2024-08-06); Wikipedia, "United States Senate special elections" (Oregon reinstated a same-party appointment in 2025,
-// Kentucky ended appointments in 2024). Connecticut (legislature approves by two thirds, and only if a year or less remains) is treated as free appointment: to verify.
+// Kentucky ended appointments in 2024). Connecticut (legislature approves by two thirds, and only if a year or less remains: Pew, read again 2027-01-02) is treated as free appointment, a listed simplification (vacancy.CT-AK).
 const SVAC={KY:"S",ND:"S",RI:"S",WI:"S",AZ:"P",NV:"P",OK:"P",OR:"P",HI:"L",MD:"L",MT:"L",NC:"L",WV:"L",WY:"L",UT:"L"};
 function mdSucceed(m,ch){const k=MDCH[ch];if(!k||!m||m.P||(m.st&&m.st!=G.home&&(ch=="USH"||ch=="USS")))return null;
  const rule=ch=="USS"?SVAC[G.home]||"A":"A";if(rule=="S")return null; // a special election fills the seat; no appointment is allowed

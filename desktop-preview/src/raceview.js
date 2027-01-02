@@ -90,7 +90,7 @@ const rkRaceName=C=>`${C.yr} ${kr(contestOffice(C))} race`;
 const rkCdView=()=>{const h=typeof cdView==="function"?cdView():"";const C=G.camp;return !C||C.ph!=="prim"?h:h.replace("On the ballot:","On the primary ballot:").replace(/You filed for the (\d{4}) election\./,"You filed for the $1 primary.")};
 // The no-race state: facts the player can act on (filing window, the offices open to them and what is missing).
 // Without a campaign, the page opens on the one thing to do next: what it is, when it must be done, and the button for it.
-function rkWhen(nx){if(!filingOpen())return`Filing for ${nx} has closed.`;const q=(nx-2027)*4+filQ(G.home,nx)-G.n.q,d=filTxt(G.home,nx);return q<=0?`Filing closes this quarter (${d}), so do this before you advance.`:`Filing closes in ${q} quarter${q===1?"":"s"} (${d}).`}
+function rkWhen(nx){if(!filingOpen())return`Filing for ${nx} has closed.`;const q=(nx-2027)*4+filQ(G.home,nx)-G.n.q,d=filTxt(G.home,nx);return q<=0?`Filing closes this quarter (${d}): to run, file before you advance.`:`Filing closes in ${q} quarter${q===1?"":"s"} (${d}).`}
 // Where the share of people who know the player's name is measured: the voters of the race under way, else of the office held.
 function nidWhere(){const C=G.camp,k=C&&!C.dead&&inRace(C)?(typeof contestOffice==="function"&&C.k!=="pres"?contestOffice(C):C.k):G.off===2?"pres":G.off===1?"gov":pch()==="USS"?"uss":"seat";return k==="pres"?"nationwide":k==="gov"||k==="uss"?"in "+sn(G.home):"in your district"}
 function rkNext(){

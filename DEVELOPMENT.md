@@ -5,6 +5,68 @@
 - Fresh reviewers gave the closing page 3.2, 3.0 and then 3.3 of 4; the faults the last one named were fixed afterward and not scored again.
 - **Open.** The closing page does not say who fills the seat after a resignation. Chances of illness before 75 are left out on purpose.
 
+## The rules are true (2027-01-02)
+- Every mark "to verify" in the notes and code was read (141) and settled, moved to a listed simplification, or named as open: [docs/research/rules-check-2027-01.md](docs/research/rules-check-2027-01.md).
+- A state chamber now passes a bill by the home state's own rule (`PASSP`, `passRule`, `carried(ch, r, provisions)`, `passLab` for the words). Seventeen states count those voting or present. The roll call keeps its rule (`pr`), so an older career's record does not change. Sources for all 50: docs/research/state-votes.md; test: tests/state-votes.test.js.
+- Veto overrides in MA, ME, MS and SC count those voting. Starting electricity prices are the 2024 state averages (`EPR`). North Carolina bars income tax rates above 3.5% (`INCCAP`).
+- **Open.** Tax increases still pass by the normal majority in the states that ask for more (listed simplification, a balance decision).
+
+## Rounds fourteen and fifteen: players without a seat, and a seventh set of reviewers (2027-01-02)
+Graphics only; no rule, number or odds changed. Scores of the seventh set: 2.5 to 3.3; no page is a 4.
+- Out of office: the plans on the desk look like every other choice and all five are in the first view ("More on this" starts closed); the election calendar starts higher; an organizer's sheets share one right edge; one gold button among the ways to collect names.
+- Chamber: where a bill stands is said under its words, not beside them. Executive for an onlooker: the heading stands clear of the desk's edge, "no orders" is a proper note.
+- Courts: what the court is doing is one short band: above the bench with a case, under it without one (an older test holds that).
+- Narrow window: Nation's two pickers are one width.
+- Left: equal cards on Executive and Elections (older tests hold four to a row), the newest law shown twice on Laws (held by a test), small figures in a small window.
+
+## Round thirteen: faults found by looking again (2027-01-02)
+Graphics only; no rule, number or odds changed.
+- Drafting: the folded "Start from a different bill" was a dark slab with dark words; it is now words on the desk. The yellow pad has no lines through its words.
+- Elections: in a small window the "Most votes" tag lay on its button and the bottom bar cut the buttons; both fixed and held by tests/launcher-one-kit-0102.test.js. The 50% mark stands clear of the headline. Stripes and glow are gone, so no page has four habits in `node tools/ailook/run.js screens`.
+- Press, Courts (small), Justice: a gap under the double rule; one line for the bench's title and lean; no railing behind the title.
+- Speed: Justice once read 118 ms with its place and 39 without. Measured alone it is 50 and 38, so that reading came from a full machine.
+
+## Round twelve: what a sixth set of reviewers named (2027-01-02)
+Graphics only; no rule, number or odds changed.
+- A citizen's Office: an empty signature count looks empty (it was a solid black bar), "Your crew" can be read, both matters are one kind of row. A citizen's Laws: steps not reached are pale.
+- The world's history: the search is one band, events are sentences with names as links, the newest landmark is largest.
+- Both Executives: bills are sheets of one height; what else waits is one row of equal notes.
+- The federal budget in a small window: the headline no longer runs over the sun. A vote's three counts stand in the order of its bar.
+- Scores, new reviewers only, before these fixes: most pages 3.0 to 3.5, best 3.5 (a law signed, election night, the President's Office and race), lowest 2.5 (a citizen's Office). No page is a 4.
+
+## Round eleven: what a fifth set of reviewers named, and seven pages older tests caught (2027-01-02)
+Graphics only; no rule, number or odds changed.
+- Chamber: the card of your own bill beside the seats was dark words on a dark card, one word to a line. It is paper now, and "Work on this bill" stands above the bottom bar in a small window. The four figures of the next vote stand on one line again.
+- Your open bill (small window): the first witnesses are in view without scrolling.
+- Drafting: after Analyze the small window opens on the sheet's title, not under it; the places to start are one line each.
+- Energy bills, The world and a citizen's Laws lie on paper. A person without a painting has a plate in the party's color.
+- People at 1440x900: the list of colleagues begins in the first view. Executive: the weakest department comes first for the keyboard too, not only for the eye.
+- Tests: launcher-one-kit-0102 checks the bill's card. No older test was loosened.
+- Not fixed, other owners: "a 840-job office", and "a few votes short of an override" while the House is 11 short.
+
+## Round ten: what a fourth set of reviewers named (2027-01-02)
+Fourth fresh scores: large window about 3.3, small window about 3.0, best Justice 3.7. No page is a 4.
+- Small window (1138x613): Chamber shows its whole half circle beside the count, and "Draft a bill" no longer covers the card; Elections shows all four plans and their buttons; a president's Energy page shows the whole map and its heading is free; Office has the two votes higher up.
+- Energy: what can be done stands under the sentence that asks for it. Economy: plain paper behind the line. Drafting: the chamber's list and the two small buttons look like controls. Justice across the states: the ceiling lights are dimmed.
+- Pop-ups: the handbook reads as headings and rules; the ribbon hangs behind the seal; the popular vote draws a small slice as small as it is.
+- History shows its row of figures again and Laws lists every law: older tests ask for both, so the pages gave way, not the tests.
+- Witnesses fill their rows at every width (two across under 1400 pixels, three above).
+
+## Rounds eight and nine: what a third set of reviewers named (2027-01-02)
+- One sans and one serif face in every drawer, notice, bar and on election night. Maps are flat ink with no raised edge.
+- Election night says DECIDED once somebody has 270, and the President's result carries the whole map. Big moments show what they are about: a seal on a law, a star on an office, a stamp on a veto, a gray portrait after a defeat.
+- Your own bill: witnesses before the count, the count marked at half. Elections: the plan with the most votes is the gold one and comes first. Executive: the weakest department comes first. Justice across the states opens on a finding (`j109Lead`). Justice has all five figures again.
+- Small window: Drafting writes its pad in one column and gives the analysis 400 px; Energy and its nation view show map and table side by side; History's steps are solid behind and open ahead.
+- Test: `tests/launcher-one-kit-0102.test.js` (eight checks).
+- **Open.** The third reviewers scored round eight 2.3 to 3.7 and nothing a 4. People without a portrait still show initials.
+
+## Rounds five to seven: one kit, and nothing told twice (2027-01-02)
+- One set of buttons on every page: gold for the main step, dark or an ink outline for the rest, green and red only for Yea or Sign and Nay or Veto. People's files, notices and the bar that stops an advance are paper. In the small window each page shows its subject whole first. These rules are helpers in `tools/scenes/back-css.py` (`KP`, `GOLD`, `DARK`, `INK`, `R`).
+- Big moments fill the window with their place and a full-height portrait; the handbook opens on one question; election night says when the race is decided; the quarter report has a picture.
+- Said once: Laws leaves the law at its head out of the book until it is searched or opened; Justice draws fifty bunks instead of counting re-arrests a second time; the year story charts poverty when unemployment did not move; the waiting bar lists each consequence on its own line (`advBrief().ls`).
+- Test: `tests/launcher-one-kit-0102.test.js`.
+- **Open.** Fresh reviewers gave these pages 2.4 to 3.5 before round five; they have not been scored since. People without a portrait still show initials.
+
 ## The two copies are one game (2027-01-02)
 - ChatGPT's line (`development/federalis` 20cc8e82) is joined into ours (`claude/casting-preview-next` c27f4858). What was kept, what was left out and why, and how to bring in later changes: [docs/JOINED-COPIES.md](docs/JOINED-COPIES.md). Guard: `tests/joined-copies.test.js`.
 - A merge without a clash can still lose work: the start screen picture, two newspaper pictures and the Settings columns were dropped silently and had to be put back. After the next join, read every changed file of ours, not only the clashing ones.
@@ -35,6 +97,12 @@ Three older weak spots showed up once real names shuffled the careers, and are f
 - `node tools/qa/planted-faults.js` breaks each rule on who may run, in memory, and checks that a test notices. Add a line there with every new rule. tests/govlimits.test.js reads the frozen copy, so it never saw the shipped rule: tests/term-rules-live-0101.test.js does.
 - `AGENTS.md` sends Codex to CLAUDE.md and docs/OWNER-DIRECTIVE.md, which it does not load by itself. `main` has its own AGENTS.md: keep both texts when the lines meet.
 - Impeccable pass on seven pages: docs/screens/impeccable-0101.md.
+
+## Rounds one to four, election night and the pop-ups (2027-01-02)
+- Executive, People, Chamber, History, state races and the Drafting analysis now stand in drawn rooms like the first ten pages. Five more rooms: wide-corridor, wide-archive, wide-chamber, wide-campaign, wide-district (accuracy.json).
+- Election night is a whole window over the drawn campaign hall: square poster portraits, flat party colors, the result on paper, the President's electoral votes before the popular vote. The chart's scale runs from just under the lowest share to just over the highest, with 50% always in it. The quarter report and the big moments are solid paper sheets. All of it is written by `tools/scenes/back-css.py`; the older rules in night.css and ui4.css still stand under it.
+- Test: `tests/launcher-night-flat-0102.test.js`. Two older tests were fitted to pages that now have a whole drawn place instead of a strip: `screens-second-round-1229` (the race's place must be as wide as the page) and `launcher-graphics-0101` (History is opened from another page).
+- **Open.** None of these pages has been scored by a fresh reviewer yet.
 
 ## Ten pages redrawn (2027-01-01)
 - `src/back.js` lays a drawn room behind a page and `src/back.css` dresses it. back.css is written by `tools/scenes/back-css.py`: change that, not the sheet. Rooms are drawn by `tools/scenes/wide.js` and `wide-places.js`; each has its entry in accuracy.json. After any change run `node tools/qa/repin.js`.
@@ -2441,3 +2509,15 @@ On the screen draft, Office puts background text under "More on this" on short d
 - Start from the screen merge a72365bb6. The 32-per-group holdback is withdrawn. Keep the 12-year contact tests and the stricter Ohio and California checks. In later years a new contact can use a spare above 24 in one group and 48 overall. No existing portrait assignments are rewritten.
 - State legislators cannot call a distant governor. The regression checks the blocked call before making a lawful one. Indiana independent vacancies use the election path. See docs/research/legislative-vacancies.md and tests/vacant-seat-1231.test.js.
 - Tests now click through milestones to inspect the quarter report. The People layout test sets up a bill memory and still compares both headline and panel heights. Office omits a zero change in unemployment.
+
+### Round sixteen (2027-01-02): two faults the online run found, and the small Justice page
+
+- Drafting's help list is back under its length limit (`tests/text-cuts.test.js`); how a bill is paid for is said in the step right below it.
+- Nation's list of six measures ends well above the bottom bar at 1138x613, also where a line wraps once more (it ended 0.2 pixels too low on the online machine).
+- Justice at 1138x613 says what each ready-made bill costs. Four new reviewers in a row named its absence.
+- A trial of Executive with one large department beside a short list is kept out of this branch: it needs DQuann's yes, because an older test wants four cards to a row.
+- From the other reviewer's look at e443eb28b: Justice and Economy no longer slide sideways (their heading's backdrop reached past the window); a clear desk in Office is one list instead of two half columns; the Chamber's line above the title runs over its buttons, your bill's title is smaller beside its face, and only the step it has reached is named when the window is narrow.
+- The picture behind a page is measured again when something above its heading goes away; in the Chamber its edge used to end up across the words.
+- Stories: the line shown while an answer is worked out was light on light paper (1.02 to 1). It is ink now. Found by the online run, where the machine is slow enough to show it.
+- `tests/launcher-stage-1230.test.js` is two files now (`launcher-stage-two-1230.test.js` holds tests 20 to 35, unchanged): it took 430 to 547 seconds online and then ran past the 600 a file gets. Notes above that name "the last tests" of the first file mean the second one.
+- Economy: its longest headline ("In recession, inflation above the Fed’s 2% goal") wraps in a narrow window. It was held on one line and cut off at 778 wide; the check in `launcher-one-kit-0102` now measures where the words end, not only the sideways slide.

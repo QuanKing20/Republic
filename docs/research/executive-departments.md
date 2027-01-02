@@ -1,6 +1,6 @@
 # Executive departments (governing accuracy audit, December 2026)
 
-Real federal cabinet: fifteen executive departments (Agriculture, Commerce, Defense, Education, Energy, Health and Human Services, Homeland Security, Housing and Urban Development, Interior, Justice, Labor, State, Transportation, Treasury, Veterans Affairs) plus cabinet-level offices. Source to read: https://www.whitehouse.gov/administration/cabinet/ (not opened by the author; the list is from general knowledge and is **to verify**).
+Real federal cabinet: fifteen executive departments (Agriculture, Commerce, Defense, Education, Energy, Health and Human Services, Homeland Security, Housing and Urban Development, Interior, Justice, Labor, State, Transportation, Treasury, Veterans Affairs) plus cabinet-level offices. Source to read: https://www.whitehouse.gov/administration/cabinet/ (opened 2027-01-02: it lists the same fifteen). The page calls one of them the Department of War; the law still says Department of Defense ([10 U.S.C. 111](https://www.law.cornell.edu/uscode/text/10/111)).
 
 The game models seven agencies (`AGD` in `exec.js`) because each one drives a spending area and an effect on the economy (`s.agf`). The omissions are deliberate simplifications: Defense, State, Treasury, Homeland Security, Energy, Interior, Agriculture and Veterans Affairs are federal matters handled elsewhere (`foreign.js`, `fiscal.js`, `energy.js`) or not modeled.
 

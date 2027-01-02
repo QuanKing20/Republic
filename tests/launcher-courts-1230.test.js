@@ -56,7 +56,7 @@ test("a case says what it has done to the law at every step, and agrees with the
 });
 
 test("the headline counts the player's own laws, never someone else's, and drawing the page changes nothing", async () => {
-  for (const [own, want] of [[1, /^One law of yours is being challenged$/], [0, /^One case could change Ohio law; it is not about a law of yours$/]]) {
+  for (const [own, want] of [[1, /^One law of yours is being challenged$/], [0, /^One case could change Ohio law$/]]) {
     const p = await court(960, 600); await p.evaluate(() => { CTV = "S"; render(); });
     assert.equal(await p.locator("#ct-lead-t").textContent(), "No law is being challenged now"); await sue(p, own);
     const r = await p.evaluate(() => { const a = JSON.stringify(G); render(); render(); const L = document.querySelector(".ct-lead"), d = document.querySelector(".court-docket"); return { same: JSON.stringify(G) === a, h: document.querySelector("#ct-lead-t").textContent, above: L.getBoundingClientRect().bottom <= d.getBoundingClientRect().top, wide: document.documentElement.scrollWidth <= innerWidth }; });
