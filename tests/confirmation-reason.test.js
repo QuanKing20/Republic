@@ -18,11 +18,11 @@ test("a rejected nominee's message gives the reason, and the odds are unchanged"
     await p.locator('[data-g="start"][data-v="office"]').click(); await p.locator("#ng-st").selectOption("OH"); await p.locator("#wnext").click();
     await p.evaluate(() => { const d = document.querySelector("details.wz-adv"); if (d) d.open = true; }); await p.locator("#ng-sd").fill("101"); await p.locator("#wnext").click();
     await p.locator("#main-content").waitFor({ state: "visible" });
-    // Which nominees the Senate rejects depends on the random path of the career, so look for the first of a few seeds where it rejects someone.
+    // Which nominees the Senate rejects depends on the random path of the career, so look for the first of a few seeds where it rejects someone. Since 2027-01-02 a Senate of the President's own party refuses almost nobody, so Presidents of both parties are tried.
     let r = null;
-    for (const sd of [101, 102, 103, 104, 105, 106, 107, 108]) {
+    for (const sd of [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116]) {
       r = await p.evaluate(sd => {
-      if (sd !== 101) { newGame({ st: "OH", pt: "D", sd, nm: "Dana Whitfield", start: "office", age: 40 }); MN.on = 0; G.intro = 0; }
+      if (sd !== 101) { newGame({ st: "OH", pt: sd > 108 ? "R" : "D", sd, nm: "Dana Whitfield", start: "office", age: 40 }); MN.on = 0; G.intro = 0; }
       G.off = 2; syncSeat(); setExec("pres", G.me); G.cap = 99;
       Object.keys(AGT.F).forEach(id => { const a = agOf("F", id); if (a) openNom("F", a); });
       const msgs = []; let rej = 0, ok = 0; const r0 = render; render = () => { };
