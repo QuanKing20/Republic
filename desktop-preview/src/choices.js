@@ -215,7 +215,7 @@ let CXDW=0;function chxDrawn(){if(CXDW||typeof queueMicrotask!="function")return
 function chxRehold(){if(!chxCan())return;const L=[...document.querySelectorAll("[data-chx][data-done]:not([data-held])")].filter(e=>e.offsetParent),E=L.filter(e=>CXHD.has(e.dataset.chx));if(!L.length)return;chxNote(L);if(!E.length)return;const H=E.map(e=>CXHD.get(e.dataset.chx));chxHold(E,H);chxTight(E,H,chxBoxes());chxRelax()}
 function chxNote(L){if(CXH.size>400)CXH.clear();for(const e of L)CXH.set(e.dataset.chx,e.offsetHeight)}
 function chxRelax(){if(!CXLT)CXLT=setTimeout(()=>{CXLT=0;if(document.querySelector("[data-held]"))chxLoose()},CXCALM/2)}
-function chxLoose(){const L=[...document.querySelectorAll("[data-held]")];if(chxKeep())return L.length?chxRelax():undefined;CXHD.clear();if(!L.length)return;const B=chxBoxes();for(const e of L){delete e.dataset.held;e.style.minHeight="";chxLoosen(e)}chxMoved(B);chxNote(L)}
+function chxLoose(){const L=[...document.querySelectorAll("[data-held]")];if(chxKeep())return L.length?chxRelax():undefined;CXHD.clear();if(!L.length)return;const B=chxBoxes();for(const e of L){delete e.dataset.held;e.style.minHeight="";chxLoosen(e);if(!e.getAttribute("style"))e.removeAttribute("style")/* the finished card is the same whether or not it was held for a moment */}chxMoved(B);chxNote(L)}
 if(typeof addEventListener=="function"){const at=e=>{CXPT=[e.clientX,e.clientY];CXMOV=performance.now()};for(const n of["pointermove","pointerdown"])addEventListener(n,at,{passive:true,capture:true});
  document.addEventListener("pointerleave",()=>{CXPT=null},{passive:true});
  addEventListener("click",e=>{if(e.detail&&chxStray(e.clientX,e.clientY,e.target)){e.stopPropagation();e.preventDefault()}},true)}

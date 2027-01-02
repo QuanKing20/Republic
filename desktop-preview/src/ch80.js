@@ -334,7 +334,7 @@
     let hint = slot.querySelector(".r80-nodoss");
     if (!hint) { slot.insertAdjacentHTML("afterbegin", eh); cache.doss = eh; hint = slot.querySelector(".r80-nodoss"); }
     else if (cache.doss !== eh) { hint.outerHTML = eh; cache.doss = eh; hint = slot.querySelector(".r80-nodoss"); }
-    let dr = slot.querySelector(".drawer");
+    let dr = slot.querySelector(".drawer"), bring = null;
     if (sm && (ext || dr)) {
       if (ext || !(dr && slot.dataset.r80Sel === String(sm.id))) {
         const parked = slot.querySelector(".r80-drawer-parked"); if (parked) parked.remove();
@@ -350,7 +350,7 @@
         if (hint) hint.hidden = true;
         slot.dataset.mode = "drawer"; slot.dataset.r80Sel = String(sm.id); release();
         // A press that redrew the page (a card, a leader) lands here: once the page has settled, bring the file into view.
-        if (S.seen !== sm.id) { const id3 = sm.id, /* the page is short while it is redrawn, so the place is the one at the press */ from = pressedAt && Date.now() - pressedAt.t < 1500 ? pressedAt.y : S.scrollY != null ? S.scrollY : placeNow(); requestAnimationFrame(() => { const w = document.querySelector("main.view[data-screen='People'] .r80-ws"), sl = w && w.querySelector('[data-r80-dyn="doss"]'); if (sl && sl.dataset.r80Sel === String(id3) && sl.querySelector(".drawer")) showFile(w, sl, from); }); }
+        if (S.seen !== sm.id) { const id3 = sm.id, /* the page is short while it is redrawn, so the place is the one at the press */ from = pressedAt && Date.now() - pressedAt.t < 10000 ? pressedAt.y : S.scrollY != null ? S.scrollY : placeNow(); bring = () => { const w = document.querySelector("main.view[data-screen='People'] .r80-ws"), sl = w && w.querySelector('[data-r80-dyn="doss"]'); if (sl && sl.dataset.r80Sel === String(id3) && sl.querySelector(".drawer")) showFile(w, sl, from); }; /* at once, below, and again a frame later when the page has its height: on a slow computer that frame took a second and more, with the file out of sight */ requestAnimationFrame(bring); }
         S.seen = sm.id;
       } else {
         if (hint) hint.hidden = false;
@@ -379,6 +379,7 @@
       const b = ws.querySelector(q);
       if (b && b.dataset.r80Row) focusRow(b); else if (b) b.focus({ preventScroll: true }); else if (keep[0] === "row" && fillRaf) pendingFocus = q;
     }
+    if (bring) bring();
   }
   function clearDesk(ws) {
     PPF = "all"; PRF = "all"; PSORT = "role"; PQ = ""; S.hist = "all"; S.grp = { k: "all", id: null };
@@ -394,7 +395,7 @@
      The place the player came from is kept until the file is closed. */
   function showFile(ws, slot, from) {
     const am = pageBox(), side = slot.closest(".r80-doss") || slot, bar = document.querySelector(".top.dossier-ribbon");
-    if (S.back == null) { S.back = from; S.op = pressed; S.from = pressedAt && Date.now() - pressedAt.t < 1500 ? pressedAt : null; }
+    if (S.back == null) { S.back = from; S.op = pressed; S.from = pressedAt && Date.now() - pressedAt.t < 10000 /* a slow computer needs seconds to open a file */ ? pressedAt : null; pressedAt = null; }
     side.scrollTop = 0;
     const box = side.getBoundingClientRect(), top = (bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0) + 10;
     if (am && box.height && (box.top < top - 2 || box.top > top + (am.clientHeight < 780 ? 60 : am.clientHeight * .3))) am.scrollTop += box.top - top;
@@ -408,15 +409,18 @@
     if (!one && Math.abs(am.scrollTop - at) > 4) return false;
     // The page may have become shorter or longer meanwhile (far rows get their true height only when they are seen), so what was pressed
     // goes back to the height on the screen where it was pressed.
-    const f = S.from, all = () => [...document.querySelectorAll("main.view[data-screen='People'] button")].filter(e => e.offsetWidth && !e.closest(".drawer"));
-    const it = () => f && (f.row ? ws.querySelector(`[data-r80-row="${f.row}"]`) : op && all().filter(e => e.getAttribute("onclick") === op).sort((x, y) => Math.abs(x.getBoundingClientRect().top - f.top) - Math.abs(y.getBoundingClientRect().top - f.top))[0]);
+    const f = S.from, /* the name that was pressed is found first and only then measured: asking every row far down the list for its width made the browser lay out each one, two to four seconds in a small window */
+      same = () => [...document.querySelectorAll("main.view[data-screen='People'] button")].filter(e => e.getAttribute("onclick") === op && !e.closest(".drawer") && e.offsetWidth);
+    const it = () => f && (f.row ? ws.querySelector(`[data-r80-row="${f.row}"]`) : op && same().sort((x, y) => Math.abs(x.getBoundingClientRect().top - f.top) - Math.abs(y.getBoundingClientRect().top - f.top))[0]);
     const put = e => { if (e && e.isConnected) am.scrollTop += e.getBoundingClientRect().top - f.top; };
     am.scrollTop = back; const e0 = it(); put(e0);
     if (e0) {
       e0.focus({ preventScroll: true });
       // Rows above settle over the next moments; hold the place until then, or until the player moves.
       let own = 0; const mine = () => { own = 1; }, EV = ["wheel", "keydown", "pointerdown", "touchstart"]; EV.forEach(t => window.addEventListener(t, mine, { passive: true, once: true }));
-      const again = () => { if (!own && PRO == null) put(e0); }; requestAnimationFrame(again); [40, 100, 200, 300].forEach(t => setTimeout(again, t)); setTimeout(() => EV.forEach(t => window.removeEventListener(t, mine)), 320);
+      const again = () => { if (!own && PRO == null) put(e0); }; /* Held until nothing has moved for a third of a second, counted in time and in frames, so a slow computer gives the place back too; four seconds at most. */
+      const t0 = Date.now(); let still = 0, last = t0;
+      const hold = () => { const y = am.scrollTop, now = Date.now(), off = Math.abs(e0.getBoundingClientRect().top - f.top); again(); if (off > 1 && am.scrollTop !== y) { still = 0; last = now; } else still++; if (!own && PRO == null && e0.isConnected && now - t0 < 4000 && (still < 12 || now - last < 330)) requestAnimationFrame(hold); else EV.forEach(t => window.removeEventListener(t, mine)); }; requestAnimationFrame(hold);
     }
     return true;
   }
@@ -482,6 +486,13 @@
     if (!dir.querySelector(".r80-ws")) mount(dir);
     const ws = dir.querySelector(".r80-ws"); if (force) ws.dataset.r80Sig = ""; update(dir, ws);
   }
+  /* On the People page every name opens the file beside the list at once, without drawing the whole page again: on a slow computer the redraw took
+     half a second and more, and the file stood off the screen until it was done. Answers false where the page has to be drawn (another page, help or a menu open, nobody by that number). */
+  window.S80quick = id => {
+    const ws = typeof tab !== "undefined" && tab === "People" && !HLP && !MNU && document.querySelector("main.view[data-screen='People'] .r80-ws");
+    if (!ws || !who(Number(id)) || who(Number(id)).P /* your own file opens over the page: the list beside it holds other people only */ || !ws.querySelector('[data-r80-dyn="doss"] .r80-nodoss')) return false;
+    openDesk(ws, id); return true;
+  };
   window.S80open = id => {
     const ws = document.querySelector("main.view[data-screen='People'] .r80-ws");
     if (ws && typeof tab !== "undefined" && tab === "People" && ws.querySelector('[data-r80-dyn="doss"] .r80-nodoss')) { openDesk(ws, id); return; }

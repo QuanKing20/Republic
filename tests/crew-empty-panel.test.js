@@ -15,7 +15,7 @@ async function open(p, start) {
   await p.click('[data-g="pa"][data-v="R"]'); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="owner"]'); await p.click("#wnext");
   await p.locator(`[data-g="start"][data-v="${start}"]`).click(); await p.locator("#ng-st").selectOption("AL"); await p.locator("#wnext").click();
   await p.evaluate(() => { const d = document.querySelector("details.wz-adv"); if (d) d.open = true; }); await p.locator("#ng-sd").fill("21"); await p.locator("#wnext").click();
-  await p.locator("#main-content").waitFor({ state: "visible" });
+  await p.locator("#main-content").waitFor({ state: "visible" }); await p.locator("#st-go").click();
 }
 const panel = p => p.evaluate(() => { document.querySelectorAll("main.view details").forEach(d => { d.open = true; }); const x = document.querySelector("main.view").innerText, i = x.search(/your crew\n/i); return i < 0 ? "" : x.slice(i, i + 700); });
 test("a citizen with no volunteers sees one clear crew note, then per-program lines once there is capacity", { skip: pw ? false : "playwright is not installed", timeout: 120000 }, async () => {

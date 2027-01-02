@@ -26,7 +26,16 @@ A President's Secretary of Education proposed "Teacher-licensing reform", and th
 | Drone exports | Commerce, 2026-08-14: https://www.federalregister.gov/documents/2026/08/14/2026-16628/streamlining-export-controls-for-drone-exports |
 | Satellites and rockets | Commerce, 2026-12-21: https://www.federalregister.gov/documents/2026/12/21/2026-25903/ |
 
+## How long a rule lasts (added 2027-01-02)
+A finished rule stays in force until it is repealed. The Department of Health and Human Services wrote a rule in January 2021 that would have given its regulations an end date; it was never in effect and was withdrawn: https://www.federalregister.gov/documents/2022/05/27/2022-11477/withdrawing-rule-on-securing-updated-and-necessary-statutory-evaluations-timely (opened 2027-01-02). To repeal a rule is itself "rule making": 5 U.S.C. 551(5), https://www.law.cornell.edu/uscode/text/5/551.
+The game ended every rule after four years and let the department propose it again, so a President approved the same four rules twice. Now a rule stays until it is revoked, struck down, or replaced by its opposite (`ruleOn`, `ruleReplace`), and it stays when the administration changes. A new President may be offered the opposite of an old rule.
+
+**A later administration can undo a rule.** It must ask for comments again and give its reasons; courts look at a repeal as closely as at the rule itself: Congressional Research Service, R46673 (8 February 2021), https://www.everycrsreport.com/reports/R46673.html (opened 2027-01-02). In the game a President or governor of the other side undoes about six in ten of the player's rules that pull the other way, one to two and a half years into the term (`exUndoRules`).
+
 ## Simplifications
+- **Six in ten is a game figure.** We found no count of how many rules a new administration repeals. Rules that only change how a department works (they have no effect on regulation) are left alone.
+- **State rules do not run out either.** Some states review or end their rules after a number of years; we did not read each state's law.
+- **Careers begun before this keep their old rules' end date** (four years); after that the rule can be proposed again.
 - The size of each rule's effect, and which of the game's eight interest groups gains or loses, are game figures. The game has no group for students, drivers or tech firms, so the nearest one stands in.
 - "Fewer conditions on charter-school grants" is the 2022 rule turned around.
 - The Labor Department also covers welfare in the game, but benefit rules are left to governors.

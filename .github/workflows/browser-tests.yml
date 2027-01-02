@@ -1,5 +1,6 @@
 name: browser-tests
 # Every test file that needs a browser, run with playwright installed (the regression shards have none and skip them).
+# Two machines share the files (2027-01-02: one machine needed 39 to 45 of its 45 minutes); browser-tests is green only when both are.
 on:
   pull_request:
     paths:
@@ -14,9 +15,14 @@ concurrency:
   group: browser-tests-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 jobs:
-  browser-tests:
+  part:
+    name: browser-tests part ${{ matrix.part }}/2
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -25,9 +31,17 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: {node-version: 22}
       - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
-      - run: node tools/qa/run-browser-tests.js
+      - run: node tools/qa/run-browser-tests.js --part=${{ matrix.part }}/2
       # Save safety (ch149-reliability is left out: its render-count and cross-tab checks already failed on the earlier shipped build, found 2026-12-28): two tabs, reload, reliability and performance of the real launcher (started with --foreground so the script can stop it). Protects careers.
-      - run: |
+      - if: ${{ !cancelled() && matrix.part == 2 }}
+        run: |
           for f in ch148-two-tab-save-review ch146-save-reliability ch146-save-performance; do
             echo "== $f"; node candidate-qa/$f.cjs
           done
+  browser-tests:
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: test "${{ needs.part.result }}" = success

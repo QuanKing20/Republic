@@ -17,7 +17,7 @@ test("dismissing the first-day briefing returns to the top of the Office page", 
     await p.click('[data-g="pa"][data-v="D"]'); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="owner"]'); await p.click("#wnext");
     await p.locator('[data-g="start"][data-v="office"]').click(); await p.locator("#ng-st").selectOption("OH"); await p.locator("#wnext").click();
     await p.evaluate(() => { const d = document.querySelector("details.wz-adv"); if (d) d.open = true; }); await p.locator("#ng-sd").fill("52"); await p.locator("#wnext").click();
-    await p.locator("#main-content").waitFor({ state: "visible" });
+    await p.locator("#main-content").waitFor({ state: "visible" }); await p.locator("#st-go").click();
     const btn = p.getByRole("button", { name: "Continue to your desk" });
     // The welcome page now fits the first screen, so the button is no longer below the fold. Scroll the page down by hand
     // so the test still proves that closing the briefing returns a player who has scrolled to the top.

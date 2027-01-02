@@ -18,7 +18,7 @@ test("the first choice of a waiting story is on screen at 1280x720", { skip: pw 
     await p.click('[data-g="pa"][data-v="D"]'); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="owner"]'); await p.click("#wnext");
     await p.locator('[data-g="start"][data-v="office"]').click(); await p.locator("#ng-st").selectOption("OH"); await p.locator("#wnext").click();
     await p.evaluate(() => { const d = document.querySelector("details.wz-adv"); if (d) d.open = true; }); await p.locator("#ng-sd").fill("52"); await p.locator("#wnext").click();
-    await p.locator("#main-content").waitFor({ state: "visible" });
+    await p.locator("#main-content").waitFor({ state: "visible" }); await p.locator("#st-go").click();
     const cont = p.getByRole("button", { name: "Continue to your desk" }); if (await cont.isVisible()) await cont.click();
     let n = 0;
     for (let i = 0; i < 16 && !n; i++) {

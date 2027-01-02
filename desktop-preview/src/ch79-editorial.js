@@ -12,10 +12,13 @@ const exact=new Map([
  ["No order in force.","No orders in force."]
 ]);
 const SKIP="script,style,svg,textarea,input,select,option,[contenteditable],template,[aria-hidden=true],.sr,.sr-only,.visually-hidden";
+const away=new Set();
 let pending=false,full=true,lastView=null,lastScreen=null,dirty=[];
 function visit(n,screen,enlarge,rewrite,families){
  const s=n.nodeValue.trim(),el=n.parentElement;
  if(!s||!el||el.closest(SKIP))return;
+ // The page's first heading is put away in a hidden box a moment after it is drawn (chamber-ch67.js). Read before or after that, it must end the same: unmarked.
+ if(el.closest(".ch67-orig")){if(/\bch79-/.test(el.className))away.add(el);return}
  if((screen==="People"||screen==="Executive"||screen==="Justice")&&exact.has(s))rewrite.push([n,n.nodeValue.replace(s,exact.get(s))]);
  if(s.length<2)return;
  const cs=getComputedStyle(el),f=parseFloat(cs.fontSize);
@@ -66,6 +69,8 @@ function apply(){
    for(let n=walker.nextNode();n;n=walker.nextNode()){if(seen.has(n))continue;seen.add(n);visit(n,screen,enlarge,rewrite,families)}
   }
  }
+ for(const el of away){el.classList.remove("ch79-readable","ch79-serif","ch79-sans");if(!el.className)el.removeAttribute("class")}
+ away.clear();
  for(const [n,v] of rewrite)n.nodeValue=v;
  for(const el of enlarge)el.classList.add("ch79-readable");
  for(const [el,family] of families)el.classList.add(family);

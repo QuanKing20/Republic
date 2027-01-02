@@ -49,7 +49,14 @@ test("a career moved from PLAY-FEDERALIS by Export and Import shows the same 15 
       // a decision card fills in what each answer would do a moment after it is drawn (choices.js); compare the finished page
       // the other open cards are read ahead while the player is idle: let both pages finish that, then draw once more
       if (t === "Office" || t === "Stories") { await p.waitForFunction(() => chxAheadKeys().every(k => (CXC.get(k) || {}).out), null, { timeout: 60000 }); await p.evaluate(() => render()); await p.waitForTimeout(400); }
+      // the mouse rests where the last button was, which differs between the two pages: a card under it is lifted
+      await p.mouse.move(0, 0); await p.waitForTimeout(250);
+      // small drawn pictures are painted a moment after they are drawn (handpaint.js): compare the finished page
+      await p.waitForFunction(() => typeof hpBusy === "undefined" || !hpBusy, null, { timeout: 30000 });
       await p.waitForFunction(() => [...document.querySelectorAll("[data-chx]")].every(e => e.dataset.done || !e.offsetParent), null, { timeout: 30000 });
+      // an answer filled in within half a second of the mouse moving keeps its old height until the mouse has been still for a moment (chxKeep, choices.js).
+      // That hold must end by itself once the mouse rests away from the cards; the finished page is what is compared, in full
+      await p.waitForFunction(() => !document.querySelector("main.view [data-held]"), null, { timeout: 30000 });
       return p.evaluate(async () => {
         // the game can draw the page again by itself (the automatic save does), and several pages are then rebuilt just before the next frame:
         // read after two frames, and only once two readings in a row agree, so that half-built page is never compared
@@ -64,6 +71,20 @@ test("a career moved from PLAY-FEDERALIS by Export and Import shows the same 15 
     for (const t of tabs) { const [x, y] = [await page(L, t), await page(F, t)]; assert.ok(x.html.length > 500, t + " is empty"); for (const k of ["html", "data", "boxes"]) { if (x[k] === y[k]) continue; let i = 0; while (x[k][i] === y[k][i]) i++; const near = s => s.slice(Math.max(0, i - 40), i + 70)/* short, because the online log keeps only the first 300 letters */; assert.fail(`${t}: ${k} differs between PLAY-FEDERALIS and index.html. PLAY-FEDERALIS: ${near(x[k])} ||| index.html: ${near(y[k])}`); } }
     assert.deepEqual(errs, []);
   } finally { await b.close(); g.server.close(); g.server.closeAllConnections(); }
+});
+
+// 2027-01-02: online, one of the two pages marked the small words of the Stories heading just before the heading was put away, the other just after.
+test("words in the heading that Stories puts away end unmarked, whichever came first", { skip: !chromium }, async () => {
+  const b = await chromium.launch(), errs = [];
+  try {
+    const p = await open(await b.newContext({ viewport: { width: 1440, height: 900 } }), FILE, errs); await begin(p, { st: "OH", pt: "D", sd: 5, nm: "Dana Whitfield" }, 5);
+    await p.evaluate(() => { tab = "Stories"; render(); }); await p.waitForSelector("main.view .ch67-orig .story-command-stats small", { state: "attached" });
+    const left = await p.evaluate(async () => {
+      const o = document.querySelector(".ch67-orig"), m = o.parentElement, s = o.querySelector(".story-command-stats small"); s.classList.add("ch79-readable", "ch79-sans"); o.remove(); m.append(o);
+      for (let i = 0; i < 6; i++) await new Promise(r => requestAnimationFrame(r)); return [o.hidden, s.getAttribute("class"), o.isConnected];
+    });
+    assert.deepEqual(left, [true, null, true]); assert.deepEqual(errs, []);
+  } finally { await b.close(); }
 });
 
 test("a career begun in the older index.html keeps every face, and a new career there is cast", { skip: !chromium }, async () => {

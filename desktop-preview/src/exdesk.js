@@ -855,9 +855,9 @@
     return `<ul class="xp-L2-seats">${d.A.map(a => {
       const h = headOf(a), job = AGT[d.l][a.id];
       return `<li class="xp-L2-seat" data-bk="${l2Backlog(a)}" data-ov="${+(a.ov || 0).toFixed(1)}">${h ? `<button type="button" class="xp-L2-face" onclick="openPro(${h.id})" aria-label="Open the profile of ${esc(h.nm)}, ${esc(job)}">${portrait(h, 40)}</button>` : `<span class="xp-L2-vac" aria-hidden="true">${esc(l2Code(a))}</span>`}
-        <span class="xp-L2-who"><b>${esc(l2Dept(d.l, a))}</b><small>${h ? esc(h.nm) + " · " + esc(job) : "Acting head only"}</small></span>
+        <span class="xp-L2-who"><b>${esc(l2Dept(d.l, a))}</b><small>${h ? esc(h.nm) + " · " + esc(job) + (ownAG(d.l, a) ? " · " + agTag() : "") : "Acting head only"}</small></span>
         <span class="xp-L2-perf sm ${perfClass(a.perf)}" aria-label="Department performance ${Math.round(a.perf)} out of 100"><b>${Math.round(a.perf)}</b><i aria-hidden="true" style="width:${cl(a.perf, 0, 100)}%"></i></span>
-        ${d.mine && h ? `<button type="button" class="xp-L2-small" onclick="xFire('${d.l}','${a.id}')" aria-label="Dismiss ${esc(h.nm)} as ${esc(job)}">Replace</button>` : ""}
+        ${d.mine && h && !ownAG(d.l, a) ? `<button type="button" class="xp-L2-small" onclick="xFire('${d.l}','${a.id}')" aria-label="Dismiss ${esc(h.nm)} as ${esc(job)}">Replace</button>` : ""}
         <span class="xp-L2-seatnote">${esc(l2SeatNote(a))}</span></li>`;
     }).join("")}</ul>`;
   }

@@ -15,6 +15,7 @@ async function begin(p, name) {
     await l.click(); await p.waitForTimeout(500);
     if (!await p.evaluate(() => MN.on && (MN.v === "new" || MN.v === "ask"))) break;
   }
+  await p.locator("#st-go").click(); // the arrival: the first day opens behind it
   return p.evaluate(() => !!G);
 }
 const settle = p => p.waitForFunction(() => !SB.pending && !SB.busy, null, { timeout: 20000 });
@@ -168,7 +169,7 @@ test("the kept-career promise is visible on the real main menu and on the last w
     await p.locator("img.pf").first().click(); await p.waitForTimeout(300);
     for (let i = 0; i < 8 && await p.evaluate(() => MN.step < 5); i++) { const nm = p.locator("#ng-nm"); if (await nm.count() && await nm.isVisible()) await nm.fill("Boris Quill"); await p.evaluate(() => { if (MN.step === 2) ngParty("D"); wzGo(1); }); await p.waitForTimeout(400); }
     assert.match(await bodyText(p), /Alma Rivera[^\n]*(kept|Load career)/i, "the last step before Begin says it too");
-    await p.locator("#wnext").click(); await p.waitForFunction(() => !!G, null, { timeout: 15000 });
+    await p.locator("#wnext").click(); await p.waitForFunction(() => !!G, null, { timeout: 15000 }); await p.locator("#st-go").click();
     await advance(p);
     assert.match(await bodyText(p), /Your earlier career, Alma Rivera, was kept automatically.*Load career/s, "after the copy the player is told once");
     await p.evaluate(() => { if (document.querySelector(".qr-back")) qrClose(); }); await p.waitForTimeout(300);
@@ -206,7 +207,7 @@ test("a full archive warns before the new career begins, a kept career can be de
     // now begin and play
     await p.evaluate(() => mnGo("new")); await p.waitForTimeout(500);
     assert.equal(await p.locator("#wnext").isDisabled(), false, "Begin works once there is room");
-    await p.locator("#wnext").click(); await p.waitForFunction(() => !!G, null, { timeout: 15000 }); await advance(p);
+    await p.locator("#wnext").click(); await p.waitForFunction(() => !!G, null, { timeout: 15000 }); await p.locator("#st-go").click(); await advance(p);
     const after = await names(p); assert.equal(after.A, "Boris Quill");
     assert.equal(after.R1, "Alma Rivera", "the earlier career took the freed slot");
   });

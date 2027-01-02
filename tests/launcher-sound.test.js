@@ -47,7 +47,7 @@ test("music starts on the first click, can be muted, remembers it, and never cha
   await p.evaluate(() => { const b = document.createElement("button"); b.id = "t-1"; b.style = "position:fixed;left:880px;top:280px;width:60px;height:60px;z-index:99999"; document.body.append(b); });
   await p.mouse.click(900, 300); assert.equal(await p.evaluate(() => SND.log[0]), "tap1", "the very first press is heard"); await p.evaluate(() => document.getElementById("t-1").remove()); await playing(p, "title"); const off = () => p.evaluate(() => SND._().out.gain.value);
   await p.click("#snd-b"); await p.waitForFunction(() => SND._().out.gain.value === 0); assert.match(await p.innerText("#snd-b"), /off/);
-  await p.reload(); await p.waitForFunction(() => document.getElementById("snd-b")); await p.mouse.click(900, 300); await sleep(600); assert.equal(await off(), 0, "still off after a restart");
+  await p.reload(); await p.waitForFunction(() => document.getElementById("snd-b")); await p.mouse.click(3, 300); await sleep(600); assert.equal(await off(), 0, "still off after a restart");
   await p.click("#snd-b"); await p.waitForFunction(() => SND._().out.gain.value > .9); await career(p); await playing(p, "play-office");
   const same = await p.evaluate(() => { const a = JSON.stringify(G); SND.sync(); for (const n in SND.FX) SND.fx(n); SND.sync(); return a === JSON.stringify(G); }); assert.ok(same);
   await p.click('.nv[aria-label="Chamber"]'); await playing(p, "play-chamber"); assert.equal(await p.evaluate(() => SND.state().room), "room-chamber");
@@ -78,7 +78,9 @@ test("pieces take turns, a meeting and an emergency have their own music, and a 
 }));
 test("recordings that cannot be loaded are not asked for without end, and the music returns when they can", { skip, timeout: 120000 }, async () => play(31875, async p => {
   let asked = 0; await p.route("**/assets/audio/*.ogg", r => { asked++; return r.abort(); });
-  await p.mouse.click(900, 300); await sleep(9000); assert.ok(asked >= 2 && asked <= 5, asked + " requests in 9 seconds for two recordings");
+  await p.mouse.click(900, 300);
+  await p.waitForFunction(() => SND.state().ac === "running", null, { timeout: 30000 }); // the game asks for nothing before the computer's sound has started, which took a busy test machine more than these 9 seconds
+  await sleep(9000); assert.ok(asked >= 2 && asked <= 5, asked + " requests in 9 seconds for two recordings");
   await p.unroute("**/assets/audio/*.ogg"); await p.waitForFunction(() => SND._().out && SND.state().length > 0, null, { timeout: 30000 });
 }));
 test("every action sound is heard within 20 thousandths of a second and ends quietly", { skip, timeout: 120000 }, async () => play(31876, async p => {

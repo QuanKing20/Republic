@@ -52,3 +52,56 @@ for (const [width, height] of [[1706, 919], [1280, 720], [1138, 613], [778, 745]
     const y = await p.evaluate(on => [...document.querySelectorAll("main.view button")].some(x => { const r = x.getBoundingClientRect(); return x.offsetWidth && x.getAttribute("onclick") === on && r.top > 40 && r.bottom < innerHeight - 40; }), on); assert.ok(y, T + ": what was pressed is still on the screen after closing");
   }
 });
+// 2027-01-02: the place was held for 300 milliseconds and only if the file opened within a second and a half. On a computer a quarter as fast the button came back 11 pixels off, at an eighth thousands.
+test("on a slow computer closing a file still gives the place back", { skip: chromium ? false : "playwright is not installed", timeout: 400000 }, async t => {
+  const L = require("../tools/qa/screens/lib.js"), l = await openLauncher(), b = await chromium.launch(); t.after(async () => { await b.close(); l.close(); });
+  const p = await (await b.newContext({ viewport: { width: 1138, height: 613 } })).newPage(); await p.goto(l.url); await p.waitForTimeout(1200); await L.career(p, "legislator"); await L.adv(p, 3);
+  const slow = await p.context().newCDPSession(p);
+  for (const rate of [4, 8]) {
+    await slow.send("Emulation.setCPUThrottlingRate", { rate: 1 }); // the page is built at full speed: building it slowed eight times can take longer than any wait, and is not what is tested
+    await p.evaluate(() => { G.mm = []; QREP = null; PRO = null; tab = "People"; render(); appMain().scrollTop = 0; }); await p.waitForSelector("main.view .r80-row"); await p.waitForTimeout(500);
+    const h = await p.evaluateHandle(() => [...document.querySelectorAll(".r80-ledger button.lnk")].find(e => e.offsetWidth && /^(openPro|S80open)\(/.test(e.getAttribute("onclick") || ""))); assert.ok(h.asElement(), "the ledger names somebody");
+    const mid = () => h.evaluate(e => { const r = e.getBoundingClientRect(); if (r.top < 150 || r.bottom > innerHeight - 90) e.scrollIntoView({ block: "center" }); }); await mid(); await p.waitForTimeout(400); await mid(); await p.waitForTimeout(400); await slow.send("Emulation.setCPUThrottlingRate", { rate });
+    const q = await h.asElement().boundingBox(); await p.mouse.click(q.x + Math.min(q.width / 2, 60), q.y + q.height / 2); await p.locator(".drawer:visible .x").first().waitFor({ timeout: 90000 });
+    // the file is where it can be read the moment it is there (the whole page used to be drawn again first, with the file below the screen until then)
+    const card = await p.evaluate(() => Math.round([...document.querySelectorAll(".drawer")].find(e => e.offsetWidth).querySelector(".profile-identity").getBoundingClientRect().top)); assert.ok(card > 50 && card < 400, `${rate} times slower: the file's name card is at ${card}`);
+    await p.waitForTimeout(450); await p.locator(".drawer:visible .x").first().click(); await p.waitForTimeout(3500);
+    const y = await p.evaluate(() => document.activeElement.getBoundingClientRect().top); assert.ok(Math.abs(y - q.y) <= 8, `${rate} times slower: pressed at ${Math.round(q.y)}, after closing it stands at ${Math.round(y)}`);
+  }
+});
+// 2027-01-02: a press that redraws the page put the file 749 pixels down in a window of 720, and the page moved up to it only a frame later: most of a second here, more on a slow computer.
+test("a file opened from the record is never drawn below the window, at 1280x720", { skip: chromium ? false : "playwright is not installed", timeout: 180000 }, async t => {
+  const L = require("../tools/qa/screens/lib.js"), l = await openLauncher(), b = await chromium.launch(); t.after(async () => { await b.close(); l.close(); });
+  const p = await (await b.newContext({ viewport: { width: 1280, height: 720 } })).newPage(); await p.goto(l.url); await p.waitForTimeout(1200); await L.career(p, "legislator"); await L.adv(p, 3);
+  await p.evaluate(() => { G.mm = []; QREP = null; PRO = null; tab = "People"; render(); appMain().scrollTop = 0; }); await p.waitForSelector("main.view .r80-row"); await p.waitForTimeout(500);
+  const h = await p.evaluateHandle(() => [...document.querySelectorAll(".r80-ledger button.lnk")].find(e => e.offsetWidth && /^(openPro|S80open)\(/.test(e.getAttribute("onclick") || ""))); assert.ok(h.asElement(), "the ledger names somebody");
+  for (let i = 0; i < 2; i++) { await h.evaluate(e => { const r = e.getBoundingClientRect(); if (r.top < 150 || r.bottom > innerHeight - 90) e.scrollIntoView({ block: "center" }); }); await p.waitForTimeout(300); }
+  await p.evaluate(() => { window.seenAt = []; const t0 = Date.now(), f = () => { const d = [...document.querySelectorAll(".drawer")].find(e => e.offsetWidth), i = d && d.querySelector(".profile-identity"); if (i) seenAt.push(Math.round(i.getBoundingClientRect().top)); if (Date.now() - t0 < 4000) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  const q = await h.asElement().boundingBox(); await p.mouse.click(q.x + Math.min(q.width / 2, 60), q.y + q.height / 2); await p.waitForTimeout(4200);
+  const at = await p.evaluate(() => [...new Set(seenAt)]); assert.ok(at.length, "a file opens"); assert.ok(at.every(y => y >= 0 && y < 600), "every frame shows the name card inside the window: " + at.join(", "));
+});
+// A name pressed on the People page opens its file beside the list without drawing the page again; with a menu or the guide open, or for nobody, the page is drawn as before.
+test("a name on the People page opens its file without drawing the page again", { skip: chromium ? false : "playwright is not installed", timeout: 120000 }, async t => {
+  const L = require("../tools/qa/screens/lib.js"), l = await openLauncher(), b = await chromium.launch(); t.after(async () => { await b.close(); l.close(); });
+  const p = await (await b.newContext({ viewport: { width: 1280, height: 720 } })).newPage(); await p.goto(l.url); await p.waitForTimeout(1200); await L.career(p, "legislator"); await L.adv(p, 3);
+  await p.evaluate(() => { G.mm = []; QREP = null; PRO = null; tab = "People"; render(); }); await p.waitForSelector("main.view .r80-row"); await p.waitForTimeout(500);
+  const r = await p.evaluate(() => { const M = members("SH").filter(m => !m.P), view = document.querySelector("main.view"), ws = view.querySelector(".r80-ws"), out = {}; openPro(M[3].id); out.same = ws.isConnected && view.isConnected; out.one = [document.querySelector(".drawer h2").textContent, M[3].nm]; openPro(M[9].id); out.two = [[...document.querySelectorAll(".drawer")].filter(e => e.offsetWidth).map(e => e.querySelector("h2").textContent), M[9].nm]; out.pro = PRO === M[9].id; out.nobody = S80quick(-12345); tab = "Office"; out.elsewhere = S80quick(M[3].id); tab = "People"; return out; });
+  assert.equal(r.same, true); assert.ok(r.one[0].includes(r.one[1]), r.one.join()); assert.equal(r.two[0].length, 1); assert.ok(r.two[0][0].includes(r.two[1]), r.two.join()); assert.equal(r.pro, true); assert.equal(r.nobody, false); assert.equal(r.elsewhere, false);
+  // the player's own name opens the player's own file, over the page as before
+  await p.evaluate(() => { PRO = null; tab = "People"; render(); }); await p.waitForTimeout(700); await p.evaluate(() => openPro(0)); await p.waitForTimeout(700);
+  assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll(".drawer")].filter(e => e.offsetWidth).map(e => e.querySelector("h2").textContent.includes(G.me.nm))), [true], "your own file opens");
+});
+// 2027-01-02: closing a file opened from a name asked every button of the page for its width, rows far down the list included, and the browser laid each of them out: one to four seconds without an answer in a small window.
+test("closing a file measures the name that was pressed, not every row of the list", { skip: chromium ? false : "playwright is not installed", timeout: 120000 }, async t => {
+  const L = require("../tools/qa/screens/lib.js"), l = await openLauncher(), b = await chromium.launch(); t.after(async () => { await b.close(); l.close(); });
+  const p = await (await b.newContext({ viewport: { width: 1138, height: 613 } })).newPage(); await p.goto(l.url); await p.waitForTimeout(1200); await L.career(p, "legislator"); await L.adv(p, 3);
+  await p.evaluate(() => { G.mm = []; QREP = null; PRO = null; tab = "People"; render(); }); await p.waitForSelector("main.view .r80-row"); await p.waitForTimeout(500);
+  const r = await p.evaluate(async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms)), e = [...document.querySelectorAll(".r80-ledger button.lnk")].find(e => /^(openPro|S80open)\(/.test(e.getAttribute("onclick") || "")); e.scrollIntoView({ block: "center" }); await wait(400); e.click(); await wait(600);
+    const x = [...document.querySelectorAll(".drawer .x")].find(x => x.offsetWidth), D = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetWidth"), far = new Set(); // rows outside the window that are asked for their width
+    Object.defineProperty(HTMLElement.prototype, "offsetWidth", { configurable: true, get() { if (this.matches(".r80-row,.r80-row *,.r80-list button")) far.add(this); return D.get.call(this); } });
+    x.click(); const now = far.size; await wait(600); Object.defineProperty(HTMLElement.prototype, "offsetWidth", D);
+    return { rows: document.querySelectorAll(".r80-row").length, far: now, closed: ![...document.querySelectorAll(".drawer")].some(d => d.offsetWidth), back: document.activeElement === e };
+  });
+  assert.ok(r.rows > 50, "a long list: " + r.rows); assert.equal(r.closed, true); assert.equal(r.back, true, "the keyboard is back on the name"); assert.ok(r.far <= 6, r.far + " rows were measured to close one file");
+});

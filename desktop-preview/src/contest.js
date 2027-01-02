@@ -135,7 +135,11 @@ function nemSeat(k,L,yr){const n=G.me&&G.me.nem;if(!n||n.k!==k)return null;const
 // A State Senate race goes to an open seat in a district like the player's own when there is one. Pure, so the office page shows the race that will really be run. Sources: docs/research/moving-up.md.
 const OPENNEAR=20,AWAYNID=.5,AWAYPTS=2.5,AWAYPRIM=.35;
 const seatsNear=L=>{const dl=G.me.dl==null?0:G.me.dl;return L.filter(m=>!m.P).sort((a,b)=>Math.abs(a.dl-dl)-Math.abs(b.dl-dl)||a.id-b.id)};
-const homeHD=()=>seatsNear(G.USH.filter(m=>m.st==G.home))[0]||null;
+// The House district the player lives in: the one most like their own neighborhood when the career began, and the same one after that. Leanings drift every election, and a person does not move with them.
+// It is written down by the quarter (homeHDset, world.js), never while a page is drawn; a new map after the census sets it again.
+const homeHDnear=()=>seatsNear(G.USH.filter(m=>m.st==G.home))[0]||null;
+const homeHD=()=>{const h=G.me.hdh;return h&&h.st===G.home&&h.n===(G.ap&&G.ap[G.home])&&G.USH.find(m=>!m.P&&m.st===G.home&&m.dist===h.d)||homeHDnear()};
+function homeHDset(){const h=G.me&&G.me.hdh;if(!G.USH||h&&h.st===G.home&&h.n===(G.ap&&G.ap[G.home]))return;const m=homeHDnear();if(m)G.me.hdh={st:G.home,d:m.dist,n:G.ap&&G.ap[G.home]}}
 // The open House seat to offer first: the one where they live, or else the one whose voters are most like their own, never one that leans clearly to the other party. Pure.
 const OPENSIDE=-5;
 function bestOpen(M,yr){const sg=G.me.p==="D"?1:-1,O=M.filter(m=>!willRun(m,"ush",yr,G.home));return O.find(m=>m===homeHD())||O.find(m=>(m.dl||0)*sg>=OPENSIDE)||null}
@@ -160,7 +164,7 @@ function buildContest(k,yr,o={}){const me=G.me,h=h0(),C={id:G.cid=(G.cid||0)+1,k
   if(!o.npc&&hd&&hd.P&&me.p==p&&me.aff!="I")L.push(me);
   if(!o.npc&&me.p==p&&me.aff!="I"&&!L.includes(me))L.push(me);
   const need=(k=="gov"||k=="pres")?(L.length?0:2):(L.length?0:1);
-  if(k=="gov"||k=="pres"){const most=k=="pres"&&!o.npc&&p===me.p&&L.includes(me)?5:3;for(const x of hopefuls(k,p,most+(!runs&&hd&&hd.p===p?1:0))){if(L.length>=most)break;if(!L.includes(x)&&!(hd&&hd.P&&x===hd)&&!(!runs&&hd&&x.id===hd.id))L.push(x)}hoField(C,p,L,hd)}
+  if(k=="gov"||k=="pres"){const most=k=="pres"&&!o.npc&&p===me.p&&L.includes(me)?5:3;/* new games only (G.lsn): two people with one surname do not meet in a race while somebody else would stand, which reads as a bug */const kin=x=>G.lsn&&L.length&&[...C.hop.D,...C.hop.R].some(y=>y!==x&&surOf(y)===surOf(x));for(const x of hopefuls(k,p,most+1+(!runs&&hd&&hd.p===p?1:0))){if(L.length>=most)break;if(!L.includes(x)&&!kin(x)&&!(hd&&hd.P&&x===hd)&&!(!runs&&hd&&x.id===hd.id))L.push(x)}hoField(C,p,L,hd)}
   else{for(let i=0;i<need;i++){const ex=p!=(hd&&hd.p)||!hd?mdChallenger(C.ch,p,hd&&hd.P?me:hd):null;if(ex){ex.w.cq=Y0();L.push(ex.w);continue}const cb=comebacks(p,C.ch,C.st);const c=cb.length&&rnd()<.3?(cb[0].q=.45+cb[0].amb*.4,cb[0]):freshFor(C.ch,C.dl,p,C.st);L.push(c)}
    if(L.length==1&&hd&&L[0]===hd&&hn(hd.id,yr+9)<(.1+(hd.sc?.3:0)+Math.abs(hd.ideo)*.1))L.push(freshFor(C.ch,C.dl,p,C.st))}
   // An open seat draws a field: a first-time candidate is not simply handed the party's nomination because the seat is
@@ -312,6 +316,9 @@ const RUNOFF={AL:50,AR:50,GA:50,MS:50,LA:50,NC:30,OK:50,SC:50,SD:35,TX:50};
 // Unmeasured primary-day swing for each candidate (score points): low turnout, late deciders, local feeling. Calibrated so a challenger to a sitting member of their own party
 // wins about as rarely as real ones (Brookings Vital Statistics Table 2-7: 34 of 1,945 House incumbents seeking renomination lost 2012-2020; docs/research/campaign-money.md).
 let PRNOISE=1.6;
+// May somebody who lost the primary still run in November, as an independent or for another party? 48 states bar it, by a law of its own, filing dates or a ban on running twice; only Connecticut and New York do not (docs/research/sore-loser-laws.md).
+// For President every state has its own rule and a loser would be kept off too many ballots to win, so nobody tries.
+const LOSERRUN=["CT","NY"],loserRuns=C=>C.k!="pres"&&LOSERRUN.includes(C.st||G.home);
 function primStage(C){C.prim={};for(const p of["D","R"]){const L=C.hop[p];if(!L.length)continue;if(L.length==1){C.nom[p]=L[0];continue}
   let alive=L.slice();const rounds=[],nR=C.k=="pres"?3:1;
   for(let r=0;r<nR;r++){const sc=alive.map(c=>[c,pScore(C,c,p)+(hn(c.id,C.hid.sd+r*7)-.5)*PRNOISE]),T=sc.reduce((a,x)=>a+Math.exp(x[1]/1.5),0),res=sc.map(x=>({id:x[0].id,sh:100*Math.exp(x[1]/1.5)/T})).sort((a,b)=>b.sh-a.sh);
@@ -321,7 +328,7 @@ function primStage(C){C.prim={};for(const p of["D","R"]){const L=C.hop[p];if(!L.
   if(nR==1&&alive.length>2&&C.k!="pres"){const th=runTh(C),r0=rounds[0].res;if(th&&r0[0].sh<th){const two=r0.slice(0,2).map(x=>alive.find(c=>c.id==x.id)),sc2=two.map(c=>[c,pScore(C,c,p)+(hn(c.id,C.hid.sd+31)-.5)*PRNOISE]),T2=sc2.reduce((a,x)=>a+Math.exp(x[1]/1.5),0),res2=sc2.map(x=>({id:x[0].id,sh:100*Math.exp(x[1]/1.5)/T2})).sort((a,b)=>b.sh-a.sh);
    rounds[0].drop=r0.slice(2).map(x=>x.id);rounds[0].n="First ballot";rounds.push({n:"Runoff",res:res2});const rw=two.find(c=>c.id==res2[0].id);rw.mo=(rw.mo||0)+.4}}
   const w=alive.find(c=>c.id==rounds[rounds.length-1].res[0].id);C.nom[p]=w;C.prim[p]={rounds,win:w.id};
-  for(const c of L)if(c!==w){if(!c.P){chron(c,`Lost the ${PN(p)} nomination for ${kn(contestOffice(C))}`);if(c.rsk>.8&&c.amb>.7&&!C.ind&&C.k!="seat"&&rnd()<.04){C.ind=c;C.indN="Independent";c.mnr=0}}else C.out="primary"}}
+  for(const c of L)if(c!==w){if(!c.P){chron(c,`Lost the ${PN(p)} nomination for ${C.k=="seat"?"a ":""}${kn(contestOffice(C))}`);if(c.rsk>.8&&c.amb>.7&&!C.ind&&C.k!="seat"&&rnd()<.04&&loserRuns(C)){C.ind=c;C.indN="Independent";c.mnr=0}}else C.out="primary"}}
  if(!C.ind&&C.k!="seat"&&C.k!="ss"&&rnd()<(C.k=="pres"?.45:.3)){const o=Object.assign(freshFor(C.ch,0,rnd()<.5?"D":"R"),{p:"I",ideo:gs()*.55,amb:.5,yrs:1,q:.3});o.mnr=hn(o.id||0,C.yr+7)<(C.k=="pres"?.7:.92)?1:0;o.pl=pick(["Libertarian","Green","Forward Alliance","Reform"]);o.nm=o.nm;C.ind=regCand(C,o);C.indN=o.pl}
  if(C.ind)cs(C,C.ind);C.ph="gen";C.log.unshift({q:G.n.q,t:"nominations settled: "+["D","R"].map(p=>C.nom[p]?`${C.nom[p].nm} (${p})`:"").join(" vs ")})}
 // The ledger is read-only on screen render, seeded from older saves on an
@@ -377,7 +384,7 @@ function rivalAnswer(C,c,poll){const me=G.me;if(C.depth!==1||!C.player||!inRace(
  else{const L=C.hop[me.p]||[];if(!L.includes(me)||L.length<2||!L.includes(c)||L.some(x=>!C.cs[x.id]))return;const sh=primShares(C,L,me.p),top=L.filter(x=>x!==me).sort((a,b)=>sh[b.id]-sh[a.id]||a.id-b.id)[0];hot=c===top&&sh[me.id]>sh[c.id]}
  if(!hot)return;const nm=c.nm;let k,t;
  if(m.gnd-s.gnd>10){k="gnd";s.gnd=cl(s.gnd+8,0,100);t=`${nm} answered your organization with a volunteer drive`}
- else if(m.nid-s.nid>8){k="nid";s.nid=cl(s.nid+4,0,100);t=`${nm} answered your publicity with a press tour`}
+ else if(m.nid-s.nid>8){k="nid";s.nid=cl(s.nid+4,0,100);t=`${nm} went on a press tour to match how well voters know you`}
  else{const z=hit(C,c,me,.6);k="con";t=z.back?`${nm} attacked you, and it looked petty`:`${nm} attacked you on ${z.w[1]||"your record"}`}
  C.ans={q:G.n.q,k,nm};C.log.unshift({q:G.n.q,t})}
 function aiAct(C,f){const targets=C.k=="pres"?adTargets(C):null,gen=C.ph=="gen",all=gen?[C.nom.D,C.nom.R,C.ind]:[...C.hop.D,...C.hop.R],poll=gen?shareOf(C,{poll:1}):null;
@@ -423,4 +430,4 @@ const rushHint=()=> "Unspent funds buy election-week ads at "+Math.round((RUSH-1
 function blitz(C){const targets=C.k=="pres"?adTargets(C):null,own=targets&&C.player&&G.hq&&G.hq.mgr?adTargets(C,1):null;for(const c of[C.nom.D,C.nom.R,C.ind]){if(!c)continue;const s=cs(C,c),amt=c.P?G.cash*(typeof fpShare=="function"?fpShare(C):1):s.cash;if(amt<=0)continue;const am=amt/RUSH;
   if(C.k=="pres"){const mg=c.P&&own,near=(mg||targets)(c).slice(0,8);
    if(c.P){buyAds(C,c,am*(mg?.35:1),"nat");if(mg)near.forEach(id=>buyAds(C,c,am*.65/8,id))}else{buyAds(C,c,am*.4,"nat");near.slice(0,6).forEach(id=>buyAds(C,c,am*.6/6,id))}}
-  else buyAds(C,c,am);s.sp+=amt-am; if(c.P)G.cash-=amt;else s.cash=0}}
+  else buyAds(C,c,am);s.sp+=amt-am; if(c.P){const had=G.cr;G.cash-=amt;C.fps=Math.round((had-G.cr)*1000)/* dollars, said on the result and on the card about what is left */}else s.cash=0}}

@@ -48,8 +48,8 @@ test("the words and the filters say what the new drawing shows", () => {
 
 test("Politics shows three signs in three colors, never one face three times, and the name plate takes the party color", () => {
   const run = start(); run("MN.step=2");
-  const h = run("pzPolitics()"); assert.equal((h.match(/class="pz-yard"/g) || []).length, 3); assert.ok(!/pz-pface"><img/.test(h));
-  assert.equal((h.match(/>Reyes<\/text>/g) || []).length, 3, "the family name without Jr.");
+  const h = run("pzPolitics()"); assert.equal((h.match(/class="pz-yard pz-far"/g) || []).length, 3); assert.ok(!/pz-pface"><img/.test(h));
+  assert.equal((h.match(/>Reyes<\/text>/g) || []).length, 6, "the family name without Jr., on the large and the small sign");
   assert.match(run("prPersonH(2)"), /class="pr-plate" data-pp="U"/); run("NG.paOk=1;NG.pa='R'"); assert.match(run("prPersonH(2)"), /class="pr-plate" data-pp="R"/);
   run("NG.nm='A <b>'"); assert.match(run("pzSign()"), /&lt;b&gt;<\/text>/);
 });

@@ -39,7 +39,7 @@ test("a resident whose pledge was broken writes again, believes less, and silenc
 
 test("a promised vote is heard by the groups and the leader the card names, and an honest no costs less when they knew you were against it", () => {
   let found = 0, plain = 0;
-  for (const c of [["PA", "D", 11], ["GA", "R", 21], ["OH", "R", 3]]) { const g = start(...c);
+  for (const [i, c] of [["PA", "D", 11], ["GA", "R", 21], ["OH", "R", 3], ["NC", "R", 5], ["OH", "D", 5], ["PA", "D", 12]].entries()) { if (i > 2 && found >= 5 && plain >= 3) break; /* how often the player opposes an open bill is chance, so after the first three, careers are read until enough were seen; every case read must hold */ const g = start(...c);
     for (let q = 0; q < 14; q++) { g.run(next);
       for (const id of J(g, `(${ALLBILLS})().map(b=>b.id)`)) {
         const r = J(g, `(()=>{const b=G.bills.find(x=>x.id==${id}),m=who(b.sp.id);if(!m)return null;const A=voteGrps(b).a,[L,d]=leadSays(b,b.ch),t=voteMind(b,b.ch),own=V(G.me,bv(b,b.ver[b.ch]||b.p)),run=o=>{const K=G;G=structuredClone(G);try{const it=post("ask",{key:"zz"+b.id,mid:m.id,bill:b.id,ch:b.ch,sub:"trade",t:"x",body:"x",dl:2,opts:[{id:"yes",l:"y"},{id:"no",l:"n"}]});const g0=A.map(g=>G.grp[g].rel),l0=L&&who(L.id).mem.length;inboxAct(it.id,o);const mm=who(m.id).mem.slice(-1)[0];return{g:A.map((g,i)=>G.grp[g].rel-g0[i]),l:L?who(L.id).mem.length-l0:0,w:mm.w}}finally{G=K}};return{A:A.map(GNAME),d,ln:L&&L.nm,t,own,y:run("yes"),n:run("no"),sp:L&&L.id==m.id}})()`);

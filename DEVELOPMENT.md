@@ -1,3 +1,42 @@
+## Faults the joined version showed online (2027-01-02)
+- People: a file opened from the record (or any press that redraws the page) was drawn below the window first, and the page moved up to it a frame later: most of a second here, more than two on a slow computer. The page now moves in the same step (`bring`, ch80.js). Test: launcher-people-file-1229, every frame is read.
+- Stories: small words in the old heading, which is put away in a hidden box, kept a size mark or not depending on timing. This is the "Stories: html differs" failure seen once before without a known cause. Nothing a player could see. They now always end unmarked (ch79-editorial.js). Test: index-file-1229.
+- Two tests in governor-career-0102 counted on any Senate of the other party refusing nominees. Real ones confirm about three in four, so the tests now build a Senate that is hostile to that governor as well. What they check is unchanged.
+
+## A file on People opens at once (2027-01-02)
+- A name pressed on the People page drew the whole page again before its file came into view: on a slow computer half a second and more with the file below the screen. It now opens beside the list directly (`S80quick`, ch80.js, asked by `openPro`). Closing it gives the place back however slow the computer is (from the rules round). Tests: tests/launcher-people-file-1229.test.js.
+- Office: a last name under a small face ("Rasmuss / en") is no longer broken; the column grows to the word.
+- Closing a file opened from a name froze the game for one to four seconds in a small window, in every earlier build too: every button of the page was asked for its width. Only the pressed name is measured now (`same`, ch80.js). Found by the reviewer.
+- The hosted browser run is shared by two machines, because one needed 39 to 45 of its 45 minutes. Every file still runs, once (tests/browser-parts.test.js).
+
+## No words past the right edge (2027-01-02)
+- Energy's headline wraps when it is long (it was held on one line and ran off the edge at 1138x613 in 14 states and at 778x745 in 30), and Executive's line about the weakest department wraps so "Open the governor's file" stays whole. Source: tools/scenes/back-css.py. Test: tests/launcher-words-inside-0102.test.js measures the words of every page in five states at both sizes.
+- Stories: below 1600 wide the facts under the headline ran over the bright part of the picture ("they choose" stood cream on a cream post). The shade now reaches as far as the words; the same test file measures contrast at five sizes.
+
+## Round seventeen: every page's second views (2027-01-02)
+
+- **Poll Watch could not be read.** Redrawing the Press page gave all four papers light paper, but Poll Watch kept its cream words. No test opened it. All three parts and all four charts now use dark ink, and the bars and lines dark colors.
+- The same mistake was looked for behind every page's first view (everything unfolded, every list row pressed) and fixed in: the judges' Background notes; the "you can weigh in" buttons and the notes under an answer on Stories; the "in force" mark on Executive; the labels on Laws.
+- Words that ran onto the bright part of a picture at wide windows now stop before it (Stories, Laws, Economy, People). The list of rule labels on Laws no longer runs off the right edge.
+- Chamber: with a bill of your own filed, the other members' bills stand in three columns under both halves. They used to leave a tall empty half on the left.
+- `tests/launcher-second-views-0102.test.js` opens all of these; four of its five parts were run against the version before this round and its reading parts fail there.
+- Not done: no fresh reviewer has scored this round. Words over pictures at heights other than the usual windows were only looked at, not measured.
+
+## Rules found wrong in a President career (2027-01-02)
+- The loser of a primary may run in November only in Connecticut and New York (`LOSERRUN`, contest.js): docs/research/sore-loser-laws.md.
+- A bill that crosses to the other chamber of Congress is given to that chamber's own committee (`comIn`, congress.js). A House minimum-wage bill used to land in Senate Agriculture.
+- A department's rule stays in force until revoked, struck down or replaced by its opposite (`ruleOn`, `ruleReplace`, exec.js); it is never proposed twice. Notes: docs/research/agency-rules.md.
+- Nobody is named like a real governor, Cabinet member or justice since 1985 (`tools/names/famous.txt`).
+- People page: closing a file gives the place back on a slow computer too (`goBack`, ch80.js; it was held for 300 ms and only if the file opened within 1.5 seconds). Found because an online check failed once; repeated here with the browser slowed four and eight times.
+- Executive in a small window: the line above "Who should run Education?" can be read over the picture's window.
+- Tests: tests/president-career-rules.test.js, the last test in tests/launcher-people-file-1229.test.js.
+
+## More rules checked, from careers played by hand (2027-01-02)
+- The attorney general is elected in 43 states, so a governor there no longer names, replaces or sends one to the Senate (`AGSEL`, `ownAG`, `agTurn`, exec.js). Cabinet votes: a chamber of the other party confirms about three in four names, not one in twenty (`CABW`). Notes: docs/research/cabinet-and-attorney-general.md.
+- Candidates for governor are people of the state. Signatures are collected only for an office on the next ballot (`balUp`); a petition firm can be hired (`balFirm`, `balHire`), without which Virginia and New Jersey could not be reached from outside office.
+- Wording: election night names precincts for one district, an officeholder is not called a first-time candidate, a colleague who asks for support after filing closes names the next election.
+- Tests: tests/hand-played-rules.test.js, tests/ballot-access-feasibility.test.js (now counts only quarters in which names count).
+
 ## The rules are true (2027-01-02)
 - Every mark "to verify" in the notes and code was read (141) and settled, moved to a listed simplification, or named as open: [docs/research/rules-check-2027-01.md](docs/research/rules-check-2027-01.md).
 - A state chamber now passes a bill by the home state's own rule (`PASSP`, `passRule`, `carried(ch, r, provisions)`, `passLab` for the words). Seventeen states count those voting or present. The roll call keeps its rule (`pr`), so an older career's record does not change. Sources for all 50: docs/research/state-votes.md; test: tests/state-votes.test.js.
@@ -85,6 +124,12 @@ Three older weak spots showed up once real names shuffled the careers, and are f
 - `node tools/qa/planted-faults.js` breaks each rule on who may run, in memory, and checks that a test notices. Add a line there with every new rule. tests/govlimits.test.js reads the frozen copy, so it never saw the shipped rule: tests/term-rules-live-0101.test.js does.
 - `AGENTS.md` sends Codex to CLAUDE.md and docs/OWNER-DIRECTIVE.md, which it does not load by itself. `main` has its own AGENTS.md: keep both texts when the lines meet.
 - Impeccable pass on seven pages: docs/screens/impeccable-0101.md.
+
+## The screens before the first day (2027-01-01)
+- Title, load page, six setup steps and a new arrival picture share one light and one desk: `startart.js`, `start.css`, notes at the end of docs/research/opening.md.
+- A test that starts a career through the setup pages must press `#st-go` after Begin.
+- Rooms and small prints are painted in the portraits' style by `handpaint.js`; a campaign storefront stands behind the setup pages; the hall and the street have real faces beside the player.
+- **Known.** Fifty rounds, each scored by two fresh reviewers who see only pictures: from 3.0 to about 3.9 (round 49: 3.93 and 3.95; round 50: 3.88 and 3.90). Ten to sixteen of 21 pictures get a full 4 from one reviewer or the other, but never all from both. Small windows about 3.5. Scores and reasons: docs/research/opening.md.
 
 ## Rounds one to four, election night and the pop-ups (2027-01-02)
 - Executive, People, Chamber, History, state races and the Drafting analysis now stand in drawn rooms like the first ten pages. Five more rooms: wide-corridor, wide-archive, wide-chamber, wide-campaign, wide-district (accuracy.json).
