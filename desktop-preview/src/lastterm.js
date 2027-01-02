@@ -10,7 +10,7 @@ const LTOPS=new Set(["ltpress","ltcarry","ltride","ltbrief","ltsay","ltrefuse","
 function ltOn(){try{const me=G.me;if(!me||G.off<0||G.off>5||!me.id&&me.id!==0)return null;
  const yr=typeof seatYr=="function"?seatYr():NEXTY(),eq=(yr-2027)*4+3,left=eq-G.n.q,C=G.camp&&!G.camp.dead&&G.camp.yr==yr?G.camp:null;
  let why=null;if(ltLimit())why="limit";else if(C&&C.out==="primary")why="primary";else if(me.nr&&me.nr.yr==yr&&!(C&&C.ph))why="sit";
- else if(!C&&!me.nr&&typeof filingOpen=="function"&&!filingOpen()&&G.n.q>(yr-2027)*4+filQ(G.home,yr))why="late"; // filing closed and nothing was filed
+ else if(!C&&!me.nr&&!(typeof kindFor=="function"&&yr===NEXTY()&&kindFor(yr)!="none")/* a first campaign is entered later in the same quarter, by campTick */&&typeof filingOpen=="function"&&!filingOpen()&&G.n.q>(yr-2027)*4+filQ(G.home,yr))why="late"; // filing closed and nothing was filed
  if(!why||left<0||left>4)return null;return{yr,eq,left,why}}catch(e){return null}}
 // the member from the player's party who would take the seat if the party holds it: the nominee of an open contest, else null
 function ltHeir(L){try{const C=G.camp;if(!C||C.yr!=L.yr||!C.nom)return null;const w=C.nom[G.me.p];return w&&!w.P&&w.id!=null?w:null}catch(e){return null}}

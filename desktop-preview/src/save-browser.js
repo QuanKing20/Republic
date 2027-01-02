@@ -220,6 +220,8 @@ async function saveBrowserKeepEarlier(meta){
  const lost=newer&&!stored.bad&&stored.careerId===careerIdOf(career)&&(saveQuarterOf(cur.text)??-1)>(career.n&&career.n.q);
  if(newer&&!lost)SBNewerAuto.delete(career);
  if(stored.bad||(!lost&&saveBrowserSameCareer(stored,career)))return null;
+ // The player has just saved this career in a slot of their choice before starting another: a second copy would only fill the archive.
+ if(!lost&&SB.kept1&&stored.careerId&&stored.careerId===SB.kept1.id&&(saveQuarterOf(cur.text)??1e9)<=SB.kept1.q)return null;
  const label=Object.assign({},stored,{kept:1,keptWhen:dt(),keptFrom:"autosave"});
  if(lost){
   // One "furthest along" copy per career. Any slot of this career already at least this far makes a new copy pointless; an older kept copy is refreshed in place; hand-saved slots are never touched.
@@ -430,7 +432,7 @@ async function saveBrowserThenProceed(k){
  let ok=false;
  try{ok=await saveBrowserWrite(k,1)}
  finally{SB.busy="";render()}
- if(ok)proceed();
+ if(ok){try{SB.kept1={id:careerIdOf(G),q:G.n.q}}catch(e){}proceed()}
  else{MN.saveError="Save failed or the slot changed. Your current career is still open. Review the updated choices, export, or cancel.";render()}
  return ok;
 }
