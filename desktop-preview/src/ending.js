@@ -75,11 +75,11 @@ const epFocus=id=>{if(hasDom())setTimeout(()=>{const e=$(id);if(e)e.focus({preve
 function epGo(){if(EPC=="term"){const why=epTerm();if(why){msg=why;render();return}EPV="";msg=`This is your last term. It ends after the ${seatYr()} election.`;sv("A",1);render();return}
  if(EPC=="back"){epTermOff();return}
  if(EPC=="now"){epDo("now");sv("A",1);render();epFocus("ep-h")}}
-const epShell=(cls,plate,body,bar)=>{const p=ppPal(G.me);return`<div class="op op-C"><main class="ep ${cls}" style="${paVars(p)}">${prRoomH(cls=="ep-ask"?"archives":epRoom())}
- <aside class="ep-poster" aria-label="${esc(G.me.nm)}"><div class="ep-face">${portrait(epFace(),640,"priority")}</div><div class="ep-plate">${plate}</div></aside>
+const epShell=(cls,plate,body,bar)=>{const p=ppPal(G.me);return`<div class="op op-C"><main class="ep ${cls}" style="${paVars(p)}">
+ <aside class="ep-poster" aria-label="${esc(G.me.nm)}">${prRoomH(epRoom())}<div class="ep-face">${portrait(epFace(),640,"priority")}</div><div class="ep-plate">${plate}</div></aside>
  <section class="ep-page" tabindex="-1">${body}</section><footer class="ep-bar">${bar}</footer></main></div>`};
-// The room behind the page: home for somebody who chose the day, the place of work for somebody who had to leave it, the rented headquarters for somebody who never got in.
-const epRoom=()=>{const H=epHeld()[0],e=G.epi;return!H?epRaces().lost?"campaign-hq":"citizen-office":e.how=="now"||e.how=="term"?"citizen-office":prRoom(epOff(e.off>=0?e.off:H.o))};
+// The place on the poster, behind the framed portrait: where the highest office was held (or is, while the player decides); the rented headquarters or home for somebody who never got in.
+const epRoom=()=>{const H=epHeld()[0],o=!epOver()&&G.off>=0?G.off:H?H.o:-1;return o>=0?prRoom(epOff(o)):epRaces().lost?"campaign-hq":"citizen-office"};
 const epFace=()=>epOver()&&Number.isFinite(G.epi.age)?Object.assign(Object.create(G.me),{agx:G.epi.age}):G.me;
 // What the player would leave lying on the desk, by name.
 function epLoose(){const L=(G.bills||[]).filter(b=>b.sp&&b.sp.id===0&&!["dead","law"].includes(b.st)),n=L.length,st=Math.max(0,G.stf||0);return(n?`You leave behind “${esc(L[0].t)}”${n>1?` and ${n==2?"one other bill":`${epNum(n-1)} other bills`}`:""}, still waiting for a vote.`:"")+(st?` ${capFirst(epNum(st))} ${st==1?"person":"people"} on your staff will have to look for other work.`:"")}

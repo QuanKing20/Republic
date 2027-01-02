@@ -3,6 +3,7 @@
 - Only `nq()` can end a career. Scripts that call `tick()` never end one: call `epiAfter()` after each tick if they should.
 - `G.epx.rc` keeps every race of the player's as it was decided (opponent and shares), from now on.
 - Fresh reviewers gave the closing page 3.2, 3.0 and then 3.3 of 4; the faults the last one named were fixed afterward and not scored again.
+- Two picture reviewers gave the first version’s picture 2 and 2: at full size the painting showed its flaws and the room behind was too faint. The portrait is now a framed picture, and the place where the highest office was held stands behind it in full color (`epRoom`). Not scored again yet.
 - **Open.** The closing page does not say who fills the seat after a resignation. Chances of illness before 75 are left out on purpose.
 
 ## The rules are true (2027-01-02)

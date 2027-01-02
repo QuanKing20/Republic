@@ -1,14 +1,17 @@
 /* The end of a career (ending.js): the page on which the player decides, and the page that closes the life. Own class names (ep-); colors and type come from .op-C. */
 html body .op:has(.ep){background:#0a0e15}
 html body .op .ep{position:relative;height:var(--high);width:100%;display:grid;overflow:hidden;color:var(--ink);grid-template-columns:minmax(270px,34%) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"poster page" "poster bar"}
-.ep>:not(.pr-room){z-index:1}
-.ep .pr-room{left:26%}
-.ep .pr-room:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0e15 10%,#0a0e15eb 62%,#0a0e1590),linear-gradient(0deg,#0a0e15 14%,#0a0e1566)}
-.ep-poster{position:relative;grid-area:poster;overflow:hidden;background:#0a0e15}
-.ep-face{position:absolute;inset:0;-webkit-mask:linear-gradient(90deg,#000 80%,transparent);mask:linear-gradient(90deg,#000 80%,transparent)}
-html body .op .ep .ep-face>:is(img,svg){position:absolute;inset:0;display:block;width:100%!important;height:100%!important;max-width:none;object-fit:cover;object-position:50% 12%;border:0!important;border-radius:0!important;box-shadow:none}
+.ep>*{z-index:1}
+/* the place, seen clearly, and the portrait on it as a framed picture: at full size the painting showed its flaws (two picture reviewers, 2027-01-02) */
+.ep .pr-room{z-index:0}
+/* beside the portrait, not behind it */
+.ep .pr-room .pr-paint{object-position:64% 50%}
+.ep .pr-room:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a0e15 9%,#0a0e15e0 24%,transparent 46%)}
+.ep-poster{position:relative;grid-area:poster;overflow:hidden;background:#0a0e15;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(18px,2.2vw,42px) clamp(18px,2.8vh,34px)}
+.ep-face{position:relative;z-index:1;flex:0 0 auto;width:min(62%,300px,36vh);aspect-ratio:4/5;margin:0 0 clamp(14px,2.4vh,24px);overflow:hidden;background:#f3ead8;border:clamp(6px,.55vw,9px) solid #f3ead8;box-shadow:0 2px 3px #0009,0 18px 34px #000b}
+html body .op .ep .ep-face>:is(img,svg){position:absolute;top:0;left:-9%;display:block;width:118%!important;height:118%!important;max-width:none;object-fit:cover;object-position:50% 0;border:0!important;border-radius:0!important;box-shadow:none}
 .ep-dead .ep-face{filter:grayscale(1)}
-.ep-plate{position:absolute;inset:auto 0 0;z-index:2;display:flex;flex-direction:column;gap:3px;padding:110px clamp(18px,2.2vw,42px) clamp(18px,2.8vh,34px);background:linear-gradient(transparent,#0a0e15c9 38%,#0a0e15f2 80%)}
+.ep-plate{position:relative;z-index:2;display:flex;flex-direction:column;gap:3px}
 .ep-plate b{font:400 clamp(1.8rem,calc(var(--u)*50),3.4rem)/1.05 var(--serif);text-shadow:0 2px 12px #000;overflow-wrap:break-word}
 .ep-plate span{font-size:1.06rem;line-height:1.4;color:#eadfcb}
 .ep-page{grid-area:page;min-width:0;overflow:auto;overscroll-behavior:contain;padding:clamp(22px,4.4vh,54px) clamp(22px,3.4vw,64px) 30px;scrollbar-color:#8b7b5c #0000;outline:0;-webkit-mask:linear-gradient(0deg,transparent,#000 30px);mask:linear-gradient(0deg,transparent,#000 30px)}
@@ -87,11 +90,11 @@ html body .op .ep .ep-after p{font:400 1.2rem/1.55 var(--serif);color:#f2e8d6}
 html body .subnav .ep-link,html body .nv-tabs .ep-link{background:none!important;border-color:transparent!important;box-shadow:none!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 @media(max-width:860px){
  html body .op .ep{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(150px,26%) minmax(0,1fr) auto;grid-template-areas:"poster" "page" "bar"}
- .ep .pr-room{left:0}
+ .ep-poster{flex-direction:row;justify-content:flex-start;align-items:center;gap:22px;padding:14px 22px}
+ .ep .pr-room:after{background:linear-gradient(90deg,#0a0e15eb 34%,#0a0e15a6 58%,transparent 82%)}
  /* the face on the left: the launcher prints its Build label at the top right */
- .ep-face{-webkit-mask:none;mask:none;right:auto;width:232px}
- html body .op .ep .ep-face>:is(img,svg){object-position:50% 14%}
- .ep-plate{inset:0 0 0 232px;justify-content:center;padding:14px 18px 14px 24px;background:none}
+ .ep-face{width:auto;height:100%;margin:0}
+
  .ep-two{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:620px){.ep-bar{flex-wrap:wrap}html body .op .ep .ep-go{width:100%;margin:0;order:-1}html body .op .ep .ep-opt{grid-template-columns:96px minmax(0,1fr)}.ep-road ol{flex-wrap:wrap;gap:10px 3px}}
