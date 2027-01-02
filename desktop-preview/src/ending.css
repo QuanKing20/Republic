@@ -113,5 +113,20 @@ html body .subnav .ep-link,html body .nv-tabs .ep-link{background:none!important
 html body .op .ep .ep-races li{grid-template-columns:minmax(150px,220px) minmax(0,1fr)}
 .ep-races li span{text-align:left}
 /* a narrow card: every answer under its promise, not some beside and some below */
-@media(min-width:861px) and (max-width:1300px){.ep-note li{display:block}.ep-note li :is(b,span){display:block}.ep-laws:not(.ep-races) li{display:block}.ep-laws:not(.ep-races) li :is(b,span){display:block;text-align:left}}
+@media(min-width:861px) and (max-width:1560px){html body .op .ep .ep-note h2{white-space:nowrap;font-size:1.26rem}.ep-note li{display:block}.ep-note li :is(b,span){display:block}.ep-laws:not(.ep-races) li{display:block}.ep-laws:not(.ep-races) li :is(b,span){display:block;text-align:left}}
 html body .op .ep .ep-more{margin-left:auto;color:var(--accent)}html body .op .ep .ep-more+.ep-go{margin-left:8px}html body .op .ep .ep-more[hidden]{display:none}html body .op .ep .ep-more[hidden]+.ep-go{margin-left:auto}
+/* the last page is a book: see epLay() */
+html body:has(.op .ep) #rp-build{visibility:hidden} /* the test label has no business on a farewell, as on the screens before the game */
+.ep-book{display:flex;flex-direction:column;justify-content:safe center;gap:clamp(26px,4.4vh,46px);padding-top:clamp(18px,3.4vh,40px);padding-bottom:clamp(18px,3.4vh,40px)}
+.ep-b{display:flow-root;flex:0 0 auto;width:100%}.ep-b[hidden]{display:none}
+.ep-b>section:first-child,.ep-b>.ep-two:first-child{margin-top:0!important;padding-bottom:0}
+.ep-count{margin-left:auto;font:400 1rem/1.3 var(--sans);color:#d0c6b3;padding:0 8px}
+html body .op .ep .ep-count~.ep-go{margin-left:8px}html body .op .ep .ep-bar [hidden]{display:none}
+.ep-laws li small{grid-column:1/-1;display:block;font:400 .98rem/1.4 var(--sans);color:#d0c6b3}
+/* the higher the office, the wider the place it was held in */
+.ep.ep-rank0{--ep-w:30%}.ep.ep-rank2{--ep-w:35%}.ep.ep-rank3{--ep-w:35%}
+@media(min-width:861px){html body .op .ep{grid-template-columns:minmax(270px,var(--ep-w,34%)) minmax(0,1fr)}}
+@media(min-width:1280px){.ep.ep-rank3{--ep-w:45%}.ep-rank3 .ep-poster.ep-at-president-office .pr-room .pr-paint{object-position:84% 50%}html body .op .ep.ep-rank3 h1{font-size:clamp(3rem,calc(var(--u)*72),5rem)}html body .op .ep.ep-rank3 .ep-plate b{font-size:clamp(2.6rem,calc(var(--u)*62),4.4rem)}}
+.ep-bar button,.ep-count{white-space:nowrap}.ep-two>div[hidden]{display:none}.ep-b .ep-two>div>section:first-child{margin-top:0!important}
+/* a large window gets larger words, not more empty page */
+@media(min-width:1280px) and (min-height:800px){.ep-book.ep-big>.ep-b{zoom:1.18}html body .op .ep.ep-rank3 h1{font-size:clamp(2.7rem,calc(var(--u)*62),4.4rem)}}

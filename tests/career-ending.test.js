@@ -174,3 +174,17 @@ test("three ways to begin the story, one office without a bar, and no holes besi
   for (let sd = 5; sd < 30 && seen.size < 3; sd++) { const g = start({ sd }); play(g, 1); g.run("epOpen('now');epGo()"); const s = g.run("epStory()[0]"); assert.match(s, /Ohio/); assert.match(s, /2027/); assert.match(s, /40/); seen.add(s.slice(0, 8)); assert.equal(g.run("epRoadH()"), ""); }
   assert.equal(seen.size, 3);
 });
+
+test("the last page is a book: parts are shared over as few pages as fit, none is lost, none is cut", () => {
+  const g = load(), sh = (h, room) => JSON.parse(g.run(`JSON.stringify(epShare(${JSON.stringify(h)},${room},30))`));
+  assert.deepEqual(sh([300, 200, 100], 700), [[0, 1, 2]]);
+  assert.deepEqual(sh([300, 300, 300, 100], 700), [[0, 1], [2, 3]]);
+  assert.deepEqual(sh([300, 900, 100], 700), [[0], [1], [2]], "a part taller than the window stands alone");
+  for (const room of [250, 400, 538, 818, 1400]) { const h = [380, 340, 310, 200, 130], A = sh(h, room); assert.deepEqual(A.flat(), [0, 1, 2, 3, 4]); for (const p of A) assert.ok(p.length === 1 || p.reduce((a, i) => a + h[i], 30 * (p.length - 1)) <= room); }
+});
+
+test("a law says what it does, and an act passed again and again is added up", () => {
+  const g = start(); g.run(`(()=>{const s=h0();G.me.acc=[];for(let i=0;i<3;i++){const P=[{t:"sp",k:"inf",d:2}],L=enact(s,{p:P,t:"Roads and Bridges Act"},"Roads and Bridges Act",G.n.q);G.me.acc.push({q:G.n.q,t:"Roads and Bridges Act",iss:["inf"],ch:"SH"})}})()`);
+  const h = g.run("epLawsH()"); assert.match(h, /<small>The three together add about \$[\d.]+ (million|billion) a year for infrastructure\.<\/small>/);
+  const one = g.run("D({t:'sp',k:'inf',d:6},h0())"); assert.ok(h.includes("The three together " + one), "three times two points is six points");
+});
