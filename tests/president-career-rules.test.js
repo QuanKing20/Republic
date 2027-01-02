@@ -40,3 +40,16 @@ test("nobody is called Rick Perry, Ann Richards or another real governor, justic
   const run = start("TX", "R", 5); const N = J(run, `["Rick Perry","Richard Perry","Ann Richards","Clarence Thomas","Scott Walker","Elaine Chao"].map(n=>NMREAL.has(n))`);
   assert.ok(N.every(Boolean), N.join()); assert.notEqual(run(`freeName("Rick","Perry",new Set())`).split(" ").slice(-1)[0], "Perry");
 });
+test("a later President of the other party undoes some of your rules, after a year or more, and keeps those that suit them", () => {
+  let gone = 0, kept = 0, suited = 0;
+  for (const sd of [5, 6, 7, 8]) {
+    const run = start("OH", "D", sd); run(`setExec('pres',{nm:G.me.nm,p:'D',ideo:0,int:50,id:0,P:1},"defeated");G.off=2;exTransition()`);
+    for (const [n, d] of [["A", .5], ["B", .5], ["C", .5], ["D", -.5]]) run(`mkOrder("F",{nm:"Rule: ${n}",doc:"ultra",key:"reg",P:()=>[{t:"reg",d:${d},o:1}],proc:1,ag:"wel",dir:${d > 0 ? -.5 : .5},kind:"rule",g:[]})`);
+    const reg = run("G.S.OH.reg"); run(`G.off=-1;const x=G.USS.find(m=>m.p==="R");setExec("pres",x,"defeated");exTransition()`); assert.equal(run('chief("F").p'), "R");
+    const st = () => J(run, `G.ex.ord.filter(o=>/^Rule: [A-D]$/.test(o.nm)).map(o=>o.st)`);
+    for (let q = 1; q <= 12; q++) { run("G.n.q++;exUndoRules()"); if (q < 4) assert.ok(st().every(s => s === "active"), "not in the first year"); }
+    const s = st(); gone += s.slice(0, 3).filter(x => x === "revoked").length; kept += s.slice(0, 3).filter(x => x === "active").length; suited += s[3] === "active";
+    assert.ok(Math.abs(reg - run("G.S.OH.reg") - .5 * s.slice(0, 3).filter(x => x === "revoked").length) < .01, "the effect goes with the rule");
+  }
+  assert.ok(gone >= 3 && kept >= 1, `${gone} undone, ${kept} kept`); assert.equal(suited, 4);
+});

@@ -221,6 +221,12 @@ function exRules(l,a){const E=G.ex,q=G.n.q,M=E.rm||{},mine=n=>E.ord.some(o=>o.l=
 function ruleOn(l,n){return G.ex.ord.find(o=>o.l==l&&o.st=="active"&&typeof o.nm=="string"&&(o.full||o.nm).endsWith("ule: "+n))}
 // A department that approves the opposite of a rule in force repeals the old one: two rules that say contrary things cannot both stand.
 function ruleReplace(l,n){const op=ruleOpp(n),E=G.ex;if(!op)return"";if(E.rm)delete E.rm[l+":"+op];const r=ruleOn(l,op);if(!r)return"";for(const[sid,lid]of r.refs)repealLaw(G.S[sid],lid);r.st="revoked";r.end=G.n.q;if(typeof ctMoot=="function")ctMoot(r.id,"order");return" It replaces the earlier rule, “"+op+"”."}
+// A later President or governor who is not the player undoes some of the rules that pull the other way: a Republican those that tighten regulation, a Democrat those that loosen it. To repeal a rule takes the
+// same public comments as making it (CRS R46673; docs/research/agency-rules.md), so it happens one to two and a half years into the term. How many (six in ten) is a game figure.
+function exUndoRules(){const E=G.ex,q=G.n.q;for(const l of["F","S"]){const c=chief(l),q0=(E.cq||{})[l];if(!c||c.P||q0==null)continue;
+ for(const r of E.ord){if(r.l!==l||r.st!=="active"||r.kind!=="rule"||r.by===c.id||!r.dir||(c.p==="R"?r.dir>0:r.dir<0))continue;const k=r.id*31+(c.id||1);if(hn(k,97)>=.6||q-q0<4+Math.floor(hn(k,98)*7))continue;
+  for(const[sid,lid]of r.refs)repealLaw(G.S[sid],lid);r.st="revoked";r.end=q;if(E.rm)delete E.rm[l+":"+String(r.full||r.nm).replace(/^.*?ule: /,"")];
+  news(`${chN(l)} revokes: ${r.nm}`,`${r.ag?agNm(l,r.ag):"The department"} asked the public for comments and repealed the rule of ${qlab(r.q)}.`,undefined,c);if(typeof ctMoot=="function")ctMoot(r.id,"order")}}}
 function exRuleSet(l,R,ok){const E=G.ex;(E.rm=E.rm||{})[l+":"+R[0]]=[G.n.q,ok?1:0]}
 function exBrief(){const l=exLv();if(!l)return;const E=G.ex,q=G.n.q,open=openI().filter(i=>i.k=="exec").length;if(open>=3)return;const A=ags(l),ev=[];
  for(const a of A){if(q-a.lq<3&&a.lq>=0)continue;const h=headOf(a);
@@ -303,7 +309,7 @@ function exAct(it,oid,exp){if(it.sub==="cvote"){const n=G.ex.nom.find(x=>x.id===
  if(sub=="probe")return exProbeAct(it,oid,done);
  if(sub=="emx")return exEmAct(it,oid,done);
  done("Noted.")}
-function exTransition(){const E=G.ex;for(const l of["F","S"]){const c=chief(l),id=c.id||0;if(E.ch[l]===id)continue;E.ch[l]=id;for(const k in E.rm||{})if(k[0]==l){if(E.rm[k][1])E.rm[k][2]=1/* approved before this administration: still in force, and its opposite may now be proposed */;else delete E.rm[k]}const out=[];
+function exTransition(){const E=G.ex;for(const l of["F","S"]){const c=chief(l),id=c.id||0;if(E.ch[l]===id)continue;E.ch[l]=id;(E.cq=E.cq||{})[l]=G.n.q;for(const k in E.rm||{})if(k[0]==l){if(E.rm[k][1])E.rm[k][2]=1/* approved before this administration: still in force, and its opposite may now be proposed */;else delete E.rm[k]}const out=[];
   for(const a of ags(l)){const h=headOf(a);if(h&&h.p!=c.p&&!ownAG(l,a)){out.push(a);const n=h.nm;h.out={q:G.n.q,how:"resigned"};delete h.now;chron(h,`Left ${AGT[l][a.id]} as the administration changed`);a.head=null;a.mor=Math.max(0,a.mor-6)}}
   IX=null;if(out.length)news(`${c.nm} reshapes the ${lvN(l)} government`,`${out.length} department head${out.length>1?"s":""} from the previous administration ${out.length>1?"leave":"leaves"}, among them ${out.slice(0,3).map(a=>AGT[l][a.id]).join(", ")}.`,undefined,c);
   for(const a of out)if(c.P)openNom(l,a);else npcAppoint(l,a);if(c.P)cabItem(l)}}
@@ -621,7 +627,7 @@ function exAddress(){const E=G.ex,q=G.n.q,l=exLv();if(!l||q%4!=0||q<1||(E.adrQ||
  post("exec",{key:"adr"+q,sub:"adr",l,t:`The annual address`,body:`It is time for your annual address to ${l=="F"?"Congress and the country":"the legislature and the state"}. You can name one issue the priority of the year. Voters and members will hear more about it, and next year the press will check what you did.`,why:"Naming a priority costs a slot and draws public attention to the issue; members hear from their voters. A priority you neglect is held against you a year later. Choosing none keeps your options open.",opts:[...ks.map(k=>({id:"k:"+k,l:`Make ${CATS[k]} the priority of the year (1 slot)${(G.plat||[]).includes(k)?" · on your platform":""}`})),{id:"none",l:"Give a general report"}],dl:2,pri:3})}
 // Briefings written for another level of government (a governor's items after winning the Presidency) used to stay open until clicked.
 function exStale(){const l=exLv();for(const it of G.inbox||[]){if(it.k!="exec"||it.st!="open"||it.sub==="cvote"||it.sub==="ctarg")continue;const m=exMessageLevel(it);if(!l||m&&m!==l){it.st="expired";it.res="You no longer hold that office; the matter passed to your successor.";it.end=G.n.q}}}
-function exTick(){if(!G.ex)exInit();const E=G.ex,q=G.n.q;exTransition();agTurn();exExpire();exStale();if(E.sd&&q>E.sd.q){E.sd.end=E.sd.q;sdBackPay();E.sd=null}if(typeof slTick=="function")slTick();
+function exTick(){if(!G.ex)exInit();const E=G.ex,q=G.n.q;exTransition();agTurn();exExpire();exUndoRules();exStale();if(E.sd&&q>E.sd.q){E.sd.end=E.sd.q;sdBackPay();E.sd=null}if(typeof slTick=="function")slTick();
  for(const l of["F","S"])for(const a of E.ag[l]){agStep(l,a);const h=headOf(a);
      if(!h&&!E.nom.some(n=>n.l==l&&n.ag==a.id&&(n.st=="pick"||n.st=="vote"))&&q-(a.lq==null?-99:a.lq)>=2){if(chief(l).P)openNom(l,a);else npcAppoint(l,a)}
   else if(h&&!ownAG(l,a)&&(a.mor<25||relOf(h)<=-6&&a.mor<45)&&rnd()<.3)exLeave(l,a,a.mor<25?"has lost its sense of purpose":"no longer feels heard by the "+chN(l).toLowerCase())}

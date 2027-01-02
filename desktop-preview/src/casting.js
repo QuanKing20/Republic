@@ -234,7 +234,7 @@ function castRecycle(g,K,seated){const C=G.cast,q=G.n.q;let best=null,bq=1e9;
 // Careers begun before 2027-01-02 (no G.cast.dk) keep the earlier rule.
 // How many paintings of this kind end their 15 years within three years: that many of the stock can be spent without leaving a future chair short.
 const castSoon=g=>{const C=G.cast,held=new Set(Object.values(C.f)),ix=pfIdx();let n=0;for(const f of Object.keys(C.rel)){const e=ix.get(f),w=G.n.q-castGone(f);if(e&&e.g===(g||0)&&!held.has(f)&&!(C.out&&PF_OUT.has(f))&&w<CAST.GAP&&w>=CAST.GAP-12)n++}return n};
-const castDesk=id=>(G.sto||[]).some(s=>s.st==="open"&&(s.mid===id||s.lid===id));
+const castDesk=id=>(G.sto||[]).some(s=>s.st==="open"&&(s.mid===id||s.lid===id))||(G.inbox||[]).some(i=>i.st==="open"&&i.mid===id)/* a letter from a colleague too: John asks you for guidance, and had no face */;
 function castSpare(m,hold){
  const C=G.cast;
  if(C.old[m.id]&&!hold.has(C.old[m.id]))return true;

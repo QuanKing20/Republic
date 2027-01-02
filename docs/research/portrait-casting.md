@@ -160,3 +160,7 @@ The 48 careers of `tools/casting/long-careers.js`, all with the new names:
 | this rule | 14 (the same ones) | 579 | 5,375 |
 
 The looser rules help more people but take the painting from leaders and chairs, who come first: with the third one, two chairs in Florida, seed 11, had none in quarters 87 to 90.
+
+## A letter on the desk (2027-01-02)
+Somebody with an open story on the player's desk already got a face from the stock kept for chairs; somebody with an open letter did not ("John Gore asks you for guidance", year 14, no face while 24 paintings that suit him were held back). `castDesk` now covers letters too, under the same three limits. The fixed 48 careers, before and after: careers short of a leader or chair before quarter 68, 11 and 11; before quarter 60, 4 and 4; quarters a leader or chair had none, 521 and 525; quarters somebody the player dealt with had none, 4,865 and 4,714.
+
