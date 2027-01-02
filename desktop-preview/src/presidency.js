@@ -250,12 +250,14 @@ if(typeof execStep==="function"){const xs0=execStep;execStep=function(b){const m
 // A cabinet vacancy where the Senate majority belongs to the other party and no name on your list is sure to be confirmed (exec.js `cfV`, `nomV`: a senator's vote includes "Your standing with them"). Calls change that standing for real.
 // Advice and consent: art. II, sec. 2, cl. 2 (https://www.law.cornell.edu/constitution/articleii, read 2026-12-28).
 const pnOpen=()=>(G.ex.nom||[]).filter(n=>n.l===EXL()&&n.st==="pick"&&!n.jud&&n.cands&&n.cands.length);
+// Those who would vote no today, nearest to a yes first. Pure.
+const pnClose=(nom,l)=>members(confirmationCh(l)).filter(m=>!m.P).map(m=>({id:m.id,x:nomV(m,nom,l,false).x})).filter(z=>z.x<=0).sort((a,b)=>b.x-a.x||a.id-b.id).map(z=>z.id);
 function pnHard(n){projOf(n);const best=n.proj.findIndex(r=>r.ok);return best<0?{n,best:-1}:null}
 STY.pnf={gap:4,title:s=>{const a=agOf(s.d.l,s.d.ag);return`The Senate and your ${a?AGT[s.d.l][a.id]:"cabinet"} nominee`},
  scan(){if(!PDF||!EXD()||G.n.q<2)return[];const up=confirmationCh(EXL()),maj=(G.ld[up]||{}).maj;if(!maj||maj===chief(EXL()).p)return[];
   return pnOpen().filter(n=>pnHard(n)).map(n=>({key:"pnf"+n.id,sc:G.home,w:5,cool:99,go:()=>STY.pnf.mk(n)}))},
- mk(n){const l=EXL(),a=agOf(l,n.ag),up=confirmationCh(l),ld=who(G.ld[up]&&G.ld[up].lead),r=cfV(n.cands[0],l,false),opp=(r.opp||[]).slice(0,2),cast={};if(ld)cast.l={k:"p",id:ld.id};if(opp[0])cast.a={k:"p",id:opp[0]};if(opp[1])cast.b={k:"p",id:opp[1]};
-  const t=sxMake("pnf",G.home,cast,{nid:n.id,l,ag:n.ag,res:0},`The ${upN(l)} has a ${G.ld[up].maj==="D"?"Democratic":"Republican"} majority, and none of the three names on your list for ${AGT[l][n.ag]} is sure to be confirmed. ${ld?`${pnWho(ld)} leads the chamber. `:""}${opp.length?`${opp.map(i=>pnWho(who(i))).join(" and ")} would lead the opposition to your first choice. `:""}${a&&!a.head?`The department is run by an acting official in the meantime (at ${Math.round(a.perf)}/100).`:""}`,{her:"The Senate majority is blocking the President’s nominee.",dis:"Critics say the President sent a nominee who cannot be confirmed."});
+ mk(n){const l=EXL(),a=agOf(l,n.ag),up=confirmationCh(l),ld=who(G.ld[up]&&G.ld[up].lead),r=cfV(n.cands[0],l,false),opp=pnClose(n.cands[0],l).slice(0,2),cast={};if(ld)cast.l={k:"p",id:ld.id};if(opp[0])cast.a={k:"p",id:opp[0]};if(opp[1])cast.b={k:"p",id:opp[1]};
+  const t=sxMake("pnf",G.home,cast,{nid:n.id,l,ag:n.ag,res:0},`The ${upN(l)} has a ${G.ld[up].maj==="D"?"Democratic":"Republican"} majority, and none of the three names on your list for ${AGT[l][n.ag]} is sure to be confirmed. ${ld?`${pnWho(ld)} leads the chamber. `:""}${opp.length?`${opp.map(i=>pnWho(who(i))).join(" and ")} ${opp.length>1?"are":"is"} against your first choice by the least, so a call from you could change ${opp.length>1?"their minds":"their mind"}. `:""}${a&&!a.head?`The department is run by an acting official in the meantime (at ${Math.round(a.perf)}/100).`:""}`,{her:"The Senate majority is blocking the President’s nominee.",dis:"Critics say the President sent a nominee who cannot be confirmed."});
   sxLog(t,`No nominee for ${AGT[l][n.ag]} has a sure majority in the ${upN(l)}.`);return t},
  urgent:()=>false,
  step(s){const d=s.d,n=(G.ex.nom||[]).find(x=>x.id===d.nid);if(!EXD()||EXL()!==d.l){sxEnd(s,"You left the office.");return}
@@ -269,7 +271,7 @@ STY.pnf={gap:4,title:s=>{const a=agOf(s.d.l,s.d.ag);return`The Senate and your $
   if(oid==="pick"){projOf(n);const i=n.proj.findIndex(r=>r.ok);return i<0?false:(appoint(n.id,i)||`${n.cands[i].nm} was nominated.`)}
   if(oid==="first")return appoint(n.id,0)||`${n.cands[0].nm} was nominated.`;
   if(!sxSlot())return false;
-  if(oid==="ca"||oid==="cb"){const m=who(s.cast[oid==="ca"?"a":"b"].id);remember(m,"help",2.5,`you called them yourself about your ${AGT[d.l][d.ag]} nominee`,0);projOf(n);return`${m.nm} took the call. The outlook for your first choice is now ${n.proj[0].y}–${n.proj[0].n}.`}
+  if(oid==="ca"||oid==="cb"){const m=who(s.cast[oid==="ca"?"a":"b"].id);remember(m,"help",2.5,`you called them yourself about your ${AGT[d.l][d.ag]} nominee`,0);projOf(n);const r=n.proj[0],need=Math.floor((r.y+r.n)/2)+1-r.y,yes=nomV(m,n.cands[0],d.l,false).x>0;return`${m.nm} took the call and ${yes?`would now vote for ${n.cands[0].nm}`:"is still against your first choice, though warmer toward you"}. The outlook is ${r.y}–${r.n}${r.ok?".":`, ${need} vote${need===1?"":"s"} short.`}`}
   const ld=s.cast.l&&who(s.cast.l.id);if(ld)remember(ld,"slight",-1.5,"you took the fight over a nominee to the public",0);pub("press",.3,`You took the fight over your ${AGT[d.l][d.ag]} nominee to the public`);return"You took the case to the public. The majority leader noted it."},
  auto:()=>"The department stayed in acting hands."};
 SXC.pnf=["#7a8fb5","people","The Senate"];

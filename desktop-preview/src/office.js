@@ -449,7 +449,7 @@ function optL(it,o){const l=String(o.l);if(it.k=="ask"&&it.sub=="trade"&&o.id=="
  if(it.k=="con"&&o.id=="help"&&!it.sub)return`Have your office take their case (${G.stf>0?"staff time, "+omny(4):"1 slot"})`;if(/slot\)/i.test(l))return l;
  if(o.id==="talk"&&it.k!=="exec"&&it.mid&&it.bill){const m=who(it.mid);if(m&&!m.P&&m.rel<30&&(G.met||{})[m.id]!==G.n.q)return l+" (1 slot)"}
  return l}
-const SLOTFULL=/^Your schedule (is|was) full|your schedule has no room/;
+const SLOTFULL=/^Your schedule (is|was) full|your schedule is full|your schedule has no room/;
 const optFull=(it,oid)=>{if(G.cap>=1||it.k==="sx")return false;const o=(it.opts||[]).find(x=>x.id==oid);return!!o&&/\b1 slot\)/.test(optL(it,o))};
 function slotInvitation(it){
  return it.k==="ask"&&["mentee","stump","summit","deleg"].includes(it.sub);
@@ -463,7 +463,7 @@ function inboxAct(id,oid,actor,quote){const it=G.inbox.find(i=>i.id==id);if(!it|
  if(oid==="bill"&&it.k!=="sx"/* a story's own "bill" answer opens the drafting desk (stories.js) */){if(b&&G.bills.includes(b)){tab="Legislature";CHV=b.ch;G.foc=b.id;return render()}if(b){tab="Laws";return render()}return}
  const done=t=>{if(G.cap<1&&SLOTFULL.test(t||"")){it.st="open";msg=t;return}it.st="done";it.res=t||res;it.end=G.n.q};
  // An answer that takes time on the schedule cannot be given without any: the card stays open.
- if(optFull(it,oid)){msg="Your schedule is full this quarter. Choose another answer, or come back to this next quarter.";return render()}
+ if(optFull(it,oid)){msg="That takes a schedule slot, and your schedule is full this quarter. Choose another answer, or come back to this next quarter.";return render()}
  if(it.sub==="rsfav"){rsFavor(it,oid,m,done);if(it.st==="done"){msg=it.res;render()}return}
  const pending=b&&G.bills.includes(b)&&["committee","calendar","conference"].includes(b.st);
  if(it.sub=="gut"&&/^gut(obj|drop|ok)$/.test(oid)){done(gutAct(it,oid));if(it.res)msg=it.res;return render()}
