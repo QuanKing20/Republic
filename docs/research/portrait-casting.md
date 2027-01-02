@@ -172,3 +172,11 @@ How many more would close it, measured by adding copies of existing paintings in
 The brief is `docs/PORTRAITS-FORTY-NEW-PEOPLE.md`. The code is ready and does nothing until their pictures are in: their catalog entries come from the list `new` in `art/new-portraits/batch-NN.json`. Only a career begun with them (`G.cast.more`) can use them; every other career keeps its catalog and its faces (`tests/new-people.test.js`).
 
 All of them wait for leaders and chairs (`castWait`): two of each kind in the first twelve years, twenty after. Measured with forty stand-ins in ten of the hardest careers, 96 quarters each, with a new colleague met every quarter: eight keep every leader and chair painted to the end, one misses a single quarter in year 24, one (Ohio, seed 2) still misses 97 leader-quarters from year 16, against 267 today. Nobody the player deals with in the first twelve years goes without. Holding all twenty back from the start was tried: Ohio fell to 23, but in three careers people met before year 12 had no face, which is the stricter promise. Measure again with the real pictures, because their looks decide who can have which face.
+
+## Are forty people enough? (2027-01-02, with the career ending and the fair elections joined)
+Measured on a scratch join of a3dcac76a (PR 1223) and 998872592 (PR 1221), with forty stand-in catalog entries that have the skin, hair color, beard and glasses planned in `docs/PORTRAITS-FORTY-NEW-PEOPLE.md` (no pictures).
+- The two red tests there, unchanged and with their own seeds, turn green: 24 years in Florida (seed 11) and Georgia seed 10 for 25 years. They are also green with forty entries copied evenly from today's catalog, so the exact looks matter little.
+- The fixed 48 careers (72 quarters): a leader or chair without a portrait by quarter 68 in 10 careers without the forty, in 0 with them. New acquaintances without one: 5,017 and 2,933.
+- The ten that ran short, played for 100 quarters: 7 never lack one. Michigan seed 9, Ohio seed 26 and Michigan seed 47 do from year 20 or 22, at most 6 people at once (up to 23 without the forty).
+- No face changed, was shared or came back inside 15 years.
+- Two tests count the catalog (269 people, a reserve of 202) and need 309 and 242 when the pictures are in. That is the number of people, not a looser rule.
