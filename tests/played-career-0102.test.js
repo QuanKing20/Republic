@@ -80,3 +80,9 @@ test("the site story says whether you wrote in a clawback", () => {
   const src = fs.readFileSync(path.join(ROOT, "src/stories.js"), "utf8");
   assert.doesNotMatch(src, /only if you wrote them in/); assert.match(src, /d\.term\?"if it employs fewer people than promised/);
 });
+
+test("a jump in friendly colleagues is explained when many stand close to the line", () => {
+  const run = career({ st: "PA", sd: 303 }); run("tick(1);globalThis.S0=qrSnap();members(pch()).filter(m=>!m.P).slice(0,14).forEach(m=>m.rel=16)");
+  const R = JSON.parse(run('JSON.stringify(qrBuild(S0,1,[],[],"").rows.find(r=>r.lab=="Friendly colleagues"))'));
+  assert.equal(R.b - R.a, 14); assert.match(R.why, /^14 colleagues are close to the line/);
+});
