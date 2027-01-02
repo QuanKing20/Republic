@@ -36,7 +36,9 @@ function gbLines(m,neg){const L=gbShared(m,neg);if(!L.length)return"";const law=
  return P.map((e,i)=>{const b=law(e),V_=VXLAW[chType(m)],t=b?V_[(Math.floor(hn(m.id||0,31)*V_.length)+i)%V_.length].replace("%b",()=>b):chFirst(e.t),y=gbYr(e.q);return i&&y===gbYr(P[0].q)?`The same year, ${t}.`:`In ${y}, ${t}.`}).join(" ")}
 // which of the lines: people of one kind are numbered in the order they left, so nobody repeats the one before
 const gbSay=(m,k)=>{const L=GBV[chType(m)][k];return chCz(m,Array.isArray(L)?L[((gbOf(m.id)||{}).n||0)%L.length]:L)},gbNow=(m,i)=>{const L=GBN[chType(m)];return chCz(m,L[((gbOf(m.id)||{}).n||0)%L.length][i])};
-const gbWhere=e=>e.ch&&CHN[e.ch]?`the ${CHN[e.ch]}`:"office";
+const gbWhere=e=>e.ch&&CHN[e.ch]?`the ${CHN[e.ch]}`:e.xo==="pres"?"the presidency":e.xo==="gov"?"the governorship":"office";
+// A governor or a President who leaves is leaving that office, whatever chamber they sat in years before ("lost the election and is leaving the U.S. House" was said of a President).
+const gbTop=m=>{const e=(m.car||[]).find(x=>m.out&&x.q===m.out.q&&/^(Governor|President) until /.test(x.t||""));return e?e.t[0]==="P"?"pres":"gov":""};
 // someone whose goodbye had to wait has left by the time they come
 const gbLate=e=>e.q-e.oq>1,gbFired=m=>(m.mem||[]).some(x=>/^(you|your administration) dismissed them$/.test(x.t)&&x.q>=m.out.q);
 // Years in the office they are leaving: a governor or a President from the day they took it, a member from the seat's own count, and never more than the term limit that ends it.
@@ -47,7 +49,7 @@ const gbHow=(m,e)=>e.how=="dismissed"?gbFired(m)?"is out of a job, because you d
 function gbFriends(m,n){const ch=pch()||"SH",own=(G.ob||[]).filter(o=>o.st=="open"&&o.db===0).map(o=>o.cr);
  return members(ch).filter(x=>!x.P&&x.id!==m.id&&x.p===m.p&&!x.rv&&!own.includes(x.id)&&relPeek(x)>-25&&relPeek(x)<12).map(x=>({x,s:(x.id===m.al?-1:0)+Math.abs(x.ideo-m.ideo)+(x.fac===m.fac?0:.25)+hn(m.id+x.id,3)*.1})).sort((a,b)=>a.s-b.s||a.x.id-b.x.id).slice(0,n).map(z=>z.x)}
 const gbDebt=m=>(G.ob||[]).find(o=>o.cr===m.id&&o.db===0&&o.st=="open")||null,gbFavor=m=>(G.dl||[]).find(d=>d.k=="favor"&&d.by=="them"&&d.mid===m.id&&d.st=="open")||null;
-function gbVisit(m,h){G.bye=gbAll().filter(e=>e.id!==m.id);const e={id:m.id,q:G.n.q,oq:m.out.q,how:m.out.how,ch:m.lv||"",neg:h.neg,a:"",T:chType(m),n:0};{const L=G.bye.filter(x=>x.T===e.T);e.n=L.length?Math.max(...L.map(x=>x.n))+1:Math.floor(hn(m.id,11)*6)}G.bye.push(e);if(G.bye.length>GBMAX)G.bye.splice(0,G.bye.length-GBMAX);
+function gbVisit(m,h){G.bye=gbAll().filter(e=>e.id!==m.id);const e={id:m.id,q:G.n.q,oq:m.out.q,how:m.out.how,ch:gbTop(m)?"":m.lv||"",...(gbTop(m)?{xo:gbTop(m)}:{}),neg:h.neg,a:"",T:chType(m),n:0};{const L=G.bye.filter(x=>x.T===e.T);e.n=L.length?Math.max(...L.map(x=>x.n))+1:Math.floor(hn(m.id,11)*6)}G.bye.push(e);if(G.bye.length>GBMAX)G.bye.splice(0,G.bye.length-GBMAX);
  if(m.out.how=="died")return gbFuneral(m,e);
  const who_=`${m.nm} (${m.p}) ${gbHow(m,e)}.${m.out.why&&m.out.how=="retired"?" "+m.out.why:""}${gbLate(e)?" They came back today for the last of their boxes.":""}`,mem=gbLines(m,h.neg);
  if(h.neg)return post("bye",{key:"bye"+m.id,mid:m.id,sub:"visit",t:`${m.nm} came to have a last word`,body:`${who_} ${gbSay(m,"cset")} “${gbSay(m,"c")} ${mem} ${gbSay(m,"ce")}”`,why:"People leave with the last thing you said to them. Some come back to politics, and the ones who stay hear about it.",dl:2,pri:1,
@@ -61,7 +63,7 @@ function gbVisit(m,h){G.bye=gbAll().filter(e=>e.id!==m.id);const e={id:m.id,q:G.
  const lead=debt||fav?"o":chType(m)=="loyalist"&&G.me.p!==m.p?"wx":"w";
  return post("bye",{key:"bye"+m.id,mid:m.id,sub:"visit",t:`${m.nm} came to say goodbye`,body:`${who_} ${gbSay(m,"set")} “${gbSay(m,lead)} ${mem}${cnBye(m)} ${gbSay(m,"we")}”${more}`,why:"They no longer have a vote, but they have friends here, and work they did not finish. You will hear from them again.",dl:2,pri:1,opts:O})}
 function gbFuneral(m,e){e.f=gbFriends(m,4).map(x=>x.id);const mem=gbShared(m,e.neg).sort((a,b)=>gbW(b)-gbW(a)||a.q-b.q)[0];
- return post("bye",{key:"bye"+m.id,mid:m.id,sub:"funeral",t:`${m.nm} has died`,body:`${m.nm} (${m.p}) died at ${ageOf(m)}, while serving in ${gbWhere(e)}. The funeral is this week. ${mem?`What was between you is still there: in ${gbYr(mem.q)}, ${gbThird(mem.t)}.${e.neg?" You never settled it.":""}`:""}`,why:e.neg?"Their friends will notice who came, and most of all whether you did.":"The family asked whether you would say something.",dl:2,pri:1,
+ return post("bye",{key:"bye"+m.id,mid:m.id,sub:"funeral",t:`${m.nm} has died`,body:`${m.nm} (${m.p}) died at ${ageOf(m)}, ${e.ch?"while serving in "+gbWhere(e):"in office"}. ${["The funeral is this week.","The service is on Friday, in the town where they grew up.","The family has asked for a small service, and has set a place aside for you."][(G.bye||[]).filter(x=>x.how==="died").length%3]} ${mem?`What was between you is still there: in ${gbYr(mem.q)}, ${gbThird(mem.t)}.${e.neg?" You never settled it.":""}`:""}`,why:e.neg?"Their friends will notice who came, and most of all whether you did.":"The family asked whether you would say something.",dl:2,pri:1,
   opts:[{id:"speak",l:"Speak at the service (1 slot)"},{id:"sit",l:"Go, and sit at the back"},{id:"card",l:"Send a letter to the family"}]})}
 // a stored memory told by the narrator, with nobody’s voice in it
 const gbThird=t=>{t=String(t||"").replace(/ \((Strike|Add|Set|Cut)[^)]*\)$/,"").replace(/[.]+$/,"");return/^(you|your)\b/.test(t)?t:"they "+t};
@@ -117,7 +119,10 @@ function gbTick(){if(!G.me||!G.pool)return;const q=G.n.q,B=G.bye||[];
  // Who comes by. The dead come first and are never crowded out. Otherwise two people a quarter: a friend who finds no room waits their turn (m.bw, optional), and a grudge does not.
  const gone=[];for(const id in G.pool){const m=G.pool[id];if(!m||!m.out||m.P||q-m.out.q>GBWAIT||q<m.out.q||!["retired","defeated","resigned","redistricted","dismissed","died"].includes(m.out.how)||B.some(e=>e.id===m.id&&e.oq===m.out.q))continue;const h=gbHist(m);if(h&&(q-m.out.q<=1||m.bw===m.out.q&&!h.neg))gone.push({m,h})}
  gone.sort((a,b)=>b.h.s-a.h.s||a.m.id-b.m.id);const dead=x=>x.m.out.how=="died";for(const{m,h}of gone.filter(dead))gbVisit(m,h);
- const N=Math.max(0,2-(G.bye||[]).filter(e=>e.q===q&&e.how!="died").length);gone.filter(x=>!dead(x)).forEach(({m,h},i)=>{if(i<N){delete m.bw;gbVisit(m,h)}else if(!h.neg)m.bw=m.out.q})}
+ // A governor or a President has a full desk: one goodbye at a time, and nobody comes back for their boxes half a year later.
+ const top=G.off===1||G.off===2;if(top&&G.inbox.some(i=>i.k==="bye"&&i.sub==="visit"&&i.st==="open")){gone.filter(x=>!dead(x)).forEach(({m,h})=>{if(!h.neg)m.bw=m.out.q});return}
+ if(top)for(let i=gone.length;i--;)if(!dead(gone[i])&&q-gone[i].m.out.q>2)gone.splice(i,1);
+ const N=Math.max(0,(top?1:2)-(G.bye||[]).filter(e=>e.q===q&&e.how!="died").length);gone.filter(x=>!dead(x)).forEach(({m,h},i)=>{if(i<N){delete m.bw;gbVisit(m,h)}else if(!h.neg)m.bw=m.out.q})}
 const GBEND={hand:"The last time you saw them, you shook hands.",last:"The last time you saw them, you told them what you thought of them.",none:"The last time you saw them, you said nothing.",well:"You carried a box to their car the day they left.",vouch:"They put in a word for you the day they left.",cause:"You promised to finish their work the day they left.",debt:"You paid what you owed them the day they left.",drop:"You let a debt to them drop the day they left.",no:"You never found the time to say goodbye.",speak:"You spoke at the funeral.",sit:"You sat at the back of the funeral.",card:"You wrote to the family."};
 // on their profile: how it ended between you, and what they do now (pure)
 function gbPersonH(m){const e=m&&!m.P&&gbOf(m.id);if(!e||!e.a)return"";return`<section class="fv-person gb-end" aria-label="When they left"><h4>${e.how=="died"?"When they died":"When they left"}</h4><p>${esc(GBEND[e.a]||"")}${m.out&&m.out.how!="died"?` ${esc(m.nm)} ${esc(gbNow(m,0))} now.`:""}</p></section>`}

@@ -324,7 +324,7 @@ if(typeof STY!=="undefined")for(const k of["site","plant","rate","clo","fed"/* a
 // Company closings, site fights, housing files and casework that belonged to the seat the player has just left do not carry over onto the President's desk: each is closed with a line saying who took it over, so the first quarter belongs to the presidency.
 const PDHAND=["pcl","clo","agf","site","hou","con","pvs","plant","rate"];
 // `from` is the office held until that day. A President who is re-elected keeps every file (pdHandoff is not called); whoever follows in the old office takes over what belonged to it.
-function pdHandoff(from){if(!G.sx)return;const line=from>=0&&from!==2?`Your successor as ${OFFN({off:from,home:G.home,me:G.me})} took this file over from your old office when you were sworn in.`:"The transition staff took this file over from your old office when you were sworn in.";
+function pdHandoff(from){if(!G.sx)return;const line=from>=0&&from!==2?`Your successor as ${OFFN({off:from,home:G.home,me:G.me})} took this file over from your old office after you won the new one.`:"The transition staff took this file over from your old office after you won the new one.";
  for(const s of sxOpen().filter(x=>PDHAND.includes(x.k)))sxEnd(s,line);
  for(const k in G.sx.cl)if(/^(k:)?pag/.test(k))delete G.sx.cl[k];/* the first agenda sent to Congress does not wait for the one sent to a state legislature */
  // The district letters already in the inbox belong to the old seat too.

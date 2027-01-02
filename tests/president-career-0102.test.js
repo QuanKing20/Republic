@@ -52,3 +52,20 @@ test("the report says why the primary standing moved, and the nomination card qu
   const why = J(r, `const C={k:"pres",ph:"prim",hop:{D:[G.me]},cs:{}};const t0={t:{nid:1},sh:40},t1={t:{nid:1},sh:33};return primMoved(C,t1,t0)`);
   assert.deepEqual(why, [["what your rivals did", -7]]);
 });
+test("a President who leaves says goodbye to the presidency, and a full desk takes one goodbye at a time", () => {
+  const r = career({ st: "OH", sd: 7 });
+  const o = J(r, `const m={lv:"USH",out:{q:55,how:"defeated"},car:[{q:55,t:"President until 2040"}],yrs:4,p:"R"};return[gbTop(m),gbHow(m,{ch:"",xo:"pres",how:"defeated",q:55,oq:55}),gbTop({...m,car:[{q:55,t:"Lost the U.S. House seat to X"}]})]`);
+  assert.deepEqual(o, ["pres", "lost the election and is leaving the presidency", ""]);
+});
+test("a request filed in a Congress that is about to end says so", () => {
+  const r = career({ st: "OH", sd: 7 }); r("G.n.q=55"); assert.match(r(`sessLate("F")`), /^This Congress ends when Q1 2041 begins, and every bill that is not yet law dies then/);
+  assert.match(fs.readFileSync(path.join(ROOT, "src/sim.js"), "utf8"), /It goes first to the \$\{C\.nm\} Committee\.\$\{[^`]*sessLate\(b\.lvl\)/);
+});
+test("one missed promise to a letter writer costs a President less than it costs a legislator", () => {
+  const f = off => { const r = career({ st: "OH", sd: 7 }); return J(r, `G.off=${off};const keep=pub;let got=0;pub=(k,w)=>{got=w};const d={st:"open",by:"me",k:"pledge",cid:1,iss:"edu",mid:0,t:"act"};closeDeal(d,false,"");pub=keep;return got`); };
+  assert.equal(f(0), -3); assert.equal(f(2), -1);
+});
+test("a sentence said twice in one report line is said once", () => {
+  const r = career({ st: "OH", sd: 7 }); assert.equal(r(`onceSay("You sat it out. The U.S. House voted. You sat it out.")`), "You sat it out. The U.S. House voted.");
+  assert.equal(r(`agNm("S","com")`), "State Department of Commerce");
+});
