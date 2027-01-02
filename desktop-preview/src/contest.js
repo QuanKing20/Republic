@@ -343,12 +343,15 @@ let INCSUP=.9;
 let INCEND=.1;
 function endAff(C,m,c){const s=C.cs[c.id];return .9-1.4*Math.abs((m.ideo||0)-(c.ideo||0))+(C.seat===c?INCSUP:0)+.3*(c.int??.5)+.12*(c.hi||0)+.2*(s.nid||0)/100+.15*(s.gnd||0)/100+(c.P?cl((m.rel||0)/40,-.6,.8):(hn(m.id*7+c.id,3)-.5)*.5)-(c.sc?.6:0)}
 function endMarket(C){endLedger(C);if(C.depth!==1||C.ph!=="prim")return;
+ // The person the campaign page names as ready to endorse the player if asked does not go to a rival in the same breath.
+ let waits=null;try{const t=C.player&&inRace(C)&&endTargets().find(x=>{const m=who(x.id);return m&&endYes(m)});waits=t?who(t.id):null}catch(e){}
  const field=new Set([...C.hop.D,...C.hop.R,C.ind].filter(Boolean).map(c=>c.id));
  for(const {m,t,v} of endorsers(C)){if(endBacking(C,m.id)!=null||field.has(m.id))continue;/* someone running in this race backs nobody else in it */const L=(C.hop[m.p]||[]).filter(c=>c&&c.id!==m.id&&C.cs[c.id]);if(L.length<2)continue;
   const scores=L.map(c=>[c,endAff(C,m,c)]).sort((a,b)=>b[1]-a[1]||a[0].id-b[0].id),best=scores[0][0];
   if(scores[0][1]<.2||hn(m.id*3+7,C.id*29+G.n.q)>.5)continue;
   // A leader backs a challenger to a sitting member only with a reason: someone who owes the challenger (relationship 8 or more, the same line as "would back you"). Leaders backing the incumbent are logged like any other endorsement.
   if(C.seat&&best!==C.seat&&L.includes(C.seat)&&best.P&&(m.rel||0)<8)continue;
+  if(!best.P&&m===waits)continue;
   C.en[m.id]=best.id;const s=C.cs[best.id];s.end=Math.min(3,s.end+v*(best===C.seat?INCEND:.5));
   if(best.P){s.el=(s.el||[]).concat(m.id);remember(m,"help",2,"endorsed your campaign",0)}
   if(C.player&&G.me.p&&m.p!==G.me.p)continue; // the other party's primary is not the player's news: no log line, no quarter-report line
