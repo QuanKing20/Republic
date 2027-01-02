@@ -33,19 +33,22 @@ function prTitleH(o){const b=G?null:bestSlot(),m=G?metaOf():b&&b[1],notes=(!G&&t
   <section class="pr-hero" aria-label="Your career"><div class="pr-heroface st-fig">${metaPort(m,640).replace("<img ","<img data-cut ")}</div>
    <div class="pr-herotext"><small class="pr-kick">${esc(m.when||"Your career")}</small><h2>${esc(m.nm)}</h2><p class="pr-off">${esc(m.off||"")}</p><p class="pr-facts">${facts}</p>${m.ny?`<p class="pr-next">Next: the November ${+m.ny} election</p>`:""}
    <div class="op-play">${prAct(G?"Resume career":"Continue",G?"mnClose()":typeof SB!=="undefined"&&SB.enabled?"saveBrowserContinue()":`mnLoad('${b[0]}')`)}${wip}${prAct("New career","mnNew()",!G&&typeof keptHint==="function"?esc(keptHint()):"")}${load}</div>${notes}</div></section>${foot}</main>`}
- const people=prPeopleH();
+ const people=prPeopleH();if(people&&typeof setTimeout==="function")setTimeout(stWarm,600);
  return `<main class="pr-title pr-new st">${prRoomH("start-dawn")}${brand}
   <section class="pr-pitch"><p class="pr-tag"><span class="nb">Start with one seat.</span> Go as far as the voters let you.</p><p class="pr-what">Write bills, count votes, make promises and face the election. Everyone remembers what you did.</p>
   <div class="op-play">${prAct("New career","mnNew()","Create your own politician")}${wip}${load}</div>${notes}</section>
   ${people?`<section class="pr-ready"><h2>Or play one of these four</h2>${people}</section>`:""}${foot}</main>`}
 // ---- New career, when there is a previous character to go back to
 // Who you could be: six of the faces from the first page, so the empty sheet shows what waits there. The same six every time.
-const stMany=()=>`<span class="st-many" aria-hidden="true">${["pilot3007","pilot3014","cast171","cast184","cast198","pilot3003"].map(i=>pfIdx().get(i)).filter(Boolean).map((e,i)=>pfThumb(e,[41,52,36,29,47,63][i],200).replace('loading="lazy"','loading="eager"').replace(/alt="[^"]*"/,'alt=""')).join("")}</span>`;
+const stMany=()=>`<span class="st-many" aria-hidden="true">${["pilot3007","pilot3014","cast171","cast184","cast198","pilot3003"].map(i=>pfIdx().get(i)).filter(Boolean).map((e,i)=>pfThumb(e,[41,52,36,29,47,63][i],200).replace('loading="lazy"','loading="eager"').replace('decoding="async"','decoding="sync"').replace(/alt="[^"]*"/,'alt=""')).join("")}</span>`;
+// Those faces are fetched while the first page is being read, so none of them arrives late on the next one.
+let stWarmed=null;
+function stWarm(){if(stWarmed||typeof Image!=="function"||typeof pfIdx!=="function")return;stWarmed=[...stMany().matchAll(/ src="([^"]+)"/g)].map(m=>{const i=new Image();i.src=m[1];return i})}
 function prChoiceH(o){const c=lastCfg(),hint=typeof keptHint==="function"?keptHint():"",people=prPeopleH();
  const post=(fn,cls,pic,t,d)=>`<button type="button" class="op-act st-post ${cls}" onclick="${fn}"><span class="st-pic">${pic}</span><span class="st-cap"><b>${t}</b><small>${d}</small></span></button>`;
  return `<main class="pr-title pr-choice st"><div class="pr-room st-wall" aria-hidden="true">${stScene("start-office")}</div><header class="pr-brand"><button type="button" class="pr-back" onclick="mnGo('main')">← Menu</button>${hint?`<p class="pr-what">${esc(hint)}</p>`:""}${o.switcher}</header>
   <section class="pr-pitch"><h2>Who will you be?</h2><div class="op-play">${post("startFresh()","st-new",stMany(),"Create a new character","A new face, a blank name, your own beliefs")}${c?post("startReuse()","pr-reuse",metaPort({app:c.app,age:c.age,nm:c.nm,p:c.cp||c.pa},420),`Play ${esc(c.nm||"your last character")} again`,`${[c.pa==="I"?"Independent":c.pa==="R"?"Republican":"Democrat",c.age,c.st&&typeof sn==="function"?esc(sn(c.st)):""].filter(Boolean).join(", ")}. Change anything you like.`):""}</div></section>
-  ${people?`<section class="pr-ready"><h2>Or play one of these four</h2>${people.replace("st-cast","st-hang").replaceAll(" data-cut","")}</section>`:""}</main>`}
+  ${people?`<section class="pr-ready"><h2>Or play one of these four</h2>${people.replace("st-cast","st-hang").replaceAll(" data-cut","").replaceAll('decoding="async"','decoding="sync"')}</section>`:""}</main>`}
 // ---- what a choice changes (the bar above the buttons). Goodwill is exactly what newGame() gives: the profession's ties plus the ties that follow from beliefs.
 function prGoodwill(bg=NG.bg){const g=grpOf(NG.pos),b=(BGS.find(x=>x.id===bg)||BGS[0]).g,cl=x=>Math.max(-100,Math.min(100,x)),o={};for(const [k] of GROUPS)o[k]=cl((b[k]||0)+(g[k]||0));
  if(NG.start==="organizer"){const pk=NG.pri.map(x=>OOG[x]).filter(Boolean)[0]||"lab";o[pk]=cl(cl((b[pk]||0)+14)+(g[pk]||0))}
@@ -69,7 +72,7 @@ function prEffects(i){
  if(i===3){const b=BGS.find(x=>x.id===NG.bg)||BGS[0],n=NG.pri.length;
   return["Your past",prGw(1)]}
  if(i===4){const st=NG.start,L=typeof LEGSPLIT!=="undefined"&&LEGSPLIT[NG.st]&&LEGSPLIT[NG.st].H,n0=L?L[1]+L[3]+L[4]:0,pw=L?(L[0]==="D"?"Democrats":"Republicans"):"",mine=L&&L[0]===effP();
-  return["What you walk into",[L?prChip(n0===L[2]?"The chamber is tied, so every vote counts.":Math.abs(n0-L[2])<4?"The chamber is split almost evenly.":`${prHolds(pw,n0,L)}: ${st==="office"&&NG.pa!=="I"?`you are in the <b class="${mine?"pos":"neg"}">${mine?"majority":"minority"}</b>.`:`${NG.pa==="I"?`your ${effP()==="D"?"Democratic":"Republican"} caucus`:"your party"} <b class="${mine?"pos":"neg"}">${mine?"leads":"trails"}</b>.`}`):"",
+  return["What you walk into",[L?prChip(n0===L[2]?"The chamber is tied, so every vote counts.":Math.abs(n0-L[2])<4?"The chamber is split almost evenly.":NG.pa==="I"&&st==="office"&&prSplit(L)?`${prHolds(pw,n0,L)} and your caucus <b class="${mine?"pos":"neg"}">${mine?"leads":"trails"}</b>, though the state leans ${L[0]==="D"?"Republican":"Democratic"}.`:`${prHolds(pw,n0,L)}: ${st==="office"&&NG.pa!=="I"?`you are in the <b class="${mine?"pos":"neg"}">${mine?"majority":"minority"}</b>.`:`${NG.pa==="I"?`your ${effP()==="D"?"Democratic":"Republican"} caucus`:"your party"} <b class="${mine?"pos":"neg"}">${mine?"leads":"trails"}</b>.`}`):"",
    st==="office"?"":prChip(`You start with <b>${prStartMoney(st,NG.st)}</b>${st==="organizer"?", volunteers":""} and <b>${CITSTART[st].nid}%</b> name recognition.`),NG.pa==="I"?"":prSplit(L)]]}
  return["Your first quarter",[prChip(`You ${NG.pa==="I"?"sit as an":"would join the"} <b>${esc(wzFac(effP(),ixOf(NG.pos),NG.pa))}</b>.`),prChip(NG.start==="office"?"First, pick an issue to bring to the floor.":NG.start==="organizer"?"Turn your volunteers into a coalition for your first race.":"Build name recognition and raise money before seeking office.")]]}
 // The Politics step counts beliefs alone; the job is chosen on the next page and adds its own ties there.
