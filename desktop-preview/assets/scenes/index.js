@@ -11,15 +11,15 @@ const SCENE_PAINT = {
     "file": "governor-office.webp",
     "width": 1600,
     "height": 900,
-    "bytes": 23698,
-    "sha256": "b13c966ca6072f9c27c81e7a3da97ad4e8ab5f4ce7770b9c6c4ebfee4d99670e"
+    "bytes": 24886,
+    "sha256": "098b7e42d2a09b1fc142ad8741ecd00db7c2e7b527b665bcd4fbad8fe89208b4"
   },
   "legislative-office": {
     "file": "legislative-office.webp",
     "width": 1600,
     "height": 900,
-    "bytes": 27490,
-    "sha256": "5dabbcfc9ca269ad0b488916281ec8fc4277f36bd52aac39f3c653470494fb0d"
+    "bytes": 27630,
+    "sha256": "4024215ca41ef0742c2d34a2d4e0b97b7034f60cb374f7a2dae7b97f7bd714f2"
   },
   "justice-institution": {
     "file": "justice-institution.webp",
@@ -39,29 +39,29 @@ const SCENE_PAINT = {
     "file": "house-office.webp",
     "width": 1600,
     "height": 900,
-    "bytes": 32066,
-    "sha256": "fcb4af79945825f9cdcb3e7440b16ff317bae46ec6fe8e6aaf4e13dd9a17d612"
+    "bytes": 34356,
+    "sha256": "6015ffc516b235f5cabaf9d894a38449ba8ca708c6cfb7838ad4eb7eb38bb1b6"
   },
   "senate-office": {
     "file": "senate-office.webp",
     "width": 1600,
     "height": 900,
-    "bytes": 40846,
-    "sha256": "3cdaf520443f78116565447a9ecbe1eaa6894322575c097b87a2900a3a4ccb88"
+    "bytes": 41860,
+    "sha256": "f89101089c5284bf36fceab1612d3d3a7e1922e49465350dce6b9c7bd9eaba0f"
   },
   "president-office": {
     "file": "president-office.webp",
     "width": 1600,
     "height": 900,
-    "bytes": 32532,
-    "sha256": "ece9b94808b987695bef176f733b5c0c2c11a24fff055301dab8e9eb9aa0c088"
+    "bytes": 36854,
+    "sha256": "631a8c3694f09990a8cf1ba06587f935b28c83a5e3c045e201e781fc4555b7d9"
   },
   "campaign-hq": {
     "file": "campaign-hq.webp",
     "width": 1600,
     "height": 900,
-    "bytes": 35942,
-    "sha256": "54480248cc6f90ddfa1cd64b98ddc91bce1e7ab089eab95c6306a74b5242c7a5"
+    "bytes": 38184,
+    "sha256": "36e9bd6b71245f98eef5592d698d358baf1885292785e84802a32c21e5702688"
   },
   "legislative-chamber": {
     "file": "legislative-chamber.webp",

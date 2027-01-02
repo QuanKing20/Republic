@@ -14,7 +14,7 @@ html body .op .ep .ep-face>:is(img,svg){position:absolute;top:0;left:-9%;display
 .ep-plate{position:relative;z-index:2;display:flex;flex-direction:column;gap:3px}
 .ep-plate b{font:400 clamp(1.8rem,calc(var(--u)*50),3.4rem)/1.05 var(--serif);text-shadow:0 2px 12px #000;overflow-wrap:break-word}
 .ep-plate span{font-size:1.06rem;line-height:1.4;color:#eadfcb}
-.ep-page{grid-area:page;min-width:0;overflow:auto;overscroll-behavior:contain;padding:clamp(22px,4.4vh,54px) clamp(22px,3.4vw,64px) 30px;scrollbar-color:#8b7b5c #0000;outline:0;-webkit-mask:linear-gradient(0deg,transparent,#000 30px);mask:linear-gradient(0deg,transparent,#000 30px)}
+.ep-page{grid-area:page;min-width:0;overflow:auto;overscroll-behavior:contain;padding:clamp(22px,4.4vh,54px) clamp(22px,3.4vw,64px) 30px;scrollbar-color:#8b7b5c #0000;outline:0}
 .ep-page>*{max-width:1040px}
 html body .op .ep h1{font:400 clamp(1.9rem,calc(var(--u)*54),3.6rem)/1.08 var(--serif);margin:0;color:var(--ink);letter-spacing:0;text-transform:none;text-wrap:balance;outline:0}
 html body .op .ep h2{font:400 1.45rem/1.2 var(--serif);margin:0 0 8px;color:var(--ink);letter-spacing:0;text-transform:none;border:0;padding:0}
@@ -47,7 +47,7 @@ html body .op .ep .ep-opt.on{background:#1b2940;box-shadow:inset 0 0 0 2px var(-
 .ep-road li{flex:1 1 0;min-width:88px;display:flex;flex-direction:column;gap:2px}
 .ep-road li i{display:block;height:12px;margin-bottom:7px;background:#8c93a0}
 .ep-road li:first-child i{border-radius:3px 0 0 3px}.ep-road li:last-child i{border-radius:0 3px 3px 0}
-.ep-road .out i{background:repeating-linear-gradient(90deg,#8c93a066 0 6px,transparent 6px 11px)}
+.ep-road .out i{background:linear-gradient(#8c93a0,#8c93a0) 0 50%/100% 2px no-repeat}
 .ep-road .o0 i{background:#9a6a3a}.ep-road .o3 i{background:#cf9a4d}.ep-road .o4 i{background:#5f8fc4}.ep-road .o5 i{background:#a5c8ee}.ep-road .o1 i{background:#7fae6c}.ep-road .o2 i{background:#fff1cf}
 .ep-road b{font:600 1rem/1.2 var(--sans);color:var(--ink)}
 .ep-road .out b{font-weight:400;color:#c9c3b6}
@@ -65,8 +65,8 @@ html body .op .ep .ep-opt.on{background:#1b2940;box-shadow:inset 0 0 0 2px var(-
 .ep-laws details{margin-top:6px}
 html body .op .ep .ep-laws summary{cursor:pointer;padding:9px 0;color:var(--accent);font:600 1rem/1.3 var(--sans)}
 .ep-note{position:relative;padding:20px 22px 22px;background:#efe3c8;color:#2a2114;box-shadow:0 16px 34px #0009;transform:rotate(.7deg)}
-html body .op .ep .ep-note h2{color:#2a2114}
-.ep-note li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 0;border-top:1px solid #2a211433}
+html body .op .ep .ep-note h2{color:#2a2114;font-size:1.34rem}
+.ep-note li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 14px;padding:8px 0;border-top:1px solid #2a211433}
 .ep-note li b{font:400 1.1rem/1.3 var(--serif)}
 .ep-note li span{font:600 .96rem/1.3 var(--sans);color:#55452b;white-space:nowrap}
 .ep-note .delivered span{color:#23612f}.ep-note .nothing span{color:#8c2f1f}
@@ -94,6 +94,8 @@ html body .subnav .ep-link,html body .nv-tabs .ep-link{background:none!important
  .ep .pr-room:after{background:linear-gradient(90deg,#0a0e15eb 34%,#0a0e15a6 58%,transparent 82%)}
  /* the face on the left: the launcher prints its Build label at the top right */
  .ep-face{width:auto;height:100%;margin:0}
+ /* a low, wide band: keep the roofs in it */
+ .ep-poster:is(.ep-at-president-office,.ep-at-citizen-office,.ep-at-house-office,.ep-at-senate-office,.ep-at-campaign-hq) .pr-room .pr-paint{object-position:50% 16%}
 
  .ep-two{grid-template-columns:minmax(0,1fr)}
 }

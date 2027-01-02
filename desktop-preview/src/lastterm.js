@@ -42,9 +42,11 @@ const ltExec=()=>G.off==1||G.off==2;
 // what is handed on, in the words of the office: only a legislator has a seat and a district file; a President or governor hands on an office and a briefing
 const ltJob=()=>G.off==2?"President":"governor",ltFile=()=>ltExec()?"the transition briefing":"the district file";
 const ltWhere=()=>G.off==2?"the nation":G.off==1?"the state":"the chamber";
+// A card about leaving office is over on election night, so its deadline never says more time than there is.
+const ltDl=(L,n)=>Math.max(1,Math.min(n,L.left));
 function ltTick(){ltLimitCard();const L=ltOn();if(!L)return;const me=G.me,R=ltRec(),k=L.yr;
  if(!R["a"+k]){R["a"+k]=G.n.q;const x=ltBill();
-  if(x){const{b,heir}=x;post("lt",{key:"ltA"+k,sub:"ltbill",tag:"Your last bill",bill:b.id,hid:heir?heir.id:null,pri:18,dl:3,
+  if(x){const{b,heir}=x;post("lt",{key:"ltA"+k,sub:"ltbill",tag:"Your last bill",bill:b.id,hid:heir?heir.id:null,pri:18,dl:ltDl(L,3),
    t:`Your last bill: “${b.t}”`,body:`${ltWhy(L)} The election is ${L.left>1?`${L.left} quarters`:"a quarter"} away, and the ${ltExec()?"office":"seat"} is yours until the winner is sworn in. “${b.t}” is the bill of yours closest to passing. ${heir?`${ltNm(heir)} (${heir.p}) is a co-sponsor and would carry it if you left it behind.`:"No co-sponsor would carry it, so it dies when your term ends."}`,
    why:"Pressing costs one schedule slot and makes the chair and the leader weigh it now. Handing it on keeps it alive but it is no longer yours: the colleague who carries it gets the credit.",
    opts:[{id:"ltpress",l:"Press it to a vote before you leave"},...(heir?[{id:"ltcarry",l:`Hand it to ${heir.nm}`}]:[]),{id:"ltride",l:"Let it ride"}]})}
@@ -52,18 +54,18 @@ function ltTick(){ltLimitCard();const L=ltOn();if(!L)return;const me=G.me,R=ltRe
   if(ltExec()&&typeof exClemency=="function"){exClemency(1);exClemency(2)}}
  const H=ltHeir(L);
  if(H&&!R["b"+k]&&G.n.q>=(R["a"+k]||0)+1){R["b"+k]=G.n.q;
-  post("lt",{key:"ltB"+k,sub:"ltheir",tag:"Your successor",mid:H.id,pri:17,dl:3,t:`${H.nm} is the ${PN(me.p)} nominee ${ltExec()?`to succeed you as ${ltJob()}`:"for your seat"}`,
+  post("lt",{key:"ltB"+k,sub:"ltheir",tag:"Your successor",mid:H.id,pri:17,dl:ltDl(L,3),t:`${H.nm} is the ${PN(me.p)} nominee ${ltExec()?`to succeed you as ${ltJob()}`:"for your seat"}`,
    body:`${H.nm} (${H.p}) will carry your party's name for ${ltExec()?"the office":"the seat"} in November. ${H.nm} will remember how you treated them: ${ltFile()}, your staff and your introductions are yours to give or to keep.`,
    why:`A briefing costs one schedule slot. A public endorsement is free but is only worth what your own standing is worth in ${ltExec()?ltWhere():"the district"}.`,
    opts:[{id:"ltbrief",l:`Brief ${H.nm} ${ltExec()?"on the work in progress":"and hand over the district file"}`},{id:"ltsay",l:"Endorse publicly, nothing more"},{id:"ltrefuse",l:"Give no help"}]})}
  else if(!H&&!R["b"+k])R["b"+k]=-1;
  if(!H&&!R["bb"+k]&&R["a"+k]&&G.run=="none"&&G.n.q>=R["a"+k]+1){R["bb"+k]=-1;const cs=ltCands();if(cs.length){R["bb"+k]=G.n.q;
-  post("lt",{key:"ltK"+k,sub:"ltback",tag:"Your successor",mid:cs[0].id,cands:cs.map(m=>m.id),pri:17,dl:3,t:"Who should take your seat?",
+  post("lt",{key:"ltK"+k,sub:"ltback",tag:"Your successor",mid:cs[0].id,cands:cs.map(m=>m.id),pri:17,dl:ltDl(L,3),t:"Who should take your seat?",
    body:`The party will field someone for your seat in November. ${cs.length>1?"Each of these people is willing to come back for it.":cs.map(m=>`${m.nm} (${m.p}) held office for ${nn(Math.max(1,servedYrs(m)),"year")}${m.out&&m.out.how=="defeated"?" and lost a race":m.out&&m.out.how=="retired"?" and retired":""}, and is willing to come back for it.`).join(" ")} Someone you back is remembered as your choice, and the seat goes to them when you leave; without a choice the party's newcomer takes it.`,
    why:"Backing someone costs one schedule slot and puts your name on the choice. They will remember it, and so will the people who wanted the seat for someone else.",
    opts:[...cs.map(m=>({id:"ltb"+m.id,l:`Back ${m.nm} (1 slot)`,pick:{mid:m.id,role:`${jobSay(m)||"Former member"}, held office ${nn(Math.max(1,servedYrs(m)),"year")}${m.out&&m.out.how=="defeated"?" and lost a race":m.out&&m.out.how=="retired"?" and retired":""}`,want:"your seat, and your backing for it"}})),{id:"ltnone",l:"Stay out of it"}]})}}
  if(L.left<=1&&!R["c"+k]&&R["a"+k]){R["c"+k]=G.n.q;
-  post("lt",{key:"ltC"+k,sub:"ltfare",tag:"Farewell",pri:19,dl:2,t:ltExec()?"Your last weeks in office":"Your last weeks in the chamber",body:`${ltWhy(L)} You will not be here when the next term begins. ${ltExec()?`Last orders and last petitions are yours to decide until the oath. Leaders decide how they are remembered: some address ${ltWhere()}, some leave without a word, and a few use the last day to settle accounts.`:"Members decide how they are remembered: some speak, some walk out without a word, and a few use the last day to settle accounts."}`,
+  post("lt",{key:"ltC"+k,sub:"ltfare",tag:"Farewell",pri:19,dl:ltDl(L,2),t:ltExec()?"Your last weeks in office":"Your last weeks in the chamber",body:`${ltWhy(L)} You will not be here when the next term begins. ${ltExec()?`Last orders and last petitions are yours to decide until the oath. Leaders decide how they are remembered: some address ${ltWhere()}, some leave without a word, and a few use the last day to settle accounts.`:"Members decide how they are remembered: some speak, some walk out without a word, and a few use the last day to settle accounts."}`,
    why:"What you say is judged against your record. Settling a score costs you with the people who watch it.",
    opts:[{id:"ltspeech",l:ltExec()?`Give a farewell address to ${ltWhere()}`:"Address the chamber"},{id:"ltquiet",l:"Leave quietly, thank your staff"},{id:"ltscore",l:ltExec()?"Use your last address to settle a score":"Use the floor to settle a score"}]})}
  if(L.left<=2&&R["a"+k])ltWordCard(L)}
@@ -78,7 +80,7 @@ function ltPack(l){try{const A=ags(l),v=A.filter(a=>!headOf(a)).length,o=G.ex.or
 // An executive's last word to the people who run the agencies: it changes how they leave and how they remember you.
 function ltAgencyHeads(){const l=G.off==2?"F":"S";try{return ags(l).map(a=>({a,h:headOf(a)})).filter(x=>x.h&&!x.h.P)}catch(e){return[]}}
 function ltWordCard(L){try{const k=L.yr,R=ltRec();if(!ltExec()||R["w"+k])return;const hs=ltAgencyHeads();if(!hs.length)return;R["w"+k]=G.n.q;
- post("lt",{key:"ltW"+k,sub:"ltword",tag:"Your agencies",pri:15,dl:2,t:"A last word to your agency heads",
+ post("lt",{key:"ltW"+k,sub:"ltword",tag:"Your agencies",pri:15,dl:ltDl(L,2),t:"A last word to your agency heads",
   body:`${hs.length} agency heads will be replaced or reconfirmed by your successor. You can gather them and say what you want kept, and what you were proud of, or you can leave without instruction.`,
   why:"Telling them is free. The agencies you name keep their morale through the handover, and the heads remember it. Leaving without a word costs nothing and means nothing.",
   opts:[{id:"ltword",l:"Gather them and say what must not be undone"},{id:"ltnoword",l:"Leave without instruction"}]})}catch(e){}}

@@ -122,3 +122,49 @@ test("serving out a term: a member keeps a vote, a governor and a President have
   const g = start(); assert.match(g.run("epAskH()"), /your staff and your vote stay yours/);
   for (const o of [1, 2]) { const h = g.run(`(()=>{const was=G.off;G.off=${o};try{return epAskH()}finally{G.off=was}})()`); assert.match(h, /your staff and your powers stay yours/); assert.doesNotMatch(h, /your vote stay/); }
 });
+
+test("a last term offers no next race: Elections, the calendar, the petition and the money all know it", () => {
+  const g = start({ st: "PA" }); play(g, 2);
+  g.run(`G.inbox.push({id:G.iid++,k:"camp",key:"open2028",sub:"info",q:G.n.q,due:G.n.q+3,st:"open",t:"An open seat in 2028",body:"",opts:[]})`);
+  g.run(`G.cr=50;fundsClose({id:900,st:"PA",yr:2028},"seat",0)`);
+  const keep = () => g.run(`G.inbox.find(i=>i.sub=="left"&&i.st=="open").opts.map(o=>o.id).join()`);
+  assert.equal(keep(), "keep,party,charity");
+  assert.match(g.run("cpRoadH()"), /cp-road/);
+  assert.equal(g.run("epTerm()"), "");
+  assert.equal(keep(), "party,charity", "nobody holds money for a campaign that cannot come");
+  assert.equal(g.run(`G.inbox.find(i=>i.key=="open2028").st`), "expired");
+  assert.equal(g.run("cpRoadH()"), ""); assert.equal(g.run("cdView()"), "");
+  const h = g.run("rkNext()"); assert.match(h, /This is your last term/); assert.doesNotMatch(h, /Raise money/);
+  g.run(`G.me.ptk="gov";G.me.pet={gov:5}`); g.run("balVolTick()"); assert.equal(g.run("G.me.pet.gov"), 5, "volunteers stop collecting names");
+  g.run("epTermOff()"); assert.equal(keep(), "keep,party,charity", "changing your mind brings the choice back");
+  assert.match(g.run("cpRoadH()"), /cp-road/);
+});
+
+test("sitting out an election is not a term won: a first-term governor may run again four years later", () => {
+  const g = start({ st: "PA" }); g.run(`G.off=1;G.me.tm=1;G.run="none";G.camp=null;G.me.nr={yr:2030,q:G.n.q};G.n.q=10`);
+  const h = g.run("cpRoadH()"), row = /<tr class="cpr-held">.*?<\/tr>/.exec(h)[0];
+  assert.doesNotMatch(h, /The law bars another term now/); assert.doesNotMatch(row, /Governor, 2034: term limit reached/);
+});
+
+test("the last weeks: no card promises more time than is left before the election", () => {
+  const g = start(); play(g, 2); g.run("epTerm()"); play(g, 20, "G.inbox.some(i=>i.sub=='ltfare')");
+  const [due, eq] = JSON.parse(g.run("JSON.stringify([G.inbox.find(i=>i.sub=='ltfare').due,(seatYr()-2027)*4+3])")); assert.ok(due <= eq, `due ${due}, election ${eq}`);
+  const q = g.run("G.n.q"); g.run("G.mm=[];nq(4);if(ADV)advGo()"); assert.equal(g.run("G.n.q"), q, "a year's skip stops at the goodbye");
+});
+
+test("who remembers you: a protégé, the successor and a rival come before people who only voted along", () => {
+  const g = start(); play(g, 9);
+  g.run(`(()=>{for(const c of CHALL)for(const m of members(c))m.rv=0;for(const i in G.pool)G.pool[i].rv=0;const M=CHALL.flatMap(members).filter(m=>!m.P).slice(0,9);for(const m of M){m.mem=[];m.rel=0;m.rv=0}
+   for(const m of M.slice(0,5)){m.mem=[{q:1,k:"help",w:6,t:"you voted for their Clean Water Act"}];m.rel=60}
+   globalThis.PR=M[5];PR.mem=[{q:8,k:"help",w:3,t:"you took them under your wing"}];PR.rel=5;(G.me.al=G.me.al||{}).pr=[PR.id];
+   globalThis.RV=M[6];RV.rv=1;RV.rel=-40;RV.mem=[{q:3,k:"slight",w:-2,t:"you voted against their Farm Roads Act"}];
+   M[7].rel=-50;M[7].mem=[{q:2,k:"slight",w:-7,t:"you voted against their Parks Act"}]})()`);
+  g.run("epOpen('now');epGo()");
+  const L = JSON.parse(g.run("JSON.stringify(epPeople().map(o=>[o.m.id,o.tie,o.neg||0]))")), ids = JSON.parse(g.run("JSON.stringify([PR.id,RV.id])"));
+  assert.deepEqual(L.find(x => x[0] === ids[0]).slice(1), ["Your protégé", 0]); assert.deepEqual(L.find(x => x[2]), [ids[1], "Your rival", 1]);
+});
+
+test("a finished career is not asked about as if it were still running", () => {
+  const g = start(); play(g, 2); g.run("epOpen('now');epGo()"); g.run("MN.ask='replace'");
+  const h = g.run("askH()"); assert.doesNotMatch(h, /Replace your current career/); assert.match(h, /closing page/);
+});
