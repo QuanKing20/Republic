@@ -19,7 +19,7 @@ Read before changing `desktop-preview/src/ending.js`. All sources were opened on
 2. **Serve out the term.** The player keeps the desk, does not run again, and the career ends after the successor is sworn in. It can be taken back. A nominee has to wait for the election, as in `setRun()`.
 3. **Age.** From 75 the game draws once, from the table above, how many years are left to somebody of that age. The last two are spent at home, so the career ends then. Two warnings come first: at least ten quarters before the end, and again four quarters before. Resting one schedule slot a quarter buys six quarters, once. Announcing a last term after the second warning lets the player finish it.
 4. **Dying in office** can only happen to a player who was warned twice and chose to stay in office.
-5. **The closing page** is read from the record of the career. Nothing on it is invented except the last paragraph, "Afterward".
+5. **The closing page** is an edition of The Capitol Ledger about the career, read from the record. Nothing in it is invented except the last paragraph, "Where (name) is now".
 
 `tick()` never ends a career, so simulations of idle worlds are not affected. Only the player's own button (`nq()`) does.
 

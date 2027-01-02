@@ -540,7 +540,7 @@ function ooLead(s){const me=G.me,o=oo(),n=o.eps||1,lost=me.lost||0,cit=me.cit&&!
   `You have been out of the White House for about ${yrs}. People still ask what you think, and you decide how often to answer.`,
   "Another year as a former President begins. Your mail still comes in sacks, and most of it asks for help.",
   "Your name still opens doors. Colleagues, groups and reporters notice where you spend it.",
-  `It is about ${yrs} since you gave up the office. Nobody expects anything of you now, so what you take up is a choice.`,
+  `It is about ${yrs} since you left the office. Nobody expects anything of you now, so what you take up is a choice.`,
   "The law allows you no third term as President. The work you choose now does not depend on one."]:[
   `${cit?"You are still building from the ground up":"You have been out of office for about "+yrs}. ${lost?`${lost} lost race${lost==1?"":"s"} ${lost==1?"is":"are"} on your record, and `:""}${lost?"voters":"Voters"} and party colleagues are watching what you do with the time.`,
   `${cit?"Another year of community work begins":"Another year outside the chamber begins"}. The people who count in your party remember what you did, not what you promise.`,
