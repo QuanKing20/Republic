@@ -62,7 +62,10 @@ test("on a slow computer closing a file still gives the place back", { skip: chr
     await p.evaluate(() => { G.mm = []; QREP = null; PRO = null; tab = "People"; render(); appMain().scrollTop = 0; }); await p.waitForSelector("main.view .r80-row"); await p.waitForTimeout(500);
     const h = await p.evaluateHandle(() => [...document.querySelectorAll(".r80-ledger button.lnk")].find(e => e.offsetWidth && /^(openPro|S80open)\(/.test(e.getAttribute("onclick") || ""))); assert.ok(h.asElement(), "the ledger names somebody");
     const mid = () => h.evaluate(e => { const r = e.getBoundingClientRect(); if (r.top < 150 || r.bottom > innerHeight - 90) e.scrollIntoView({ block: "center" }); }); await mid(); await p.waitForTimeout(400); await mid(); await p.waitForTimeout(400); await slow.send("Emulation.setCPUThrottlingRate", { rate });
-    const q = await h.asElement().boundingBox(); await p.mouse.click(q.x + Math.min(q.width / 2, 60), q.y + q.height / 2); await p.locator(".drawer:visible .x").first().waitFor({ timeout: 90000 }); await p.waitForTimeout(450); await p.locator(".drawer:visible .x").first().click(); await p.waitForTimeout(3500);
+    const q = await h.asElement().boundingBox(); await p.mouse.click(q.x + Math.min(q.width / 2, 60), q.y + q.height / 2); await p.locator(".drawer:visible .x").first().waitFor({ timeout: 90000 });
+    // the file is where it can be read the moment it is there (the whole page used to be drawn again first, with the file below the screen until then)
+    const card = await p.evaluate(() => Math.round([...document.querySelectorAll(".drawer")].find(e => e.offsetWidth).querySelector(".profile-identity").getBoundingClientRect().top)); assert.ok(card > 50 && card < 400, `${rate} times slower: the file's name card is at ${card}`);
+    await p.waitForTimeout(450); await p.locator(".drawer:visible .x").first().click(); await p.waitForTimeout(3500);
     const y = await p.evaluate(() => document.activeElement.getBoundingClientRect().top); assert.ok(Math.abs(y - q.y) <= 8, `${rate} times slower: pressed at ${Math.round(q.y)}, after closing it stands at ${Math.round(y)}`);
   }
 });
@@ -76,4 +79,12 @@ test("a file opened from the record is never drawn below the window, at 1280x720
   await p.evaluate(() => { window.seenAt = []; const t0 = Date.now(), f = () => { const d = [...document.querySelectorAll(".drawer")].find(e => e.offsetWidth), i = d && d.querySelector(".profile-identity"); if (i) seenAt.push(Math.round(i.getBoundingClientRect().top)); if (Date.now() - t0 < 4000) requestAnimationFrame(f); }; requestAnimationFrame(f); });
   const q = await h.asElement().boundingBox(); await p.mouse.click(q.x + Math.min(q.width / 2, 60), q.y + q.height / 2); await p.waitForTimeout(4200);
   const at = await p.evaluate(() => [...new Set(seenAt)]); assert.ok(at.length, "a file opens"); assert.ok(at.every(y => y >= 0 && y < 600), "every frame shows the name card inside the window: " + at.join(", "));
+});
+// A name pressed on the People page opens its file beside the list without drawing the page again; with a menu or the guide open, or for nobody, the page is drawn as before.
+test("a name on the People page opens its file without drawing the page again", { skip: chromium ? false : "playwright is not installed", timeout: 120000 }, async t => {
+  const L = require("../tools/qa/screens/lib.js"), l = await openLauncher(), b = await chromium.launch(); t.after(async () => { await b.close(); l.close(); });
+  const p = await (await b.newContext({ viewport: { width: 1280, height: 720 } })).newPage(); await p.goto(l.url); await p.waitForTimeout(1200); await L.career(p, "legislator"); await L.adv(p, 3);
+  await p.evaluate(() => { G.mm = []; QREP = null; PRO = null; tab = "People"; render(); }); await p.waitForSelector("main.view .r80-row"); await p.waitForTimeout(500);
+  const r = await p.evaluate(() => { const M = members("SH").filter(m => !m.P), view = document.querySelector("main.view"), ws = view.querySelector(".r80-ws"), out = {}; openPro(M[3].id); out.same = ws.isConnected && view.isConnected; out.one = [document.querySelector(".drawer h2").textContent, M[3].nm]; openPro(M[9].id); out.two = [[...document.querySelectorAll(".drawer")].filter(e => e.offsetWidth).map(e => e.querySelector("h2").textContent), M[9].nm]; out.pro = PRO === M[9].id; out.nobody = S80quick(-12345); tab = "Office"; out.elsewhere = S80quick(M[3].id); tab = "People"; return out; });
+  assert.equal(r.same, true); assert.ok(r.one[0].includes(r.one[1]), r.one.join()); assert.equal(r.two[0].length, 1); assert.ok(r.two[0][0].includes(r.two[1]), r.two.join()); assert.equal(r.pro, true); assert.equal(r.nobody, false); assert.equal(r.elsewhere, false);
 });

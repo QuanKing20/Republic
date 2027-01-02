@@ -226,7 +226,7 @@ function vN(){if(PWV)return pollWatchH();const o=OUT[NWS]?NWS:"led",O=OUT[o],pr=
 // ---- shell
 const TABS=[["Office","office","Office"],["Stories","book","Stories"],["People","people","People"],["Elections","ballot","Elections"],["Legislature","chamber","Chamber"],["Draft","draft","Drafting"],["Laws","laws","Laws"],["Executive","flag","Executive"],["Courts","gavel","Courts"],["Justice","shield","Justice"],["State","map","Nation"],["Economy","coin","Economy"],["Energy","bolt","Energy"],["News","news","Press"],["History","history","History"]],
  NAVG={Office:"Career",Legislature:"Legislature",Executive:"Government",State:"The Nation",News:"Information"};
-const openPro=id=>{PRO=id;HLP=0;MNU=0;render()},closeDw=()=>{PRO=null;HLP=0;MNU=0;render()};
+const openPro=id=>{if(typeof S80quick=="function"&&S80quick(id))return;PRO=id;HLP=0;MNU=0;render()},closeDw=()=>{PRO=null;HLP=0;MNU=0;render()};
 // The Federalis mark, a star between wings. Every place that shows the logo draws it with this one function (logo.css sets its gold and its lettering).
 function fedMark(cls){return`<svg class="fed-mark ${cls||""}" viewBox="0 0 45 45" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 2H42L37 9H22V18H37L32.5 25H22V37H25V43H3V37H6V9H3ZM10.1 14.5V31.5A1.3 1.3 0 0 0 12.7 31.5V14.5A1.3 1.3 0 0 0 10.1 14.5ZM15.3 14.5V31.5A1.3 1.3 0 0 0 17.9 31.5V14.5A1.3 1.3 0 0 0 15.3 14.5Z"/></svg>`}
 // The name is the logo: the column stands as its first letter. Copied or read aloud, it is still the whole word.

@@ -37,3 +37,11 @@ test("Stories: every line of facts can be read over the picture behind it", { sk
     assert.deepEqual(low.filter(l => l[1] < 4.5), [], "contrast at the brightest spot behind the words"); await p.close();
   });
 });
+
+test("Office: a name under a small face is never broken inside a word", { skip: !playwright && "Playwright is not installed" }, async t => {
+  const g = await openLauncher(), b = await playwright.chromium.launch(); t.after(async () => { await b.close(); await g.close(); });
+  for (const [width, height] of [[1138, 613], [778, 745], [1706, 919]]) { const p = await (await b.newContext({ viewport: { width, height } })).newPage(); await p.goto(g.url); await p.waitForFunction(() => typeof newGame === "function" && document.querySelector(".pr-title"));
+    await p.evaluate(() => { MN.on = 0; startFresh(); newGame({ st: "TX", pt: "D", sd: 5, nm: "Jo Ramirez", start: "citizen", age: 45 }); G.intro = 0; G.mm = []; QREP = null; tab = "Office"; render(); }); await p.waitForTimeout(1200);
+    const r = await p.evaluate(() => { const E = [...document.querySelectorAll("#main-content .office-face>.cps-who")].filter(e => e.offsetWidth), out = []; for (const e of E) for (const nm of ["Carrie Rasmussen", "Bartholomew Christopherson"]) { e.textContent = nm; const n = e.firstChild, box = e.closest(".office-row").getBoundingClientRect(); for (const m of nm.matchAll(/\w+/g)) { const q = document.createRange(); q.setStart(n, m.index); q.setEnd(n, m.index + m[0].length); const R = q.getClientRects(); if (R.length !== 1 || R[0].left < box.left - 1) out.push(m[0]); } } return { n: E.length, out }; });
+    assert.ok(r.n, "a neighbor stands on the desk"); assert.deepEqual(r.out, [], width + "x" + height); await p.close(); }
+});

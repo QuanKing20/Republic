@@ -3,6 +3,11 @@
 - Stories: small words in the old heading, which is put away in a hidden box, kept a size mark or not depending on timing. This is the "Stories: html differs" failure seen once before without a known cause. Nothing a player could see. They now always end unmarked (ch79-editorial.js). Test: index-file-1229.
 - Two tests in governor-career-0102 counted on any Senate of the other party refusing nominees. Real ones confirm about three in four, so the tests now build a Senate that is hostile to that governor as well. What they check is unchanged.
 
+## A file on People opens at once (2027-01-02)
+- A name pressed on the People page drew the whole page again before its file came into view: on a slow computer half a second and more with the file below the screen. It now opens beside the list directly (`S80quick`, ch80.js, asked by `openPro`). Closing it gives the place back however slow the computer is (from the rules round). Tests: tests/launcher-people-file-1229.test.js.
+- Office: a last name under a small face ("Rasmuss / en") is no longer broken; the column grows to the word.
+- The hosted browser run is shared by two machines, because one needed 39 to 45 of its 45 minutes. Every file still runs, once (tests/browser-parts.test.js).
+
 ## No words past the right edge (2027-01-02)
 - Energy's headline wraps when it is long (it was held on one line and ran off the edge at 1138x613 in 14 states and at 778x745 in 30), and Executive's line about the weakest department wraps so "Open the governor's file" stays whole. Source: tools/scenes/back-css.py. Test: tests/launcher-words-inside-0102.test.js measures the words of every page in five states at both sizes.
 - Stories: below 1600 wide the facts under the headline ran over the bright part of the picture ("they choose" stood cream on a cream post). The shade now reaches as far as the words; the same test file measures contrast at five sizes.

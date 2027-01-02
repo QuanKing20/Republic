@@ -350,7 +350,7 @@
         if (hint) hint.hidden = true;
         slot.dataset.mode = "drawer"; slot.dataset.r80Sel = String(sm.id); release();
         // A press that redrew the page (a card, a leader) lands here: once the page has settled, bring the file into view.
-        if (S.seen !== sm.id) { const id3 = sm.id, /* the page is short while it is redrawn, so the place is the one at the press */ from = pressedAt && Date.now() - pressedAt.t < 1500 ? pressedAt.y : S.scrollY != null ? S.scrollY : placeNow(); bring = () => { const w = document.querySelector("main.view[data-screen='People'] .r80-ws"), sl = w && w.querySelector('[data-r80-dyn="doss"]'); if (sl && sl.dataset.r80Sel === String(id3) && sl.querySelector(".drawer")) showFile(w, sl, from); }; /* at once, below, and again a frame later when the page has its height: on a slow computer that frame took a second and more, with the file out of sight */ requestAnimationFrame(bring); }
+        if (S.seen !== sm.id) { const id3 = sm.id, /* the page is short while it is redrawn, so the place is the one at the press */ from = pressedAt && Date.now() - pressedAt.t < 10000 ? pressedAt.y : S.scrollY != null ? S.scrollY : placeNow(); bring = () => { const w = document.querySelector("main.view[data-screen='People'] .r80-ws"), sl = w && w.querySelector('[data-r80-dyn="doss"]'); if (sl && sl.dataset.r80Sel === String(id3) && sl.querySelector(".drawer")) showFile(w, sl, from); }; /* at once, below, and again a frame later when the page has its height: on a slow computer that frame took a second and more, with the file out of sight */ requestAnimationFrame(bring); }
         S.seen = sm.id;
       } else {
         if (hint) hint.hidden = false;
@@ -485,6 +485,13 @@
     if (!dir.querySelector(".r80-ws")) mount(dir);
     const ws = dir.querySelector(".r80-ws"); if (force) ws.dataset.r80Sig = ""; update(dir, ws);
   }
+  /* On the People page every name opens the file beside the list at once, without drawing the whole page again: on a slow computer the redraw took
+     half a second and more, and the file stood off the screen until it was done. Answers false where the page has to be drawn (another page, help or a menu open, nobody by that number). */
+  window.S80quick = id => {
+    const ws = typeof tab !== "undefined" && tab === "People" && !HLP && !MNU && document.querySelector("main.view[data-screen='People'] .r80-ws");
+    if (!ws || !who(Number(id)) || !ws.querySelector('[data-r80-dyn="doss"] .r80-nodoss')) return false;
+    openDesk(ws, id); return true;
+  };
   window.S80open = id => {
     const ws = document.querySelector("main.view[data-screen='People'] .r80-ws");
     if (ws && typeof tab !== "undefined" && tab === "People" && ws.querySelector('[data-r80-dyn="doss"] .r80-nodoss')) { openDesk(ws, id); return; }
