@@ -13,12 +13,15 @@ function career(cfg) {
 }
 const start = (st = "PA", sd = 7, pt = "R") => career({ st, pt, sd, nm: "Nora Whitlock", age: 45 });
 const gov = (st, sd, pt) => { const r = start(st, sd, pt); r(`setExec("gov",G.me,"defeated");G.me.tm=1;G.off=1;syncSeat();exStale();officeStaffing();G.mm=[]`); return r; };
+// Since 2027-01-02 a Senate of the other party confirms about three in four names, as real ones do (docs/research/cabinet-and-attorney-general.md), so a refusal needs a Senate that is at odds with this governor as well:
+// every member of the other party, well to its side, and on bad terms with them.
+const HOSTILE = `members("SS").forEach(m=>{if(!m.P){m.p="D";m.ideo=-.9;m.rel=-70}});G.ld.SS.maj="D";for(const a of ags("S")){a.head=null;openNom("S",a)}`;
 const J = (r, c) => JSON.parse(r(`JSON.stringify((()=>{${c}})())`));
 
 test("staff send only names with the votes, and say which posts they leave and why", () => {
   let left = 0, sent = 0;
   for (const sd of [5, 6, 7, 8]) {
-    const r = gov("PA", sd, "R"); r(`members("SS").forEach(m=>{if(!m.P)m.p="D"});G.ld.SS.maj="D";for(const a of ags("S")){a.head=null;openNom("S",a)}`);
+    const r = gov("PA", sd, "R"); r(HOSTILE);
     const before = J(r, `return G.ex.nom.filter(n=>n.l=="S"&&n.st=="pick"&&!n.jud).length`);
     const out = J(r, `const x=staffFill("S");return{x,open:G.ex.nom.filter(n=>n.l=="S"&&n.st=="pick"&&!n.jud).length,cross:ags("S").filter(a=>{const h=headOf(a);return h&&h.p!=="R"}).length}`);
     assert.ok(before >= 5); assert.deepEqual(out.x.no, [], "staff walked a nominee into a defeat they could count");
@@ -64,7 +67,7 @@ test("money the committee holds is shown at the top", () => {
 const h = r(`dossierRibbonH(50)`); assert.match(h, /\$26k/);
 });
 test("a call about a nominee goes to someone who can be moved and says what it changed", () => {
-  const r = gov("PA", 7, "R"); r(`members("SS").forEach(m=>{if(!m.P)m.p="D"});G.ld.SS.maj="D";for(const a of ags("S")){a.head=null;openNom("S",a)}`);
+  const r = gov("PA", 7, "R"); r(HOSTILE);
   const o = J(r, `const n=G.ex.nom.find(n=>n.l=="S"&&n.st=="pick"&&!n.jud),no=members("SS").filter(m=>!m.P).map(m=>({id:m.id,x:nomV(m,n.cands[0],"S",false).x})).filter(z=>z.x<=0).sort((a,b)=>b.x-a.x);return[pnClose(n.cands[0],"S"),no.map(z=>z.id),no.length]`);
   assert.ok(o[2] > 1); assert.equal(o[0][0], o[1][0]); assert.equal(o[0].length, o[2]);
 });

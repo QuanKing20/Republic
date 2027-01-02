@@ -334,7 +334,7 @@
     let hint = slot.querySelector(".r80-nodoss");
     if (!hint) { slot.insertAdjacentHTML("afterbegin", eh); cache.doss = eh; hint = slot.querySelector(".r80-nodoss"); }
     else if (cache.doss !== eh) { hint.outerHTML = eh; cache.doss = eh; hint = slot.querySelector(".r80-nodoss"); }
-    let dr = slot.querySelector(".drawer");
+    let dr = slot.querySelector(".drawer"), bring = null;
     if (sm && (ext || dr)) {
       if (ext || !(dr && slot.dataset.r80Sel === String(sm.id))) {
         const parked = slot.querySelector(".r80-drawer-parked"); if (parked) parked.remove();
@@ -350,7 +350,7 @@
         if (hint) hint.hidden = true;
         slot.dataset.mode = "drawer"; slot.dataset.r80Sel = String(sm.id); release();
         // A press that redrew the page (a card, a leader) lands here: once the page has settled, bring the file into view.
-        if (S.seen !== sm.id) { const id3 = sm.id, /* the page is short while it is redrawn, so the place is the one at the press */ from = pressedAt && Date.now() - pressedAt.t < 1500 ? pressedAt.y : S.scrollY != null ? S.scrollY : placeNow(); requestAnimationFrame(() => { const w = document.querySelector("main.view[data-screen='People'] .r80-ws"), sl = w && w.querySelector('[data-r80-dyn="doss"]'); if (sl && sl.dataset.r80Sel === String(id3) && sl.querySelector(".drawer")) showFile(w, sl, from); }); }
+        if (S.seen !== sm.id) { const id3 = sm.id, /* the page is short while it is redrawn, so the place is the one at the press */ from = pressedAt && Date.now() - pressedAt.t < 1500 ? pressedAt.y : S.scrollY != null ? S.scrollY : placeNow(); bring = () => { const w = document.querySelector("main.view[data-screen='People'] .r80-ws"), sl = w && w.querySelector('[data-r80-dyn="doss"]'); if (sl && sl.dataset.r80Sel === String(id3) && sl.querySelector(".drawer")) showFile(w, sl, from); }; /* at once, below, and again a frame later when the page has its height: on a slow computer that frame took a second and more, with the file out of sight */ requestAnimationFrame(bring); }
         S.seen = sm.id;
       } else {
         if (hint) hint.hidden = false;
@@ -379,6 +379,7 @@
       const b = ws.querySelector(q);
       if (b && b.dataset.r80Row) focusRow(b); else if (b) b.focus({ preventScroll: true }); else if (keep[0] === "row" && fillRaf) pendingFocus = q;
     }
+    if (bring) bring();
   }
   function clearDesk(ws) {
     PPF = "all"; PRF = "all"; PSORT = "role"; PQ = ""; S.hist = "all"; S.grp = { k: "all", id: null };

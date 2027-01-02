@@ -73,6 +73,20 @@ test("a career moved from PLAY-FEDERALIS by Export and Import shows the same 15 
   } finally { await b.close(); g.server.close(); g.server.closeAllConnections(); }
 });
 
+// 2027-01-02: online, one of the two pages marked the small words of the Stories heading just before the heading was put away, the other just after.
+test("words in the heading that Stories puts away end unmarked, whichever came first", { skip: !chromium }, async () => {
+  const b = await chromium.launch(), errs = [];
+  try {
+    const p = await open(await b.newContext({ viewport: { width: 1440, height: 900 } }), FILE, errs); await begin(p, { st: "OH", pt: "D", sd: 5, nm: "Dana Whitfield" }, 5);
+    await p.evaluate(() => { tab = "Stories"; render(); }); await p.waitForSelector("main.view .ch67-orig .story-command-stats small", { state: "attached" });
+    const left = await p.evaluate(async () => {
+      const o = document.querySelector(".ch67-orig"), m = o.parentElement, s = o.querySelector(".story-command-stats small"); s.classList.add("ch79-readable", "ch79-sans"); o.remove(); m.append(o);
+      for (let i = 0; i < 6; i++) await new Promise(r => requestAnimationFrame(r)); return [o.hidden, s.className.trim(), o.isConnected];
+    });
+    assert.deepEqual(left, [true, "", true]); assert.deepEqual(errs, []);
+  } finally { await b.close(); }
+});
+
 test("a career begun in the older index.html keeps every face, and a new career there is cast", { skip: !chromium }, async () => {
   const c = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), "rp-old-")), { viewport: { width: 1440, height: 900 } }), errs = [];
   try {
