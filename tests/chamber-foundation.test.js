@@ -38,7 +38,7 @@ function previewEnv(search = "", seeded = {}, lanes) {
 
 test("Opening C lock pins the exact #266 files, plate and palette without repainting Opening C", () => {
  const lock = JSON.parse(read("opening-c-lock.json"));
- assert.equal(lock.schema, "republic.opening-c-lock/1");
+ assert.equal(lock.schema, "federalis.opening-c-lock/1");
  assert.equal(lock.pr, 266);
  assert.equal(lock.commit, "9c2b61e0a7c558863b8dfaa62545a84e3a303156");
  assert.equal(lock.status, "approved_artistic_reference");
@@ -109,7 +109,7 @@ test("#285 carry decision is offered on the Office desk and resolves through the
 
 test("Chamber adapter boundary registers themes and views, applies scoped styles and restores the DOM exactly", () => {
  const { C } = adapterSandbox();
- assert.equal(C.SCHEMA, "republic.chamber-adapter/1");
+ assert.equal(C.SCHEMA, "federalis.chamber-adapter/1");
  assert.deepEqual(plain(C.TOKENS), { paper: "#10151c", panel: "#1b2128", ink: "#fff4d9", soft: "#d3cabb", line: "#59554e", accent: "#f4cd85", inverse: "#261a10", serif: 'Georgia,"Times New Roman",serif', sans: '"Segoe UI",Arial,sans-serif' });
  assert.deepEqual(plain(C.HOSTS), ["office", "elections", "press", "poll", "legislature", "executive", "night"]);
  assert.deepEqual(plain(C.listThemes().map(t => t.id)), ["foundation", "chamber-a", "chamber-b"]);
@@ -185,7 +185,7 @@ test("V5 preview exposes eight ordered fields, compare09 storage isolation and f
  });
  for (const k of Object.keys(P.presets)) { const q = previewEnv("?look=" + k).P; for (const f of q.fields) assert.equal(q[f], q.presets[k][q.fields.indexOf(f)], k + " " + f); }
  assert.deepEqual(plain([...P.fields.map(k => P[k])]), plain(P.presets.dusk));
- assert.equal(P.namespace, "republic.compare09.");
+ assert.equal(P.namespace, "federalis.compare09.");
  for (const [qs, want] of [["?theme=foundation", "foundation"], ["?theme=chamber", "foundation"], ["?chamber=ch", "foundation"], ["?theme=original", "original"], ["?theme=off", "original"], ["?theme=bad", "foundation"], ["?theme=chamber-a", "chamber-a"], ["?theme=chamber01-b", "chamber-b"], ["?chamber=a", "chamber-a"], ["?chamber=b", "chamber-b"]]) assert.equal(previewEnv(qs).P.theme, want, qs);
  const lanesQ = previewEnv("?look=original&elections=D&press=C&theme=chamber-b").P;
  assert.equal(lanesQ.elections, "D"); assert.equal(lanesQ.press, "C"); assert.equal(lanesQ.theme, "chamber-b");
@@ -194,40 +194,40 @@ test("V5 preview exposes eight ordered fields, compare09 storage isolation and f
  const q = previewEnv("?look=original&theme=foundation&leg=A&elections=C&night=b&executive=B").P;
  assert.equal(q.opening, "original"); assert.equal(q.theme, "foundation"); assert.equal(q.legislature, "A"); assert.equal(q.elections, "C"); assert.equal(q.night, "B"); assert.equal(q.executive, "b");
  assert.equal(previewEnv("").P.lanes.theme.status, "integrated_in_preview"); assert.equal(previewEnv("").P.lanes.art.status, "integrated_in_preview");
- assert.equal(previewEnv("", {}, { schema: "republic.chamber-lanes/1", theme: { status: "ready" } }).P.lanes.theme.status, "ready");
+ assert.equal(previewEnv("", {}, { schema: "federalis.chamber-lanes/1", theme: { status: "ready" } }).P.lanes.theme.status, "ready");
 });
 
 test("compare09 storage and explicit imports leave normal, compare08, compare07, compare06 and compare05 untouched", () => {
  const { P, storage, store } = previewEnv("", { rps1: "normal" });
- for (const ns of ["compare05", "compare06", "compare07", "compare08"]) store.set("republic." + ns + ".rps1", ns);
+ for (const ns of ["compare05", "compare06", "compare07", "compare08"]) store.set("federalis." + ns + ".rps1", ns);
  assert.equal(storage.getItem("rps1"), null);
  storage.setItem("rps1", "new"); storage.removeItem("rps1");
- for (const ns of ["compare05", "compare06", "compare07", "compare08"]) assert.equal(store.get("republic." + ns + ".rps1"), ns);
- assert.equal(store.get("rps1"), "normal"); assert.equal(store.get("republic.compare09.rps1"), undefined);
+ for (const ns of ["compare05", "compare06", "compare07", "compare08"]) assert.equal(store.get("federalis." + ns + ".rps1"), ns);
+ assert.equal(store.get("rps1"), "normal"); assert.equal(store.get("federalis.compare09.rps1"), undefined);
  const seeded = {
-  "republic.compare08.rps1": "save-v4", "republic.compare08.rpm1": JSON.stringify({ nm: "V4 Preview Career", off: "State Representative", when: "Q2 2027", ts: 1 }),
-  "republic.compare07.rps2": "save-v3", "republic.compare07.rpm2": JSON.stringify({ nm: "V3 Preview Career", off: "State Representative", when: "Q2 2027", ts: 2 }),
-  "republic.compare06.rps3": "save-v2", "republic.compare06.rpm3": JSON.stringify({ nm: "V2 Preview Career", off: "State Representative", when: "Q3 2027", ts: 3 }),
-  "republic.compare05.rpsA": "save-v1", "republic.compare05.rpmA": JSON.stringify({ nm: "Earlier Preview Career", off: "State Senator", when: "Q3 2028", ts: 4 })
+  "federalis.compare08.rps1": "save-v4", "federalis.compare08.rpm1": JSON.stringify({ nm: "V4 Preview Career", off: "State Representative", when: "Q2 2027", ts: 1 }),
+  "federalis.compare07.rps2": "save-v3", "federalis.compare07.rpm2": JSON.stringify({ nm: "V3 Preview Career", off: "State Representative", when: "Q2 2027", ts: 2 }),
+  "federalis.compare06.rps3": "save-v2", "federalis.compare06.rpm3": JSON.stringify({ nm: "V2 Preview Career", off: "State Representative", when: "Q3 2027", ts: 3 }),
+  "federalis.compare05.rpsA": "save-v1", "federalis.compare05.rpmA": JSON.stringify({ nm: "Earlier Preview Career", off: "State Senator", when: "Q3 2028", ts: 4 })
  };
  const env = previewEnv("", seeded);
  const slots = plain([...env.P.previousSlots()]);
- assert.deepEqual(slots.map(s => s.ns), ["republic.compare08.", "republic.compare07.", "republic.compare06.", "republic.compare05."]);
+ assert.deepEqual(slots.map(s => s.ns), ["federalis.compare08.", "federalis.compare07.", "federalis.compare06.", "federalis.compare05."]);
  assert.deepEqual(slots.map(s => s.slot), ["1", "2", "3", "A"]);
  assert.equal(slots[0].label, "V4 preview (compare08)"); assert.equal(slots[1].label, "V3 preview (compare07)"); assert.equal(slots[2].label, "V2 preview (compare06)"); assert.equal(slots[3].label, "Earlier preview (compare05)");
- for (const [ns, slot, prefix] of [["republic.compare08.", "1", "08"], ["republic.compare07.", "2", "07"], ["republic.compare06.", "3", "06"], ["republic.compare05.", "A", "05"]]) {
+ for (const [ns, slot, prefix] of [["federalis.compare08.", "1", "08"], ["federalis.compare07.", "2", "07"], ["federalis.compare06.", "3", "06"], ["federalis.compare05.", "A", "05"]]) {
   assert.equal(env.P.importPrevious(ns, slot), true);
-  assert.equal(env.store.get("republic.compare09.rps" + slot), seeded[ns + "rps" + slot]);
-  assert.equal(env.store.get("republic.compare09.rpm" + slot), seeded[ns + "rpm" + slot]);
-  assert.equal(env.store.get("republic.compare" + prefix + ".rps" + slot), seeded[ns + "rps" + slot]);
+  assert.equal(env.store.get("federalis.compare09.rps" + slot), seeded[ns + "rps" + slot]);
+  assert.equal(env.store.get("federalis.compare09.rpm" + slot), seeded[ns + "rpm" + slot]);
+  assert.equal(env.store.get("federalis.compare" + prefix + ".rps" + slot), seeded[ns + "rps" + slot]);
  }
- assert.equal(env.P.importPrevious("republic.compare09.", "1"), false);
- assert.equal(env.store.get("republic.compare09.rps1"), "save-v4", "current namespace is not an import source copy");
+ assert.equal(env.P.importPrevious("federalis.compare09.", "1"), false);
+ assert.equal(env.store.get("federalis.compare09.rps1"), "save-v4", "current namespace is not an import source copy");
 });
 
 test("builder composes V5 from exact pins, integrates #284/#285 and transfers released Chamber 01/02 lanes", () => {
  const b = read("build.py"), lock = JSON.parse(read("opening-c-lock.json")), lanes = JSON.parse(read("lane-handoffs.json"));
- assert.equal(lanes.schema, "republic.chamber-lanes/1");
+ assert.equal(lanes.schema, "federalis.chamber-lanes/1");
  assert.equal(lanes.theme.status, "integrated_in_preview"); assert.equal(lanes.art.status, "integrated_in_preview");
  assert.equal(lanes.theme.pr, 287); assert.equal(lanes.theme.observedHead, "529e9109adaa7ffd057e1694889d9330bdd1f69c");
  assert.equal(lanes.art.pr, 289); assert.equal(lanes.art.observedHead, "839fbfa1567f5dee7275219ed57f3c6d14489b67");
@@ -251,8 +251,8 @@ test("builder composes V5 from exact pins, integrates #284/#285 and transfers re
  assert.match(b, /Branch screens\.js differs from #285 carry fix/);
  assert.match(b, /chamber-lanes\.js/);
  assert.match(b, /chamber-adapter\.js/);
- assert.match(b, /'preview': 'republic\.compare09\.'/);
- assert.match(b, /'previousPreviews': \['republic\.compare08\.', 'republic\.compare07\.', 'republic\.compare06\.', 'republic\.compare05\.'\]/);
+ assert.match(b, /'preview': 'federalis\.compare09\.'/);
+ assert.match(b, /'previousPreviews': \['federalis\.compare08\.', 'federalis\.compare07\.', 'federalis\.compare06\.', 'federalis\.compare05\.'\]/);
  assert.match(b, /<script src="src\/chamber-lanes\.js"><\/script>\\n<script src="src\/preview\.js"><\/script>/);
  assert.match(b, /for n in \['opening', 'elections', 'media', 'chamber-adapter', 'install', 'chamber-art'\]/);
  assert.match(b, /for n in \['proto', 'opening', 'elections', 'media', 'night', 'chamber-foundation', 'chamber01', 'chamber-art', 'preview', 'comparison-v5'\]/);
@@ -314,7 +314,7 @@ test("gallery is static escaped-DOM, names the lock and released lane transfers,
  assert.match(s, /Scene art alternatives \(Freebuff 2, PR #289 <code>839fbfa1<\/code>\): integrated/);
  assert.ok(s.includes('id="chamber01-grid"') && s.includes('id="chamber02-grid"'), "gallery grids for transferred lanes");
  assert.match(s, /"chamber-a-office\.jpg"/); assert.match(s, /"chamber-b-office\.jpg"/); assert.match(s, /"elections-D\.jpg"/); assert.match(s, /"poll-D\.jpg"/);
- assert.match(s, /republic\.compare09/); for (const ns of ["compare08", "compare07", "compare06", "compare05"]) assert.ok(s.includes(ns), ns);
+ assert.match(s, /federalis\.compare09/); for (const ns of ["compare08", "compare07", "compare06", "compare05"]) assert.ok(s.includes(ns), ns);
  assert.match(s, /<dialog id="dialog" aria-label="Screenshot">/);
  assert.equal((s.match(/<dialog /g) || []).length, 1);
  assert.doesNotMatch(s, /innerHTML\s*=|insertAdjacentHTML|eval\(/);
@@ -325,7 +325,7 @@ test("gallery is static escaped-DOM, names the lock and released lane transfers,
  assert.match(i, /Chamber\.syncViews\(viewChoices\(\), document\)/);
  assert.match(i, /n\.textContent = parts\.join\(" "\)/);
  assert.doesNotMatch(i, /lanes-note[^;]*innerHTML/);
- assert.match(b, /'republic-graphics-comparison-v5'/);
+ assert.match(b, /'federalis-graphics-comparison-v5'/);
  assert.match(b, /sources\['lanes'\]\['theme'\]\['status'\] == 'integrated_in_preview'/);
  assert.match(b, /sources\['chamber01Integration'\]\['pr'\] == 287/); assert.match(b, /sources\['chamber02Integration'\]\['pr'\] == 289/);
  assert.match(b, /for ch in \['chamber-a-office', 'chamber-b-office', 'elections-D', 'elections-E', 'press-C', 'press-D', 'poll-C', 'poll-D'\]/);
@@ -334,7 +334,7 @@ test("gallery is static escaped-DOM, names the lock and released lane transfers,
  assert.match(b, /sources\['openingC'\]\['commit'\] == sources\['pins'\]\['266'\]/);
  assert.match(b, /for m in presets:/); assert.match(b, /foundation-\{page\}/);
  assert.match(b, /ZipFile\(dest, 'x'\)/);
- assert.ok(v.includes('"republic-graphics-comparison-v5"'));
+ assert.ok(v.includes('"federalis-graphics-comparison-v5"'));
  assert.match(v, /m\.inputs\.lanes\.theme\.status, "integrated_in_preview"/);
  assert.match(v, /m\.inputs\.chamber01Integration\.pr, 287/); assert.match(v, /m\.inputs\.chamber02Integration\.pr, 289/);
  assert.match(v, /chamber-a-office.*chamber-b-office/); assert.match(v, /hashes, 118 images/);
@@ -344,7 +344,7 @@ test("gallery is static escaped-DOM, names the lock and released lane transfers,
  assert.match(v, /carry decision visible in extracted build/);
  assert.match(v, /\[4, 1, 5, 3, 3, 2, 6\]/);
  assert.match(v, /a\[data-chamber01\]/); assert.match(v, /a\[data-chamber02\]/);
- assert.match(c, /republic-graphics-comparison-v5/);
+ assert.match(c, /federalis-graphics-comparison-v5/);
  assert.match(c, /\[1280, 720, 1, "dusk"\], \[1440, 900, 1, "studio"\], \[1920, 1080, 1, "ink"\], \[2560, 1600, 1\.25, "original"\]/);
  assert.match(c, /Opening C must stay pixel\/style-identical/);
  assert.match(c, /Opening C must stay style-identical with Chamber 01 themes/);
@@ -355,6 +355,6 @@ test("gallery is static escaped-DOM, names the lock and released lane transfers,
  assert.match(c, /compare08.*compare07.*compare06.*compare05/);
  assert.match(c, /campaign actions visible above command bar at 1280/);
  assert.match(c, /axe\.run/);
- assert.match(read("contrast.cjs"), /republic-comparison-contrast-v5/);
+ assert.match(read("contrast.cjs"), /federalis-comparison-contrast-v5/);
  assert.match(read("contrast.cjs"), /"original","A","B","C","D","E"/); assert.match(read("contrast.cjs"), /"foundation","chamber-a","chamber-b"/);
 });

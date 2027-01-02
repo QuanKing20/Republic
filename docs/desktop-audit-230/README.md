@@ -43,10 +43,10 @@ budget still needs the House and Senate.
 | Six mandatory careers | `node tools/qa/gui/career-interface.js` | `accepted: true` at `b569785e`; CA 12 modes 0–2 four agreements each, OH 8 modes 0–2 one each |
 | Desktop acceptance | `node tools/qa/probe-desktop-acceptance.js --sizes=1920x1080` | **64 / 64 checks**, 0 failures |
 | Interaction audit | `node tools/audit-m16.js` | 0 defects, 0 overflow |
-| Package acceptance | `node tools/qa/package-acceptance.js --zip=dist/Republic.zip --browsers=chromium` | **PASS 6/6** (588 entries, offline restart, 1,451,192 characters identical) |
+| Package acceptance | `node tools/qa/package-acceptance.js --zip=dist/Federalis.zip --browsers=chromium` | **PASS 6/6** (588 entries, offline restart, 1,451,192 characters identical) |
 | Save-integrity evidence | `node tools/qa/save/gov-integrity.js` | 10 promotion, 5 stale, 18 cycle and 3 career cases; `rejects: []`, `maxDiff: 0` |
 
-**Playable ZIP:** `dist/Republic.zip`, 588 files, 14,607,768 bytes,
+**Playable ZIP:** `dist/Federalis.zip`, 588 files, 14,607,768 bytes,
 `sha256 7d4ee6f4bb2a1f7dd109d4ed1527e10255431769825b021a342af81376f04c4f`.
 The archive is spoiler-free (built by `tools/package.js`; tests, tools, docs and legacy are excluded).
 

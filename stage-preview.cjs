@@ -10,7 +10,7 @@ assert(!fs.lstatSync(dst).isSymbolicLink());
 assert(!fs.realpathSync(src).startsWith(fs.realpathSync(__dirname)+path.sep),"Use a source outside this worktree");
 const profile="tools/runtime-profile/";
 const list=JSON.parse(fs.readFileSync(path.join(src,profile+"inventory.json")));
-const expected=new Set([...Object.keys(list),"READ-ME.txt","START-REPUBLIC.cmd","ROLLBACK.cmd",...["launch.cjs","desktop.cjs","inventory.json"].map(v=>profile+v)]);
+const expected=new Set([...Object.keys(list),"READ-ME.txt","START-FEDERALIS.cmd","ROLLBACK.cmd",...["launch.cjs","desktop.cjs","inventory.json"].map(v=>profile+v)]);
 function walk(root,rel=""){
  const result=[];
  for(const f of fs.readdirSync(path.join(root,rel),{withFileTypes:true})){

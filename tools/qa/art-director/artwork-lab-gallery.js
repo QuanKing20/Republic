@@ -622,7 +622,7 @@ function refineSection(galleryAbs, base, refine) {
     return notCaptured(
       "Refinement candidates",
       REFINE,
-      "Run C:/Users/dquan/Projects/Republic/.venv/Scripts/python.exe tools/gpu/art_refine.py cycle, then ipadapter, dinov3, review and report."
+      "Run C:/Users/dquan/Projects/Federalis/.venv/Scripts/python.exe tools/gpu/art_refine.py cycle, then ipadapter, dinov3, review and report."
     );
   }
   const items = (refine.candidates || [])
@@ -956,9 +956,9 @@ const prefButtons = (id, kind) => `<div class="pref" data-id="${esc(id)}" data-k
 
 const PREFS_JS = `
 (function(){
-  // The studio's own key, in the studio's own store: republic.owner.prefs.v1 is not a game save key (rps*) and the game
+  // The studio's own key, in the studio's own store: federalis.owner.prefs.v1 is not a game save key (rps*) and the game
   // never reads it. Scenario frames serve their own memory-only storage, so this page is the only writer here.
-  var KEY='republic.owner.prefs.v1';
+  var KEY='federalis.owner.prefs.v1';
   function store(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
   function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}paint();}
   function paint(){
@@ -992,7 +992,7 @@ const PREFS_JS = `
       var o=store(),kinds={},counts={};
       document.querySelectorAll('.pref[data-id]').forEach(function(p){kinds[p.dataset.id]=p.dataset.kind||'frame';});
       Object.keys(o).forEach(function(id){var k=kinds[id]||'frame';counts[k]=(counts[k]||0)+1;});
-      var msg={schema:'republic.owner.prefs/1',at:new Date().toISOString(),revision:(document.body.dataset.revision||null),
+      var msg={schema:'federalis.owner.prefs/1',at:new Date().toISOString(),revision:(document.body.dataset.revision||null),
         evidence:(document.body.dataset.evidence||null),kinds:kinds,counts:counts,choices:o};
       var blob=new Blob([JSON.stringify(msg,null,1)],{type:'application/json'});
       var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='owner-preference.json';a.click();
@@ -1398,7 +1398,7 @@ function build({ base, out }) {
     `<div id="prefbar"><b>Your choices</b><span>Keep, not sure or no under any frame. Saved in this browser only and never sent anywhere.</span>
       <span><b id="prefCount">0</b> chosen</span><button id="prefExport" type="button">Export choices</button>
       <button id="prefClear" type="button">Clear</button></div>`,
-    `<h2 id="studio">Republic Visual Studio — the art where the game shows it</h2><div class="sec">${VS.studioSection({
+    `<h2 id="studio">Federalis Visual Studio — the art where the game shows it</h2><div class="sec">${VS.studioSection({
       base, faults: src.ingameFaults, next: src.next, study: src.study, judge: src.judge, ingame: src.ingame,
       h: { esc, num, kpi, prefButtons, pageAsset },
     })}</div>`,
@@ -1445,7 +1445,7 @@ function build({ base, out }) {
   const checked = links.checked, missing = links.missing, outside = links.outside;
 
   const summary = {
-    schema: "republic.art.lab.gallery/1",
+    schema: "federalis.art.lab.gallery/1",
     at: new Date().toISOString(),
     revision: REVISION,
     base: path.relative(ROOT, path.resolve(base)).split(path.sep).join("/") || ".",

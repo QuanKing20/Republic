@@ -1,7 +1,7 @@
 "use strict";
 // Opens a packaged build in a real browser and fails if anything it needs does not load: any script, stylesheet, picture or font (HTTP error or
 // failed request), any "Portrait unavailable" placeholder in the character creator, any file under src/ or assets/ missing from the launcher's
-// inventory, a launcher that does not answer, or a zip without the Windows copy of Node. Usage: node tools/qa/check-zip.js <Republic.zip | extracted folder>
+// inventory, a launcher that does not answer, or a zip without the Windows copy of Node. Usage: node tools/qa/check-zip.js <Federalis.zip | extracted folder>
 const fs = require("fs"), path = require("path"), os = require("os"), cp = require("child_process");
 async function checkDir(dir, { log = console.log, port = 47940 } = {}) {
   const problems = [], prof = path.join(dir, "tools", "runtime-profile"), inv = JSON.parse(fs.readFileSync(path.join(prof, "inventory.json"), "utf8"));
@@ -51,7 +51,7 @@ async function main() {
   const arg = process.argv[2]; if (!arg) { console.error("usage: node tools/qa/check-zip.js <zip|folder>"); process.exit(2); }
   let dir = arg;
   if (/\.zip$/i.test(arg)) {
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "republic-zip-")); process.platform === "win32" ? cp.execFileSync(path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe"), ["-xf", path.resolve(arg), "-C", tmp]) : cp.execFileSync("unzip", ["-q", path.resolve(arg), "-d", tmp]);
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "federalis-zip-")); process.platform === "win32" ? cp.execFileSync(path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe"), ["-xf", path.resolve(arg), "-C", tmp]) : cp.execFileSync("unzip", ["-q", path.resolve(arg), "-d", tmp]);
     dir = tmp; for (let i = 0; i < 3 && !fs.existsSync(path.join(dir, "tools", "runtime-profile")); i++) { const sub = fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDirectory()); if (sub.length !== 1) break; dir = path.join(dir, sub[0].name); } // the one folder inside the zip, whatever it is called
   }
   const problems = await checkDir(path.resolve(dir));

@@ -54,7 +54,7 @@ test("an order struck down in court costs a President a quarter of what it costs
   assert.equal(hit(1), -2.2); assert.equal(hit(2), +(-0.55 * game(2).run("PRESW")).toFixed(2));
 });
 test("a career saved under the old setting keeps the size of everything that already happened", () => {
-  const g = game(2); g.run('G.pub=[{q:G.n.q,k:"law",w:-7,t:"old law",m:3.5},{q:G.n.q,k:"ethics",w:-10.5,t:"old finding",m:3.5}]'); const before = g.run("JSON.stringify(G.pub)");
+  const g = game(2); g.run('syncSeat();setExec("pres",G.me);G.pub=[{q:G.n.q,k:"law",w:-7,t:"old law",m:3.5},{q:G.n.q,k:"ethics",w:-10.5,t:"old finding",m:3.5}]'); const before = g.run("JSON.stringify(G.pub)");
   assert.ok(g.run("loadText(saveText())")); assert.equal(g.run("JSON.stringify(G.pub)"), before); assert.ok(Math.abs(g.run("ethicsStanding()") + 3) < .01);
 });
 test("the second-term measurement lets a President serve a full term before the vote", () => {

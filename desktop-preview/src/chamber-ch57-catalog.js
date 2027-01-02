@@ -1,6 +1,6 @@
 /* CH57 versioned catalog v2: append-only additions over the frozen base library. */
 const CH57_CATALOG={
- "schema": "republic-portrait-catalog/2",
+ "schema": "federalis-portrait-catalog/2",
  "version": 2,
  "baseVersion": 1,
  "baseCount": 100,

@@ -98,7 +98,7 @@ jobs:
   integrated-sequential:
     if: >-
       (github.event_name == 'workflow_dispatch' && inputs.mode == 'integrated') ||
-      (vars.REPUBLIC_SEQUENTIAL_QA == 'true' &&
+      (vars.FEDERALIS_SEQUENTIAL_QA == 'true' &&
       (github.event_name == 'push' || (github.event_name == 'pull_request' &&
       (contains(github.event.pull_request.labels.*.name, 'integrated-qa') || github.head_ref == 'work/desktop-next-1214' || github.head_ref == 'work/desktop-integration-e496' || github.head_ref == 'chatgpt/next-sprint-infrastructure'))))
     runs-on: ubuntu-latest
@@ -127,7 +127,7 @@ jobs:
           retention-days: 7
   integrated-parallel:
     if: >-
-      vars.REPUBLIC_SEQUENTIAL_QA != 'true' &&
+      vars.FEDERALIS_SEQUENTIAL_QA != 'true' &&
       (github.event_name == 'push' || (github.event_name == 'pull_request' &&
       (contains(github.event.pull_request.labels.*.name, 'integrated-qa') || github.head_ref == 'work/desktop-next-1214' || github.head_ref == 'work/desktop-integration-e496' || github.head_ref == 'chatgpt/next-sprint-infrastructure')))
     uses: ./.github/workflows/distributed-simulation.yml
@@ -150,7 +150,7 @@ jobs:
     steps:
       - name: Require the selected simulation path to pass
         env:
-          SEQUENTIAL_SELECTED: ${{ github.event_name == 'workflow_dispatch' || vars.REPUBLIC_SEQUENTIAL_QA == 'true' }}
+          SEQUENTIAL_SELECTED: ${{ github.event_name == 'workflow_dispatch' || vars.FEDERALIS_SEQUENTIAL_QA == 'true' }}
           SEQUENTIAL_RESULT: ${{ needs.integrated-sequential.result }}
           PARALLEL_RESULT: ${{ needs.integrated-parallel.result }}
         shell: bash

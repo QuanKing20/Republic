@@ -5,7 +5,7 @@ changes. This note records what was read before the work and how each claim is m
 
 ## 1. Scope-aware reading instead of a parser
 
-Republic's scripts share one global scope, so a name can be both a global symbol and a local binding. JavaScript resolves
+Federalis's scripts share one global scope, so a name can be both a global symbol and a local binding. JavaScript resolves
 an identifier through the scope chain: a `const`, `let`, `var`, parameter, function/class declaration or `catch` binding
 in an enclosing scope shadows the global for that region. This is lexical, not dynamic (except `with` and `eval`, which
 this codebase does not use; checked with the dependency map: no `with (` and no `eval (` in `src/`).

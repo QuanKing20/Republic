@@ -37,7 +37,7 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright && npx playwright install --with-deps chromium
       - name: Real browser verification
         run: |
-          export REPUBLIC_PORTRAIT_COUNT=$(python -c 'import json;print(json.load(open("qa-report/portrait-catalog.json"))["preview_identities"])')
+          export FEDERALIS_PORTRAIT_COUNT=$(python -c 'import json;print(json.load(open("qa-report/portrait-catalog.json"))["preview_identities"])')
           node tools/portraits_ai/preview-browser.js qa-report/portrait-catalog-preview
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
@@ -74,5 +74,5 @@ jobs:
         run: |
           git add -- assets/portraits/
           git diff --cached --quiet && exit 0
-          git -c user.name="Republic portrait review" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Populate provisional audited painted portrait preview"
+          git -c user.name="Federalis portrait review" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Populate provisional audited painted portrait preview"
           git push origin HEAD:refs/heads/chatgpt/portrait-catalog-integration

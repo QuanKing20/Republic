@@ -36,7 +36,7 @@ async function run(opts) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const errors = [];
   page.on("pageerror", e => errors.push(String((e && e.message) || e).split("\n")[0]));
-  const report = { schema: "republic.save.nominee-browser/1", at: new Date().toISOString(), ...gitInfo(), url: GAME, cycles: [], errors, ok: false };
+  const report = { schema: "federalis.save.nominee-browser/1", at: new Date().toISOString(), ...gitInfo(), url: GAME, cycles: [], errors, ok: false };
   try {
     await page.goto(GAME);
     await page.waitForFunction(() => typeof newGame === "function" && typeof sv === "function" && typeof loadText === "function", null, { timeout: 30000 });

@@ -17,7 +17,7 @@ function compare(label,a,b){
  const g=newGame("OH","D",42);g.run("render=function(){}");for(let i=0;i<8;i++)g.run("tick(1)");
  const old=g.run("saveText()");for(let i=8;i<160;i++)g.run("tick(1)");const large=g.run("saveText()");
  assert.ok(large.length>5*1024*1024,"long career must exceed ordinary localStorage capacity");
- const dir=fs.mkdtempSync(path.join(os.tmpdir(),"republic-storage-ui-"));let ctx,server;const errors=[];
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),"federalis-storage-ui-"));let ctx,server;const errors=[];
  const start=async()=>{ctx=await chromium.launchPersistentContext(dir,{headless:true,args:["--no-sandbox"]});const p=ctx.pages()[0]||await ctx.newPage();p.on("pageerror",e=>errors.push(e.message));return p};
  const boot=async p=>{await p.goto(URL+"?storage=idb"+(WORKER?"&saveworker=1":""));await p.waitForFunction(()=>SB.ready&&!SB.busy)};
  try{
@@ -118,12 +118,12 @@ function compare(label,a,b){
   // Controlled fixture: another adapter writes a structurally valid but semantically invalid save.
   // Loading it must not grant the live older career authorization to overwrite the new record.
   const beforeFailure=await p.evaluate(()=>saveText());
-  const corrupt="{not a republic save}";
-  await p.evaluate(async text=>{const other=RepublicSaveStore.create();await other.write("2",text,{q:999})},corrupt);
+  const corrupt="{not a federalis save}";
+  await p.evaluate(async text=>{const other=FederalisSaveStore.create();await other.write("2",text,{q:999})},corrupt);
   assert.equal(await p.evaluate(()=>saveBrowserLoad("2")),false);
   compare("failed semantic load preserves current career",beforeFailure,await p.evaluate(()=>saveText()));
   assert.equal(await p.evaluate(()=>sv("2",1)),false,"failed load must not authorize a stale write");
-  const retained=await p.evaluate(async()=> (await RepublicSaveStore.create().read("2")).text);
+  const retained=await p.evaluate(async()=> (await FederalisSaveStore.create().read("2")).text);
   assert.equal(retained,corrupt,"newer committed record must remain untouched");
   console.log("STORAGE UI:",JSON.stringify({chars:large.length,...m,legacyPreserved:true,failedQuitPreserved:true,queuedWrites:true,exactRestart:true,failedLoadCannotAuthorizeWrite:true}));
  }finally{if(ctx)await ctx.close();if(server)await new Promise(ok=>server.close(ok));fs.rmSync(dir,{recursive:true,force:true})}

@@ -3,13 +3,13 @@ Exact #455 V4 successor. The default Institutional Chamber and Floor Operations 
 ## Reproduce
 From exact checkout and original CH110 input documented in README-v2:
 ```
-python tools/combined/build-v5.py /path/to/Republic-CH110-Integrated-Desktop.zip ../RepublicUnifiedV5
-node tools/combined/verify-v5.cjs /path/to/Republic-CH110-Integrated-Desktop.zip
-node tools/combined/v5-layout.cjs ../RepublicUnifiedV5 ../layout-shots
-node tools/combined/v4-continue.cjs ../RepublicUnifiedV5
-node tools/combined/restart-v2.cjs ../RepublicUnifiedV5 docs/tech-next/natural-walk.json restart.json
+python tools/combined/build-v5.py /path/to/Federalis-CH110-Integrated-Desktop.zip ../FederalisUnifiedV5
+node tools/combined/verify-v5.cjs /path/to/Federalis-CH110-Integrated-Desktop.zip
+node tools/combined/v5-layout.cjs ../FederalisUnifiedV5 ../layout-shots
+node tools/combined/v4-continue.cjs ../FederalisUnifiedV5
+node tools/combined/restart-v2.cjs ../FederalisUnifiedV5 docs/tech-next/natural-walk.json restart.json
 ```
-Set Playwright and CHROMIUM_EXECUTABLE per README-v2. Extract once and run START-REPUBLIC.cmd using Node 22+; close old instance first, same browser/47725 save origin, back up saves.
+Set Playwright and CHROMIUM_EXECUTABLE per README-v2. Extract once and run START-FEDERALIS.cmd using Node 22+; close old instance first, same browser/47725 save origin, back up saves.
 ## Independent tests
 - V4 exact previous runtime 0/4 new browser scenarios (3 missing choices; bookmarked A -> Designs B remained A). V5 4/4: OH 1280 default, CA 1920 bookmark B, OH 1440 bookmark A all five real Settings choices plus return to starting layout; independent bookmark A -> Designs B. 18 Settings-driven transitions, plus one Designs transition; verify actual DOM layout, selected value, Preview, exact full save/RNG, no fallback, horizontal overflow, broken images, HTTP/page errors. Captured 15 unique settled layout/state/width screenshots; inspected actual OH 1280 A/B. This is UI mode availability and consistency, not broad art-quality certification.
 - 142/142 focused Node 24.24; launcher activation and tamper rejection. V4 stale title save test 2/2 worker/rollback; actual process restart/rollback exact Q1/Q2. No new political changes; six legacy career scenarios from V3 not repeated. V4 root hosted checks four applicable passed, ten skipped.

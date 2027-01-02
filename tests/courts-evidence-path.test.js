@@ -6,7 +6,7 @@ test("Courts capture and review use the same tracked QA directory", () => {
   const tools = path.join(root, "tools/qa/courts-justice");
   const out = path.join(root, "QA/screenshots/courts-justice");
   const comment = cp.execFileSync(process.execPath, [path.join(tools,"comment.js")], {
-    encoding:"utf8", env:{...process.env, REPUBLIC_SHA:"test-sha"}
+    encoding:"utf8", env:{...process.env, FEDERALIS_SHA:"test-sha"}
   });
   const after = JSON.parse(fs.readFileSync(path.join(out,"after/manifest.json")));
   for (const shot of after.shots) {

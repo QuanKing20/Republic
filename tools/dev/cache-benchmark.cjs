@@ -5,10 +5,10 @@ const fs=require("node:fs"),os=require("node:os"),path=require("node:path"),cp=r
 const baselineArg=process.argv[2];
 if(!baselineArg){console.error("usage: node tools/dev/cache-benchmark.cjs /path/to/previous/guard.js");process.exit(2)}
 const baselinePath=path.resolve(baselineArg), candidatePath=path.join(__dirname,"guard.js");
-const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"republic-cache-bench-")),root=path.join(tmp,"repo");
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"federalis-cache-bench-")),root=path.join(tmp,"repo");
 const count=5000,size=160*1024,rounds=3;
 try{
-  fs.mkdirSync(root);process.env.REPUBLIC_RESOURCES=path.join(tmp,"resources");
+  fs.mkdirSync(root);process.env.FEDERALIS_RESOURCES=path.join(tmp,"resources");
   const before=require(baselinePath),after=require(candidatePath);
   const git=(...args)=>{const r=cp.spawnSync("git",args,{cwd:root,encoding:"utf8",windowsHide:true,timeout:180000});assert.equal(r.status,0,r.stderr)};
   git("init","-q");fs.mkdirSync(path.join(root,"fixture"));

@@ -236,11 +236,11 @@ jobs:
           set -euo pipefail
           mkdir -p qa-report/player-profile
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git worktree add --detach "$RUNNER_TEMP/republic-profile-base" "$BASE_SHA"
-          test "$(git -C "$RUNNER_TEMP/republic-profile-base" rev-parse HEAD)" = "$BASE_SHA"
+          git worktree add --detach "$RUNNER_TEMP/federalis-profile-base" "$BASE_SHA"
+          test "$(git -C "$RUNNER_TEMP/federalis-profile-base" rev-parse HEAD)" = "$BASE_SHA"
           baseline_rc=0
           candidate_rc=0
-          node tools/qa/gui/profile.js --q=200 --st=OH --pt=D --sd=42 --game="$RUNNER_TEMP/republic-profile-base" --out=qa-report/player-profile/base.json || baseline_rc=$?
+          node tools/qa/gui/profile.js --q=200 --st=OH --pt=D --sd=42 --game="$RUNNER_TEMP/federalis-profile-base" --out=qa-report/player-profile/base.json || baseline_rc=$?
           node tools/qa/gui/profile.js --q=200 --st=OH --pt=D --sd=42 --out=qa-report/player-profile/combined.json || candidate_rc=$?
           BASE_RC="$baseline_rc" CANDIDATE_RC="$candidate_rc" node - <<'NODE'
           const fs=require("node:fs"),base=require("./qa-report/player-profile/base.json"),candidate=require("./qa-report/player-profile/combined.json");

@@ -33,7 +33,7 @@ const contrastProbe = (p, sels) => p.evaluate(sels => {
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
   const axeSrc = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
-  const out = { schema: "republic-ch47-audit/1", game: root, creator: [], func: [], info: [], platformChips: [], contrast: [], finishSave: [], failures: 0, errors: [], limitations: [
+  const out = { schema: "federalis-ch47-audit/1", game: root, creator: [], func: [], info: [], platformChips: [], contrast: [], finishSave: [], failures: 0, errors: [], limitations: [
     "Author-collected Playwright Chromium on one Windows machine with fixture state and one seed.",
     "Contrast ratios are computed from solid computed colors for new overlay text; regions over photographs are not verified. Axe color-contrast may be incomplete over images.",
     "Creator captures cover the default C Chamber presentation; Firefox/Safari/screen readers were not tested."

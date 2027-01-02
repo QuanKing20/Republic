@@ -1,7 +1,7 @@
 "use strict";
 // Real browser captures of the implementation, not generated concept images.
 const {chromium}=require("playwright"),fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),{pathToFileURL}=require("node:url");
-const root=path.resolve(__dirname,"../../.."),out=process.env.REPUBLIC_ATLAS_OUT?path.resolve(process.env.REPUBLIC_ATLAS_OUT):path.join(root,"qa-report","gameplay-art"),url=pathToFileURL(path.join(root,"index.html")).href;
+const root=path.resolve(__dirname,"../../.."),out=process.env.FEDERALIS_ATLAS_OUT?path.resolve(process.env.FEDERALIS_ATLAS_OUT):path.join(root,"qa-report","gameplay-art"),url=pathToFileURL(path.join(root,"index.html")).href;
 // Wait for actual in-viewport portrait painting, not merely the first image request.
 // Record screenshot crop coordinates for an independent raster-level QA pass.
 async function portraitProof(page,screenshot,selector){
@@ -16,8 +16,8 @@ async function portraitProof(page,screenshot,selector){
  assert.ok(ready.every(r=>r.decoded&&/^assets\/portraits\/[A-Za-z0-9_-]+\.webp$/.test(r.src)),"Visible portrait did not decode");
  return {screenshot,portraits:ready};
 }
-const viewProfile=process.env.REPUBLIC_VIEW_PROFILE||"all";
-if(!["all","desktop","mobile"].includes(viewProfile))throw Error("Unknown REPUBLIC_VIEW_PROFILE: "+viewProfile);
+const viewProfile=process.env.FEDERALIS_VIEW_PROFILE||"all";
+if(!["all","desktop","mobile"].includes(viewProfile))throw Error("Unknown FEDERALIS_VIEW_PROFILE: "+viewProfile);
 // Keep the narrow desktop-context pass for shared reflow assertions pending
 // finer-grained accessibility coverage. Do not misclassify it as phone-only.
 const widths=viewProfile==="mobile"?[420]:[1440,420];
@@ -30,9 +30,9 @@ const widths=viewProfile==="mobile"?[420]:[1440,420];
    // Actual title, settings and archive paths at both viewport widths.
    {
     const title=page.locator(".mn-title");await title.waitFor();
-    const heading=title.getByRole("heading",{level:1,name:"Republic",exact:true});
-    assert.equal(await heading.textContent(),"Republic");
-    assert.ok(await heading.isVisible(),"Republic title must be visible");
+    const heading=title.getByRole("heading",{level:1,name:"Federalis",exact:true});
+    assert.equal(await heading.textContent(),"Federalis");
+    assert.ok(await heading.isVisible(),"Federalis title must be visible");
     const paint=title.locator(".menu-paint");if(await paint.count())await paint.evaluate(i=>i.decode());
     const menu=title.locator(".menu");assert.ok(await menu.locator(".menu-action").count()>=4);
     await page.screenshot({path:path.join(out,width+"-cinematic-title.png")});

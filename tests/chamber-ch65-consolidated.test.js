@@ -1,8 +1,9 @@
 "use strict";
+const {root:comparisonRoot,brand} = require("../tools/qa/historical-chamber.cjs").comparison();
 // CH65: consolidated desktop comparison package (CH61-R1 + pinned CH63-R1/CH59-R2/CH52) provenance, launcher,
 // default-off isolation, CH65-R1 contrast overlay and verification receipts.
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto"), cp = require("node:child_process");
-const ROOT = path.join(__dirname, "..");
+const ROOT = comparisonRoot;
 const read = p => fs.readFileSync(path.join(ROOT, p), "utf8").replace(/\r\n/g, "\n");
 const sha = b => crypto.createHash("sha256").update(b).digest("hex");
 const shaFile = p => sha(fs.readFileSync(path.join(ROOT, p)));
@@ -18,7 +19,7 @@ test("CH65 pins corrected CH63-R1, CH59-R2, CH52, CH61-R1 and leaves production 
   assert.doesNotMatch(read("index.html"), /ch65-r1|ch61-r1|chamber-ch63/);
 });
 test("CH65 leaves production sources and assets untouched against the pinned base, except the recorded CH66 mechanics delta on the CH68 successor", { skip: !hasObj("bcaaafd0f857ba99747239e6de187e2673faaf83") }, () => {
-  const changed = cp.execFileSync("git", ["diff", "--name-only", "bcaaafd0f857ba99747239e6de187e2673faaf83", "--", "src", "index.html", "assets"], { cwd: ROOT }).toString().trim().split(/\r?\n/).filter(Boolean);
+  const changed = cp.execFileSync("git", ["-C", comparisonRoot, "diff", "--name-only", "bcaaafd0f857ba99747239e6de187e2673faaf83", "--", "src", "index.html", "assets"], { cwd: ROOT }).toString().trim().split(/\r?\n/).filter(Boolean);
   const ch66 = ["src/calendar.js", "src/candidacy.js", "src/econui.js", "src/grassroots.js", "src/help.js", "src/hq.js", "src/sim.js", ...["src/alliance.js", "src/art.js", "src/courts.js", "src/econ.js", "src/economy.js", "src/energy.js", "src/exec.js", "src/justice.js", "src/lg-floor.css", "src/office.js", "src/policy.js", "src/politics.js", "src/sim.js", "src/stories.js", "src/story.js", "src/util.js"]];
   for (const f of changed) assert.ok(ch66.includes(f), "unexpected production change beyond CH66 + CH69/CH74: " + f);
   assert.equal(changed.includes("index.html"), false, "index.html must remain untouched");
@@ -42,7 +43,7 @@ test("CH65-R1 Elections selected-card overlay is package-only, scoped and fixes 
 
 test("CH65 manifest records pins, precedence, modes, launcher and CH65-R1 hashes", () => {
   const m = JSON.parse(read("docs/ch65/manifest.json"));
-  assert.equal(m.schema, "republic-ch65-consolidated-desktop/1");
+  assert.equal(m.schema, brand.toLowerCase() + "-ch65-consolidated-desktop/1");
   assert.equal(m.label, "INTERNAL COMPARISON — NOT AN APPROVED RELEASE");
   assert.equal(m.branch, "freebuff/consolidated-desktop-comparison-1218");
   assert.equal(m.base.commit, "bcaaafd0f857ba99747239e6de187e2673faaf83");
@@ -81,7 +82,7 @@ test("CH65 launcher is offline, keyboard accessible and exposes every mode witho
 
 test("CH65 verification receipts record all 15 tabs, sizes, variants, parity, axe, contrast, journeys and contracts", () => {
   const v = JSON.parse(read("docs/ch65/verify.json"));
-  assert.equal(v.schema, "republic-ch65-verify/1");
+  assert.equal(v.schema, brand.toLowerCase() + "-ch65-verify/1");
   assert.equal(v.failures.length, 0);
   assert.equal(v.summary.captures, 114);
   assert.equal(v.summary.tabs, 15);
@@ -127,7 +128,7 @@ test("CH65 verification receipts record all 15 tabs, sizes, variants, parity, ax
 
 test("CH65 actual browser zoom receipt passes all rows", () => {
   const z = JSON.parse(read("docs/ch65/zoom.json"));
-  assert.equal(z.schema, "republic-ch65-zoom/1");
+  assert.equal(z.schema, brand.toLowerCase() + "-ch65-zoom/1");
   assert.equal(z.rows.length, 30); assert.equal(z.failures, 0); assert.equal(z.errors.length, 0);
   for (const s of ["People-A", "People-B", "Elections-A", "Elections-B", "Office-A", "Office-C", "Nation-default", "Press-CH58", "Economy-CH59-A", "Energy-CH59-B", "History-CH59-A", "Justice-CH63-both", "Laws-CH63-both", "Courts-CH63-both", "Economy-CH63-both"]) assert.ok(z.rows.some(r => r.screen === s && r.zoom === 2), "zoom screen missing: " + s);
   assert.ok(z.rows.every(r => r.failures.length === 0 && Math.abs(r.dpr - r.zoom) <= 0.06 && r.docOverflow <= 1 && (r.mainOverflow === null || r.mainOverflow <= 1) && r.clipped === 0));
@@ -135,7 +136,7 @@ test("CH65 actual browser zoom receipt passes all rows", () => {
 
 test("CH65 single-extraction package receipt is internal-only, SHA-verified and contains no nested ZIP", () => {
   const p = JSON.parse(read("docs/ch65/package.json"));
-  assert.equal(p.schema, "republic-ch65-package/1");
+  assert.equal(p.schema, brand.toLowerCase() + "-ch65-package/1");
   assert.equal(p.label, "INTERNAL COMPARISON — NOT AN APPROVED RELEASE");
   assert.equal(p.branch, "freebuff/consolidated-desktop-comparison-1218");
   assert.equal(p.pinnedCh63, "1a05550fe7d56157602e775a67295b3f81260a7a");

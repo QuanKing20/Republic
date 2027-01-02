@@ -14,8 +14,8 @@
   [["M1","M1 · Division Floor"],["M2","M2 · Order Paper"],["A","A · Institutional Chamber"],["B","B · Floor Operations"]]
  ];
  dialog.innerHTML=`<form method="dialog">
- <small>REPUBLIC &nbsp; / &nbsp; GRAPHICS COMPARISON V2</small><h2 id="designTitle">Compare designs</h2>
- <p>Changes last until you reload. Your career stays in place. Preview saves use their own <code>republic.compare06</code> browser namespace.</p>
+ <small>FEDERALIS &nbsp; / &nbsp; GRAPHICS COMPARISON V2</small><h2 id="designTitle">Compare designs</h2>
+ <p>Changes last until you reload. Your career stays in place. Preview saves use their own <code>federalis.compare06</code> browser namespace.</p>
  <div class="choices"><button type="button" value="dusk">Suggested dark</button><button type="button" value="original">All original</button></div>
  ${Preview.fields.map((f,i)=>`<label>${labels[i]}<select name="${f}"><option value="original">Original</option>${options[i].map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select></label>`).join("")}
  <div class="prev-import"><button type="button" id="prev-import-btn">Import previous preview save…</button><div id="prev-import-list" hidden></div></div>
@@ -42,7 +42,7 @@
  document.addEventListener("click",e=>{
   if(e.target&&e.target.closest&&e.target.closest(".lgx-recovery button"))Preview.legislature="original";
  },true);
- // Explicit import of a save from the earlier comparison namespace (republic.compare05).
+ // Explicit import of a save from the earlier comparison namespace (federalis.compare05).
  const prevBtn=dialog.querySelector("#prev-import-btn"),prevList=dialog.querySelector("#prev-import-list");
  prevBtn.onclick=()=>{
   const slots=Preview.previousSlots();
@@ -54,7 +54,7 @@
    note.textContent="No earlier preview saves were found in this browser. You can also use Load career → Import save file with a file exported from Preview 05.";
    prevList.append(note);return;
   }
-  note.textContent="Stored in the earlier preview namespace (republic.compare05). Importing copies the save here and leaves the old copy intact.";
+  note.textContent="Stored in the earlier preview namespace (federalis.compare05). Importing copies the save here and leaves the old copy intact.";
   prevList.append(note);
   for(const s of slots){
    const b=document.createElement("button");

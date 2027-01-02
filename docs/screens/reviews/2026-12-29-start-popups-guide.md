@@ -52,7 +52,7 @@ Average: 3.1. Nothing is broken (no 0 or 1). No screen reaches a clean 4.
 - At 1440 the life cards sit almost on the bottom edge of the window with no margin; same dangling "·" line break as the title screen.
 
 ### start-load-empty — 3
-- Worst: the "Back" button at top left is not lined up with anything — it sits left of both the Republic logo above it and the content column below.
+- Worst: the "Back" button at top left is not lined up with anything — it sits left of both the Federalis logo above it and the content column below.
 - The explanatory line under "Load career" is very small and jammed directly under the big title.
 - That line tells the player to "export it to a file", but this empty screen has no export control, only import.
 

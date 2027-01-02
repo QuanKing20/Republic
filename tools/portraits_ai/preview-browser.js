@@ -50,7 +50,7 @@ fs.mkdirSync(out,{recursive:true});
  };
  try {
   await page.goto(pathToFileURL(path.join(root,"index.html")).href);
-  const expected=Number(process.env.REPUBLIC_PORTRAIT_COUNT||0);
+  const expected=Number(process.env.FEDERALIS_PORTRAIT_COUNT||0);
   const catalog=await page.evaluate(()=>PFL.map(e=>e.i));
   assert.ok(catalog.length>0,"painted catalog missing");if(expected)assert.equal(catalog.length,expected);
   // Validate every catalog-declared age file, not just the selected character.

@@ -1,15 +1,15 @@
-# Republic desktop playtest
+# Federalis desktop playtest
 
 Claude, Freebuff and QA can fetch this branch directly. Use a separate checkout to keep active work intact. No owner-supplied ZIP is needed.
 
-From a clone of QuanKing20/Republic, run the following once.
+From a clone of QuanKing20/Federalis, run the following once.
 
     git fetch origin refs/heads/playtest/current
-    git worktree add --detach ../Republic-Playtest FETCH_HEAD
-    cd ../Republic-Playtest
+    git worktree add --detach ../Federalis-Playtest FETCH_HEAD
+    cd ../Federalis-Playtest
     node desktop-preview/tools/runtime-profile/desktop.cjs --no-open
 
-Node 22 or newer is required. Leave the server running and open http://127.0.0.1:47725/ in your browser. Windows users can instead double-click desktop-preview/START-REPUBLIC.cmd. Never open index.html directly. QA should use an isolated browser profile so testing cannot overwrite personal saves.
+Node 22 or newer is required. Leave the server running and open http://127.0.0.1:47725/ in your browser. Windows users can instead double-click desktop-preview/START-FEDERALIS.cmd. Never open index.html directly. QA should use an isolated browser profile so testing cannot overwrite personal saves.
 
 ## Refresh a clean review checkout
 

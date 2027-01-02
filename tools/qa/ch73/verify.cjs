@@ -50,7 +50,7 @@ const metrics = p => p.evaluate(BAR => {
   return { seats: seats.length, seatsInView: seatsIn.length, hemiFullInView: !!sr && sr.top >= 60 && sr.bottom <= lim + 1, liveControls: live.length, liveControlsInView: liveIn.length, clipped, tabbables: allVis.length, tab0Seats, negSeats, hOverflow: Math.max(0, document.documentElement.scrollWidth - vw, m.scrollWidth - m.clientWidth), kbd: document.documentElement.getAttribute("data-ch73kbd") };
 }, BAR);
 
-const R = { schema: "republic-ch73-verify/1", entry: "dist/ChamberV849/Game/index.html", entrySha256: crypto.createHash("sha256").update(fs.readFileSync(ENTRY)).digest("hex"), oldFinderTabPresses: 135, failures: [], rows: [], keyboard: [], live: [], parity: [], zoom: {}, launcher: {}, shots: [], pageErrors: [], consoleErrors: [] };
+const R = { schema: "federalis-ch73-verify/1", entry: "dist/ChamberV849/Game/index.html", entrySha256: crypto.createHash("sha256").update(fs.readFileSync(ENTRY)).digest("hex"), oldFinderTabPresses: 135, failures: [], rows: [], keyboard: [], live: [], parity: [], zoom: {}, launcher: {}, shots: [], pageErrors: [], consoleErrors: [] };
 const fail = (what, d) => { R.failures.push({ what, ...d }); console.log("FAIL", what, JSON.stringify(d)); };
 
 (async () => {

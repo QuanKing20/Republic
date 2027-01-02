@@ -57,7 +57,7 @@ Reported by the reviewer, to check first (they may be right as they are): the de
 Older leftovers: a governor without a campaign raises only $8k (`fundRaise()` uses "seat"); a President starts a campaign with $0.
 
 ## Run it
-On Windows: double-click `START-REPUBLIC.cmd`. Or, from the repository folder with Node installed:
+On Windows: double-click `START-FEDERALIS.cmd`. Or, from the repository folder with Node installed:
 
     node desktop-preview/tools/runtime-profile/desktop.cjs
 

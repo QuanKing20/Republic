@@ -1,4 +1,4 @@
-# Republic AI efficiency on Windows
+# Federalis AI efficiency on Windows
 
 The tools are opt-in. Usage records are local to each Windows user and lane. The hosted simulation pilot is separate from the existing acceptance path. Workflow evidence is advisory and cannot authorize a merge.
 
@@ -31,7 +31,7 @@ $actualFreebuffTokens = [long](Read-Host 'Enter the actual total tokens for one 
 @{billing='free'; totalTokens=$actualFreebuffTokens} | ConvertTo-Json -Compress | node tools/efficiency/usage.js manual freebuff
 ```
 
-Local records are under `%LOCALAPPDATA%\Republic\Efficiency\usage-v1\<lane>`. Each observation carries a UTC day, provider, source and billing class. Only allowlisted finite numeric metrics are accepted. The writer stores no prompts, transcripts, paths, names, session IDs, request IDs or free-form strings. The report groups by source and billing class with counts and ranges and keeps missing metrics absent. Percentage observations are not added. A Claude USD figure is a list-price estimate. Use `billedApiUsd` only for actual `api` billing. Manual credits are in provider credits. Inference, wall, API wait, tools and tests can overlap. Claude API wait includes transport and queue time. Ollama reports generation and prompt evaluation separately. A retry count is an observed failed attempt beyond attempt one and gives a lower bound. When all parts are reported, Claude total tokens include uncached input, output, reads and writes.
+Local records are under `%LOCALAPPDATA%\Federalis\Efficiency\usage-v1\<lane>`. Each observation carries a UTC day, provider, source and billing class. Only allowlisted finite numeric metrics are accepted. The writer stores no prompts, transcripts, paths, names, session IDs, request IDs or free-form strings. The report groups by source and billing class with counts and ranges and keeps missing metrics absent. Percentage observations are not added. A Claude USD figure is a list-price estimate. Use `billedApiUsd` only for actual `api` billing. Manual credits are in provider credits. Inference, wall, API wait, tools and tests can overlap. Claude API wait includes transport and queue time. Ollama reports generation and prompt evaluation separately. A retry count is an observed failed attempt beyond attempt one and gives a lower bound. When all parts are reported, Claude total tokens include uncached input, output, reads and writes.
 
 Thirty UTC calendar days are retained, including the current day. The loopback receiver sweeps hourly while running. The CLI prunes on use, and `node tools/efficiency/usage.js prune work` explicitly sweeps a lane. When nothing runs, pruning resumes on next use. Each record is written in a separate file. Exact OTLP payload replay is suppressed in the receiver's bounded in-memory cache, so a restart can count an exported event again. Manual imports require distinct non-overlapping periods.
 
@@ -42,14 +42,14 @@ Sources: [Claude monitoring](https://code.claude.com/docs/en/monitoring-usage), 
 Wait for the current lane to reach its own safe checkpoint. Use a fresh PowerShell window for the receiver and a second fresh PowerShell window for the new Claude session. This version uses Claude Code's documented HTTP/JSON OpenTelemetry logs export. The local HTTP endpoint discards raw content and resource attributes before writing. Keep the port local. Choose `unknown` if the billing mode is uncertain.
 
 ```powershell
-Set-Location 'C:\Users\dquan\.codex\worktrees\republic-ai-efficiency\Republic'
+Set-Location 'C:\Users\dquan\.codex\worktrees\federalis-ai-efficiency\Federalis'
 node tools/efficiency/usage.js serve claude1 4318 subscription
 ```
 
 Use lane `claude2` and port `4319` for a separate session. Run the following from the same checkout in the second window, substituting the matching port. The settings file is per launch. Keep existing provider settings and hooks under review with `/status` and `/hooks`. The telemetry receiver has no exporter to a third party.
 
 ```powershell
-Set-Location 'C:\Users\dquan\.codex\worktrees\republic-ai-efficiency\Republic'
+Set-Location 'C:\Users\dquan\.codex\worktrees\federalis-ai-efficiency\Federalis'
 $repo = (Get-Location).Path
 $lane = 'claude1'
 $port = 4318
@@ -66,7 +66,7 @@ $env:OTEL_LOG_TOOL_CONTENT='0'
 $env:OTEL_LOG_RAW_API_BODIES='0'
 $env:OTEL_EXPORTER_OTLP_HEADERS=''
 $env:OTEL_EXPORTER_OTLP_LOGS_HEADERS=''
-$settings = Join-Path $env:TEMP ("Republic Claude $lane " + [Guid]::NewGuid() + '.json')
+$settings = Join-Path $env:TEMP ("Federalis Claude $lane " + [Guid]::NewGuid() + '.json')
 $script = Join-Path $repo 'tools/efficiency/usage.js'
 $body = @{statusLine=@{type='command';command=('node "{0}" statusline' -f ($script -replace '\\','/'))}} | ConvertTo-Json
 [IO.File]::WriteAllText($settings,$body)
@@ -82,8 +82,8 @@ Supply a UTF-8 text log already captured by Node or GitHub, a new directory outs
 ```powershell
 $sha = git rev-parse HEAD
 $tree = git rev-parse 'HEAD^{tree}'
-$inputLog = Join-Path $env:TEMP 'republic-test-raw.log'
-$artifact = Join-Path $env:TEMP ('Republic compact ' + [Guid]::NewGuid())
+$inputLog = Join-Path $env:TEMP 'federalis-test-raw.log'
+$artifact = Join-Path $env:TEMP ('Federalis compact ' + [Guid]::NewGuid())
 node --test tests/efficiency-privacy.test.js 2>&1 | Out-File -Encoding utf8 $inputLog
 $code = $LASTEXITCODE
 node tools/efficiency/compact-log.js $inputLog $artifact $sha $tree $code
@@ -96,14 +96,14 @@ node tools/efficiency/compact-log.js $inputLog $artifact $sha $tree $code
 The scoped context command uses the existing independently reviewed startup pilot and knowledge index. Run it on demand by lane and subject. The registry may lag the public ledgers. At the pilot read, revision 67 still listed INT-145 as blocked even though #145 had merged to staging. Verify exact live PR and job evidence before acting.
 
 ```powershell
-$coord = 'C:\Users\dquan\.codex\worktrees\republic-efficiency-context\Republic'
-$kb = 'C:\Users\dquan\.codex\worktrees\republic-efficiency-knowledge\Republic'
-$db = Join-Path $env:LOCALAPPDATA 'Republic\Efficiency\knowledge.sqlite3'
-python "$kb/tools/qa/republic-knowledge.py" --repo (Get-Location).Path --db $db refresh ("--ref=" + (git rev-parse HEAD)) --code
+$coord = 'C:\Users\dquan\.codex\worktrees\federalis-efficiency-context\Federalis'
+$kb = 'C:\Users\dquan\.codex\worktrees\federalis-efficiency-knowledge\Federalis'
+$db = Join-Path $env:LOCALAPPDATA 'Federalis\Efficiency\knowledge.sqlite3'
+python "$kb/tools/qa/federalis-knowledge.py" --repo (Get-Location).Path --db $db refresh ("--ref=" + (git rev-parse HEAD)) --code
 node tools/efficiency/context.js work ci $coord $kb $db lexical
 ```
 
-The checkout pins are [startup pilot](https://github.com/QuanKing20/Republic/commit/9bb788076d54ab42b732fc5fe80cfa8e4575abec) and [knowledge index](https://github.com/QuanKing20/Republic/pull/109). Use `claude1`, `claude2`, `work`, or `freebuff` and `ci`, `simulation`, `desktop`, or `retrieval`. The adapter uses per-lane caches and caps the returned brief. It uses the registry only for a read. Keep the optional hook in its temporary pilot until a new Claude session can exercise it safely. Follow the [pilot runbook](https://github.com/QuanKing20/Republic/blob/9bb788076d54ab42b732fc5fe80cfa8e4575abec/docs/COORDINATION-SESSION-PILOT.md), using a fresh root outside Git and an explicit lane binding. Hook lifecycle observations are advisory. A finished turn carries no authority to change registry or acceptance state.
+The checkout pins are [startup pilot](https://github.com/QuanKing20/Federalis/commit/9bb788076d54ab42b732fc5fe80cfa8e4575abec) and [knowledge index](https://github.com/QuanKing20/Federalis/pull/109). Use `claude1`, `claude2`, `work`, or `freebuff` and `ci`, `simulation`, `desktop`, or `retrieval`. The adapter uses per-lane caches and caps the returned brief. It uses the registry only for a read. Keep the optional hook in its temporary pilot until a new Claude session can exercise it safely. Follow the [pilot runbook](https://github.com/QuanKing20/Federalis/blob/9bb788076d54ab42b732fc5fe80cfa8e4575abec/docs/COORDINATION-SESSION-PILOT.md), using a fresh root outside Git and an explicit lane binding. Hook lifecycle observations are advisory. A finished turn carries no authority to change registry or acceptance state.
 
 | Work | Route |
 |---|---|
@@ -113,7 +113,7 @@ The checkout pins are [startup pilot](https://github.com/QuanKing20/Republic/com
 | Cross-system design, saves, evidence policy, obscure bugs, or uncertain findings | The assigned reasoning-capable developer lane and an independent reviewer. Retain the required depth of research, tests and proof. |
 | Art generation and curation | Reuse approved inputs and the existing ComfyUI/Kaggle pipeline. Query the existing local queue before using GPU inference. Kaggle capacity and accepted job states require live verification. No submissions are part of the efficiency benchmark. |
 
-Lexical and symbol lookup are the default. Use the verified existing embedding cache via `semantic` only after a holdout demonstrates a useful recall gain on your scoped corpus. Changes to embedding model, corpus or query policy invalidate matching cached entries in the existing adapter. [Claude code intelligence](https://code.claude.com/docs/en/plugins/code-intelligence) · [ComfyUI queue and history API](https://docs.comfy.org/development/comfyui-server/comms_routes) · [Republic Kaggle pilot](https://github.com/QuanKing20/Republic/pull/120) · [Kaggle CLI](https://github.com/Kaggle/kaggle-api)
+Lexical and symbol lookup are the default. Use the verified existing embedding cache via `semantic` only after a holdout demonstrates a useful recall gain on your scoped corpus. Changes to embedding model, corpus or query policy invalidate matching cached entries in the existing adapter. [Claude code intelligence](https://code.claude.com/docs/en/plugins/code-intelligence) · [ComfyUI queue and history API](https://docs.comfy.org/development/comfyui-server/comms_routes) · [Federalis Kaggle pilot](https://github.com/QuanKing20/Federalis/pull/120) · [Kaggle CLI](https://github.com/Kaggle/kaggle-api)
 
 On the Windows code-inclusive eight-question holdout (2,017 committed passages), lexical retrieval hit 3/8 at rank six (MRR 0.192). The full-corpus EmbeddingGemma run returned HTTP 400, and the larger installed EmbeddingGemma variant returned HTTP 413. Neither produced a complete ranking. The scoped command keeps lexical retrieval as its default and returns it with an explicit error if an optional semantic supplement cannot run. The tiny three-for-three retrieval probe below does not establish a full-repository gain.
 
@@ -128,7 +128,7 @@ $ollama = "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe"
 node tools/efficiency/ollama.js 3
 ```
 
-Append `--record` to opt in to numeric local telemetry. The benchmark report does not save model answers, prompts or screenshot bytes. Counts, timing and model digests are in [the measured Windows results](research/ai-efficiency-ollama-windows.json). Sampled VRAM is whole-GPU use, and the Ollama working set is reported separately by `/api/ps`. The matrix used three structured text tasks, one tracked Republic desktop screenshot, and a three-item retrieval ranking probe for EmbeddingGemma. Each result was scored against fixed expected fields. Vision results are three repeats of the same screenshot.
+Append `--record` to opt in to numeric local telemetry. The benchmark report does not save model answers, prompts or screenshot bytes. Counts, timing and model digests are in [the measured Windows results](research/ai-efficiency-ollama-windows.json). Sampled VRAM is whole-GPU use, and the Ollama working set is reported separately by `/api/ps`. The matrix used three structured text tasks, one tracked Federalis desktop screenshot, and a three-item retrieval ranking probe for EmbeddingGemma. Each result was scored against fixed expected fields. Vision results are three repeats of the same screenshot.
 
 | Installed model | Valid schema | Correct | Median wall ms | Max wall ms | Peak sampled MiB |
 |---|---:|---:|---:|---:|---:|
@@ -141,19 +141,19 @@ Ollama 0.40.21, RTX 5070 Laptop GPU (8,151 MiB), Windows. The largest times incl
 
 ## Hosted simulation benchmark
 
-The [baseline job](https://github.com/QuanKing20/Republic/actions/runs/47939733169/job/147049776972) took **72m52s**, including runner setup and artifacts. The baseline reports 4,243s for careers/scenarios, 23.1s for fuzz/soak, 83.1s for properties and 1.5s for static checks, with 104 careers, 4,160 quarters and five other cases. The job checked out combined commit `cd9729c66fa3351b4e60458741bea70470156bed`, tree `e1eb4e59fd7aea50be9ce917b4231d0c215f1b12`, game hash `934a8fee9abe512e`, Node 22.23.5. The pilot uses the same Node version, fixed property seed, full runner plan and acceptance severity. [Hosted pilot](https://github.com/QuanKing20/Republic/actions/runs/47965610028).
+The [baseline job](https://github.com/QuanKing20/Federalis/actions/runs/47939733169/job/147049776972) took **72m52s**, including runner setup and artifacts. The baseline reports 4,243s for careers/scenarios, 23.1s for fuzz/soak, 83.1s for properties and 1.5s for static checks, with 104 careers, 4,160 quarters and five other cases. The job checked out combined commit `cd9729c66fa3351b4e60458741bea70470156bed`, tree `e1eb4e59fd7aea50be9ce917b4231d0c215f1b12`, game hash `934a8fee9abe512e`, Node 22.23.5. The pilot uses the same Node version, fixed property seed, full runner plan and acceptance severity. [Hosted pilot](https://github.com/QuanKing20/Federalis/actions/runs/47965610028).
 
-[Claude 2's #150](https://github.com/QuanKing20/Republic/pull/150) was inspected at `d637c127611b458f7947044396f7bde56f77a1f4`; its regression test sharding report covers 1,338 cases with digest `e41e83df72b86940` for 1/2/4/8 shards at 541/302/182/115s on its four-core environment. Those timings are for Node regression tests. The simulation pilot reuses the integration gate's canonical QA plan and result store. It assigns longest expected cases first, using observed planner timings for the initial estimate. A later timing profile can provide measurements for every case without changing membership. Assembly verifies the exact commit, tree, Node version, run attempt, property seed, plan, result hashes and case coverage, then executes static, fuzz/soak, properties and rewind checks. The existing integrated acceptance triggers use the four-runner path by default. The `integrated-simulation` check requires the selected path to succeed and the other path to be skipped. Dispatch `mode=integrated` to run the original single-runner command, or set the repository Actions variable `REPUBLIC_SEQUENTIAL_QA` to `true` before starting a new workflow run to select it for integrated pull-request and push checks. A failed parallel check stays failed.
+[Claude 2's #150](https://github.com/QuanKing20/Federalis/pull/150) was inspected at `d637c127611b458f7947044396f7bde56f77a1f4`; its regression test sharding report covers 1,338 cases with digest `e41e83df72b86940` for 1/2/4/8 shards at 541/302/182/115s on its four-core environment. Those timings are for Node regression tests. The simulation pilot reuses the integration gate's canonical QA plan and result store. It assigns longest expected cases first, using observed planner timings for the initial estimate. A later timing profile can provide measurements for every case without changing membership. Assembly verifies the exact commit, tree, Node version, run attempt, property seed, plan, result hashes and case coverage, then executes static, fuzz/soak, properties and rewind checks. The existing integrated acceptance triggers use the four-runner path by default. The `integrated-simulation` check requires the selected path to succeed and the other path to be skipped. Dispatch `mode=integrated` to run the original single-runner command, or set the repository Actions variable `FEDERALIS_SEQUENTIAL_QA` to `true` before starting a new workflow run to select it for integrated pull-request and push checks. A failed parallel check stays failed.
 
-The four-shard pilot finished in **22m41s** from first shard start through assembly, **50m11s shorter** than the 72m52s baseline. The five pilot jobs used **67m19s** total runner time. All 109 artifacts were checked for unique case keys, exact proof and SHA-256. The comparison found identical coverage, findings, replay checks, career metrics and funnel after excluding the measured `plan.trialMs` field. The baseline used an Intel Xeon and the pilot assembly used an AMD EPYC, so this is one standard-runner observation. It does not isolate hardware from the effect of sharding. [Assembly job](https://github.com/QuanKing20/Republic/actions/runs/47965610028/job/147148117396) · [Machine-readable comparison](research/ai-efficiency-simulation.json).
+The four-shard pilot finished in **22m41s** from first shard start through assembly, **50m11s shorter** than the 72m52s baseline. The five pilot jobs used **67m19s** total runner time. All 109 artifacts were checked for unique case keys, exact proof and SHA-256. The comparison found identical coverage, findings, replay checks, career metrics and funnel after excluding the measured `plan.trialMs` field. The baseline used an Intel Xeon and the pilot assembly used an AMD EPYC, so this is one standard-runner observation. It does not isolate hardware from the effect of sharding. [Assembly job](https://github.com/QuanKing20/Federalis/actions/runs/47965610028/job/147148117396) · [Machine-readable comparison](research/ai-efficiency-simulation.json).
 
 The cold schedule had 2,175–3,626 case-seconds per runner. An offline replay on the same measured case weights assigned 2,820–2,850 case-seconds per runner without changing the case digest. This is a projected balance of assigned work. The hosted pilot used its original schedule. To evaluate a calibrated schedule later, use the pilot's `distributed-proof.json` as `--timings` in both preparation and assembly. It carries all 109 measured case weights. Keep raw reports and run another experiment only when the new schedule or environment warrants it.
 
 Choose the `distributed` mode in the existing `qa.yml` only for an isolated benchmark. Verify repository visibility and zero-cost standard runner eligibility. Read branch/commit and active QA state first, dispatch once, then monitor that run. Keep the exact branch SHA fixed until artifacts are collected. A full retry needs all four shards under one attempt. Inspect failing shard logs for worker details. Recent GitHub retention rules apply to the artifacts. [GitHub Actions billing](https://docs.github.com/en/actions/concepts/billing-and-usage)
 
 ```powershell
-gh run list -R QuanKing20/Republic -w qa.yml -b codex/ai-efficiency --limit 10
-gh run view 47965610028 -R QuanKing20/Republic --json status,conclusion,jobs,url
+gh run list -R QuanKing20/Federalis -w qa.yml -b codex/ai-efficiency --limit 10
+gh run view 47965610028 -R QuanKing20/Federalis --json status,conclusion,jobs,url
 ```
 
 Compare baseline and pilot artifacts using `node tools/efficiency/compare-simulation.js BASE_REPORT PILOT_REPORT PROOF_JSON WALL_SECONDS` after verifying the runner timestamps, proof tree and linked artifacts directly. Wall time is earliest case-job start through assembly completion. Record total runner time and queue effects separately.
@@ -162,4 +162,4 @@ Compare baseline and pilot artifacts using `node tools/efficiency/compare-simula
 
 `workflow-evidence.yml` listens to named workflow completions and uses a default-branch checkout. It reads GitHub run and job metadata with actions and contents read permissions. It compares the current workflow stream with the prior run or attempt. A state transition produces a summary with exact SHA, attempt, raw job pointers and failing step names. Replays or unchanged prior results need no external comment, and the workflow holds no issue, check or content write scope. It never checks out PR code or reads PR-controlled artifacts in the reporting job. PR execution remains in separate workflows.
 
-Both existing hourly automations were live when inspected, **Republic Development Sprint** and **Republic Diagnostics Review**. Keep both schedules while the reporter is in review. After independent review and default-branch adoption, observe one exact success, failure then recovery, a repeated identical result and an attempt rerun. Confirm summaries and read-only permissions. The Development Sprint also handles judgment and implementation, and Diagnostics Review handles stale or absent scheduled work and local publishing. Those functions require their own verified coverage before any scope reduction. Use a separate explicit approval to update an existing automation. [GitHub workflow completion and security](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run)
+Both existing hourly automations were live when inspected, **Federalis Development Sprint** and **Federalis Diagnostics Review**. Keep both schedules while the reporter is in review. After independent review and default-branch adoption, observe one exact success, failure then recovery, a repeated identical result and an attempt rerun. Confirm summaries and read-only permissions. The Development Sprint also handles judgment and implementation, and Diagnostics Review handles stale or absent scheduled work and local publishing. Those functions require their own verified coverage before any scope reduction. Use a separate explicit approval to update an existing automation. [GitHub workflow completion and security](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run)

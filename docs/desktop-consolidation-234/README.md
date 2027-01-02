@@ -99,8 +99,8 @@ card are unchanged. Their tests still pass in the full suite.
 
 ## 7. Playable build and owner launcher
 
-`node tools/package.js` writes `dist/Republic/` and `dist/Republic.zip` with only `index.html`,
-`src` and `assets`. **`Play Republic.cmd`** at the repository root rebuilds the package when Node
+`node tools/package.js` writes `dist/Federalis/` and `dist/Federalis.zip` with only `index.html`,
+`src` and `assets`. **`Play Federalis.cmd`** at the repository root rebuilds the package when Node
 is present and opens it in the default browser; it says what to install when Node is missing. The
 package holds no tests, tools, QA material or developer notes.
 

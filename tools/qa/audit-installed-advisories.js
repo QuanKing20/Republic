@@ -1,5 +1,5 @@
 "use strict";
-// Read a previously published sanitized Republic inventory. Only package ecosystem,
+// Read a previously published sanitized Federalis inventory. Only package ecosystem,
 // name and version are transmitted to the official public OSV advisory API.
 // No package execution, installation, credential use, or automatic updates.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");

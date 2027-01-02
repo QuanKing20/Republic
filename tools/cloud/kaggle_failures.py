@@ -1,4 +1,4 @@
-"""Fixed-label Kaggle failure classification for Republic cloud reports.
+"""Fixed-label Kaggle failure classification for Federalis cloud reports.
 
 The hosted collector publishes diagnostics about private Kaggle workloads.
 This module turns a kernel log into a small, fixed vocabulary: a stage, one
@@ -7,7 +7,7 @@ credentials removed. It never copies arbitrary remote text into a report.
 
 Workloads that use the shared contract print one line:
 
-    REPUBLIC_FAILURE {"stage": "...", "errorClass": "...", "errorType": "...", "detail": "..."}
+    FEDERALIS_FAILURE {"stage": "...", "errorClass": "...", "errorType": "...", "detail": "..."}
 
 That marker is preferred over text matching, so a worker exception that the
 kernel log only summarizes is still classified exactly as the workload saw it.
@@ -15,7 +15,7 @@ kernel log only summarizes is still classified exactly as the workload saw it.
 import json
 import re
 
-MARKER = "REPUBLIC_FAILURE"
+MARKER = "FEDERALIS_FAILURE"
 STAGES = ("preflight", "download", "load", "generate", "save", "package", "unknown")
 
 # Order matters: specific causes before generic exception families.

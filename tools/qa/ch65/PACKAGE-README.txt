@@ -1,5 +1,5 @@
 INTERNAL COMPARISON PACKAGE — NOT AN APPROVED RELEASE
-Republic — Consolidated Desktop Comparison (CH65)
+Federalis — Consolidated Desktop Comparison (CH65)
 
 Branch: freebuff/consolidated-desktop-comparison-1218
 Base: #349 bcaaafd0f857ba99747239e6de187e2673faaf83 (CH61-R1, on V8.4.2 #345 CH58 a78f29c4)

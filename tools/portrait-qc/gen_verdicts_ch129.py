@@ -1,5 +1,5 @@
 import json,os,sys,hashlib
-sys.path.insert(0,'/home/user/Republic/tools/portrait-qc')
+sys.path.insert(0,'/home/user/Federalis/tools/portrait-qc')
 from common import *
 from PIL import Image
 CH='/tmp/qc/ch129/desktop-preview'; PF=CH+'/src/pface.js'; chron=chronology_map(PF)

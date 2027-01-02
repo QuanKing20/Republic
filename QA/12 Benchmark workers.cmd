@@ -1,5 +1,5 @@
 @echo off
-title Republic QA - worker benchmark
+title Federalis QA - worker benchmark
 cd /d "%~dp0.."
 powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\windows\qa-lab.ps1" -Task bench
 echo.

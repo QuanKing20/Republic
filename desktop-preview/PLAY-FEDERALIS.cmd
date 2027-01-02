@@ -1,2 +1,2 @@
 @echo off
-call "%~dp0START-REPUBLIC.cmd" %*
+call "%~dp0START-FEDERALIS.cmd" %*

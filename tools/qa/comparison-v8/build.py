@@ -107,7 +107,7 @@ if not Path('tools/qa/comparison-v4/build.py').exists(): raise ValueError('Missi
 if not Path('tools/qa/comparison-v5/build.py').exists(): raise ValueError('Missing V5 comparison package on base branch')
 # Opening C lock: exact #266 files + plate.
 lock = json.loads((here / 'opening-c-lock.json').read_text(encoding='utf8'))
-if lock['schema'] != 'republic.opening-c-lock/1' or lock['commit'] != pins['266']: raise ValueError('Opening C lock pin mismatch')
+if lock['schema'] != 'federalis.opening-c-lock/1' or lock['commit'] != pins['266']: raise ValueError('Opening C lock pin mismatch')
 opening_bytes = {}
 for name, info in lock['files'].items():
  data = raw_blob(266, info['source'])
@@ -119,7 +119,7 @@ if sha(Path('assets/scenes/legislative-chamber.webp').read_bytes()) != lock['fil
  raise ValueError('Branch scene plate differs from the approved Opening C plate')
 # Chamber lane handoffs: all published lanes are integrated through explicit adapters with pinned source blobs.
 lanes = json.loads((here / 'lane-handoffs.json').read_text(encoding='utf8'))
-if lanes['schema'] != 'republic.chamber-lanes/2': raise ValueError('Unexpected lane contract schema')
+if lanes['schema'] != 'federalis.chamber-lanes/2': raise ValueError('Unexpected lane contract schema')
 nat_lane = lanes.get('national')
 if nat_lane is None or nat_lane.get('status') != 'integrated_in_preview' or nat_lane.get('pr') != 306 or nat_lane.get('head') != pins['ch19']:
  raise ValueError('Unexpected CH19 national-screen lane')
@@ -246,23 +246,23 @@ game = root / 'Game'
 src = game / 'src'
 if root.exists(): raise ValueError('Move the previous ChamberV8 build aside first')
 sp.run(['node', 'tools/package.js'], check=True)
-shutil.copytree('dist/Republic', game)
+shutil.copytree('dist/Federalis', game)
 for f in ['office.js', 'career.js']:
  if (src / f).read_text() != blob(267, 'src/' + f): raise ValueError(f)
 for f, entry in manifest['files'].items():
  if f.startswith('src/'): verify_manifest_file(src / Path(f).name, f)
 sources = {
- 'schema': 'republic-graphics-comparison-v8',
+ 'schema': 'federalis-graphics-comparison-v8',
  'name': 'Chamber Consolidated V8',
  'status': 'internal_consolidated_preview',
  'base': 'v7',
  'predecessor': {
   'pr': 303, 'release': pins['v7r'], 'branch': 'freebuff/chamber-v7-1216',
-  'preservedZip': {'path': '../chamber-v7/dist/Republic-Chamber-V7-1216.zip', 'bytes': 36438747,
+  'preservedZip': {'path': '../chamber-v7/dist/Federalis-Chamber-V7-1216.zip', 'bytes': 36438747,
                    'sha256': 'd305422001d81d1b487deb33238fe8b411adc9c209200272d04c15aa09afb24e'},
-  'previousZip': {'path': '../chamber-v6/dist/Republic-Chamber-V6-1216.zip', 'bytes': 35054547,
+  'previousZip': {'path': '../chamber-v6/dist/Federalis-Chamber-V6-1216.zip', 'bytes': 35054547,
                   'sha256': '726c993b3e82187da0e0c7522a1a104a77a92eec35647bb21ee0c3deebfa74e2'},
-  'earlierZip': {'path': '../chamber-integration-foundation/dist/Republic-Chamber-Foundation-1215.zip', 'bytes': 31500938,
+  'earlierZip': {'path': '../chamber-integration-foundation/dist/Federalis-Chamber-Foundation-1215.zip', 'bytes': 31500938,
                  'sha256': '09393b0c926ff5ff1a6d39668e21f4ea7cf04f99a236e6bff639368458dc7881'}
  },
  'pins': pins,
@@ -309,7 +309,7 @@ sources = {
  'openingC': lock,
  'lanes': lanes,
  'adapterBoundary': {
-  'schema': 'republic.chamber-adapter/1',
+  'schema': 'federalis.chamber-adapter/1',
   'files': ['src/chamber-adapter.js', 'src/chamber-foundation.css'],
   'themeSlot': 'Chamber.registerTheme(adapter); theme id and scoped namespace required; mount/unmount reversible.',
   'viewSlots': ['office', 'elections', 'press', 'poll', 'legislature', 'executive', 'night'],
@@ -333,12 +333,12 @@ sources = {
   {'file': 'src/comparison-v8.css', 'scope': '.lgx .lgx-panel > :not(summary)', 'reason': 'Render-bound panel bodies, not the whole <details>, so every summary stays in the accessibility tree.'},
   {'file': 'src/comparison-v8.css', 'scope': 'Elections at max-width 1366px', 'reason': 'Put the campaign desk first at 1280x720 so primary controls sit above the fixed command bar.'}
  ],
- 'namespace': {'preview': 'republic.compare12.', 'previousPreviews': ['republic.compare11.', 'republic.compare10.', 'republic.compare09.', 'republic.compare08.', 'republic.compare07.', 'republic.compare06.', 'republic.compare05.'], 'normalGame': 'unchanged'},
+ 'namespace': {'preview': 'federalis.compare12.', 'previousPreviews': ['federalis.compare11.', 'federalis.compare10.', 'federalis.compare09.', 'federalis.compare08.', 'federalis.compare07.', 'federalis.compare06.', 'federalis.compare05.'], 'normalGame': 'unchanged'},
  'chamber01Integration': {
   'pr': 287, 'head': pins['287'], 'status': 'integrated_in_preview', 'source': 'chamber/chamber.css and docs/chamber-01/README.md',
   'transferred': ['src/chamber01.css'], 'treatments': lanes['theme']['treatments'],
   'adapter': lanes['theme']['adapter'],
-  'review': ['CSS byte-exact from #287 and scoped to body.chm', 'standalone pill and republic.chamber01.mode storage are not loaded', 'Office A Institutional and B Command desk are theme choices chamber-a and chamber-b', 'Original removes body.chm/data-chm and every data-ch attribute', 'owner choice A vs B is not inferred']
+  'review': ['CSS byte-exact from #287 and scoped to body.chm', 'standalone pill and federalis.chamber01.mode storage are not loaded', 'Office A Institutional and B Command desk are theme choices chamber-a and chamber-b', 'Original removes body.chm/data-chm and every data-ch attribute', 'owner choice A vs B is not inferred']
  },
  'chamber02Integration': {
   'pr': 289, 'head': pins['289'], 'implementationHead': lanes['art']['implementationHead'], 'status': 'integrated_in_preview',
@@ -354,7 +354,7 @@ sources = {
   'sourceSha256': lanes['peopleCourts']['files']['chamber/pj.css']['sourceSha256'],
   'transferredSha256': lanes['peopleCourts']['files']['chamber/pj.css']['transferredSha256'],
   'treatments': lanes['peopleCourts']['treatments'], 'adapter': lanes['peopleCourts']['adapter'],
-  'review': ['Designs fields people and courts set body[data-pp]/body[data-pc]; Original removes them', 'standalone pj.js pill and republic.chamber04 storage are not loaded', 'token block in src/comparison-v6.css supplies --ch-* under every theme', 'owner choice A vs B is not inferred']
+  'review': ['Designs fields people and courts set body[data-pp]/body[data-pc]; Original removes them', 'standalone pj.js pill and federalis.chamber04 storage are not loaded', 'token block in src/comparison-v6.css supplies --ch-* under every theme', 'owner choice A vs B is not inferred']
  },
  'storiesLawsIntegration': {
   'head': pins['ch05'], 'branch': 'claude/chamber-stories-laws-1215', 'status': 'integrated_in_preview',
@@ -363,7 +363,7 @@ sources = {
   'sourceSha256': lanes['storiesLaws']['files']['chamber/sl.css']['sourceSha256'],
   'transferredSha256': lanes['storiesLaws']['files']['chamber/sl.css']['transferredSha256'],
   'treatments': lanes['storiesLaws']['treatments'], 'adapter': lanes['storiesLaws']['adapter'],
-  'review': ['Designs fields stories and laws set body[data-ss]/body[data-sl]; Draft follows laws; Original removes them', 'standalone sl.js pill and republic.chamber05 storage are not loaded', 'token block in src/comparison-v6.css supplies --ch-* under every theme', 'owner choice A vs B is not inferred']
+  'review': ['Designs fields stories and laws set body[data-ss]/body[data-sl]; Draft follows laws; Original removes them', 'standalone sl.js pill and federalis.chamber05 storage are not loaded', 'token block in src/comparison-v6.css supplies --ch-* under every theme', 'owner choice A vs B is not inferred']
  },
  'institutionalIntegration': {
   'pr': 291, 'head': pins['291'], 'branch': 'freebuff/chamber-institutional-refinement-1215', 'status': 'integrated_in_preview',
@@ -381,7 +381,7 @@ sources = {
    'settings': 'ST.shell (0 original / 1 Ledger / 2 Dispatch) exposed by #297 Settings control #shell-sel via stSet("shell", Number(value)).',
    'designs': 'Navigation A maps to Ledger (ST.shell=1), B maps to Dispatch (ST.shell=2); earlier slate and top-navigation prototypes remain selectable as proto-a/proto-b and suppress ST.shell.'
   },
-  'sync': 'install.js adopts a Settings change into Preview.shell before draw and writes a Designs change through stSet("shell", n, 1), so Settings and Designs share one persisted state under republic.compare12.rpsSet.',
+  'sync': 'install.js adopts a Settings change into Preview.shell before draw and writes a Designs change through stSet("shell", n, 1), so Settings and Designs share one persisted state under federalis.compare12.rpsSet.',
   'reviewFixes': [
    'People desk-column helper officeDeskColH and office-avail label from #297 are present in src/screens.js, src/ui3.css and src/ui4.css (overlap correction).',
    'Removed the V6 install.js tab-switch scroll workaround so the #293 menu scroll reset is exercised directly.'

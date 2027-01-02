@@ -52,7 +52,7 @@ this lane.
 | Accessibility and interaction | `node tools/audit-m16.js`: **0 errors, 0 defects, 0 overflow**; accessibility tests pass in the full suite. |
 | Repository audit | `node tools/qa/repository-audit.js --self-test` and the full audit: **0 high** findings, 35 already classified review items; JS 554/554, JSON 98/98, Python 28/28 syntax passes. |
 | Secret scan | Tracked files and full history: **0 findings** (3 verified test fixtures excused by the allow list). |
-| Package | **588 entries, 14,622,432 bytes**, SHA-256 `bbb3053c74b2d0244657b69682d7af90e1aeca95a66fcd7a9610869269572b04`; **0 development entries**; only `Republic/`. |
+| Package | **588 entries, 14,622,432 bytes**, SHA-256 `bbb3053c74b2d0244657b69682d7af90e1aeca95a66fcd7a9610869269572b04`; **0 development entries**; only `Federalis/`. |
 | Package acceptance | **7/7 steps PASS**: build, ZIP read, portable structure and allowlist, Node extraction with CRC into a path with a space and non-ASCII letter, Playwright load, Chromium opens from `file://` offline with no errors or broken images, and a new game with eight quarters saves, closes, reopens the same profile, loads and compares byte-identical (1,463,416 characters). |
 
 ## Preserved boundaries

@@ -56,7 +56,7 @@ The full regression suite ran on the code tree before this record was committed:
 | Secret scan, tracked files and full history | 895 files, 0 findings, 3 recorded test-fixture exceptions |
 | Repository audit | 0 high findings; 35 review items already classified |
 | Package | 588 files, 14,620,388 bytes, SHA-256 `238167538b4de461c35560bb59646adb07f07eca1a4940c82ac40ff70c0a377f` |
-| Package exclusions | 0 development entries; only `Republic/`; `index.html` present |
+| Package exclusions | 0 development entries; only `Federalis/`; `index.html` present |
 
 The capture used the real game through `tools/qa/screen-shots.js` at revision `8ac08632f301e25e4334a9f878b6d62f04a6f176`.
 Office, Executive, People and Press were inspected at 1440×900: the plate sits at its picture width, the Executive

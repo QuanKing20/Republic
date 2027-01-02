@@ -65,7 +65,7 @@ for (const n of ["chamber-ch73.css", "chamber-ch73.js"]) {
   overlayFiles["src/" + n] = { sha256: sha(local), bytes: local.length };
 }
 const ch73Inherited = {
-  schema: "republic-ch73-keyboard-overlay/1", pin: PINS.baseCh71, pr: 360,
+  schema: "federalis-ch73-keyboard-overlay/1", pin: PINS.baseCh71, pr: 360,
   role: "package-only Chamber keyboard navigation: roving seat tab stop, arrow/Home/End seat focus, original Enter/Space and click actions kept; no production or pinned-layer change",
   overlay: overlayFiles, switches: "none (always present in this candidate); CH70 switches and all 26 modes unchanged",
   default: "all overlay switches off"
@@ -96,7 +96,7 @@ fs.writeFileSync(path.join(DEST, "INTERNAL-COMPARISON-NOT-FOR-RELEASE.txt"),
 const rules = [
   ["Default mode is all overlays off", modes.find(m => m.id === "default").query === "Game/index.html"],
   ["26 CH71 modes preserved", modes.length === 26 && modes.filter(m => ["chamber-a", "chamber-b", "history-a", "history-b", "provisional-full"].includes(m.id)).length === 5],
-  ["CH71 layer inherited and unchanged", ch71Man.schema === "republic-ch71-combined-ch70/1" && JSON.stringify(ch71Man) === JSON.stringify(pinnedMan)],
+  ["CH71 layer inherited and unchanged", ch71Man.schema === "federalis-ch71-combined-ch70/1" && JSON.stringify(ch71Man) === JSON.stringify(pinnedMan)],
   ["CH70 overlay present and unchanged", ["src/chamber-ch67.js", "src/chamber-ch67.css", "src/chamber-ch70.js", "src/chamber-ch70.css", "src/chamber-ch73.js", "src/chamber-ch73.css"].every(f => fs.existsSync(path.join(GAME, f))) && shaText(path.join(GAME, "src/chamber-ch70.js")) === "41d36b46c1783d5389d670cd5b6bf52e1378ac5b720578f468273c533994bc30" && shaText(path.join(GAME, "src/chamber-ch70.css")) === "e841d2cd7538b4dfc8b38487b89d0cf3a04ae99649ab53ea3b9d18600efe2e66"],
   ["CH73 loads after CH70 and before CH61-R1/CH65-R1", idx.indexOf("src/chamber-ch70.js") < idx.indexOf("src/chamber-ch73.js") && idx.indexOf("src/chamber-ch73.js") < idx.indexOf("src/ch61-r1.js") && idx.indexOf("src/ch61-r1.js") < idx.indexOf("src/ch65-r1.js")],
   ["CH73 CSS loads after CH70 CSS", idx.indexOf("src/chamber-ch70.css") < idx.indexOf("src/chamber-ch73.css") && idx.indexOf("src/chamber-ch73.css") < idx.indexOf("src/ch65-r1.css")],
@@ -108,8 +108,8 @@ const rules = [
 for (const [label, ok] of rules) if (!ok) fail("compatibility rule failed: " + label);
 
 const manifest = {
-  schema: "republic-ch73-package-gate-keyboard/1",
-  name: "Republic CH73 Package Gate and Chamber Keyboard Candidate (internal)",
+  schema: "federalis-ch73-package-gate-keyboard/1",
+  name: "Federalis CH73 Package Gate and Chamber Keyboard Candidate (internal)",
   label: "INTERNAL COMPARISON — NOT AN APPROVED RELEASE",
   branch: "freebuff/ch73-package-gate-keyboard-1219",
   base: { commit: PINS.baseCh71, pr: 360, role: "CH71 combined CH70 successor" },

@@ -1,7 +1,7 @@
 name: workflow-evidence
 on:
   workflow_run:
-    workflows: [qa, tests, windows-compatibility, integration-gate, career-interface, secret-scan, codeql, republic-diagnostics, kaggle-report-bridge]
+    workflows: [qa, tests, windows-compatibility, integration-gate, career-interface, secret-scan, codeql, federalis-diagnostics, kaggle-report-bridge]
     types: [completed]
 
 permissions:
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   summarize:
-    if: github.repository == 'QuanKing20/Republic'
+    if: github.repository == 'QuanKing20/Federalis'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

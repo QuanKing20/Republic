@@ -33,7 +33,7 @@ for w in [1280, 1440]:
  for lane in ['people-A', 'people-B', 'courts-A', 'courts-B', 'stories-A', 'stories-B', 'laws-A', 'laws-B', 'draft-A', 'draft-B', 'leg-A-classic', 'exec-a-classic']:
   assert assets.get(f'Screens/{w}-{lane}.jpg'), f'missing {lane}'
 sources = json.loads(assets['SOURCES.json'])
-assert sources.get('schema') == 'republic-graphics-comparison-v6'
+assert sources.get('schema') == 'federalis-graphics-comparison-v6'
 assert sources['pins'].get('286') == 'd8ba303724e1a4ecb9200b8ad5a18474b6da8274'
 assert sources['pins'].get('266') == '9c2b61e0a7c558863b8dfaa62545a84e3a303156'
 assert sources['pins'].get('283') == 'aa78b7dcd5bc3dd27a3a31687405d23d9a7ab7df'
@@ -49,7 +49,7 @@ assert sources['pins'].get('v5') == 'db53b58f72a5ec0a0b09a1e314c99d9ba6044775'
 assert sources['securityClosure']['pr'] == 284 and sources['securityClosure']['status'] == 'integrated_on_branch'
 assert sources['carryFix']['pr'] == 285 and sources['carryFix']['status'] == 'integrated_on_branch'
 assert sources['openingC']['commit'] == sources['pins']['266']
-assert sources['lanes']['schema'] == 'republic.chamber-lanes/2'
+assert sources['lanes']['schema'] == 'federalis.chamber-lanes/2'
 assert sources['lanes']['theme']['status'] == 'integrated_in_preview' and sources['lanes']['art']['status'] == 'integrated_in_preview'
 assert sources['lanes']['peopleCourts']['status'] == 'integrated_in_preview' and sources['lanes']['storiesLaws']['status'] == 'integrated_in_preview'
 assert sources['lanes']['institutional']['status'] == 'integrated_in_preview'
@@ -65,8 +65,8 @@ assert hashlib.sha256(assets['Game/src/people-courts.css']).hexdigest() == sourc
 assert hashlib.sha256(assets['Game/src/stories-laws.css']).hexdigest() == sources['storiesLawsIntegration']['transferredSha256']
 for name in ['chamber-institutional.css', 'chamber-institutional.js']:
  assert hashlib.sha256(assets['Game/src/' + name]).hexdigest() == sources['institutionalIntegration']['files']['tools/qa/chamber-institutional-refinement/' + name]['transferredSha256']
-assert sources['namespace']['preview'] == 'republic.compare10.'
-assert sources['namespace']['previousPreviews'] == ['republic.compare09.', 'republic.compare08.', 'republic.compare07.', 'republic.compare06.', 'republic.compare05.']
+assert sources['namespace']['preview'] == 'federalis.compare10.'
+assert sources['namespace']['previousPreviews'] == ['federalis.compare09.', 'federalis.compare08.', 'federalis.compare07.', 'federalis.compare06.', 'federalis.compare05.']
 assert sources['unifiedDesignControls']['fields'] == ['opening', 'shell', 'elections', 'press', 'legislature', 'executive', 'night', 'theme', 'people', 'courts', 'stories', 'laws', 'refine']
 assert hashlib.sha256(assets['Game/src/opening.css']).hexdigest() == sources['openingC']['files']['opening.css']['sha256']
 assert hashlib.sha256(assets['Game/src/opening.js']).hexdigest() == sources['openingC']['files']['opening.js']['previewSha256']
@@ -75,20 +75,20 @@ assert hashlib.sha256(assets['Game/assets/scenes/legislative-chamber.webp']).hex
 for f in ['Game/src/chamber-adapter.js', 'Game/src/chamber-foundation.css', 'Game/src/chamber-lanes.js', 'Game/src/preview.js', 'Game/src/install.js', 'Game/src/chamber01.css', 'Game/src/chamber-art.css', 'Game/src/chamber-art.js', 'Game/src/people-courts.css', 'Game/src/stories-laws.css', 'Game/src/chamber-institutional.css', 'Game/src/chamber-institutional.js', 'Game/src/comparison-v6.css']:
  assert f in assets, f
 assert not any(('old-save.js' in k or 'courts-judicial-classification' in k or 'desktop-security-closure.test' in k) for k in assets)
-assets['READ ME.txt'] = f"""Republic | Chamber consolidated V6 | {head}
+assets['READ ME.txt'] = f"""Federalis | Chamber consolidated V6 | {head}
 Extract the entire ZIP once. Open START HERE.html in desktop Chrome or Edge.
 Click a screenshot to enlarge it. Choose Play suggested dark or a preset.
 Use Designs or Alt+G to compare during play without reloading.
 Design groups retained: Opening (Civic/Gazette/Chamber), Navigation, Elections (A/B/C/D/E), Press (Print/Broadcast/C/D), Legislature (Original/M1/M2/A/B), Executive (Original/A/B), Election night (Original/A/B), Chamber layer (Foundation/Chamber 01 A/B), People (Original/A/B), Courts (Original/A/B), Stories (Original/A/B), Laws & Draft (Original/A/B), Refinement (On/Classic A/B).
 Opening C from exact #266 is byte-locked: opening.css, opening.js and legislative-chamber.webp are unchanged.
-Separate preview slots use republic.compare10 in this browser; your normal saves, V5 (compare09) and earlier previews (compare08, compare07, compare06, compare05) are untouched. Browser quota is shared.
+Separate preview slots use federalis.compare10 in this browser; your normal saves, V5 (compare09) and earlier previews (compare08, compare07, compare06, compare05) are untouched. Browser quota is shared.
 Import copies from Load career, or Designs -> Import previous preview save for compare09/compare08/compare07/compare06/compare05 slots.
 Included: exact #281 Election Night runtime, #273 Elections refinement, #274 Legislature with body-only render-bounding, #277 Executive refinement, integrated #284 security closure test/tool delta and #285 carry-decision fix, #287 Office A/B theme, #289 Elections D/E and Press/Poll C/D, #288 People/Courts A/B, CH05 b488f1a9 Stories/Laws/Drafting A/B, and #291 Legislature/Executive institutional refinement with Classic A/B selectable.
 The People/Courts and Stories/Laws CSS use a deterministic body.chm -> body scope transform with one shared --ch-* token block so every design works under Original, Foundation and Chamber 01 themes. All alternatives remain review choices; no owner acceptance is inferred.
 The V5 package and ZIP are preserved separately. #293 career-interface recovery and #294 shared shell are not qualified and are not included. Career holdout remains blocked. Internal consolidated preview only. No production merge, owner acceptance or production security clearance is claimed.
 See MANIFEST.json for the exact revision, source pins and SHA-256 of every payload file.
 """.encode()
-manifest = dict(schema='republic-graphics-comparison-v6', revision=head, inputs=sources, entry='START HERE.html',
+manifest = dict(schema='federalis-graphics-comparison-v6', revision=head, inputs=sources, entry='START HERE.html',
                 payloadFiles=len(assets) + 1, sha256={k: hashlib.sha256(v).hexdigest() for k, v in assets.items()})
 assets['MANIFEST.json'] = json.dumps(manifest, indent=2).encode()
 dest = Path(sys.argv[1])

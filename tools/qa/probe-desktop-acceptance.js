@@ -13,7 +13,7 @@ const SHOTS = path.resolve(arg("screenshots") || path.join(ROOT, "qa/screenshots
 const SIZES = (arg("sizes") || "1920x1080,2560x1440").split(",").map(s => s.split("x").map(Number));
 // rail label → internal tab key (the rail says Chamber/Drafting/Nation/Press; the screens are Legislature/Draft/State/News)
 const TABS = [["Office", "Office"], ["Stories", "Stories"], ["People", "People"], ["Elections", "Elections"], ["Chamber", "Legislature"], ["Drafting", "Draft"], ["Laws", "Laws"], ["Executive", "Executive"], ["Courts", "Courts"], ["Justice", "Justice"], ["Nation", "State"], ["Economy", "Economy"], ["Energy", "Energy"], ["Press", "News"], ["History", "History"]];
-const report = { schema: "republic.desktop-acceptance/1", revision: null, runs: [], failures: [], notes: [] };
+const report = { schema: "federalis.desktop-acceptance/1", revision: null, runs: [], failures: [], notes: [] };
 const fail = (where, what, extra) => { report.failures.push({ where, what, ...(extra || {}) }); };
 
 (async () => {

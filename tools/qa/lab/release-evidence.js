@@ -6,7 +6,7 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const { execFileSync } = require("node:child_process");
 
-const repo = "QuanKing20/Republic";
+const repo = "QuanKing20/Federalis";
 const branch = "chatgpt/next-acceptance-validation";
 const workflow = "next-acceptance-validation.yml";
 const prs = [110, 112, 113, 137, 140, 141, 143];
@@ -24,7 +24,7 @@ function selectRun(runs, revision) {
 }
 
 function packageFiles(dir) {
-  const names = ["REVISION.txt", "SHA256SUMS", "Republic.zip"];
+  const names = ["REVISION.txt", "SHA256SUMS", "Federalis.zip"];
   for (const candidate of [dir, path.join(dir, "dist")]) {
     if (names.every(name => fs.existsSync(path.join(candidate, name)))) return names.map(name => path.join(candidate, name));
   }
@@ -34,7 +34,7 @@ function packageFiles(dir) {
 function verifyPackage(dir, revision) {
   const [marker, manifest, zip] = packageFiles(dir);
   if (fs.readFileSync(marker, "utf8").trim() !== revision) throw Error("Package revision mismatch");
-  const claimed = /^([0-9a-f]{64}) [ *]dist\/Republic\.zip$/.exec(fs.readFileSync(manifest, "utf8").trim())?.[1];
+  const claimed = /^([0-9a-f]{64}) [ *]dist\/Federalis\.zip$/.exec(fs.readFileSync(manifest, "utf8").trim())?.[1];
   const bytes = fs.readFileSync(zip);
   const actual = crypto.createHash("sha256").update(bytes).digest("hex");
   if (!claimed || actual !== claimed || bytes.readUInt32LE(0) !== 0x04034b50) throw Error("Package checksum or ZIP signature mismatch");
@@ -44,12 +44,12 @@ function verifyPackage(dir, revision) {
 async function retrieve(run, revision, output) {
   fs.mkdirSync(output, { recursive: true });
   output = fs.realpathSync(output);
-  const target = path.join(output, "republic-" + revision.slice(0, 12));
+  const target = path.join(output, "federalis-" + revision.slice(0, 12));
   if (fs.existsSync(target)) return verifyPackage(target, revision);
   for (let attempt = 1; ; attempt++) {
-    const tmp = fs.mkdtempSync(path.join(output, ".republic-download-"));
+    const tmp = fs.mkdtempSync(path.join(output, ".federalis-download-"));
     try {
-      gh(["run", "download", String(run.databaseId), "--name", "republic-desktop-candidate-" + revision, "--dir", tmp]);
+      gh(["run", "download", String(run.databaseId), "--name", "federalis-desktop-candidate-" + revision, "--dir", tmp]);
       verifyPackage(tmp, revision);
       try { fs.renameSync(tmp, target); }
       catch (error) { if (!fs.existsSync(target)) throw error; }
@@ -60,7 +60,7 @@ async function retrieve(run, revision, output) {
     } finally {
       if (fs.existsSync(tmp)) {
         const actual = fs.realpathSync(tmp);
-        if (path.dirname(actual) !== output || !path.basename(actual).startsWith(".republic-download-")) throw Error("Unexpected download path");
+        if (path.dirname(actual) !== output || !path.basename(actual).startsWith(".federalis-download-")) throw Error("Unexpected download path");
         fs.rmSync(actual, { recursive: true, force: true });
       }
     }

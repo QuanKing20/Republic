@@ -1,4 +1,4 @@
-// Republic — Milestone 12: main menu, character creation, load screen, settings, keyboard shortcuts, scroll/focus-safe rendering.
+// Federalis — Milestone 12: main menu, character creation, load screen, settings, keyboard shortcuts, scroll/focus-safe rendering.
 // Classic script; shares the global scope. Everything here is offline and procedural.
 // ---- settings (kept in localStorage "rpsSet"; applied to <body> and CSS variables)
 const STD={sc:100,ts:100,rm:0,nt:"urgent",toast:1,qr:"full",fx:1,au:1,pf:1,ex2:0,lg:0,nat:0,elx:0,ofx:0,pst:"new",snd:1,musv:80,fxv:85,amv:60,trk:"auto"};
@@ -70,7 +70,9 @@ function dwFocus(s){const d=document,dr=d.querySelector(MODAL);
 function restore(s){if(!s||!hasDom())return;const d=document,dc=!!d.querySelector(MODAL)!=s.dw,changed=s.prev!==s.tab;for(const k in s.sc){if(changed&&k=="main.view")continue;if(k=="main.view"&&s.tab!=tab)continue;if((k==".pane"||k=="#stp")&&s.mn!=(MN.on?MN.v+MN.step:""))continue;const e=d.querySelector(k);if(e)e.scrollTop=s.sc[k]}
  const am=appMain();
  if(s.win!=null&&!changed&&s.tab==tab&&s.mn==(MN.on?MN.v+MN.step:"")&&Math.abs((am?am.scrollTop:window.scrollY)-s.win)>1){if(am)am.scrollTop=s.win;else window.scrollTo(0,s.win)}
- if(s.k&&!dc){try{const e=s.k[0]=='@'?d.querySelectorAll(s.k.slice(1).split('#')[0])[+s.k.split('#')[1]]:d.querySelector(s.k);if(e&&e!==d.activeElement){e.focus({preventScroll:true});if(s.ss!=null&&e.setSelectionRange&&e.type!="range"&&e.type!="checkbox")try{e.setSelectionRange(s.ss,s.se)}catch(x){}if(s.val!=null&&e.tagName=="TEXTAREA"&&e.value!=s.val)e.value=s.val}}catch(x){}};dwFocus(s)}
+ if(s.k&&!dc){try{const e=s.k[0]=='@'?d.querySelectorAll(s.k.slice(1).split('#')[0])[+s.k.split('#')[1]]:d.querySelector(s.k);if(e&&e!==d.activeElement){e.focus({preventScroll:true});if(s.ss!=null&&e.setSelectionRange&&e.type!="range"&&e.type!="checkbox")try{e.setSelectionRange(s.ss,s.se)}catch(x){}if(s.val!=null&&e.tagName=="TEXTAREA"&&e.value!=s.val)e.value=s.val;
+  if(e.matches?.(".drawer .svc-b button"))e.scrollIntoView({block:"nearest",inline:"nearest"});
+ }}catch(x){}};dwFocus(s)}
 const wzKeep=fn=>{const s=snap();fn();restore(s)};
 function stpUp(){const e=$("stp");if(!e)return;wzKeep(()=>{e.innerHTML=stepH()});navUp()}
 function pvUp(){const e=$("pv");if(e)e.innerHTML=pvH()}
@@ -248,10 +250,10 @@ function askCancel(){MN.saveError="";MN.v=MN.ask=="replace"?"new":MN.ask=="load"
 function askH(){if(!G)return mainH();const m=G.me,k=["1","2","3"].find(askSlotEmpty),what=MN.ask=="replace"?"Begin a new career":MN.ask=="imp"?"Import this file":"Load that save";
  const to=MN.ask=="load"&&MN.arg!=null?slotMeta(String(MN.arg)):null;
  return`<div class="mn mn-ask">${typeof prRoomH==="function"?prRoomH("archives"):""}<div class="pane ask-pane"><div class="ask-face">${portrait(m,420)}</div><div class="ask-t"><h2>Replace your current career?</h2><p class="ask-now"><b>${esc(m.nm)}</b> is open now. ${esc(OFF())}, ${sn(G.home)}, ${dt()}.</p>
- ${to&&!to.bad&&to.nm?`<div class="ask-to">${metaPort(to,46)}<span><small>You are about to open</small><b>${esc(to.nm)}</b><i>${esc([to.off,to.when].filter(Boolean).join(" · "))}</i></span></div>`:""}
+ ${to&&!to.bad&&to.nm?`<div class="ask-to">${metaPort(to,46)}<span><small>${MN.arg==="A"?"Autosave":/^R/.test(MN.arg)?"Kept automatically":"Slot "+esc(String(MN.arg))} · You are about to open</small><b>${esc(to.nm)}</b><i>${esc([to.off,to.when].filter(Boolean).join(" · "))}</i></span></div>`:""}
  ${MN.saveError?`<p role="alert">${esc(MN.saveError)}</p>`:""}
  <p class="ask-why">Only one career is open at a time. Save this one first and you can come back to this exact moment. If you don’t, the last autosave is kept while a slot is free, and anything you did after it is lost.</p>
- <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">${k?`<button onclick="askSave('${k}')">Save this career to Slot ${k}, then continue</button>`:`<p role="status">No empty manual save slot is available. Existing archives will not be overwritten from this prompt. Export a file copy, cancel to manage the archive, or continue without saving.</p>`}<button class="s" onclick="exportSave()">Export this career to file</button><button class="s" onclick="proceed()">${what} without saving</button><button class="s" onclick="askCancel()">Cancel: keep my career</button></div></div></div></div>`}
+ <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">${k?`<button onclick="askSave('${k}')">Save this career to Slot ${k}, then continue</button>`:`<p role="status">No empty manual save slot is available. Existing archives will not be overwritten from this prompt. Export a file copy, cancel to manage the archive, or continue without saving.</p>`}<button class="s" onclick="exportSave()">Export this career to file</button><button class="s ask-discard" onclick="proceed()">${what} without saving</button><button class="s" onclick="askCancel()">Cancel: keep my career</button></div></div></div></div>`}
 function impPick(inp){importSave(inp)}
 function impDo(){
  const desktop=typeof SB!=="undefined"&&SB.enabled;
@@ -295,8 +297,41 @@ function desktopSaveOrder(meta){
 function metaPort(m,sz){return portrait({id:0,P:1,app:m.app,agx:m.age||45,p:m.p,nm:m.nm},sz)}
 function slotC(k,btn){const m=slotMeta(k),lab=k=="A"?"Autosave":/^R\d$/.test(k)?"Kept automatically":"Slot "+k;if(!m)return`<div class="slotc empty"><div class="t"><b>${lab}</b><small class="m">${k=="A"&&G?"Empty until you advance a quarter":"Empty"}</small></div>${G?btn:""}</div>`;if(m.bad){const own=!(typeof SB!=="undefined"&&SB.enabled),u=!own&&typeof SBUnopened!=="undefined"?SBUnopened[k]:null;return`<div class="slotc"><div class="t"><b>${u&&u.nm?esc(u.nm):lab}</b><small class="m">${u&&u.nm?`${[u.off,u.when].filter(Boolean).map(esc).join(" · ")}<br>${lab} · This version of the game could not open this career. It is still stored; nothing was deleted.`:`This save could not be read.${own&&G?" Saving here replaces it.":""}`}</small></div>${own&&G?btn:""}</div>`}
  return`<div class="slotc">${metaPort(m,46)}<div class="t"><b>${esc(m.nm)}</b><small class="m">${esc(m.off||"")} · ${sn(m.home)} · ${esc(m.when||"")}${m.ap!=null&&/^(State Rep|State Sen|U\.S\.|Governor|President)/.test(m.off||"")?" · "+m.ap+"% approval":""}</small><small class="m" style="display:block">${lab}${m.ts?" · saved "+new Date(m.ts).toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short"}):""}</small></div>${btn}</div>`}
-const mnGo=v=>{MN.importError="";MN.on=1;MN.v=v;render();if(v==="load"&&!G&&typeof SB!=="undefined"&&SB.enabled)return saveBrowserRefreshArchive()};
-function mnClose(){MN.saveError="";if(G){MN.on=0}else MN.v="main";render()}
+// Remember a stable control across the full shell replacement on Escape.
+let menuReturn=null;
+function focusCareer(opener){
+ if(!hasDom()||!G||MN.on||document.querySelector('[role="dialog"]'))return;
+ const main=document.getElementById("main-content");
+ if(!main)return;
+ const visible=el=>el&&!el.disabled&&!el.closest("[hidden],[inert]")&&el.getClientRects().length&&getComputedStyle(el).visibility==="visible";
+ let target=opener?.node;
+ if(!visible(target))target=opener?.key&&document.querySelector(opener.key);
+ if(!visible(target))target=Array.from(main.querySelectorAll("h1,h2,h3,h4,h5,h6,[role=heading]"))
+  .find(el=>visible(el)&&el.textContent.trim())||main;
+ if(!target.matches("button,a[href],input,select,textarea,summary,[tabindex]"))target.tabIndex=-1;
+ target.classList.add("focus-landing");
+ target.focus();
+}
+function rememberMenuOpener(){
+ const node=document.activeElement;
+ if(!node||node===document.body)return null;
+ const label=node.getAttribute("aria-label");
+ const key=node.id?"#"+CSS.escape(node.id):node.dataset.key?'button[data-key="'+CSS.escape(node.dataset.key)+'"]':
+  label&&node.matches("button.nv")?'button.nv[aria-label="'+CSS.escape(label)+'"]':null;
+ return {node,key};
+}
+const mnGo=v=>{
+ const opening=hasDom()&&G&&!MN.on;
+ if(opening)menuReturn=rememberMenuOpener();
+ MN.importError="";MN.on=1;MN.v=v;render();
+ if(opening&&v==="main")document.querySelector('#app button[onclick="mnClose()"]')?.focus();
+ if(v==="load"&&!G&&typeof SB!=="undefined"&&SB.enabled)return saveBrowserRefreshArchive()};
+function mnClose(){
+ const returning=MN.on&&G;
+ MN.saveError="";if(G){MN.on=0}else MN.v="main";render();
+ if(returning)focusCareer(menuReturn);
+ menuReturn=null;
+}
 function mnLoad(k,ok){if(G&&ok!==1){MN.v="ask";MN.ask="load";MN.arg=k;render();return}if(typeof SB!=="undefined"&&SB.enabled)return saveBrowserLoad(k);const raw=slotRaw(k);if(raw==null){msg="That slot is empty.";render();return}const t=unpackText(raw);if(t==null){msg="That save could not be read; your current game is untouched.";render();return}if(loadText(t)){try{careerAdopt(JSON.parse(localStorage.getItem("rpm"+k)||"null"))}catch(e){}MN.on=0;tab="Office";PRO=null;msg="Loaded "+(k=="A"?"autosave":"slot "+k)+"."}render()}
 function mnExit(){if(typeof SB!=="undefined"&&SB.enabled)return saveBrowserExit();if(G){if(!sv("A",1)){msg="Save failed. Your career remains open.";render();return false}byeKeep();G=null}MN.on=1;MN.v="bye";render();return true}
 function bestSlot(){
@@ -322,16 +357,16 @@ function byeH(){const c=MN.byeC;return`<div class="mn sb-wait bye">${typeof scen
 function keptDelH(k){const m=slotMeta(k)||{},nm=m.nm||"this career";return`<div class="slotc slot-ask" role="alertdialog" aria-label="Delete the kept career ${esc(nm)}"><div class="t"><b>Delete the kept career ${esc(nm)}?</b><small class="m">${esc([m.off,m.when].filter(Boolean).join(" · "))}. This removes it from this computer for good, and it cannot be brought back. To keep a copy, load it and export it to a file first.</small></div><span class="slot-del"><button class="s" onclick="MN.del='';render()">Keep it</button><button class="danger" onclick="saveBrowserDeleteKept('${k}')">Delete ${esc(nm)}</button></span></div>`}
 // What went wrong with a file, at the top where the player is looking, with the next step on it.
 function loadNoteH(){const t=MN.importError||msg;if(!t)return"";const bad=MN.bad&&MN.bad.for===MN.importError?MN.bad:null;
- return bad?`<div class="load-note bad" role="alert"><span class="load-note-i" aria-hidden="true">!</span><div><b>${bad.nm?`“${esc(bad.nm)}” could not be opened`:"That file could not be opened"}</b><p>${esc(t)} Choose a file that Federalis exported; its name starts with “federalis-” (or “republic-” if it is older) and ends in “.json”.</p></div><button onclick="$('imp').click()">Choose another file</button></div>`:`<div class="load-note" role="status"><p>${esc(t)}</p></div>`}
+ return bad?`<div class="load-note bad" role="alert"><span class="load-note-i" aria-hidden="true">!</span><div><b>${bad.nm?`“${esc(bad.nm)}” could not be opened`:"That file could not be opened"}</b><p>${esc(t)} Choose a file that Federalis exported; its name ends in “.json”. Files saved before the game was renamed still open.</p></div><button onclick="$('imp').click()">Choose another file</button></div>`:`<div class="load-note" role="status"><p>${esc(t)}</p></div>`}
 // Nothing stored and nothing open: say so, with the way to start, instead of a list of empty rows.
 const loadNone=()=>!G&&!["A","1","2","3"].some(k=>slotMeta(k))&&!(typeof SB_KEPT!=="undefined"&&SB_KEPT.some(k=>slotMeta(k)));
-function loadH(){return`<div class="mn" role="main"><button class="s back" onclick="mnGo('main')">← Back</button><div class="pane menu-pane"><div class="pane-eyebrow">Career archive</div><h2>Load career</h2><p class="m">Your careers are kept on this computer. To keep a spare copy or move one to another computer, export it to a file.</p>${loadNoteH()}
+function loadH(){return`<div class="mn" role="main"><button class="s back" onclick="mnGo('main')">← Back</button><div class="pane menu-pane"><div class="pane-eyebrow">Career archive</div><h2>Load career</h2><p class="m">Your careers are kept on this computer. ${G?"To keep a spare copy or move one to another computer, export it to a file.":"To export a backup, load a career first. Then open Save &amp; Load and choose Export."}</p>${loadNoteH()}
  ${loadNone()?`<div class="load-none"><b>No saved careers yet</b><p>The game saves by itself every quarter, and you get three slots of your own.</p><button onclick="mnNew()">Start a new career</button></div>`:["A","1","2","3"].map(k=>slotC(k,`<span style="display:flex;gap:8px">${G&&k!=="A"?`<button class="s" onclick="sv('${k}')">Save here</button>`:""}<button onclick="mnLoad('${k}')" ${slotMeta(k)&&!slotMeta(k).bad?"":"disabled"}>Load</button></span>`)).join("")}
  ${typeof SB_KEPT!=="undefined"?SB_KEPT.filter(k=>slotMeta(k)).map(k=>MN.del===k?keptDelH(k):slotC(k,`<span style="display:flex;gap:8px"><button onclick="mnLoad('${k}')" ${slotMeta(k).bad?"disabled":""}>Load</button><button class="s" onclick="MN.del='${k}';render()">Delete</button></span>`)).join(""):""}
  <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">${G?`<button class="s" onclick="exportSave()">Export career to file</button>`:""}<button class="s" onclick="$('imp').click()">Import save file</button><input id="imp" type="file" accept=".json,application/json" hidden onchange="impPick(this)"></div></div></div>`}
 const setRow=(t,sub,ctl)=>`<div class="setr"><div><b>${t}</b><small>${sub}</small></div><div class="ctl">${ctl.replace('role="switch"','role="switch" aria-label="'+esc(t)+'"')}</div></div>`;
 const swc=(on,fn)=>`<button class="sw2${on?" on":""}" role="switch" aria-checked="${!!on}" onclick="${fn}"></button>`;
-const SHORT=[["1 – 9 or 0","Open a page, in the order of the menu: 1 is Office, 0 is Justice"],["[ ]","Previous or next screen"],["N","Advance one quarter"],["Y","Advance one year"],["M","Save &amp; Load"],["H or ?","How to Play (opens the guide for the current screen)"],[",","Settings"],["S","Sound on or off"],["F","Toggle fullscreen"],["Esc","Close a panel, or open the game menu"]];
+const SHORT=[["Ctrl + K","Find a screen by name or task"],["1 – 9 or 0","Open a page, in the order of the menu: 1 is Office, 0 is Justice"],["[ ]","Previous or next screen"],["N","Advance one quarter"],["Y","Advance one year"],["M","Save &amp; Load"],["H or ?","How to Play (opens the guide for the current screen)"],[",","Settings"],["S","Sound on or off"],["F","Toggle fullscreen"],["Esc","Close a panel, or open the game menu"]];
 let SETADV=0;
 function setH(){/* the page address can pick a layout; read it before the lists below say which one is on */for(const f of[typeof rkUrl==="function"&&rkUrl,typeof dkUrl==="function"&&dkUrl,typeof nvUrl==="function"&&nvUrl])if(f)f();return`<div class="mn set-mn"><button class="s back" onclick="mnClose()">← Back</button><div class="pane menu-pane settings-pane"><div class="pane-eyebrow">Preferences</div><h2>Settings</h2><p class="m">Changes apply at once and are kept on this computer.</p>
  <div class="set-cols"><section>${typeof SND!=="undefined"?SND.settings():""}<h3 class="settings-group">Display and readability</h3>${setRow("Interface scale","Makes everything larger or smaller. Try 125% on high-resolution screens.",`<input type="range" min="75" max="150" step="5" value="${ST.sc}" style="--p:${(ST.sc-75)/75*100}%" aria-label="Interface scale" oninput="stRange('sc',this)"><b id="sv-sc" style="min-width:48px">${ST.sc}%</b>`)}
@@ -345,7 +380,7 @@ function setH(){/* the page address can pick a layout; read it before the lists 
  <section><h3 class="settings-group">Gameplay and notifications</h3>${setRow("Pop-up notices","Show short notices in the corner after actions.",swc(ST.toast,"stSet('toast',"+(ST.toast?0:1)+")"))}
  ${setRow("Report after advancing","A full report with what changed and what mattered, or just a short notice in the corner.",`<select aria-label="Report after advancing" onchange="stSet('qr',this.value)"><option value="full"${ST.qr!="brief"?" selected":""}>Full report</option><option value="brief"${ST.qr=="brief"?" selected":""}>Short notice</option></select>`)}
  ${setRow("Stop advancing time for","Multi-quarter advances always stop for votes, hearings and elections. Choose how much else interrupts you.",`<select aria-label="Interruptions" onchange="stSet('nt',this.value)"><option value="urgent"${ST.nt=="urgent"?" selected":""}>Only urgent matters</option><option value="all"${ST.nt=="all"?" selected":""}>Any new inbox item</option></select>`)}
- <h3 class="settings-group">Keyboard shortcuts</h3>${SHORT.map(s=>`<div class="setr" style="padding:8px 0"><div><small style="color:var(--tx)">${s[1]}</small></div><div class="ctl" style="min-width:0">${s[0].split(" ").map(k=>/^(or|–)$/.test(k)?k:`<span class="kbd">${k}</span>`).join(" ")}</div></div>`).join("")}</section></div>
+ <h3 class="settings-group set-keys">Keyboard shortcuts</h3>${SHORT.map(s=>`<div class="setr" style="padding:8px 0"><div><small style="color:var(--tx)">${s[1]}</small></div><div class="ctl" style="min-width:0">${s[0].split(" ").map(k=>/^(or|–)$/.test(k)?k:`<span class="kbd">${k}</span>`).join(" ")}</div></div>`).join("")}</section></div>
  <details class="set-adv"${SETADV?" open":""} ontoggle="const was=SETADV;SETADV=this.open?1:0;if(SETADV&&!was)this.scrollIntoView({block:'end',behavior:'instant'})"><summary>Other page layouts</summary><p class="m">You can leave these alone. Each page also has older layouts: the same page and numbers, arranged another way. Switching never changes your career.</p><div class="set-advg">
  ${setRow("Chamber","Where the seats, your bills and the calendar stand.",`<select id="leg-layout" aria-label="Legislature layout" onchange="stSet('lg',Number(this.value))">${["Original layout","Chamber floor","Printed calendar","Chamber hall (standard)","Floor schedule"].map((s,i)=>`<option value="${i}" ${ST.lg===i?"selected":""}>${s}</option>`).join("")}</select>`)}
  ${setRow("Nation, Economy, Energy, Justice and History","Bigger map, or equal tiles.",`<select id="nat-view" aria-label="National screens" onchange="stSet('nat',Number(this.value))">${["Standard","Large map and tables","Equal tiles and tables"].map((s,i)=>`<option value="${i}" ${ST.nat===i?"selected":""}>${s}</option>`).join("")}</select>`)}

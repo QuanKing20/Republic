@@ -1,8 +1,8 @@
 {
-  "schema": "republic.import-profile/1",
-  "parentSha256": "5fc111229b987c3ad87436100008113d411da6b7692ce77fc16cfc612a8ac5bc",
+  "schema": "federalis.import-profile/1",
+  "parentSha256": "9262f42952ca570e1b538f56c89605a68f8c3ce56584c78ba5f5479ce5dcb792",
   "overlays": {
-    "src/menu.js": "e446c1bb0f084f998950ffc457fb13339d42ec81b50dfc1acab38a26e9702e4b",
-    "src/save-browser.js": "5edaddfbb4396c07cd4ad966edc7a78bd3adfedcb80059c9d0956230e6b63f0c"
+    "src/menu.js": "f0b603b586baa39724b1294efa354e7ce75993365f37842e7b48f9b48686a785",
+    "src/save-browser.js": "77b0d0672b7546591047a696204426ceff1d20d8fc5a01df31fca216e856162f"
   }
 }

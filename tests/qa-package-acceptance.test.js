@@ -14,29 +14,29 @@ function makeZip(files, { store = false } = {}) {
   const cd = Buffer.concat(central), end = Buffer.alloc(22); end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(Object.keys(files).length, 8); end.writeUInt16LE(Object.keys(files).length, 10); end.writeUInt32LE(cd.length, 12); end.writeUInt32LE(off, 16);
   return Buffer.concat([...parts, cd, end]);
 }
-const INDEX = '<script src="src/a.js"></script><img src="assets/x.png">', GOOD = { "Republic/index.html": INDEX, "Republic/src/a.js": "var a=1;", "Republic/assets/x.png": "PNG", "Republic/HOW_TO_PLAY.txt": "play" };
+const INDEX = '<script src="src/a.js"></script><img src="assets/x.png">', GOOD = { "Federalis/index.html": INDEX, "Federalis/src/a.js": "var a=1;", "Federalis/assets/x.png": "PNG", "Federalis/HOW_TO_PLAY.txt": "play" };
 test("crc32 matches the standard check value", () => assert.equal(PA.crc32(Buffer.from("123456789")), 0xCBF43926));
 test("a good package reads back byte for byte and passes the structure check (deflate and stored)", () => {
   for (const store of [false, true]) { const z = makeZip(GOOD, { store }), es = PA.readZip(z); assert.equal(es.length, 4);
-    assert.equal(PA.entryData(z, es.find(e => e.name === "Republic/src/a.js")).toString(), "var a=1;"); assert.deepEqual(PA.structure(es, INDEX), []); }
+    assert.equal(PA.entryData(z, es.find(e => e.name === "Federalis/src/a.js")).toString(), "var a=1;"); assert.deepEqual(PA.structure(es, INDEX), []); }
 });
 test("a flipped byte inside a file is caught by the CRC (and an invalid zip is refused)", () => {
-  const z = makeZip(GOOD, { store: true }), es = PA.readZip(z), en = es.find(e => e.name === "Republic/src/a.js"); z[en.offset + 30 + Buffer.byteLength(en.name) + 2] ^= 1;
+  const z = makeZip(GOOD, { store: true }), es = PA.readZip(z), en = es.find(e => e.name === "Federalis/src/a.js"); z[en.offset + 30 + Buffer.byteLength(en.name) + 2] ^= 1;
   assert.throws(() => PA.entryData(z, en), /CRC mismatch/); assert.throws(() => PA.readZip(Buffer.from("not a zip at all, just text")), /not a zip/);
 });
 test("the structure check reports each kind of bad package, and each report is specific", () => {
   const names = o => Object.keys(o).map(name => ({ name })), bad = (files, idx = INDEX) => PA.structure(names(files), idx).join("|");
-  assert.match(bad({ ...GOOD, "Republic\\src\\b.js": "" }), /backslash in entry name/);
-  assert.match(bad({ ...GOOD, "Republic/../evil.js": "" }), /unsafe entry name/);
-  assert.match(bad({ ...GOOD, "Republic/tests/a.test.js": "" }), /must not ship: Republic\/tests\/a\.test\.js/);
-  assert.match(bad({ ...GOOD, "Republic/assets/portraits_wip/p.png": "" }), /must not ship/);
+  assert.match(bad({ ...GOOD, "Federalis\\src\\b.js": "" }), /backslash in entry name/);
+  assert.match(bad({ ...GOOD, "Federalis/../evil.js": "" }), /unsafe entry name/);
+  assert.match(bad({ ...GOOD, "Federalis/tests/a.test.js": "" }), /must not ship: Federalis\/tests\/a\.test\.js/);
+  assert.match(bad({ ...GOOD, "Federalis/assets/portraits_wip/p.png": "" }), /must not ship/);
   assert.match(bad({ ...GOOD, "Other/index.html": "" }), /one top folder/);
-  assert.match(bad({ "Republic/src/a.js": "", "Republic/assets/x.png": "" }), /no index\.html/);
+  assert.match(bad({ "Federalis/src/a.js": "", "Federalis/assets/x.png": "" }), /no index\.html/);
   assert.match(bad(GOOD, INDEX + '<script src="src/missing.js"></script>'), /references a file the package does not hold: src\/missing\.js/);
 });
 test("the command line exits 1 for a package that references a missing file and 0 for a good one (no browser needed)", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pkgacc-test-")), run = (files, name) => { const z = path.join(dir, name + ".zip"); fs.writeFileSync(z, makeZip(files)); return cp.spawnSync(process.execPath, [path.join(__dirname, "../tools/qa/package-acceptance.js"), "--zip=" + z, "--browsers=", "--out=" + path.join(dir, name)], { encoding: "utf8" }); };
-  const ok = run(GOOD, "good"), bad = run({ ...GOOD, "Republic/index.html": INDEX + '<link href="src/gone.css">' }, "bad");
+  const ok = run(GOOD, "good"), bad = run({ ...GOOD, "Federalis/index.html": INDEX + '<link href="src/gone.css">' }, "bad");
   assert.equal(ok.status, 0, ok.stdout + ok.stderr); assert.match(ok.stdout, /STRUCTURE_ONLY: 3 of 3 steps passed/);
   assert.equal(JSON.parse(fs.readFileSync(path.join(dir, "good", "report.json"), "utf8")).verdict, "STRUCTURE_ONLY");
   assert.equal(bad.status, 1, bad.stdout); assert.match(bad.stdout, /FAIL {2}structure.*src\/gone\.css/);
@@ -46,5 +46,5 @@ test("the command line exits 1 for a package that references a missing file and 
 test("reject ambiguous or nonportable ZIP names before extraction",()=>{
   const base=Object.keys(GOOD).map(name=>({name}));
   for(const leaf of ["src/a.js","SRC/A.JS","src/a.js.","src//x.js","src/./x.js","src/COM1.js","src/x:y.js"])
-    assert.ok(PA.structure([...base,{name:"Republic/"+leaf}],INDEX).length,leaf);
+    assert.ok(PA.structure([...base,{name:"Federalis/"+leaf}],INDEX).length,leaf);
 });

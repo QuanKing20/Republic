@@ -1,4 +1,4 @@
-"""Local, bounded retrieval of previous Republic QA outcomes. Python stdlib only.
+"""Local, bounded retrieval of previous Federalis QA outcomes. Python stdlib only.
 Run with --prepare to populate a private SQLite DB and print evidence for the
 next session. No raw page content, screenshots, names, or saves are ingested.
 Use --self-test for offline fixtures. EmbeddingGemma runs only between jobs.
@@ -162,8 +162,8 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--self-test",action="store_true")
     p.add_argument("--prepare",action="store_true")
-    p.add_argument("--home",type=Path,default=Path(os.environ.get("REPUBLIC_HOME",r"D:\Documents\Republic")))
-    p.add_argument("--qa-home",type=Path,default=Path(os.environ.get("REPUBLIC_LOCAL_QA_HOME",str(Path(os.environ.get("LOCALAPPDATA",tempfile.gettempdir()))/"Republic"/"local-qa"))))
+    p.add_argument("--home",type=Path,default=Path(os.environ.get("FEDERALIS_HOME",r"D:\Documents\Federalis")))
+    p.add_argument("--qa-home",type=Path,default=Path(os.environ.get("FEDERALIS_LOCAL_QA_HOME",str(Path(os.environ.get("LOCALAPPDATA",tempfile.gettempdir()))/"Federalis"/"local-qa"))))
     a=p.parse_args()
     if a.self_test: return self_test()
     if not a.prepare: p.error("Use --prepare or --self-test")

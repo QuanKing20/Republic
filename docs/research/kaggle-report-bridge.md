@@ -1,5 +1,5 @@
 # Kaggle reporting bridge
-This bridge only polls dquannking/republic-sdxl-pilot. It never submits GPU jobs or uploads private notebook contents. Reports contain a fixed allowlist of status, numeric benchmark counters, GPU family, versions, hashes and coarse error categories. No token, raw logs, prompt text, generated images or local paths are copied. The public destination is qa-cloud-reports:kaggle/latest.json; the notebook stays private. Results refer to the latest Kaggle version, not automatically every version. A report state is not the same as GPU completion.
+This bridge only polls dquannking/federalis-sdxl-pilot. It never submits GPU jobs or uploads private notebook contents. Reports contain a fixed allowlist of status, numeric benchmark counters, GPU family, versions, hashes and coarse error categories. No token, raw logs, prompt text, generated images or local paths are copied. The public destination is qa-cloud-reports:kaggle/latest.json; the notebook stays private. Results refer to the latest Kaggle version, not automatically every version. A report state is not the same as GPU completion.
 Activation: review and merge this small infrastructure PR into main; create the qa-cloud-reports branch if missing. In repository Settings > Environments create kaggle-monitor, restrict deployment branches to selected branches and add main only. Create a fresh revocable Kaggle API token at https://www.kaggle.com/settings/api and store it ONLY as an environment secret KAGGLE_API_TOKEN (not repository secret, not pasted into chat, no token in any commit). Because this is a public multi-agent repository, do not give the credential to unreviewed branches; review changes to the main workflow and environment before merges. Trigger the workflow on main once and verify the public diagnostic. Revoke token and delete environment secret when no longer needed. If environment policy cannot be restricted, do not configure the token.
 Schedule: minute 17 and 47, standard Ubuntu runners, no additional Kaggle GPU hours consumed by status or output requests. GitHub scheduled jobs may be delayed and only run on the default branch. No raw outputs uploaded to Actions artifacts. Results are read via GitHub connector and the existing diagnostics task.
 References: https://github.com/Kaggle/kaggle-cli/blob/main/skills/references/auth.md ; https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels.md ; https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets ; https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows ; https://docs.github.com/en/actions/concepts/billing-and-usage . Offline tests verify status parsing, no secret propagation, completion checks and no submission. Live authentication and file-pattern behavior must still be verified.
@@ -29,7 +29,7 @@ existing pilot must be investigated before any further submission.
 
 ## Hourly diagnostics evidence
 
-The separate `republic-diagnostics` workflow reads seven fixed GitHub reports.
+The separate `federalis-diagnostics` workflow reads seven fixed GitHub reports.
 It resolves each report branch once, reads all files at the resulting commit,
 and records a hash, timestamp, and retrieval state for each report. It verifies
 the exact four Office pilot preview names and source-hash paths, checks the PNG
@@ -48,7 +48,7 @@ branches without requiring a recent bridge schedule.
 The bridge keeps its existing schedule and main-only Kaggle environment. Sync
 and collector run in sequence under one live concurrency slot, and a sync
 failure still allows the collector to run. Preview publication continues to
-require the existing `REPUBLIC_PUBLISH_GENERATED_PREVIEWS=true` setting. The
+require the existing `FEDERALIS_PUBLISH_GENERATED_PREVIEWS=true` setting. The
 collector checks the pinned pilot even when discovery omits it and publishes its
 preview paths only when the complete verified set is available.
 
@@ -67,7 +67,7 @@ decision is available through the **Check whether a read-only Kaggle bridge
 refresh is needed** input on the diagnostics workflow, on `main` only.
 
 For a manual refresh, open the
-[Kaggle report bridge](https://github.com/QuanKing20/Republic/actions/workflows/kaggle-report-bridge.yml),
+[Kaggle report bridge](https://github.com/QuanKing20/Federalis/actions/workflows/kaggle-report-bridge.yml),
 choose **Run workflow** on `main`, leave the Office artwork pilot unchecked
 and the certificate blank, and select **Run workflow** once. Check for an
 active bridge first. Verify that sync and collector succeeded, the submission

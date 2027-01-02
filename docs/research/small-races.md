@@ -32,3 +32,19 @@
 | Local press every quarter | +0.3 | +0.3 | 15 of 24 |
 | $160,000 of ads and organizers in the last quarter | +1.6 | +1.6 | 17 of 24 |
 | All of it, debate practice, and donor calls with the time left | +2.2 (median 3.0) | +1.8 | 20 of 24 |
+
+## Forecast verification, 2027-01-01
+
+The existing campaign model introduced in 87455d06c includes diminishing returns from repeated contacts. A volunteer weekend changes field organization, broader reach and the fraction met at doors. Compare the direct effect in differently sized districts by holding field and reach fixed. Forecast repeated weekends on one evolving copy against an idle copy with the same fading. This is a conditional estimate with other decisions held fixed, not a claim about the final outcome.
+
+In three-way general elections the old attack rule always sent independent challengers after the Democratic candidate. Use the leading rival in the existing public estimate, retain the two-party matchup on a tie for party nominees and abstain on exact ties for independents. This is a simulation heuristic. No changes to voter preferences, hidden election terms or campaign costs.
+
+## Three-way campaign decisions, 2027-01-01
+
+Use half the first-place margin above or below 50 for existing two-party strategy thresholds in a plurality contest. A 45–32–23 leader therefore faces the same pressure as a 56.5–43.5 leader. Keep the original raw share in polls and campaign history. Keep majority thresholds for ranked and runoff contests. This is a strategy heuristic. It does not predict transfers. Presidential buyers apply the simulated independent's asymmetric draw to the noisy two-party poll before ranking states. No new random draws or fields are required.
+
+## Electoral forecasts, 2027-01-01
+
+Reuse the election-night district offsets and stEV allocation for Maine and Nebraska in the preview. Use each state's polling error for its districts and count their tossups separately. A three-way margin compares ballot shares only, keeping transfer metadata out of the arithmetic. Each opponent receives their own projected electoral votes.
+
+Twelve seeded Ohio checks (D and R with 311, 414, 9001, 21, 80 and 4) each allocated 538 electoral votes and left the serialized game unchanged. Comparing with the whole-state shortcut on the same polls, seed 80 changed from 336–202 to 337–201. This checks internal consistency. It does not establish real-world forecast calibration.

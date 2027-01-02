@@ -41,7 +41,7 @@ Using the complete deterministic audit from `d5bbdab`, Chromium reproduced all 1
 | Check id | What | Floor |
 |---|---|---|
 | `contrast.text` | contrast of the glyph colour (with its alpha and every ancestor opacity) against **the real pixels behind the text**: a screenshot with all glyphs made transparent is sampled under the line boxes, so gradients, translucent layers, pseudo-elements and artwork are handled by construction; the 5th-percentile pixel is judged and the worst is reported | 4.5:1 text, 3:1 large (>= 24 px, or >= 18.66 px bold), WCAG 2.2 1.4.3 |
-| `contrast.comfort` | the same measurement against the Republic reading-comfort target for normal-size core text | 7:1, advisory (`low`) |
+| `contrast.comfort` | the same measurement against the Federalis reading-comfort target for normal-size core text | 7:1, advisory (`low`) |
 | `contrast.unresolved` (review) | text whose colour cannot be judged from pixels: blend modes, filters, `background-clip:text`, SVG text painted with a fill or stroke that is **not a solid colour**, or glyphs that are not painted in this view | needs a person; never a pass |
 | `occlusion.hit-test` | a 7 x 5 grid (35 points, outer ring 2 px inside every edge and corner) inside the visible part of every control, `elementFromPoint`; then **reachability**: whether any scroll position a person can reach (page scroll, scrollable ancestors, `scrollIntoView`; containers with `overflow: hidden` do not count) brings it clear | blocker when trapped (no position clears it); for scenario-declared critical controls `high` (half hidden) or `medium` (hidden at first view); `low` otherwise |
 | `occlusion.edge-strip` | a whole edge row or column of that grid is covered while the rest is clear (a 6 px bar over the bottom of a button leaves exactly 80 % reaching it, so the share test alone passes it) | any covered side |
@@ -63,7 +63,7 @@ Text that another element fully covers is not judged for contrast (a person cann
 
 Text and controls inside a closed `<details>` are not collected at **any** nesting depth (`--calibrate` checks both directions: a summary inside a collapsed card is not collected, the same summary in an open card is). A closed details hides its content with `content-visibility`, not `display:none`, so the boxes still report a rect and take part in hit tests; the last sample on #160, the collapsed card's `History (3 events)` summary, was collected one level too deep and could only come back as "not painted".
 
-## Findings document (`republic.visual.findings/1`)
+## Findings document (`federalis.visual.findings/1`)
 
 ```
 { schema, revision, tool{name,version,thresholds}, environment{node,platform,browser,deviceScaleFactor},
@@ -80,7 +80,7 @@ Every finding has:
 | `scenario`, `state` | scenario id and the view: `{label, viewport, scroll, scale, scaleKind}` |
 | `selector`, `text`, `rect` | CSS path (id-anchored where unique), visible text, viewport rectangle in CSS px |
 | `measurement` | `{metric, value, unit, …}` the actual number (for contrast also `worst`, `fg`, `worstBackground`, `samples`) |
-| `threshold` | `{op, value}` the number it had to meet; `standard` names the WCAG criterion or Republic target |
+| `threshold` | `{op, value}` the number it had to meet; `standard` names the WCAG criterion or Federalis target |
 | `evidence` | `{screenshot, crop:{x,y,w,h}, cropFile}`: the view's PNG and a padded crop of the defect |
 | `source` | `{css:[{file,line,selector,media,declares[]}], js:[{file,line,fn,token}], tokens[]}`: ranked candidates, never a verdict (static index of `src/*.css` and of class/id tokens in `src/*.js`, with the enclosing function) |
 | `assertion` | `{scenario, state, check, selector, metric, op, value}`: holds when fixed; `--recheck` re-runs the scenario and reports which hold |
@@ -90,7 +90,7 @@ Every finding has:
 
 ## Contract for the vision critique
 
-Input: `inspection-pack.json` (`republic.visual.inspection-pack/1`)
+Input: `inspection-pack.json` (`federalis.visual.inspection-pack/1`)
 
 ```
 { schema, revision, count, instructions,
@@ -98,7 +98,7 @@ Input: `inspection-pack.json` (`republic.visual.inspection-pack/1`)
                evidence:[{id:"ev:…", kind:"crop", crop, file},{id:"ev:…", kind:"measurement", metric, value, threshold}] }],
   subjective[{id:"subj:1", question}] }
 ```
-Output: `republic.visual.inspection-answer/1`
+Output: `federalis.visual.inspection-answer/1`
 
 ```
 { schema, pack:"<revision>", classifications:[{id, verdict, evidence:["ev:…"], note}], opinions:[{id:"subj:1", text}] }

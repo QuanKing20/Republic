@@ -1,14 +1,22 @@
 "use strict";
 // CHAMBER 18 — comparison V8 consolidated preview adapter.
-// Each comparison build keeps its own save namespace (republic.compare12.*) so normal careers and all earlier
+// Each comparison build keeps its own save namespace (federalis.compare12.*) so normal careers and all earlier
 // preview namespaces (compare11 V7, compare10 V6, compare09 V5, compare08 V4, compare07 V3, compare06 V2, compare05) are never overwritten.
 // Earlier preview saves can be copied into this namespace only by an explicit user action (Designs -> Import previous preview save).
 // TECH-SAVE: separate lab namespace even if requested on an unsupported origin.
 const TECH_SAVE_REQUESTED = new URLSearchParams(location.search).get("techsave")==="1";
 const TECH_SAVE_ALLOWED = TECH_SAVE_REQUESTED && location.protocol==="http:" && location.hostname==="127.0.0.1";
-const TECH_SAVE_DB = "republic-techruntime-ch106-v1";
-const COMPARE_PREFIX = TECH_SAVE_REQUESTED ? "republic.techruntime.ch106." : "republic.compare12.";
-const COMPARE_PREV_PREFIXES = ["republic.compare11.", "republic.compare10.", "republic.compare09.", "republic.compare08.", "republic.compare07.", "republic.compare06.", "republic.compare05."];
+const TECH_SAVE_DB = "federalis-techruntime-ch106-v1";
+// Keep an existing comparison profile in place without shadowing any of its slots.
+function previewStoragePrefix(current){
+  const prior = current.replace(/^federalis\./,"republic.");
+  try {
+    const has = prefix => ["A","1","2","3"].some(slot=>window.localStorage.getItem(prefix+"rps"+slot)!=null);
+    return !has(current) && has(prior) ? prior : current;
+  } catch { return current; }
+}
+const COMPARE_PREFIX = previewStoragePrefix(TECH_SAVE_REQUESTED ? "federalis.techruntime.ch106." : "federalis.compare12.");
+const COMPARE_PREV_PREFIXES = ["federalis.compare11.", "federalis.compare10.", "federalis.compare09.", "federalis.compare08.", "federalis.compare07.", "federalis.compare06.", "federalis.compare05."].map(previewStoragePrefix);
 const comparisonStorage = Object.freeze({
   getItem: k => window.localStorage.getItem(COMPARE_PREFIX + k),
   setItem: (k, v) => window.localStorage.setItem(COMPARE_PREFIX + k, v),
@@ -90,13 +98,13 @@ const Preview = (() => {
   };
   fields.forEach((f, i) => { if (overrides[f] && valid[f].includes(overrides[f])) values[i] = overrides[f]; });
   const previousNamespaces = [
-    ["republic.compare11.", "V7 preview (compare11)"],
-    ["republic.compare10.", "V6 preview (compare10)"],
-    ["republic.compare09.", "V5 preview (compare09)"],
-    ["republic.compare08.", "V4 preview (compare08)"],
-    ["republic.compare07.", "V3 preview (compare07)"],
-    ["republic.compare06.", "V2 preview (compare06)"],
-    ["republic.compare05.", "Earlier preview (compare05)"]
+    [COMPARE_PREV_PREFIXES[0], "V7 preview (compare11)"],
+    [COMPARE_PREV_PREFIXES[1], "V6 preview (compare10)"],
+    [COMPARE_PREV_PREFIXES[2], "V5 preview (compare09)"],
+    [COMPARE_PREV_PREFIXES[3], "V4 preview (compare08)"],
+    [COMPARE_PREV_PREFIXES[4], "V3 preview (compare07)"],
+    [COMPARE_PREV_PREFIXES[5], "V2 preview (compare06)"],
+    [COMPARE_PREV_PREFIXES[6], "Earlier preview (compare05)"]
   ];
   function previousSlots() {
     if(TECH_SAVE_REQUESTED)return []; // Explicit export/import only.
@@ -143,7 +151,7 @@ const Preview = (() => {
       if (typeof window !== "undefined" && window.CHAMBER_LANES) return window.CHAMBER_LANES;
     } catch (e) {}
     return {
-      schema: "republic.chamber-lanes/2",
+      schema: "federalis.chamber-lanes/2",
       shell: { id: "shared-shell", label: "Interface shell", owner: "Claude (Chamber 08/11)", prs: [294, 297], status: "integrated_in_preview" },
       theme: { id: "shared-theme", label: "Shared theme", owner: "Claude (Chamber 01)", pr: 287, status: "integrated_in_preview" },
       art: { id: "scene-art", label: "Scene art", owner: "Freebuff 2 (Chamber 02)", pr: 289, status: "integrated_in_preview" },

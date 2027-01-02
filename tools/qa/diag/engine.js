@@ -1,5 +1,5 @@
 "use strict";
-// Republic QA: diagnostic engine.
+// Federalis QA: diagnostic engine.
 // A check is a pure reader of the live game (it never mutates G, never calls rnd(), never creates people).
 // It receives a probe `P` (the game's own globals, read through the vm context) and reports problems with `R(key, actual, extra)`.
 // Findings are de-duplicated by check id + key, carry reproduction data, and resolve their source location from the repository.

@@ -17,9 +17,9 @@ jobs:
           node-version: '22'
       - name: Install pinned native browser
         run: |
-          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
-          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
-          node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          npm install --prefix "$RUNNER_TEMP/federalis-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/federalis-browser/node_modules" >> "$GITHUB_ENV"
+          node "$RUNNER_TEMP/federalis-browser/node_modules/playwright/cli.js" install --with-deps chromium
       - name: Verify CH126 screenshots and same-state geometry
         env:
           STUDIO_SHOTS: studio-shots

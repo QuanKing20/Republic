@@ -1,10 +1,10 @@
 # CH69 — Regression isolation and repair
 
-- **Mission:** Republic #65 comment `7853780503` (CH69); intake #63 comment `7853780208`.
+- **Mission:** Federalis #65 comment `7853780503` (CH69); intake #63 comment `7853780208`.
 - **Branch:** `freebuff/ch69-regression-gates-1218`
 - **Owner:** `fb2-ch69-regression-gates-1218`
 - **Exact base:** `a0131f98988112475cf1d1e230192e51ea3d0f32` (#355)
-- **Draft PR:** https://github.com/QuanKing20/Republic/pull/356 (base `freebuff/chamber-election-lifecycle-1218`, the #355 branch)
+- **Draft PR:** https://github.com/QuanKing20/Federalis/pull/356 (base `freebuff/chamber-election-lifecycle-1218`, the #355 branch)
 - **Status:** draft only; no production merge, no spending, no seed/threshold change, no historical receipt rewrite, no pinned overlay or pinned production source edit.
 
 ## What was reproduced

@@ -1,10 +1,10 @@
 "use strict";
 // GRAPHICS RECOVERY 08 — consolidated comparison v2 preview adapter.
-// Each comparison build keeps its own save namespace (republic.compare06.*) so normal careers and the
-// earlier preview namespace (republic.compare05.*) are never overwritten. Previous preview saves can be
+// Each comparison build keeps its own save namespace (federalis.compare06.*) so normal careers and the
+// earlier preview namespace (federalis.compare05.*) are never overwritten. Previous preview saves can be
 // copied into this namespace only by an explicit user action (Designs -> Import previous preview save).
-const COMPARE_PREFIX = "republic.compare06.";
-const COMPARE_PREV_PREFIX = "republic.compare05.";
+const COMPARE_PREFIX = "federalis.compare06.";
+const COMPARE_PREV_PREFIX = "federalis.compare05.";
 const comparisonStorage=Object.freeze({
  getItem:k=>window.localStorage.getItem(COMPARE_PREFIX+k),
  setItem:(k,v)=>window.localStorage.setItem(COMPARE_PREFIX+k,v),

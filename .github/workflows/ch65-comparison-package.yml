@@ -37,9 +37,9 @@ jobs:
           cp docs/ch65/package.json qa-report/ch65-package.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: republic-ch65-consolidated-desktop
+          name: federalis-ch65-consolidated-desktop
           path: |
-            dist/Republic-Consolidated-Desktop-Internal-1218.zip
+            dist/Federalis-Consolidated-Desktop-Internal-1218.zip
             docs/ch65/package.json
             dist/ChamberV845/CH65-MANIFEST.json
             dist/ChamberV845/LAUNCH.html

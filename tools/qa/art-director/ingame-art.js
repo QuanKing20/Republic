@@ -172,7 +172,7 @@ async function captureScreens(specArg, dpr) {
   const page = await browser.newPage({ viewport: { width: WIDTH, height: 900 }, deviceScaleFactor: dpr });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message.slice(0, 160)));
-  const report = { schema: "republic.art.ingame-screens/2", at: new Date().toISOString(), width: WIDTH,
+  const report = { schema: "federalis.art.ingame-screens/2", at: new Date().toISOString(), width: WIDTH,
     dpr, url: base, studio: "visual-studio.js", rows: [], errors };
   for (const s of list) {
     const before = errors.length;
@@ -257,7 +257,7 @@ async function captureScreens(specArg, dpr) {
   // The Office screen paints into its own container, not into the header; the parent chain decides which one it is.
   const bannerSel = orig.hero && orig.hero.trim() ? "." + orig.hero.trim().split(/\s+/)[0] : ".scene-paint";
   const box = await page.locator(bannerSel).first().boundingBox({ timeout: 8000 }).catch(() => null);
-  const report = { schema: "republic.art.ingame/1", at: new Date().toISOString(), screen: SCREEN, width: WIDTH, url: URL,
+  const report = { schema: "federalis.art.ingame/1", at: new Date().toISOString(), screen: SCREEN, width: WIDTH, url: URL,
     original: orig, banner: box ? { w: Math.round(box.width), h: Math.round(box.height) } : null, rows: [], errors };
 
   for (const f of files) {

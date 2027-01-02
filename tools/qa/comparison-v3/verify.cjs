@@ -2,14 +2,14 @@
 // Verify the extracted single-folder V3 copy itself without a server.
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),{pathToFileURL}=require("node:url");
 const root=path.resolve(process.argv[2]),m=JSON.parse(fs.readFileSync(path.join(root,"MANIFEST.json")));
-assert.equal(m.schema,"republic-graphics-comparison-v3");
+assert.equal(m.schema,"federalis-graphics-comparison-v3");
 assert.match(m.revision,/^[0-9a-f]{40}$/);
 assert.equal(m.inputs.pins["273"],"f8247bdd7da41d7ffff87f56fcd5bad0c8c07f1f");
 assert.equal(m.inputs.pins["274"],"b24a51ba4a0dc5ec372cd41e6d6800541801fc90");
 assert.equal(m.inputs.pins["277"],"7b9081342c17b983a06c089bed1fee769e2ca600");
 assert.equal(m.inputs.pins["279"],"46a26c2a475d695bd3ae1c12295c306f1a5f65be");
 assert.equal(m.inputs.pending["278-successor"].status,"excluded_pending_release_and_review");
-assert.equal(m.inputs.namespace.preview,"republic.compare07.");
+assert.equal(m.inputs.namespace.preview,"federalis.compare07.");
 for(const [k,hash] of Object.entries(m.sha256)){
  const bytes=fs.readFileSync(path.join(root,k));
  assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"),hash);

@@ -62,7 +62,24 @@ function mem(h,id,fp,pf){pf=pf||distBuild(h.lean,1,h.id)[0];const dl=pf.dl,p=fp|
 // 1.6% general-election defeats; Ballotpedia reports 3.9% of state legislative incumbents lost general elections in 2022 and 94% of U.S. House
 // incumbents were re-elected (OpenSecrets), mean House tenure is 8.5 years (CRS R47470). 3.0 gives 3.3%. See docs/research/npc-electoral-calibration.md.
 const LOCAL_NZ=3;
-function vs(o){const{dl,ci,oi,mood,ps,iD,iR,sD,sR,ex=[],nz}=o,m=cl(-dl/40,-1,1),P=[["Partisan lean",dl/2],["Economic mood",(ps=="D"?1:-1)*mood*3.5],["Ideology fit",4*(Math.abs(m-oi)-Math.abs(m-ci))],["Incumbency",iD?2.5:iR?-2.5:0],["Campaign money",2.2*Math.log10(1+sD/25)-2.2*Math.log10(1+sR/25)],...ex,["Local factors",nz===undefined?gs()*LOCAL_NZ:nz]];return{sh:50+P.reduce((a,x)=>a+x[1],0),P}}
+// Simulated voting blocs, not survey estimates. Neutral matchups reproduce the
+// district lean. Strongholds have fewer movable voters and less party leakage.
+function electorate(raw,dl,ci,oi) {
+ const base=cl(.5+dl/200,.005,.995), strength=Math.abs(2*base-1);
+ const free=.28*(1-strength), cross=.095*(1-strength);
+ const blue=(base-free/2-cross*(1-free))/(1-2*cross), red=1-free-blue;
+ const swing=raw-50-dl/2;
+ // A centrist can win defectors without an equal shift among loyalists.
+ const appeal=cl(Math.abs(oi)-Math.abs(ci),-1,1);
+ const odds=x=>1/(1+Math.exp(-x));
+ const bias=Math.log((1-cross)/cross);
+ const stayD=odds(bias+swing*.074+appeal*.36);
+ const toD=odds(-bias+swing*.074+appeal*.36);
+ const split=odds(swing*.083+appeal*.22);
+ const sh=100*(blue*stayD+red*toD+free*split);
+ return {blue,red,free,stayD,stayR:1-toD,split,sh};
+}
+function vs(o){const{dl,ci,oi,mood,ps,iD,iR,sD,sR,ex=[],nz}=o,m=cl(-dl/40,-1,1),P=[["Partisan lean",dl/2],["Economic mood",(ps=="D"?1:-1)*mood*3.5],["Ideology fit",4*(Math.abs(m-oi)-Math.abs(m-ci))],["Incumbency",iD?2.5:iR?-2.5:0],["Campaign money",2.2*Math.log10(1+sD/25)-2.2*Math.log10(1+sR/25)],...ex,["Local factors",nz===undefined?gs()*LOCAL_NZ:nz]];const raw=50+P.reduce((a,x)=>a+x[1],0),flow=electorate(raw,dl,ci,oi);P.push(['Party loyalty and crossover',flow.sh-raw]);return{sh:flow.sh,P,flow}}
 const hn=(a,b)=>{const x=Math.sin(a*12.9898+b*78.233+hnK)*43758.5453;return rndL(x-Math.floor(x))};
 // the "uniform" wage a conservative reform returns to: the 2027 federal floor, kept in step with inflation, set as a level so a late-passing bill can never push wages below it
 const MWFLOOR=()=>Math.round(7.25*rPower(1.025,G.n.q/4)*4)/4;

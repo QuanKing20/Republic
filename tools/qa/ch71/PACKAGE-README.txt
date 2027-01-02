@@ -1,4 +1,4 @@
-Republic — CH71 Combined CH70 Successor Candidate (internal comparison)
+Federalis — CH71 Combined CH70 Successor Candidate (internal comparison)
 =====================================================================
 INTERNAL COMPARISON CANDIDATE — NOT AN APPROVED RELEASE.
 No production merge, no default change, no release approval, no owner acceptance.

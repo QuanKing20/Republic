@@ -1,6 +1,6 @@
 # CH151/CH153 — Draft, Laws and Legislature interface audit and desktop polish (Freebuff)
 
-- **Repository:** `QuanKing20/Republic`
+- **Repository:** `QuanKing20/Federalis`
 - **Base:** `b76f931125477db4f5e2cbd51a1f94b59eca430a`
 - **Branch:** `freebuff/ch153-draft-laws-legislature-1223` (carried forward from #638 onto CH152 `b76f931125477db4f5e2cbd51a1f94b59eca430a`; draft PR against `chatgpt/ch152-gameplay-desktop-1223`; no merge, no self-approval)
 - **Scope owned:** Draft, Laws and Legislature screens only — presentation CSS, presentation-only focus continuity and their tests. Shared navigation, History, Courts and Energy were left to the owner. No gameplay state, rules, saves, portraits, generated art, spending or paid services were touched.

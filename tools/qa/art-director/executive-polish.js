@@ -197,7 +197,7 @@ function main() {
   });
   fs.mkdirSync(OUT, { recursive: true });
   const payload = {
-    schema: "republic.art.executive-polish/2",
+    schema: "federalis.art.executive-polish/2",
     at: new Date().toISOString(),
     instrument: "fold = dock top − ribbon (independent review F-2)",
     before: { file: path.relative(ROOT, BEFORE).split(path.sep).join("/"), revision: before.base, desk: before.source.desk.gitBlob, styles: before.source.styles.gitBlob },

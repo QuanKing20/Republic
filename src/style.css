@@ -1,4 +1,4 @@
-/* Republic — "Capitol dossier": dark slate chrome, brass accents, paper documents. Fully offline (system fonts only). */
+/* Federalis — "Capitol dossier": dark slate chrome, brass accents, paper documents. Fully offline (system fonts only). */
 :root{--bg:#0d121a;--rail:#090d13;--pan:#151d28;--pan2:#1c2634;--ln:#2a3647;--tx:#dde2e8;--mut:#8a96a8;--br:#c9a24e;--br2:#e6c878;--paper:#efe7d3;--paper2:#e3d8bd;--pi:#2a2417;--pm:#6a5e46;--D:#5d8fd4;--R:#d0605a;--ok:#6fae80;--no:#cc5a52;--un:#6c7a8e;--warn:#d9a54c;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--rw:208px}
 *{box-sizing:border-box}html{scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}

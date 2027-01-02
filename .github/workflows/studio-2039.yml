@@ -28,9 +28,9 @@ jobs:
       - name: Preserve exact parent save portrait assignments
         shell: bash
         run: |
-          git worktree add --detach ../republic-parent c55b53d79070d2c259c811713ec08405164e62db
-          git worktree add --detach ../republic-2034 efd9cbbf88890807314fa4f99cfec288c77e37a9
-          node candidate-qa/studio-2039-cross-save.cjs ../republic-2034/desktop-preview desktop-preview
+          git worktree add --detach ../federalis-parent c55b53d79070d2c259c811713ec08405164e62db
+          git worktree add --detach ../federalis-2034 efd9cbbf88890807314fa4f99cfec288c77e37a9
+          node candidate-qa/studio-2039-cross-save.cjs ../federalis-2034/desktop-preview desktop-preview
       - name: Natural campaign, legacy endorsements and deterministic replay
         run: node candidate-qa/campaign-depth-desktop.cjs desktop-preview
       - name: Paired effort calibration across six naturally resolved elections
@@ -41,12 +41,12 @@ jobs:
         id: browser_install
         shell: bash
         run: |
-          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
-          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          npm install --prefix "$RUNNER_TEMP/federalis-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/federalis-browser/node_modules" >> "$GITHUB_ENV"
           if [ "$RUNNER_OS" = "Linux" ]; then
-            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+            node "$RUNNER_TEMP/federalis-browser/node_modules/playwright/cli.js" install --with-deps chromium
           else
-            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install chromium
+            node "$RUNNER_TEMP/federalis-browser/node_modules/playwright/cli.js" install chromium
           fi
       - name: Actual Chromium allocation parity and scale
         if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
@@ -55,7 +55,7 @@ jobs:
         if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
         env:
           STUDIO_SHOTS: studio-shots
-          REPUBLIC_SHOTS: studio-shots/all-tabs
+          FEDERALIS_SHOTS: studio-shots/all-tabs
         run: node candidate-qa/studio-2039-browser.cjs desktop-preview browser-receipt.json
       - name: Native campaign endorsement panel and profile
         if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
@@ -82,7 +82,7 @@ jobs:
         if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
         env:
           STUDIO_SHOTS: studio-shots
-        run: node candidate-qa/studio-2034-creator-geometry.cjs desktop-preview ../republic-parent/desktop-preview
+        run: node candidate-qa/studio-2034-creator-geometry.cjs desktop-preview ../federalis-parent/desktop-preview
       - name: Recover the same portrait through all seven paintings
         if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
         run: node candidate-qa/studio-2039-portrait-recovery.cjs desktop-preview patched

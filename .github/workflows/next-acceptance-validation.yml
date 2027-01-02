@@ -59,14 +59,14 @@ jobs:
       - run: node tools/package.js && node tools/qa/build-check.js
       - name: Identify packaged revision
         run: |
-          test -s dist/Republic.zip
+          test -s dist/Federalis.zip
           printf '%s\n' "$GITHUB_SHA" > dist/REVISION.txt
-          sha256sum dist/Republic.zip > dist/SHA256SUMS
+          sha256sum dist/Federalis.zip > dist/SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: republic-desktop-candidate-${{ github.sha }}
+          name: federalis-desktop-candidate-${{ github.sha }}
           path: |
-            dist/Republic.zip
+            dist/Federalis.zip
             dist/REVISION.txt
             dist/SHA256SUMS
             qa/screenshots/build/dist-office.png

@@ -425,17 +425,17 @@ test("the weakness inventory lists every screen, worst first, with the next step
 
 test("development tools, the studio and its records stay out of the playable package", () => {
   const PA = require("../tools/qa/package-acceptance.js");
-  for (const name of ["Republic/tools/qa/art-director/visual-studio.js", "Republic/tools/qa/art-director/ingame-art.js",
-    "Republic/tools/gpu/ingame_faults.py", "Republic/tests/visual-studio.test.js",
-    "Republic/QA/screenshots/art-next/ingame-faults.json", "Republic/docs/studio-review.md",
-    "Republic/.github/workflows/visual-studio.yml"]) {
+  for (const name of ["Federalis/tools/qa/art-director/visual-studio.js", "Federalis/tools/qa/art-director/ingame-art.js",
+    "Federalis/tools/gpu/ingame_faults.py", "Federalis/tests/visual-studio.test.js",
+    "Federalis/QA/screenshots/art-next/ingame-faults.json", "Federalis/docs/studio-review.md",
+    "Federalis/.github/workflows/visual-studio.yml"]) {
     assert.ok(PA.NEVER_SHIP.test(name), name + " would ship in the playable package");
   }
-  // The build copies three roots, so a file outside them cannot enter the archive by accident.
+  // The build also copies a single regular file for attribution.
   const src = fs.readFileSync(path.join(ROOT, "tools", "package.js"), "utf8");
   const copied = [...src.matchAll(/path\.join\(root, "([a-zA-Z_.]+)"\)/g)].map((m) => m[1]);
   assert.ok(copied.includes("index.html") && copied.includes("src"), "the build copies nothing: " + copied);
-  for (const root of copied) assert.ok(["index.html", "src", "assets", "dist"].includes(root),
+  for (const root of copied) assert.ok(["index.html", "src", "assets", "dist", "CREDITS.txt"].includes(root),
     "the package reads " + root + ", so a development tool could enter it");
 });
 

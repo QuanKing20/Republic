@@ -267,7 +267,7 @@
     return `<div class="xp xp-D">
       <header class="xp-D-mast">
         <div class="xp-D-top"><span>Vol. ${G.n.y || "—"} · No. ${G.n.q + 1}</span><span>Washington · Federal edition</span><span>${esc(dt())}</span></div>
-        <h2 class="xp-D-name">The Republic</h2>
+        <h2 class="xp-D-name">Federalis</h2>
         <div class="xp-D-sub"><span>${esc(qlab(G.n.q))}</span><span>${esc(d.me ? d.me.nm : "The administration")} holds the office</span><span>${d.A.length - d.acting} of ${d.A.length} departments confirmed</span></div>
       </header>
       <div class="xp-D-body">

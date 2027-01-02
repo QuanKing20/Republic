@@ -3,12 +3,12 @@ Exact #458 V6 successor. At 1280x900 and 1440x900 max in-game scale (150% interf
 
 ## Reproduce
 ```
-python tools/combined/build-v7.py /path/to/CH110.zip ../RepublicUnifiedV7
+python tools/combined/build-v7.py /path/to/CH110.zip ../FederalisUnifiedV7
 node tools/combined/verify-v7.cjs /path/to/CH110.zip
-node tools/combined/v7-shell.cjs ../RepublicUnifiedV7 ../shell-shots
-node tools/combined/v6-justice.cjs ../RepublicUnifiedV7
+node tools/combined/v7-shell.cjs ../FederalisUnifiedV7 ../shell-shots
+node tools/combined/v6-justice.cjs ../FederalisUnifiedV7
 ```
-Set Playwright and CHROMIUM_EXECUTABLE per README-v2. Extract once, close previous game, run START-REPUBLIC.cmd with Node 22+; keep same browser/47725 save origin and backups.
+Set Playwright and CHROMIUM_EXECUTABLE per README-v2. Extract once, close previous game, run START-FEDERALIS.cmd with Node 22+; keep same browser/47725 save origin and backups.
 
 ## Qualification
 Actual Chromium desktop OH/CA natural careers Q1. Seven scenarios across 1280/1440/1920 x900, 100–150% interface and 100–140% text. Exact settings, five resource metrics, actual Guide and inbox controls, all three button hit boxes, non-overlap, exact full save/RNG, no HTTP/page errors. V6 5/7, V7 7/7. At OH1280 max: mid-word splits 2→0, date horizontal overflow 17→0 CSS px, event width 0→507 physical px. CA1440 max: splits 4→0, date 4→0 CSS px, event width 0→643 physical px. All other tested dimensions retain previous header/footer heights. The two extreme scenarios deliberately give some space to chrome (OH 655→605 physical px and CA 655→597 work area, both over 60% of viewport); entire calendar hint remains accessible via existing tooltip when ellipsized at intermediate widths. Default 100% header/footer unchanged at all three widths. Current and Dispatch variants are untouched and not newly qualified.

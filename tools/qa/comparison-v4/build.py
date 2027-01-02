@@ -74,11 +74,11 @@ game=root/'Game'
 src=game/'src'
 if root.exists(): raise ValueError('Move the previous comparison aside first')
 sp.run(['node','tools/package.js'],check=True)
-shutil.copytree('dist/Republic',game)
+shutil.copytree('dist/Federalis',game)
 for f in ['office.js','career.js']:
  if (src/f).read_text()!=blob(267,'src/'+f): raise ValueError(f)
 sources={
- 'schema':'republic-graphics-comparison-v4',
+ 'schema':'federalis-graphics-comparison-v4',
  'base':'264',
  'previousPackage':{'pr':283,'head':pins['283']},
  'pins':pins,
@@ -126,7 +126,7 @@ sources={
   {'file':'src/comparison-v4.css','scope':'Elections at max-width 1366px',
    'reason':'Put the campaign desk first in the reading column at 1280x720 desktop widths so the primary fundraising and advertising controls are visible above the fixed command bar in A/B/C. #273 files stay exact.'}
  ],
- 'namespace':{'preview':'republic.compare08.','previousPreviews':['republic.compare07.','republic.compare06.','republic.compare05.'],'normalGame':'unchanged'}
+ 'namespace':{'preview':'federalis.compare08.','previousPreviews':['federalis.compare07.','federalis.compare06.','federalis.compare05.'],'normalGame':'unchanged'}
 }
 write(root/'SOURCES.json',json.dumps(sources,indent=2))
 for pr,folder,names in [

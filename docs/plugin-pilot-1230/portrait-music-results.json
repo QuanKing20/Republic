@@ -1,0 +1,526 @@
+{
+  "first": {
+    "receipt": {
+      "files": 6056,
+      "hash": "c1f54cebef633551637009daaf4113c2ffc961ac170a7ecc44f0d9e70ba012a4"
+    },
+    "started": "2026-12-31T16:57:57.776Z",
+    "ended": "2026-12-31T17:28:09.829Z",
+    "wallSeconds": 1812.06,
+    "audioSeconds": 1800.07,
+    "levels": 7226,
+    "peak": 0.066569,
+    "sustainedQuiet": [
+      [
+        445.79,
+        448.03
+      ],
+      [
+        458.29,
+        460.54
+      ],
+      [
+        1182.34,
+        1185.09
+      ],
+      [
+        1336.33,
+        1338.34
+      ]
+    ],
+    "portraitsLoaded": 106,
+    "requests": [
+      [
+        "title-orchestra.ogg",
+        200
+      ],
+      [
+        "ensemble.ogg",
+        200
+      ],
+      [
+        "election-orchestra.ogg",
+        200
+      ]
+    ],
+    "errors": [],
+    "warnings": [],
+    "notes": 5468,
+    "physicalParts": [
+      "felt",
+      "bass",
+      "cello",
+      "bow",
+      "violin",
+      "reed",
+      "harp",
+      "flute",
+      "pluck",
+      "horn",
+      "mallet"
+    ],
+    "buffers": [
+      [
+        0,
+        "Menu",
+        153.6,
+        true
+      ],
+      [
+        897.552,
+        "opening",
+        4.7,
+        true
+      ],
+      [
+        922.731,
+        "count",
+        10,
+        true
+      ],
+      [
+        974.672,
+        "late",
+        10,
+        true
+      ],
+      [
+        988.741,
+        "final",
+        12.1,
+        false
+      ]
+    ],
+    "holds": [
+      {
+        "phase": "opening",
+        "expected": 906.95,
+        "firstLiveNote": 906.95,
+        "until": 922.79
+      },
+      {
+        "phase": "count",
+        "expected": 942.73,
+        "firstLiveNote": 942.73,
+        "until": 974.71
+      }
+    ],
+    "deskStats": [
+      {
+        "name": "Office",
+        "entries": 5,
+        "openings": 5,
+        "notes": 965
+      },
+      {
+        "name": "Stories",
+        "entries": 2,
+        "openings": 2,
+        "notes": 355
+      },
+      {
+        "name": "People",
+        "entries": 2,
+        "openings": 2,
+        "notes": 357
+      },
+      {
+        "name": "Elections",
+        "entries": 3,
+        "openings": 3,
+        "notes": 451
+      },
+      {
+        "name": "Legislature",
+        "entries": 3,
+        "openings": 3,
+        "notes": 272
+      },
+      {
+        "name": "Draft",
+        "entries": 2,
+        "openings": 2,
+        "notes": 107
+      },
+      {
+        "name": "Laws",
+        "entries": 2,
+        "openings": 2,
+        "notes": 159
+      },
+      {
+        "name": "Executive",
+        "entries": 2,
+        "openings": 2,
+        "notes": 273
+      },
+      {
+        "name": "State",
+        "entries": 2,
+        "openings": 1,
+        "notes": 288
+      },
+      {
+        "name": "Energy",
+        "entries": 2,
+        "openings": 2,
+        "notes": 320
+      },
+      {
+        "name": "Economy",
+        "entries": 2,
+        "openings": 2,
+        "notes": 348
+      },
+      {
+        "name": "News",
+        "entries": 2,
+        "openings": 2,
+        "notes": 392
+      },
+      {
+        "name": "Courts",
+        "entries": 2,
+        "openings": 2,
+        "notes": 190
+      },
+      {
+        "name": "Justice",
+        "entries": 2,
+        "openings": 2,
+        "notes": 146
+      },
+      {
+        "name": "History",
+        "entries": 2,
+        "openings": 2,
+        "notes": 295
+      }
+    ],
+    "repeatedRuns": 12,
+    "longest": [
+      {
+        "first": 86.04,
+        "again": 1609.54,
+        "seconds": 52.11,
+        "from": "Office",
+        "to": "Office",
+        "notes": 137
+      },
+      {
+        "first": 274.93,
+        "again": 1671.9,
+        "seconds": 39.47,
+        "from": "Office",
+        "to": "Office",
+        "notes": 121
+      },
+      {
+        "first": 315.06,
+        "again": 421.73,
+        "seconds": 22.52,
+        "from": "Legislature",
+        "to": "Legislature",
+        "notes": 51
+      },
+      {
+        "first": 341.73,
+        "again": 1158.28,
+        "seconds": 22.52,
+        "from": "Legislature",
+        "to": "Legislature",
+        "notes": 51
+      },
+      {
+        "first": 1028.39,
+        "again": 1778.21,
+        "seconds": 22.11,
+        "from": "Office",
+        "to": "Office",
+        "notes": 59
+      },
+      {
+        "first": 545.01,
+        "again": 1402.24,
+        "seconds": 15,
+        "from": "State",
+        "to": "State",
+        "notes": 68
+      },
+      {
+        "first": 562.57,
+        "again": 1419.8,
+        "seconds": 15,
+        "from": "State",
+        "to": "State",
+        "notes": 68
+      },
+      {
+        "first": 942.73,
+        "again": 962.73,
+        "seconds": 11.89,
+        "from": "count",
+        "to": "count",
+        "notes": 41
+      },
+      {
+        "first": 484.9,
+        "again": 1318.13,
+        "seconds": 10.04,
+        "from": "Executive",
+        "to": "Executive",
+        "notes": 26
+      },
+      {
+        "first": 221.97,
+        "again": 867.88,
+        "seconds": 9.73,
+        "from": "Elections",
+        "to": "Elections",
+        "notes": 51
+      },
+      {
+        "first": 800.82,
+        "again": 1551.92,
+        "seconds": 6.14,
+        "from": "History",
+        "to": "History",
+        "notes": 21
+      },
+      {
+        "first": 764.81,
+        "again": 1498.76,
+        "seconds": 5.76,
+        "from": "Justice",
+        "to": "Justice",
+        "notes": 15
+      }
+    ]
+  },
+  "revised": {
+    "receipt": {
+      "files": 6056,
+      "hash": "d58911e1f2d73e851b8da0b39e02927aa8385df9eb6744659bf6d702f432da74"
+    },
+    "started": "2026-12-31T17:31:54.551Z",
+    "ended": "2026-12-31T18:02:21.688Z",
+    "wallSeconds": 1827.14,
+    "audioSeconds": 1803.7,
+    "levels": 7281,
+    "peak": 0.062729,
+    "sustainedQuiet": [
+      [
+        445.59,
+        447.84
+      ],
+      [
+        458.34,
+        460.59
+      ],
+      [
+        1181.39,
+        1184.14
+      ],
+      [
+        1777.53,
+        1779.54
+      ]
+    ],
+    "portraitsLoaded": 123,
+    "requests": [
+      [
+        "title-orchestra.ogg",
+        200
+      ],
+      [
+        "ensemble.ogg",
+        200
+      ],
+      [
+        "election-orchestra.ogg",
+        200
+      ]
+    ],
+    "errors": [],
+    "warnings": [],
+    "notes": 5408,
+    "physicalParts": [
+      "felt",
+      "bass",
+      "cello",
+      "bow",
+      "violin",
+      "reed",
+      "harp",
+      "flute",
+      "pluck",
+      "horn",
+      "mallet"
+    ],
+    "buffers": [
+      [
+        0,
+        "Menu",
+        153.6,
+        true
+      ],
+      [
+        900.52,
+        "opening",
+        4.7,
+        true
+      ],
+      [
+        925.771,
+        "count",
+        10,
+        true
+      ],
+      [
+        977.701,
+        "late",
+        10,
+        true
+      ],
+      [
+        991.771,
+        "final",
+        12.1,
+        false
+      ]
+    ],
+    "holds": [
+      {
+        "phase": "opening",
+        "expected": 909.92,
+        "firstLiveNote": 909.92,
+        "until": 925.82
+      },
+      {
+        "phase": "count",
+        "expected": 945.77,
+        "firstLiveNote": 945.77,
+        "until": 977.77
+      }
+    ],
+    "deskStats": [
+      {
+        "name": "Office",
+        "entries": 5,
+        "openings": 5,
+        "notes": 940
+      },
+      {
+        "name": "Stories",
+        "entries": 2,
+        "openings": 2,
+        "notes": 348
+      },
+      {
+        "name": "People",
+        "entries": 2,
+        "openings": 2,
+        "notes": 357
+      },
+      {
+        "name": "Elections",
+        "entries": 3,
+        "openings": 3,
+        "notes": 447
+      },
+      {
+        "name": "Legislature",
+        "entries": 3,
+        "openings": 3,
+        "notes": 258
+      },
+      {
+        "name": "Draft",
+        "entries": 2,
+        "openings": 2,
+        "notes": 109
+      },
+      {
+        "name": "Laws",
+        "entries": 2,
+        "openings": 2,
+        "notes": 160
+      },
+      {
+        "name": "Executive",
+        "entries": 2,
+        "openings": 2,
+        "notes": 271
+      },
+      {
+        "name": "State",
+        "entries": 2,
+        "openings": 2,
+        "notes": 288
+      },
+      {
+        "name": "Energy",
+        "entries": 2,
+        "openings": 2,
+        "notes": 318
+      },
+      {
+        "name": "Economy",
+        "entries": 2,
+        "openings": 2,
+        "notes": 352
+      },
+      {
+        "name": "News",
+        "entries": 2,
+        "openings": 2,
+        "notes": 389
+      },
+      {
+        "name": "Courts",
+        "entries": 2,
+        "openings": 2,
+        "notes": 190
+      },
+      {
+        "name": "Justice",
+        "entries": 2,
+        "openings": 2,
+        "notes": 156
+      },
+      {
+        "name": "History",
+        "entries": 2,
+        "openings": 2,
+        "notes": 294
+      }
+    ],
+    "repeatedRuns": 3,
+    "longest": [
+      {
+        "first": 221.82,
+        "again": 870.76,
+        "seconds": 10,
+        "from": "Elections",
+        "to": "Elections",
+        "notes": 52
+      },
+      {
+        "first": 803.76,
+        "again": 1551.11,
+        "seconds": 6.14,
+        "from": "History",
+        "to": "History",
+        "notes": 21
+      },
+      {
+        "first": 764.65,
+        "again": 1497.93,
+        "seconds": 5.76,
+        "from": "Justice",
+        "to": "Justice",
+        "notes": 15
+      }
+    ]
+  }
+}

@@ -97,7 +97,7 @@ async function measure(label) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Performance.enable");
-  const out = { schema: "republic.art.desktop-polish/1", label, at: new Date().toISOString(),
+  const out = { schema: "federalis.art.desktop-polish/1", label, at: new Date().toISOString(),
     viewport: [1440, 900], dpr: 1, head: process.env.POLISH_HEAD || null, rows: [] };
   for (const s of SCREENS) {
     await page.goto(base + "/scene/" + s.id);

@@ -67,7 +67,7 @@
       if (t) dec.setAttribute("aria-label", t.trim() + ", open your desk");
       dec.dataset.ch59 = "1";
     }
-    const rail = document.querySelector("aside.rail"); if (rail && !rail.getAttribute("aria-label")) rail.setAttribute("aria-label", "Republic sidebar");
+    const rail = document.querySelector("aside.rail"); if (rail && !rail.getAttribute("aria-label")) rail.setAttribute("aria-label", "Federalis sidebar");
     const bar = document.getElementById("bar"); if (bar && !bar.getAttribute("role")) { bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Quarter controls"); }
   }
   function dateline(main, tab) {

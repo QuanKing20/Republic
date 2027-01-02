@@ -29,7 +29,7 @@ test("a current save with missing institutions is refused and the live career is
 
 test("a bicameral state save without its Senate is refused, a unicameral save loads and re-saves identically", () => {
   const run = career();
-  assert.equal(run("loadText(JSON.stringify({app:'republic',v:SAVE_VER,G:{...G,sen:[]},R}))"), false);
+  assert.equal(run("loadText(JSON.stringify({app:'federalis',v:SAVE_VER,G:{...G,sen:[]},R}))"), false);
   for (const start of ["office", "citizen", "organizer"]) {
     const u = runtime(ROOT);
     u(`render=()=>{};startFresh();newGame({st:"NE",pt:"D",sd:42,nm:"Nebraska",start:"${start}",age:40});MN.on=0;globalThis.saved=saveText()`);
@@ -53,7 +53,7 @@ test("a save without its news, laws or desk records is refused before it replace
     assert.ok(run("G===current&&saveText()===original"), `${field} ${bad} left the live career intact`);
     assert.match(run("msg"), /current game is (safe|untouched)/, `${field} ${bad}`);
   }
-  for (const bad of ["{}", "[]", '{"app":"other"}', '{"app":"republic","v":99,"G":{}}', "not json"]) { assert.equal(run(`loadText(${JSON.stringify(bad)})`), false, bad); assert.match(run("msg"), /current game is (safe|untouched)/, bad); }
+  for (const bad of ["{}", "[]", '{"app":"other"}', '{"app":"federalis","v":99,"G":{}}', "not json"]) { assert.equal(run(`loadText(${JSON.stringify(bad)})`), false, bad); assert.match(run("msg"), /current game is (safe|untouched)/, bad); }
   assert.match(run("(loadText(JSON.stringify({...JSON.parse(original),v:SAVE_VER+1})),msg)"), /newer version.*current game is safe/);
   run("tick(1)"); assert.ok(run("G===current"), "the career plays on");
 });
@@ -67,4 +67,12 @@ test("saves from before the office, or from its first versions, still open with 
   run("tick(1)");
   assert.equal(run("(()=>{const o=JSON.parse(original);o.v=5;return loadText(JSON.stringify(o))})()"), true, run("msg"));
   run("tick(1)");
+});
+
+test("careers marked with either name open, and every new save keeps the mark older copies look for", () => {
+  const run = career();
+  const save = JSON.parse(run("saveText()"));
+  assert.equal(save.app, "republic"); // the last copies sent before the rename open nothing else
+  assert.equal(run("loadText(JSON.stringify(__qaData))", {...save, app: "federalis"}), true);
+  assert.deepEqual(JSON.parse(run("saveText()")), save);
 });

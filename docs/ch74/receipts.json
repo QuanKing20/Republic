@@ -1,8 +1,8 @@
 {
-  "schema": "republic-ch74-regression-closure/1",
+  "schema": "federalis-ch74-regression-closure/1",
   "mission": "CH74",
-  "assignment": "https://github.com/QuanKing20/Republic/issues/65#issuecomment-7868164774",
-  "intake": "https://github.com/QuanKing20/Republic/issues/63#issuecomment-7868164628",
+  "assignment": "https://github.com/QuanKing20/Federalis/issues/65#issuecomment-7868164774",
+  "intake": "https://github.com/QuanKing20/Federalis/issues/63#issuecomment-7868164628",
   "branch": "freebuff/ch74-regression-closure-1219",
   "owner": "fb2-ch74-regression-closure-1219",
   "base": {
@@ -11,7 +11,7 @@
   },
   "pullRequest": {
     "number": 361,
-    "url": "https://github.com/QuanKing20/Republic/pull/361",
+    "url": "https://github.com/QuanKing20/Federalis/pull/361",
     "baseRefName": "freebuff/ch69-regression-gates-1218",
     "draft": true
   },
@@ -120,7 +120,7 @@
       "4": { "jobId": 155811379147, "conclusion": "success" }
     },
     "aggregateTestJob": { "jobId": 155814021062, "conclusion": "success" },
-    "url": "https://github.com/QuanKing20/Republic/actions/runs/50496865111"
+    "url": "https://github.com/QuanKing20/Federalis/actions/runs/50496865111"
   },
   "localGates": {
     "node26Combined": { "tests": 173, "pass": 173, "fail": 0, "rawLog": "logs/focused-node26.log" },

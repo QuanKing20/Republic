@@ -2,7 +2,7 @@
 // Verify the extracted single-folder copy itself without a server.
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),{pathToFileURL}=require("node:url");
 const root=path.resolve(process.argv[2]),m=JSON.parse(fs.readFileSync(path.join(root,"MANIFEST.json")));
-assert.equal(m.schema,"republic-graphics-comparison-v2");
+assert.equal(m.schema,"federalis-graphics-comparison-v2");
 assert.match(m.revision,/^[0-9a-f]{40}$/);
 assert.equal(m.inputs.pins["273"],"f8247bdd7da41d7ffff87f56fcd5bad0c8c07f1f");
 assert.equal(m.inputs.pins["274"],"b24a51ba4a0dc5ec372cd41e6d6800541801fc90");

@@ -9,11 +9,11 @@
 //   * the output directory is immutable: an existing version is refused rather than overwritten.
 //
 // Run: node tools/qa/courts-justice/preview.js            (writes qa-report/courts-justice/v1)
-//      REPUBLIC_CJ_VER=v2 node tools/qa/courts-justice/preview.js
+//      FEDERALIS_CJ_VER=v2 node tools/qa/courts-justice/preview.js
 const { chromium } = require("playwright"), fs = require("node:fs"), path = require("node:path"), { pathToFileURL } = require("node:url");
 const { a11y } = require("../art-director/probe.js");
 const root = path.resolve(__dirname, "../../..");
-const VER = process.env.REPUBLIC_CJ_VER || "v1";
+const VER = process.env.FEDERALIS_CJ_VER || "v1";
 const OUT = path.join(root, "qa-report", "courts-justice", VER);
 const URL = pathToFileURL(path.join(root, "index.html")).href;
 const WIDTHS = [[1440, 900], [1920, 1080]];
@@ -133,7 +133,7 @@ async function interact(browser, width, height) {
   return { width, steps: out, pageErrors: errors };
 }
 (async () => {
-  if (fs.existsSync(OUT)) throw Error("refusing to overwrite " + path.relative(root, OUT) + "; set REPUBLIC_CJ_VER to a new version");
+  if (fs.existsSync(OUT)) throw Error("refusing to overwrite " + path.relative(root, OUT) + "; set FEDERALIS_CJ_VER to a new version");
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
   const shots = [], interactions = [], problems = [];
@@ -158,7 +158,7 @@ async function interact(browser, width, height) {
   const report = { version: VER, generated: new Date().toISOString(), widths: WIDTHS.map(w => w[0]), shots, interactions, problems };
   fs.writeFileSync(path.join(OUT, "report.json"), JSON.stringify(report, null, 2));
   const tile = s => `<figure><a href="${s.shot}" target="_blank"><img src="${s.shot}" alt="${s.screen} at ${s.width} px" loading="lazy"></a><figcaption><b>${s.screen}</b> <span>${s.width} × ${s.width === 1440 ? 900 : 1080}</span> <small>${s.layout.height} px tall · ${s.measured.controls} controls · ${s.measured.lowContrastTotal} contrast notes</small></figcaption></figure>`;
-  fs.writeFileSync(path.join(OUT, "preview.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Republic · Courts and Justice</title>
+  fs.writeFileSync(path.join(OUT, "preview.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Federalis · Courts and Justice</title>
 <style>body{margin:0;background:#0b1118;color:#e8eef4;font:14px/1.5 system-ui,sans-serif}header{padding:18px 24px;border-bottom:1px solid #24313d}h1{margin:0 0 4px;font:600 22px Georgia,serif}header p{margin:0;color:#a6b2c4}
 main{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:20px 24px;max-width:1800px;margin:0 auto}figure{margin:0}figure img{width:100%;display:block;border:1px solid #2a3846;border-radius:6px;background:#0e1620}figcaption{padding:8px 2px;color:#c3cfda}figcaption span{color:#e0c78d;font-weight:600;margin-left:6px}figcaption small{display:block;color:#8fa2b3}
 @media(max-width:900px){main{grid-template-columns:1fr}}</style></head><body>

@@ -1,4 +1,4 @@
-name: Republic 269B combined desktop qualification
+name: Federalis 269B combined desktop qualification
 on:
   push:
     branches: [chatgpt/ch143-269b-pledge-1222]
@@ -26,7 +26,7 @@ jobs:
       - name: Verify exact candidate before browser installation
         shell: bash
         run: |
-          git worktree add --detach ../republic-parent 9dff2f78dbb4e83be2b89d42312294f400bee0b2
+          git worktree add --detach ../federalis-parent 9dff2f78dbb4e83be2b89d42312294f400bee0b2
           git worktree add --detach ../catalog-parent 39ba0da30a26cf18e365663e73168a0de055b36a
           git worktree add --detach ../pilot-parent 8d32244300f60aea7d2bba906dd7cf2ad81d7151
           node tools/portrait-pilot/test.cjs
@@ -34,17 +34,17 @@ jobs:
           git worktree add --detach ../unified-parent 5e7befb14e979f591fc5f77f19873ef9587dc00a
           git worktree add --detach ../latest-parent 2c31cbe8be77e3000326384bce79a31906a349c4
           node candidate-qa/verify-269b.cjs desktop-preview ../latest-parent/desktop-preview
-          node tools/catalog-screen/promotions.cjs desktop-preview ../republic-parent/desktop-preview
+          node tools/catalog-screen/promotions.cjs desktop-preview ../federalis-parent/desktop-preview
       - name: Preserve exact parent save portrait assignments
         shell: bash
         run: |
-          git worktree add --detach ../republic-2041 4ec96f171e262e2b193dee1b1338f2e42dec9347
-          git worktree add --detach ../republic-2040 41d7f71cff1aaa5160b415fed101e351b3397cc0
-          git worktree add --detach ../republic-2034 efd9cbbf88890807314fa4f99cfec288c77e37a9
-          node candidate-qa/studio-2049-cross-save.cjs ../republic-2034/desktop-preview desktop-preview
-          node candidate-qa/studio-2049-cross-save.cjs ../republic-2040/desktop-preview desktop-preview
-          node candidate-qa/studio-2049-cross-save.cjs ../republic-2041/desktop-preview desktop-preview
-          node candidate-qa/studio-2049-cross-save.cjs ../republic-parent/desktop-preview desktop-preview
+          git worktree add --detach ../federalis-2041 4ec96f171e262e2b193dee1b1338f2e42dec9347
+          git worktree add --detach ../federalis-2040 41d7f71cff1aaa5160b415fed101e351b3397cc0
+          git worktree add --detach ../federalis-2034 efd9cbbf88890807314fa4f99cfec288c77e37a9
+          node candidate-qa/studio-2049-cross-save.cjs ../federalis-2034/desktop-preview desktop-preview
+          node candidate-qa/studio-2049-cross-save.cjs ../federalis-2040/desktop-preview desktop-preview
+          node candidate-qa/studio-2049-cross-save.cjs ../federalis-2041/desktop-preview desktop-preview
+          node candidate-qa/studio-2049-cross-save.cjs ../federalis-parent/desktop-preview desktop-preview
           node candidate-qa/studio-2049-cross-save.cjs ../catalog-parent/desktop-preview desktop-preview
           node candidate-qa/studio-2049-cross-save.cjs ../pilot-parent/desktop-preview desktop-preview
           node candidate-qa/studio-2049-cross-save.cjs ../unified-parent/desktop-preview desktop-preview
@@ -63,12 +63,12 @@ jobs:
         id: browser_install
         shell: bash
         run: |
-          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
-          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          npm install --prefix "$RUNNER_TEMP/federalis-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/federalis-browser/node_modules" >> "$GITHUB_ENV"
           if [ "$RUNNER_OS" = "Linux" ]; then
-            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+            node "$RUNNER_TEMP/federalis-browser/node_modules/playwright/cli.js" install --with-deps chromium
           else
-            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install chromium
+            node "$RUNNER_TEMP/federalis-browser/node_modules/playwright/cli.js" install chromium
           fi
       - name: Actual Chromium allocation parity and scale
         if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
@@ -77,7 +77,7 @@ jobs:
         if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
         env:
           STUDIO_SHOTS: studio-shots
-          REPUBLIC_SHOTS: studio-shots/all-tabs
+          FEDERALIS_SHOTS: studio-shots/all-tabs
         run: node candidate-qa/studio-2049-browser.cjs desktop-preview browser-receipt.json
       - name: Native campaign endorsement panel and profile
         if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
@@ -104,7 +104,7 @@ jobs:
         if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
         env:
           STUDIO_SHOTS: studio-shots
-        run: node candidate-qa/studio-2034-creator-geometry.cjs desktop-preview ../republic-2040/desktop-preview
+        run: node candidate-qa/studio-2034-creator-geometry.cjs desktop-preview ../federalis-2040/desktop-preview
       - name: Recover the same portrait through all seven paintings
         if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
         run: node candidate-qa/studio-2049-portrait-recovery.cjs desktop-preview patched

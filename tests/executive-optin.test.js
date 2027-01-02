@@ -63,7 +63,7 @@ test("the four critic refinements are in the shipped copy", () => {
 
 test("the evidence was measured on this revision and names the files it measured", () => {
   const e = ev();
-  assert.equal(e.schema, "republic.art.executive-optin/1");
+  assert.equal(e.schema, "federalis.art.executive-optin/1");
   assert.equal(e.base.branch, "chatgpt/integrated-alpha", "the candidate is not based on the integrated alpha");
   assert.match(e.base.revision, /^[0-9a-f]{40}$/);
   assert.equal(e.setting.key, "ex2");

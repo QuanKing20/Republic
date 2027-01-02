@@ -4,7 +4,7 @@
 - **Branch:** `freebuff/ch74-regression-closure-1219`
 - **Owner:** `fb2-ch74-regression-closure-1219`
 - **Exact base:** #356 CH69 `a12db965674d5192788520e3b895c4451d33cee9`
-- **Draft PR:** https://github.com/QuanKing20/Republic/pull/361 (base `freebuff/ch69-regression-gates-1218`; portable delta; no production merge, no default change, no spending)
+- **Draft PR:** https://github.com/QuanKing20/Federalis/pull/361 (base `freebuff/ch69-regression-gates-1218`; portable delta; no production merge, no default change, no spending)
 - **Status:** draft only. No threshold, seed, expected result, pinned production source, pinned overlay or historical receipt was weakened or rewritten.
 
 ## Repairs

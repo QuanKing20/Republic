@@ -17,7 +17,7 @@ const FIX = {
   citizen: `newGame({st:"OH",pt:"D",sd:42,ix:0,se:"comp",nm:"Dana Whitfield",age:36,bg:"teacher",pri:["edu","hlt"],start:"citizen"});G.intro=0;G.inbox=[];G.en=null;G.off=-1;G.me.held=0;G.me.cit=1;G.run="none";G.cap=0;G.camp=null;MN.on=0;PRO=null;tab="Office";render();`
 };
 const url = (root, q = "") => pathToFileURL(path.join(root, "index.html")).href + q;
-const out = { schema: "republic-ch61-r1-checks/1", startedAt: new Date().toISOString(), method: "Author-collected Playwright Chromium; computed contrast on target controls; axe WCAG A/AA tags; real key events and clicks; one Windows machine.", contrast: { rows: [], failures: [] }, axe: { rows: [], failures: [] }, geometry: { rows: [], failures: [] }, keyboard: {}, compact: {}, save: {}, failures: [] };
+const out = { schema: "federalis-ch61-r1-checks/1", startedAt: new Date().toISOString(), method: "Author-collected Playwright Chromium; computed contrast on target controls; axe WCAG A/AA tags; real key events and clicks; one Windows machine.", contrast: { rows: [], failures: [] }, axe: { rows: [], failures: [] }, geometry: { rows: [], failures: [] }, keyboard: {}, compact: {}, save: {}, failures: [] };
 function fail(msg) { out.failures.push(msg); }
 
 const pageFns = `

@@ -15,7 +15,7 @@ const faces = p => p.evaluate(() => {
 async function run(name) {
   const type = name === "firefox" ? pw.firefox : pw.chromium, options = { viewport: { width: 1440, height: 900 } };
   if (name === "msedge" || name === "chrome") options.channel = name;
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "republic-file-")), errors = [];
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "federalis-file-")), errors = [];
   const open = async () => {
     const context = await type.launchPersistentContext(profile, options), page = await context.newPage();
     page.on("pageerror", e => errors.push(e.message));

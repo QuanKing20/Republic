@@ -1,5 +1,5 @@
 @echo off
-title Republic QA - full + publish
+title Federalis QA - full + publish
 cd /d "%~dp0.."
 powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\windows\qa-lab.ps1" -Task full -Publish
 echo.

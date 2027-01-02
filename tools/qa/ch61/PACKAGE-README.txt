@@ -1,5 +1,5 @@
 INTERNAL COMPARISON PACKAGE — NOT AN APPROVED RELEASE
-Republic — CH61 consolidated desktop visual comparison (CH61-R1 corrected)
+Federalis — CH61 consolidated desktop visual comparison (CH61-R1 corrected)
 
 Branch: freebuff/chamber-integrated-visual-review-1218
 Base: exact #345 a78f29c4c2ed89e3c5971a58f9f09607d7660eee

@@ -1,0 +1,39 @@
+@layer civicTools {
+  .view .civic-panel {
+    display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;
+    background:linear-gradient(105deg,#182c40,#0e1b28 78%);border:1px solid #365069;
+    color:#cbd8e5;font:14px/1.4 var(--sans);letter-spacing:normal;text-align:left;
+    padding:12px 16px;margin:8px 0 12px;border-radius:9px;grid-column:1/-1;
+    box-sizing:border-box;width:100%;min-width:0;container-type:inline-size;
+  }
+  .civic-panel label {display:grid;gap:5px;color:#f4ca80;font-weight:650;max-width:100%;min-width:0}
+  .civic-panel label select {width:100%;max-width:min(345px,92cqw);min-width:0;color:#f4f6fc;
+    background:#0d1926;font:inherit;border:1px solid #506981;border-radius:6px;padding:6px 10px}
+  .civic-panel label select:focus-visible{outline:2px solid #86e5ed;outline-offset:2px}
+  .civic-read {flex:1 1 330px;min-width:0;display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap}
+  .civic-read strong {color:#f6f2e8;font-weight:650}
+  .civic-coalition {display:flex;flex:1 1 165px;gap:3px}
+  .civic-coalition span {min-width:36px;text-align:center;padding:5px 0;background:#889dac;color:#09101a;font-weight:750;border-radius:4px}
+  .civic-coalition [data-party=D]{background:#84b9ef}
+  .civic-coalition [data-party=R]{background:#f09889}
+  .civic-dots {display:flex;gap:5px;margin-top:6px}
+  .civic-dots i {height:8px;flex:1;border-radius:2px;background:#466079}
+  .civic-dots i.hit {background:#f1c676}
+  .civic-names {flex:1 1 220px}
+  .view[data-screen=Executive] .civic-read {flex-basis:650px;container-type:inline-size}
+  .civic-agencies {width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px 16px;font-size:13px}
+  .civic-agencies>div>div {display:grid;align-items:center;gap:4px;grid-template-columns:22px 1fr 20px;color:#87dfeb;font-variant-numeric:tabular-nums}
+  .civic-agencies>div>div:last-child {color:#eac582}
+  .civic-agencies i {height:5px;background:#30475a;border-radius:3px;overflow:hidden}
+  .civic-agencies b {display:block;height:100%;background:currentColor}
+  @container(max-width:805px){.civic-agencies{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}}
+}
+@layer civicTools { .civic-names small {display:block;margin-bottom:3px} .court-report > .civic-panel,.view > .civic-panel {order:90} }
+/* Very narrow windows: the law's name and the newspaper's name stay whole. */
+@media(max-width:560px){
+html body .shell #main-content#main-content .bst.bst-law{display:block!important}
+html body .shell #main-content#main-content .bst.bst-law .bst-print{margin-bottom:14px!important}
+html body .shell #main-content#main-content .bst.bst-law h2{font-size:26px!important;line-height:1.15!important}
+html[data-graphics-sprint="1"][data-graphics-sprint="1"][data-graphics-sprint="1"] body .shell #main-content#main-content:is(main,#_#_#_#_#_#_#_#_#_#_#_) .mp-mast h2{font-size:25px!important;white-space:normal!important}
+html[data-graphics-sprint="1"][data-graphics-sprint="1"][data-graphics-sprint="1"] body .shell #main-content#main-content:is(main,#_#_#_#_#_#_#_#_#_#_#_) .mp-nav{position:static!important;margin-bottom:12px!important;transform:none!important}
+}

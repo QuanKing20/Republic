@@ -33,7 +33,7 @@ for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
   if (f.isSymbolicLink() || !ALLOWED.test(f.name)) fail(2, `unexpected file "${f.name}" in the report folder; remove it or publish by hand.`);
 }
 const rep = JSON.parse(fs.readFileSync(path.join(dir, "report.json"), "utf8")), prov = rep.provenance;
-let repoTop; try { repoTop = git(["rev-parse", "--show-toplevel"]); statusFile = path.join(repoTop, "qa-report", "publish-status.json"); } catch (e) { fail(2, "run this inside the Republic git repository"); }
+let repoTop; try { repoTop = git(["rev-parse", "--show-toplevel"]); statusFile = path.join(repoTop, "qa-report", "publish-status.json"); } catch (e) { fail(2, "run this inside the Federalis git repository"); }
 const st = PV.staleness(prov);
 if (st.stale && !allowStale) fail(4, `refusing to publish a stale report: ${st.why}. Run QA again (or pass --allow-stale to publish it labelled STALE).`, { stale: st.why });
 const label = (prov ? prov.short + (prov.dirty ? "+" : "") : "unknown") + (st.stale ? " STALE" : "");
@@ -65,7 +65,7 @@ try {
     fs.writeFileSync(lp, head + [line, ...rows].join("\n") + "\n");
     git(["add", "-A"], { cwd: wt });
     if (!git(["status", "--porcelain"], { cwd: wt })) { console.log("publish: nothing new to publish."); record({ ok: true, unchanged: true, commit: label }); cleanup(); process.exit(0); }
-    git(["-c", "user.name=Republic QA", "-c", "user.email=qa@users.noreply.github.com", "commit", "--quiet", "-m", `QA results: ${name} on ${label}\n\n${(rep.findings || []).length} findings.`], { cwd: wt });
+    git(["-c", "user.name=Federalis QA", "-c", "user.email=qa@users.noreply.github.com", "commit", "--quiet", "-m", `QA results: ${name} on ${label}\n\n${(rep.findings || []).length} findings.`], { cwd: wt });
     commitSha = git(["rev-parse", "HEAD"], { cwd: wt });
     if (dry) { console.log(`publish: dry run, committed locally on ${branch}-pub (${n} screenshots); nothing pushed.`); record({ ok: true, dry: true, commit: label }); process.exit(0); }
     try { git(["push", "--quiet", remote, `${branch}-pub:${branch}`], { cwd: wt }); break; }

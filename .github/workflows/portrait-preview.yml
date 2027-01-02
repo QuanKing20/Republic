@@ -27,7 +27,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          repository: QuanKing20/Republic
+          repository: QuanKing20/Federalis
           ref: 72995de41d5db7f90c80ed6cc0c6d617bfbf0cae
           path: art-preview-source
           sparse-checkout: |

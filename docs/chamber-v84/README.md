@@ -4,7 +4,7 @@
 
 ## Integrated overlays
 
-The V8.4 comparison package (`tools/qa/comparison-v8_4/`, schema `republic-graphics-comparison-v8_4`, root `dist/ChamberV84/Game`, name `Chamber Consolidated V8.4`) is a copy of the V8.3 CH43 tooling plus the exact #326 CH42 creator and R information overlays and the exact #321 CH40 dependency. **#325 is not imported or referenced.** No production source file is edited.
+The V8.4 comparison package (`tools/qa/comparison-v8_4/`, schema `federalis-graphics-comparison-v8_4`, root `dist/ChamberV84/Game`, name `Chamber Consolidated V8.4`) is a copy of the V8.3 CH43 tooling plus the exact #326 CH42 creator and R information overlays and the exact #321 CH40 dependency. **#325 is not imported or referenced.** No production source file is edited.
 
 | Overlay | Source | SHA-256 (payload copied byte-exact) |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ All browser evidence is author-collected with Playwright Chromium on one Windows
 | CH43 regression keyboard `docs/chamber-v84/a11y-keyboard-ch43.json` | 4 sizes, **0 failures, 0 axe violations** | 353/353 focusable controls show focus-visible per size; 5 closed platform chips skipped as inherited; rank-strip, Energy tabs and History timeline keyboard journeys pass |
 | CH47 real browser zoom `docs/chamber-v84/real-zoom.json` | **120 rows, 0 failures, 0 errors** | Headed Chromium with `chrome.tabs.setZoom` (local MV3 helper): 4 sizes × 125/150/200% × creator A/B stages and R info screens; 0 clipped controls, 0 sideways overflow, 0 stage mutation; **40 axe scans at 200%, 0 violations** |
 | CH43 regression real browser zoom `docs/chamber-v84/real-zoom-ch43.json` | **84 rows, 0 failures, 0 errors** | 4 sizes × 125/150/200% × original Elections/Legislature/News and foundation Office/State/Energy/History; **28 axe scans at 200%, 0 violations**; unique Legislature guidance remains visible |
-| Save/path compatibility `docs/chamber-v84/audit.json` | 3/3 pass | In each creator variant (off/A/B), save slot A writes, `ld("A")` restores the same name and portrait look, the page reloads, and loading slot A again restores the same name and portrait look. The package uses the separate `republic.compare12.*` preview namespace, leaving normal saves and earlier preview namespaces untouched |
+| Save/path compatibility `docs/chamber-v84/audit.json` | 3/3 pass | In each creator variant (off/A/B), save slot A writes, `ld("A")` restores the same name and portrait look, the page reloads, and loading slot A again restores the same name and portrait look. The package uses the separate `federalis.compare12.*` preview namespace, leaving normal saves and earlier preview namespaces untouched |
 | Fresh extraction verification | pass | See ZIP section below |
 
 ## Platform chips (investigated)
@@ -50,20 +50,20 @@ Under `?ch42=off` at 1440×900 with 200% zoom emulation, the two Portrait creato
 
 ## V8.4 ZIP (fresh extraction verified)
 
-- **Absolute path:** `D:\Documents\Republic\Republic-worktrees\chamber-v84-creator-integration\dist\Republic-Chamber-V8.4-1217.zip`
+- **Absolute path:** `D:\Documents\Federalis\Federalis-worktrees\chamber-v84-creator-integration\dist\Federalis-Chamber-V8.4-1217.zip`
 - **Bytes:** 39,655,398
 - **SHA-256:** `a0987ff3ff2db9a29798400811234a64c56b982548232fe5d76f4e3b0bfe6be2`
 - **Entries:** 801 (top-level `Game/`, `Screens/`, `SOURCES.json`, `START HERE.html`, `READ ME.txt`, `MANIFEST.json`; no nested ZIP)
 - **Package manifest revision:** `b440d6eb09a516d827931b0f24efff3bda9fa6e1` (commit at which `bundle.py` built the ZIP; a later commit only updates documentation and verification tooling, not payload files)
-- **Fresh extraction:** extracted with Python `zipfile` to `D:\Documents\Republic\Freebuff-PoliticalIntelligence\qa-report\ch47\extract-V84`; `node tools/qa/comparison-v8_4/verify.cjs <extract>` passed **800 payload hashes**, 170 screenshot images (162 inherited + 8 V8.4), manifest schema and pins (including #326 `12e99171` and #321 `5b492b05`, #325 absent), Opening C lock, V7/V6/V5 preservation, CH19/CH22 national screens, CH27 playability and visible legislative guidance, shell/Executive hierarchy/People/Courts/Stories/Laws/Drafting and refinement interactions, CH43 corrections, and CH47 default-off, creator A/B and R information assertions (including the Identity-only aging strip).
-- **V8.3 ZIP preserved unchanged:** `..\chamber-v83-chart-accessibility\dist\Republic-Chamber-V8.3-1217.zip`, 38,307,403 bytes, SHA-256 `c399a6944329dab024965bb485481d8e19a8549c5c1eb80c20e329eb87fef7e5`. V7/V8/V8.1/V8.2 packages, tooling and ZIPs remain untouched; production source hashes are unchanged.
+- **Fresh extraction:** extracted with Python `zipfile` to `D:\Documents\Federalis\Freebuff-PoliticalIntelligence\qa-report\ch47\extract-V84`; `node tools/qa/comparison-v8_4/verify.cjs <extract>` passed **800 payload hashes**, 170 screenshot images (162 inherited + 8 V8.4), manifest schema and pins (including #326 `12e99171` and #321 `5b492b05`, #325 absent), Opening C lock, V7/V6/V5 preservation, CH19/CH22 national screens, CH27 playability and visible legislative guidance, shell/Executive hierarchy/People/Courts/Stories/Laws/Drafting and refinement interactions, CH43 corrections, and CH47 default-off, creator A/B and R information assertions (including the Identity-only aging strip).
+- **V8.3 ZIP preserved unchanged:** `..\chamber-v83-chart-accessibility\dist\Federalis-Chamber-V8.3-1217.zip`, 38,307,403 bytes, SHA-256 `c399a6944329dab024965bb485481d8e19a8549c5c1eb80c20e329eb87fef7e5`. V7/V8/V8.1/V8.2 packages, tooling and ZIPs remain untouched; production source hashes are unchanged.
 
 ## How to open the package (plain steps)
 
 1. Extract the entire ZIP once into a new folder (for example on the Desktop). Do not run it from inside the ZIP.
 2. Open `START HERE.html` in desktop Chrome or Edge. The game runs offline by double-clicking files; no server or install is needed.
 3. Use the four V8.4 cards to preview Creator A, Creator B, Office R and People R. Inside the game, `?ch42=A|B|off` or Alt+Shift+C switches the creator, `?ch42i=R` switches the R information candidate (which turns on CH40 A), and `?ch40=A|B|off` or Alt+Shift+K switches CH40.
-4. Pick a look and start a career as usual. The package saves in its separate `republic.compare12.*` preview namespace and does not touch normal saves or earlier preview slots.
+4. Pick a look and start a career as usual. The package saves in its separate `federalis.compare12.*` preview namespace and does not touch normal saves or earlier preview slots.
 
 ## Limitations (stated plainly)
 

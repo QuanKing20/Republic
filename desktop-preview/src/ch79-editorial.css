@@ -1,16 +1,16 @@
 /* CH79: desktop-only, opt-in editorial visual system. Licensed fonts remain local. */
-@font-face{font-family:"Republic Sans";src:url("../assets/ch79-fonts/IBMPlexSans_400Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Republic Sans";src:url("../assets/ch79-fonts/IBMPlexSans_700Bold.ttf") format("truetype");font-style:normal;font-weight:600 900;font-display:swap}
-@font-face{font-family:"Republic Sans";src:url("../assets/ch79-fonts/IBMPlexSans_400Regular_Italic.ttf") format("truetype");font-style:italic;font-weight:400;font-display:swap}
-@font-face{font-family:"Republic Serif";src:url("../assets/ch79-fonts/Lora_400Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Republic Serif";src:url("../assets/ch79-fonts/Lora_700Bold.ttf") format("truetype");font-style:normal;font-weight:600 900;font-display:swap}
-@font-face{font-family:"Republic Serif";src:url("../assets/ch79-fonts/Lora_400Regular_Italic.ttf") format("truetype");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Federalis Sans";src:url("../assets/ch79-fonts/IBMPlexSans_400Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Federalis Sans";src:url("../assets/ch79-fonts/IBMPlexSans_700Bold.ttf") format("truetype");font-style:normal;font-weight:600 900;font-display:swap}
+@font-face{font-family:"Federalis Sans";src:url("../assets/ch79-fonts/IBMPlexSans_400Regular_Italic.ttf") format("truetype");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Federalis Serif";src:url("../assets/ch79-fonts/Lora_400Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Federalis Serif";src:url("../assets/ch79-fonts/Lora_700Bold.ttf") format("truetype");font-style:normal;font-weight:600 900;font-display:swap}
+@font-face{font-family:"Federalis Serif";src:url("../assets/ch79-fonts/Lora_400Regular_Italic.ttf") format("truetype");font-style:italic;font-weight:400;font-display:swap}
 @media(min-width:1000px){
 html[data-ch79="on"] body:has(.shell) .shell{
- --ch-sans:"Republic Sans","Segoe UI",Arial,sans-serif!important;
- --ch-serif:"Republic Serif",Georgia,serif!important;
- --sans:"Republic Sans","Segoe UI",Arial,sans-serif!important;
- --serif:"Republic Serif",Georgia,serif!important;
+ --ch-sans:"Federalis Sans","Segoe UI",Arial,sans-serif!important;
+ --ch-serif:"Federalis Serif",Georgia,serif!important;
+ --sans:"Federalis Sans","Segoe UI",Arial,sans-serif!important;
+ --serif:"Federalis Serif",Georgia,serif!important;
  --ch57-sans:var(--sans)!important;--ch57-serif:var(--serif)!important;
  font-family:var(--sans);
  text-rendering:optimizeLegibility;

@@ -49,7 +49,7 @@ function create({ port = 8765, quiet = false } = {}) {
   return new Promise((resolve, reject) => { let tries = 0; const go = pt => { server.once("error", e => { if (e.code === "EADDRINUSE" && tries++ < 20) go(pt + 1); else reject(e); }); server.listen(pt, "127.0.0.1", () => { server.removeAllListeners("error"); const actualPort=server.address().port; resolve({ server, port: actualPort, url: `http://127.0.0.1:${actualPort}/`, stop: () => { if (job) try { job.child.kill(); } catch (e) { } for (const r of subs) try { r.end(); } catch (e) { } return new Promise(r => server.close(r)); } }); }); }; go(port); });
 }
 
-const PAGE = `<!doctype html><meta charset="utf-8"><title>Republic QA laboratory</title><meta name="viewport" content="width=device-width,initial-scale=1">
+const PAGE = `<!doctype html><meta charset="utf-8"><title>Federalis QA laboratory</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>:root{color-scheme:dark}body{font:14px/1.45 system-ui,Segoe UI,sans-serif;background:#0e1118;color:#dfe3ee;margin:0;padding:18px 24px;max-width:1280px}
 h1{font-size:20px;margin:0 0 4px}h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8fa0c0;margin:0 0 8px}.sub{color:#8d96ab;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}.card{background:#161b26;border:1px solid #262e40;border-radius:10px;padding:14px}
@@ -58,7 +58,7 @@ button.sec{background:#2a3144}.bar{height:9px;background:#252c3b;border-radius:5
 .warn{color:#e9b84d}.bad{color:#f06a6a}.ok{color:#5fcf86}.pill{display:inline-block;padding:1px 8px;border-radius:9px;font-size:12px;background:#2a3144}.pill.stale{background:#5b4a1a;color:#ffd77a}.pill.fresh{background:#1d4a31;color:#8ff0b5}
 table{border-collapse:collapse;width:100%}td,th{padding:3px 8px;text-align:left;border-bottom:1px solid #222a3a;font-size:13px}pre{background:#0a0d13;border-radius:8px;padding:10px;height:260px;overflow:auto;margin:8px 0 0;font:12px/1.4 Consolas,monospace;white-space:pre-wrap}
 a{color:#7db4ff}svg{vertical-align:middle}small{color:#8d96ab}</style>
-<h1>Republic QA laboratory</h1><div class="sub" id="sub">loading...</div>
+<h1>Federalis QA laboratory</h1><div class="sub" id="sub">loading...</div>
 <div class="grid"><div class="card" id="res"></div><div class="card"><h2>Run</h2><div id="btns"></div><div id="runstate" class="sub"></div><pre id="log"></pre></div></div>
 <div class="grid" style="margin-top:14px"><div class="card" id="reports"></div><div class="card" id="hist"></div><div class="card" id="funnel"></div><div class="card" id="fixes"></div><div class="card" id="doctor"></div></div>
 <section class="card" style="margin-top:14px" aria-labelledby="audit-heading"><h2 id="audit-heading">Master audit</h2>

@@ -87,7 +87,7 @@ test("a save larger than the browser quota is still stored and loads back identi
 test("saves written before packing existed still load", () => {
   const g = newGame("OH", "D", 26);
   g.run("render=function(){}");
-  const legacy = g.run("JSON.stringify({app:'republic',v:11,G:JSON.parse(saveText()).G,R:JSON.parse(saveText()).R})");
+  const legacy = g.run("JSON.stringify({app:'federalis',v:11,G:JSON.parse(saveText()).G,R:JSON.parse(saveText()).R})");
   g.run(`localStorage.setItem('rps2',${JSON.stringify(legacy)})`);
   assert.equal(g.run("unpackText")(g.run("localStorage.getItem('rps2')")), legacy, "plain JSON is read unchanged");
   assert.equal(g.run("loadText")(slotOf(g, "2")), true, "an older slot loads");

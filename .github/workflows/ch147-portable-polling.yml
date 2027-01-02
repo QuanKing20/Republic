@@ -37,9 +37,9 @@ jobs:
           node candidate-qa/election-playback.cjs desktop-preview
       - name: Install pinned Playwright
         run: |
-          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
-          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
-          node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          npm install --prefix "$RUNNER_TEMP/federalis-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/federalis-browser/node_modules" >> "$GITHUB_ENV"
+          node "$RUNNER_TEMP/federalis-browser/node_modules/playwright/cli.js" install --with-deps chromium
       - name: Six desktop configurations and keyboard focus
         run: node candidate-qa/ch146-desktop-ui.cjs desktop-preview studio-shots/ch147 ch147-desktop-ui.json
       - name: Campaign inbox action pricing and eligibility

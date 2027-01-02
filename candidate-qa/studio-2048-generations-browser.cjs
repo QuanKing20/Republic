@@ -34,7 +34,7 @@ const server = require(path.join(root,"tools/runtime-profile/launch.cjs")).start
   await slider.press("Home");
   await p.locator("#ng-timeline img").evaluateAll(list=>Promise.all(list.map(img=>img.decode())));
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-  if(process.env.REPUBLIC_AGE_SHOTS)await p.screenshot({path:process.env.REPUBLIC_AGE_SHOTS+"/start.jpg"});
+  if(process.env.FEDERALIS_AGE_SHOTS)await p.screenshot({path:process.env.FEDERALIS_AGE_SHOTS+"/start.jpg"});
   await p.evaluate(()=>wzSet(4));
   const office=p.locator('[data-g="start"][data-v="office"]');
   assert(await office.isDisabled());
@@ -45,7 +45,7 @@ const server = require(path.join(root,"tools/runtime-profile/launch.cjs")).start
   await p.waitForSelector('main.view[data-screen="Office"]');
   const check=await p.evaluate(()=>[G.off,plAge(),G.me.cit,!!eligP("seat"),pfFile(G.me),G.me.birthYear]);
   assert.deepEqual(check,[-1,18,2,true,"unique05f",2009]);
-  if(process.env.REPUBLIC_AGE_SHOTS)await p.screenshot({path:process.env.REPUBLIC_AGE_SHOTS+"/organizer.jpg"});
+  if(process.env.FEDERALIS_AGE_SHOTS)await p.screenshot({path:process.env.FEDERALIS_AGE_SHOTS+"/organizer.jpg"});
   await p.locator('nav button.nv').nth(2).click();
   await p.locator(".r80-row").first().click();
   await p.waitForSelector(".r80-doss .drawer .x");

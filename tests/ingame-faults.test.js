@@ -11,7 +11,7 @@ const { spawnSync } = require("child_process");
 
 const SCRIPT = path.join(__dirname, "..", "tools", "gpu", "ingame_faults.py");
 // The lane's interpreter, then the sibling checkout's, then PATH. A machine without PIL skips instead of failing.
-const PYTHON = [process.env.REPUBLIC_PYTHON, path.join(__dirname, "..", "..", "..", "Republic", ".venv", "Scripts", "python.exe"),
+const PYTHON = [process.env.FEDERALIS_PYTHON, path.join(__dirname, "..", "..", "..", "Federalis", ".venv", "Scripts", "python.exe"),
   "python"].filter(Boolean).find((p) => p === "python" || fs.existsSync(p));
 const HAVE_PIL = (() => {
   const r = spawnSync(PYTHON, ["-c", "import PIL"], { encoding: "utf8" });
@@ -44,14 +44,14 @@ function fixture() {
   fs.writeFileSync(
     path.join(dir, "screens.json"),
     JSON.stringify({
-      schema: "republic.art.ingame-screens/1",
+      schema: "federalis.art.ingame-screens/1",
       rows: [
         { screen: "office", tab: "Office", kind: "painting", selector: ".office-head", shot: "shots/bright.png" },
         { screen: "legislature", tab: "Legislature", kind: "vector", selector: ".chamber-plan", shot: "shots/grey.png" },
       ],
     })
   );
-  fs.writeFileSync(path.join(dir, "next.json"), JSON.stringify({ schema: "republic.art.next/1", faultBounds: BOUNDS }));
+  fs.writeFileSync(path.join(dir, "next.json"), JSON.stringify({ schema: "federalis.art.next/1", faultBounds: BOUNDS }));
   return { dir, shots };
 }
 
@@ -156,7 +156,7 @@ function screensV2(dir, shots) {
     { screen: "laws", tab: "Laws", expected: "none", kind: null, shot: null,
       element: null, clipped: null, error: null },
   ];
-  fs.writeFileSync(path.join(dir, "screens.json"), JSON.stringify({ schema: "republic.art.ingame-screens/2", dpr: 1, rows }));
+  fs.writeFileSync(path.join(dir, "screens.json"), JSON.stringify({ schema: "federalis.art.ingame-screens/2", dpr: 1, rows }));
 }
 
 test("display faults are read from the rendered page: cropped, enlarged, clipped and misplaced",
@@ -210,7 +210,7 @@ test("a screen that should carry art and has none still stops the report", opts,
 
 test("no house bounds is an error, not an empty pass", opts, () => {
   const { dir, shots } = fixture();
-  fs.writeFileSync(path.join(dir, "next.json"), JSON.stringify({ schema: "republic.art.next/1" }));
+  fs.writeFileSync(path.join(dir, "next.json"), JSON.stringify({ schema: "federalis.art.next/1" }));
   const r = run(dir, shots);
   assert.equal(r.code, 2);
   assert.match(r.stdout + r.stderr, /faultBounds/);

@@ -27,7 +27,7 @@ const rows = [], mastheads = [], errors = [];
         await p.goto(server.url);
         await p.waitForFunction(() => typeof newGame === "function" && (typeof SB === "undefined" || !SB.enabled || (SB.ready && !SB.pending && !SB.busy)));
         await p.evaluate(([sc, ts]) => {
-          newGame({ st: "OH", pt: "D", sd: 45123, ix: -40, se: "comp", nm: "Republic browser QA", start: "office", pri: ["edu", "hlt"] });
+          newGame({ st: "OH", pt: "D", sd: 45123, ix: -40, se: "comp", nm: "Federalis browser QA", start: "office", pri: ["edu", "hlt"] });
           G.intro = 0; MN.on = 0; stSet("sc", sc, true); stSet("ts", ts, true); tab = "Office"; render();
         }, [scale, text]);
         await p.evaluate(() => document.fonts.ready);

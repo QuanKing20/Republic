@@ -1,6 +1,6 @@
 // Paper tone: how far the light surfaces can be dimmed before the ink stops passing.
 //
-// The light surfaces in Republic are paper (#efe7d3) with dark ink (#2a2417) and muted ink (#6a5e46). At night a
+// The light surfaces in Federalis are paper (#efe7d3) with dark ink (#2a2417) and muted ink (#6a5e46). At night a
 // near-white panel is the brightest thing on a dark screen, and the eye re-adapts every time it looks at one. The fix is
 // not "make it dark": the muted ink is the binding constraint. This module is the arithmetic that says where the limit
 // is, so a tone can be chosen once and checked by a test instead of by taste.

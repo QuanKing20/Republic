@@ -398,7 +398,7 @@ test("launcher: every heading on every page is in the game's own fonts, the Geor
     const bad = [], icon = [];
     for (const t of ["Office", "Stories", "People", "Elections", "Legislature", "Draft", "Laws", "Executive", "Courts", "Justice", "State", "Economy", "Energy", "News", "History"]) {
       await p.evaluate(t => { PRO = null; QREP = null; tab = t; render(); }, t); await p.waitForTimeout(450);
-      const r = await p.evaluate(() => { const o = []; for (const h of document.querySelectorAll("main.view h1, main.view h2, main.view h3, main.view h4")) { if (!h.offsetParent) continue; const f = getComputedStyle(h).fontFamily; if (!/^"?(Republic (Serif|Sans)|IBM Plex|Georgia)/.test(f)) o.push(f.slice(0, 30) + " " + h.textContent.trim().slice(0, 24)); } const em = document.querySelector(".report-hero-emblem"), c = em && em.querySelector("svg, .ic"); let off = 0; if (em && c) { const a = em.getBoundingClientRect(), b = c.getBoundingClientRect(); off = Math.max(Math.abs((a.left + a.width / 2) - (b.left + b.width / 2)), Math.abs((a.top + a.height / 2) - (b.top + b.height / 2))); } return { o, off }; });
+      const r = await p.evaluate(() => { const o = []; for (const h of document.querySelectorAll("main.view h1, main.view h2, main.view h3, main.view h4")) { if (!h.offsetParent) continue; const f = getComputedStyle(h).fontFamily; if (!/^"?(Federalis (Serif|Sans)|IBM Plex|Georgia)/.test(f)) o.push(f.slice(0, 30) + " " + h.textContent.trim().slice(0, 24)); } const em = document.querySelector(".report-hero-emblem"), c = em && em.querySelector("svg, .ic"); let off = 0; if (em && c) { const a = em.getBoundingClientRect(), b = c.getBoundingClientRect(); off = Math.max(Math.abs((a.left + a.width / 2) - (b.left + b.width / 2)), Math.abs((a.top + a.height / 2) - (b.top + b.height / 2))); } return { o, off }; });
       bad.push(...r.o.map(x => t + ": " + x)); if (r.off > 2.5) icon.push(t + " " + r.off.toFixed(1));
     }
     assert.deepEqual(bad, [], "headings outside the game's fonts"); assert.deepEqual(icon, [], "icon off centre in its circle");
@@ -467,7 +467,7 @@ test("launcher: after a real defeat the desk says who won, by how much and what 
     });
     assert.match(r.t, /You lost the state legislative race to Luis Yoder/); assert.match(r.t, /54\.2% to your 45\.8%, a margin of 8\.4 points/); assert.match(r.t, /Safe Streets Act/);
     assert.match(r.txt, /Increase funding for policing[^.]*\. Lengthen sentences for violent crime by 20%\./, "every provision, each starting with a capital: " + r.txt);
-    assert.equal(r.kick, r.shell, "popup labels use the page's sans"); assert.equal(r.btn, r.shell); assert.match(r.h2, /Republic Serif/);
+    assert.equal(r.kick, r.shell, "popup labels use the page's sans"); assert.equal(r.btn, r.shell); assert.match(r.h2, /Federalis Serif/);
     assert.ok(!/the game starts your term/i.test(JSON.stringify(r)));
   });
 });

@@ -67,7 +67,7 @@ const bootInfo = st => `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana W
   figcaption span{display:block;font-size:12.5px;color:#c9c2b2}
   .wide{grid-column:1/-1}
   </style></head><body>
-  <h1>Republic · Chamber Consolidated V8.4.1 — owner choice contact sheet (A / B / R)</h1>
+  <h1>Federalis · Chamber Consolidated V8.4.1 — owner choice contact sheet (A / B / R)</h1>
   <p class="sub">CH51 accessibility closure over V8.4. Default art and the default presentation are unchanged. Every overlay is explicit and default off. Author-collected Playwright Chromium on one Windows machine, fixture Ohio career, 1440×900 unless stated.</p>
   <div class="grid">${panels.map(([t, d, f], i) => `<figure${i === 6 ? ' class="wide"' : ""}><img src="captures/${f}" alt="${t}"><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join("")}</div>
   </body></html>`;

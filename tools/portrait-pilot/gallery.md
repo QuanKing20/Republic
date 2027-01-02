@@ -1,4 +1,4 @@
-# Republic · Twenty characters across seven ages
+# Federalis · Twenty characters across seven ages
 
 Each row follows one character through the game’s age bands. Open a painting for the full-size portrait.
 

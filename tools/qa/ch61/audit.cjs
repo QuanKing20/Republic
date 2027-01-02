@@ -110,7 +110,7 @@ function pixelDiff(a, b) {
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
-  const audit = { schema: "republic-ch61-audit/1", startedAt: new Date().toISOString(), environment: { node: process.version, browser: await browser.version(), platform: process.platform, viewports: SIZES, authorNote: "Author-run; Freebuff 1 authored CH57. Author does not certify CH57 art. One machine; fixture states; emulated zoom unless labeled actual." }, overview: {}, inventory: "inventory.json", captures: "shots", parity: {}, journeys: {}, axe: {}, catalog: {}, failures: [] };
+  const audit = { schema: "federalis-ch61-audit/1", startedAt: new Date().toISOString(), environment: { node: process.version, browser: await browser.version(), platform: process.platform, viewports: SIZES, authorNote: "Author-run; Freebuff 1 authored CH57. Author does not certify CH57 art. One machine; fixture states; emulated zoom unless labeled actual." }, overview: {}, inventory: "inventory.json", captures: "shots", parity: {}, journeys: {}, axe: {}, catalog: {}, failures: [] };
   try {
     // ---------- 1) default off: all tabs at four sizes (dense governor) and 1440 sparse/citizen ----------
     for (const [w, h] of SIZES) for (const state of (w === 1440 ? ["dense", "sparse", "citizen"] : ["dense"])) {
@@ -229,7 +229,7 @@ function pixelDiff(a, b) {
       await p.context().close();
     }
     // ---------- 5) inventory for every tab (dense at 1440 already collected) ----------
-    fs.writeFileSync(path.join(OUT, "inventory.json"), JSON.stringify({ schema: "republic-ch61-inventory/1", generated: new Date().toISOString(), tabs: TABS.map(([tabName, id, label]) => ({ tab: tabName, id, label })), states: inventories }, null, 2));
+    fs.writeFileSync(path.join(OUT, "inventory.json"), JSON.stringify({ schema: "federalis-ch61-inventory/1", generated: new Date().toISOString(), tabs: TABS.map(([tabName, id, label]) => ({ tab: tabName, id, label })), states: inventories }, null, 2));
 
     // ---------- 6) axe on all tabs dense default-off + variants ----------
     {
@@ -378,7 +378,7 @@ function pixelDiff(a, b) {
     };
     audit.endedAt = new Date().toISOString();
     fs.writeFileSync(path.join(OUT, "audit.json"), JSON.stringify(audit, null, 2) + "\n");
-    fs.writeFileSync(path.join(OUT, "captures.json"), JSON.stringify({ schema: "republic-ch61-captures/1", generated: audit.endedAt, captures }, null, 2) + "\n");
+    fs.writeFileSync(path.join(OUT, "captures.json"), JSON.stringify({ schema: "federalis-ch61-captures/1", generated: audit.endedAt, captures }, null, 2) + "\n");
     console.log(JSON.stringify({ captures: captures.length, overview: audit.overview, journeys: Object.fromEntries(Object.entries(audit.journeys).map(([k, v]) => [k, v.pass])), settings: audit.settings, catalogPass: audit.catalog.pass, failures: audit.failures.length }, null, 2));
     if (audit.failures.length) process.exitCode = 1;
   } finally { await browser.close(); }

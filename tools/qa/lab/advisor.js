@@ -1,7 +1,7 @@
 "use strict";
 // Planner advisor: the structured, deterministic half of hybrid playtesting.
 //
-// A vision model that plays Republic through the real interface is good at reading a screen and bad at three things the game's own rules already answer:
+// A vision model that plays Federalis through the real interface is good at reading a screen and bad at three things the game's own rules already answer:
 //   1. which offices are legally closed to this character right now (age, term limit, residency) and which are only waiting for a window or for work;
 //   2. which inbox options bind the player to something they cannot deliver (a promise that is gossiped to every chamber when broken, BL-039);
 //   3. whether the same action has already been tried without changing anything.

@@ -88,7 +88,7 @@ fs.cpSync(V849, DEST, { recursive: true });
 const ch73ManLocal = JSON.parse(fs.readFileSync(path.join(DEST, "CH73-MANIFEST.json"), "utf8"));
 const pinnedCh73Man = JSON.parse(gitOut(["show", PINS.baseCh73 + ":docs/ch73/manifest.json"]).toString("utf8"));
 if (JSON.stringify(ch73ManLocal) !== JSON.stringify(pinnedCh73Man)) fail("CH73 manifest differs from pin");
-if (ch73ManLocal.schema !== "republic-ch73-package-gate-keyboard/1" || ch73ManLocal.modes.length !== 26) fail("CH73 manifest schema/mode count changed");
+if (ch73ManLocal.schema !== "federalis-ch73-package-gate-keyboard/1" || ch73ManLocal.modes.length !== 26) fail("CH73 manifest schema/mode count changed");
 if (ch73ManLocal.modes.find(m => m.id === "default").query !== "Game/index.html") fail("CH73 default mode is not all overlaid switches off");
 
 // Genuinely incorporate the corrected runtime: overlay every changed production source blob into Game/src/ after
@@ -120,7 +120,7 @@ for (const [rel, exp] of Object.entries(CORRECTED_SOURCES)) {
 }
 
 const ch76Inherited = {
-  schema: "republic-ch76-inherited-ch73/1", pin: PINS.baseCh73, pr: 363,
+  schema: "federalis-ch76-inherited-ch73/1", pin: PINS.baseCh73, pr: 363,
   branch: "freebuff/ch73-package-gate-keyboard-1219",
   role: "CH73 package-only Chamber keyboard navigation and package gate, inherited unchanged",
   ch73ManifestSchema: ch73ManLocal.schema, modes: ch73ManLocal.modes.length,
@@ -147,7 +147,7 @@ let idx = fs.readFileSync(path.join(GAME, "index.html"), "utf8").replace(/\r\n/g
 const rules = [
   ["Default mode is all overlays off", modes.find(m => m.id === "default").query === "Game/index.html"],
   ["26 CH71/CH73 modes preserved", modes.length === 26 && modes.filter(m => ["chamber-a", "chamber-b", "history-a", "history-b", "provisional-full"].includes(m.id)).length === 5],
-  ["CH73 layer inherited and unchanged", ch73ManLocal.schema === "republic-ch73-package-gate-keyboard/1" && JSON.stringify(ch73ManLocal) === JSON.stringify(pinnedCh73Man)],
+  ["CH73 layer inherited and unchanged", ch73ManLocal.schema === "federalis-ch73-package-gate-keyboard/1" && JSON.stringify(ch73ManLocal) === JSON.stringify(pinnedCh73Man)],
   ["CH73 keyboard overlay files present and pinned", ["src/chamber-ch73.js", "src/chamber-ch73.css"].every(f => fs.existsSync(path.join(GAME, f))) && shaText(path.join(GAME, "src/chamber-ch73.js")) === "5b135431fc85a89ca872baef49e8a53dca7f381e42ecd258938c811730b6b661" && shaText(path.join(GAME, "src/chamber-ch73.css")) === "c06b635f3ccee4e5fb40b87f38004eab3247e0278d66a98fade80447bedf4eb6"],
   ["CH70 overlay present and unchanged", ["src/chamber-ch67.js", "src/chamber-ch67.css", "src/chamber-ch70.js", "src/chamber-ch70.css"].every(f => fs.existsSync(path.join(GAME, f))) && shaText(path.join(GAME, "src/chamber-ch70.js")) === "41d36b46c1783d5389d670cd5b6bf52e1378ac5b720578f468273c533994bc30" && shaText(path.join(GAME, "src/chamber-ch70.css")) === "e841d2cd7538b4dfc8b38487b89d0cf3a04ae99649ab53ea3b9d18600efe2e66"],
   ["CH73 keyboard loads after CH70 and before CH61-R1/CH65-R1", idx.indexOf("src/chamber-ch70.js") < idx.indexOf("src/chamber-ch73.js") && idx.indexOf("src/chamber-ch73.js") < idx.indexOf("src/ch61-r1.js") && idx.indexOf("src/ch61-r1.js") < idx.indexOf("src/ch65-r1.js")],
@@ -161,8 +161,8 @@ const rules = [
 for (const [label, ok] of rules) if (!ok) fail("compatibility rule failed: " + label);
 
 const manifest = {
-  schema: "republic-ch76-qualified-combined/1",
-  name: "Republic CH76 Qualified Combined Candidate (internal)",
+  schema: "federalis-ch76-qualified-combined/1",
+  name: "Federalis CH76 Qualified Combined Candidate (internal)",
   label: "INTERNAL COMPARISON — NOT AN APPROVED RELEASE",
   branch: "freebuff/ch76-qualified-combined-1219",
   base: { commit: PINS.baseCh73, pr: 363, role: "CH73 package gate and Chamber keyboard" },

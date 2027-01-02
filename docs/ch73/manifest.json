@@ -1,6 +1,6 @@
 {
-  "schema": "republic-ch73-package-gate-keyboard/1",
-  "name": "Republic CH73 Package Gate and Chamber Keyboard Candidate (internal)",
+  "schema": "federalis-ch73-package-gate-keyboard/1",
+  "name": "Federalis CH73 Package Gate and Chamber Keyboard Candidate (internal)",
   "label": "INTERNAL COMPARISON \u2014 NOT AN APPROVED RELEASE",
   "branch": "freebuff/ch73-package-gate-keyboard-1219",
   "base": {
@@ -28,7 +28,7 @@
   },
   "ch73Layer": {
     "inherited": {
-      "schema": "republic-ch73-keyboard-overlay/1",
+      "schema": "federalis-ch73-keyboard-overlay/1",
       "pin": "8a1966860a54d6123f6b14f7053307e36a4493be",
       "pr": 360,
       "role": "package-only Chamber keyboard navigation: roving seat tab stop, arrow/Home/End seat focus, original Enter/Space and click actions kept; no production or pinned-layer change",

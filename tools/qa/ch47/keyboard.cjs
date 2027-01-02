@@ -22,7 +22,7 @@ async function tabAudit(p, scope) {
 }
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
-  const out = { schema: "republic-ch47-keyboard/1", game: root, sizes, rows: [], failures: 0, screenshots: [], limitations: ["Author-collected Playwright Chromium keyboard checks on one machine with fixture state; no screen-reader run."] };
+  const out = { schema: "federalis-ch47-keyboard/1", game: root, sizes, rows: [], failures: 0, screenshots: [], limitations: ["Author-collected Playwright Chromium keyboard checks on one machine with fixture state; no screen-reader run."] };
   const browser = await chromium.launch({ headless: true });
   try {
     for (const [w, h, dpr] of sizes) {

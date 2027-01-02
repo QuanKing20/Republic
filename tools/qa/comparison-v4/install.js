@@ -16,8 +16,8 @@
   [["A","A · Broadcast"],["B","B · Dossier"]]
  ];
  dialog.innerHTML=`<form method="dialog">
- <small>REPUBLIC &nbsp; / &nbsp; GRAPHICS COMPARISON V4</small><h2 id="designTitle">Compare designs</h2>
- <p>Changes last until you reload. Your career stays in place. Preview saves use their own <code>republic.compare08</code> browser namespace.</p>
+ <small>FEDERALIS &nbsp; / &nbsp; GRAPHICS COMPARISON V4</small><h2 id="designTitle">Compare designs</h2>
+ <p>Changes last until you reload. Your career stays in place. Preview saves use their own <code>federalis.compare08</code> browser namespace.</p>
  <div class="choices"><button type="button" value="dusk">Suggested dark</button><button type="button" value="original">All original</button></div>
  ${Preview.fields.map((f,i)=>`<label>${labels[i]}<select name="${f}"><option value="original">Original</option>${options[i].map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select></label>`).join("")}
  <div class="prev-import"><button type="button" id="prev-import-btn">Import previous preview save…</button><div id="prev-import-list" hidden></div></div>

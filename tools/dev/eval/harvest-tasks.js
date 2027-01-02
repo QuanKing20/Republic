@@ -22,7 +22,7 @@ function main() {
     if (!sha || !subject) continue;
     if (SKIP.test(subject)) continue;
     if (subject.length < 22 || subject.length > 160) continue;
-    if (/Republic-Writer-v1|Generated with|Co-Authored-By/i.test(subject)) continue;
+    if (/Federalis-Writer-v1|Generated with|Co-Authored-By/i.test(subject)) continue;
     const files = git(["show", "--name-only", "--format=", sha]).split("\n").map(s => s.trim()).filter(Boolean);
     const src = files.filter(f => /^src\/[\w.-]+\.js$/.test(f));
     if (src.length < 1 || src.length > 3) continue;

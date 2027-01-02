@@ -170,7 +170,7 @@ async function main() {
     for (const checkout of games.length ? games : [root]) builds.push(await measure(browser, path.resolve(checkout), fixture));
     const ids = builds.map(build => build.identityHash);
     if (new Set(ids).size !== ids.length) throw Error("Two builds share the same identity: " + JSON.stringify(builds.map(build => build.identity)));
-    const report = { schema: "republic-ch37-perf-desktop/1", browser: browser.version(), viewport, fixture: { quarter: 8, state: "OH", party: "D", seed: 42, sha256: fixtureHash }, rounds, actionRounds, builds };
+    const report = { schema: "federalis-ch37-perf-desktop/1", browser: browser.version(), viewport, fixture: { quarter: 8, state: "OH", party: "D", seed: 42, sha256: fixtureHash }, rounds, actionRounds, builds };
     fs.writeFileSync(output, JSON.stringify(report, null, 2) + "\n");
     console.log(JSON.stringify(builds.map(({ identity, identityHash, metrics, action }) => ({ identityHash, package: identity.packageRoot, name: identity.packageName, sourcesSchema: identity.sourcesSchema, sourcesSha256: identity.sourcesSha256, ch27Commit: identity.ch27Commit, ch34Commit: identity.ch34Commit, overlay: identity.overlayPresent, action: { p50Ms: action.p50Ms, p95Ms: action.p95Ms, allSwitchedToNews: action.allSwitchedToNews }, metrics })), null, 2));
   } finally {

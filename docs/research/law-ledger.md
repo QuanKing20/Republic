@@ -1,9 +1,9 @@
-# Law ledger: how Republic judges what a law did (research and design note)
+# Law ledger: how Federalis judges what a law did (research and design note)
 
 Status: implemented 2026-12-05 (`lawLedger`, `lgVals`, `lgRel`, `lgContext`, `lgStory`, `lgRows`). Method sources marked *from memory* were not re-read; they shape the method, not a real-world rule.
 
 ## The problem
-After a law passes, many things change at once: the national economy, the state's own earlier trend, other laws, shocks, and slow implementation. A tracker that credits every change to the law would teach players false causal stories. Professional strategy games are open about this problem in different ways: *Victoria 3* shows modifiers and their sources (explicit causation inside its model); *Crusader Kings III* shows named opinion modifiers; *Suzerain* narrates consequences. Republic's world is a simulation too, but the player is meant to *investigate* rather than read a modifier list, so the ledger reports **evidence with uncertainty**, never a causal certificate.
+After a law passes, many things change at once: the national economy, the state's own earlier trend, other laws, shocks, and slow implementation. A tracker that credits every change to the law would teach players false causal stories. Professional strategy games are open about this problem in different ways: *Victoria 3* shows modifiers and their sources (explicit causation inside its model); *Crusader Kings III* shows named opinion modifiers; *Suzerain* narrates consequences. Federalis's world is a simulation too, but the player is meant to *investigate* rather than read a modifier list, so the ledger reports **evidence with uncertainty**, never a causal certificate.
 
 ## Method (standard policy-evaluation practice, documented simplifications)
 - **Difference-in-differences** (Card and Krueger, 1994, minimum wage in New Jersey and Pennsylvania; Angrist and Pischke, *Mostly Harmless Econometrics*, 2009; *from memory*): the home state's change since enactment is compared with the change in comparison units. Unemployment is measured against the national trend; poverty, housing costs, reserves and the five income fifths against the average of the other states.

@@ -72,7 +72,7 @@ for (const n of ["chamber-ch67.css", "chamber-ch67.js"]) {
   ch67Files["src/" + n] = { sha256: sha(local), bytes: local.length };
 }
 const ch67Inherited = {
-  schema: "republic-ch67-overlay/1", pin: PINS.ch67, pr: 354, branch: "claude/chamber-stories-lawbook-1218",
+  schema: "federalis-ch67-overlay/1", pin: PINS.ch67, pr: 354, branch: "claude/chamber-stories-lawbook-1218",
   base: "1a05550fe7d56157602e775a67295b3f81260a7a", isolatedOutput: "dist/ChamberV846 (standalone CH67 build; CH68 uses dist/ChamberV847)",
   overlay: ch67Files, switches: "?ch67s=A|B|off (Stories, Alt+Shift+J), ?ch67l=A|B|off (Laws, Alt+Shift+M)", default: "off",
   provisionalPreference: "Laws A / Stories B preferred provisionally by the reviewer; all variants retained and default stays off"
@@ -164,8 +164,8 @@ const rules = [
 for (const [label, ok] of rules) if (!ok) fail("compatibility rule failed: " + label);
 
 const manifest = {
-  schema: "republic-ch68-combined-successor/1",
-  name: "Republic Combined Successor Candidate CH68 (internal)",
+  schema: "federalis-ch68-combined-successor/1",
+  name: "Federalis Combined Successor Candidate CH68 (internal)",
   label: "INTERNAL COMPARISON — NOT AN APPROVED RELEASE",
   branch: "freebuff/ch68-combined-successor-1218",
   base: { commit: PINS.baseCh65, pr: 353, role: "CH65 consolidated desktop comparison" },

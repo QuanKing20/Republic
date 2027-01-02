@@ -14,7 +14,7 @@ const arg = n => { const a = process.argv.find(x => x === "--" + n || x.startsWi
 const OUT = path.resolve(arg("out") || path.join(ROOT, "qa-report", "visual"));
 const GAME = path.resolve(arg("root") && arg("root") !== true ? arg("root") : ROOT); // the checkout whose game is audited (defaults to this one)
 const head = () => { try { return cp.execSync("git rev-parse HEAD", { cwd: GAME, stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch (e) { return null; } };
-const TOOL = { name: "republic-visual-audit", version: 1, thresholds: C.THRESHOLDS };
+const TOOL = { name: "federalis-visual-audit", version: 1, thresholds: C.THRESHOLDS };
 
 const launch = async () => {
   const { chromium } = require("playwright"), ch = arg("channel") || (arg("browser") && arg("browser") !== "chromium" ? arg("browser") : null);
@@ -164,7 +164,7 @@ async function calibrate() {
   await b.close();
   const sc = VIS.score(L.labels, preds, { ignore: ["contrast.comfort", "target.small", "state.colour-only", "clip.truncated"], cleanFixtures: L.clean });
   const bar = { precision: 1, recall: 1, falsePositiveOnClean: 0 }, pass = sc.precision >= bar.precision && sc.recall >= bar.recall && sc.falsePositiveOnClean <= bar.falsePositiveOnClean && sc.localisation.located === sc.localisation.of && Object.values(scrollChecks).every(Boolean) && Object.values(closedChecks).every(Boolean) && Object.values(svgChecks).every(Boolean);
-  const res = { schema: "republic.visual.calibration/1", tool: TOOL, revision: head(), pass, bar, score: sc, scrollChecks, closedChecks, svgChecks, perCheck: perCheck(L.labels, preds), documents: Object.fromEntries(Object.entries(docs).map(([k, d]) => [k, C.summarize(d.findings)])) };
+  const res = { schema: "federalis.visual.calibration/1", tool: TOOL, revision: head(), pass, bar, score: sc, scrollChecks, closedChecks, svgChecks, perCheck: perCheck(L.labels, preds), documents: Object.fromEntries(Object.entries(docs).map(([k, d]) => [k, C.summarize(d.findings)])) };
   fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, "calibration.json"), JSON.stringify(res, null, 1) + "\n");
   if (arg("json")) console.log(JSON.stringify(res, null, 1)); else {
     console.log(`calibration on ${L.labels.length} labelled defects and ${L.clean.length} clean fixture(s)`);

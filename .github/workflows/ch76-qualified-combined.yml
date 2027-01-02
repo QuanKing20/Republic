@@ -40,11 +40,11 @@ jobs:
         run: node tools/qa/ch76/ci-package-gate.js --check
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: republic-ch76-qualified-combined-1219
+          name: federalis-ch76-qualified-combined-1219
           path: |
-            dist/Republic-CH76-Qualified-Combined-1219.zip
-            dist/Republic-CH73-Package-Gate-Keyboard-1219.zip
-            dist/Republic-CH71-Combined-CH70-1218.zip
+            dist/Federalis-CH76-Qualified-Combined-1219.zip
+            dist/Federalis-CH73-Package-Gate-Keyboard-1219.zip
+            dist/Federalis-CH71-Combined-CH70-1218.zip
             docs/ch76/package.json
             docs/ch76/manifest.json
             docs/ch76/verify.json

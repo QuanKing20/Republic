@@ -332,6 +332,17 @@ c+=A('News')+""".bk-on{
   & .bk-cut::after{content:"";position:absolute;inset:0;background:radial-gradient(#1d1b1747 .7px,#0000 1px) 0 0/4px 4px}
   & .bk-news>p{grid-column:2;margin:0 0 14px!important;font-size:19px!important;line-height:1.5!important;text-align:left} 
   & .bk-cut .bk-shift{position:absolute;inset:0}
+  /* Poll Watch and an empty search print on the same sheet: dark ink, ruled lines, no gray boxes */
+  & .mp-A:not(:has(>.mp-spread)){--base:#efe5cf;--panel:#e9dcb8;--ink:#1b1812;--dim:#4a4130;--rule:#a8976f;--signal:#85291f;--warm:#14545a;--ok:#2f6b41;--no:#a8392e;--br:#85291f;color:var(--ink)!important}
+  & .mp-A[data-paper="watch"] :is(.mp-facts>div,.mp-overview>section,.mp-overview>div,.mp-method,.mp-chart,.mp-table,.mp-rating,.c106-balance){background-color:#fffaf066!important}
+  & .mp-A[data-paper="watch"] .mp-context>span{background:none!important} & .mp-A[data-paper="watch"] .mp-vote>div{background:#cfc09a!important}
+  & .mp-A[data-paper="watch"] .mp-vote.unknown i{background:#8a7b5c!important}
+  & .mp-A[data-paper="watch"] .mp-table :is(th,thead){background:#e2d3a8!important} & .mp-A[data-paper="watch"] .mp-archive details{background:#fffaf066!important}
+  & .mp-native :is(.c,.pwc,.pwold,table.pwt){background:#fffaf066!important;border:1px solid #a8976f!important;box-shadow:none!important;color:#1b1812!important}
+  & .mp-native .pwt th{background:#e2d3a8!important}
+  & .mp-native .viz-chart{padding:12px 14px!important;box-sizing:border-box} & .mp-native .pwold>.pwr{padding-inline:12px!important} & .mp-native .pwr>span::first-letter{text-transform:uppercase}
+  & .mp-native p.m,& .mp-native .c>p{color:#4a4130!important} & .mp-native .mtb,& .mp-native .stk{background:#cfc09a!important}
+  & .mp-native b.up{color:#245a35!important} & .mp-native b.dn{color:#9a2f25!important}
   /* sections and remarks are set in type, with rules in place of boxes */
   & .mp-A .mp-filter{border:0!important;background:none!important;padding:0!important;gap:22px!important} & .mp-A .mp-filter button{background:none!important;color:#3b3527!important;border:0!important;border-radius:0!important;padding-inline:0!important;font:500 16px var(--serif)!important} & .mp-A .mp-filter button.on,& .mp-A .mp-filter button[aria-pressed="true"],& .mp-A .mp-filter button[aria-current]{color:#14120f!important;font-weight:700!important;box-shadow:inset 0 -3px #8c2f2c!important}
   & .mp-nav button{background:#d9cba6!important;color:#2a2619!important;border:0!important;border-radius:2px 2px 0 0!important;font:600 16px var(--serif)!important;box-shadow:0 3px 6px #0007!important} & .mp-nav button:is(.on,[aria-pressed="true"],[aria-current],[aria-selected="true"]){background:#f6ecd4!important;box-shadow:inset 0 -3px #8c2f2c,0 3px 6px #0007!important}
@@ -1647,8 +1658,8 @@ c+=R("""
 # Energy, small window: the headline on dark ground
 c+='@media (max-height:760px){'+KP('Energy',60)+' .bk-pic::after{background:linear-gradient(90deg,#0a1220f2 0,#0a1220e0 62%,#0a122090 74%,#0a122000 90%),linear-gradient(180deg,#0c142000 220px,#0c1420 340px)!important}}\n'
 # ROUND NINE. One sans-serif face in every window, notice, drawer and bar
-c+='html body :is(.drawer,#bar,.night,.mm,.qr-back,#toast,.toast){--serif:"Republic Serif",Georgia,serif;--sans:"Republic Sans","Segoe UI",Arial,sans-serif;font-family:"Republic Sans","Segoe UI",Arial,sans-serif}\n'
-c+='html body :is(.drawer,#bar,.night,.mm,.qr-back):not(#_#_#_#_#_) :is(button,input,select){font-family:"Republic Sans","Segoe UI",Arial,sans-serif!important}\n'
+c+='html body :is(.drawer,#bar,.night,.mm,.qr-back,#toast,.toast){--serif:"Federalis Serif",Georgia,serif;--sans:"Federalis Sans","Segoe UI",Arial,sans-serif;font-family:"Federalis Sans","Segoe UI",Arial,sans-serif}\n'
+c+='html body :is(.drawer,#bar,.night,.mm,.qr-back):not(#_#_#_#_#_) :is(button,input,select){font-family:"Federalis Sans","Segoe UI",Arial,sans-serif!important}\n'
 # The top bar: a figure stands clear of its label
 c+='html body .shell header.top.dossier-ribbon:is(header,#_#_#_#_#_#_) .dossier-resources .dossier-metric{& .dossier-label{transform:translateY(-3px)!important} & .dossier-value{transform:translateY(-2px)!important}}\n'
 # Elections: the quieter choices are light lines on the navy foot, dark lines on paper; the tag lies on the picture
@@ -1739,7 +1750,7 @@ c+=R("""
 .mmh>.mmh-seal::before {content:"";position:absolute;z-index:-1;left:18px;top:62px;width:48px;height:52px;background:#a23b34;clip-path:polygon(0 0,44% 0,44% 100%,22% 80%,0 100%,0 0,56% 0,100% 0,100% 100%,78% 80%,56% 100%,56% 0);transform:none}
 .mmh>.mmh-seal::after {content:none}
 .mmh:has(>.mmh-seal) .mmh-t {padding-right:104px}
-@self[data-mood="veto"] .mmh>.mmh-seal {width:auto;height:auto;border-radius:4px;background:none;border:4px solid #a23b34;color:#a23b34;font:700 30px/1 "Republic Sans",sans-serif;padding:8px 12px;transform:rotate(-7deg);top:40px}
+@self[data-mood="veto"] .mmh>.mmh-seal {width:auto;height:auto;border-radius:4px;background:none;border:4px solid #a23b34;color:#a23b34;font:700 30px/1 "Federalis Sans",sans-serif;padding:8px 12px;transform:rotate(-7deg);top:40px}
 @self[data-mood="veto"] .mmh>.mmh-seal::before {content:none}
 .mmh-t h2 {text-wrap:balance}
 @media (max-height:760px){
@@ -2616,6 +2627,10 @@ c+='@media (max-width:999px){'+R("""
 c+='@media (max-width:999px){'+R("""
 .cp-econ svg {overflow:visible}
 """,KP('Economy',88))+'}\n'
+# The joined game's table of figures under the Economy chart stands on the same paper
+c+=R("""
+.econ-series :is(summary,caption,th,td) {color:#2a2619}
+""",KP('Economy',88))
 # nothing waiting: the same sheet of paper, and dark ink on all of it
 c+=A('Office')+""".bk-on{& .dk-read.dk-clear:not(.dk-first){"""+PAPER+"""} & .dk-read.dk-clear:not(.dk-first) :is(h2,h3,p,b,span,em,small,div){color:#1b2430!important}
   & .dk-read.dk-clear:not(.dk-first) :is(h4,.dk-kick){color:#7a4a00!important;text-transform:none!important;letter-spacing:.01em!important} & .dk-read.dk-clear:not(.dk-first) .dk-row b{opacity:1!important}

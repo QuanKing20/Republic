@@ -37,6 +37,6 @@ test("build layers over V8.4.2 and leaves earlier files alone", () => {
 
 test("shell fixes: decision button name contains its visible text, landmarks named, Designs buttons dark on gold", () => {
   assert.match(js, /setAttribute\("aria-label", t\.trim\(\) \+ ", open your desk"\)/);
-  assert.match(js, /b\.dataset\.n = b\.textContent/); assert.match(js, /Republic sidebar/);
+  assert.match(js, /b\.dataset\.n = b\.textContent/); assert.match(js, /Federalis sidebar/);
   assert.match(css, /dialog:has\(#designTitle\) button \{ color: #1b1204; \}/);
 });

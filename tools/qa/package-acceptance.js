@@ -1,6 +1,6 @@
 "use strict";
 // Packaged-game acceptance (issue #65, Windows and desktop release). It checks the file a player actually receives, not the repository:
-//   1. (--build) builds dist/Republic.zip with the cross-platform Node 22+ writer in tools/package.js,
+//   1. (--build) builds dist/Federalis.zip with the cross-platform Node 22+ writer in tools/package.js,
 //   2. reads the zip in pure Node (no unzip or PowerShell needed): rejects backslash or absolute or ".." entry names, a missing top folder, files that must never ship
 //      (tests, tools, QA material, experimental portraits), a bad CRC, and any file that index.html references but the zip does not hold;
 //   3. extracts it with Node into a path that contains a space and a non-ASCII letter (as C:\Users\Jose Muñoz\Downloads does), and, with --os-extract, ALSO with the
@@ -11,7 +11,7 @@
 //      and requires the same quarter, the same player and byte-identical saved text (the browser's own storage, not a simulation of it);
 //   6. writes a report with the zip's sha256 and the sha256 of every packaged file. `--compare=other-report.json` lists every file whose bytes differ from another run
 //      (for example the Windows build against the Linux build: line-ending changes from git autocrlf would show up here).
-//   node tools/qa/package-acceptance.js [--build] [--zip=dist/Republic.zip] [--browsers=chromium,firefox,webkit,msedge,chrome] [--os-extract] [--out=DIR] [--compare=report.json]
+//   node tools/qa/package-acceptance.js [--build] [--zip=dist/Federalis.zip] [--browsers=chromium,firefox,webkit,msedge,chrome] [--os-extract] [--out=DIR] [--compare=report.json]
 // Explicit --browsers= runs structure tests only. It cannot produce a PASS verdict. Exit code 0 only if every requested step passed. Needs Playwright with the browsers installed (the repository already depends on it).
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path"), zlib = require("node:zlib"), crypto = require("node:crypto"), cp = require("node:child_process");
 const { pathToFileURL } = require("node:url");
@@ -75,8 +75,8 @@ async function main() {
   const outDir = path.resolve(arg("out") || path.join(ROOT, "qa-report", "package-acceptance")); fs.mkdirSync(outDir, { recursive: true });
   const report = { tool: "package-acceptance", platform: process.platform + " " + os.release(), arch: process.arch, node: process.version, steps, files: {} };
   console.log(`package acceptance on ${report.platform} (node ${process.version})`);
-  if (flag("build")) await step("build with tools/package.js", () => { cp.execFileSync(process.execPath, [path.join(ROOT, "tools/package.js")], { cwd: ROOT, stdio: "pipe" }); return "dist/Republic.zip"; });
-  const zipPath = path.resolve(arg("zip") || path.join(ROOT, "dist", "Republic.zip")); let zip, entries;
+  if (flag("build")) await step("build with tools/package.js", () => { cp.execFileSync(process.execPath, [path.join(ROOT, "tools/package.js")], { cwd: ROOT, stdio: "pipe" }); return "dist/Federalis.zip"; });
+  const zipPath = path.resolve(arg("zip") || path.join(ROOT, "dist", "Federalis.zip")); let zip, entries;
   await step("read the zip", () => { zip = fs.readFileSync(zipPath); entries = readZip(zip); report.zip = { path: zipPath, bytes: zip.length, sha256: sha(zip), entries: entries.length }; return `${entries.length} entries, ${(zip.length / 1e6).toFixed(1)} MB, sha256 ${report.zip.sha256.slice(0, 12)}`; });
   if (!entries) return finish(report, outDir);
   const top = entries[0].name.split("/")[0];
@@ -86,7 +86,7 @@ async function main() {
   });
   if (failed) return finish(report, outDir);
   // a path with a space and a non-ASCII letter, as a real Windows user profile often has
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), "Republic Accept ü ")), mine = path.join(base, "own"), game = path.join(mine, top);
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "Federalis Accept ü ")), mine = path.join(base, "own"), game = path.join(mine, top);
   await step("extract with Node, CRC-checking every file, into a path with a space and a non-ASCII letter", () => {
     let n = 0; for (const en of entries) { const dest = path.join(mine, ...en.name.split("/")); if (en.name.endsWith("/")) { fs.mkdirSync(dest, { recursive: true }); continue; } fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, entryData(zip, en)); n++; }
     report.files = walk(game); return `${n} files into ${base}`;
@@ -94,13 +94,13 @@ async function main() {
   if (flag("os-extract")) await step("extract with the operating system's own tool and compare byte for byte", () => {
     const dest = path.join(base, "os");
     if (process.platform === "win32") {
-      const env = { ...process.env, REPUBLIC_PACKAGE_ZIP: zipPath, REPUBLIC_PACKAGE_DESTINATION: dest };
+      const env = { ...process.env, FEDERALIS_PACKAGE_ZIP: zipPath, FEDERALIS_PACKAGE_DESTINATION: dest };
       // Windows PowerShell must discover its own archive module when called from PowerShell 7.
       const modulePath = Object.keys(env).find(key => key.toLowerCase() === "psmodulepath");
       if (modulePath) delete env[modulePath];
       cp.execFileSync("powershell.exe", [
         "-NoProfile", "-NonInteractive", "-Command",
-        "$ErrorActionPreference = 'Stop'; Expand-Archive -LiteralPath $env:REPUBLIC_PACKAGE_ZIP -DestinationPath $env:REPUBLIC_PACKAGE_DESTINATION -Force"
+        "$ErrorActionPreference = 'Stop'; Expand-Archive -LiteralPath $env:FEDERALIS_PACKAGE_ZIP -DestinationPath $env:FEDERALIS_PACKAGE_DESTINATION -Force"
       ], { stdio: "pipe", env, encoding: "utf8" });
     }
     else cp.execFileSync("unzip", ["-q", zipPath, "-d", dest], { stdio: "pipe" });
@@ -121,7 +121,7 @@ async function main() {
   for (const name of want) {
     const CHANNEL = { msedge: "msedge", chrome: "chrome" }[name], engine = CHANNEL ? pw.chromium : pw[name]; // msedge / chrome = the player's installed browser (Windows ships Edge)
     if (!engine) { await step(`browser ${name}`, () => { throw new Error("unknown browser"); }); continue; }
-    const profile = fs.mkdtempSync(path.join(os.tmpdir(), "republic-profile-" + name + "-")), problems = []; // the browser profile stays in a plain ASCII path: Chromium on Linux with no locale cannot persist storage under a non-ASCII profile directory (verified), which says nothing about the game; the GAME folder is the one with the space and the umlaut
+    const profile = fs.mkdtempSync(path.join(os.tmpdir(), "federalis-profile-" + name + "-")), problems = []; // the browser profile stays in a plain ASCII path: Chromium on Linux with no locale cannot persist storage under a non-ASCII profile directory (verified), which says nothing about the game; the GAME folder is the one with the space and the umlaut
     const open = async () => { const ctx = await engine.launchPersistentContext(profile, { viewport: { width: 1440, height: 900 }, offline: true, ...(CHANNEL ? { channel: CHANNEL } : {}) }); const p = ctx.pages()[0] || await ctx.newPage();
       p.on("pageerror", e => problems.push("page error: " + String(e.message).slice(0, 120))); p.on("console", m => { if (m.type() === "error") problems.push("console error: " + m.text().slice(0, 120)); });
       ctx.on("request", r => { if (!localResource(r.url())) problems.push("external request attempted"); });
@@ -132,7 +132,7 @@ async function main() {
       const { ctx, p } = await open(); await p.waitForTimeout(400);
       const r = await p.evaluate(async () => { const imgs = [...document.images]; await Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => { }) : 0)); return { title: document.title, imgs: imgs.length, broken: imgs.filter(i => !i.naturalWidth).length, text: document.body.innerText.length }; });
       const v = ctx.browser() ? ctx.browser().version() : ""; report["browser_" + name] = v; await ctx.close();
-      if (problems.length) throw new Error(problems.slice(0, 3).join("; ")); if (r.broken) throw new Error(r.broken + " broken image(s)"); if (!/Republic/.test(r.title)) throw new Error("unexpected title: " + r.title); if (r.text < 200) throw new Error("the first screen is empty");
+      if (problems.length) throw new Error(problems.slice(0, 3).join("; ")); if (r.broken) throw new Error(r.broken + " broken image(s)"); if (!/Federalis/.test(r.title)) throw new Error("unexpected title: " + r.title); if (r.text < 200) throw new Error("the first screen is empty");
       return `${r.imgs} images, ${v}`;
     });
     await step(`${name}: new game, eight quarters, save, close the browser, reopen the same profile, load, identical`, async () => {

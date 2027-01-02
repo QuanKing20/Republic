@@ -427,7 +427,7 @@
     return '<div class="night nv-a" data-night-variant="A" role="dialog" aria-modal="true" aria-label="Election night" aria-describedby="broadcast-race">' +
       '<div class="nbox nva-desk' + (pres ? ' nva-pres' : '') + '">' +
       '<header class="nva-mast"><div class="nva-brand"><span class="nva-live ' + live + '"><i aria-hidden="true"></i>' + (env.fin ? "FINAL" : "LIVE") + '</span>' +
-      '<span class="nva-brandname">Republic Election Desk</span></div><span class="nva-edition">' + escH(String(en.yr == null ? "" : en.yr)) + (en.yr != null ? " · " : "") + 'Election night</span></header>' +
+      '<span class="nva-brandname">Federalis Election Desk</span></div><span class="nva-edition">' + escH(String(en.yr == null ? "" : en.yr)) + (en.yr != null ? " · " : "") + 'Election night</span></header>' +
       '<div class="nva-race"><div><span class="nva-kicker">' + escH(raceKicker) + '</span>' +
       '<h2 id="broadcast-race">' + escH(titleOf(en)) + '</h2></div><div class="nva-batch"><span>' + (env.fin ? "Count complete" : "Counting in progress") + '</span><b>' + escH(batchText(env)) + '</b></div></div>' +
       reportingA(env) + body + '<div class="nv-sr" role="status" aria-live="polite">' + escH(statusText(env)) + '</div></div></div>';
@@ -563,7 +563,7 @@
     const pctText = env.pct == null ? "—" : Math.round(env.pct) + "%";
     return '<div class="night nv-b" data-night-variant="B" role="dialog" aria-modal="true" aria-label="Election night" aria-describedby="nv-b-title">' +
       '<div class="nbox nvb-sheet">' +
-      '<header class="nvb-mast"><div class="nvb-brand"><span class="nvb-org">Republic · Political Results Dossier</span><span class="nvb-sub">' + (env.fin ? "Final return" : "Count in progress") + (en.yr != null ? ' · ' + escH(String(en.yr)) : '') + '</span></div>' +
+      '<header class="nvb-mast"><div class="nvb-brand"><span class="nvb-org">Federalis · Political Results Dossier</span><span class="nvb-sub">' + (env.fin ? "Final return" : "Count in progress") + (en.yr != null ? ' · ' + escH(String(en.yr)) : '') + '</span></div>' +
       '<div class="nvb-filestrip"><div><span>Race</span><b>' + escH(knH(en.k)) + '</b></div><div><span>Reporting</span><b>' + pctText + '</b></div><div><span>Status</span><b>' + (env.fin ? "Called" : "Live count") + '</b></div></div></header>' +
       '<div class="nvb-titleblock"><span class="nvb-kicker">' + (env.fin ? "Official result" : "Live count") + '</span><h2 id="nv-b-title">' + escH(titleOf(en)) + '</h2>' +
       '<p class="nvb-deck">' + (env.fin ? 'The count is final' + (env.hasFrames ? ' after ' + env.fr.length + ' reporting batches' : '') + '.' : 'Actual returns are added batch by batch; no projection is shown.') + (en.mine && !onBallot(en) ? (personalKind(en) === "primary" ? ' You were eliminated in the primary and are not on the November ballot.' : ' You were not on the November ballot.') : '') + '</p></div>' +

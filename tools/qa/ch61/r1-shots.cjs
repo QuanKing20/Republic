@@ -49,7 +49,7 @@ const CASES = [
     await p.goto(pathToFileURL(tmp).href); await p.waitForLoadState("load"); await p.waitForTimeout(700);
     await p.screenshot({ path: path.join(OUT, "contact-r1-fixes.jpg"), type: "jpeg", quality: 86, fullPage: true, animations: "disabled" });
     await p.close(); fs.rmSync(tmp, { force: true });
-    fs.writeFileSync(path.join(OUT, "r1-shots.json"), JSON.stringify({ schema: "republic-ch61-r1-shots/1", generated: new Date().toISOString(), sheet: "contact-r1-fixes.jpg", rows }, null, 2) + "\n");
+    fs.writeFileSync(path.join(OUT, "r1-shots.json"), JSON.stringify({ schema: "federalis-ch61-r1-shots/1", generated: new Date().toISOString(), sheet: "contact-r1-fixes.jpg", rows }, null, 2) + "\n");
     console.log(JSON.stringify({ shots: rows.length, sheet: "contact-r1-fixes.jpg", errors: rows.reduce((a, r) => a + r.errors, 0) }));
   } finally { await b.close(); }
 })().catch(e => { console.error(e.stack || e); process.exit(1); });

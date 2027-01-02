@@ -7,7 +7,7 @@ const changed=["src/menu.js","src/save-browser.js","src/sim.js","src/ui.js","src
 function accept(r){return verify(r,changed)}
 function acceptDesktop(r){
  const summary=verify(r,[...changed,"src/save-store.js"].sort());
- assert.equal(r.snapshots.storeSha256,"55b601210abe302ccbfa430efe1f4be12b1a2a046d32dd30dfd92fa69a86757c","desktop save adapter pin");
+ assert.equal(r.snapshots.storeSha256,"aae7d85d5b9eb9f98d2307b5696edb051e430a3476f305f3a269b9e83fe42d9c","desktop save adapter pin");
  for(const c of r.cases){
   assert.ok(r.requests.some(x=>x.k==="profile"&&x.home===c.home&&x.path==="/src/save-store.js"&&x.status===200),"desktop save adapter not served");
  }

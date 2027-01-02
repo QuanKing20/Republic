@@ -510,7 +510,7 @@ def run(screens, record, out, margin=1.0, scale=1.0):
         for a in r["advice"]:
             advice[a["fault"]] = advice.get(a["fault"], 0) + 1
     summary["advice"] = dict(sorted(advice.items()))
-    rec = {"schema": "republic.art.ingame-faults/1", "screens": rel(screens), "boundsFrom": rel(record),
+    rec = {"schema": "federalis.art.ingame-faults/1", "screens": rel(screens), "boundsFrom": rel(record),
            "scale": scale, "summary": summary, "rows": rows}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(rec, indent=1), encoding="utf-8")

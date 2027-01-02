@@ -20,7 +20,7 @@ async function open(b, root, w, h, q, role, dense, seed, tabName, ctv) {
 const state = p => p.evaluate(() => { const j = JSON.stringify(G); let h = 7; for (let i = 0; i < j.length; i++) h = (h * 31 + j.charCodeAt(i)) | 0; return j.length + ":" + h + ":" + rnd(); });
 const textOf = p => p.evaluate(() => document.querySelector("#main-content").innerText.replace(/\s+/g, " ").trim());
 (async () => {
-  const b = await chromium.launch(), R = { schema: "republic-ch63-verify/1", parity: [], defaultOff: [], precedence: [], lawStatus: [], courts: [], keyboard: [], axe: [], overlap: [], shots: 0, errors: 0 };
+  const b = await chromium.launch(), R = { schema: "federalis-ch63-verify/1", parity: [], defaultOff: [], precedence: [], lawStatus: [], courts: [], keyboard: [], axe: [], overlap: [], shots: 0, errors: 0 };
   const views = [["Laws"], ["Justice"], ["Courts", "F"], ["Courts", "S"]];
   for (const seed of SEEDS) for (const [role, dense] of fx.roles) {
     // one page per build per configuration; modes are switched in the page, so the same G is rendered four ways

@@ -183,7 +183,7 @@ const LGX = (() => {
     return `<label class="lgx-filter"><span>Color seats by</span><select id="lgx-filter" aria-label="Color the chamber by" onchange="HM=this.value;render()">
       <option value="party"${mode === "party" ? " selected" : ""}>Party and wing</option>
       <option value="trust"${mode === "trust" ? " selected" : ""}>Trust in you</option>
-      ${list.map(b => `<option value="b${b.id}"${mode === "b" + b.id ? " selected" : ""}>Likely vote: ${E(b.t.slice(0, 40))}</option>`).join("")}
+      ${list.map(b => `<option value="b${b.id}"${mode === "b" + b.id ? " selected" : ""}>Vote: ${E(b.t.slice(0, 40))}</option>`).join("")}
     </select></label>`;
   }
 
@@ -206,13 +206,15 @@ const LGX = (() => {
         .replace(/<title>[^<]*<\/title>/, '<title>' + E(label) + '</title>')
         .replace(/(<rect class="seat-tile"[^>]*?)fill="[^"]*"/, '$1fill="' + fill + '"'));
     }
-    return `<div class="lgx-plan">${html}</div>`;
+    // A local view preference. Do not store a change to the bill or the career.
+    const zoom=st.M.length>300 ? '<label class="floor-zoom"><input type="checkbox"> Enlarge seats</label>' : "";
+    return `<div class="lgx-plan"${zoom?" data-large":""}>${zoom}${html}</div>`;
   }
 
   // The whole chamber, not the committee, because every seat on the plan is colored.
   function countLine(b, ch) {
     const p = projected(Object.assign({}, b, { st: "calendar" }), ch), gate = ch === "USS" && !b.clo, short = p.need - p.y;
-    return `<div class="lgx-count" role="status"><span class="y"><b>${p.y}</b> likely Yea</span><span class="u"><b>${p.u}</b> undecided</span><span class="n"><b>${p.n}</b> likely Nay</span><span><b>${p.need}</b> needed${!fed(ch) && passRule(ch, b.ver && b.ver[ch] || b.p).b !== "e" ? " if everyone votes" : ""}</span><p>${short > p.u ? p.u ? `Even all ${p.u} undecided would not pass it.` : "" : short > 0 ? "" : gate && p.y < 60 ? "A majority backs it." : "Enough to pass if nobody switches."}${gate ? " Most bills also need 60 Yeas to end debate." : ""}${short > 0 && short <= p.u || gate ? " An estimate, not a vote." : ""}</p></div>`;
+    return `<div class="lgx-count" role="status"><span class="y"><b>${p.y}</b> likely Yea</span><span class="u"><b>${p.u}</b> undecided</span><span class="n"><b>${p.n}</b> likely Nay</span><span><b>${p.need}</b> ${gate ? "to pass" : "needed"}${!fed(ch) && passRule(ch, b.ver && b.ver[ch] || b.p).b !== "e" ? " if everyone votes" : ""}</span><p>${short > p.u ? p.u ? `Even all ${p.u} undecided would not pass it.` : "" : short > 0 ? "" : gate && p.y < 60 ? "A majority backs it." : "Enough to pass if nobody switches."}${gate ? " Most bills also need 60 Yeas to end debate." : ""}${short > 0 && short <= p.u || gate ? " An estimate, not a vote." : ""}</p></div>`;
   }
   // The question of the day in one line, from the same count as the seats.
   function headlineOf(b, ch) {
@@ -224,11 +226,12 @@ const LGX = (() => {
     if (b.st !== "calendar") return "";
     const x = bv(b, b.ver[st.ch] || b.p), seen = m => { try { return pfOn() && !!pfPick(m); } catch (e) { return false; } };
     const all = members(st.ch).filter(m => !m.P).map(m => [m, Math.abs(V(m, x))]).filter(z => z[1] <= .12), more = all.length - 3, L = all.sort((p, q) => seen(q[0]) - seen(p[0]) || p[1] - q[1] || p[0].id - q[0].id).slice(0, 3);
-    return L.length ? `<div class="lgx-swing"><b>Undecided</b>${L.map(([m], i) => `<button type="button" onclick="openPro(${m.id})" aria-label="Meet ${E(m.nm)}, undecided on ${E(b.t)}">${portrait(m, 48)}<span>${E(m.nm)}<small>${FNAME(m.fac) ? E(FNAME(m.fac)) : m.aff === "I" ? "Independent" : m.p === "D" ? "Democrat" : "Republican"}</small></span></button>`).join("")}${more > 0 ? `<span>The other ${more} sit in the hollow seats.</span>` : ""}</div>` : "";
+    return L.length ? `<div class="lgx-swing"><b>Undecided</b>${L.map(([m], i) => `<button type="button" onclick="openPro(${m.id})" aria-label="Meet ${E(m.nm)}, undecided on ${E(b.t)}">${portrait(m, 48)}<span>${E(m.nm)}<small>${FNAME(m.fac) ? E(FNAME(m.fac)) : m.aff === "I" ? "Independent" : m.p === "D" ? "Democrat" : "Republican"}</small></span></button>`).join("")}${more > 0 ? `<span>The other ${more === 1 ? "one sits in a hollow seat" : more + " sit in the hollow seats"}.</span>` : ""}</div>` : "";
   }
   function seatingPanel(st, mode, b) {
     return `<section class="lgx-panel lgx-seating" aria-labelledby="lgx-seating-title">
       <header class="lgx-panel-head"><h2 id="lgx-seating-title">${b ? (b.st === "calendar" ? headlineOf(b, st.ch) : "How they would vote: " + E(b.t)) : mode === "trust" ? "Who trusts you" : "Who sits here"}</h2><p class="lgx-legend">${legend(st, mode, b)}</p></header>${b ? countLine(b, st.ch) + swingRow(b, st) : ""}
+      ${!b && mode === "party" && typeof DeskTools !== "undefined" ? DeskTools.seats(st) : ""}
       ${seatingMarkup(st, mode, b)}
       <div class="lgx-plan-bar">${filterSelect(st, mode)}<p class="lgx-note">Click a seat to read about that member.</p></div>
       ${memberFinder(st)}
@@ -327,7 +330,7 @@ const LGX = (() => {
     const myLine = st.mine ? `<p class="lgx-sub">${myCs.length ? `Your committees: ${myCs.map(c => E(c.nm) + (c.chair === 0 ? " (chair)" : "")).join(", ")}.` : "You hold no committee seat yet. Requests below are weighed with seniority and party quotas."}</p>` : "";
     return `<section class="lgx-panel lgx-committees" aria-label="Committees">
       <header class="lgx-panel-head"><div><h2>Committees of the ${E(CHN[st.ch])}</h2>${myLine}</div></header>
-      <div class="lgx-comm-grid">${cards || `<p class="lgx-note">No committees are organized in this chamber.</p>`}</div>
+      ${hearingDesk(st.ch)}<details class="lgx-rosters"><summary>Committee membership and chairs</summary><div class="lgx-comm-grid">${cards || `<p class="lgx-note">No committees are organized in this chamber.</p>`}</div></details>
       ${big ? `<p class="lgx-note">The game shows six of the committees here, each as large as the real one. The other members sit on committees it does not show.</p>` : ""}
       ${req}
     </section>`;
@@ -603,6 +606,7 @@ const LGX = (() => {
     const st = state(), mode = modeOf(), sel = selectedBill(st), fig = priorityBill(st);
     return `<div class="lgx lgx-a" data-lg="institutional">
       ${mastheadA(st)}
+      ${typeof congressionalDesk==="function"?congressionalDesk(st):""}
       ${meetingBlock()}
       ${signatureBlock()}
       ${visitorBills(st)}
@@ -632,6 +636,7 @@ const LGX = (() => {
     const st = state(), mode = modeOf(), sel = selectedBill(st), focus = priorityBill(st), own = ownBills(st);
     return `<div class="lgx lgx-b" data-lg="operations">
       ${mastheadB(st)}
+      ${typeof congressionalDesk==="function"?congressionalDesk(st):""}
       ${meetingBlock()}
       ${signatureBlock()}
       ${visitorBills(st)}

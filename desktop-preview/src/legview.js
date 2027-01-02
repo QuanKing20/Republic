@@ -173,7 +173,7 @@ const legView = (() => {
   function committees(st) {
     const rows = (G.cm[st.ch] || []).map(c => { const chair = typeof who === "function" ? who(c.chair) : null;
       return `<tr><td><b>${E(c.nm)}</b></td><td>${c.mem.length}</td><td>${chair ? `<button class="lg-lnk" onclick="openPro(${chair.id})">${E(chair.nm)}</button> <small>(${E(chair.p)})</small>` : "—"}</td></tr>`; }).join("");
-    return `<table class="lg-table"><thead><tr><th>Committee</th><th>Seats</th><th>Chair</th></tr></thead><tbody>${rows}</tbody></table>${seatRequest(st, "dark")}`;
+    return `${hearingDesk(st.ch)}<table class="lg-table"><thead><tr><th>Committee</th><th>Seats</th><th>Chair</th></tr></thead><tbody>${rows}</tbody></table>${seatRequest(st, "dark")}`;
   }
 
   function caucuses(st) {

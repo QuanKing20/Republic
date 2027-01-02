@@ -356,12 +356,16 @@ function gListH(){if(gNorm(GQ))return gResultsH(GQ);return GCAT.map(c=>{const ts
 }
 function gTog(e){if(!GQ.trim())GOPEN[e.dataset.c]=e.open}
 // Nothing matched: the page says so and offers the first questions, so no old article stands beside a search it has nothing to do with.
-function gNoneH(){return`<header class="gph"><img src="assets/scenes/archives.webp" alt=""><div><div class="gk">Search</div><h2>No page about “${esc(GQ.trim().slice(0,60))}”</h2></div></header><div class="gbd"><p>Try one plain word, such as <b>vote</b>, <b>tax</b> or <b>court</b>. Or start with one of these questions.</p>${gAskGrid()}</div>`}
+function gNoneH(){return`<header class="gph g-empty" data-room="archive"><img src="assets/scenes/archives.webp" alt=""><div><div class="gk">Search</div><h2>No page about “${esc(GQ.trim().slice(0,60))}”</h2></div></header><div class="gbd"><p>Try one plain word, such as <b>vote</b>, <b>tax</b> or <b>court</b>. Or start with one of these questions.</p>${gAskGrid()}</div>`}
 const gMiss=()=>gNorm(GQ)!==""&&!gResults(GQ).length;
 function gBodyH(id,mode){if(mode==="none")return gNoneH();const t=GT.find(x=>x.id==id)||GT[0],c=GCAT.find(x=>x[0]==t.c)[1],i=GT.indexOf(t),pv=GT[i-1],nx=GT[i+1],w=gNorm(GQ).split(/\s+/).filter(Boolean);
  const body=t.h.replace(/<details( open)?>([\s\S]*?)<\/details>/g,(m,o,inner)=>{const open=mode=="ctx"||(mode=="search"&&(!w.length||w.some(a=>gPlain(inner).includes(a))));return`<details${open?" open":""}>${open?inner:inner.replace("</summary>",`<small class="g-gist">${gGist(inner)}</small></summary>`)}</details>`});
  const art=(GASK.find(a=>a[0]==t.id)||[])[3]||GART[t.c]||"archives",ref=body.replace(/<i>([^<]{3,80})<\/i>/g,(m,x)=>{const r=GT.find(y=>y.t==x&&y.id!=t.id);return r?`<button class="glk" onclick="gGo('${r.id}')">${x}</button>`:m});
- return`<header class="gph"><img src="assets/scenes/${art}.webp" alt=""><div><div class="gk">${c}</div><h2>${t.t}</h2></div></header><div class="gbd">${mode==="search"?gFound(t):""}${ref}</div><div class="gn">${pv?`<button class="s" onclick="gGo('${pv.id}')">← ${pv.t}</button>`:"<span></span>"}${nx?`<button class="s" onclick="gGo('${nx.id}')">${nx.t} →</button>`:""}</div>`}
+ const room=/^(candidacy|campaign|s-elections)$/.test(t.id)?"ballot":
+   /^(s-exec|s-chamber|floor|walk-law|s-laws)$/.test(t.id)?"state":
+   /^(s-press|press|slots|s-stories|s-office)$/.test(t.id)?"desk":
+   /^(welcome|s-history|s-draft)$/.test(t.id)?"archive":"";
+ return`<header class="gph"${room?' data-room="'+room+'"':""}><img src="assets/scenes/${art}.webp" alt=""><div><div class="gk">${c}</div><h2>${t.t}</h2></div></header><div class="gbd">${mode==="search"?gFound(t):""}${ref}</div><div class="gn">${pv?`<button class="s" onclick="gGo('${pv.id}')">← ${pv.t}</button>`:"<span></span>"}${nx?`<button class="s" onclick="gGo('${nx.id}')">${nx.t} →</button>`:""}</div>`}
 function gGo(id,mode){if(mode!=="none"&&gMiss()){/* a page chosen from an empty search ends that search */GQ="";const e=$("gq"),l=$("gl");if(e)e.value="";if(l)l.innerHTML=gListH()}
  GCUR=id;if(mode===undefined)mode=GQ.trim()?"search":0;GMODE=mode;if(mode&&mode!=="none")GOPEN[gCatOf(id)]=true;const b=$("gb");if(b){b.innerHTML=gBodyH(id,mode);b.scrollTop=0}const l=$("gl");if(l){const d=l.querySelector&&l.querySelector('.gcd[data-c="'+gCatOf(id)+'"]');if(d)d.open=true;l.querySelectorAll?l.querySelectorAll(".gi").forEach(e=>e.classList.toggle("on",mode!=="none"&&e.dataset.id==id)):0}}
 function gHome(){GQ="";const q=$("gq");if(q)q.value="";const l=$("gl");GOPEN={};if(l)l.innerHTML=gListH();gGo("welcome",0)}
@@ -376,9 +380,15 @@ function gEnter(e){
  const first=gResults(GQ)[0];
  if(first){gGo(first.id,"search");const l=$("gl");if(l)l.scrollTop=0}
 }
-function helpH(){return`<h2 class="gh">Federalis Handbook</h2><button class="s ghome" onclick="gHome()">First page</button><div class="gw${!G||MN.on?" gnog":""}"><nav class="gl" aria-label="Guide topics"><input id="gq" type="search" placeholder="Search the handbook" aria-label="Search the handbook" value="${esc(GQ)}" oninput="gSearch(this.value)" onkeydown="gEnter(event)" autocomplete="off"><div id="gl">${gListH()}</div></nav><article id="gb" class="gb">${gBodyH(GCUR,GMODE)}</article></div>`}
+// A viewport change rebuilds the handbook and resets the list scroll position.
+function helpH(){
+ if(GMODE && !GQ && typeof requestAnimationFrame==="function") requestAnimationFrame(()=>{
+  const active=document.querySelector?.("#gl .gi.on");
+  if(active && active.offsetHeight)active.scrollIntoView?.({block:"nearest",behavior:"instant"});
+ });
+ return`<h2 class="gh">Federalis Handbook</h2><button class="s ghome" onclick="gHome()">First page</button><div class="gw${!G||MN.on?" gnog":""}"><nav class="gl" aria-label="Guide topics"><input id="gq" type="search" placeholder="Search the handbook" aria-label="Search the handbook" value="${esc(GQ)}" oninput="gSearch(this.value)" onkeydown="gEnter(event)" autocomplete="off"><div id="gl">${gListH()}</div></nav><article id="gb" class="gb">${gBodyH(GCUR,GMODE)}</article></div>`}
 // The room painting at the head of a page, by category.
 const GART={ask:"archives",start:"archives",path:"people-hall",cit:"citizen-office",res:"drafting-room",law:"legislative-chamber",ppl:"people-hall",poll:"news-room",elec:"campaign-hq",proc:"law-library",gov:"governor-office",eco:"economic-office",scr:"legislative-office",ref:"law-library"};
 let GMODE=0;// how the page on the right is shown: 0 closed, "ctx" for this screen, "search", "none" when a search finds nothing
 // openGuide() is contextual help for the current screen (its sections open); openGuide("welcome",0) is the plain handbook index (everything closed)
-function openGuide(id,mode){HLP=1;PRO=null;MNU=0;GQ="";GMODE=mode===undefined?(id?0:"ctx"):mode;GCUR=id||GTAB[tab]||GCUR;GOPEN={};if(GMODE)GOPEN[gCatOf(GCUR)]=true;render();if(typeof setTimeout=="function")setTimeout(()=>{const e=document.querySelector&&document.querySelector(".gi.on");if(e&&e.scrollIntoView)e.scrollIntoView({block:"center"})},30)}
+function openGuide(id,mode){HLP=1;PRO=null;MNU=0;GQ="";GMODE=mode===undefined?(id?0:"ctx"):mode;GCUR=id||GTAB[tab]||GCUR;GOPEN={};if(GMODE)GOPEN[gCatOf(GCUR)]=true;render();if(typeof setTimeout=="function")setTimeout(()=>{const e=document.querySelector&&document.querySelector(".gi.on");if(e&&e.scrollIntoView)e.scrollIntoView({block:"center",behavior:"instant"})},30)}

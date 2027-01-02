@@ -1,6 +1,6 @@
 "use strict";
 const assert=require("node:assert/strict"),fs=require("node:fs"),os=require("node:os"),path=require("node:path"),cp=require("node:child_process");
-const archive=path.resolve(process.argv[2]),temp=fs.mkdtempSync(path.join(os.tmpdir(),"republic-ch110-v5-")),out=path.join(temp,"Game");
+const archive=path.resolve(process.argv[2]),temp=fs.mkdtempSync(path.join(os.tmpdir(),"federalis-ch110-v5-")),out=path.join(temp,"Game");
 async function verify(){
  try{
   cp.execFileSync(process.env.PYTHON||"python", [path.join(__dirname,"build-v5.py"),archive,out],{stdio:"inherit"});

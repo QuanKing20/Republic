@@ -200,7 +200,7 @@ async function openCareer(browser, width, height, sc, ts) {
     assert(flags.railFixed, "must exercise and fix the 1280x720 sc125 rail overflow");
     assert(flags.barFixed, "must exercise and fix the clipped next-election line");
     assert(flags.seatingFixed.includes("1280x720") && flags.seatingFixed.includes("1440x900"), "must exercise and fix the narrow Legislature seating plan");
-    fs.writeFileSync(receiptPath, JSON.stringify({ schema: "republic-ch146-desktop-ui/1", package: "desktop-preview", configs, tabs, flags, rows, keyboard: keyRows }, null, 2));
+    fs.writeFileSync(receiptPath, JSON.stringify({ schema: "federalis-ch146-desktop-ui/1", package: "desktop-preview", configs, tabs, flags, rows, keyboard: keyRows }, null, 2));
     console.log("PASS CH146 desktop UI: 6 configs x 5 tabs before/after, exact save/RNG/text/control parity, no overflow, full rail + next-election line, readable Legislature seating, keyboard focus and activation");
   } finally { await browser.close(); await new Promise(r => server.server.close(r)); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

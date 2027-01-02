@@ -8,9 +8,9 @@
 //   WCAG 2.2 AA 1.4.11 non-text contrast (focus indicator, state indicator) >= 3:1
 //   WCAG 2.2 AA 2.4.7 / 2.4.11  keyboard focus visible and not hidden by other content
 //   WCAG 2.2 AA 1.4.4 / 1.4.10  text enlarged to 200 %, reflow: no loss of content or function
-//   Republic reading-comfort target: 7:1 for normal-size core text (advisory, severity "low")
+//   Federalis reading-comfort target: 7:1 for normal-size core text (advisory, severity "low")
 const crypto = require("node:crypto");
-const SCHEMA = "republic.visual.findings/1";
+const SCHEMA = "federalis.visual.findings/1";
 const THRESHOLDS = {
   textContrast: 4.5, largeTextContrast: 3, comfortContrast: 7, nonTextContrast: 3,
   largePx: 24, largeBoldPx: 18.66, bgPercentile: 0.05,
@@ -130,7 +130,7 @@ function judgeContrast(items, img, ctx, imgText) {
     const measurement = { metric: "contrast", value: round(m.p05), worst: round(m.min), unit: ":1", fg: hex(t.color) + (t.alpha < 1 ? ` @${round(t.alpha)}` : ""), worstBackground: m.worstBg, samples: m.n, basis: halo ? "halo" : gp ? "glyph-pixels" : "line-box", ...(halo ? { halo: hex(halo) } : {}), sizePx: round(t.size, 1), large };
     if (t.disabled) continue; // WCAG exempts inactive components
     if (m.p05 < need) out.push(finding({ ...base, check: "contrast.text", severity: m.p05 < 3 ? "high" : "medium", measurement, threshold: { op: ">=", value: need }, standard: "WCAG 2.2 1.4.3", message: `"${t.text}" has ${round(m.p05)}:1 contrast, below ${need}:1` }));
-    else if (!large && t.core && m.p05 < THRESHOLDS.comfortContrast) out.push(finding({ ...base, check: "contrast.comfort", severity: "low", measurement, threshold: { op: ">=", value: THRESHOLDS.comfortContrast }, standard: "Republic reading-comfort target", message: `"${t.text}" meets AA but is below the ${THRESHOLDS.comfortContrast}:1 comfort target (${round(m.p05)}:1)` }));
+    else if (!large && t.core && m.p05 < THRESHOLDS.comfortContrast) out.push(finding({ ...base, check: "contrast.comfort", severity: "low", measurement, threshold: { op: ">=", value: THRESHOLDS.comfortContrast }, standard: "Federalis reading-comfort target", message: `"${t.text}" meets AA but is below the ${THRESHOLDS.comfortContrast}:1 comfort target (${round(m.p05)}:1)` }));
   }
   return { findings: out, review, hidden, measured };
 }

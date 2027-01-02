@@ -45,7 +45,7 @@ test("the career in progress survives a failed save, full slots, a damaged file 
     // 4. A slot whose contents are damaged.
     await p.evaluate(async () => {
       const o = JSON.parse(saveText()); delete o.G.ct;
-      const db = await new Promise((ok, no) => { const r = indexedDB.open("republic-careers-v1"); r.onsuccess = () => ok(r.result); r.onerror = no; });
+      const db = await new Promise((ok, no) => { const r = indexedDB.open("federalis-careers-v1"); r.onsuccess = () => ok(r.result); r.onerror = no; });
       await new Promise((ok, no) => { const tx = db.transaction("slots", "readwrite"), s = tx.objectStore("slots"), r = s.get("1"); r.onsuccess = () => s.put({ ...r.result, text: JSON.stringify(o), revision: (r.result.revision || 0) + 1 }, "1"); tx.oncomplete = ok; tx.onerror = no; });
       db.close(); window.beforeText = saveText();
       await saveBrowserLoad("1"); // the slot changed behind the page: the first attempt only refreshes the label

@@ -1,14 +1,14 @@
-# Republic · CHAMBER 15 — PREMIUM V7 INTEGRATION
+# Federalis · CHAMBER 15 — PREMIUM V7 INTEGRATION
 
 **Internal visual review package. No production merge, owner acceptance, production security clearance, release approval or spending.** Branch `freebuff/chamber-v7-1216` starts from released V6 `a7886c038996f8bf8387b0b150f49980ef3cb253`. It integrates the qualified shared interface alternatives and career navigation corrections into V6, preserves Opening C, earlier alternatives, gameplay, portraits and saves, and unifies the visual controls in one Designs preview.
 
-Draft PR: https://github.com/QuanKing20/Republic/pull/303
+Draft PR: https://github.com/QuanKing20/Federalis/pull/303
 
 ## Outcome
 
 - **Shared interface shell (#294 / #297).** Navigation now offers **A · Ledger** (shared icon rail) and **B · Dispatch** (shared collapsible rail) in addition to the earlier **Slate** (`proto-a`) and **Top navigation** (`proto-b`) prototypes. Navigation and Settings → Interface shell share one value, `ST.shell` (1 = Ledger, 2 = Dispatch); `install.js` bridges `Preview.shell` to `ST.shell` through `stSet("shell", n, 1)`. The legacy prototype values stay explicit rather than overwriting `ST.shell`.
 - **Career navigation and evidence closure (#293 / #296).** Exact `#293` `src/menu.js` `b6ea8344a8f8b7e6a52c5f5e40ef98b91e119461` resets the main pane scroll when the tab changes and restores Office focus. The V6 tab-scroll workaround in `install.js` is removed so the released scroll reset is exercised. The `#296` Executive opt-in and resilience evidence and the `office-tab-scroll` runner are integrated; the unit-test source helper normalizes CRLF for Windows without changing any assertion.
-- **Preserved V6 content.** Opening C stays reference-locked to exact `#266` `9c2b61e0a7c558863b8dfaa62545a84e3a303156` (byte-exact `opening.css`, plate and pinned dispatcher). Earlier lanes remain selectable in the same 13-field Designs dialog: Opening, Navigation, Elections, Press, Legislature, Executive, Election night, Chamber layer, People, Courts, Stories, Laws & Draft, Refinement. Preview storage is `republic.compare11.`; prior previews `republic.compare10.` through `republic.compare05.` and normal `rps*` saves are preserved and copyable from Designs or Load career.
+- **Preserved V6 content.** Opening C stays reference-locked to exact `#266` `9c2b61e0a7c558863b8dfaa62545a84e3a303156` (byte-exact `opening.css`, plate and pinned dispatcher). Earlier lanes remain selectable in the same 13-field Designs dialog: Opening, Navigation, Elections, Press, Legislature, Executive, Election night, Chamber layer, People, Courts, Stories, Laws & Draft, Refinement. Preview storage is `federalis.compare11.`; prior previews `federalis.compare10.` through `federalis.compare05.` and normal `rps*` saves are preserved and copyable from Designs or Load career.
 - **Single controls, no experimental rulesets.** #295 and #299 are not imported. `#297` is pinned at its qualified draft-pull head `7fd947f2ce32f3ea87aef55d1cf54cc3760f9d5f`; that head has no release marker, disclosed below. No lane pill, shortcut or lane-specific storage key is loaded.
 
 ## Source pins
@@ -28,7 +28,7 @@ Branch sources for the transferred shell and navigation files match the pinned b
 ## Integration patches (V7 tooling only)
 
 - `build.py` copies the game, writes pinned `#274` Legislature assets, patches the built menu for the Designs entry and Elections dispatch, patches the built UI for the `◈ <span>Designs</span>` rail label and data-count chip, and routes the V6 Legislature recovery helper to `legRecoveryView(ni)` so the V6 Legislature Original/M1/M2/A/B views remain reachable beside the #297 renderer.
-- `preview.js` uses `republic.compare11.` and imports `compare10` through `compare05`. The shared shell lane joins the lane handoff schema.
+- `preview.js` uses `federalis.compare11.` and imports `compare10` through `compare05`. The shared shell lane joins the lane handoff schema.
 - `comparison-v7.css` holds the canonical Opening C/Chamber token block, Dispatch focus and collapsed-label corrections, and the auto-zoom dialog cap. `chamber-foundation.css` receives the Executive workspace exclusion described below.
 
 ## Review fixes
@@ -45,14 +45,14 @@ Generated on the claim base `a7fea483b899b25fc5620e9e42a3676898dfa9f1` plus the 
 
 ### Browser suite — `docs/chamber-v7/browser.json`
 
-- Schema `republic-graphics-comparison-v7`; 4 desktop runs: 1280×720 DPR1 (dusk), 1440×900 DPR1 (studio), 1920×1080 DPR1 (ink), 2560×1600 DPR1.25 (original). Four runs, 0 page/console/request errors.
+- Schema `federalis-graphics-comparison-v7`; 4 desktop runs: 1280×720 DPR1 (dusk), 1440×900 DPR1 (studio), 1920×1080 DPR1 (ink), 2560×1600 DPR1.25 (original). Four runs, 0 page/console/request errors.
 - 75 screenshot files per width (150 images: 148 required + one extra portrait capture per width); 78 unique capture names across presets. New V7 captures: `shell-a-office`, `shell-b-office`, `foundation-executive-b` at 1280 and 1440.
 - 65 axe scans, 0 violations. Real interactions include Opening C lock, compare10 save isolation, compare05–10 imports, theme reversibility, shell A/B + legacy prototype + Settings sync, rail collapse after Designs apply and pointer navigation, Executive hierarchy computed styles, People/Courts/Stories/Laws/Draft lanes, Legislature/Executive refinement and classic shapes, project-vote click, Office carry click (`Carmen Brooks will carry it in the State Senate…`), Sign/Veto, and quarter advance.
 - Shell snapshots: 1280 and 1440 show `shellBRail {w: 60, mainLeft: 60}`, `rail {w: 60, mainLeft: 60}`, `protoA`/`protoB` true, `ledger`/`dispatch` true, `settings` true. Action visibility at 1280 is 15/15 controls visible in ink, studio and dusk.
 
 ### Contrast — `docs/chamber-v7/contrast.json`
 
-- Schema `republic-comparison-contrast-v7`; 76 screens across 1280×720 and 1440×900; 0 failures, 0 errors.
+- Schema `federalis-comparison-contrast-v7`; 76 screens across 1280×720 and 1440×900; 0 failures, 0 errors.
 - Minimum measured ratio **5.56:1** (`executive-a-classic`), 9,473 text nodes and 12,256,909 glyph samples checked.
 
 ### Visual review — `docs/chamber-v7/review/`
@@ -76,12 +76,12 @@ Generated on the claim base `a7fea483b899b25fc5620e9e42a3676898dfa9f1` plus the 
 
 ## Single-extraction ZIP
 
-`D:/Documents/Republic/Republic-worktrees/chamber-v7/dist/Republic-Chamber-V7-1216.zip` — **36,438,747 bytes**, SHA-256 `d305422001d81d1b487deb33238fe8b411adc9c209200272d04c15aa09afb24e`, manifest revision `05e6089ce4b47c0442fee91643a3963030562df1`, 770 entries entries. Extract once and open `START HERE.html`. Host verify assertion for the theme-original journey now expects the chosen shared Ledger shell (`Preview.shell === "A"`, `data-shell="a"`); this host tooling correction does not change the ZIP payload. The extracted copy verified: **769 hashes, 154 images, 13 fields, Opening C lock, V6 preserved, shell/Executive hierarchy/People/Courts/Stories/Laws/Drafting + refinement interactions OK** (exit 0).
+`D:/Documents/Federalis/Federalis-worktrees/chamber-v7/dist/Federalis-Chamber-V7-1216.zip` — **36,438,747 bytes**, SHA-256 `d305422001d81d1b487deb33238fe8b411adc9c209200272d04c15aa09afb24e`, manifest revision `05e6089ce4b47c0442fee91643a3963030562df1`, 770 entries entries. Extract once and open `START HERE.html`. Host verify assertion for the theme-original journey now expects the chosen shared Ledger shell (`Preview.shell === "A"`, `data-shell="a"`); this host tooling correction does not change the ZIP payload. The extracted copy verified: **769 hashes, 154 images, 13 fields, Opening C lock, V6 preserved, shell/Executive hierarchy/People/Courts/Stories/Laws/Drafting + refinement interactions OK** (exit 0).
 
 ## Preserved predecessors
 
-- **V6 ZIP** (unchanged): `D:/Documents/Republic/Republic-worktrees/chamber-v6/dist/Republic-Chamber-V6-1216.zip` — 35,054,547 bytes, SHA-256 `726c993b3e82187da0e0c7522a1a104a77a92eec35647bb21ee0c3deebfa74e2`.
-- **V5 ZIP** (unchanged): `D:/Documents/Republic/Republic-worktrees/chamber-integration-foundation/dist/Republic-Chamber-Foundation-1215.zip` — 31,500,938 bytes, SHA-256 `09393b0c926ff5ff1a6d39668e21f4ea7cf04f99a236e6bff639368458dc7881`.
+- **V6 ZIP** (unchanged): `D:/Documents/Federalis/Federalis-worktrees/chamber-v6/dist/Federalis-Chamber-V6-1216.zip` — 35,054,547 bytes, SHA-256 `726c993b3e82187da0e0c7522a1a104a77a92eec35647bb21ee0c3deebfa74e2`.
+- **V5 ZIP** (unchanged): `D:/Documents/Federalis/Federalis-worktrees/chamber-integration-foundation/dist/Federalis-Chamber-Foundation-1215.zip` — 31,500,938 bytes, SHA-256 `09393b0c926ff5ff1a6d39668e21f4ea7cf04f99a236e6bff639368458dc7881`.
 - V6 branches, tooling (`tools/qa/comparison-v6/`) and ZIP were not modified. #295 and #299 were not imported.
 
 ## Honest limits and open items
@@ -95,13 +95,13 @@ Generated on the claim base `a7fea483b899b25fc5620e9e42a3676898dfa9f1` plus the 
 
 ## Reproduction
 
-Run from this worktree with pinned commits reachable, Node and Python 3, and the local QA dependency folder (`NODE_PATH=/d/Documents/Republic/Graphics-QA-Dependencies/node_modules`). The legacy save fixture is local at `qa-report/legacy-264.json`.
+Run from this worktree with pinned commits reachable, Node and Python 3, and the local QA dependency folder (`NODE_PATH=/d/Documents/Federalis/Graphics-QA-Dependencies/node_modules`). The legacy save fixture is local at `qa-report/legacy-264.json`.
 
 ```
 rm -rf dist/ChamberV7 && python tools/qa/comparison-v7/build.py
-NODE_PATH=/d/Documents/Republic/Graphics-QA-Dependencies/node_modules LEGACY=D:/Documents/Republic/Republic-worktrees/chamber-integration-foundation/qa-report/legacy-264.json LOG=docs/chamber-v7/browser.json node tools/qa/comparison-v7/check.cjs
+NODE_PATH=/d/Documents/Federalis/Graphics-QA-Dependencies/node_modules LEGACY=D:/Documents/Federalis/Federalis-worktrees/chamber-integration-foundation/qa-report/legacy-264.json LOG=docs/chamber-v7/browser.json node tools/qa/comparison-v7/check.cjs
 LOG=docs/chamber-v7/contrast.json node tools/qa/comparison-v7/contrast.cjs
 REVIEW_OUT=docs/chamber-v7/review node tools/qa/comparison-v7/review.cjs
-python tools/qa/comparison-v7/bundle.py dist/Republic-Chamber-V7-1216.zip
+python tools/qa/comparison-v7/bundle.py dist/Federalis-Chamber-V7-1216.zip
 node tools/qa/comparison-v7/verify.cjs <extracted-folder>
 ```

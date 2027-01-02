@@ -5,7 +5,7 @@ const fs = require("fs"), path = require("path");
 const { SIZES, chromium, open, game, creator } = require("./common.cjs");
 const root = path.resolve(process.argv[2]), outFile = process.argv[3];
 const axeSrc = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
-const out = { schema: "republic-ch58-verify/1", axe: [], keyboard: [], clicks: [], exec: [], failures: [] };
+const out = { schema: "federalis-ch58-verify/1", axe: [], keyboard: [], clicks: [], exec: [], failures: [] };
 const fail = m => { out.failures.push(m); console.log("FAIL", m); };
 async function axe(p, sel) {
   await p.addScriptTag({ content: axeSrc });

@@ -8,19 +8,23 @@
 //     player never dealt with them). Nobody else may have it until 60 quarters (15 years) after they last held a seat or post or were in the story (castGone), and then preferably at a different age stage. The holder gets it back if they return.
 //  3. Allocation runs only at the same explicit points as pid75Sync (new game, quarter, load, filing, import); rendering only reads. No rnd(), no people created.
 //  4. Casting begins only with a brand-new career. A save from an older build (or any career that already has faces) is marked G.cast={off:1} and keeps the old allocation exactly, so no face it shows ever changes.
-//  5. State is G.cast only: {v,ag:1 (corrected age orders, pface.js),dk:1 (castDesk),out:1 (PF_OUT paintings are not given out, pface.js),f:{id:face},pin:{id:1},seen:{id:q},rel:{face:[q,band]},old:{id:face}}. G.cast is optional in saves (no SAVE_VER change).
+//  5. State is G.cast only: {v,ag:1 (corrected age orders, pface.js),dk:1 (castDesk),out:1 (PF_OUT paintings are not given out, pface.js),more:1 (begun with the people added in 2027, PF_MORE),f:{id:face},pin:{id:1},seen:{id:q},rel:{face:[q,band]},old:{id:face}}. G.cast is optional in saves (no SAVE_VER change).
 // RESERVE: people who are only seated are painted from spare capacity and stop being painted while fewer faces than this are castable, so everyone the player deals with can always get one.
 // WF, CAP: how strongly a general appearance already in use counts against a painting (a seat-only holder counts WF of a known one).
 const CAST={LEAVE:16,FILL:4,GAP:60,RESERVE:215,PRESS:92,OFFICE:35,STRANGER:98,HEAD:50,SWING:88,SWINGN:6,SWINGQ:3,WF:.2,CAP:40,LOOK:60,ROOM:1.5,PINW:1.5,GONE:.15,SAT:.1,KEEP:6,FRONT:60,CHAIRS:32,HOME_MAX:160,quiet:0,rank:new Map()};
 const castOn=()=>typeof p75On=="function"&&p75On()&&typeof G!="undefined"&&!!G&&!!G.cast&&G.cast.v===1&&!G.cast.off;
 // With judges drawing on a separate collection, keep at least 100 ordinary portraits per presentation.
 // A new career has thirteen paintings fewer (PF_OUT). They come off the reserve, or ordinary colleagues would pay for them: 18 to 25 painted in the player's chamber after ten quarters instead of 26 to 34.
-const castReserve=()=>CAST.RESERVE-(G.cast.out?PF_OUT.size:0);
+const castReserve=()=>CAST.RESERVE-(G.cast.out?PF_OUT.size:0)+castMore();
+// The people added in 2027, half men and half women, all wait for leaders and chairs: measured, that is what ends the initials cards late in long careers.
+const castMore=()=>G.cast.more?PF_MORE.length:0;
+// Of each kind, how many of them wait for leaders. In the first twelve years only a few, because whoever the player deals with then must have a face.
+const castWait=()=>castMore()/(G.n.q<=48?10:2);
 // Men's and women's paintings are separate stocks, so each keeps half of the reserve. Without this, colleagues who are only seated could draw mostly on the women's paintings (27 to 9 still held after three years in one career),
 // and by year 12 there was none left for a woman the player dealt with while more than thirty of the men's lay unused.
 const castHalf=()=>Math.ceil(castReserve()/2);
 // With a smaller reserve two more faces of each presentation wait for the people who matter for good; without them a rival went two quarters without a face in one 25-year career.
-const castKeep=()=>CAST.KEEP+(G.cast.out?2:0);
+const castKeep=()=>CAST.KEEP+(G.cast.out?2:0)+castWait();
 const castMax=(a,b)=>a>b?a:b;
 function castHold(){const C=G.cast;if(C._k===C.f&&C._n===Object.keys(C.f).length&&C._h)return C._h;const h=new Map();for(const id of Object.keys(C.f).map(Number).sort((a,b)=>a-b))if(!h.has(C.f[id]))h.set(C.f[id],id);
  Object.defineProperty(C,"_h",{value:h,enumerable:false,configurable:true,writable:true});Object.defineProperty(C,"_k",{value:C.f,enumerable:false,configurable:true,writable:true});Object.defineProperty(C,"_n",{value:Object.keys(C.f).length,enumerable:false,configurable:true,writable:true});return h}
@@ -130,7 +134,7 @@ function castPick(m,hold,legN,q,tier,K){const a=lookOf(m),id=m.id,C=G.cast,pe=ca
 function castApart(L,hold,pe,tier,K){if(!L.length)return;K=K||castKnown();const on=new Map(),room=new Map(),C=G.cast;for(const [f,h] of hold){const k=castLook(f);on.set(k,(on.get(k)||0)+({pin:CAST.PINW,act:1}[K.get(h)]||(C.met[h]||C.pin[h]?CAST.GONE:CAST.SAT)))}
  if(pe)on.set(castLook(pe),(on.get(castLook(pe))||0)+1);if(tier==="fill")for(const x of L){const k=castLook(x.e.i);room.set(k,(room.get(k)||0)+1)}
  for(const x of L){const k=castLook(x.e.i);x.c+=CAST.LOOK*(on.get(k)||0)-CAST.ROOM*Math.min(6,room.get(k)||0)}}
-function castFresh(){return{v:1,ag:1,out:1,dk:1/* castDesk */,lg:0,f:{},pin:{},met:{},seen:{},rel:{},old:{}}}
+function castFresh(){return{v:1,ag:1,out:1,...(PF_MORE.length?{more:1}:{}),dk:1/* castDesk */,lg:0,f:{},pin:{},met:{},seen:{},rel:{},old:{}}}
 function castFront(){const F=new Set();for(const ch of CHALL)for(const c of (G.cm&&G.cm[ch])||[])if(castReal(c.chair))F.add(c.chair);for(const m of [typeof vpOf=="function"?vpOf():null,typeof ltOf=="function"?ltOf():null])if(m&&!m.P)F.add(m.id);return F}
 // Seated justices aged 45+ have priority. Unmatched paintings may go
 // to permanent heads of government or legislative leaders of the same ages.
@@ -238,12 +242,12 @@ const castDesk=id=>(G.sto||[]).some(s=>s.st==="open"&&(s.mid===id||s.lid===id));
 function castSpare(m,hold){
  const C=G.cast;
  if(C.old[m.id]&&!hold.has(C.old[m.id]))return true;
- const free=castFree(lookOf(m).g,CAST.CHAIRS+1,hold);
+ const free=castFree(lookOf(m).g,CAST.CHAIRS+castWait()+1,hold);
  // The four chambers have 24 chairs in total. When both stocks together can cover
  // two full sets of chairs, allow a contact to use the surplus over one set.
  // Keep the established first twelve years, save mappings and cooldown unchanged.
- if(free>24&&castAvail()>48)return true;
- return free>CAST.CHAIRS||(free>castKeep()&&(G.n.q<=48||castAvail()>=CAST.FRONT))
+ if(free>24+castWait()&&castAvail()>48+2*castWait())return true;
+ return free>CAST.CHAIRS+castWait()||(free>castKeep()&&(G.n.q<=48||castAvail()>=CAST.FRONT))
 }
 // When the 15 years of a released painting began: the last quarter its holder had a post or a seat, or was in the player's story, whichever came last. While they hold a post the years do not run at all, and
 // they start again whenever somebody comes back to office and leaves (rel[f][4], written by castSync, is the last quarter they were seen in one). A holder of whom nothing is known counts from the day it was put away.
@@ -322,4 +326,10 @@ fileBill=function(b){const r=_castFile.apply(this,arguments);if(b&&b.sp&&b.sp.id
 const _castTick=tick;
 function castPrint(){if(castOn()&&!CAST.quiet&&!CAST.tick&&G.n){const m=castLead();if(m&&castPrints(m.id))castMeet(m.id)}} // called by news()
 tick=function(){CAST.tick=1;try{return _castTick.apply(this,arguments)}finally{CAST.tick=0;if(CAST.SWINGQ)try{castBill(CAST.SWINGQ)}catch(e){}}};
-function castNow(m,seat){const C=G.cast,q=G.n.q;C.seen[m.id]=q;if(!seat)C.met[m.id]=1;const h=castHold(),f=castSpare(m,h)?castPick(m,h,new Map(),q,seat?"fill":"act"):null;if(f){C.f[m.id]=f;castHold()}}
+// During the first twelve years a direct meeting can use the two extra
+// reserve slots left after the retired faces were excluded. Never borrow
+// from the six leadership slots, recycle early or change a saved identity.
+function castMeetingSpare(m,h){
+ return G.n.q<=48 && G.met?.[m.id]===G.n.q && castFree(lookOf(m).g,CAST.KEEP+castWait()+1,h)>CAST.KEEP+castWait();
+}
+function castNow(m,seat){const C=G.cast,q=G.n.q;C.seen[m.id]=q;if(!seat)C.met[m.id]=1;const h=castHold(),f=(castSpare(m,h)||!seat&&castMeetingSpare(m,h))?castPick(m,h,new Map(),q,seat?"fill":"act"):null;if(f){C.f[m.id]=f;castHold()}}

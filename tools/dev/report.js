@@ -14,7 +14,7 @@ const benches = fs.readdirSync(DIRS.reports).filter(f => /^bench-.*\.json$/.test
 const jobs = (() => { try { return fs.readFileSync(path.join(DIRS.logs, "jobs.jsonl"), "utf8").trim().split(/\r?\n/).filter(Boolean).map(l => { try { return JSON.parse(l) } catch (e) { return null } }).filter(Boolean) } catch (e) { return [] } })();
 const fmt = n => n == null ? "-" : Math.round(n).toLocaleString("en-US");
 const lines = [];
-lines.push("# Republic development performance", "", `Generated ${new Date().toISOString().slice(0, 16).replace("T", " ")}. Machine: ${os.cpus().length} threads, ${Math.round(os.totalmem() / 2 ** 30)} GB, ${os.platform()} ${os.arch()}.`, "");
+lines.push("# Federalis development performance", "", `Generated ${new Date().toISOString().slice(0, 16).replace("T", " ")}. Machine: ${os.cpus().length} threads, ${Math.round(os.totalmem() / 2 ** 30)} GB, ${os.platform()} ${os.arch()}.`, "");
 if (benches.length) {
   const b = benches[0];
   lines.push("## Test worker benchmark", "", `${b.files} files (\`${b.suite}\`), ${b.host.threads} threads, ${b.host.totalMB} MB${b.plan && b.plan.art ? ", artwork generation running during the run" : ""}.`, "", "| workers | wall s | peak private MB | peak commit MB | peak paging/s | pass/tests |", "|---:|---:|---:|---:|---:|---|");

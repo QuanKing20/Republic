@@ -1,10 +1,10 @@
-"""Republic Office artwork candidate production. Private Kaggle GPU batch.
+"""Federalis Office artwork candidate production. Private Kaggle GPU batch.
 
 Derived from the proven SDXL pilot; no new model or training required.
 Generated candidates are not approved game assets. Preserve existing artwork.
 
 Failure contract: every failure writes report.json with a fixed-label
-"failure" block and prints one REPUBLIC_FAILURE line, so the hosted collector
+"failure" block and prints one FEDERALIS_FAILURE line, so the hosted collector
 can classify a run without reading paths or credentials.
 """
 import argparse
@@ -45,7 +45,7 @@ PILOT_VARIANTS = 2
 EXPECTED_PRODUCTION = len(SCENES) * len(VARIANTS)
 EXPECTED_PILOT = PILOT_SCENES * PILOT_VARIANTS
 MIN_FREE_BYTES = 12 * 1024 ** 3
-MARKER = "REPUBLIC_FAILURE"
+MARKER = "FEDERALIS_FAILURE"
 STAGES = ("preflight", "download", "load", "generate", "save", "package", "unknown")
 
 # Fixed labels. Order matters: specific causes before generic exception families.
@@ -386,7 +386,7 @@ def main():
         n = min(torch.cuda.device_count(), 2)
         pilot = bool(a.pilot)
         root = Path("/kaggle/working")
-        out = root / ("republic-office-art-pilot" if pilot else "republic-office-art")
+        out = root / ("federalis-office-art-pilot" if pilot else "federalis-office-art")
         # Rerun-safe: a repeated run in the same session clears only our own outputs.
         out.mkdir(parents=True, exist_ok=True)
         image_paths = [out / f"{scene}-{index}.webp" for scene, _ in SCENES
@@ -517,7 +517,7 @@ def main():
             report["totalWallSeconds"] = round(time.monotonic() - started, 3)
             report["finishedAt"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
             save_json(rp, report)
-            archive = root / ("republic-office-pilot-results.zip" if pilot else "republic-office-art-results.zip")
+            archive = root / ("federalis-office-pilot-results.zip" if pilot else "federalis-office-art-results.zip")
             temporary = archive.with_suffix(".tmp")
             try:
                 files = [rp, *(out / row["file"] for row in rows)]

@@ -1,7 +1,8 @@
 "use strict";
+const comparisonRoot = require("../tools/qa/historical-chamber.cjs").historicalRoot();
 // CH51 — V8.4.1 accessibility closure contract tests (comparison overlay only; V8.4 and production source preserved).
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
-const root = path.join(__dirname, "..");
+const root = comparisonRoot;
 const dir84 = path.join(root, "tools/qa/comparison-v8_4"), dir841 = path.join(root, "tools/qa/comparison-v8_4_1");
 const read = p => fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 const sha = p => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");

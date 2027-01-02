@@ -1,0 +1,276 @@
+{
+  "timing": {
+    "transitions": [
+      [
+        "resume",
+        2.044699999988079,
+        0,
+        "running"
+      ],
+      [
+        "state",
+        2.0496000000238417,
+        0,
+        "running"
+      ],
+      [
+        "suspend",
+        2.353199999988079,
+        0,
+        "running"
+      ],
+      [
+        "resume",
+        2.353900000035763,
+        0,
+        "suspended"
+      ],
+      [
+        "state",
+        2.353900000035763,
+        0,
+        "suspended"
+      ],
+      [
+        "state",
+        4.5885,
+        0,
+        "running"
+      ],
+      [
+        "suspend",
+        1008.8299000000358,
+        1004.2613333333334,
+        "running"
+      ],
+      [
+        "state",
+        1008.859699999988,
+        1004.2613333333334,
+        "suspended"
+      ],
+      [
+        "resume",
+        1016.7701999999881,
+        1004.2613333333334,
+        "suspended"
+      ],
+      [
+        "resume",
+        1017.0799000000358,
+        1004.2613333333334,
+        "suspended"
+      ],
+      [
+        "state",
+        1018.5135,
+        1004.28,
+        "running"
+      ]
+    ],
+    "largestTick": 1.32,
+    "maxClockLag": 0.02,
+    "gaps": [],
+    "suspensions": [
+      {
+        "at": 1004.36,
+        "seconds": 9.7
+      }
+    ]
+  },
+  "deskStats": [
+    {
+      "name": "Office",
+      "entries": 5,
+      "openings": 5,
+      "notes": 942
+    },
+    {
+      "name": "Stories",
+      "entries": 2,
+      "openings": 2,
+      "notes": 350
+    },
+    {
+      "name": "People",
+      "entries": 2,
+      "openings": 2,
+      "notes": 355
+    },
+    {
+      "name": "Elections",
+      "entries": 3,
+      "openings": 3,
+      "notes": 447
+    },
+    {
+      "name": "Legislature",
+      "entries": 3,
+      "openings": 3,
+      "notes": 258
+    },
+    {
+      "name": "Draft",
+      "entries": 2,
+      "openings": 2,
+      "notes": 108
+    },
+    {
+      "name": "Laws",
+      "entries": 2,
+      "openings": 2,
+      "notes": 156
+    },
+    {
+      "name": "Executive",
+      "entries": 2,
+      "openings": 2,
+      "notes": 272
+    },
+    {
+      "name": "State",
+      "entries": 2,
+      "openings": 2,
+      "notes": 291
+    },
+    {
+      "name": "Energy",
+      "entries": 2,
+      "openings": 2,
+      "notes": 324
+    },
+    {
+      "name": "Economy",
+      "entries": 2,
+      "openings": 2,
+      "notes": 350
+    },
+    {
+      "name": "News",
+      "entries": 2,
+      "openings": 2,
+      "notes": 390
+    },
+    {
+      "name": "Courts",
+      "entries": 2,
+      "openings": 2,
+      "notes": 192
+    },
+    {
+      "name": "Justice",
+      "entries": 2,
+      "openings": 2,
+      "notes": 156
+    },
+    {
+      "name": "History",
+      "entries": 2,
+      "openings": 2,
+      "notes": 291
+    }
+  ],
+  "holds": [
+    {
+      "phase": "opening",
+      "expected": 910.74,
+      "firstLiveNote": 910.74,
+      "until": 926.24
+    },
+    {
+      "phase": "count",
+      "expected": 946.16,
+      "firstLiveNote": 946.16,
+      "until": 978.22
+    }
+  ],
+  "receipt": {
+    "files": 6056,
+    "hash": "537f70d5cf1b7402e050df09de035ce78108f8eaa908e4f6ec3d239ce312a71e"
+  },
+  "started": "2026-12-31T18:09:24.814Z",
+  "ended": "2026-12-31T18:39:36.855Z",
+  "wallSeconds": 1812.04,
+  "audioSeconds": 1802.42,
+  "levels": 18063,
+  "peak": 0.066791,
+  "sustainedQuiet": [
+    [
+      445.9,
+      448.22
+    ],
+    [
+      458.62,
+      460.82
+    ],
+    [
+      1184.76,
+      1187.56
+    ]
+  ],
+  "portraitsLoaded": 109,
+  "requests": [
+    [
+      "title-orchestra.ogg",
+      200
+    ],
+    [
+      "ensemble.ogg",
+      200
+    ],
+    [
+      "election-orchestra.ogg",
+      200
+    ]
+  ],
+  "errors": [],
+  "warnings": [],
+  "notes": 5427,
+  "physicalParts": [
+    "felt",
+    "bass",
+    "cello",
+    "bow",
+    "violin",
+    "reed",
+    "harp",
+    "flute",
+    "pluck",
+    "horn",
+    "mallet"
+  ],
+  "buffers": [
+    [
+      0,
+      "Menu",
+      153.6,
+      true
+    ],
+    [
+      901.341,
+      "opening",
+      4.7,
+      true
+    ],
+    [
+      926.16,
+      "count",
+      10,
+      true
+    ],
+    [
+      978.16,
+      "late",
+      10,
+      true
+    ],
+    [
+      992.16,
+      "final",
+      12.1,
+      false
+    ]
+  ],
+  "repeatedRuns": 0,
+  "longest": []
+}

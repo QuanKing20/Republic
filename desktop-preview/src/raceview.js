@@ -63,7 +63,7 @@ function rkMoves(d){
  add({k:"fund",grp:"Money",t:"Fundraise",d:"A slot of calls and dinners; raises campaign funds. "+rushHint(),price:"1 slot",act:"fund()",off:cap<1,why:slotWhy});
  for(const [k,t0,dsc] of [["rec","Record ads","Build favorability on your record; half of the exposure fades each quarter. Buttons show points gained now → "+(contestedPrimary(C)?"by the primary":"on election day")+"."],["att","Contrast ads",`Hit ${d.opp?esc(d.opp.nm.split(" ").slice(-1)[0]):"your opponent"}’s weak point; it backfires if there is none.`],["fld","Field organization",fieldNote(C)]]){
   const blocked=k==="att"&&!d.opp;
-  const row=adTiers(C).map(t=>{if(k==="fld"){const p=fieldOffer(C,s,t);return {cost:mny(p.cost),see:fieldOutlook(C,t),lab:fieldOfferLabel(p,fieldOutlook(C,t)),act:`fieldBuy(${t})`,off:!!p.reason,why:p.reason,tip:p.reason?"":outlookTip(fieldOutlook(C,t)).trim()}}return {cost:mny(d.A(t)),see:blocked?null:adOutlook(C,k,t,"nat",d.opp),lab:mny(d.A(t))+(blocked?"":t===3&&nidGain(C,k,t,"nat",d.opp)!=null?" · +"+f1(nidGain(C,k,t,"nat",d.opp))+" recognition":adTail(adOutlook(C,k,t,"nat",d.opp))),act:`adBuy('${k}',${t})`,off:blocked||cash<d.A(t),why:blocked?rkNoTarget(d):cash<d.A(t)?`You have ${mny(cash)} in hand.`:"",tip:blocked?"":outlookTip(adOutlook(C,k,t,"nat",d.opp)).trim()}});
+  const row=adTiers(C).map(t=>{if(k==="fld"){const p=fieldOffer(C,s,t);return {cost:mny(p.cost),see:fieldOutlook(C,t),lab:fieldOfferLabel(p,fieldOutlook(C,t)),act:`fieldBuy(${t})`,off:!!p.reason,why:p.reason,tip:p.reason?"":outlookTip(fieldOutlook(C,t)).trim()}}return {cost:mny(d.A(t)),see:blocked?null:adOutlook(C,k,t,"nat",d.opp),lab:mny(d.A(t))+(blocked?"":t===3&&nidGain(C,k,t,"nat",d.opp)!=null?" · +"+f1(nidGain(C,k,t,"nat",d.opp))+" recognition":adTail(adOutlook(C,k,t,"nat",d.opp))),act:`adBuy('${k}',${t})`,off:blocked||!affordsAd(d.A(t)),why:blocked?rkNoTarget(d):!affordsAd(d.A(t))?`You have ${mny(cash)} in hand.`:"",tip:blocked?"":outlookTip(adOutlook(C,k,t,"nat",d.opp)).trim()}});
   add({k,grp:"Money",t:t0,d:blocked?rkNoTarget(d):dsc,price:"money",tiers:row})}
  if(s){
   add({k:"vol",grp:"Time",t:doorRace(C)?"Knock on doors":"Volunteer weekend",d:"No money needed: "+(doorRace(C)?"you and your volunteers":"volunteers")+" knock doors. Ground organization rises now and "+(gndKeep(C)>.9?"stays until the primary":"fades by about a third each quarter")+". Once a quarter.",price:"1 slot · +"+f1(driveGain())+" organization",act:"volunteerDrive()",off:cap<1||s.gv===G.n.q,why:s.gv===G.n.q?"Done this quarter.":slotWhy});
@@ -158,7 +158,7 @@ function rkWhy(d){const C=d.C,M=C.mv||[],pt=x=>f1(Math.abs(x)),say=(L,w)=>L.leng
  return`${!C.ind?(mv?`Since last quarter, ${mv}, in points of ${nomAsMe(C)?"your primary share":"the vote"}.`:rkStill(C)):""} ${C.ind?"See Poll Watch for all candidates and undecided voters.":nomAsMe(C)?"":esc(why((C.k=="pres"?shareOf(C,{st:G.home,dl:G.S[G.home].lean,poll:1}):d.p).P,d.me.p=="D"?1:-1))}`}
 // What moves the race, one bar per measured term of the published poll, from the player's side. The names and points are the poll's own terms (termsOf with poll:1);
 // the note says what the term reads and what can change it. The bars never print a total: a poll has a margin of error, and the difference would give away the exact count.
-const RKFORCE={"Partisan lean":"How the voters here usually vote. Campaigning does not change it.","Time for a change":"One party has held the White House for two terms or more. Voters lean toward the other one.","Economic mood":"How the economy feels to voters. The party in power gets the credit or the blame.","Ideology fit":"How close your politics are to these voters, against your opponent’s.","Incumbency":"What holding the seat is worth.","Personal following":"Voters who back the sitting member, not the party. It goes when that member leaves.","Name recognition":"Local press raises it.","Favorability":"What voters who know you think. Town halls and record ads move it.","Advertising":"Ads on both sides so far. They fade each quarter.","Ground game":"Volunteers and field organization, yours against theirs.","Local presence":"Days spent with city, suburban and rural voters.","Endorsements":"Officials and groups on each side.","Local issues":"Records and positions on what voters here care about.","National tide":"The country’s mood toward the president’s party.","Incumbent’s record":"How the sitting member’s record looks to voters.","Job approval":"Yours in office. Laws that work and kept deals lift it.","Debate":"How the debate went.","Public record":"The votes and laws voters connect with you.","Interest groups":"How organized groups feel about you.","Experience":"Your years in office. It grows with time.","Money still to spend":"Cash each side can still put into election-week ads.","Age and stamina":"Voters’ doubts about an older candidate.","Recent defeat":"A loss voters still remember. It fades."};
+const RKFORCE={"Party loyalty and crossover":"Most voters stay with their party. Your record and campaign can persuade some to cross party lines.","Campaign reach":"Field teams and town halls build relationships. Ads reinforce those contacts. Repeat visits bring fewer new voters.","Statewide crossover":"In a Senate race, the party behind statewide can win over some voters through local visits, endorsements and a favorable reputation.","Partisan lean":"How the voters here usually vote. Campaigning does not change it.","Time for a change":"One party has held the White House for two terms or more. Voters lean toward the other one.","Economic mood":"How the economy feels to voters. The party in power gets the credit or the blame.","Ideology fit":"How close your politics are to these voters, against your opponent’s.","Incumbency":"What holding the seat is worth.","Personal following":"Voters who back the sitting member, not the party. It goes when that member leaves.","Name recognition":"Local press raises it.","Favorability":"What voters who know you think. Town halls and record ads move it.","Advertising":"Ads on both sides so far. They fade each quarter.","Ground game":"Volunteers and field organization, yours against theirs.","Local presence":"Days spent with city, suburban and rural voters.","Endorsements":"Officials and groups on each side.","Local issues":"Records and positions on what voters here care about.","National tide":"The country’s mood toward the president’s party.","Incumbent’s record":"How the sitting member’s record looks to voters.","Job approval":"Yours in office. Laws that work and kept deals lift it.","Debate":"How the debate went.","Public record":"The votes and laws voters connect with you.","Interest groups":"How organized groups feel about you.","Experience":"Your years in office. It grows with time.","Money still to spend":"Cash each side can still put into election-week ads.","Age and stamina":"Voters’ doubts about an older candidate.","Recent defeat":"A loss voters still remember. It fades."};
 function rkForces(d){const C=d.C;if(C.ind||nomAsMe(C))return null;
  const s=d.me.p=="D"?1:-1,P=(C.k=="pres"?shareOf(C,{st:G.home,dl:G.S[G.home].lean,poll:1}):d.p).P.map(x=>[x[0],x[1]*s]).filter(x=>Math.abs(x[1])>=.05).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
  return P.length?P:null}
@@ -234,25 +234,26 @@ function precinctMatch(d){
  const candidate=(c,side,label,value)=>`<div class="pc-person ${side}">${c?rkFace(c,82):""}<div><small>${label}</small>${c?`<button class="lnk" onclick="openPro(${c.id})">${esc(c.nm)}</button>`:""}<strong>${value}</strong></div></div>`;
  const electoral=d.pres&&!d.primary;
  const mine=d.primary?d.pst[d.me.id]:electoral?100*d.gp.ev/d.gp.total:d.pub?d.pub.you:d.sh;
- let rival=null,other=0;
+ let rival=null,other=0,rivalEV=0;
  if(d.primary){
   rival=d.riv.slice().sort((a,b)=>d.pst[b.id]-d.pst[a.id])[0];
   if(rival)other=d.pst[rival.id]
  }else if(d.pres){
-  // The strongest opponent and every electoral vote the player does not lead for (the few an independent leads for are counted there too).
-  rival=mainOpp(d.C)||null;if(rival)other=100-mine
+  const count=c=>d.gp.evByParty[c===d.C.ind?"I":c.p];
+  rival=[d.C.nom.D,d.C.nom.R,d.C.ind].filter(c=>c&&c!==d.me).sort((a,b)=>count(b)-count(a))[0]||mainOpp(d.C)||null;
+  if(rival){rivalEV=count(rival);other=100*rivalEV/d.gp.total}
  }else if(!d.pr){
   const value=c=>d.pub?rkPub(d,c):d.C.ind?100*(d.p.V[c===d.C.ind?"I":c.p]||0):100-mine;
   rival=d.riv.slice().sort((a,b)=>value(b)-value(a))[0];
   if(rival)other=value(rival)
  }
  const label=d.primary?"Primary standing":d.pres?`${d.gp.majority} needed to win${d.gp.ev<d.gp.majority?`; you are ${d.gp.majority-d.gp.ev} short`:""}`:d.pub?"Last published poll":d.C.ind?"Three-way estimate":"Polling estimate";
- const gap=mine-other,evd=electoral?2*d.gp.ev-d.gp.total:0,verdict=electoral?evd===0?"A tie today":`You ${evd>0?"lead":"trail"} by ${Math.abs(evd)} electoral vote${Math.abs(evd)===1?"":"s"}`:!rival?d.primary?"Unopposed":"Projected share":Math.abs(gap)<.05?"Level":f1(Math.abs(gap))+" points "+(gap>0?"ahead":"behind");
+ const gap=mine-other,evd=electoral?d.gp.ev-rivalEV:0,verdict=electoral?evd===0?"A tie today":`You ${evd>0?"lead":"trail"} by ${Math.abs(evd)} electoral vote${Math.abs(evd)===1?"":"s"}`:!rival?d.primary?"Unopposed":"Projected share":Math.abs(gap)<.05?"Level":f1(Math.abs(gap))+" points "+(gap>0?"ahead":"behind");
  const fallback=d.primary?"No challenger":d.pres?"Winning threshold":"Other candidates";
  return `<section class="pc-match${electoral?" pc-ev":""}" aria-label="Race standings">
  ${candidate(d.me,"pc-home",electoral?"You, projected":"Your campaign",electoral?d.gp.ev:rkPct(mine))}
  <div class="pc-arc">${precinctGauge(mine,other)}<div><small>${label}</small><strong>${verdict}</strong></div></div>
- ${candidate(rival,"pc-away",rival?(d.riv.length>1?"Top rival":"Opponent"):fallback,rival?electoral?d.gp.total-d.gp.ev:rkPct(other):d.primary?"—":d.pres?d.gp.majority+" EV":rkPct(100-mine))}
+ ${candidate(rival,"pc-away",rival?(d.riv.length>1?"Top rival":"Opponent"):fallback,rival?electoral?rivalEV:rkPct(other):d.primary?"—":d.pres?d.gp.majority+" EV":rkPct(100-mine))}
  </section>`
 }
 // Plans first, because a plan spends half a quarter; the single moves sit below, closed until the player asks for them, starts spending the quarter move by move, or has no plan left to choose.
@@ -273,6 +274,8 @@ function rkA(d){
  ${rkTrack(d)}</div>
  ${rkVsShown()?"":precinctMatch(d)}
  ${rkPlansFirst(d)}
+ ${typeof studioView==="function"?studioView(d):""}
+ ${typeof debateDesk==="function"?debateDesk(d):""}
  ${rkTerrain(d)}
  <div class="rk-board${d.primary?" rk-early":""}">
   ${rkFoldH("poll","The polls and what moves them",d.primary?"your standing over time, and what a rival could use":"the trend, the reasons and the campaign log",d.pres&&d.primary?0:1,`<div class="rk-half"><section class="rk-pane rk-stand${F?" rk-wide":""}"><h3 class="rk-h">${rkVsShown()&&!d.pres?"What is moving the race":rkVsShown()?d.primary?"If you are nominated":"How November looks today":"Where you stand"}</h3>${rkVsShown()?d.pres?rkStandH(d,0,1):"":rkStandH(d)}${F?`<div class="rk-two rf-two"><div class="rf-poll">${rkTrend(d,215)}</div>${F}</div>`:`${d.pres&&rkTrend(d,110)?`<details class="rk-home"><summary>November polling in ${esc(sn(G.home))}, your home state</summary><div>${rkTrend(d,110)}</div></details>`:rkTrend(d,110)}<p class="m rk-why">${rkWhy(d)}</p>`}${rkGaps(d)}</section>

@@ -4,9 +4,9 @@
 // to a project-local folder so the tools still work.
 const fs = require("fs"), path = require("path"), os = require("os");
 const ROOT = path.resolve(__dirname, "../..");
-const CENTRAL = "D:\\Documents\\Republic\\Republic-Resources";
+const CENTRAL = "D:\\Documents\\Federalis\\Federalis-Resources";
 function pick() {
-  if (process.env.REPUBLIC_RESOURCES) return process.env.REPUBLIC_RESOURCES;
+  if (process.env.FEDERALIS_RESOURCES) return process.env.FEDERALIS_RESOURCES;
   try { if (process.platform === "win32" && fs.existsSync("D:\\")) return CENTRAL; } catch (e) { }
   return path.join(ROOT, "resources");
 }

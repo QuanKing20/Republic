@@ -7,12 +7,12 @@
 - Incorporated CH67 `54a32f6c80e8f57573a4ba5810e571878ca22ff5` (#354 Stories/Laws workspaces, pinned evidence preserved)
 - Incorporated CH66 `a0131f98988112475cf1d1e230192e51ea3d0f32` (#355 election lifecycle mechanics, intentional production mechanics delta)
 - Candidate build: `dist/ChamberV847` (manifest `CH68-MANIFEST.json`, copy in `docs/ch68/manifest.json`)
-- Single-extraction ZIP: `dist/Republic-CH68-Combined-Successor-1218.zip` — **18,766,454 bytes**, SHA-256 **`52ac0ff5b14485e2eaa512df45095e5db14ae537539fb58b2393cf689a31cf2a`** (hosted CI artifact, adopted like CH65; local Windows build before adoption was `5aac6bdb…`, differing only in 7 inherited upstream manifest/sums files while all Game files were identical), 723 entries, 720 files verified on fresh extraction, 0 nested ZIPs
+- Single-extraction ZIP: `dist/Federalis-CH68-Combined-Successor-1218.zip` — **18,766,454 bytes**, SHA-256 **`52ac0ff5b14485e2eaa512df45095e5db14ae537539fb58b2393cf689a31cf2a`** (hosted CI artifact, adopted like CH65; local Windows build before adoption was `5aac6bdb…`, differing only in 7 inherited upstream manifest/sums files while all Game files were identical), 723 entries, 720 files verified on fresh extraction, 0 nested ZIPs
 - Entry `index.html` SHA-256 `04cbc1a8b4779a0eef89eb33954eb9142952651a297caeb52fc2d727497b17ba`; launcher SHA-256 `6b18c7b0b5fe9dea8d0d4819922ab4db34202960642b1259acfda3fad70a02dd`.
 
 ## How to run (plain steps)
 
-1. Extract `Republic-CH68-Combined-Successor-1218.zip` once to a new folder (no nested archive).
+1. Extract `Federalis-CH68-Combined-Successor-1218.zip` once to a new folder (no nested archive).
 2. Open `LAUNCH.html` to choose one of 21 modes, or open `Game/index.html` directly for the all-off default.
 3. Laws A and Stories B are preferred provisionally by the reviewer; all alternatives stay available and nothing is selected automatically.
 

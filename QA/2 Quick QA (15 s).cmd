@@ -1,5 +1,5 @@
 @echo off
-title Republic QA - quick
+title Federalis QA - quick
 cd /d "%~dp0.."
 powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\windows\qa-lab.ps1" -Task quick 
 echo.

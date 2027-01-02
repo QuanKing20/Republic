@@ -1,6 +1,6 @@
 # CH66 — Election lifecycle and campaign honesty corrections
 
-Branch: `freebuff/chamber-election-lifecycle-1218` · Base: `6ae48a93daba03af8f0d0cbf11e1a2269aa6c9fc` · Mission: Republic #65 comment `7850945087`.
+Branch: `freebuff/chamber-election-lifecycle-1218` · Base: `6ae48a93daba03af8f0d0cbf11e1a2269aa6c9fc` · Mission: Federalis #65 comment `7850945087`.
 No production merge. Scoped source corrections and an unpinned `hq.js` override keep the pinned CH61/CH19/CH56 comparison overlays untouched.
 
 ## Contents
@@ -30,7 +30,7 @@ node --test tests/ch66-election-lifecycle.test.js tests/campaign-lifecycle.test.
 ```
 
 Entry used: `dist/ChamberV84Consolidated/Game/index.html` (local `file://`), SHA-256 `68a3367e9bde8c6837baba04dec2ce65a2757a6c4f21b4b6b37a08d7c99403ea`.
-Rebuilt internal ZIP: `dist/Republic-Chamber-Consolidated-Internal-1218.zip`, 16,523,377 bytes, SHA-256 `5af093e8023151c510d01adebf85de27c636af71c2266d12c928ecef08a4fcb2` (timestamp-dependent; `docs/ch61/package.json` was restored and not modified).
+Rebuilt internal ZIP: `dist/Federalis-Chamber-Consolidated-Internal-1218.zip`, 16,523,377 bytes, SHA-256 `5af093e8023151c510d01adebf85de27c636af71c2266d12c928ecef08a4fcb2` (timestamp-dependent; `docs/ch61/package.json` was restored and not modified).
 Browser: Playwright 1.65.2 Chromium headless, offline, viewport 1440×900, `?ch42=off` appended to every route.
 
 ## Scope and honesty notes

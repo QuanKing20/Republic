@@ -31,7 +31,7 @@ for w in [1280, 1440]:
  for ch in ['chamber-a-office', 'chamber-b-office', 'elections-D', 'elections-E', 'press-C', 'press-D', 'poll-C', 'poll-D']:
   assert assets.get(f'Screens/{w}-{ch}.jpg'), f'missing {ch}'
 sources = json.loads(assets['SOURCES.json'])
-assert sources.get('schema') == 'republic-graphics-comparison-v5'
+assert sources.get('schema') == 'federalis-graphics-comparison-v5'
 assert sources['pins'].get('286') == 'd8ba303724e1a4ecb9200b8ad5a18474b6da8274'
 assert sources['pins'].get('266') == '9c2b61e0a7c558863b8dfaa62545a84e3a303156'
 assert sources['pins'].get('283') == 'aa78b7dcd5bc3dd27a3a31687405d23d9a7ab7df'
@@ -49,8 +49,8 @@ assert sources['chamber02Integration']['pr'] == 289 and sources['chamber02Integr
 assert hashlib.sha256(assets['Game/src/chamber01.css']).hexdigest() == '86934cf4bb025cb690865cb400ccba365fc854c3d6606b5f6ad33037208092ba'
 assert hashlib.sha256(assets['Game/src/chamber-art.css']).hexdigest() == sources['lanes']['art']['files']['tools/qa/chamber-art-coherence/chamber-art.css']['transferredSha256']
 assert hashlib.sha256(assets['Game/src/chamber-art.js']).hexdigest() == sources['lanes']['art']['files']['tools/qa/chamber-art-coherence/chamber-art.js']['transferredSha256']
-assert sources['namespace']['preview'] == 'republic.compare09.'
-assert sources['namespace']['previousPreviews'] == ['republic.compare08.', 'republic.compare07.', 'republic.compare06.', 'republic.compare05.']
+assert sources['namespace']['preview'] == 'federalis.compare09.'
+assert sources['namespace']['previousPreviews'] == ['federalis.compare08.', 'federalis.compare07.', 'federalis.compare06.', 'federalis.compare05.']
 assert hashlib.sha256(assets['Game/src/opening.css']).hexdigest() == sources['openingC']['files']['opening.css']['sha256']
 assert hashlib.sha256(assets['Game/src/opening.js']).hexdigest() == sources['openingC']['files']['opening.js']['previewSha256']
 assert sources['openingC']['files']['opening.js']['sha256'] == 'c4eb1a9d302a2e99a1537a9a8564ab2ca04a6793ec29fc44d157930cac0acb30'
@@ -58,21 +58,21 @@ assert hashlib.sha256(assets['Game/assets/scenes/legislative-chamber.webp']).hex
 for f in ['Game/src/chamber-adapter.js', 'Game/src/chamber-foundation.css', 'Game/src/chamber-lanes.js', 'Game/src/preview.js', 'Game/src/install.js', 'Game/src/chamber01.css', 'Game/src/chamber-art.css', 'Game/src/chamber-art.js']:
  assert f in assets, f
 assert not any(('old-save.js' in k or 'courts-judicial-classification' in k or 'desktop-security-closure.test' in k) for k in assets)
-assets['READ ME.txt'] = f"""Republic | Chamber integration foundation V5 | {head}
+assets['READ ME.txt'] = f"""Federalis | Chamber integration foundation V5 | {head}
 Extract the entire ZIP once. Open START HERE.html in desktop Chrome or Edge.
 Click a screenshot to enlarge it. Choose Play suggested dark or a preset.
 Use Designs or Alt+G to compare during play without reloading.
 Design groups retained: Opening (Civic/Gazette/Chamber), Navigation, Elections (A/B/C/D/E), Press (Print/Broadcast/C/D), Legislature (Original/M1/M2/A/B), Executive (Original/A/B), Election night (Original/A/B).
 Chamber foundation: scoped tokens and components derived from the approved Opening C; toggle it in Designs under Chamber layer. Original removes every foundation attribute.
 Opening C from exact #266 is byte-locked: opening.css, opening.js and legislative-chamber.webp are unchanged.
-Separate preview slots use republic.compare09 in this browser; your normal saves and earlier previews (compare08, compare07, compare06, compare05) are untouched. Browser quota is shared.
+Separate preview slots use federalis.compare09 in this browser; your normal saves and earlier previews (compare08, compare07, compare06, compare05) are untouched. Browser quota is shared.
 Import copies from Load career, or Designs -> Import previous preview save for compare08/compare07/compare06/compare05 slots.
 Included: exact #281 Election Night runtime, #273 Elections refinement, #274 Legislature with body-only render-bounding, #277 Executive refinement, integrated #284 security closure test/tool delta and #285 carry-decision fix.
 Shared Chamber theme (Claude, PR #287 529e9109) is integrated as Office A Institutional and B Command desk under Chamber themes chamber-a/chamber-b; the standalone pill and local storage key are not loaded. Scene art alternatives (Freebuff 2, PR #289 839fbfa1) are integrated as Elections D/E and Press/Poll Watch C/D with scoped --ch-* token names reconciled. Both alternatives remain review choices; no owner acceptance is inferred.
 Career holdout remains blocked. Internal foundation preview only. No production merge, owner acceptance or production security clearance is claimed.
 See MANIFEST.json for the exact revision, source pins and SHA-256 of every payload file.
 """.encode()
-manifest = dict(schema='republic-graphics-comparison-v5', revision=head, inputs=sources, entry='START HERE.html',
+manifest = dict(schema='federalis-graphics-comparison-v5', revision=head, inputs=sources, entry='START HERE.html',
                 payloadFiles=len(assets) + 1, sha256={k: hashlib.sha256(v).hexdigest() for k, v in assets.items()})
 assets['MANIFEST.json'] = json.dumps(manifest, indent=2).encode()
 dest = Path(sys.argv[1])

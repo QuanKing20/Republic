@@ -1,5 +1,5 @@
 {
-  "schema": "republic-ch65-verify/1",
+  "schema": "federalis-ch65-verify/1",
   "startedAt": "2026-12-18T19:13:36.219Z",
   "method": "Author-collected Playwright Chromium on one Windows machine, offline file://; real clicks/keyboard; axe WCAG A/AA on main content; pixel/state parity vs frozen V8.4.2 and V8.4.4 builds.",
   "captures": [
@@ -5876,9 +5876,9 @@
     },
     "saveReloadExport": {
       "storedKeys": [
-        "republic.compare12.rpmA",
-        "republic.compare12.rpsSet",
-        "republic.compare12.rpsA"
+        "federalis.compare12.rpmA",
+        "federalis.compare12.rpsSet",
+        "federalis.compare12.rpsA"
       ],
       "landed": {
         "menu": true,

@@ -4,7 +4,7 @@ import json
 import os
 import urllib.request
 
-from republic_diagnostics import API, SOURCES, collect_source, hosted_provenance, read_api, read_pin
+from federalis_diagnostics import API, SOURCES, collect_source, hosted_provenance, read_api, read_pin
 
 BRIDGE = "/actions/workflows/kaggle-report-bridge.yml"
 MAIN_RUNS = BRIDGE + "/runs?branch=main&per_page=1"

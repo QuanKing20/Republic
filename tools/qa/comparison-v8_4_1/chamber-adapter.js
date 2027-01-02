@@ -5,7 +5,7 @@
 // scoped attributes/classes it owns, so switching a design back to Original is exact and reversible.
 // Rendering and adapter hooks must not touch game state or draw random numbers (checked in browser evidence).
 const Chamber = (() => {
-  const SCHEMA = "republic.chamber-adapter/1";
+  const SCHEMA = "federalis.chamber-adapter/1";
   // Tokens derived from the approved Opening C (Chamber) reference at exact #266. Future shared theme adapters
   // may override --ch-* tokens in their own namespace; they must not recolor Opening C (.op/.op-C).
   const TOKENS = Object.freeze({
@@ -147,8 +147,8 @@ const Chamber = (() => {
     unmount(root) { if (root.getAttribute("data-ch-theme") === "foundation") root.removeAttribute("data-ch-theme"); }
   });
   // CHAMBER 01 (#287 529e9109): FB1 transfer through the same boundary. CSS is byte-exact from #287 and scoped to
-  // body.chm; the standalone pill and republic.chamber01.mode storage are not loaded (Designs owns switching and
-  // preview storage stays republic.compare09). Both Office alternatives stay selectable; no owner choice is inferred.
+  // body.chm; the standalone pill and federalis.chamber01.mode storage are not loaded (Designs owns switching and
+  // preview storage stays federalis.compare09). Both Office alternatives stay selectable; no owner choice is inferred.
   for (const [id, mode, label] of [["chamber-a", "a", "Chamber 01 · A · Institutional"], ["chamber-b", "b", "Chamber 01 · B · Command desk"]]) {
     registerTheme({
       schema: SCHEMA, id, label, version: "1.0.0", namespace: "ch-chamber01",

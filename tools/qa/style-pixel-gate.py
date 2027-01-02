@@ -32,7 +32,7 @@ vm.runInContext('const hs=(id,k)=>{const x=Math.sin((id+1)*12.9898+k*78.233)*437
 const out=[];for(const k of JSON.parse(process.argv[2]))for(const seed of [17,3,42]){const svg=vm.runInContext('sceneArt('+JSON.stringify(k)+','+seed+')',ctx,{timeout:3000});out.push({k,seed,svg:svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')})}console.log(JSON.stringify(out));'''
 
 def run(root, strict):
-    report={'mode':'pixel-screening-not-semantic-certification','threshold':LIMIT,'normalizedSize':list(SIZE),'negative':[],'painted':[],'status':'blocked','limitations':['Threshold is provisional and specific to Republic decorative environments.','Smooth but suitable artwork can be flagged; noise can fool a flatness metric.','Original artwork and legacy seed 17 informed the threshold. Seeds 3 and 42 are additional variants, not independent art styles.','Passing this screen does not certify the semantic style or visual quality.']}
+    report={'mode':'pixel-screening-not-semantic-certification','threshold':LIMIT,'normalizedSize':list(SIZE),'negative':[],'painted':[],'status':'blocked','limitations':['Threshold is provisional and specific to Federalis decorative environments.','Smooth but suitable artwork can be flagged; noise can fool a flatness metric.','Original artwork and legacy seed 17 informed the threshold. Seeds 3 and 42 are additional variants, not independent art styles.','Passing this screen does not certify the semantic style or visual quality.']}
     out=root/'qa-report'/'visual-style';out.mkdir(parents=True,exist_ok=True)
     try:
         fixtures=json.loads(subprocess.check_output(['node','-e',FIXTURES,str(root/'src'/'scenes.js'),json.dumps(LEGACY)],timeout=30,text=True))

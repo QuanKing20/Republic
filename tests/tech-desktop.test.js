@@ -22,5 +22,5 @@ test("native browser launch accepts only the fixed origin and degrades to manual
 test("repository normal npm and Windows desktop entry point select the same qualified implementation",()=>{
  const fs=require("node:fs"),path=require("node:path"),root=path.resolve(__dirname,".."),pkg=JSON.parse(fs.readFileSync(path.join(root,"package.json"),"utf8"));
  assert.equal(pkg.scripts.start,"node tools/runtime-profile/desktop.cjs");assert.equal(pkg.scripts["game:rollback"],"node tools/runtime-profile/desktop.cjs --rollback");
- assert.match(fs.readFileSync(path.join(root,"START-REPUBLIC.cmd"),"utf8"),/node "%~dp0tools\\runtime-profile\\desktop\.cjs" %\*/);
+ assert.match(fs.readFileSync(path.join(root,"START-FEDERALIS.cmd"),"utf8"),/node "%~dp0tools\\runtime-profile\\desktop\.cjs" %\*/);
 });

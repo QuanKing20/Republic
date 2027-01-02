@@ -10,12 +10,12 @@ console.log(JSON.stringify(out));`;
 test("a saved counterexample is replayed: still failing is reported, fixed or unknown is not", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "props-corpus-")), file = path.join(dir, "props.json");
   fs.writeFileSync(file, JSON.stringify({ cases: [{ prop: "zz-always-fails", value: { bad: "x" } }, { prop: "zz-always-fails", value: {} }, { prop: "esc-safe", value: { t: "<b>&\"'" } }, { prop: "removed-prop", value: {} }] }));
-  const out = JSON.parse(cp.execFileSync(process.execPath, ["-e", code], { env: { ...process.env, REPUBLIC_QA_CORPUS: file }, encoding: "utf8" }));
+  const out = JSON.parse(cp.execFileSync(process.execPath, ["-e", code], { env: { ...process.env, FEDERALIS_QA_CORPUS: file }, encoding: "utf8" }));
   assert.equal(out.loaded, 4, "the corpus file is the one that was read");
   assert.deepEqual(out.failures, [{ prop: "zz-always-fails", why: "boom: x" }], "only the case that still breaks its property is reported");
   assert.equal(out.only, 0, "`only` filters the replay to the named properties");
 });
 test("with no corpus file the replay finds nothing, and the repository says so (the old test passed vacuously)", () => {
-  const out = JSON.parse(cp.execFileSync(process.execPath, ["-e", code], { env: { ...process.env, REPUBLIC_QA_CORPUS: path.join(os.tmpdir(), "no-such-corpus-" + process.pid + ".json") }, encoding: "utf8" }));
+  const out = JSON.parse(cp.execFileSync(process.execPath, ["-e", code], { env: { ...process.env, FEDERALIS_QA_CORPUS: path.join(os.tmpdir(), "no-such-corpus-" + process.pid + ".json") }, encoding: "utf8" }));
   assert.equal(out.loaded, 0); assert.deepEqual(out.failures, []);
 });

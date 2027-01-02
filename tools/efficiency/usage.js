@@ -72,7 +72,7 @@ function fromOtel(payload, mode) {
 function dir(lane) {
   if (!lanes.includes(lane)) throw Error("Unknown usage lane");
   const base = process.env.LOCALAPPDATA || path.join(os.homedir(),".local","state");
-  return path.join(base,"Republic","Efficiency","usage-v1",lane);
+  return path.join(base,"Federalis","Efficiency","usage-v1",lane);
 }
 const filename = /^\d{4}-\d{2}-\d{2}_[a-f0-9-]{36}\.json$/;
 function prune(root, today = Date.now()) {

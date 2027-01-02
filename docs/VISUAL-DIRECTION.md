@@ -1,4 +1,4 @@
-# Republic visual direction
+# Federalis visual direction
 
 Rewritten 2026-12-28 at the owner's request. The December 5 version described painted portraits as the look of the game; that is no longer true. The older text is in the file's Git history. This file says how the game looks now. Scores and faults per screen are in `docs/SCREEN-CHECKLIST.md`.
 

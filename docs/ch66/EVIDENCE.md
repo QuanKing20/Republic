@@ -1,6 +1,6 @@
 # CH66 — Technical evidence
 
-Mission: Republic #65 comment `7850945087`. Branch: `freebuff/chamber-election-lifecycle-1218`. Base: `6ae48a93daba03af8f0d0cbf11e1a2269aa6c9fc` (#352). No production merge.
+Mission: Federalis #65 comment `7850945087`. Branch: `freebuff/chamber-election-lifecycle-1218`. Base: `6ae48a93daba03af8f0d0cbf11e1a2269aa6c9fc` (#352). No production merge.
 
 ## Defects and corrections
 
@@ -79,7 +79,7 @@ Overlay-specific defects (for the CH65 successor; pinned files were not edited):
 - Focused 10-file suite: **130 tests, 130 pass, 0 fail** (`ch66-election-lifecycle`, `campaign-lifecycle`, `career-coverage`, `election-lost-primary`, `m11`, `m6`, `grassroots`, `calendar`, `audit4`, `primary`).
 - Full-suite attempt (`node --test tests/*.test.js`, 242 files): 1,607 tests passed and 2 failed before the runner was stopped after stalling with idle processes; no final suite summary was produced. Failures: (1) `tests/chamber-ch61-consolidated.test.js` "frozen overlay copies match their exact source pins" fails on this Windows checkout because working files have CRLF; the committed LF Git blobs for the tested JS/CSS match the expected SHA-256 pins (`git show HEAD:...`), and no pinned overlay was edited; (2) `tests/m14b-rates-ratecaps.test.js` fails deterministically both in the parallel run and isolated (`customers pay less meanwhile: 12.183093980053652 vs 12.182322983444283`); it is an energy rate-cap simulation and no CH66 change touches energy files, so it is an unrelated pre-existing failure. The full suite did not complete green and is not claimed as a pass.
 - `tests/ch66-election-lifecycle.test.js` has 8 tests: new-cycle no campaign/no signature carry-over; incumbent auto campaign vs defeated legislator; withdrawal leaves no campaign/preserves funds/signatures until cycle end; eliminated next-cycle status text; newcomer Meet voters preview matches outcome; pledge addition disclosure and creator-only initial three-issue limit; old save without petition fields; preview/status purity leaves RNG and save unchanged.
-- Build: 4-step offline build exit 0; entry `index.html` SHA-256 `68a3367e9bde8c6837baba04dec2ce65a2757a6c4f21b4b6b37a08d7c99403ea`; internal ZIP `dist/Republic-Chamber-Consolidated-Internal-1218.zip` 16,523,377 bytes, SHA-256 `5af093e8023151c510d01adebf85de27c636af71c2266d12c928ecef08a4fcb2`; `docs/ch61/package.json` restored, not modified.
+- Build: 4-step offline build exit 0; entry `index.html` SHA-256 `68a3367e9bde8c6837baba04dec2ce65a2757a6c4f21b4b6b37a08d7c99403ea`; internal ZIP `dist/Federalis-Chamber-Consolidated-Internal-1218.zip` 16,523,377 bytes, SHA-256 `5af093e8023151c510d01adebf85de27c636af71c2266d12c928ecef08a4fcb2`; `docs/ch61/package.json` restored, not modified.
 - Audit driver: `--only=negative,overlays,oldsave`, `--only=withdraw`, and full all-phase run all exited 0 with 0 recorded errors; 19 screenshots.
 
 ## Separate findings / not changed

@@ -3,11 +3,11 @@ Exact #459 V7 successor. National Energy comparison and the World History archiv
 
 ## Reproduce
 ```
-python tools/combined/build-v8.py /path/to/CH110.zip ../RepublicUnifiedV8
+python tools/combined/build-v8.py /path/to/CH110.zip ../FederalisUnifiedV8
 node tools/combined/verify-v8.cjs /path/to/CH110.zip
-node tools/combined/v8-reports.cjs ../RepublicUnifiedV8 ../report-shots
+node tools/combined/v8-reports.cjs ../FederalisUnifiedV8 ../report-shots
 ```
-Set Playwright and CHROMIUM_EXECUTABLE per README-v2. Extract once, close older instance, run START-REPUBLIC.cmd with Node 22+; retain same browser/47725 save origin and backups.
+Set Playwright and CHROMIUM_EXECUTABLE per README-v2. Extract once, close older instance, run START-FEDERALIS.cmd with Node 22+; retain same browser/47725 save origin and backups.
 
 ## Qualification
 Actual Chromium desktop Q1 OH/CA careers, six width/scale combinations at 1280/1440/1920 x900 (100/100 or 150/140 interface/text). V7 4/6 and V8 6/6. OH1280 max Energy table exceeded card by 212 physical px and 12 numeric cells were outside; History 131px and four cells. CA1440 max Energy 146px/six cells; History 63px/two cells. All eight metrics zero after. All 50 states available and five map metrics, 15 selections per scenario, six comparison rows and exact displayed source-value/delta agreement for each. Actual keyboard map pick, archive search/no-result/reset, exact event IDs and full save/RNG bytes, no HTTP/page faults. Wide cases retain two reports and six archive filter columns; the two maximum-scale narrow cases intentionally stack, requiring vertical scrolling. Twelve settled screenshots, inspected narrow Energy/History. 142/142 focused Node, both desktop launcher profiles and tamper; previous visual suites not repeated because unrelated paths unchanged. Native Windows and higher-career independent qualification pending. HOURLY #456 and #460 are separate tested proposals, not integrated (no rules edits).

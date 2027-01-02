@@ -4,10 +4,10 @@ Successor of draft #449, exact base e7040072ccc5ffeafce95472a9dd124313805c9c. Co
 ## Build and test
 From this checkout with Node 22+, Python and Git, obtain the exact original CH110 archive identified in README-v2.md.
 ```
-python tools/combined/build-v3.py /path/to/Republic-CH110-Integrated-Desktop.zip ../RepublicUnifiedV3
-node tools/combined/verify-v3.cjs /path/to/Republic-CH110-Integrated-Desktop.zip
+python tools/combined/build-v3.py /path/to/Federalis-CH110-Integrated-Desktop.zip ../FederalisUnifiedV3
+node tools/combined/verify-v3.cjs /path/to/Federalis-CH110-Integrated-Desktop.zip
 ```
-The verification runs all 142 focused cases on the emitted runtime, with the unchanged upstream four new regression files and a VM-only fake-DOM adapter. Browser tests are separate. Run README-v2's restart, save and browser commands on the new output. Launch by extracting once and double-clicking START-REPUBLIC.cmd with Node 22+ on Windows. Port 47725 matches v2; back up saves, fully stop the previous launch before starting this one. ROLLBACK.cmd retains fixes and art, disables worker and retained renderer.
+The verification runs all 142 focused cases on the emitted runtime, with the unchanged upstream four new regression files and a VM-only fake-DOM adapter. Browser tests are separate. Run README-v2's restart, save and browser commands on the new output. Launch by extracting once and double-clicking START-FEDERALIS.cmd with Node 22+ on Windows. Port 47725 matches v2; back up saves, fully stop the previous launch before starting this one. ROLLBACK.cmd retains fixes and art, disables worker and retained renderer.
 
 ## Independent composition results
 - Node 24.24: previous v2 on the 27 newly supplied tests 9 pass/18 fail; v3 27/27; all 142/142 focused cases passed. Same harness, same fixture tests, no acceptance changes. Four upstream fixes: resolved federal budget is not overwritten by NPC rollover (#450); temporary federal taxes expire even if a same-category state tax is changed (#451); return favors owed by the sponsor are assigned to the proper party (#452); a recorded broken vote commitment deducts 8 relationship points once instead of 16 twice (#453). The VM tests include save/load and deterministic replay. Previously incorrect historical records are not silently rewritten.

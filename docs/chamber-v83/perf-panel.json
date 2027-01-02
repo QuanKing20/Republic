@@ -1,5 +1,5 @@
 {
-  "schema": "republic-ch43-perf-panel/1",
+  "schema": "federalis-ch43-perf-panel/1",
   "browser": "159.0.8154.6",
   "viewport": {
     "width": 1440,
@@ -35,7 +35,7 @@
         "kind": "package",
         "packageRoot": "../chamber-v82-coherence/dist/ChamberV82",
         "packageName": "Chamber Consolidated V8.2",
-        "sourcesSchema": "republic-graphics-comparison-v8_2",
+        "sourcesSchema": "federalis-graphics-comparison-v8_2",
         "sourcesSha256": "c4803108c71e099dd28497c5216744366f6548c1c2fe05db97ed79bfba92470c",
         "manifestSchema": null,
         "manifestRevision": null,
@@ -808,9 +808,9 @@
         "kind": "package",
         "packageRoot": "../../Freebuff-PoliticalIntelligence/qa-report/ch43/extract-V83",
         "packageName": "Chamber Consolidated V8.3",
-        "sourcesSchema": "republic-graphics-comparison-v8_3",
+        "sourcesSchema": "federalis-graphics-comparison-v8_3",
         "sourcesSha256": "ac8ef30ddb8a23053189330e9b342ddedeb00d4d1f932502547013dab13836e4",
-        "manifestSchema": "republic-graphics-comparison-v8_3",
+        "manifestSchema": "federalis-graphics-comparison-v8_3",
         "manifestRevision": "a590114d95f8aa10d86bd2da77cf1063d362c894",
         "manifestSha256": "f8e30956d5a6155185d7ece6f73ba3e1fb0ebb76a9c794171903cd82e4638c22",
         "v82Head": "1c7f21ccc2cf7673ad13c6965641998ad5b1553c",

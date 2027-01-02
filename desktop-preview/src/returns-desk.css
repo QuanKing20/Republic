@@ -1,0 +1,74 @@
+/* The campaign studio and congressional directory share the Union desk colors. */
+.rd-pane,.rd-count {
+  background:#0e2031;color:#f8f2de;border:1px solid #52707e;border-radius:8px;
+  margin:10px 0 15px;overflow:hidden;min-width:0;grid-column:1/-1;
+}
+.rd-pane summary,.rd-count summary{
+  display:flex;align-items:center;gap:16px;cursor:pointer;list-style:none;
+  background:linear-gradient(115deg,#172e43,#203a51 60%,#102131);
+  padding:0 16px;color:#fff0d3;min-height:52px;
+}
+.rd-pane summary::-webkit-details-marker,.rd-count summary::-webkit-details-marker{display:none}
+.rd-pane summary:after,.rd-count summary:after{content:"+";color:#ffda91;font:25px/1 Georgia}
+.rd-pane[open] summary:after,.rd-count[open] summary:after{content:"−"}
+.rd-pane summary:focus-visible,.rd-count summary:focus-visible,.rd-member:focus-visible,.rd-practice:focus-visible{
+  outline:3px solid #ffda91!important;outline-offset:-4px!important
+}
+.rd-pane .rd-scene,.rd-count .rd-scene{display:block;flex:none;width:clamp(150px,17vw,247px);height:auto}
+.rd-pane summary b,.rd-count summary b{display:block;font:700 clamp(17px,1.55vw,23px)/1.15 Georgia,serif;color:#fff3d9}
+.rd-pane summary small,.rd-count summary small,.rd-member small{
+  display:block;text-transform:uppercase;font:700 11px/1.45 system-ui;letter-spacing:1px;color:#ffda91
+}
+.rd-value{margin-left:auto;font:600 14px/1.3 system-ui;color:#ddebf3;text-align:right}
+.rd-body{padding:16px;border-top:1px solid #40607c}
+.rd-flex,.rd-pair,.rd-sessions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rd-flex>div:first-child{flex:2 1 240px}
+.rd-body :is(p,span),.rd-copy p{color:#d0dfe9;margin:3px 0;font:14px/1.45 system-ui}
+.rd-body b,.rd-body h4{color:#fff0cf}
+.rd-body h4{margin:0 0 7px;font:700 17px/1.2 Georgia}
+.rd-pane .rd-body h3{color:#f5c981;margin:15px 0 10px}
+.rd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr));gap:14px}
+.rd-grid>div{border-top:1px solid #355168;padding-top:9px}
+#main-content .rd-body button.rd-member.s{
+  flex:1 1 118px;padding:10px 12px;text-align:left;min-width:0;border-radius:5px;
+  color:#f8f1df;background:#1c3549!important;border:1px solid #526c80!important;box-shadow:none!important;
+  font:600 15px/1.4 system-ui;white-space:normal;overflow-wrap:anywhere;cursor:pointer;
+}
+#main-content .rd-body button.rd-member.s:hover{background:#335470!important}
+.rd-body button.rd-member small{font-size:10px}
+.rd-bloc span{display:block}
+.rd-meter{height:8px;position:relative;background:#526678;border-radius:4px;margin-top:8px}
+.rd-meter i{display:block;height:100%;border-radius:4px}
+.rd-meter:after{content:"";position:absolute;left:50%;top:-4px;height:16px;width:2px;background:#ffe1ab}
+.rd-sessions i {display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font:bold 16px Georgia;border:1px solid #7192a4;color:#fff2dc}
+.rd-sessions i.ready{background:#81dbc8;color:#101c29}
+.rd-body button.rd-practice{background:#f8cd82;color:#0b1b29;padding:12px 16px;font-weight:700;border-radius:5px}
+.rd-body button.rd-practice:disabled{background:#c7d0d5;color:#1b2937;opacity:1}
+.nv-a .rd-count{margin:14px 0 8px;flex:none;width:auto;border:0;border-radius:0;background:#0d1a2a}
+.nv-a .rd-count summary {min-height:44px;background:#0d1a2a}
+.nv-a .rd-count .rd-scene{width:168px}
+.rd-tape{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;padding:12px}
+.rd-tape>div{border:1px solid #4f677d;border-top:3px solid var(--desk-tone,#f4c673);padding:10px;background:#112132;border-radius:4px}
+.rd-tape small{color:#c0dbe8;font:600 12px/1.4 system-ui}
+.rd-tape b{display:block;color:#fff3d9;font:700 17px/1.5 Georgia}
+.rd-tape i{display:block;border-top:4px solid var(--desk-tone);margin-top:6px}
+.rd-work{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:14px;padding-top:9px;border-top:1px solid #416278}
+.rd-work b{display:block;text-transform:uppercase;letter-spacing:1px;font:700 11px/1.5 system-ui;color:#ffda91}
+.rd-work span{flex:1 1 150px}
+.rd-body button.rd-member[data-side] span{padding:2px 5px;font:700 11px system-ui;border-radius:3px;color:#091725;background:#dfd3ad}
+.rd-body button.rd-member[data-side=D] span{background:#8cc5ff}
+.rd-body button.rd-member[data-side=R] span{background:#ffa18f}
+.rd-tape p{grid-column:1/-1;color:#d0dfea;margin:2px}
+@media(max-width:800px){
+ .rd-pane summary,.rd-count summary{gap:8px;padding:6px 9px}
+ .rd-pane .rd-scene,.nv-a .rd-count .rd-scene{width:110px}
+ .rd-value{font-size:12px}
+}
+@media(max-width:540px){
+ .rd-pane summary,.rd-count summary{flex-wrap:wrap}
+ .rd-pane summary>span:first-of-type,.rd-count summary>span:first-of-type{flex:1 1 130px}
+ .rd-pane .rd-scene,.nv-a .rd-count .rd-scene{width:88px}
+ .rd-body{padding:10px}
+}
+
+.nv-a .rd-count summary small{text-transform:none;letter-spacing:.01em;font-size:13px}

@@ -1,8 +1,9 @@
 "use strict";
+const comparisonRoot = require("../tools/qa/historical-chamber.cjs").historicalRoot();
 // CH43 — V8.3 chart and accessibility corrections contract tests (comparison overlay; production source untouched).
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
 const { newGame } = require("./harness.js");
-const root = path.join(__dirname, "..");
+const root = comparisonRoot;
 const dir82 = path.join(root, "tools/qa/comparison-v8_2"), dir83 = path.join(root, "tools/qa/comparison-v8_3");
 const read = p => fs.readFileSync(p, "utf8");
 const css = read(path.join(dir83, "chamber-v83-charts.css"));

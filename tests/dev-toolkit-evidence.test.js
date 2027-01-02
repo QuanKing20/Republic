@@ -7,7 +7,7 @@ const fs = require("node:fs"), path = require("node:path"), os = require("node:o
 const { load, verify, digestOf } = require("../tools/dev/eval/provenance");
 const ROOT = path.resolve(__dirname, "..");
 
-const tmp = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), "republic-evidence-")); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d; };
+const tmp = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), "federalis-evidence-")); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d; };
 const git = (cwd, ...a) => cp.execFileSync("git", ["-c", "user.email=t@example.invalid", "-c", "user.name=t", ...a], { cwd, encoding: "utf8" });
 
 test("the committed record covers every case and its digest is recomputable", () => {

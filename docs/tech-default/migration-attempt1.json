@@ -17,12 +17,12 @@
     "bytes": 1042649,
     "hash": "e0fb1eaf27ab607e98b73ed172cec3eeb2fa433ab6773609a633433cde6629d3",
     "storageKeys": [
-      "republic.compare12.rpm1",
-      "republic.compare12.rpmA",
-      "republic.compare12.rps1",
-      "republic.compare12.rpsA",
-      "republic.compare12.rpsLast",
-      "republic.compare12.rpsSet"
+      "federalis.compare12.rpm1",
+      "federalis.compare12.rpmA",
+      "federalis.compare12.rps1",
+      "federalis.compare12.rpsA",
+      "federalis.compare12.rpsLast",
+      "federalis.compare12.rpsSet"
     ]
   },
   "failure": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /untouched|damaged|could not be read/. Input:\n\n'Isolated transaction lab · IndexedDB · Export/import files only · No pending writes'\n"

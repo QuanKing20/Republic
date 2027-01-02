@@ -26,7 +26,7 @@ const ROLES = ["pres", "gov", "obs", "em"], WIDTHS = [1280, 1440, 1920, 2560];
 
 test("the comparison ran, and every goal it states passed", () => {
   const p = json(DIR + "/polish.json");
-  assert.equal(p.schema, "republic.art.executive-polish/2");
+  assert.equal(p.schema, "federalis.art.executive-polish/2");
   assert.deepEqual(p.fails, [], "the comparison has unmet goals: " + JSON.stringify(p.fails));
   assert.equal(p.passes, p.jobs.length, "a job is neither pass nor fail");
   assert.ok(p.jobs.length >= 300, "the comparison is too small to mean anything: " + p.jobs.length + " jobs");
@@ -198,7 +198,7 @@ test("the design carries the repairs, not only the measurements", () => {
 });
 
 test("the comparison can fail: pointing it at one side twice is rejected", t => {
-  const dir = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "republic-polish-"));
+  const dir = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "federalis-polish-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const out = path.join(dir, "polish-negative");
   const r = spawnSync(process.execPath, [path.join(ROOT, "tools/qa/art-director/executive-polish.js")], {

@@ -1,4 +1,4 @@
-# Python packages for Republic's GPU-assisted art tools (portrait generation, tools/portraits_ai/ on the art branch).
+# Python packages for Federalis's GPU-assisted art tools (portrait generation, tools/portraits_ai/ on the art branch).
 # Installed by scripts/windows/setup-python-gpu.ps1 into .venv-gpu with the CUDA 12.8 PyTorch index.
 # RTX 5070 Laptop GPU (Blackwell, sm_120) needs PyTorch 2.7 or newer built for CUDA 12.8 or newer.
 # Versions are a set known to work together as of PyTorch 2.7; they were NOT installed or run on the owner's laptop by the author

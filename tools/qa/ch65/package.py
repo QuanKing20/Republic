@@ -1,7 +1,7 @@
 """Package the CH65 consolidated desktop comparison build into one extraction ZIP.
 
 Usage: python tools/qa/ch65/package.py
-Output: dist/Republic-Consolidated-Desktop-Internal-1218.zip and docs/ch65/package.json.
+Output: dist/Federalis-Consolidated-Desktop-Internal-1218.zip and docs/ch65/package.json.
 Clearly labeled INTERNAL COMPARISON — NOT AN APPROVED RELEASE. No production source is included beyond the
 game copy already built by tools/qa/ch65/build.js; original branches, gates and saves are untouched.
 """
@@ -21,8 +21,8 @@ def put(z, name, data):
 
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / 'dist' / 'ChamberV845'
-ZIP = ROOT / 'dist' / 'Republic-Consolidated-Desktop-Internal-1218.zip'
-TOP = 'Republic-Consolidated-Desktop-Internal-1218'
+ZIP = ROOT / 'dist' / 'Federalis-Consolidated-Desktop-Internal-1218.zip'
+TOP = 'Federalis-Consolidated-Desktop-Internal-1218'
 DOC = ROOT / 'docs' / 'ch65' / 'package.json'
 sha = lambda b: hashlib.sha256(b).hexdigest()
 if not (SRC / 'Game' / 'index.html').exists():
@@ -43,7 +43,7 @@ for p in sorted(SRC.rglob('*')):
 readme = (ROOT / 'tools' / 'qa' / 'ch65' / 'PACKAGE-README.txt').read_text(encoding='utf8')
 sums_txt = '\n'.join(sums) + '\n'
 manifest = {
-    'schema': 'republic-ch65-package/1',
+    'schema': 'federalis-ch65-package/1',
     'label': 'INTERNAL COMPARISON — NOT AN APPROVED RELEASE',
     'branch': 'freebuff/consolidated-desktop-comparison-1218',
     'base': 'bcaaafd0f857ba99747239e6de187e2673faaf83',

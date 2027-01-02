@@ -42,7 +42,7 @@ function sheet(name, title, subtitle, rows, cols = 2) {
     await p.close(); fs.rmSync(tmp, { force: true });
     manifest.push({ sheet: file + ".jpg", panels: rows.length, bytes: fs.statSync(path.join(OUT, file + ".jpg")).size });
   }
-  fs.writeFileSync(path.join(OUT, "shots.json"), JSON.stringify({ schema: "republic-ch65-shots/1", generated: new Date().toISOString(), sheets: manifest, captures: caps.length }, null, 2) + "\n");
+  fs.writeFileSync(path.join(OUT, "shots.json"), JSON.stringify({ schema: "federalis-ch65-shots/1", generated: new Date().toISOString(), sheets: manifest, captures: caps.length }, null, 2) + "\n");
   await b.close();
   console.log(manifest.map(x => `${x.sheet} ${x.panels} panels ${x.bytes} bytes`).join("\n"));
 })().catch(e => { console.error(e.stack || e); process.exit(1); });

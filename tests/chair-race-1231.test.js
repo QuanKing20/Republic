@@ -21,3 +21,19 @@ test("out of office nobody is asked about the chair, the card leaves the desk, a
 test("a race whose candidates have all lost the majority ends without a winner", () => {
   const run = race(); run('G.ld.SH.maj=G.ld.SH.maj==="R"?"D":"R";STY.chr.step(CR)'); assert.equal(run("CR.open"), 0); assert.equal(run("CR.d.win==null"), true);
 });
+test("a sole candidate cannot back a departed rival or claim a favor", () => {
+  const run = race();
+  run("CR.d.cand=[0]");
+  assert.ok(run('sxAskOf(CR).opts.find(o=>o.id==="back").lock'));
+  const before=run("JSON.stringify([CR.d,G.dl])");
+  assert.equal(run('sxDo(CR.id,"back")'),"");
+  assert.equal(run("JSON.stringify([CR.d,G.dl])"),before);
+  assert.ok(run('sxAskOf(CR).opts.some(o=>o.id==="ign"&&!o.lock)'));
+});
+test("a current chair rival can still be backed once", () => {
+  const run=race();
+  assert.ok(run('!sxAskOf(CR).opts.find(o=>o.id==="back").lock'));
+  run('sxDo(CR.id,"back")');
+  assert.equal(run("CR.d.bk"),1);
+  assert.equal(run("CR.d.sup[CR.d.cand[0]]"),.15);
+});

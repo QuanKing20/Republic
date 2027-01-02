@@ -46,7 +46,7 @@ s=rep(s,'ui:a.includes("--ui")','ui:!a.includes("--no-ui")')
 s=rep(s,'options: --sync --ui --power=partition OR --power=scalar','options: --sync --no-ui --power=partition OR --power=scalar OR --power=hybrid')
 f.write_text(s)
 (root/"START-TECH-EXPERIMENTAL.cmd").write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\nnode START-TECH.cjs --power=hybrid\r\npause\r\n')
-(root/"START-TECH.txt").write_text("""REPUBLIC DEFAULT-QUALIFICATION CANDIDATE — NOT PRODUCTION
+(root/"START-TECH.txt").write_text("""FEDERALIS DEFAULT-QUALIFICATION CANDIDATE — NOT PRODUCTION
 Extract the entire ZIP once. Double-click START-TECH.cmd to run.
 Default: retained interface renderer and background IndexedDB saves; original arithmetic.
 Open printed http://127.0.0.1:47722 URL in a dedicated test browser profile.
@@ -60,16 +60,16 @@ Wait for pending writes; if save fails, export or save to another slot.
 All existing comparison launchers/assets retained. Historical manifests describe their original stages.
 No new services, network API, or fees. No production merge.
 """)
-(root/"TECH-DEFAULT-MANIFEST.json").write_text(json.dumps({"schema":"republic.tech-default/1","input":build["input"],"default":{"ui":True,"worker":True,"power":"off"},"receipts":{k:sha(v.read_bytes()) for k,v in {"atlas":atlas,"perf":perf,"migration":migration}.items()},"files":{str(f.relative_to(root)):sha(f.read_bytes()) for f in sorted(root.rglob("*")) if f.is_file()}},indent=2)+"\n")
+(root/"TECH-DEFAULT-MANIFEST.json").write_text(json.dumps({"schema":"federalis.tech-default/1","input":build["input"],"default":{"ui":True,"worker":True,"power":"off"},"receipts":{k:sha(v.read_bytes()) for k,v in {"atlas":atlas,"perf":perf,"migration":migration}.items()},"files":{str(f.relative_to(root)):sha(f.read_bytes()) for f in sorted(root.rglob("*")) if f.is_file()}},indent=2)+"\n")
 with zipfile.ZipFile(out,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
  for f in sorted(root.rglob("*")):
   assert not f.is_symlink()
   if f.is_file():
-   key="Republic-Default-Qualification/"+f.relative_to(root).as_posix();assert not key.endswith(".zip")
+   key="Federalis-Default-Qualification/"+f.relative_to(root).as_posix();assert not key.endswith(".zip")
    info=zipfile.ZipInfo(key,date_time=(2026,12,19,22,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16
    z.writestr(info,f.read_bytes())
 with zipfile.ZipFile(out) as z:
  assert z.testzip() is None
  for f in root.rglob("*"):
-  if f.is_file():assert z.read("Republic-Default-Qualification/"+f.relative_to(root).as_posix())==f.read_bytes()
+  if f.is_file():assert z.read("Federalis-Default-Qualification/"+f.relative_to(root).as_posix())==f.read_bytes()
  print(len(z.namelist()),out.stat().st_size,sha(out.read_bytes()))

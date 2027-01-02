@@ -7,7 +7,7 @@ const run=s=>vm.runInContext(s,ctx);
 run('render=()=>{}');
 const cases=[["OH","D",7],["OH","R",19],["TX","R",43],["TX","D",55],["CA","D",17],["CA","R",71],["NE","R",43],["AL","D",95]];
 for(const [st,pt,sd] of cases){
- run('newGame('+JSON.stringify({st,pt,sd,ix:-40,se:'comp',nm:'Republic browser QA',start:'office',pri:['edu','hlt']})+');G.intro=0;MN.on=0');
+ run('newGame('+JSON.stringify({st,pt,sd,ix:-40,se:'comp',nm:'Federalis browser QA',start:'office',pri:['edu','hlt']})+');G.intro=0;MN.on=0');
  for(let q=0;q<2;q++){
   if(q)run('tick()');
   const o=JSON.parse(run(`JSON.stringify((()=>{const ms=members(pch()),f=ms.map(m=>pfPick(m)?.i),files=ms.map(m=>pfFile(m)),before=JSON.stringify(G.pf75),s=saveText(),ok=loadText(s);return {q:G.n.q,n:ms.length,d:f.length-new Set(f).size,gap:f.filter(x=>!x).length,files,stable:ok&&before===JSON.stringify(G.pf75),stats:pid75Stats(),err:P75.err}})())`));

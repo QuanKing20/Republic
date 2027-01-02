@@ -160,7 +160,7 @@ const careers = CAREERS.filter(c => !only || only.includes(c.name)).map(c => qua
 const runs = careers.map(c => { const r = play(c); const m = measure(r); return { m, errors: r.errors }; });
 const failed = runs.filter(r => !r.m.accepted || r.errors.length);
 const out = {
-  schema: "republic.experience/1",
+  schema: "federalis.experience/1",
   careers: runs.map(r => r.m),
   totals: {
     careers: runs.length,

@@ -3,7 +3,7 @@
 // label; keep the original assertions and update only the affected UI drivers.
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),os=require("node:os"),cp=require("node:child_process"),assert=require("node:assert/strict");
-const temp=fs.mkdtempSync(path.join(os.tmpdir(),"republic-ch110-save-")),root=path.resolve(__dirname,"../..");
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),"federalis-ch110-save-")),root=path.resolve(__dirname,"../..");
 try{
  const out=path.join(temp,"game");
  fs.cpSync(path.resolve(process.argv[2]),out,{recursive:true});

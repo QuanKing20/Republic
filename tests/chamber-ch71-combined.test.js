@@ -1,7 +1,8 @@
 "use strict";
+const {root:comparisonRoot,brand} = require("../tools/qa/historical-chamber.cjs").comparison();
 // CH71: combined CH70 successor integration, isolated outputs, package pin reliability and save-evidence renewal.
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), cp = require("node:child_process"), crypto = require("node:crypto");
-const ROOT = path.join(__dirname, "..");
+const ROOT = comparisonRoot;
 const read = p => fs.readFileSync(path.join(ROOT, p), "utf8").replace(/\r\n/g, "\n");
 const sha = b => crypto.createHash("sha256").update(b).digest("hex");
 const { requirePin } = require("../tools/qa/ch73/gate-lib");
@@ -17,10 +18,10 @@ test("CH71 pins base CH68 and CH70, keeps earlier pins, and does not modify prod
   requirePin(ROOT, "37e070bf14bc53ca61661eef3a16fde43b0700d5", { fetch: true });
   // CH76 successor imports the documented CH69/CH74 runtime delta; index.html and assets remain untouched and
   // no other production source may change.
-  const changed = cp.execFileSync("git", ["diff", "--name-only", "37e070bf14bc53ca61661eef3a16fde43b0700d5", "--", "src"], { cwd: ROOT }).toString().trim().split(String.fromCharCode(10)).filter(Boolean).sort();
+  const changed = cp.execFileSync("git", ["-C", comparisonRoot, "diff", "--name-only", "37e070bf14bc53ca61661eef3a16fde43b0700d5", "--", "src"], { cwd: ROOT }).toString().trim().split(String.fromCharCode(10)).filter(Boolean).sort();
   const allowed = ["src/alliance.js", "src/art.js", "src/courts.js", "src/econ.js", "src/economy.js", "src/energy.js", "src/exec.js", "src/justice.js", "src/lg-floor.css", "src/office.js", "src/policy.js", "src/politics.js", "src/sim.js", "src/stories.js", "src/story.js", "src/util.js"];
   assert.deepEqual(changed, allowed, "production source differs from the documented CH69/CH74 runtime delta");
-  assert.equal(cp.execFileSync("git", ["diff", "--name-only", "37e070bf14bc53ca61661eef3a16fde43b0700d5", "--", "index.html", "assets"], { cwd: ROOT }).toString().trim(), "", "index.html/assets changed");
+  assert.equal(cp.execFileSync("git", ["-C", comparisonRoot, "diff", "--name-only", "37e070bf14bc53ca61661eef3a16fde43b0700d5", "--", "index.html", "assets"], { cwd: ROOT }).toString().trim(), "", "index.html/assets changed");
 });
 
 test("isolated outputs: CH67 V846, CH70 standalone V846-CH70, CH68 V847, CH71 V848", () => {
@@ -76,7 +77,7 @@ test("CH71 pin preflight is fail-closed, bounded, hash-checks pinned blobs, and 
   assert.match(w, /GIT_NO_LAZY_FETCH: "1"/);
   const pre = w.indexOf("Pin preflight"); const build = w.indexOf("Build CH65 layer"); const pack = w.indexOf("upload-artifact"); const tests = w.indexOf("Focused CH71");
   assert.ok(pre > 0 && pre < build && build < pack && pack < tests, "workflow step order");
-  assert.match(w, /dist\/Republic-CH71-Combined-CH70-1218\.zip/);
+  assert.ok(w.includes("dist/"+brand+"-CH71-Combined-CH70-1218.zip"));
 });
 
 test("save-integrity evidence is genuine, names the changed sim.js blob, and the run can reject failures", () => {
@@ -84,7 +85,7 @@ test("save-integrity evidence is genuine, names the changed sim.js blob, and the
   const blob = f => { const b = Buffer.from(read(f).replace(/\r\n/g, "\n")); return crypto.createHash("sha1").update("blob " + b.length + "\0").update(b).digest("hex"); };
   assert.equal(ev.source["src/sim.js"].gitBlob, blob("src/sim.js"), "save evidence was not measured on the current sim.js");
   assert.notEqual(ev.source["src/sim.js"].gitBlob, "db8477969eee74b98b8a75a15688785060f7c92a", "historical pre-CH66 sim.js blob is still attached to the current tree");
-  assert.equal(ev.schema, "republic.save.gov-integrity/1");
+  assert.equal(ev.schema, brand.toLowerCase() + ".save.gov-integrity/1");
   assert.deepEqual(ev.rejects, []); assert.equal(ev.summary.maxDiff, 0);
   assert.match(ev.head, /^[0-9a-f]{40}$/);
   assert.match(src, /check\(identical && row\.loadedDiffs === 0/); assert.match(src, /G\.me\.dst=\{ar:'inner',dl:4\.5/);
@@ -96,7 +97,7 @@ test("save-integrity evidence is genuine, names the changed sim.js blob, and the
 
 test("CH71 manifest and package receipts agree with the tree when present", { skip: !fs.existsSync(path.join(ROOT, "docs/ch71/manifest.json")) }, () => {
   const m = JSON.parse(read("docs/ch71/manifest.json"));
-  assert.equal(m.schema, "republic-ch71-combined-ch70/1");
+  assert.equal(m.schema, brand.toLowerCase() + "-ch71-combined-ch70/1");
   assert.equal(m.label, "INTERNAL COMPARISON — NOT AN APPROVED RELEASE");
   assert.equal(m.branch, "freebuff/ch71-combined-ch70-1218");
   assert.equal(m.base.commit, "37e070bf14bc53ca61661eef3a16fde43b0700d5");

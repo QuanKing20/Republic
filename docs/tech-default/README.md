@@ -2,7 +2,7 @@
 Exact parent #415 `0681cdfdc72d4f2acd4375cc8bf0eb7cad0adde1` all five applicable hosted checks succeeded (tests 50548060530, Windows 50548060449, QA 50548060460, repository-audit 50548060463, visual-studio 50548060683). #413 and #414 all five applicable passed; #412 four passed. Independent acceptance and production integration remain pending. No production merge.
 
 ## Playable candidate
-Library `libfile_5b1bf2d095b8819192eaf99e974de796`, Republic-Default-Qualification.zip, 19,655,141 bytes, SHA256 `671607e8d4c3477a23355d650077be951c6e568c7d779dba1b19513db44cb4b6`. Single ordinary ZIP, exact CRC and 906 members verified; byte-identical rebuild. Default retained renderer + worker-backed isolated IDB, original deterministic power. Dedicated 127.0.0.1:47722, no automatic migration, test profile only. Double-click START-TECH.cmd. Rollback `node START-TECH.cjs --no-ui --sync`, optional `--power=hybrid`, `--power=scalar`, `--power=partition`. Old 47721 package unaffected. Read START-TECH.txt. Actual extraction, launcher defaults, wizard, 10 real career actions/Q1, Continue and same-origin rollback: identical full hash, no browser error (default-smoke.json). Historical stage manifests preserved; TECH-DEFAULT-MANIFEST.json binds current allowlist/member inventory and three evidence hashes.
+Library `libfile_5b1bf2d095b8819192eaf99e974de796`, Federalis-Default-Qualification.zip, 19,655,141 bytes, SHA256 `671607e8d4c3477a23355d650077be951c6e568c7d779dba1b19513db44cb4b6`. Single ordinary ZIP, exact CRC and 906 members verified; byte-identical rebuild. Default retained renderer + worker-backed isolated IDB, original deterministic power. Dedicated 127.0.0.1:47722, no automatic migration, test profile only. Double-click START-TECH.cmd. Rollback `node START-TECH.cjs --no-ui --sync`, optional `--power=hybrid`, `--power=scalar`, `--power=partition`. Old 47721 package unaffected. Read START-TECH.txt. Actual extraction, launcher defaults, wizard, 10 real career actions/Q1, Continue and same-origin rollback: identical full hash, no browser error (default-smoke.json). Historical stage manifests preserved; TECH-DEFAULT-MANIFEST.json binds current allowlist/member inventory and three evidence hashes.
 
 ## Performance and correctness — exact package, local Linux Chromium
 * Hybrid combines two exact algorithms (scalar DD on bounded cache misses + cheap-path bypass). 92,392 SameValue comparisons including special values/evictions; 8,192-entry limit. Four controlled careers, 24 actual tick calls each in four balanced modes (384 calls; 96 four-way full normalized state samples, starts match, no differences); not manual live gameplay, controlled fixtures. OH medians raw 46.5ms / partition 51 / scalar 49 / hybrid 47; TX 39 /39 /36 /37; NY 45 /43.5 /40 /40.5; CA 44 /43 /40 /42.5. No mode meets prespecified >=3% median improvement for every career, <=5% p95 regression and <=10% heap increase. No arithmetic default. Performance run on build v1; migration change only in v2 and storage disabled for perf; identical util SHA `6ad162a6fa23020b25fb1732a6561ec2a4c3ef5c7f1351f1ce674dce9d7dbd81`. All case rows/means/heap in perf.json.
@@ -15,11 +15,11 @@ Compared and ported against exact five #415 Git blobs (not replacing visually di
 ## Reproduction
 Node 24.24.0 / Playwright / local Chromium; explicit test profiles. Input pin #415 ZIP. For perf run build without save import changes by using historical perf-build.json pins; current builder uses same util, with bounded import patch, so storage-disabled perf comparable. Re-run current candidate if desired.
 ```sh
-python tools/qa/tech-default/build.py Republic-Integrated-Technology-Lab.zip candidate
+python tools/qa/tech-default/build.py Federalis-Integrated-Technology-Lab.zip candidate
 node tools/qa/tech-default/perf.cjs candidate perf.json
 node tools/qa/tech-default/migration.cjs old-extracted candidate docs/tech-next/natural-walk.json migration.json
 node tools/qa/tech-default/atlas.cjs candidate docs/tech-next/natural-walk.json atlas.json
-python tools/qa/tech-default/release.py candidate release atlas.json perf.json migration.json Republic-Default-Qualification.zip
+python tools/qa/tech-default/release.py candidate release atlas.json perf.json migration.json Federalis-Default-Qualification.zip
 python tools/qa/tech-default/gate-test.py candidate atlas.json perf.json migration.json
 node tools/qa/tech-default/default-smoke.cjs release docs/tech-next/natural-walk.json default-smoke.json
 node --test tests/tech-default-source.test.js

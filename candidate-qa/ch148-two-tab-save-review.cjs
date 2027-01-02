@@ -34,7 +34,7 @@ async function idle(p) { await p.waitForFunction(() => typeof SB !== "undefined"
 async function settle(p) { await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); }
 async function installRawIdb(p) {
   await p.addInitScript(() => {
-    window.__rawGet = k => new Promise((res, rej) => { const r = indexedDB.open("republic-careers-v1", 1); r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains("slots")) r.result.createObjectStore("slots"); }; r.onerror = () => rej(r.error); r.onsuccess = () => { const db = r.result, g = db.transaction("slots", "readonly").objectStore("slots").get(k); g.onsuccess = () => { const v = g.result === undefined ? null : g.result; db.close(); res(v); }; g.onerror = () => { db.close(); rej(g.error); }; }; });
+    window.__rawGet = k => new Promise((res, rej) => { const r = indexedDB.open("federalis-careers-v1", 1); r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains("slots")) r.result.createObjectStore("slots"); }; r.onerror = () => rej(r.error); r.onsuccess = () => { const db = r.result, g = db.transaction("slots", "readonly").objectStore("slots").get(k); g.onsuccess = () => { const v = g.result === undefined ? null : g.result; db.close(); res(v); }; g.onerror = () => { db.close(); rej(g.error); }; }; });
   });
 }
 async function startCareer(p, cfg) {
@@ -80,7 +80,7 @@ async function reloadAndContinue(p) {
   const pkg = packageState(root);
   assert.equal(pkg.inventoryPinValid, true, "package inventory pin valid");
   assert.equal(pkg.staleInventoryEntries.length, 0, "no stale inventory entries: " + pkg.staleInventoryEntries.slice(0, 5).join(", "));
-  const out = { schema: "republic.ch148.two-tab-save-review/1", testedHead: opt("head") || null, root, package: pkg, generatedAt: new Date().toISOString(), platform: process.platform, node: process.version, results: {} };
+  const out = { schema: "federalis.ch148.two-tab-save-review/1", testedHead: opt("head") || null, root, package: pkg, generatedAt: new Date().toISOString(), platform: process.platform, node: process.version, results: {} };
   const server = await startDesktop(root);
   const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), "ch148-twotab-"));
   let ctx = null;

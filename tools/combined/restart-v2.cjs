@@ -1,13 +1,13 @@
 "use strict";
 // Actual launcher process, real browser storage, and real process restart on the fixed save origin.
 const fs=require("node:fs"),os=require("node:os"),path=require("node:path"),cp=require("node:child_process"),assert=require("node:assert/strict"),crypto=require("node:crypto"),{chromium}=require("playwright");
-const [rootArg,traceArg,outArg]=process.argv.slice(2),root=path.resolve(rootArg),out=path.resolve(outArg),c=JSON.parse(fs.readFileSync(traceArg)).cases[0],origin="http://127.0.0.1:47725",profileDir=fs.mkdtempSync(path.join(os.tmpdir(),"republic-desktop-profile-")),r={platform:process.platform,node:process.version,launches:[],states:[],errors:[],workerRequests:0};
+const [rootArg,traceArg,outArg]=process.argv.slice(2),root=path.resolve(rootArg),out=path.resolve(outArg),c=JSON.parse(fs.readFileSync(traceArg)).cases[0],origin="http://127.0.0.1:47725",profileDir=fs.mkdtempSync(path.join(os.tmpdir(),"federalis-desktop-profile-")),r={platform:process.platform,node:process.version,launches:[],states:[],errors:[],workerRequests:0};
 const sha=s=>crypto.createHash("sha256").update(s).digest("hex"),delay=ms=>new Promise(r=>setTimeout(r,ms));
 let child,context;
 function record(){fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,JSON.stringify(r,null,2))}
 async function start(rollback=false){
- const args=["--no-open",...(rollback?["--rollback"]:[])],entry=process.platform==="win32"?"START-REPUBLIC.cmd":"tools/runtime-profile/desktop.cjs";
- const p=process.platform==="win32"?cp.spawn("cmd.exe",["/d","/s","/c","START-REPUBLIC.cmd "+args.join(" ")],{cwd:root,windowsVerbatimArguments:true,windowsHide:true,stdio:["ignore","pipe","pipe"]}):cp.spawn(process.execPath,[path.join(root,entry),...args],{cwd:root,stdio:["ignore","pipe","pipe"]});
+ const args=["--no-open",...(rollback?["--rollback"]:[])],entry=process.platform==="win32"?"START-FEDERALIS.cmd":"tools/runtime-profile/desktop.cjs";
+ const p=process.platform==="win32"?cp.spawn("cmd.exe",["/d","/s","/c","START-FEDERALIS.cmd "+args.join(" ")],{cwd:root,windowsVerbatimArguments:true,windowsHide:true,stdio:["ignore","pipe","pipe"]}):cp.spawn(process.execPath,[path.join(root,entry),...args],{cwd:root,stdio:["ignore","pipe","pipe"]});
  child=p;let log="",err="";p.stdout.on("data",b=>log+=b);p.stderr.on("data",b=>err+=b);p.on("error",e=>err+=e.message);
  const deadline=Date.now()+45000;
  while(!log.includes("Snapshot ")){if(p.exitCode!==null||err||Date.now()>deadline)throw Error("Launcher failed: "+log+err);await delay(100)}

@@ -1,6 +1,6 @@
 {
-  "schema": "republic-ch68-combined-successor/1",
-  "name": "Republic Combined Successor Candidate CH68 (internal)",
+  "schema": "federalis-ch68-combined-successor/1",
+  "name": "Federalis Combined Successor Candidate CH68 (internal)",
   "label": "INTERNAL COMPARISON — NOT AN APPROVED RELEASE",
   "branch": "freebuff/ch68-combined-successor-1218",
   "base": {
@@ -69,7 +69,7 @@
   },
   "ch67Layer": {
     "inherited": {
-      "schema": "republic-ch67-overlay/1",
+      "schema": "federalis-ch67-overlay/1",
       "pin": "54a32f6c80e8f57573a4ba5810e571878ca22ff5",
       "pr": 354,
       "branch": "claude/chamber-stories-lawbook-1218",

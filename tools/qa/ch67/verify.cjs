@@ -49,7 +49,7 @@ async function readLaws(p) {
   });
 }
 (async () => {
-  const b = await chromium.launch(), R = { schema: "republic-ch67-verify/1", defaultOff: [], parity: [], laws: [], lawsSearch: [], stories: [], actions: [], transitions: [], sizes: [], keyboard: [], axe: [], emptyStates: [], failures: [], errors: 0, shots: 0 };
+  const b = await chromium.launch(), R = { schema: "federalis-ch67-verify/1", defaultOff: [], parity: [], laws: [], lawsSearch: [], stories: [], actions: [], transitions: [], sizes: [], keyboard: [], axe: [], emptyStates: [], failures: [], errors: 0, shots: 0 };
   const ONLY = process.env.ONLY || "", doChecks = ONLY !== "shots", doShots = ONLY !== "checks";
   const fail = (what, d) => R.failures.push({ what, ...d });
   // ---------- default off, parity, laws classification, search/filter, stories contents (3 seeds, sparse and populated)

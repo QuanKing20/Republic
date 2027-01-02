@@ -1,5 +1,5 @@
 "use strict";
-// REPUBLIC VISUAL STUDIO — representative gameplay, measured, in one page.
+// FEDERALIS VISUAL STUDIO — representative gameplay, measured, in one page.
 //
 // The owner reviews art in a gallery: a painting on a dark page, next to a number. That is not where the art lives. A
 // painted room is seen inside the editorial banner, under a caption, behind a scrim, below a dark bar. A portrait is seen

@@ -326,7 +326,7 @@ const legView = (() => {
     return `<div class="lgs lgs-M2${live ? " is-meeting" : ""}" data-lg="paper" data-ch="${ch}">
       <article class="lg2-sheet">
         <header class="lg2-mast">
-          <div class="lg2-rule-top"><span>Republic · legislative record</span><span>No. ${no} · ${E(dt())}</span></div>
+          <div class="lg2-rule-top"><span>Federalis · legislative record</span><span>No. ${no} · ${E(dt())}</span></div>
           <h2>Order Paper</h2>
           <div class="lg2-under"><span>${E(CHN[ch])} · ${E(place())}</span><span>${st.M.length} seats · ${maj} majority ${Math.max(st.d, st.M.length - st.d)}–${Math.min(st.d, st.M.length - st.d)}</span></div>
           <p class="lg2-session">Sitting · ${billsIn(ch).length} bill${billsIn(ch).length === 1 ? "" : "s"} on the paper · ${divisionCount(ch)} division${divisionCount(ch) === 1 ? "" : "s"} recorded · printed for the use of members</p>

@@ -1,7 +1,8 @@
 "use strict";
+const {root:comparisonRoot,brand} = require("../tools/qa/historical-chamber.cjs").comparison();
 // CH76: qualified combined successor — CH73 package/keyboard + full CH69/CH74 corrected runtime.
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), os = require("node:os"), path = require("node:path"), cp = require("node:child_process"), crypto = require("node:crypto");
-const ROOT = path.join(__dirname, "..");
+const ROOT = comparisonRoot;
 const read = p => fs.readFileSync(path.join(ROOT, p), "utf8").replace(/\r\n/g, "\n");
 const sha = b => crypto.createHash("sha256").update(b).digest("hex");
 const lfSha = p => sha(Buffer.from(fs.readFileSync(path.join(ROOT, p)).toString("utf8").replace(/\r\n/g, "\n"), "utf8"));
@@ -49,7 +50,7 @@ test("CH76 pins CH73 base, preserves CH73/CH71/CH70/CH67 files and imports the f
   assert.match(b, /no nested ZIP in candidate/); assert.doesNotMatch(b, /writeFileSync\(path\.join\(ROOT, "src"/);
   assert.match(b, /function rPower|rPickTop|rShuffle/); assert.match(b, /CH66 elect\(\) mechanics present/);
   // Exact production delta in this branch: only the 16 corrected runtime files, no index/assets changes.
-  const changed = cp.execFileSync("git", ["diff", "--name-only", BASE, "--", "src", "index.html", "assets"], { cwd: ROOT }).toString().trim().split(/\r?\n/).filter(Boolean).sort();
+  const changed = cp.execFileSync("git", ["-C", comparisonRoot, "diff", "--name-only", BASE, "--", "src", "index.html", "assets"], { cwd: ROOT }).toString().trim().split(/\r?\n/).filter(Boolean).sort();
   assert.deepEqual(changed, Object.keys(RUNTIME).sort(), "production source delta is not exactly the CH69/CH74 runtime set");
   for (const [f, h] of Object.entries(RUNTIME)) assert.equal(lfSha(f), h, "runtime blob differs from donor: " + f);
   // Historical pinned layers are untouched in the tree.
@@ -80,8 +81,8 @@ test("CH76 layer preserves 26 modes, all-off default, CH73 keyboard overlay and 
 
 test("CH76 package is independent, single-extraction and the gate builds the genuine corrected chain", () => {
   const p = read("tools/qa/ch76/package.py"), g = read("tools/qa/ch76/ci-package-gate.js"), pre = read("tools/qa/ch76/pin-preflight.js");
-  assert.match(p, /Republic-CH76-Qualified-Combined-1219/); assert.match(p, /dist\/ChamberV850/); assert.match(p, /docs\/ch76/);
-  assert.match(p, /republic-ch76-package\/1/); assert.match(p, /Build stale: output runtime blob does not match corrected runtime/);
+  assert.ok(p.includes(brand+"-CH76-Qualified-Combined-1219")); assert.match(p, /dist\/ChamberV850/); assert.match(p, /docs\/ch76/);
+  assert.ok(p.includes(brand.toLowerCase()+"-ch76-package/1")); assert.match(p, /Build stale: output runtime blob does not match corrected runtime/);
   assert.match(p, /Extracted package runtime blob mismatch/); assert.match(p, /Nested ZIP is not allowed/); assert.match(p, /len\(runtime\) != 16/);
   assert.match(g, /baseCh73|0083e09ecdfc7b814cdbf8e7ca2107d84df38b62/); assert.match(g, /tools\/qa\/ch76\/pin-preflight\.js", "--fetch"/);
   assert.match(g, /tools\/qa\/ch76\/build\.js", "--force"/); assert.match(g, /tools\/qa\/ch76\/package\.py/); assert.match(g, /checkOne\("ch76"\)/);
@@ -92,7 +93,11 @@ test("CH76 package is independent, single-extraction and the gate builds the gen
   assert.equal(bc.commits.length, 59); assert.ok(bc.commits.includes("b6bdc24106ea62252ac7df640f6f5ddd7d3a37aa"));
   assert.doesNotMatch(g + pre, /x-access-token|ghp_|github_pat_|Authorization:/);
   const w = read(".github/workflows/test.yml");
-  assert.match(w, /tests\/chamber-ch76\\\.test\\\.js/); assert.match(w, /node tools\/qa\/ch76\/ci-package-gate\.js --prepare/);
+  assert.match(w, /tests\/chamber-ch76\\\.test\\\.js/);
+  if (brand === "Federalis") {
+    assert.ok(w.includes("node tools/qa/historical-chamber.cjs --prepare"));
+    assert.ok(w.includes("node tools/qa/historical-chamber.cjs --check"));
+  } else assert.match(w, /node tools\/qa\/ch76\/ci-package-gate\.js --prepare/);
   assert.match(w, /node tools\/qa\/ch73\/ci-package-gate\.js --prepare/);
   assert.match(w, /tests\/chamber-\(ch71-combined\|ch73\)\\\.test\\\.js/);
   const wf = read(".github/workflows/ch76-qualified-combined.yml");
@@ -126,7 +131,7 @@ test("CH76 gate fails closed on missing pin/package and fetches an earlier pin i
 test("CH76 manifest and package receipts agree with the tree, every changed runtime blob and the single ZIP", () => {
   const m = JSON.parse(read("docs/ch76/manifest.json")), p = JSON.parse(read("docs/ch76/package.json"));
   const dm = JSON.parse(read("dist/ChamberV850/CH76-MANIFEST.json"));
-  assert.equal(m.schema, "republic-ch76-qualified-combined/1"); assert.equal(dm.schema, m.schema);
+  assert.equal(m.schema, brand.toLowerCase() + "-ch76-qualified-combined/1"); assert.equal(dm.schema, m.schema);
   assert.equal(m.label, "INTERNAL COMPARISON — NOT AN APPROVED RELEASE"); assert.equal(m.branch, "freebuff/ch76-qualified-combined-1219");
   assert.equal(m.base.commit, BASE); assert.equal(m.modes.length, 26); assert.equal(m.launcher.modes, 26);
   assert.equal(m.files["LAUNCH.html"], sha(Buffer.from(read("tools/qa/ch76/LAUNCH.html"), "utf8")));
@@ -137,15 +142,15 @@ test("CH76 manifest and package receipts agree with the tree, every changed runt
     assert.equal(m.correctedRuntime.files[f].matchesProduction, true); assert.equal(m.correctedRuntime.files[f].matchesDelta, true);
     assert.equal(lfSha(f), h, "tree runtime blob " + f);
   }
-  assert.equal(p.schema, "republic-ch76-package/1"); assert.equal(p.base, BASE); assert.equal(p.modes, 26);
+  assert.equal(p.schema, brand.toLowerCase() + "-ch76-package/1"); assert.equal(p.base, BASE); assert.equal(p.modes, 26);
   assert.equal(p.badFiles, 0); assert.equal(p.nestedZips, 0); assert.equal(p.verifiedExtractionFiles, p.files);
   assert.equal(Object.keys(p.runtimeFiles).length, 16);
   const z = path.join(ROOT, p.zip);
-  assert.ok(fs.existsSync(z), "CH76 package ZIP missing: " + p.zip + " (run node tools/qa/ch76/ci-package-gate.js --prepare)");
+  assert.ok(fs.existsSync(z), "CH76 package ZIP missing: " + p.zip + " (run node tools/qa/historical-chamber.cjs --prepare)");
   const zb = fs.readFileSync(z);
   assert.equal(sha(zb), p.sha256); assert.equal(zb.length, p.bytes);
   assert.equal(verifyPackage(ROOT, p.zip, p.sha256, p.bytes).ok, true);
-  const entries = storedZip(zb), top = "Republic-CH76-Qualified-Combined-1219/";
+  const entries = storedZip(zb), top = brand + "-CH76-Qualified-Combined-1219/";
   assert.equal(entries.size, p.entries, "ZIP entries differ from local header count");
   assert.equal([...entries.keys()].filter(n => /\.zip$/i.test(n)).length, 0, "nested ZIP inside package");
   for (const [f, h] of Object.entries(RUNTIME)) {
@@ -159,7 +164,7 @@ test("CH76 manifest and package receipts agree with the tree, every changed runt
 
 test("CH76 browser receipt: corrected runtime loaded, 26 modes, real keyboard/action parity, seating and four desktop sizes", () => {
   const v = JSON.parse(read("docs/ch76/verify.json"));
-  assert.equal(v.schema, "republic-ch76-verify/1"); assert.equal(v.entry, "dist/ChamberV850/Game/index.html");
+  assert.equal(v.schema, brand.toLowerCase() + "-ch76-verify/1"); assert.equal(v.entry, "dist/ChamberV850/Game/index.html");
   assert.equal(v.entrySha256, lfSha("dist/ChamberV850/Game/index.html"));
   assert.equal(v.oldFinderTabPresses, 135); assert.deepEqual(v.failures, []);
   assert.equal(v.rows.length, 12); assert.equal(v.keyboard.length, 6); assert.equal(v.parity.length, 12);

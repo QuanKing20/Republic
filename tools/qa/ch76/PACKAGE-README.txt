@@ -1,4 +1,4 @@
-Republic — CH76 Qualified Combined Candidate (internal comparison)
+Federalis — CH76 Qualified Combined Candidate (internal comparison)
 ===================================================================
 INTERNAL COMPARISON CANDIDATE — NOT AN APPROVED RELEASE.
 No production merge, no default change, no release approval, no owner acceptance.

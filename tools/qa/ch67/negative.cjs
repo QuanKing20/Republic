@@ -5,7 +5,7 @@
 const fs = require("fs"), path = require("path"), { chromium } = require("playwright"), fx = require("../ch63/fixture.cjs");
 const root = path.resolve("dist/ChamberV845/Game"), out = process.argv[2] || "docs/ch67/negative.json";
 (async () => {
-  const b = await chromium.launch(), R = { schema: "republic-ch67-negative/1", controls: [] };
+  const b = await chromium.launch(), R = { schema: "federalis-ch67-negative/1", controls: [] };
   for (const v of ["A", "B"]) {
     const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }), p = await ctx.newPage();
     await p.goto("file://" + root + "/index.html?look=dusk&theme=foundation&ch67l=" + v); await p.waitForTimeout(250);

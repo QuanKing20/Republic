@@ -25,7 +25,7 @@ test("duration-balanced plans preserve the exact cases on every shard count",()=
 });
 
 test("assembly refuses missing, duplicate, foreign and damaged proof before writing output",t=>{
-  const root = fs.mkdtempSync(path.join(os.tmpdir(),"Republic shards with spaces "));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(),"Federalis shards with spaces "));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   const proof = {schema:1,commit:"a".repeat(40),tree:"b".repeat(40),seed:D.SEED,node:process.version,run:"9",attempt:"1"};
   const ctx = {proof,stamp:"exact",shards:D.balance(jobs,2)};

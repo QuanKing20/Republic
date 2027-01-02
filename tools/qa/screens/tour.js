@@ -5,7 +5,22 @@ const OUT=process.env.OUT||"shots",ONLY=(process.env.ONLY||"").split(",").filter
 const only=id=>!ONLY.length||ONLY.some(o=>o.endsWith("*")?id.startsWith(o.slice(0,-1)):id===o);
 const log=fs.createWriteStream(OUT+"/log-"+process.pid+".txt",{flags:"a"});const say=(...a)=>{console.log(...a);log.write(a.join(" ")+"\n")};
 async function snap(s,id){const p=s.p;if(!only(id))return;
- const save=async(w,h,suf)=>{await p.setViewportSize({width:w,height:h});await L.settle(p,350);await p.screenshot({path:`${OUT}/${id}-${suf}.png`,timeout:60000})};
+ // Keep incidental hover previews out of static reviews. Intentional hover cases live in rare.js.
+ await p.mouse.move(2,2);
+ const save=async(w,h,suf)=>{await p.setViewportSize({width:w,height:h});await L.settle(p,350);
+  // Keep the reviewed controls in frame after a width change.
+  const anchor={"draft-filing-sheet":".dfconf","draft-loaded":".draft-analysis","draft-analysis":".draft-analysis","draft-rejected-text":".draft-analysis","press-search-empty":"input[type=search]"}[id];
+  if(anchor)await p.locator(anchor).first().evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}),null,{timeout:1500}).catch(()=>{});
+ if(id==="night-president-result"){
+   const track=p.locator(".nva-tally").first(), bounds=await track.boundingBox();
+   const shares=await track.evaluate(el=>[...el.children].map(c=>[+c.style.flexGrow,c.getBoundingClientRect().width]));
+   const sum=shares.reduce((acc,row)=>acc+row[0],0);
+   if(!bounds||!sum||shares.some(([value,pixels])=>Math.abs(pixels-bounds.width*value/sum)>1))throw Error("Vote bar does not match the results");
+   say("vote widths",w,JSON.stringify(shares));
+  }
+ if(id==="start-settings-layouts")await p.evaluate(()=>document.querySelector(".set-keys")?.scrollIntoView({block:"start",behavior:"instant"}));
+ await p.waitForFunction(()=>![...document.querySelectorAll("[data-chx]:not([data-done])")].some(e=>e.offsetParent),null,{timeout:15000}).catch(()=>say(id,"forecast still pending"));
+ await p.screenshot({animations:"disabled",path:`${OUT}/${id}-${suf}.png`,timeout:60000})};
  try{await save(1440,900,"1440");
  const m=await p.evaluate(()=>{const vis=e=>e.offsetParent!==null||getComputedStyle(e).position==="fixed";const sc=[...document.querySelectorAll("*")].filter(e=>e.scrollHeight>e.clientHeight+24&&/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.clientHeight>200&&vis(e)).map(e=>[e.className||e.tagName,e.scrollHeight,e.clientHeight]);
   const de=document.documentElement;let small=0,n=0;const root=document.querySelector("[role=dialog]")||document.querySelector("main.view")||document.body;for(const e of root.querySelectorAll("*")){if([...e.childNodes].some(c=>c.nodeType===3&&c.textContent.trim())&&vis(e)){n++;if(parseFloat(getComputedStyle(e).fontSize)<12)small++}}
@@ -36,10 +51,16 @@ async start(){const s=await L.boot();await snap(s,"start-title-new");
  await ev(s,()=>{MN.ask=null;MN.v="load";MN.importError="That save is damaged. Your current game is safe.";render()});await snap(s,"start-import-error");
  await ev(s,()=>{SB.busy="Saving your career";render()});await snap(s,"start-busy");await ev(s,()=>{SB.busy="";MN.v="bye";render()});await snap(s,"start-goodbye");
  await ev(s,()=>{MN.on=0;render();Preview.open()});await snap(s,"start-designs");await s.close()},
-...Object.fromEntries(["citizen","organizer","legislator","governor","president","senator"].map(r=>["role_"+r,async()=>{const s=await L.boot();await L.career(s.p,r);await L.adv(s.p,3);
+...Object.fromEntries(["citizen","organizer","legislator","governor","president","senator"].map(r=>["role_"+r,async()=>{const s=await L.boot();await L.career(s.p,r);
+ const early=r==="governor"||r==="president";
+ if(early){
+  await L.adv(s.p,1);
+  for(const t of ["Office","Executive"]){await go(s,t);await snap(s,t.toLowerCase()+"-"+r)}
+ }
+ await L.adv(s.p,early?2:3);
  const all=await ev(s,()=>TABS.map(t=>t[0]));
  const tabs=r==="citizen"||r==="president"||r==="legislator"?all:r==="governor"?["Office","Stories","Elections","Executive","Legislature","Draft","Courts","Economy","State","Justice","History"]:["Office","Elections","Stories","Legislature"];
- for(const t of tabs){await go(s,t);await snap(s,`${t.toLowerCase()}-${r}`)}
+ for(const t of tabs){if(early&&(t==="Office"||t==="Executive"))continue;await go(s,t);await snap(s,`${t.toLowerCase()}-${r}`)}
  const sub=async(id,t,f)=>{if(!only(id))return;await go(s,t,f);await snap(s,id)};
  if(r==="legislator"){
   await sub("economy-nation","Economy","ESUB='ov'");await sub("economy-state","Economy","ESUB='st'");await sub("economy-federal-budget","Economy","ESUB='fed'");
@@ -55,7 +76,7 @@ async start(){const s=await L.boot();await snap(s,"start-title-new");
   await go(s,"Legislature","CHV='SH'");await ev(s,()=>{const b=G.bills.find(b=>b.ch==="SH");HM="b"+b.id;render()});await snap(s,"chamber-whip-count");
   await ev(s,()=>{HM="party";const b=G.bills.find(b=>b.ch==="SH");G.foc=b.id;render()});await snap(s,"chamber-bill-open");
   await go(s,"Draft");await ev(s,()=>{starterUse(0)});await snap(s,"draft-loaded");await ev(s,()=>an());await snap(s,"draft-analysis");
-  await ev(s,()=>{DRC=1;render()});await snap(s,"draft-filing-sheet");await ev(s,()=>{DRC=0;TXT="Make everyone happy forever. Raise the minimum wage by $2.";an()});await snap(s,"draft-rejected-text");await ev(s,()=>{TXT="";DR=null;render()});await snap(s,"draft-blank");
+  await ev(s,()=>{dfReview()});await snap(s,"draft-filing-sheet");await ev(s,()=>{DRC=0;TXT="Make everyone happy forever. Raise the minimum wage by $2.";an()});await snap(s,"draft-rejected-text");await ev(s,()=>{TXT="";DR=null;render()});await snap(s,"draft-blank");
   await ev(s,()=>{starterUse(0);an();DRC=1;try{intro()}catch(e){}});await go(s,"Legislature");await ev(s,()=>{const b=G.bills.find(b=>b.sp&&b.sp.id===0);if(b){G.foc=b.id;CHV=b.ch}render()});await snap(s,"chamber-own-bill");
   await go(s,"Office");await ev(s,()=>openPro(0));await snap(s,"pop-own-dossier");
   await ev(s,()=>openPro(G.ld.SH.lead||members("SH")[3].id));await snap(s,"pop-colleague-dossier");
@@ -71,7 +92,7 @@ async start(){const s=await L.boot();await snap(s,"start-title-new");
  }
  if(r==="citizen"){await go(s,"Elections","cdAsk('seat')");await snap(s,"elections-declare");await ev(s,()=>openPro(0));await snap(s,"pop-citizen-dossier")}
  if(r==="governor"||r==="president"){const ex=await ev(s,()=>[...document.querySelectorAll(".x")].length);
-  await go(s,"Executive");await snap(s,"executive-"+r);const T=await s.p.evaluate(()=>[...document.querySelectorAll("main.view [role=tab]")].map(b=>b.id||b.innerText));say("exec tabs",JSON.stringify(T));
+  await go(s,"Executive");const T=await s.p.evaluate(()=>[...document.querySelectorAll("main.view [role=tab]")].map(b=>b.id||b.innerText));say("exec tabs",JSON.stringify(T));
   for(const t of T.filter(t=>/^xgt-/.test(t))){await go(s,"Executive",`xgGo('${t.slice(4)}')`);await snap(s,`executive-${r}-${t.slice(4)}`)}
   await go(s,"Executive");await ev(s,()=>document.querySelectorAll("main.view details").forEach(d=>d.open=true));await snap(s,`executive-${r}-all-open`);
   const lv=r==="governor"?"S":"F";await ev(s,()=>{for(const b of G.bills)if(b.st!=="desk"){}});
@@ -100,5 +121,5 @@ async layouts(){const s=await L.boot();await L.career(s.p,"legislator");await L.
  for(const [k,t,n] of [["lg","Legislature",5],["elx","Elections",6],["ofx","Office",6]])for(let v=0;v<n;v++){if(v===base[k])continue;const okv=await ev(s,([k,v])=>k==="elx"?v<RKN.length:k==="ofx"?v<DKN.length:true,[k,v]);if(!okv)continue;await set(k,v);await go(s,t);await snap(s,`old-${t.toLowerCase()}-${v}`);await set(k,base[k])}
  for(let v=0;v<3;v++){if(v===base.nat)continue;await set("nat",v);for(const t of ["State","Economy","Energy","Justice","History"]){await go(s,t);await snap(s,`old-${t.toLowerCase()}-nat${v}`)}}await set("nat",base.nat);
  for(let v=0;v<3;v++){if(v===(+base.shell||0))continue;await set("shell",v);await go(s,"Office");await snap(s,"old-shell-"+v)}await set("shell",base.shell||0);await s.close();
- const g=await L.boot();await L.career(g.p,"governor");await L.adv(g.p,3);await ev(g,()=>stSet("ex2",1));await go(g,"Executive");await snap(g,"old-executive-desk");await g.close()}};
+ const g=await L.boot();await L.career(g.p,"governor");await L.adv(g.p,3);await ev(g,()=>{stSet("exg","");stSet("ex2",1)});await go(g,"Executive");await snap(g,"old-executive-desk");await g.close()}};
 (async()=>{const w=process.argv.slice(2);for(const k of w.length?w:Object.keys(parts)){try{await parts[k]()}catch(e){say(k,"PART FAIL",e.stack.slice(0,400))}}process.exit(0)})();

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 "use strict";
-// Republic quality inspection: one command, three depths.
+// Federalis quality inspection: one command, three depths.
 //   node tools/qa/qa.js quick      ~30 s   static checks, 8 short careers, determinism, migrations      (pull requests)
 //   node tools/qa/qa.js full       ~5 min  every strategy x 6 states, 40 quarters, GUI sweep, fuzz/soak   (before merging a milestone)
 //   node tools/qa/qa.js long       hours   40-year careers, 50-year idle worlds, GUI at all sizes        (nightly / manual)
@@ -47,8 +47,8 @@ async function distributedFull() {
       !["no-gui","no-perf","no-gpu-check"].every(k=>opt[k]===true) || opt["fail-on"]!=="high" ||
       (opt.jobs!==undefined && !/^(?:[1-9]|1[0-6])$/.test(opt.jobs))) throw Error("Distributed full requires the fixed full simulation acceptance contract");
   const isCI = process.env.GITHUB_ACTIONS === "true";
-  const run = isCI ? process.env.GITHUB_RUN_ID : process.env.REPUBLIC_SIM_RUN;
-  const attempt = isCI ? process.env.GITHUB_RUN_ATTEMPT : process.env.REPUBLIC_SIM_ATTEMPT;
+  const run = isCI ? process.env.GITHUB_RUN_ID : process.env.FEDERALIS_SIM_RUN;
+  const attempt = isCI ? process.env.GITHUB_RUN_ATTEMPT : process.env.FEDERALIS_SIM_ATTEMPT;
   const context = () => DIST.contract(ROOT,plan("full",opt),Number(opt.shards),opt.timings,run,attempt);
   const ctx = context(), out = path.resolve(opt.out);
   const matches = next => JSON.stringify(ctx.proof)===JSON.stringify(next.proof);

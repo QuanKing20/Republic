@@ -75,7 +75,7 @@ for (const n of ["chamber-ch70.css", "chamber-ch70.js"]) {
   ch70Files["src/" + n] = { sha256: sha(local), bytes: local.length };
 }
 const ch70Inherited = {
-  schema: "republic-ch70-overlay/1", pin: PINS.ch70, pr: 358, branch: "claude/project-thread-9ar445 (claude/ch70-chamber-history-1218)",
+  schema: "federalis-ch70-overlay/1", pin: PINS.ch70, pr: 358, branch: "claude/project-thread-9ar445 (claude/ch70-chamber-history-1218)",
   base: PINS.ch67, role: "Chamber A/B and History A/B desktop designs; default off; controls are production controls moved, not rebuilt",
   overlay: ch70Files, switches: "?ch70c=A|B|off (Chamber, Alt+Shift+Y), ?ch70h=A|B|off (History, Alt+Shift+U)", default: "off",
   provisionalPreference: "CH70 Chamber B and History A preferred provisionally as part of the full-play combination; all variants retained and default stays off",
@@ -135,8 +135,8 @@ const rules = [
 for (const [label, ok] of rules) if (!ok) fail("compatibility rule failed: " + label);
 
 const manifest = {
-  schema: "republic-ch71-combined-ch70/1",
-  name: "Republic Combined CH70 Successor Candidate CH71 (internal)",
+  schema: "federalis-ch71-combined-ch70/1",
+  name: "Federalis Combined CH70 Successor Candidate CH71 (internal)",
   label: "INTERNAL COMPARISON — NOT AN APPROVED RELEASE",
   branch: "freebuff/ch71-combined-ch70-1218",
   base: { commit: PINS.baseCh68, pr: 357, role: "CH68 combined successor candidate (CH65 layers + CH66 mechanics + CH67 workspaces + phase-label fixes)" },

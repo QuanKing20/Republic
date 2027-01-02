@@ -56,7 +56,7 @@ jobs:
       - run: node tools/qa/visual-audit.js --calibrate --out=qa-report/gameplay-art/calibration
       - run: node tools/qa/gui/gameplay-art-preview.js
         env:
-          REPUBLIC_VIEW_PROFILE: desktop
+          FEDERALIS_VIEW_PROFILE: desktop
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

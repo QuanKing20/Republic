@@ -139,7 +139,8 @@
       menuWasOpen = true;
     } else if (menuWasOpen) {
       menuWasOpen = false;
-      restore(menuOpener);
+      // Loading a career or resuming can already have placed focus in the new shell.
+      if (!document.activeElement || document.activeElement === document.body) restore(menuOpener);
       menuOpener = null;
     }
   }

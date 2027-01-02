@@ -5,7 +5,7 @@ const {newGame} = require("./desktop-hourly-harness");
 for (const program of ["train", "tax"]) {
   test(program + " renewal quotes the current price and charges it once after reload", () => {
     const {run} = newGame("MI", "D", 721);
-    run('G.off=1; G.n.q=25; indTick(); let t=G.sx.st.find(s=>s.k==="sec"); G.S.MI.res=2000; sxAsk(t,0); let initial=sxRes("MI")');
+    run('G.off=1; syncSeat(); G.n.q=25; indTick(); let t=G.sx.st.find(s=>s.k==="sec"); G.S.MI.res=2000; sxAsk(t,0); let initial=sxRes("MI")');
     assert.ok(run('sxDo(t.id,"'+program+'")'));
     const first = run('initial-sxRes("MI")');
     assert.ok(run('loadText(JSON.stringify({G,R,v:SAVE_VER}))'));

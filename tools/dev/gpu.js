@@ -8,7 +8,7 @@
 //   node tools/dev/gpu.js release-models
 //   node tools/dev/gpu.js sweep
 //
-// A lease is advisory: it stops two Republic jobs from sharing the card. Ownership is a real, long-lived process id -
+// A lease is advisory: it stops two Federalis jobs from sharing the card. Ownership is a real, long-lived process id -
 // a lease written by a one-shot CLI command would be stale the moment that command exits, so `acquire` refuses to run
 // without one. The lease file is created exclusively (open with O_EXCL), so two jobs starting at once cannot both win.
 // Nothing here kills a process it did not start, and nothing is taken from a card that is genuinely in use: a running
@@ -18,7 +18,7 @@ const { DIRS, ensure, redact } = require("./paths");
 const { snapshot, ollamaPs, run: sh } = require("./probe");
 
 const LEASE = path.join(DIRS.locks, "gpu.json");
-const COMFY_PORT = +process.env.REPUBLIC_COMFY_PORT || 8188;
+const COMFY_PORT = +process.env.FEDERALIS_COMFY_PORT || 8188;
 const alive = pid => { try { process.kill(pid, 0); return true } catch (e) { return e.code === "EPERM" } };
 
 function readLease() {

@@ -1,5 +1,5 @@
 @echo off
-title Republic QA - development status
+title Federalis QA - development status
 cd /d "%~dp0.."
 powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\windows\qa-lab.ps1" -Task status
 echo.

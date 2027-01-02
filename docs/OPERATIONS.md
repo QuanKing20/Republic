@@ -1,4 +1,4 @@
-# Republic operations: phase 1
+# Federalis operations: phase 1
 
 > [Permanent owner directive and team handbook](OWNER-DIRECTIVE.md) is the canonical cross-agent policy. This file describes the operating implementation and historical measurements; consult current reports for status. The handbook's cost, thermal, safe-checkpoint handoff and merge policies apply to all operations.
 
@@ -9,7 +9,7 @@ This branch adds an owner-invoked coordinator; it is NOT an installed background
 In PowerShell 5.1, from the clean main checkout:
 
 ```powershell
-Set-Location "$HOME\Projects\Republic"
+Set-Location "$HOME\Projects\Federalis"
 git status --short
 git branch --show-current
 git pull --ff-only origin main
@@ -28,7 +28,7 @@ node tools/orchestrator/run.js run --qa=full --art-start=11 --art-through=12
 
 Owner policy: always default to --max-temp=0, disabling only the portrait factory software cooling pauses. Never set a positive cap unless the owner explicitly requests it. Leave OEM/NVIDIA hardware protections intact.
 
-The established Python environment and D:\Documents\Republic\Run-Portraits.py launcher are reused. No GPU job is started by plan. Heavy QA and art run sequentially to avoid invalidating performance measurements. The QA lab selects the CPU worker count; no fixed override. Existing GPU work is checked before starting heavy stages, and the next stage is refused if RAM is low. These heuristics are not a guarantee against all competing work; avoid running another heavy program during the baseline.
+The established Python environment and D:\Documents\Federalis\Run-Portraits.py launcher are reused. No GPU job is started by plan. Heavy QA and art run sequentially to avoid invalidating performance measurements. The QA lab selects the CPU worker count; no fixed override. Existing GPU work is checked before starting heavy stages, and the next stage is refused if RAM is low. These heuristics are not a guarantee against all competing work; avoid running another heavy program during the baseline.
 
 ## Progress and stopping
 

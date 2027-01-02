@@ -28,19 +28,19 @@ jobs:
       - name: Preserve exact parent save portrait assignments
         shell: bash
         run: |
-          git worktree add --detach ../republic-parent HEAD^
-          node candidate-qa/studio-2025-cross-save.cjs ../republic-parent/desktop-preview desktop-preview
+          git worktree add --detach ../federalis-parent HEAD^
+          node candidate-qa/studio-2025-cross-save.cjs ../federalis-parent/desktop-preview desktop-preview
       - name: Native allocation parity and scale
         run: node candidate-qa/portrait-ranking-2025-parity.cjs desktop-preview portrait-ranking-native.json
       - name: Install pinned Playwright in runner temporary directory
         shell: bash
         run: |
-          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
-          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          npm install --prefix "$RUNNER_TEMP/federalis-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/federalis-browser/node_modules" >> "$GITHUB_ENV"
           if [ "$RUNNER_OS" = "Linux" ]; then
-            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+            node "$RUNNER_TEMP/federalis-browser/node_modules/playwright/cli.js" install --with-deps chromium
           else
-            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install chromium
+            node "$RUNNER_TEMP/federalis-browser/node_modules/playwright/cli.js" install chromium
           fi
       - name: Actual Chromium allocation parity and scale
         run: node candidate-qa/portrait-ranking-2025-browser.cjs desktop-preview portrait-ranking-browser.json

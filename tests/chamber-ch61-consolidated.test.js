@@ -16,7 +16,7 @@ test("frozen overlay copies match their exact source pins", () => {
   const expected = {
     "tools/qa/ch61/ch57/chamber-ch57-people.js": "2e9c9126fe5fd3f58f7882e1950cd3303ea2cce2c384578a07e4e7853fe83032",
     "tools/qa/ch61/ch57/chamber-ch57-people.css": "298577931507ea29d031cd6974c928557413742113da6d93a7d5e43bcc7205ac",
-    "tools/qa/ch61/ch57/catalog-v2.json": "7dffb4f2cdc1035c1eb74d00639f2ef26298262d317422dfd00d7233ca207b77",
+    "tools/qa/ch61/ch57/catalog-v2.json": "b79b56fef0ec6245cef8f88b90d46f4e4348c96cd8010586b608c45c0b4e7a81",
     "tools/qa/ch61/ch56/raceview.js": "bd570db8d13bb6f8bce00632fe28b74485c57f78700ba3db29016e31bcbedc32",
     "tools/qa/ch61/ch56/deskview.js": "95203221a5871381b1deb0dd33f445d186ecd1760b137944a24cfab75f14d7a9",
     "tools/qa/ch61/ch56/ch56.css": "c908b7200e9e0e44d878e40a717e65773ba9698c298ab17afaa860c27b8820c5"
@@ -103,7 +103,7 @@ test("committed CH61 evidence manifests are present, labeled internal and match 
   const mf = path.join(ROOT, "docs/ch61/manifest.json");
   assert.equal(fs.existsSync(mf), true, "docs/ch61/manifest.json missing");
   const m = JSON.parse(fs.readFileSync(mf, "utf8"));
-  assert.equal(m.schema, "republic-ch61-consolidated-comparison/1");
+  assert.equal(m.schema, "federalis-ch61-consolidated-comparison/1");
   assert.equal(m.label, "INTERNAL COMPARISON — NOT AN APPROVED RELEASE");
   assert.equal(m.base.head, BASE);
   assert.equal(m.sourcePins.ch57R1.pin, CH57); assert.equal(m.sourcePins.ch56.pin, CH56); assert.equal(m.sourcePins.ch51V841.pin, CH51);
@@ -120,7 +120,7 @@ test("CH61 package metadata records one extraction ZIP, checksum and internal-on
   const f = path.join(ROOT, "docs/ch61/package.json");
   assert.equal(fs.existsSync(f), true, "docs/ch61/package.json missing");
   const p = JSON.parse(fs.readFileSync(f, "utf8"));
-  assert.equal(p.schema, "republic-ch61-package/1");
+  assert.equal(p.schema, "federalis-ch61-package/1");
   assert.equal(p.label, "INTERNAL COMPARISON — NOT AN APPROVED RELEASE");
   assert.match(p.sha256, /^[0-9a-f]{64}$/);
   assert.ok(p.bytes > 1000000); assert.ok(p.entries > 500);
@@ -175,7 +175,7 @@ test("CH61-R1 corrective overlay is scoped, default-off, view-only and recorded 
   const build = fs.readFileSync(path.join(ROOT, "tools/qa/ch61/build.js"), "utf8");
   for (const s of ["CH61-R1 Elections switch type=button", "CH61-R1 Office Original aria-pressed", "CH61-R1 Nation metric accessible name", "src/ch61-r1.css", "src/ch61-r1.js"]) assert.ok(build.includes(s), "R1 build hook missing: " + s);
   const m = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/ch61/manifest.json"), "utf8"));
-  assert.equal(m.schema, "republic-ch61-consolidated-comparison/1");
+  assert.equal(m.schema, "federalis-ch61-consolidated-comparison/1");
   assert.equal(m.ch61R1.files["src/ch61-r1.css"].sha256, sha(read("tools/qa/ch61/r1.css")));
   assert.equal(m.ch61R1.files["src/ch61-r1.js"].sha256, sha(read("tools/qa/ch61/r1.js")));
   assert.ok(m.ch61R1.corrections.some(c => c.id === "ch56-switch"));

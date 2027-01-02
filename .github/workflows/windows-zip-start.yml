@@ -1,10 +1,11 @@
 name: windows-zip-start
-# What a player does: extract the zip, double-click START-REPUBLIC.cmd with no Node on the PATH, see the game, start it a second time, stop it.
+# What a player does: extract the zip, double-click START-FEDERALIS.cmd with no Node on the PATH, see the game, start it a second time, stop it.
 on:
   pull_request:
     paths:
       - 'desktop-preview/**'
       - 'tools/qa/check-zip.js'
+      - 'tools/qa/windows-zip.py'
       - 'tools/qa/fetch-node.js'
       - 'tools/qa/index-file-start.cjs'
       - '.github/workflows/windows-zip-start.yml'
@@ -28,23 +29,22 @@ jobs:
       - name: Package like a release (zip with bundled Node)
         shell: pwsh
         run: |
-          node tools/qa/fetch-node.js desktop-preview
-          Compress-Archive -Path desktop-preview -DestinationPath "$env:RUNNER_TEMP\Republic.zip"
+          python tools/qa/windows-zip.py "$env:RUNNER_TEMP\Federalis.zip"
       - name: Extract to a folder with a space and an accent, as a player's PC may have
         shell: pwsh
         run: |
           $dest = "$env:RUNNER_TEMP\Mes jeux é"
-          Expand-Archive -LiteralPath "$env:RUNNER_TEMP\Republic.zip" -DestinationPath $dest
-          "REPUBLIC_DIR=$dest\desktop-preview" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          Expand-Archive -LiteralPath "$env:RUNNER_TEMP\Federalis.zip" -DestinationPath $dest
+          "FEDERALIS_DIR=$dest\desktop-preview" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
       - name: Start from the .cmd with no Node on the PATH, load the game, start again, stop
         shell: pwsh
         run: |
           # Remove every Node directory from PATH so only the bundled runtime\node.exe can be used.
           $env:PATH = (($env:PATH -split ';') | Where-Object { $_ -and -not (Test-Path (Join-Path $_ 'node.exe')) }) -join ';'
           if (Get-Command node -ErrorAction SilentlyContinue) { throw "node is still on the PATH" }
-          $d = $env:REPUBLIC_DIR
+          $d = $env:FEDERALIS_DIR
           function Get-Page($u) { try { (Invoke-WebRequest -UseBasicParsing -Uri $u -TimeoutSec 10) } catch { $null } }
-          cmd /c "`"$d\START-REPUBLIC.cmd`" --no-open"
+          cmd /c "`"$d\START-FEDERALIS.cmd`" --no-open"
           $ok = $false
           for ($i = 0; $i -lt 40 -and -not $ok; $i++) { Start-Sleep 1; $r = Get-Page "http://127.0.0.1:47725/index.html"; if ($r -and $r.StatusCode -eq 200) { $ok = $true } }
           if (-not $ok) { Get-Content "$d\launcher-log.txt" -ErrorAction SilentlyContinue; throw "the game did not answer after start" }
@@ -55,30 +55,30 @@ jobs:
           if ($bad) { throw "did not load: $($bad -join ', ')" }
           "page references loaded: $($refs.Count)"
           # second start must not break the running game
-          cmd /c "`"$d\START-REPUBLIC.cmd`" --no-open"
+          cmd /c "`"$d\START-FEDERALIS.cmd`" --no-open"
           Start-Sleep 3
           $r2 = Get-Page "http://127.0.0.1:47725/index.html"; if (-not $r2 -or $r2.StatusCode -ne 200) { throw "game stopped answering after a second start" }
           # stop with the file a player double-clicks, still with no Node on the PATH
-          $said = cmd /c "`"$d\STOP-REPUBLIC.cmd`" < nul 2>&1" | Out-String
-          "STOP-REPUBLIC.cmd said: $said"
-          if ($LASTEXITCODE -ne 0 -or $said -notmatch 'Federalis was stopped') { throw "STOP-REPUBLIC.cmd did not stop the game" }
+          $said = cmd /c "`"$d\STOP-FEDERALIS.cmd`" < nul 2>&1" | Out-String
+          "STOP-FEDERALIS.cmd said: $said"
+          if ($LASTEXITCODE -ne 0 -or $said -notmatch 'Federalis was stopped') { throw "STOP-FEDERALIS.cmd did not stop the game" }
           Start-Sleep 3
           $r3 = Get-Page "http://127.0.0.1:47725/index.html"; if ($r3) { throw "the game still answers after stop" }
           # ROLLBACK.cmd must find the bundled Node too, and stop again
           cmd /c "`"$d\ROLLBACK.cmd`" < nul"
           if ($LASTEXITCODE -ne 0) { throw "ROLLBACK.cmd did not start the game" }
           $r4 = Get-Page "http://127.0.0.1:47725/index.html"; if (-not $r4 -or $r4.StatusCode -ne 200) { throw "the game did not answer after ROLLBACK.cmd" }
-          cmd /c "`"$d\STOP-REPUBLIC.cmd`" < nul"
+          cmd /c "`"$d\STOP-FEDERALIS.cmd`" < nul"
           Start-Sleep 3
           if (Get-Page "http://127.0.0.1:47725/index.html") { throw "the game still answers after ROLLBACK.cmd and stop" }
           "start, second start, stop and rollback all behaved"
       - name: Normal start (hidden game, browser opens), timing, survives the starter being killed, and leaves a foreign program on the port alone
         shell: pwsh
         run: |
-          $d = $env:REPUBLIC_DIR
+          $d = $env:FEDERALIS_DIR
           function Get-Page($u) { try { (Invoke-WebRequest -UseBasicParsing -Uri $u -TimeoutSec 5) } catch { $null } }
           $sw = [Diagnostics.Stopwatch]::StartNew()
-          $p = Start-Process -FilePath "$d\START-REPUBLIC.cmd" -WorkingDirectory $d -PassThru
+          $p = Start-Process -FilePath "$d\START-FEDERALIS.cmd" -WorkingDirectory $d -PassThru
           $ok = $false
           while ($sw.Elapsed.TotalSeconds -lt 60 -and -not $ok) { Start-Sleep -Milliseconds 250; $r = Get-Page "http://127.0.0.1:47725/index.html"; if ($r -and $r.StatusCode -eq 200) { $ok = $true } }
           if (-not $ok) { Get-Content "$d\launcher-log.txt" -ErrorAction SilentlyContinue; throw "normal start: the game did not answer within 60 s" }
@@ -100,7 +100,7 @@ jobs:
           $foreign = Start-Process -FilePath "$d\runtime\node.exe" -ArgumentList "`"$env:RUNNER_TEMP\foreign.js`"" -PassThru -WindowStyle Hidden
           Start-Sleep 2
           $f0 = $null; for ($k = 0; $k -lt 20 -and -not $f0; $k++) { $f0 = Get-Page "http://127.0.0.1:47725/"; if (-not $f0) { Start-Sleep -Milliseconds 500 } }; if (-not $f0 -or ([Text.Encoding]::UTF8.GetString([byte[]]$f0.RawContentStream.ToArray())) -ne 'foreign') { throw "test setup: the foreign program is not answering on the port before the launcher starts (exited: $($foreign.HasExited))" }
-          $out = cmd /c "`"$d\START-REPUBLIC.cmd`" --no-open < nul 2>&1" | Out-String
+          $out = cmd /c "`"$d\START-FEDERALIS.cmd`" --no-open < nul 2>&1" | Out-String
           $refusal = $LASTEXITCODE
           "start with a foreign program on the port said: $out"
           $f1 = Get-Page "http://127.0.0.1:47725/"; if ($foreign.HasExited -or -not $f1 -or ([Text.Encoding]::UTF8.GetString([byte[]]$f1.RawContentStream.ToArray())) -ne 'foreign') { throw "the launcher killed another program that was using the port" }
@@ -109,10 +109,10 @@ jobs:
             throw "Expected the occupied-port refusal with exit 1, received $refusal"
           }
           exit 0 # Both ownership probes and the expected rejection passed.
-      - name: A program that is not a web server holds the port, and the launcher only ever stops a Republic it can recognize
+      - name: A program that is not a web server holds the port, and the launcher only ever stops a Federalis it can recognize
         shell: pwsh
         run: |
-          $d = $env:REPUBLIC_DIR; $node = "$d\runtime\node.exe"
+          $d = $env:FEDERALIS_DIR; $node = "$d\runtime\node.exe"
           function Get-Page($u) { try { (Invoke-WebRequest -UseBasicParsing -Uri $u -TimeoutSec 3) } catch { $null } }
           function Listening { (netstat -ano -p tcp | Select-String '127\.0\.0\.1:47725\s+\S+\s+LISTENING') -ne $null }
           # 1) a plain TCP listener (not HTTP): the player must be told, the program must survive, nothing may start
@@ -120,12 +120,12 @@ jobs:
           $tcp = Start-Process -FilePath $node -ArgumentList "`"$env:RUNNER_TEMP\tcp.js`"" -PassThru -WindowStyle Hidden
           for ($i = 0; $i -lt 20 -and -not (Listening); $i++) { Start-Sleep -Milliseconds 500 }
           if (-not (Listening)) { throw "test setup: the TCP program is not listening" }
-          $out = cmd /c "`"$d\START-REPUBLIC.cmd`" --no-open < nul 2>&1" | Out-String
+          $out = cmd /c "`"$d\START-FEDERALIS.cmd`" --no-open < nul 2>&1" | Out-String
           "start with a non-web program on the port said: $out"
           if ($tcp.HasExited) { throw "the launcher closed a program it did not start" }
           if ($out -notmatch 'Another program is already using the address Federalis needs') { throw "no plain message about the taken port" }
           Stop-Process -Id $tcp.Id -Force; Start-Sleep 1
-          # 2) the Windows commands the launcher uses to recognize an old Republic: a stranger is left alone, an old Republic is stopped
+          # 2) the Windows commands the launcher uses to recognize an old Federalis: a stranger is left alone, an old Federalis is stopped
           $probe = "$env:RUNNER_TEMP\stop-probe.js"
           Set-Content -Path $probe -Value 'const D=require(process.argv[2]);const notes=[];const r=D.stopOldNode({note:m=>notes.push(m)});console.log(JSON.stringify({stopped:r,notes}));'
           Set-Content -Path "$env:RUNNER_TEMP\listen.js" -Value 'require("net").createServer().listen(47725,"127.0.0.1")'
@@ -135,29 +135,29 @@ jobs:
           "stranger: $res"
           if ($stranger.HasExited -or $res -notmatch '"stopped":false') { throw "a different Node program was stopped" }
           Stop-Process -Id $stranger.Id -Force; Start-Sleep 1
-          # an old-style Republic: a Node process whose command line names runtime-profile and desktop.cjs
+          # an old-style Federalis: a Node process whose command line names runtime-profile and desktop.cjs
           $old = Start-Process -FilePath $node -ArgumentList "`"$env:RUNNER_TEMP\listen.js`" runtime-profile desktop.cjs" -PassThru -WindowStyle Hidden
           for ($i = 0; $i -lt 20 -and -not (Listening); $i++) { Start-Sleep -Milliseconds 500 }
           $res = & $node $probe "$d\tools\runtime-profile\desktop.cjs"
-          "old-style Republic: $res"
+          "old-style Federalis: $res"
           Start-Sleep 1
-          if ($res -notmatch '"stopped":true') { Stop-Process -Id $old.Id -Force -ErrorAction SilentlyContinue; throw "an old Republic was not recognized and stopped" }
-          if (-not $old.HasExited) { Stop-Process -Id $old.Id -Force; throw "the old Republic process is still running" }
+          if ($res -notmatch '"stopped":true') { Stop-Process -Id $old.Id -Force -ErrorAction SilentlyContinue; throw "an old Federalis was not recognized and stopped" }
+          if (-not $old.HasExited) { Stop-Process -Id $old.Id -Force; throw "the old Federalis process is still running" }
       - name: Check every picture, font and script in a real browser on the extracted folder
         shell: pwsh
         run: |
           npm install --no-save --no-audit --no-fund playwright
           npx playwright install chromium
-          node tools/qa/check-zip.js "$env:RUNNER_TEMP\Republic.zip"
+          node tools/qa/check-zip.js "$env:RUNNER_TEMP\Federalis.zip"
       - name: Open index.html as a file, with no launcher, in Edge, Chrome and Firefox
         shell: pwsh
         run: |
           npx playwright install firefox
-          node tools/qa/index-file-start.cjs "$env:REPUBLIC_DIR" msedge chrome firefox
+          node tools/qa/index-file-start.cjs "$env:FEDERALIS_DIR" msedge chrome firefox
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: windows-zip-start-log
-          path: ${{ env.REPUBLIC_DIR }}\launcher-log.txt
+          path: ${{ env.FEDERALIS_DIR }}\launcher-log.txt
           if-no-files-found: ignore
           retention-days: 7

@@ -106,13 +106,13 @@ jobs:
           "$RUNNER_TEMP/kaggle-collector/bin/python" -m pip install --disable-pip-version-check 'kaggle==2.2.5' 'kagglesdk==0.1.39' 'six==1.17.0' 'Pillow==12.2.0'
           mkdir -p "$RUNNER_TEMP/kaggle-config"
           echo "$RUNNER_TEMP/kaggle-collector/bin" >> "$GITHUB_PATH"
-      - name: Read owned Republic workloads and publish bounded evidence
+      - name: Read owned Federalis workloads and publish bounded evidence
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           GH_TOKEN: ${{ github.token }}
           KAGGLE_CONFIG_DIR: ${{ runner.temp }}/kaggle-config
-          REPUBLIC_HOME: ${{ runner.temp }}/republic-collector
-          PUBLISH_GENERATED_PREVIEWS: ${{ vars.REPUBLIC_PUBLISH_GENERATED_PREVIEWS }}
+          FEDERALIS_HOME: ${{ runner.temp }}/federalis-collector
+          PUBLISH_GENERATED_PREVIEWS: ${{ vars.FEDERALIS_PUBLISH_GENERATED_PREVIEWS }}
         run: |
           if [ -z "$KAGGLE_API_TOKEN" ]; then
             echo "::error::Kaggle collector environment token is missing; configure the existing kaggle-monitor environment."
@@ -126,14 +126,14 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.office_art_export_certificate != ''
         env:
           EXPORT_CERTIFICATE: ${{ inputs.office_art_export_certificate }}
-          REPUBLIC_HOME: ${{ runner.temp }}/republic-collector
+          FEDERALIS_HOME: ${{ runner.temp }}/federalis-collector
         run: |
           "$RUNNER_TEMP/kaggle-collector/bin/python" tools/cloud/kaggle_collect_local.py --export-office-art
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: steps.office-export.outputs.encrypted == 'true'
         with:
-          name: republic-office-art-encrypted
-          path: ${{ runner.temp }}/republic-office-art.cms
+          name: federalis-office-art-encrypted
+          path: ${{ runner.temp }}/federalis-office-art.cms
           if-no-files-found: error
           retention-days: 1
       - name: Submit the private four-image Office pilot

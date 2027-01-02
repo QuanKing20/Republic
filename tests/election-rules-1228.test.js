@@ -132,9 +132,9 @@ test("November runoffs are held on the day the law sets: four weeks later in Geo
   for (const st of run("Object.keys(GENRUN).join()").split(",")) assert.ok(run(`RODAYS.${st}`), st);
 });
 
-// Whole Mississippi campaigns for governor that nobody wins outright, one winning the runoff and one losing it. Any change to the simulation shifts the vote, so the careers are searched for, not named.
+// Whole Mississippi campaigns for governor that nobody wins outright, one winning the runoff and one losing it. Try known full campaigns first, then search again if a simulation change shifts their results.
 const played = (sd, weak) => { run('window.__NIGHT_VARIANT__="A"'); start("MS", { pt: "R", sd, nm: "Pat Vale", age: 44 }); run('G.mm=[];G.cash='+(weak?250:900)+';G.me.nid='+(weak?42:60)+';cdFile("gov");G.camp.hop.R=[G.me];cs(G.camp,G.me).nid='+(weak?42:60)+';var k9=0;while(!G.en&&k9++<9)tick()'); /* a little-known candidate with a thin fund loses more often: only 1 lost runoff in 80 otherwise */ };
-const inRunoff = want => { for (let sd = 1; sd <= 80; sd++) { played(sd, want === false); if (run("!!(G.en&&G.en.ro&&G.en.ro.k===\"run\")") && (want == null || run("G.en.w===\"Pat Vale\"") === want)) return; } assert.fail("no runoff in 80 careers"); };
+const inRunoff = want => { for (const sd of new Set([want === false ? 21 : 126, ...Array.from({length:160},(_,i)=>i+1)])) { played(sd, want === false); if (run("!!(G.en&&G.en.ro&&G.en.ro.k===\"run\")") && (want == null || run("G.en.w===\"Pat Vale\"") === want)) return; } assert.fail("no matching runoff in 160 careers"); };
 for (const won of [true, false]) test(`a governor's race settled in a runoff is told as one on election night, in the papers and in History (${won ? "won" : "lost"})`, () => {
   inRunoff(won); const en = JSON.parse(run("JSON.stringify(G.en)")), ro = en.ro; assert.ok(ro, "nobody passed half"); assert.equal(ro.k, "run"); assert.equal(ro.day, "November 23, 2027");
   assert.ok(Object.values(en.shares).every(x => x <= .5)); assert.ok(Math.abs(ro.ws + ro.ls - 100) < 1e-6 && ro.ws > 50); assert.equal(en.w === "Pat Vale", won);

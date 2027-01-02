@@ -44,9 +44,9 @@ jobs:
           node-version: '22'
       - name: Install pinned Chromium tooling
         run: |
-          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
-          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
-          node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          npm install --prefix "$RUNNER_TEMP/federalis-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/federalis-browser/node_modules" >> "$GITHUB_ENV"
+          node "$RUNNER_TEMP/federalis-browser/node_modules/playwright/cli.js" install --with-deps chromium
       - name: CH152 large Lawbook live DOM and parity
         run: node candidate-qa/ch152-lawbook-performance.cjs desktop-preview ch152-lawbook
       - name: CH152 settled desktop density and visual parity
@@ -86,9 +86,9 @@ jobs:
           node-version: '22'
       - name: Install pinned Chromium tooling
         run: |
-          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
-          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
-          node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          npm install --prefix "$RUNNER_TEMP/federalis-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/federalis-browser/node_modules" >> "$GITHUB_ENV"
+          node "$RUNNER_TEMP/federalis-browser/node_modules/playwright/cli.js" install --with-deps chromium
       - name: Long-career replay and durability on actual launcher
         run: node candidate-qa/ch149-reliability.cjs desktop-preview --combined-gameplay --out=ch150-reliability.json
       - name: Archive revision, timeout, recovery, and same-slot contention

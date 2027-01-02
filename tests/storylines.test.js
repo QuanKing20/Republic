@@ -3,7 +3,7 @@ const test = require("node:test"), assert = require("node:assert");
 const { previewLoader } = require("../tools/qa/play/preview-load");
 const load = previewLoader();
 const gov = (st, pt, sd) => { const g = load(); g.run(`newGame({st:"${st}",pt:"${pt}",sd:${sd},nm:"QA",start:"office",age:50});G.intro=0;MN.on=0;scandal=function(){};render=function(){}`);
-  g.run(`setExec('gov',{nm:G.me.nm,p:'${pt}',ideo:0,int:50,id:0,P:1},"defeated");G.off=1;tick(1);xNomAll('S');G.cap=4`); return g; };
+  g.run(`setExec('gov',G.me,"defeated");G.off=1;syncSeat();tick(1);xNomAll('S');G.cap=4`); return g; };
 const json = (g, c) => JSON.parse(g.run(`JSON.stringify(${c})`));
 const decide = (g, k, oid) => { const s = g.run(`(()=>{const s=sxOpen().find(x=>x.k=='${k}');const it=G.inbox.find(i=>i.st=='open'&&i.sid==s.id);return JSON.stringify({id:s.id,stg:s.stg,due:it&&it.due,ask:s.askId})})()`); const o = JSON.parse(s);
   g.run(`sxDo(${o.id},'${oid}',${o.stg},${o.due},${JSON.stringify(o.ask)})`); };

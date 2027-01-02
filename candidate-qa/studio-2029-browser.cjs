@@ -9,7 +9,7 @@ try{
  const open=async (cfg,width=1440,height=900)=>{const c=await browser.newContext({viewport:{width,height}}),p=await c.newPage();
   p.on("pageerror",e=>report.errors.push(String(e)));p.on("response",r=>{if(r.status()>=400)report.errors.push(r.status()+" "+r.url())});
   await p.goto(server.url);await p.waitForFunction(()=>typeof newGame==="function"&&(typeof SB==="undefined"||!SB.enabled||(SB.ready&&!SB.pending&&!SB.busy)));
-  await p.evaluate(cfg=>{newGame({...cfg,ix:-40,se:"comp",nm:"Republic browser QA",start:"office",pri:["edu","hlt"]});G.intro=0;MN.on=0;tab="Office";render()},cfg);
+  await p.evaluate(cfg=>{newGame({...cfg,ix:-40,se:"comp",nm:"Federalis browser QA",start:"office",pri:["edu","hlt"]});G.intro=0;MN.on=0;tab="Office";render()},cfg);
   return {c,p}
  };
  const goto=async(p,t)=>{await p.locator('nav button.nv').nth(tabs.indexOf(t)).click();await p.locator('main.view[data-screen="'+t+'"]').waitFor();await p.waitForTimeout(110)};
@@ -64,7 +64,7 @@ try{
        const focus=await p.evaluate(()=>{const v=document.querySelector("main.view"),e=[...v.querySelectorAll("button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),summary")].find(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.height>0&&r.top>=v.getBoundingClientRect().top&&r.bottom<innerHeight-60});if(!e)return null;e.focus({preventScroll:true});const forced=e.matches(":focus-visible"),st=getComputedStyle(e),result={screen:v.dataset.screen,forced,outline:st.outlineWidth,style:st.outlineStyle};e.blur();return result});
        if(focus)report.focus.push(focus);
        await p.evaluate(()=>{document.querySelector("main.view").scrollTop=0;window.scrollTo(0,0)});
-       if(process.env.REPUBLIC_SHOTS){fs.mkdirSync(process.env.REPUBLIC_SHOTS,{recursive:true});await p.screenshot({path:path.join(process.env.REPUBLIC_SHOTS,t+"-"+width+"-"+scale+"-"+ts+".png")})}
+       if(process.env.FEDERALIS_SHOTS){fs.mkdirSync(process.env.FEDERALIS_SHOTS,{recursive:true});await p.screenshot({path:path.join(process.env.FEDERALIS_SHOTS,t+"-"+width+"-"+scale+"-"+ts+".png")})}
     }
    }finally{await c.close()}
  }

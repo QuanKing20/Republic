@@ -11,7 +11,7 @@ Mission: #65 comment `7869258199`. Branch `freebuff/ch76-qualified-combined-1219
 
 ## Local package receipt
 
-- `dist/Republic-CH76-Qualified-Combined-1219.zip`
+- `dist/Federalis-CH76-Qualified-Combined-1219.zip`
 - **18,876,051 bytes**. Hosted Linux artifact (run `50507769252`, exact code head `d929af74`): SHA-256 `5acdad87d2bb5f076a004947677ee7809102274fdd145532ceabbf38ed6d2408` (adopted in `docs/ch76/package.json`). Local Windows build: SHA-256 `378b708374b6b9336fd1ec487ffb7e6efe4754d75aa9bc845b3d7ed0d6000c7f`; same bytes/entries, differing only in inherited platform-generated manifest/checksum line endings (known CH68/CH71/CH73 pattern).
 - 735 entries, 732 files verified on fresh extraction, bad 0, nested ZIP 0, modes 26, all-off default.
 - Index SHA-256 `d4ddbc53f37f11ef0afe5c4c3b976aeda0be20bf9c6292f65ece4d39433ccb69`; launcher SHA-256 `253f9914bb87fd7377bd131658ac6c88fc355aa93908e0b618a5fa71c1794dc8`.

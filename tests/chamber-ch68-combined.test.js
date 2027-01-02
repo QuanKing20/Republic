@@ -1,7 +1,8 @@
 "use strict";
+const {root:comparisonRoot,brand} = require("../tools/qa/historical-chamber.cjs").comparison();
 // CH68: combined successor integration (CH65 + CH66 mechanics + CH67 workspaces + phase-label corrections).
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), cp = require("node:child_process"), crypto = require("node:crypto");
-const ROOT = path.join(__dirname, "..");
+const ROOT = comparisonRoot;
 const read = p => fs.readFileSync(path.join(ROOT, p), "utf8").replace(/\r\n/g, "\n");
 const sha = b => crypto.createHash("sha256").update(b).digest("hex");
 const hasObj = ref => { try { cp.execFileSync("git", ["cat-file", "-e", ref], { cwd: ROOT, stdio: "ignore" }); return true; } catch (e) { return false; } };
@@ -65,14 +66,14 @@ test("CH68 package-only CH19/CH56 corrections fix the lost-campaign year and pri
 
 test("CH68 production delta vs CH61/CH65 base is limited to the recorded CH66 mechanics files", { skip: !hasObj("bcaaafd0f857ba99747239e6de187e2673faaf83") }, () => {
   const allowed = ["src/calendar.js", "src/candidacy.js", "src/econui.js", "src/grassroots.js", "src/help.js", "src/hq.js", "src/sim.js", ...["src/alliance.js","src/art.js","src/courts.js","src/econ.js","src/economy.js","src/energy.js","src/exec.js","src/justice.js","src/lg-floor.css","src/office.js","src/policy.js","src/politics.js","src/sim.js","src/stories.js","src/story.js","src/util.js"]];
-  const changed = cp.execFileSync("git", ["diff", "--name-only", "bcaaafd0f857ba99747239e6de187e2673faaf83", "--", "src", "index.html", "assets"], { cwd: ROOT }).toString().trim().split(/\r?\n/).filter(Boolean);
+  const changed = cp.execFileSync("git", ["-C", comparisonRoot, "diff", "--name-only", "bcaaafd0f857ba99747239e6de187e2673faaf83", "--", "src", "index.html", "assets"], { cwd: ROOT }).toString().trim().split(/\r?\n/).filter(Boolean);
   for (const f of changed) assert.ok(allowed.includes(f), "unexpected production change: " + f);
   for (const f of allowed) assert.ok(changed.includes(f), "missing CH66 mechanics file in delta: " + f);
 });
 
 test("CH68 manifest and package receipts agree with the tree when present", { skip: !fs.existsSync(path.join(ROOT, "docs/ch68/manifest.json")) }, () => {
   const m = JSON.parse(read("docs/ch68/manifest.json"));
-  assert.equal(m.schema, "republic-ch68-combined-successor/1");
+  assert.equal(m.schema, brand.toLowerCase() + "-ch68-combined-successor/1");
   assert.equal(m.label, "INTERNAL COMPARISON — NOT AN APPROVED RELEASE");
   assert.equal(m.branch, "freebuff/ch68-combined-successor-1218");
   assert.equal(m.base.commit, "45343068927caf75cd3f88b5952b7fbe9fad7aa0");
@@ -85,7 +86,7 @@ test("CH68 manifest and package receipts agree with the tree when present", { sk
   assert.equal(m.ch67Layer.inherited.provisionalPreference.includes("Laws A / Stories B"), true);
   if (fs.existsSync(path.join(ROOT, "docs/ch68/package.json"))) {
     const p = JSON.parse(read("docs/ch68/package.json"));
-    assert.equal(p.schema, "republic-ch68-package/1");
+    assert.equal(p.schema, brand.toLowerCase() + "-ch68-package/1");
     assert.equal(p.label, "INTERNAL COMPARISON — NOT AN APPROVED RELEASE");
     assert.equal(p.pinnedCh67, "54a32f6c80e8f57573a4ba5810e571878ca22ff5");
     assert.equal(p.pinnedCh66, "a0131f98988112475cf1d1e230192e51ea3d0f32");

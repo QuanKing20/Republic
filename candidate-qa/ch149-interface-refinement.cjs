@@ -480,8 +480,8 @@ async function runPage(browser, cfg, mode) {
         check(`[${k}] ${name} masthead period`, !!(h && h.period && /^Q[1-4] 20\d\d$/.test(h.period) && h.issueInHero), h && { period: h.period, inHero: h.issueInHero });
         check(`[${k}] ${name} masthead emblem and art`, !!(h && h.emblem >= 36 && h.scene && h.scene.natural > 0 && h.scene.h >= 50), h && { emblem: h.emblem, scene: h.scene });
       };
-      heroOk("History career", after.hero.history, "Personal political record", "Republic archives");
-      heroOk("History world", after.hero.historyWorld, "National almanac", "Republic archives");
+      heroOk("History career", after.hero.history, "Personal political record", "Federalis archives");
+      heroOk("History world", after.hero.historyWorld, "National almanac", "Federalis archives");
       check(`[${k}] History world single masthead`, after.hero.historyWorld.datelineH === 0, { datelineH: after.hero.historyWorld.datelineH });
       heroOk("Courts", after.hero.courts, "U.S. Supreme Court", "Judicial branch");
       if (after.hero.courtsState.found) {

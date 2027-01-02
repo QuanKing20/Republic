@@ -14,7 +14,7 @@ const sha = b => crypto.createHash("sha256").update(b).digest("hex");
 const infoBoot = st => `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitfield",age:36,bg:"teacher",pri:["edu","hlt"],start:"${st}"});G.intro=0;G.inbox=[];for(let i=0;i<8;i++)tick(1);G.en=null;G.off=${st === "citizen" ? -1 : 1};${st === "citizen" ? "" : 'syncSeat();setExec("gov",G.me);'}G.cap=4;MN.on=0;Preview.theme="foundation";`;
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
-  const out = { schema: "republic-ch47-compare/1", v83: g83, v84: g84, sizes, creator: [], info: [], shots: [], failures: 0, errors: [], limitations: [
+  const out = { schema: "federalis-ch47-compare/1", v83: g83, v84: g84, sizes, creator: [], info: [], shots: [], failures: 0, errors: [], limitations: [
     "Author-collected on one Windows machine with fixture state; V8.3 and V8.4 packages differ only by the V8.4 comparison overlays.",
     "Creator captures use the default C Chamber presentation (plain index.html); information captures use ?look=dusk&theme=foundation.",
     "Default-off equality compares V8.3 and V8.4 screenshots byte-for-byte for the creator and text lines for information screens."

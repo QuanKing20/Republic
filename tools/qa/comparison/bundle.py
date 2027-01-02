@@ -23,23 +23,23 @@ for w in [1280,1440]:
  for leg in ['original','M1','M2','A','B']:
   assert assets[f'Screens/{w}-leg-{leg}.jpg'], f'missing leg-{leg}'
 sources=json.loads(assets['SOURCES.json'])
-assert sources.get('schema')=='republic-graphics-comparison-v2'
+assert sources.get('schema')=='federalis-graphics-comparison-v2'
 assert sources['pins'].get('273')=='f8247bdd7da41d7ffff87f56fcd5bad0c8c07f1f'
 assert sources['pins'].get('274')=='b24a51ba4a0dc5ec372cd41e6d6800541801fc90'
-assets['READ ME.txt']=f"""Republic | Graphics comparison V2 | {head}
+assets['READ ME.txt']=f"""Federalis | Graphics comparison V2 | {head}
 Extract the entire ZIP once. Open START HERE.html in desktop Chrome or Edge.
 Click a screenshot to enlarge it. Choose Play suggested dark or a preset.
 Use Designs or Alt+G to compare during play. No reload is needed.
 Design groups: Opening, Navigation, Elections (A/B/C), Press (Print/Broadcast), Legislature (Original/M1/M2/A/B).
-Separate preview slots use republic.compare06 in this browser; your normal saves are untouched. Browser quota is shared.
-Back up your usual careers. Import copies from Load career, or Designs -> Import previous preview save for republic.compare05 slots.
+Separate preview slots use federalis.compare06 in this browser; your normal saves are untouched. Browser quota is shared.
+Back up your usual careers. Import copies from Load career, or Designs -> Import previous preview save for federalis.compare05 slots.
 Export before moving folders. Original restores presentation only; campaign corrections apply across presets.
 Included: reviewed Elections refinement (#273) and Legislature reconstruction (#274).
 Executive alternatives (#272) remain pending release and independent review.
 Internal visual review only. Career holdout remains blocked. No production merge.
 See MANIFEST.json for the exact revision, source pins and SHA-256 of every payload file.
 """.encode()
-manifest=dict(schema="republic-graphics-comparison-v2",revision=head,inputs=sources,entry='START HERE.html',
+manifest=dict(schema="federalis-graphics-comparison-v2",revision=head,inputs=sources,entry='START HERE.html',
               payloadFiles=len(assets)+1,
               sha256={k:hashlib.sha256(v).hexdigest() for k,v in assets.items()})
 assets['MANIFEST.json']=json.dumps(manifest,indent=2).encode()

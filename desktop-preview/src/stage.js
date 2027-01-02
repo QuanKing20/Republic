@@ -23,7 +23,7 @@ const STG_ART = [[/veteran/i, "veteran"], [/safe streets|police|policing|crime|s
 const stgArtOf = (text, more) => (STG_ART.find(x => x[0].test(text)) || more && STG_ART.find(x => x[0].test(more)) || [0, "office"])[1]; // the title decides, then what the law does
 function stgPrintH(text, name, line, kind) {
   const k = kind || stgArtOf(text);
-  return `<aside class="bst-p bst-print" style="${esc(paVars(G.me && G.me.p))}"><div class="bst-pic">${paTall(k)}</div><div class="bst-n"><b>${esc(name)}</b>${line ? `<em>${esc(line)}</em>` : ""}</div></aside>`;
+  return `<aside class="bst-p bst-print" data-subject="${esc(k)}" style="${esc(paVars(G.me && G.me.p))}"><div class="bst-pic">${paTall(k)}</div><div class="bst-n"><b>${esc(name)}</b>${line ? `<em>${esc(line)}</em>` : ""}</div></aside>`;
 }
 
 const stgDeskKind = x => { const t = x.tag; return /campaign|your election/i.test(t) && !/endorse/i.test(x.t) ? "stump" : /endorse/i.test(t + x.t) ? "organizer" : /interest group/i.test(t) ? stgArtOf(x.t) : /constituent|letter/i.test(t) ? "porch" : /budget/i.test(x.t) ? "cpa" : /cabinet/i.test(t + x.t) ? "table" : /\baddress\b|state of the/i.test(x.t) ? "podium" : /signature issue/i.test(t) ? "organizer" : /^orders you may sign/i.test(x.t) ? "order" : /executive|cabinet|only you|governor/i.test(t) ? "office" : ""; };

@@ -34,11 +34,11 @@ python "$LAB/../tech-five/build.py" CH106.zip previous
 python "$LAB/build.py" CH106.zip partition
 python "$LAB/build-scalar.py" CH106.zip scalar
 python -m zipfile -e CH106.zip exact
-node "$LAB/profile.cjs" exact/Republic-CH76-Qualified-Combined-1219 previous CH106.zip
-node "$LAB/perf.cjs" exact/Republic-CH76-Qualified-Combined-1219 partition previous CH106.zip
-node "$LAB/scalar-test.cjs" exact/Republic-CH76-Qualified-Combined-1219 scalar partition CH106.zip
-node "$LAB/explore.cjs" exact/Republic-CH76-Qualified-Combined-1219 partition CH106.zip both
-node "$LAB/explore.cjs" exact/Republic-CH76-Qualified-Combined-1219 partition CH106.zip base natural-walk.json
-node "$LAB/gate.cjs" exact/Republic-CH76-Qualified-Combined-1219 partition scalar previous CH106.zip /path/to/receipts
+node "$LAB/profile.cjs" exact/Federalis-CH76-Qualified-Combined-1219 previous CH106.zip
+node "$LAB/perf.cjs" exact/Federalis-CH76-Qualified-Combined-1219 partition previous CH106.zip
+node "$LAB/scalar-test.cjs" exact/Federalis-CH76-Qualified-Combined-1219 scalar partition CH106.zip
+node "$LAB/explore.cjs" exact/Federalis-CH76-Qualified-Combined-1219 partition CH106.zip both
+node "$LAB/explore.cjs" exact/Federalis-CH76-Qualified-Combined-1219 partition CH106.zip base natural-walk.json
+node "$LAB/gate.cjs" exact/Federalis-CH76-Qualified-Combined-1219 partition scalar previous CH106.zip /path/to/receipts
 ```
 Node 24.24.0, local Chromium/Playwright, desktop 1440x900, independent clean browser contexts, exact sources; `LAB` absolute tools/qa/tech-next path, `CHROMIUM_EXECUTABLE` optional path (default /tmp/chromium). No cloud spend. 8 mutated evidence controls rejected. Full independent acceptance, exact combined hosted evidence, natural careers, Windows, p95 larger sample and high-resolution atlas remain pending.

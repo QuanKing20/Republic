@@ -41,7 +41,7 @@ async function inv(p, state, variant, tabName) {
 }
 (async () => {
   const b = await chromium.launch({ headless: true });
-  const out = { schema: "republic-ch61-inventory/1", generated: new Date().toISOString(), method: "Playwright DOM inventory at 1440x900; visible controls only; labels from aria-label/title/text/placeholder.", tabs: TABS.map(([tab, id, label]) => ({ tab, id, label })), states: {} };
+  const out = { schema: "federalis-ch61-inventory/1", generated: new Date().toISOString(), method: "Playwright DOM inventory at 1440x900; visible controls only; labels from aria-label/title/text/placeholder.", tabs: TABS.map(([tab, id, label]) => ({ tab, id, label })), states: {} };
   try {
     for (const state of ["dense", "sparse", "citizen"]) {
       const p = await open(b); await fix(p, state); out.states[state] = {};

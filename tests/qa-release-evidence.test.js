@@ -32,15 +32,15 @@ test("retrieval selects the exact staging push with a successful package job", (
 });
 
 test("retrieval rejects a stale revision and changed archive bytes", t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "republic-artifact-test-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "federalis-artifact-test-"));
   t.after(() => { for (const name of fs.readdirSync(dir)) fs.unlinkSync(path.join(dir, name)); fs.rmdirSync(dir); });
   const bytes = Buffer.from("504b030400", "hex");
   const checksum = crypto.createHash("sha256").update(bytes).digest("hex");
   fs.writeFileSync(path.join(dir, "REVISION.txt"), sha + "\n");
-  fs.writeFileSync(path.join(dir, "SHA256SUMS"), checksum + "  dist/Republic.zip\n");
-  fs.writeFileSync(path.join(dir, "Republic.zip"), bytes);
+  fs.writeFileSync(path.join(dir, "SHA256SUMS"), checksum + "  dist/Federalis.zip\n");
+  fs.writeFileSync(path.join(dir, "Federalis.zip"), bytes);
   assert.equal(verifyPackage(dir, sha).sha256, checksum);
   assert.throws(() => verifyPackage(dir, "b".repeat(40)), /revision mismatch/);
-  fs.appendFileSync(path.join(dir, "Republic.zip"), Buffer.from([1]));
+  fs.appendFileSync(path.join(dir, "Federalis.zip"), Buffer.from([1]));
   assert.throws(() => verifyPackage(dir, sha), /checksum/);
 });

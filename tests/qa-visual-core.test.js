@@ -152,7 +152,7 @@ test("a model answer is held to the pack: empty, malformed, truncated, partial, 
   const d = docOf([finding("a"), finding("b", "contrast.text")]), p = VIS.buildPack(d), [a, b] = p.candidates, ev = c => [c.evidence[0].id];
   const ans = cl => ({ schema: VIS.ANSWER, pack: "abc", classifications: cl });
   assert.equal(VIS.validateAnswer(p, "").status, "no-decision"); assert.equal(VIS.validateAnswer(p, "{").status, "no-decision"); assert.equal(VIS.validateAnswer(p, {}).status, "no-decision"); assert.equal(VIS.validateAnswer(p, ans([])).status, "no-decision");
-  assert.equal(VIS.validateAnswer(p, "{\"schema\":\"republic.visual.inspection-answer/1\",\"classifications\":[{\"id\":\"" ).ok, false, "truncated JSON");
+  assert.equal(VIS.validateAnswer(p, "{\"schema\":\"federalis.visual.inspection-answer/1\",\"classifications\":[{\"id\":\"" ).ok, false, "truncated JSON");
   const partial = VIS.validateAnswer(p, ans([{ id: a.id, verdict: "confirmed", evidence: ev(a) }])); assert.equal(partial.status, "partial"); assert.equal(partial.ok, false); assert.deepEqual(partial.omitted, [b.id]);
   assert.ok(VIS.validateAnswer(p, ans([{ id: "nope", verdict: "confirmed", evidence: ["x"] }, { id: a.id, verdict: "confirmed", evidence: ev(a) }, { id: b.id, verdict: "uncertain", evidence: ev(b) }])).problems.some(x => /unknown candidate id nope/.test(x)));
   assert.ok(VIS.validateAnswer(p, ans([{ id: a.id, verdict: "confirmed", evidence: [] }, { id: b.id, verdict: "confirmed", evidence: ev(b) }])).problems.some(x => /cites no evidence/.test(x)));

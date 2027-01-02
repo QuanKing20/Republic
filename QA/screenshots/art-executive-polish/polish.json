@@ -1,6 +1,6 @@
 {
- "schema": "republic.art.executive-polish/2",
- "at": "2026-12-13T15:18:38.823Z",
+ "schema": "federalis.art.executive-polish/2",
+ "at": "2027-01-01T16:40:14.932Z",
  "instrument": "fold = dock top − ribbon (independent review F-2)",
  "before": {
   "file": "QA/screenshots/art-executive-polish/evidence-before.json",
@@ -10,8 +10,8 @@
  },
  "after": {
   "file": "QA/screenshots/art-executive-polish/evidence.json",
-  "revision": "d2b168cd34495f20136c7c0ce43daed307419965",
-  "desk": "34a9aac421c00a0912b8416484ead78800a81a49",
+  "revision": "68a4be2e6529ad989ac07b85190fb363ca19148f",
+  "desk": "397ffb5ea763e0e72900cbabbff360f206b368f3",
   "styles": "ca0c41e28f0edf351953eb2ff7eeb5a7b6f0b818"
  },
  "goals": {
@@ -2735,7 +2735,7 @@
   {
    "id": "capture.volume",
    "ok": true,
-   "detail": "the captures moved by only 11.1% of their bytes"
+   "detail": "the captures moved by only 11.2% of their bytes"
   },
   {
    "id": "capture.all",
@@ -2745,8 +2745,8 @@
  ],
  "capture": {
   "beforeBytes": 6326509,
-  "afterBytes": 7029394,
-  "movedBytes": 11.1,
+  "afterBytes": 7035433,
+  "movedBytes": 11.2,
   "changed": 16
  },
  "captures": [
@@ -2755,112 +2755,112 @@
    "before": "QA/screenshots/art-executive-polish/before-pres@1280.png",
    "after": "QA/screenshots/art-executive-polish/pres@1280.png",
    "beforeBytes": 284125,
-   "afterBytes": 291546
+   "afterBytes": 291913
   },
   {
    "key": "pres@1440",
    "before": "QA/screenshots/art-executive-polish/before-pres@1440.png",
    "after": "QA/screenshots/art-executive-polish/pres@1440.png",
    "beforeBytes": 361667,
-   "afterBytes": 393116
+   "afterBytes": 393517
   },
   {
    "key": "pres@1920",
    "before": "QA/screenshots/art-executive-polish/before-pres@1920.png",
    "after": "QA/screenshots/art-executive-polish/pres@1920.png",
    "beforeBytes": 442103,
-   "afterBytes": 472664
+   "afterBytes": 473109
   },
   {
    "key": "pres@2560",
    "before": "QA/screenshots/art-executive-polish/before-pres@2560.png",
    "after": "QA/screenshots/art-executive-polish/pres@2560.png",
    "beforeBytes": 675384,
-   "afterBytes": 696378
+   "afterBytes": 696815
   },
   {
    "key": "gov@1280",
    "before": "QA/screenshots/art-executive-polish/before-gov@1280.png",
    "after": "QA/screenshots/art-executive-polish/gov@1280.png",
    "beforeBytes": 269833,
-   "afterBytes": 281268
+   "afterBytes": 281628
   },
   {
    "key": "gov@1440",
    "before": "QA/screenshots/art-executive-polish/before-gov@1440.png",
    "after": "QA/screenshots/art-executive-polish/gov@1440.png",
    "beforeBytes": 340208,
-   "afterBytes": 377676
+   "afterBytes": 378092
   },
   {
    "key": "gov@1920",
    "before": "QA/screenshots/art-executive-polish/before-gov@1920.png",
    "after": "QA/screenshots/art-executive-polish/gov@1920.png",
    "beforeBytes": 436123,
-   "afterBytes": 465966
+   "afterBytes": 466355
   },
   {
    "key": "gov@2560",
    "before": "QA/screenshots/art-executive-polish/before-gov@2560.png",
    "after": "QA/screenshots/art-executive-polish/gov@2560.png",
    "beforeBytes": 665670,
-   "afterBytes": 686841
+   "afterBytes": 686939
   },
   {
    "key": "obs@1280",
    "before": "QA/screenshots/art-executive-polish/before-obs@1280.png",
    "after": "QA/screenshots/art-executive-polish/obs@1280.png",
    "beforeBytes": 226461,
-   "afterBytes": 292564
+   "afterBytes": 292945
   },
   {
    "key": "obs@1440",
    "before": "QA/screenshots/art-executive-polish/before-obs@1440.png",
    "after": "QA/screenshots/art-executive-polish/obs@1440.png",
    "beforeBytes": 240695,
-   "afterBytes": 320757
+   "afterBytes": 321220
   },
   {
    "key": "obs@1920",
    "before": "QA/screenshots/art-executive-polish/before-obs@1920.png",
    "after": "QA/screenshots/art-executive-polish/obs@1920.png",
    "beforeBytes": 246304,
-   "afterBytes": 333035
+   "afterBytes": 333297
   },
   {
    "key": "obs@2560",
    "before": "QA/screenshots/art-executive-polish/before-obs@2560.png",
    "after": "QA/screenshots/art-executive-polish/obs@2560.png",
    "beforeBytes": 368248,
-   "afterBytes": 496063
+   "afterBytes": 496468
   },
   {
    "key": "em@1280",
    "before": "QA/screenshots/art-executive-polish/before-em@1280.png",
    "after": "QA/screenshots/art-executive-polish/em@1280.png",
    "beforeBytes": 286334,
-   "afterBytes": 302550
+   "afterBytes": 302908
   },
   {
    "key": "em@1440",
    "before": "QA/screenshots/art-executive-polish/before-em@1440.png",
    "after": "QA/screenshots/art-executive-polish/em@1440.png",
    "beforeBytes": 363759,
-   "afterBytes": 409902
+   "afterBytes": 410345
   },
   {
    "key": "em@1920",
    "before": "QA/screenshots/art-executive-polish/before-em@1920.png",
    "after": "QA/screenshots/art-executive-polish/em@1920.png",
    "beforeBytes": 443891,
-   "afterBytes": 486477
+   "afterBytes": 486854
   },
   {
    "key": "em@2560",
    "before": "QA/screenshots/art-executive-polish/before-em@2560.png",
    "after": "QA/screenshots/art-executive-polish/em@2560.png",
    "beforeBytes": 675704,
-   "afterBytes": 722591
+   "afterBytes": 723028
   }
  ],
  "passes": 343,

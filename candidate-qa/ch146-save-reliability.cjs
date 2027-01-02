@@ -37,8 +37,8 @@ async function reloadReady(p) { await p.reload({ waitUntil: "load" }); await rea
 async function installRawIdb(p) {
   // Installed before every navigation so Page.reload keeps the raw test helpers.
   await p.addInitScript(() => {
-    window.__rawGet = k => new Promise((res, rej) => { const r = indexedDB.open("republic-careers-v1", 1); r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains("slots")) r.result.createObjectStore("slots"); }; r.onerror = () => rej(r.error); r.onsuccess = () => { const db = r.result, g = db.transaction("slots", "readonly").objectStore("slots").get(k); g.onsuccess = () => { const v = g.result === undefined ? null : g.result; db.close(); res(v); }; g.onerror = () => { db.close(); rej(g.error); }; }; });
-    window.__rawPut = (k, v) => new Promise((res, rej) => { const r = indexedDB.open("republic-careers-v1", 1); r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains("slots")) r.result.createObjectStore("slots"); }; r.onerror = () => rej(r.error); r.onsuccess = () => { const db = r.result, tx = db.transaction("slots", "readwrite"); tx.objectStore("slots").put(v, k); tx.oncomplete = () => { db.close(); res(); }; tx.onabort = tx.onerror = () => { db.close(); rej(tx.error || r.error); }; }; });
+    window.__rawGet = k => new Promise((res, rej) => { const r = indexedDB.open("federalis-careers-v1", 1); r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains("slots")) r.result.createObjectStore("slots"); }; r.onerror = () => rej(r.error); r.onsuccess = () => { const db = r.result, g = db.transaction("slots", "readonly").objectStore("slots").get(k); g.onsuccess = () => { const v = g.result === undefined ? null : g.result; db.close(); res(v); }; g.onerror = () => { db.close(); rej(g.error); }; }; });
+    window.__rawPut = (k, v) => new Promise((res, rej) => { const r = indexedDB.open("federalis-careers-v1", 1); r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains("slots")) r.result.createObjectStore("slots"); }; r.onerror = () => rej(r.error); r.onsuccess = () => { const db = r.result, tx = db.transaction("slots", "readwrite"); tx.objectStore("slots").put(v, k); tx.oncomplete = () => { db.close(); res(); }; tx.onabort = tx.onerror = () => { db.close(); rej(tx.error || r.error); }; }; });
   });
 }
 
@@ -239,7 +239,7 @@ async function scenarioStorageUnavailable(server) {
 
 (async () => {
   const server = await startDesktop(root);
-  const out = { schema: "republic.ch146.save-reliability/1", root, generatedAt: new Date().toISOString(), platform: process.platform, node: process.version, scenarios: {} };
+  const out = { schema: "federalis.ch146.save-reliability/1", root, generatedAt: new Date().toISOString(), platform: process.platform, node: process.version, scenarios: {} };
   try {
     for (const [name, fn] of [["deterministic", scenarioDeterministic], ["quotaAndAbort", scenarioQuotaAndAbort], ["corruptOlderLegacy", scenarioCorruptOlderAndLegacy], ["storageUnavailable", scenarioStorageUnavailable]]) {
       const t0 = Date.now();

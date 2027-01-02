@@ -37,7 +37,7 @@ A single separate, reproducible, default-off desktop comparison package under `t
 CH56's Elections comparison views compete with the inherited V8.4.1 CH19/CH26 Elections preview: the default `look=dusk` preset renders Elections `C` through `electionsPreviewActive()` and bypasses the normal `V[tab]` dispatch where CH56 hooks in.
 
 - **Decision:** while a CH56 Elections variant is explicitly chosen (`ST.elx > 0`), `electionsPreviewActive()` yields so the CH56 variant renders. At `ST.elx = 0` (default), the inherited V8.4.1 Elections choice is untouched. No automatic best-of.
-- **Storage adaptation:** CH56 originally used a separate `rpsSetCh56` key over production `rpsSet`; in this package `ST.elx`/`ST.ofx` live in V8.4.1's existing comparison namespace (`republic.compare12.rpsSet`). Production `rpsSet` is never touched. Verified by audit: Settings selects exist, selecting `elx=1` sets `ST.elx`, and only `republic.compare12.rpsSet` is written.
+- **Storage adaptation:** CH56 originally used a separate `rpsSetCh56` key over production `rpsSet`; in this package `ST.elx`/`ST.ofx` live in V8.4.1's existing comparison namespace (`federalis.compare12.rpsSet`). Production `rpsSet` is never touched. Verified by audit: Settings selects exist, selecting `elx=1` sets `ST.elx`, and only `federalis.compare12.rpsSet` is written.
 - CH57 and CH58 overlays are byte-identical to their source pins and remain default off. No new portraits, no edits to CH57 art.
 
 ### Controls (all explicit, all default off)
@@ -69,7 +69,7 @@ Author-collected Playwright Chromium on one Windows machine, offline file:// pac
 | Axe (WCAG A/AA tags, scoped to `main.view`) | CH61-R1: 0 default-tab violations and 0 variant violations in the package audit; 40/40 theme/variant/State axe rows pass in `r1-checks.json`. (Before R1: Nation label mismatch ×2, Elections B contrast ×1, Office A contrast ×6.) |
 | CH58 measured fixes in consolidated package | Creator step buttons touching: off 5 → on 0; `Profession` wraps at emulated 200%: off yes → on no; Drafting Analyze row clear of footer with `?ch58=on`; Executive case list split; Press ordinals one line (visual sheet) |
 | Actual Chromium page zoom (chrome.tabs.setZoom helper) | CH61-R1: 16/16 rows pass at 150% and 200% for People A/B, Elections A/B, Office A/C, Nation default and Press CH58: dpr matches, 0 horizontal overflow, 0 clipped controls, 0 errors (`zoom.json`) |
-| Package | One extraction ZIP `dist/Republic-Chamber-Consolidated-Internal-1218.zip`: 16,526,391 bytes, SHA-256 `ed80b0a65a6678c987531e4ff96be0c5a46eafa93eeddef71958bf47cead3aef`, 707 entries, 704 files verified by fresh extraction with 0 bad hashes; labeled internal comparison, checksum in `docs/ch61/package.json` |
+| Package | One extraction ZIP `dist/Federalis-Chamber-Consolidated-Internal-1218.zip`: 16,526,391 bytes, SHA-256 `ed80b0a65a6678c987531e4ff96be0c5a46eafa93eeddef71958bf47cead3aef`, 707 entries, 704 files verified by fresh extraction with 0 bad hashes; labeled internal comparison, checksum in `docs/ch61/package.json` |
 
 ## Prioritized concrete defects (with evidence)
 
@@ -107,13 +107,13 @@ python tools/qa/ch61/package.py
 node --test tests/chamber-ch61-consolidated.test.js
 ```
 
-Open the package: extract `dist/Republic-Chamber-Consolidated-Internal-1218.zip`, then open `Game/index.html` (default = exact V8.4.1/CH58-off presentation). Use Settings or the query switches above to compare variants.
+Open the package: extract `dist/Federalis-Chamber-Consolidated-Internal-1218.zip`, then open `Game/index.html` (default = exact V8.4.1/CH58-off presentation). Use Settings or the query switches above to compare variants.
 
 ## CH61-R1 final package and verification
 
 After the R1 audit (`audit.json`: 164 captures, 92 default-off, 55 variant, 30/30 exact parity pairs, 0 page errors, 0 clipped controls, 0 main overflow, 0 default-tab and 0 variant axe violations, all journeys/settings/catalog pass), the inventory and contact sheets were regenerated, the package copy was rebuilt and the single-extraction ZIP was repackaged.
 
-- ZIP: `dist/Republic-Chamber-Consolidated-Internal-1218.zip`
+- ZIP: `dist/Federalis-Chamber-Consolidated-Internal-1218.zip`
 - Size: 16,526,391 bytes
 - SHA-256: `ed80b0a65a6678c987531e4ff96be0c5a46eafa93eeddef71958bf47cead3aef`
 - Entries: 707; files verified by fresh extraction: 704; bad hashes: 0

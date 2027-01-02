@@ -10,7 +10,7 @@ module.exports=async function check(page){
    return new URL(img.src).pathname.split('/').pop();
   })));
   assert.deepEqual(paths,[...'abcdefg'].map(s=>id+s+'.webp'));
-  if(process.env.REPUBLIC_AGE_SHOTS)await strip.screenshot({path:process.env.REPUBLIC_AGE_SHOTS+'/'+id+'.png'});
+  if(process.env.FEDERALIS_AGE_SHOTS)await strip.screenshot({path:process.env.FEDERALIS_AGE_SHOTS+'/'+id+'.png'});
  }
  console.log('PASS all 34 new creator timelines in chronological order');
 };

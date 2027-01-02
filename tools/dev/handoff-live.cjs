@@ -2,9 +2,9 @@
 // Fetch current evidence and recent ledger checkpoints in one read-only GitHub CLI request.
 // Never executes issue/comment text, changes claims, or treats matching SHA as acceptance.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),{spawnSync}=require("node:child_process"),{validate,packet,conflicts}=require("./handoff.cjs");
-const REPO="QuanKing20/Republic",SHA=/^[a-f0-9]{40}$/,STATES=new Set(["OPEN","CLOSED","MERGED"]);
+const REPO="QuanKing20/Federalis",SHA=/^[a-f0-9]{40}$/,STATES=new Set(["OPEN","CLOSED","MERGED"]);
 function pins(db){const evidence=new Map();for(const e of db.entries)for(const v of e.evidence)if(v.kind==="pr"){assert.ok(Number.isSafeInteger(v.number)&&v.number>0&&SHA.test(v.head));const cur=evidence.get(v.number);if(cur)assert.equal(cur,v.head,"conflicting historical PR pins");evidence.set(v.number,v.head)}return evidence}
-function query(db){const numbers=[...pins(db).keys()].sort((a,b)=>a-b);assert.ok(numbers.length<=40);return '{repository(owner:"QuanKing20",name:"Republic"){nameWithOwner '+[63,65].map(n=>"ledger"+n+":issue(number:"+n+"){number url updatedAt comments(last:3){nodes{fullDatabaseId url updatedAt body}}}").join(" ")+ " "+numbers.map(n=>"pr"+n+":pullRequest(number:"+n+"){number url headRefOid baseRefOid state isDraft updatedAt}").join(" ")+"}}"}
+function query(db){const numbers=[...pins(db).keys()].sort((a,b)=>a-b);assert.ok(numbers.length<=40);return '{repository(owner:"QuanKing20",name:"Federalis"){nameWithOwner '+[63,65].map(n=>"ledger"+n+":issue(number:"+n+"){number url updatedAt comments(last:3){nodes{fullDatabaseId url updatedAt body}}}").join(" ")+ " "+numbers.map(n=>"pr"+n+":pullRequest(number:"+n+"){number url headRefOid baseRefOid state isDraft updatedAt}").join(" ")+"}}"}
 function invoke(q,run=spawnSync){const r=run("gh",["api","graphql","-f","query="+q],{encoding:"utf8",timeout:25000,maxBuffer:2*1024*1024,windowsHide:true,shell:false});if(r.error||r.status!==0)throw Error("GitHub CLI query failed or timed out; use previously verified ledger manually (no live handoff).");return JSON.parse(r.stdout)}
 function iso(v){return typeof v==="string"&&Number.isFinite(Date.parse(v))}
 function url(v,suffix){assert.equal(v,"https://github.com/"+REPO+"/"+suffix);return v}

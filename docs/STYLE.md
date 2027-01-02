@@ -1,4 +1,4 @@
-# Republic style guide
+# Federalis style guide
 
 All player-facing text follows this guide. American English throughout (color, labor, defense, program, judgment). Write "healthcare" as one word: the AP Stylebook moved from two words to one in 2026 ([STAT, 28 April 2026](https://www.statnews.com/2026/04/28/ap-style-change-health-care-one-word-or-two/)). Use one form throughout.
 

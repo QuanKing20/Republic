@@ -49,3 +49,9 @@ test("the Chamber page draws with a vote coming, and says when the number needed
     assert.ok(n >= 1, st + ": a vote is coming"); assert.match(run('LGX.render("A")'), re, st);
   }
 });
+test("the undecided members who are not named are counted in good English, one or many", () => {
+  const run = game("OH");
+  run('for(let i=0;i<20&&!G.bills.some(b=>b.ch===pch()&&b.st==="calendar");i++){if(G.en)enClose();tick(1)}G.mm=[];tab="Legislature"');
+  const row = n => run(`(()=>{const old=V,four=new Set(members("SH").filter(m=>!m.P).slice(0,${n}).map(m=>m.id));V=m=>four.has(m.id)?.05:.9;try{return LGX.render("A")}finally{V=old}})()`);
+  assert.match(row(4), /The other one sits in a hollow seat\./); assert.match(row(5), /The other 2 sit in the hollow seats\./);
+});

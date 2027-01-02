@@ -10,7 +10,7 @@ const configs=[[1280,800,125,120],[1440,900,100,100],[1920,1080,100,100]],rows=[
 (async()=>{await server.listen();const b=await chromium.launch({headless:true,args:["--no-sandbox"]});try{
 for(const [width,height,scale,text] of configs){const p=await b.newPage({viewport:{width,height}});p.on("pageerror",e=>errors.push(String(e)));
 try{await p.goto(server.url);await p.waitForFunction(()=>typeof newGame==="function"&&(typeof SB==="undefined"||!SB.enabled||(SB.ready&&!SB.pending&&!SB.busy)));
-await p.evaluate(([sc,ts])=>{newGame({st:"OH",pt:"D",sd:45123,ix:-40,se:"comp",nm:"Republic browser QA",start:"office",pri:["edu","hlt"]});G.intro=0;MN.on=0;stSet("sc",sc,true);stSet("ts",ts,true);tab="Office";render()},[scale,text]);
+await p.evaluate(([sc,ts])=>{newGame({st:"OH",pt:"D",sd:45123,ix:-40,se:"comp",nm:"Federalis browser QA",start:"office",pri:["edu","hlt"]});G.intro=0;MN.on=0;stSet("sc",sc,true);stSet("ts",ts,true);tab="Office";render()},[scale,text]);
 for(let q=1;q<=2;q++){await p.locator("nav button.nv").nth(0).click();await p.getByRole("button",{name:/Advance a quarter/}).click();await p.waitForFunction(q=>G.n.q===q,q)}
 await p.locator("nav button.nv").nth(3).click();await p.locator("main.view[data-screen='Elections'] .rk-bar-head").waitFor();
 await p.evaluate(()=>document.fonts.ready);

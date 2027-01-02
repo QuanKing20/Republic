@@ -17,7 +17,7 @@ const expect = (L, it) => {
   return "Unresolved";
 };
 (async () => {
-  const b = await chromium.launch(), R = { schema: "republic-ch63-transitions/1", seeds: [], failures: [] };
+  const b = await chromium.launch(), R = { schema: "federalis-ch63-transitions/1", seeds: [], failures: [] };
   for (const seed of [5, 11, 23]) {
     const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }), p = await ctx.newPage(); p.errs = []; p.on("pageerror", e => p.errs.push(e.message));
     await p.goto("file://" + root + "/index.html?look=dusk&theme=foundation&ch63=on"); await p.waitForTimeout(250);

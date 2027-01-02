@@ -1,7 +1,7 @@
 "use strict";
 // Run only from a trusted checkout of the integration tooling. Never run this program from a PR under review.
 const fs=require("node:fs"), os=require("node:os"), path=require("node:path"), cp=require("node:child_process");
-const REPO="QuanKing20/Republic", BASE="chatgpt/integrated-alpha";
+const REPO="QuanKing20/Federalis", BASE="chatgpt/integrated-alpha";
 const PRIORITY=[113,102,103,104,110,105,106,112,107,109];
 const SHA=/^[a-f0-9]{40}$/;
 const gh=(args)=>cp.execFileSync(process.platform==="win32"?"gh.exe":"gh",args,{encoding:"utf8",timeout:120000,maxBuffer:32*1024*1024,windowsHide:true});
@@ -45,7 +45,7 @@ function successfulJobs(run,names){
  return names.every(n=>result.jobs.some(j=>j.name===n&&j.status==="completed"&&j.conclusion==="success"));
 }
 function getProof(run){
- const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"republic-integration-"));
+ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"federalis-integration-"));
  try{
   gh(["run","download",String(run.id),"--repo",REPO,"--name","integration-proof-"+run.run_attempt,"--dir",tmp]);
   const file=path.join(tmp,"integration-proof.json");
@@ -100,7 +100,7 @@ function report(){
 function merge(n,reviewedBase,reviewedHead,reviewedCombined){
  if(!Number.isSafeInteger(n)||n<1||![reviewedBase,reviewedHead,reviewedCombined].every(s=>SHA.test(s||"")))throw Error("Supply PR and three independently reviewed exact SHAs");
  // Local mutex only; server-side strict branch protection is essential for cross-machine exclusion of stale candidates.
- const lock=path.join(os.tmpdir(),"republic-alpha-merge.lock");
+ const lock=path.join(os.tmpdir(),"federalis-alpha-merge.lock");
  fs.mkdirSync(lock);
  try{
   const row=inspect(n,currentBase(),readProtection());

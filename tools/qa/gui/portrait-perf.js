@@ -86,7 +86,7 @@ async function measureAll(page, tabs, label) {
 
 async function main(o = args(process.argv.slice(2))) {
   const { chromium } = require("playwright");
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "republic-pperf-")), tabs = o.tabs ? String(o.tabs).split(",") : TABS, browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "federalis-pperf-")), tabs = o.tabs ? String(o.tabs).split(",") : TABS, browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
   const rep = { kind: o.lib ? "library" : "synthetic", when: new Date().toISOString(), tabs: {}, findings: [], limits: LIMITS };
   try {
     copyGame(tmp, o.game ? path.resolve(String(o.game)) : ROOT); const pdir = path.join(tmp, "assets", "portraits"); fs.rmSync(pdir, { recursive: true, force: true });

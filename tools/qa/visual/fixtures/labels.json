@@ -1,5 +1,5 @@
 {
- "schema": "republic.visual.labels/1",
+ "schema": "federalis.visual.labels/1",
  "note": "Independent ground truth. Written from how the fixtures were built (absolute CSS boxes in defects.html), not from detector output. A defect label names the fixture, the check family that should fire and the region where it is. clean.html has no labelled defects.",
  "viewport": [
   800,

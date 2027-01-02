@@ -139,7 +139,7 @@ test("dashboard: serves only this computer, needs the page's token to act, runs 
   const req = (pth, { method = "GET", headers = {} } = {}) => new Promise((res, rej) => { const u = new URL(base + pth); const r = http.request({ host: u.hostname, port: u.port, path: u.pathname + u.search, method, headers }, x => { let b = ""; x.on("data", c => b += c); x.on("end", () => res({ s: x.statusCode, b })); }); r.on("error", rej); r.end(); });
   try {
     const st = await req("/api/status"); assert.equal(st.s, 200); const j = JSON.parse(st.b); assert.ok(j.token.length >= 16); assert.ok(j.resources.cores > 0); assert.ok(Array.isArray(j.reports));
-    assert.match((await req("/")).b, /Republic QA laboratory/);
+    assert.match((await req("/")).b, /Federalis QA laboratory/);
     assert.equal((await req("/api/run?task=quick", { method: "POST" })).s, 403, "no token, no action");
     assert.equal((await req("/api/run?task=quick", { method: "POST", headers: { "x-token": "wrong" } })).s, 403);
     assert.equal((await req("/api/run?task=" + encodeURIComponent("x; rm -rf /"), { method: "POST", headers: { "x-token": j.token } })).s, 400, "not on the whitelist");

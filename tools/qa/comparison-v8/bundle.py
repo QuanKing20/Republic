@@ -37,7 +37,7 @@ for w in [1280, 1440]:
  for nat in ['national-A-nation', 'national-A-economy', 'national-A-energy', 'national-A-justice', 'national-A-history', 'national-B-nation']:
   assert assets.get(f'Screens/{w}-{nat}.jpg'), f'missing {nat}'
 sources = json.loads(assets['SOURCES.json'])
-assert sources.get('schema') == 'republic-graphics-comparison-v8'
+assert sources.get('schema') == 'federalis-graphics-comparison-v8'
 assert sources['pins'].get('286') == 'd8ba303724e1a4ecb9200b8ad5a18474b6da8274'
 assert sources['pins'].get('266') == '9c2b61e0a7c558863b8dfaa62545a84e3a303156'
 assert sources['pins'].get('283') == 'aa78b7dcd5bc3dd27a3a31687405d23d9a7ab7df'
@@ -62,7 +62,7 @@ assert sources['pins'].get('ch22') == '055c5c4ba0ca571cbecc894db7a48113a9994a49'
 assert sources['securityClosure']['pr'] == 284 and sources['securityClosure']['status'] == 'integrated_on_branch'
 assert sources['carryFix']['pr'] == 285 and sources['carryFix']['status'] == 'integrated_on_branch'
 assert sources['openingC']['commit'] == sources['pins']['266']
-assert sources['lanes']['schema'] == 'republic.chamber-lanes/2'
+assert sources['lanes']['schema'] == 'federalis.chamber-lanes/2'
 assert sources['lanes']['theme']['status'] == 'integrated_in_preview' and sources['lanes']['art']['status'] == 'integrated_in_preview'
 assert sources['lanes']['peopleCourts']['status'] == 'integrated_in_preview' and sources['lanes']['storiesLaws']['status'] == 'integrated_in_preview'
 assert sources['lanes']['institutional']['status'] == 'integrated_in_preview'
@@ -88,8 +88,8 @@ assert hashlib.sha256(assets['Game/src/people-courts.css']).hexdigest() == sourc
 assert hashlib.sha256(assets['Game/src/stories-laws.css']).hexdigest() == sources['storiesLawsIntegration']['transferredSha256']
 for name in ['chamber-institutional.css', 'chamber-institutional.js']:
  assert hashlib.sha256(assets['Game/src/' + name]).hexdigest() == sources['institutionalIntegration']['files']['tools/qa/chamber-institutional-refinement/' + name]['transferredSha256']
-assert sources['namespace']['preview'] == 'republic.compare12.'
-assert sources['namespace']['previousPreviews'] == ['republic.compare11.', 'republic.compare10.', 'republic.compare09.', 'republic.compare08.', 'republic.compare07.', 'republic.compare06.', 'republic.compare05.']
+assert sources['namespace']['preview'] == 'federalis.compare12.'
+assert sources['namespace']['previousPreviews'] == ['federalis.compare11.', 'federalis.compare10.', 'federalis.compare09.', 'federalis.compare08.', 'federalis.compare07.', 'federalis.compare06.', 'federalis.compare05.']
 assert sources['unifiedDesignControls']['fields'] == ['opening', 'shell', 'elections', 'press', 'legislature', 'executive', 'night', 'theme', 'people', 'courts', 'stories', 'laws', 'refine', 'national']
 assert hashlib.sha256(assets['Game/src/opening.css']).hexdigest() == sources['openingC']['files']['opening.css']['sha256']
 assert hashlib.sha256(assets['Game/src/opening.js']).hexdigest() == sources['openingC']['files']['opening.js']['previewSha256']
@@ -100,7 +100,7 @@ for f in ['Game/src/chamber-adapter.js', 'Game/src/chamber-foundation.css', 'Gam
 assert hashlib.sha256(assets['Game/src/natview.js']).hexdigest() == sources['sourceIntegrity']['files']['src/natview.js']['lfSha256']
 assert hashlib.sha256(assets['Game/src/natview.css']).hexdigest() == sources['sourceIntegrity']['files']['src/natview.css']['lfSha256']
 assert not any(('old-save.js' in k or 'courts-judicial-classification' in k or 'desktop-security-closure.test' in k) for k in assets)
-assets['READ ME.txt'] = f"""Republic | Chamber consolidated V8 | {head}
+assets['READ ME.txt'] = f"""Federalis | Chamber consolidated V8 | {head}
 Extract the entire ZIP once. Open START HERE.html in desktop Chrome or Edge.
 Click a screenshot to enlarge it. Choose Play suggested dark or a preset.
 Use Designs or Alt+G to compare during play without reloading.
@@ -108,14 +108,14 @@ Design groups retained: Opening (Civic/Gazette/Chamber), Navigation (A Ledger, B
 New in V8: the CH19 national intelligence screens (PR #306 draft head b0e8203a; no release marker published), refined by CH22 (PR #309 draft head 055c5c4b; no release marker published): Economy wide layout and value labels, Justice attrition table, History keyboard navigation and Nation spacing. Nation, Economy, Energy, Justice and History can be redrawn in A (Atlas, ledger, pipeline, timeline) or B (as A, with an equal-area state tile map). They are off by default, every V7 preset keeps National screens Original, and Designs and Settings share ST.nat. Rendering only reads the model. Two minimal V8 accessibility label fixes (metric rows and tile map) and the .nv-b scope fix are recorded over the exact CH22 source.
 V8 source integrity: tests/chamber-v7.test.js pins canonical LF SHA-256 and Git blob hashes with -text attributes so fresh Windows and Linux checkouts preserve the same blobs; complete CRLF checkouts are accepted and canonicalized, while mixed line endings, lone CR, invalid UTF-8, tampered content and wrong blob pins are rejected. The three CH19 hooks over V7 ui.js, menu.js and index.html are the recorded minimal deltas; V7 base hashes are preserved in the manifest.
 Opening C from exact #266 is byte-locked: opening.css, opening.js and legislative-chamber.webp are unchanged.
-Separate preview slots use republic.compare12 in this browser; your normal saves, V7 (compare11), V6 (compare10), V5 (compare09) and earlier previews (compare08, compare07, compare06, compare05) are untouched. Browser quota is shared.
+Separate preview slots use federalis.compare12 in this browser; your normal saves, V7 (compare11), V6 (compare10), V5 (compare09) and earlier previews (compare08, compare07, compare06, compare05) are untouched. Browser quota is shared.
 Import copies from Load career, or Designs -> Import previous preview save for compare11/compare10/compare09/compare08/compare07/compare06/compare05 slots.
 Included: exact #281 Election Night runtime, #273 Elections refinement, #274 Legislature with body-only render-bounding, #277 Executive refinement, integrated #284 security closure test/tool delta and #285 carry-decision fix, #287 Office A/B theme, #289 Elections D/E and Press/Poll C/D, #288 People/Courts A/B, CH05 b488f1a9 Stories/Laws/Drafting A/B, #291 Legislature/Executive institutional refinement with Classic A/B selectable, #294/#297 shared interface shell A/B with Settings sync and earlier prototype preservation, #293 career tab-switch scroll reset, #296 evidence closure, V8 CH19 national screens (PR #306 draft b0e8203a), CH22 national-screen refinement (PR #309 draft 055c5c4b) and the source-integrity fix. V7, V6 and V5 ZIPs and tooling remain preserved.
 The People/Courts and Stories/Laws CSS use a deterministic body.chm -> body scope transform with one shared --ch-* token block so every design works under Original, Foundation and Chamber 01 themes. All alternatives remain review choices; no owner acceptance is inferred.
 #295 and #299 experimental rulesets were not imported. Named career holdout remains a disclosed Node 22 issue and is not weakened. Internal consolidated preview only. No production merge, owner acceptance or production security clearance is claimed.
 See MANIFEST.json for the exact revision, source pins and SHA-256 of every payload file.
 """.encode()
-manifest = dict(schema='republic-graphics-comparison-v8', revision=head, inputs=sources, entry='START HERE.html',
+manifest = dict(schema='federalis-graphics-comparison-v8', revision=head, inputs=sources, entry='START HERE.html',
                 payloadFiles=len(assets) + 1, sha256={k: hashlib.sha256(v).hexdigest() for k, v in assets.items()})
 assets['MANIFEST.json'] = json.dumps(manifest, indent=2).encode()
 dest = Path(sys.argv[1])

@@ -2,14 +2,14 @@
 // Verify the extracted single-folder Chamber Consolidated V6 copy itself without a server.
 const assert = require("assert/strict"), fs = require("fs"), path = require("path"), crypto = require("crypto"), { pathToFileURL } = require("url");
 const root = path.resolve(process.argv[2]), m = JSON.parse(fs.readFileSync(path.join(root, "MANIFEST.json")));
-assert.equal(m.schema, "republic-graphics-comparison-v6");
+assert.equal(m.schema, "federalis-graphics-comparison-v6");
 assert.match(m.revision, /^[0-9a-f]{40}$/);
 for (const [k, v] of [["286", "d8ba303724e1a4ecb9200b8ad5a18474b6da8274"], ["266", "9c2b61e0a7c558863b8dfaa62545a84e3a303156"], ["283", "aa78b7dcd5bc3dd27a3a31687405d23d9a7ab7df"], ["281", "c0f9bac6d27e95f2192f725cfd7cf8c4e6f2de96"], ["284", "79e732ca06a77dc5ec2020216ad8f72ecd5db10e"], ["285", "f0adfc9834b11cdc342d61ab4e2223da0193254e"], ["287", "529e9109adaa7ffd057e1694889d9330bdd1f69c"], ["289", "839fbfa1567f5dee7275219ed57f3c6d14489b67"], ["288", "eed83de2ff525ec22c005cbb52bfbbb640afafc2"], ["ch05", "b488f1a9bb71e36896d1a9832631f3ab3c63ddbf"], ["291", "86cba824b1a40a801fd003c285edb5bb4aa4e2c1"], ["v5", "db53b58f72a5ec0a0b09a1e314c99d9ba6044775"]]) assert.equal(m.inputs.pins[k], v, "pin " + k);
 assert.equal(m.inputs.securityClosure.pr, 284); assert.equal(m.inputs.securityClosure.status, "integrated_on_branch");
 assert.deepEqual(m.inputs.securityClosure.files, ["tests/courts-judicial-classification.test.js", "tests/desktop-security-closure.test.js", "tools/qa/save/old-save.js"]);
 assert.equal(m.inputs.carryFix.pr, 285); assert.equal(m.inputs.carryFix.status, "integrated_on_branch"); assert.equal(m.inputs.carryFix.file, "src/screens.js");
 assert.equal(m.inputs.openingC.commit, "9c2b61e0a7c558863b8dfaa62545a84e3a303156"); assert.equal(m.inputs.openingC.status, "approved_artistic_reference");
-assert.equal(m.inputs.lanes.schema, "republic.chamber-lanes/2");
+assert.equal(m.inputs.lanes.schema, "federalis.chamber-lanes/2");
 for (const lane of ["theme", "art", "peopleCourts", "storiesLaws", "institutional"]) assert.equal(m.inputs.lanes[lane].status, "integrated_in_preview", "lane " + lane);
 assert.equal(m.inputs.lanes.theme.pr, 287); assert.equal(m.inputs.lanes.art.pr, 289); assert.equal(m.inputs.lanes.peopleCourts.pr, 288); assert.equal(m.inputs.lanes.institutional.pr, 291);
 assert.equal(m.inputs.lanes.storiesLaws.head, "b488f1a9bb71e36896d1a9832631f3ab3c63ddbf");
@@ -31,10 +31,10 @@ assert.equal(m.sha256["Game/src/chamber-institutional.js"], m.inputs.institution
 assert.equal(m.sha256["Game/src/chamber-art.css"], m.inputs.lanes.art.files["tools/qa/chamber-art-coherence/chamber-art.css"].transferredSha256);
 assert.equal(m.sha256["Game/src/chamber-art.js"], m.inputs.lanes.art.files["tools/qa/chamber-art-coherence/chamber-art.js"].transferredSha256);
 assert.equal(m.inputs.lanes.theme.imported, undefined); assert.equal(m.inputs.lanes.art.imported, undefined);
-assert.equal(m.inputs.adapterBoundary.schema, "republic.chamber-adapter/1");
+assert.equal(m.inputs.adapterBoundary.schema, "federalis.chamber-adapter/1");
 assert.deepEqual(m.inputs.adapterBoundary.viewSlots, ["office", "elections", "press", "poll", "legislature", "executive", "night"]);
-assert.equal(m.inputs.namespace.preview, "republic.compare10.");
-assert.deepEqual(m.inputs.namespace.previousPreviews, ["republic.compare09.", "republic.compare08.", "republic.compare07.", "republic.compare06.", "republic.compare05."]);
+assert.equal(m.inputs.namespace.preview, "federalis.compare10.");
+assert.deepEqual(m.inputs.namespace.previousPreviews, ["federalis.compare09.", "federalis.compare08.", "federalis.compare07.", "federalis.compare06.", "federalis.compare05."]);
 assert.deepEqual(m.inputs.unifiedDesignControls.fields, ["opening", "shell", "elections", "press", "legislature", "executive", "night", "theme", "people", "courts", "stories", "laws", "refine"]);
 assert.equal(m.inputs.pending["293"].status, "awaiting_qualification"); assert.equal(m.inputs.pending["294"].status, "awaiting_qualification");
 for (const [k, hash] of Object.entries(m.sha256)) {

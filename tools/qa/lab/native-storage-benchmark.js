@@ -10,7 +10,7 @@ async function boot(page,url){
  await page.goto(url);
  await page.addScriptTag({path:path.join(root,"src","pack.js")});
  await page.evaluate(()=>{
-  const DB="republic-isolated-compression-benchmark-v1",CAP=32*1024*1024,enc=new TextEncoder(),dec=new TextDecoder("utf-8",{fatal:true});
+  const DB="federalis-isolated-compression-benchmark-v1",CAP=32*1024*1024,enc=new TextEncoder(),dec=new TextDecoder("utf-8",{fatal:true});
   const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
   const open=()=>new Promise((ok,no)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore("records");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error("blocked"))});
   async function tx(mode,fn,abort=false){
@@ -44,9 +44,9 @@ async function boot(page,url){
 }
 (async()=>{
  const g=newGame("OH","D",42);g.run("render=function(){}");
- const server=http.createServer((req,res)=>{res.setHeader("Content-Type","text/html");res.end("<!doctype html><title>Isolated Republic storage benchmark</title>")});
+ const server=http.createServer((req,res)=>{res.setHeader("Content-Type","text/html");res.end("<!doctype html><title>Isolated Federalis storage benchmark</title>")});
  await new Promise((ok,no)=>{server.once("error",no);server.listen(0,"127.0.0.1",ok)});
- const url="http://127.0.0.1:"+server.address().port,dir=fs.mkdtempSync(path.join(os.tmpdir(),"republic-native-codec-"));let ctx,final,rows=[];
+ const url="http://127.0.0.1:"+server.address().port,dir=fs.mkdtempSync(path.join(os.tmpdir(),"federalis-native-codec-"));let ctx,final,rows=[];
  const start=async()=>{ctx=await driver.launchPersistentContext(dir,{headless:true});const p=ctx.pages()[0]||await ctx.newPage();await boot(p,url);return p};
  try{
   let p=await start();

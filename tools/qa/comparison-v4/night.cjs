@@ -51,7 +51,7 @@ async function snap(p){
 async function mountAndSnap(p,save,variant,step){await mount(p,save,variant,step);return snap(p);}
 (async()=>{
  const b=await require("playwright").chromium.launch({args:["--disable-gpu","--enable-precise-memory-info"]});
- const out={schema:"republic-graphics-comparison-night-v4",chromium:b.version(),scenarios:{},interactions:{},keyboard:{},saveEquivalence:{},viewport:{},performance:{},errors:[]},errors=out.errors;
+ const out={schema:"federalis-graphics-comparison-night-v4",chromium:b.version(),scenarios:{},interactions:{},keyboard:{},saveEquivalence:{},viewport:{},performance:{},errors:[]},errors=out.errors;
  try{
   const p=await b.newPage({viewport:{width:1440,height:900},offline:true});
   p.setDefaultTimeout(20000);

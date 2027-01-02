@@ -1,7 +1,7 @@
 """Package the CH73 package gate and Chamber keyboard candidate into one extraction ZIP.
 
 Usage: python tools/qa/ch73/package.py
-Output: dist/Republic-CH73-Package-Gate-Keyboard-1219.zip and docs/ch73/package.json (+ docs/ch73/manifest.json copy).
+Output: dist/Federalis-CH73-Package-Gate-Keyboard-1219.zip and docs/ch73/package.json (+ docs/ch73/manifest.json copy).
 Clearly labeled INTERNAL COMPARISON CANDIDATE — NOT AN APPROVED RELEASE. No production source is modified.
 """
 from pathlib import Path
@@ -20,8 +20,8 @@ def put(z, name, data):
 
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / 'dist' / 'ChamberV849'
-ZIP = ROOT / 'dist' / 'Republic-CH73-Package-Gate-Keyboard-1219.zip'
-TOP = 'Republic-CH73-Package-Gate-Keyboard-1219'
+ZIP = ROOT / 'dist' / 'Federalis-CH73-Package-Gate-Keyboard-1219.zip'
+TOP = 'Federalis-CH73-Package-Gate-Keyboard-1219'
 DOCDIR = ROOT / 'docs' / 'ch73'
 DOC = DOCDIR / 'package.json'
 sha = lambda b: hashlib.sha256(b).hexdigest()
@@ -44,7 +44,7 @@ readme = (ROOT / 'tools' / 'qa' / 'ch73' / 'PACKAGE-README.txt').read_text(encod
 sums_txt = '\n'.join(sums) + '\n'
 dist_manifest = json.loads((SRC / 'CH73-MANIFEST.json').read_text(encoding='utf8'))
 manifest = {
-    'schema': 'republic-ch73-package/1',
+    'schema': 'federalis-ch73-package/1',
     'label': 'INTERNAL COMPARISON — NOT AN APPROVED RELEASE',
     'branch': 'freebuff/ch73-package-gate-keyboard-1219',
     'base': '8a1966860a54d6123f6b14f7053307e36a4493be',

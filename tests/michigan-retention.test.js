@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const {newGame}=require("./desktop-hourly-harness");
-function game(){const {run}=newGame("MI","D",721);run("G.off=1");return run}
+function game(){const {run}=newGame("MI","D",721);run("G.off=1;syncSeat();");return run}
 function offer(run) {
   run('G.S.MI.res=2000; let t=STY.clo.mk("MI",1); sxAsk(t,0); let before=sxRes("MI")');
   assert.match(run("t.why"),/Detroit|Flint|Lansing/);
@@ -29,7 +29,7 @@ test("all states and sectors, role, funds and incompatible offers",()=>{
   assert.equal(run('IND.filter((_,i)=>sxAutoBrief("MI",i,{id:"B1"})).length'),1);
   run('let t=STY.clo.mk("MI",1);sxAsk(t,0);G.off=0');
   assert.equal(run('sxDo(t.id,"retain")'),"");
-  assert.equal(run('G.off=1;G.S.MI.res=0;sxDo(t.id,"retain")'),"");
+  assert.equal(run('G.off=1;syncSeat();G.S.MI.res=0;sxDo(t.id,"retain")'),"");
   assert.ok(run('G.S.MI.res=2000;sxDo(t.id,"inc")'));
   assert.equal(run('sxDo(t.id,"retain")'),"");
   assert.equal(run('t.d.escrow'),undefined);
@@ -43,7 +43,7 @@ test("all 50 home states • manufacturing case availability",()=>{
   }
 });
 test("Michigan profiles, district card, vote weights and town halls survive a reload",()=>{
-  const run=game();
+  const {run}=newGame("MI","D",721);
   run('G.off=0;let C=G.camp=buildContest("seat",2028),d=G.me.dst,profile=districtProfile(d)');
   assert.ok(run("C.miSite && C.miSite===d.nm"));
   assert.ok(run("distH().includes(profile.local)"));
@@ -114,7 +114,7 @@ test("Work Share respects state, office and funding limits",()=>{
   const run=slump();
   assert.ok(run('miShare({...t,sc:"OH"})===null'));
   assert.ok(run('G.off=0;!STY.sec.ask(t)'));
-  assert.ok(run('G.off=1;G.S.MI.res=0;!sxDo(t.id,"share")&&!t.d.aid'));
+  assert.ok(run('G.off=1;syncSeat();G.S.MI.res=0;!sxDo(t.id,"share")&&!t.d.aid'));
 });
 test("a governor with no reserves can recruit employers once for a slot",()=>{
   const run=slump();
@@ -140,7 +140,7 @@ test("Work Share appears in the case and inbox and settles once across a change 
   assert.ok(run('G.n.q+=3;let z=G.S.MI.ec.ind[1];z.d=.8;STY.sec.step(t);let f=z.f;STY.sec.step(t);!t.open&&f===z.f'));
 });
 test("local project, doorstep priority and first community issue match in all 21 settings",()=>{
-  const run=game();
+  const {run}=newGame("MI","D",721);
   run('G.off=0;citizenStart("citizen");G.plat=[];let out=STY.out.mk(),places=new Map(distBuild(0,500,"MI").map(d=>[d.nm,d]))');
   assert.equal(run('places.size'),21);
   assert.ok(run(`[...places.values()].every(d=>{
@@ -153,7 +153,7 @@ test("local project, doorstep priority and first community issue match in all 21
   assert.ok(run('G.home="OH";projectNames("inf")===PJN.inf'));
 });
 test("a Flint project keeps its name and issue through a save and four decisions",()=>{
-  const run=game();
+  const {run}=newGame("MI","D",721);
   run('G.off=0;citizenStart("organizer");G.me.dst=distBuild(0,500,"MI").find(d=>d.nm==="Flint area");let t=STY.out.mk();sxAsk(t,0)');
   assert.match(run('sxDo(t.id,"proj")'),/water testing center/);
   assert.ok(run('loadText(JSON.stringify({G,R,v:SAVE_VER}))'));

@@ -1,4 +1,4 @@
-# Republic · CHAMBER 43 — V8.3 CHARTS AND ACCESSIBILITY
+# Federalis · CHAMBER 43 — V8.3 CHARTS AND ACCESSIBILITY
 
 **Internal incremental review package. No production merge, owner acceptance, production security clearance, release approval or spending.** Branch `freebuff/chamber-v83-chart-accessibility-1217` starts from exact base `1c7f21ccc2cf7673ad13c6965641998ad5b1553c` (V8.2 tooling and tests preserved). It adds one separate V8.3 comparison package over V8.2 and leaves production `src/`, `natview.*`, approved assets, the original national default and prior V7/V8/V8.1/V8.2 tooling and ZIPs untouched.
 
@@ -51,7 +51,7 @@ All five National A screens (Nation map/legend/rank strip, Economy overview/stat
 
 ## P1 interaction benchmark (expanded; author-collected, not independent)
 
-`docs/chamber-v83/perf-panel.json` (schema `republic-ch43-perf-panel/1`) measures two source-identified packages: V8.2 package (`republic-graphics-comparison-v8_2`, overlay absent) and the V8.3 package extracted from the ZIP (`republic-graphics-comparison-v8_3`, manifest revision `a590114d95f8aa10d86bd2da77cf1063d362c894`). Each build ran **3 fresh-page runs**, **8 real screens** (Office, State, Economy, Energy, Justice, History, People, Legislature under foundation/national A, 10 measured rounds after 1 warm-up) and **4 real click-to-visible actions** (Office "Open press", State rank-strip select, Energy "The nation" tab, History timeline event; 6 measured rounds after 1 warm-up each, 18 samples per action per build).
+`docs/chamber-v83/perf-panel.json` (schema `federalis-ch43-perf-panel/1`) measures two source-identified packages: V8.2 package (`federalis-graphics-comparison-v8_2`, overlay absent) and the V8.3 package extracted from the ZIP (`federalis-graphics-comparison-v8_3`, manifest revision `a590114d95f8aa10d86bd2da77cf1063d362c894`). Each build ran **3 fresh-page runs**, **8 real screens** (Office, State, Economy, Energy, Justice, History, People, Legislature under foundation/national A, 10 measured rounds after 1 warm-up) and **4 real click-to-visible actions** (Office "Open press", State rank-strip select, Energy "The nation" tab, History timeline event; 6 measured rounds after 1 warm-up each, 18 samples per action per build).
 
 | Build | Identity | Overlay CSS | Overlay JS | Render p50 range (8 screens) | Actions visible p50 / p95 | All actions reached expected state | Decode failures / errors |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -62,20 +62,20 @@ All five National A screens (Nation map/legend/rank strip, Economy overview/stat
 
 ## V8.3 ZIP (fresh extraction verified)
 
-- **Absolute path:** `D:\Documents\Republic\Republic-worktrees\chamber-v83-chart-accessibility\dist\Republic-Chamber-V8.3-1217.zip`
+- **Absolute path:** `D:\Documents\Federalis\Federalis-worktrees\chamber-v83-chart-accessibility\dist\Federalis-Chamber-V8.3-1217.zip`
 - **Bytes:** 38,307,403
 - **SHA-256:** `c399a6944329dab024965bb485481d8e19a8549c5c1eb80c20e329eb87fef7e5`
 - **Entries:** 788 (one top-level folder, no nested ZIP)
 - **Package manifest revision:** `a590114d95f8aa10d86bd2da77cf1063d362c894` (commit at which `bundle.py` built the ZIP; a later commit only updates documentation and verification tooling, not payload files)
-- **Fresh extraction:** extracted with Python `zipfile` to `D:\Documents\Republic\Freebuff-PoliticalIntelligence\qa-report\ch43\extract-V83`; `node tools/qa/comparison-v8_3/verify.cjs <extract>` passed **787 payload hashes**, images, 14 fields, Opening C lock, V7/V6/V5 preservation, CH19/CH22 national screens, CH27 playability and visible legislative guidance, shell/Executive hierarchy/People/Courts/Stories/Laws/Drafting and refinement interactions, and the six CH43 assertions (Office animation `none`, static pledge colors, rank-strip accessible name, Energy viewBox `0 0 584 <height>` with 0 label overflow, History timeline 0 overflow).
-- **V8.2 ZIP preserved unchanged:** `..\chamber-v82-coherence\dist\Republic-Chamber-V8.2-1217.zip`, 38,302,489 bytes, SHA-256 `01cca02b7d2d5168bbc35dd6f873497d7688bf37484b1c8c5dbdc1f37b34c385`. V7/V8/V8.1 packages, tooling and ZIPs remain untouched; production source hashes are unchanged.
+- **Fresh extraction:** extracted with Python `zipfile` to `D:\Documents\Federalis\Freebuff-PoliticalIntelligence\qa-report\ch43\extract-V83`; `node tools/qa/comparison-v8_3/verify.cjs <extract>` passed **787 payload hashes**, images, 14 fields, Opening C lock, V7/V6/V5 preservation, CH19/CH22 national screens, CH27 playability and visible legislative guidance, shell/Executive hierarchy/People/Courts/Stories/Laws/Drafting and refinement interactions, and the six CH43 assertions (Office animation `none`, static pledge colors, rank-strip accessible name, Energy viewBox `0 0 584 <height>` with 0 label overflow, History timeline 0 overflow).
+- **V8.2 ZIP preserved unchanged:** `..\chamber-v82-coherence\dist\Federalis-Chamber-V8.2-1217.zip`, 38,302,489 bytes, SHA-256 `01cca02b7d2d5168bbc35dd6f873497d7688bf37484b1c8c5dbdc1f37b34c385`. V7/V8/V8.1 packages, tooling and ZIPs remain untouched; production source hashes are unchanged.
 
 ### How to open the package (plain steps)
 
 1. Extract the entire ZIP once (for example to a new folder on the Desktop). Do not run it from inside the ZIP.
 2. Open `START HERE.html` in desktop Chrome or Edge. The game runs offline from double-clicked files; no server or install is needed.
 3. Use Designs (or Alt+G) in the preview to switch between the Foundation theme and National screens A/B. The original national view stays the default in every preset.
-4. Pick a look and start a career as usual; saves use the separate `republic.compare12` preview slot and do not touch normal saves or earlier preview slots.
+4. Pick a look and start a career as usual; saves use the separate `federalis.compare12` preview slot and do not touch normal saves or earlier preview slots.
 
 ## Limitations (stated plainly)
 

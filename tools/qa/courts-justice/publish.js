@@ -231,7 +231,7 @@ function index() {
     return `<tr><td>${s.width}</td><td>${esc(s.label)}</td><td class="${ok ? "ok" : "bad"}">${ok ? "worked" : "failed"}</td><td><code>${esc(r).slice(0, 220)}</code></td></tr>`;
   }).join("");
   const prov = (m, tag) => m ? `<tr><td>${tag}</td><td><code>${esc(m.revision.sha)}</code></td><td>${esc(m.revision.branch)}${m.revision.dirty ? " (working tree)" : ""}</td><td>${esc(m.captured)}</td><td><code>${esc(m.stateHash.slice(0, 16))}</code></td><td><code>${esc(m.command)}</code></td></tr>` : "";
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Republic · Courts and Justice evidence</title>
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Federalis · Courts and Justice evidence</title>
 <style>
 body{margin:0;background:#0b1118;color:#e8eef4;font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
 header{padding:22px 26px;border-bottom:1px solid #24313d}

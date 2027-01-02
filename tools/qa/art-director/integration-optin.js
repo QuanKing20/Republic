@@ -385,7 +385,7 @@ function read() {
   for (const [name, f] of Object.entries(SOURCE)) check(fs.existsSync(path.join(ROOT, f)), "source file missing: " + f);
   const source = Object.fromEntries(Object.entries(SOURCE).map(([k, f]) => [k, { file: f, gitBlob: blob(path.join(ROOT, f)) }]));
   const evidence = {
-    schema: "republic.art.executive-optin/1",
+    schema: "federalis.art.executive-optin/1",
     at: new Date().toISOString(),
     screen: "Executive",
     candidate: "L2 (accepted at 8cb41169) behind a player setting",

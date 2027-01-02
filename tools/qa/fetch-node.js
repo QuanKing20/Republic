@@ -1,7 +1,7 @@
 "use strict";
 // Adds the official Node.js runtime for Windows to a build folder so the game starts on a PC that has no Node installed.
 // Downloads from nodejs.org, refuses anything whose SHA-256 differs from the pinned value (pinned from https://nodejs.org/dist/v22.24.0/SHASUMS256.txt
-// on 2026-12-28), and copies only node.exe and its license. Usage: node tools/qa/fetch-node.js <build folder, e.g. dist/Republic>
+// on 2026-12-28), and copies only node.exe and its license. Usage: node tools/qa/fetch-node.js <build folder, e.g. dist/Federalis>
 // Not verified here: the GPG signature of SHASUMS256.txt (needs the Node release keys); the pinned hash is the check.
 const fs = require("fs"), path = require("path"), os = require("os"), crypto = require("crypto"), cp = require("child_process"), https = require("https");
 const VERSION = "v22.24.0", FILE = "node-" + VERSION + "-win-x64.zip", SHA256 = "4263b6f719b291ceec663d4416100e745429f3981e76eb97d362409e635e3366";

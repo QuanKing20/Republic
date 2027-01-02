@@ -46,9 +46,9 @@ jobs:
           cp docs/ch71/manifest.json qa-report/ch71-manifest.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: republic-ch71-combined-ch70
+          name: federalis-ch71-combined-ch70
           path: |
-            dist/Republic-CH71-Combined-CH70-1218.zip
+            dist/Federalis-CH71-Combined-CH70-1218.zip
             docs/ch71/package.json
             docs/ch71/manifest.json
             docs/ch71/verify.json

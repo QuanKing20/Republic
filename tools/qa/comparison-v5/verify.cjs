@@ -2,14 +2,14 @@
 // Verify the extracted single-folder Chamber Foundation V5 copy itself without a server.
 const assert = require("assert/strict"), fs = require("fs"), path = require("path"), crypto = require("crypto"), { pathToFileURL } = require("url");
 const root = path.resolve(process.argv[2]), m = JSON.parse(fs.readFileSync(path.join(root, "MANIFEST.json")));
-assert.equal(m.schema, "republic-graphics-comparison-v5");
+assert.equal(m.schema, "federalis-graphics-comparison-v5");
 assert.match(m.revision, /^[0-9a-f]{40}$/);
 for (const [k, v] of [["286", "d8ba303724e1a4ecb9200b8ad5a18474b6da8274"], ["266", "9c2b61e0a7c558863b8dfaa62545a84e3a303156"], ["283", "aa78b7dcd5bc3dd27a3a31687405d23d9a7ab7df"], ["281", "c0f9bac6d27e95f2192f725cfd7cf8c4e6f2de96"], ["284", "79e732ca06a77dc5ec2020216ad8f72ecd5db10e"], ["285", "f0adfc9834b11cdc342d61ab4e2223da0193254e"], ["287", "529e9109adaa7ffd057e1694889d9330bdd1f69c"], ["289", "839fbfa1567f5dee7275219ed57f3c6d14489b67"]]) assert.equal(m.inputs.pins[k], v, "pin " + k);
 assert.equal(m.inputs.securityClosure.pr, 284); assert.equal(m.inputs.securityClosure.status, "integrated_on_branch");
 assert.deepEqual(m.inputs.securityClosure.files, ["tests/courts-judicial-classification.test.js", "tests/desktop-security-closure.test.js", "tools/qa/save/old-save.js"]);
 assert.equal(m.inputs.carryFix.pr, 285); assert.equal(m.inputs.carryFix.status, "integrated_on_branch"); assert.equal(m.inputs.carryFix.file, "src/screens.js");
 assert.equal(m.inputs.openingC.commit, "9c2b61e0a7c558863b8dfaa62545a84e3a303156"); assert.equal(m.inputs.openingC.status, "approved_artistic_reference");
-assert.equal(m.inputs.lanes.schema, "republic.chamber-lanes/1");
+assert.equal(m.inputs.lanes.schema, "federalis.chamber-lanes/1");
 assert.equal(m.inputs.lanes.theme.status, "integrated_in_preview"); assert.equal(m.inputs.lanes.art.status, "integrated_in_preview");
 assert.equal(m.inputs.lanes.theme.pr, 287); assert.equal(m.inputs.lanes.art.pr, 289);
 assert.equal(m.inputs.chamber01Integration.pr, 287); assert.equal(m.inputs.chamber01Integration.status, "integrated_in_preview");
@@ -18,10 +18,10 @@ assert.deepEqual(m.inputs.chamber01Integration.transferred, ["src/chamber01.css"
 assert.deepEqual(m.inputs.chamber02Integration.transferred, ["src/chamber-art.css", "src/chamber-art.js"]);
 assert.ok(m.sha256["Game/src/chamber01.css"] && m.sha256["Game/src/chamber-art.css"] && m.sha256["Game/src/chamber-art.js"], "Chamber lane transfers present");
 assert.equal(m.inputs.lanes.theme.imported, undefined); assert.equal(m.inputs.lanes.art.imported, undefined);
-assert.equal(m.inputs.adapterBoundary.schema, "republic.chamber-adapter/1");
+assert.equal(m.inputs.adapterBoundary.schema, "federalis.chamber-adapter/1");
 assert.deepEqual(m.inputs.adapterBoundary.viewSlots, ["office", "elections", "press", "poll", "legislature", "executive", "night"]);
-assert.equal(m.inputs.namespace.preview, "republic.compare09.");
-assert.deepEqual(m.inputs.namespace.previousPreviews, ["republic.compare08.", "republic.compare07.", "republic.compare06.", "republic.compare05."]);
+assert.equal(m.inputs.namespace.preview, "federalis.compare09.");
+assert.deepEqual(m.inputs.namespace.previousPreviews, ["federalis.compare08.", "federalis.compare07.", "federalis.compare06.", "federalis.compare05."]);
 for (const [k, hash] of Object.entries(m.sha256)) {
  const bytes = fs.readFileSync(path.join(root, k));
  assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"), hash, k);

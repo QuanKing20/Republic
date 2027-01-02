@@ -1,4 +1,4 @@
-"""Republic portrait renderer. Usage: blender-python portrait.py specs.json outdir
+"""Federalis portrait renderer. Usage: blender-python portrait.py specs.json outdir
 Everything is generated from CC0 MakeHuman data (base mesh, targets, eye/lash helpers, UV masks) plus procedural materials,
 hair, clothing and lighting written for this project. Output: transparent-background PNGs, one per spec."""
 import sys, os, json, math

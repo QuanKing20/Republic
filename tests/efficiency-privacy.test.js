@@ -7,7 +7,7 @@ const C = require("../tools/efficiency/compact-log");
 const {telemetry} = require("../tools/efficiency/ollama");
 
 test("Claude OTLP strips nested content and identifiers before persistence", t => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(),"Republic usage with spaces "));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(),"Federalis usage with spaces "));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   const attr = (key,value) => ({key,value});
   const secret = "example-secret-with-newline\nsecond line";
@@ -57,7 +57,7 @@ test("Ollama timings preserve unknown values instead of assuming zero",()=>{
 });
 
 test("local OTLP HTTP replay drops raw payload, foreign origins and duplicate events", async t => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(),"Republic OTLP "));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(),"Federalis OTLP "));
   const server = U.receiver(root,"claude2","subscription");
   await new Promise((resolve,reject)=>{
     server.once("error",reject);

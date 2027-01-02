@@ -15,7 +15,7 @@ function rbar(r, standalone=true){
 const lines=a=>a.map(x=>`<div class="n"><small>${x.q}</small> ${esc(x.t)}</div>`).join("");
 const setAct=(k,v)=>{G.act[k]=v;if(/^x\d+$/.test(k))return xSet(+k.slice(1),v);msg="Recorded.";render()};
 function discharge(id){const b=G.bills.find(x=>x.id==id),ld=who(G.ld[b?b.ch:"SH"].lead);if(ld&&!ld.P)remember(ld,"slight",-6,"you went around them with a discharge petition",id);G.act["d"+id]=1;msg="You circulated a discharge petition; it succeeds only if a majority would vote yes.";render()}
-function setPcm(i,v){G.pcm=G.pcm||[];G.pcm[i]=v;G.pcm=[...new Set(G.pcm.filter(Boolean))].slice(0,2);CHALL.forEach(organize);msg="Committee requests updated (seniority and party quotas still apply).";render()}
+function setPcm(i,v){G.pcm=G.pcm||[];G.pcm[i]=v;G.pcm=[...new Set(G.pcm.filter(Boolean))].slice(0,2);CHALL.forEach(organize);msg="Committee requests updated (seniority and party quotas still apply).";render();}
 const nameL=ids=>ids.slice(0,14).map(i=>{const m=who(i);return m?`${esc(m.nm)} (${esc(m.p)})`:"?"}).join(", ");
 function histH(b){const rc=b.rcl,M=rc?members(rc.ch):[],maj={},def=[];
  if(rc){for(const p of["D","R"]){const ys=rc.y.filter(i=>(who(i)||{}).p==p).length,ns=rc.n.filter(i=>(who(i)||{}).p==p).length;maj[p]=ys>=ns?1:0}M.forEach(m=>{if(rc.nv&&rc.nv.includes(m.id)||rc.p&&rc.p.includes(m.id))return;const y=rc.y.includes(m.id);if(maj[m.p]!=(y?1:0))def.push(m.id)})}
@@ -140,6 +140,38 @@ function bCard(b){const ch=b.ch,pl=pch(),mine=b.sp.id==0&&!b.req,C=b.cm&&G.cm[ch
  return`<div class="bc p${b.sp.p}"><div class="row"><span class="pf" style="gap:10px">${portrait(who(b.sp.id)||G.me,34)}<b>${esc(b.t)}</b></span><small>${b.lvl=="F"?"federal":"state"} · ${b.sp.id==0?"yours":"introduced by "+esc(nmOf(b.sp.id)+" ("+b.sp.p+")")}${b.req?" · executive request":""}${b.cm?" · "+esc(cmName(b.cm,b.ch)):""}${b.carry?" · carried by "+esc(nmOf(b.carry))+" in the other chamber":""}</small></div>
 ${mine&&b.qn===G.n.q&&b.st=="committee"&&b.ch==b.org&&!b.hd&&!b.hn&&C?`<p class="bc-new">✓ Filed. It goes to the ${esc(C.nm)} Committee first.</p>`:""}${stages(b)}${(t=>{const W=s=>String(s).toLowerCase().match(/[a-z0-9$%.,]*[a-z0-9%]/g).sort().join(" ");return W(t)===W(b.t)?"":`<small class="m bc-what">${esc(t.charAt(0).toUpperCase()+t.slice(1))}.</small>`})((b.st=="exec"&&b.fin&&b.fin.length?b.fin:b.p).map(p=>D(p,h0(),b.lvl=="F")).join("; "))}${b.st=="exec"&&finDiff(b)?`<small class="m bc-what">${esc(finDiff(b))}</small>`:""}<p class="st">${(t=>mine&&/^No momentum/.test(t)?"":esc(t))(statusOf(b))}${deskOpen().includes(b)?` ${esc(unsgLine(b))}`:""}${mine&&(b.st=="committee"||b.st=="calendar")?` <span class="mo ${att>=55?"hi":att>=30?"mid":"lo"}" title="Momentum fades each quarter unless you work the bill.">Momentum: ${att>=55?"strong":att>=30?"fair":"fading"}</span>`:""}</p>
 ${mine||b.req?pathH(b):""}${b.st=="exec"&&G.off==(b.lvl=="F"?2:1)?deskH(b):""}<div>${B.join(" ")}</div>${mine&&(b.st=="committee"||b.st=="calendar")?`<button class="${open?"s bc-fold":""}" onclick="focusBill(${b.id})">${open?"Show less":"Work on this bill"}</button>${open?campaign(b):""}`:""}${histH(b)}</div>`}
+// A committee's actual roster and pending referrals, grouped by subject.
+function hearingDesk(ch){
+ const list=G.cm[ch]||[];
+ if(!list.length)return "";
+ const pending=G.bills.filter(b=>b.ch===ch&&b.st==="committee");
+ const groups=list.map(c=>{
+  const roster=c.mem.map(who).filter(Boolean),chair=who(c.chair);
+  const bills=pending.filter(b=>b.cm==c.id);
+  const party=m=>m.aff==="I"?"I":m.p;
+  const seats=["D","I","R"].flatMap(p=>roster.filter(m=>party(m)===p));
+  const legend=["D","I","R"].map(p=>[p,seats.filter(m=>party(m)===p).length]).filter(x=>x[1]).map(([p,n])=>n+" "+p).join(" · ");
+  const rows=Math.max(1,Math.ceil(seats.length/17)),per=Math.ceil(seats.length/rows);
+  const dots=seats.map((m,i)=>{
+   const row=Math.floor(i/per),n=Math.min(per,seats.length-row*per);
+   const a=((i%per+.5)/n-.5)*2.55,r=68+17*row;
+   return '<circle cx="'+(150+r*Math.sin(a))+'" cy="'+(128-r*Math.cos(a))+'" r="5" fill="'+({D:"#82c8ff",R:"#ff8974",I:"#e6cb86"}[party(m)])+'" stroke="'+(m.P?"white":"#222c39")+'" stroke-width="'+(m.P?3:1)+'"><title>'+esc(m.nm)+'</title></circle>';
+  }).join("");
+  return `<details class="fd-group"><summary><span>${esc(c.nm)}${roster.some(m=>m.P)?" ★":""}</span><b>${bills.length} pending</b></summary>
+   <div class="fd-body"><div><svg viewBox="0 0 300 134" aria-hidden="true"><path d="M12 109Q150 -90 288 109 M25 114Q150 -68 275 114 M99 119Q150 71 201 119Z" fill="none" stroke="#977451"/>${dots}<path fill="#e7ba71" d="M116 116h68v7h-68z"/></svg>
+   <strong>${legend||"Vacant"}</strong></div><div>Chair · ${chair?`<button class="lnk" onclick="openPro(${chair.id})">${esc(chair.nm)}</button>`:"Vacant"}
+   ${bills.map(b=>`<p><b>${esc(b.t)}</b><br>${b.hn?"Heard":b.hd?"Hearing scheduled":"Awaiting hearing"} · ${esc(nmOf(b.sp.id))}</p>`).join("")||"<p>No bills waiting.</p>"}</div></div></details>`;
+ }).join("");
+ return `<section class="hearing-docket" aria-label="Hearing docket"><div class="hearing-banner"><small>${esc(CHN[ch])} · ${pending.length} pending</small><h3>Hearing docket</h3><small>★ Your seat</small></div>${groups}</section>${callDesk(ch)}`;
+}
+function bargainingCount(b,m,cv){
+ const w=whipN(b,b.ch),line=lineOf(b,b.ch,w.need);
+ const gap=Math.max(0,line.n-w.yf);
+ const state=b.cmt?.[m.id]>0?"Vote promised":cv.pick?"Counteroffer":cv.opts.length?"Terms open":"Meeting closed";
+ return `<details class="fd-count" aria-live="polite"${typeof innerWidth==="number"&&innerWidth>=1300&&innerHeight>=780?" open":""}><summary><b>${state}</b> · Vote count</summary> ${esc(CHN[b.ch])} estimate · ${w.yf} yea · ${w.u} undecided
+ <div><i style="width:${100*w.yf/w.tot}%"></i><i style="width:${100*w.u/w.tot}%"></i><em style="left:${100*line.n/w.tot}%"></em></div>
+ ${esc(line.t)} · ${gap?gap+" short":w.yf===line.n?"At threshold":(w.yf-line.n)+" above"}</details>`;
+}
 function convoH(){const cv=G.cv;if(!cv)return"";const m=who(cv.mid),b=G.bills.find(x=>x.id==cv.bid);if(!m||!b)return"";
  const P=b.ver[b.ch]||b.p,v=V(m,bv(b,P)),lean=b.cmt&&b.cmt[m.id]>0?"promised you a Yea":leanOf(v),pct=cl((v+1.2)/2.4,0,1)*100,
  bub=l=>{const me=l.startsWith("You: "),npc=l.startsWith(m.nm+": "),t=me?l.slice(5):npc?l.slice(m.nm.length+2):l;return me||npc?`<div class="bub ${me?"me":""}"><span class="who">${esc(me?G.me.nm:m.nm)}</span>${esc(t)}</div>`:`<p class="m meeting-note">${esc(t)}</p>`};
@@ -154,7 +186,7 @@ function convoH(){const cv=G.cv;if(!cv)return"";const m=who(cv.mid),b=G.bills.fi
  const pc=m.aff=="I"||m.p=="I"?"I":m.p,pn=pc=="D"?"Democrat":pc=="R"?"Republican":"Independent",note=o=>o.n||(cv.lob?"":CVNOTE[o.id]||"");
  const out=`<section class="c cvx meeting-room mt2${cv.pick?" mt-pick":""}" aria-label="Legislative negotiation">${scenePaintH("legislative-office","meeting-stage")}
  <div class="meeting-grid"><aside class="meeting-person p-${pc}"><div class="meeting-portrait">${portrait(m,190,"priority")}</div><div class="meeting-plate"><h3>${esc(m.nm)}</h3><p class="meeting-role">${pn} · ${esc(jobSay(m))}</p><p class="meeting-role">${esc(FNAME(m.fac))}</p></div></aside>
- <div class="meeting-dialogue"><header class="meeting-heading"><div><small class="command-kicker">Private meeting · ${esc(dt())}</small><h2>${esc(b.t)}</h2></div><button class="s" onclick="cvAct('leave')">End meeting</button></header>
+ <div class="meeting-dialogue"><header class="meeting-heading"><div><small class="command-kicker">Private meeting · ${esc(dt())}</small><h2>${esc(b.t)}</h2>${bargainingCount(b,m,cv)}</div><button class="s" onclick="cvAct('leave')">End meeting</button></header>
  <div class="meeting-facts"><div class="meeting-fact conversation-stance"><small>On this bill</small><b>${lean.charAt(0).toUpperCase()+lean.slice(1)}</b><div class="whip" role="img" aria-label="Where they stand between Nay and Yea: ${esc(lean)}"><i style="left:${pct}%"></i></div><span class="whip-l"><span>Nay</span><span>Yea</span></span></div><div class="meeting-fact"><small>With you</small><b>${esc((m.mt===1&&/^has met you once/.test(relLbl(m))?"First meeting":relLbl(m)).replace(/^./,c=>c.toUpperCase()))}</b>${lvCardH(m,{want:0})}</div>${chFactH(m)}${goal?`<div class="meeting-fact"><small>Wants</small><span>${goal.charAt(0).toUpperCase()+goal.slice(1)}</span></div>`:""}</div>
  <div class="meeting-transcript" aria-label="Conversation transcript">${said}</div>
  ${cv.pick?`<div class="meeting-response meeting-offers"><header><h3>What could you offer?</h3>${cv.opts.map(o=>`<button class="s" onclick="cvAct('${o.id}')">${esc(o.l)}</button>`).join("")}</header><div class="cho">${(cv.fx||[]).map(f=>`<button onclick="cvAct('offer','${f.id}')">${esc(f.l)}<small class="cv-n"><b>${f.ok?(cv.v>.05?"This would make their vote firm.":"This would win their vote."):"They would like the bill more, but it is not enough for a Yea."}</b> ${esc(fxSay(f))}</small></button>`).join("")||"<p class='m'>Nothing you can change would move them.</p>"}</div></div>`:`
@@ -193,7 +225,7 @@ function vL(){const all=CHALL.filter(c=>members(c).length);chvSync(all,pch());co
  return`<div class="tabs">${all.map(c=>`<button class="${c==ch?"on":""}" onclick="CHV='${c}';HM='auto';render()">${CHN[c]}${pl==c?" ★":""}</button>`).join("")}</div>
  ${convoH()}${legislativeDeskH(ch,mine)}<div class="cols"><div class="c"><h3>${ic("chamber",14)} ${CHN[ch]} <select class="chamber-filter" onchange="HM=this.value;render()" aria-label="Color the chamber by" style="margin-left:auto;max-width:60%;min-width:0;text-overflow:ellipsis"><option value="party" ${HM=="party"?"selected":""}>Party and wing</option><option value="trust" ${HM=="trust"?"selected":""}>Trust in you</option>${BL2.slice(0,12).map(b=>`<option value="b${b.id}" ${HM=="b"+b.id?"selected":""}>Likely vote: ${esc(b.t.slice(0,32))}</option>`).join("")}</select></h3>${hemi(ch,{mode,bill:hb})}
  <div class="lgd" style="justify-content:center;margin-top:4px">${hb||mode=="trust"?`<i style="background:var(--ok)"></i>yes / trusts you <i style="background:var(--un)"></i>undecided <i style="background:var(--no)"></i>no / distrusts`:`<i style="background:hsl(210 38% 58%)"></i>Democrats (${d}) <i style="background:hsl(9 42% 58%)"></i>Republicans (${M.length-d}) · darker = further from the center`} · click any seat</div><div class="chamber-under">${rollcallDeskH(ch)}${cauH()}</div></div>
- <div class="c"><h3>Leadership</h3>${ldr(lead,LEADN[ch])}${ldr(mn,"Minority leader")}${ldr(FEDQ(ch)?G.prs:G.gov,FEDQ(ch)?"President":"Governor")}${ch=="USS"&&typeof vpOf=="function"&&vpOf()?ldr(vpOf(),"Vice President · presides, breaks ties"):""}<p class="m" style="margin-top:10px">${ld.maj=="D"?"Democratic":"Republican"} majority. ${rule}</p><p class="m">${pl==ch?"You sit on: "+(G.cm[ch].filter(c=>c.mem.includes(0)).map(c=>esc(c.nm)+(c.chair==0?" (chair)":"")).join(", ")||"no committees"):"You are not a member of this chamber."}</p><h3 style="margin-top:14px">Committees</h3><table style="width:100%;border-collapse:collapse">${G.cm[ch].map(c=>`<tr class="n"><td>${esc(c.nm)}</td><td class="m">${c.mem.length}<span class="sr"> members</span></td><td>Chair ${who(c.chair)?`<button class="lnk" onclick="openPro(${c.chair})">${esc(who(c.chair).nm)}</button> (${esc(who(c.chair).p)})`:"?"}</td></tr>`).join("")}</table>
+ <div class="c"><h3>Leadership</h3>${ldr(lead,LEADN[ch])}${ldr(mn,"Minority leader")}${ldr(FEDQ(ch)?G.prs:G.gov,FEDQ(ch)?"President":"Governor")}${ch=="USS"&&typeof vpOf=="function"&&vpOf()?ldr(vpOf(),"Vice President · presides, breaks ties"):""}<p class="m" style="margin-top:10px">${ld.maj=="D"?"Democratic":"Republican"} majority. ${rule}</p><p class="m">${pl==ch?"You sit on: "+(G.cm[ch].filter(c=>c.mem.includes(0)).map(c=>esc(c.nm)+(c.chair==0?" (chair)":"")).join(", ")||"no committees"):"You are not a member of this chamber."}</p>${hearingDesk(ch)}<h3 style="margin-top:14px">Committees</h3><table style="width:100%;border-collapse:collapse">${G.cm[ch].map(c=>`<tr class="n"><td>${esc(c.nm)}</td><td class="m">${c.mem.length}<span class="sr"> members</span></td><td>Chair ${who(c.chair)?`<button class="lnk" onclick="openPro(${c.chair})">${esc(who(c.chair).nm)}</button> (${esc(who(c.chair).p)})`:"?"}</td></tr>`).join("")}</table>
  ${pl==ch?`<p class="m seat-ask"><span>Ask the leaders for a seat</span>${[0,1].map(i=>`<label>${i?"Second choice":"First choice"} <select aria-label="Committee seat preference ${i+1}" onchange="setPcm(${i},this.value)"><option value="">${i?"No second choice":"Choose a committee"}</option>${COMS.map(c=>`<option value="${c[0]}" ${(G.pcm||[])[i]==c[0]?"selected":""}>${esc(cmName(c[0],ch))}</option>`).join("")}</select></label>`).join("")}</p>`:""}</div></div>
  ${exAw.length?`<div class="c"><h3>Awaiting your signature</h3>${exAw.map(bCard).join("")}</div>`:""}
  <div class="c"><h3>${ic("draft",14)} Your bills here</h3>${mine.length?mine.map(bCard).join(""):"<p class='m'>You have no bills in this chamber. Draft one in the Drafting desk, or answer a constituent’s letter in the Office to find something worth fighting for.</p>"}</div>

@@ -14,11 +14,11 @@ def build(archive,out):
   base=P(tmp)/'base'
   subprocess.run(['node',str(HERE/'build.cjs'),str(base)],check=True)
   with zipfile.ZipFile(archive) as z:
-   manifest=json.loads(z.read('Republic-CH110/CH110-GAME.json'))
-   assert manifest['schema']=='republic.ch110.game/1'
+   manifest=json.loads(z.read('Federalis-CH110/CH110-GAME.json'))
+   assert manifest['schema']=='federalis.ch110.game/1'
    files={}
    for k,h in manifest['files'].items():
-    b=z.read('Republic-CH110/'+k);assert sha(b)==h,k
+    b=z.read('Federalis-CH110/'+k);assert sha(b)==h,k
     n=k.removeprefix('Game/')
     assert not n.startswith('/') and '..' not in P(n).parts and '\\' not in n
     files[n]=b
@@ -81,8 +81,8 @@ def build(archive,out):
     if(p==="/"||params.toString()!==target.searchParams.toString()){
 '''+launcher[end:]
   write('tools/runtime-profile/launch.cjs',launcher.encode())
-  for k in ['tools/runtime-profile/desktop.cjs','START-REPUBLIC.cmd','ROLLBACK.cmd']:
+  for k in ['tools/runtime-profile/desktop.cjs','START-FEDERALIS.cmd','ROLLBACK.cmd']:
    write(k,(base/k).read_bytes())
-  write('READ-ME.txt',b'Republic CH110 combined internal playtest\r\nExtract once. Node 22+, START-REPUBLIC.cmd. Same origin as #447. Back up existing saves before playing; import old CH110 port 47724 exports manually. Rollback keeps graphics and gameplay, disables retained renderer and worker. Never open index.html directly. No production acceptance.\r\n')
+  write('READ-ME.txt',b'Federalis CH110 combined internal playtest\r\nExtract once. Node 22+, START-FEDERALIS.cmd. Same origin as #447. Back up existing saves before playing; import old CH110 port 47724 exports manually. Rollback keeps graphics and gameplay, disables retained renderer and worker. Never open index.html directly. No production acceptance.\r\n')
   print('CH110 inventory',sha(raw),'files',len(files))
 if __name__=='__main__':build(sys.argv[1],sys.argv[2])
