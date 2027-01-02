@@ -76,3 +76,22 @@ Members who share a surname with a colleague, from [Congress](https://unitedstat
 - The screen check opens every tab once per role, three quarters into one fixed career at 1440x900. It does not open pop-ups, the start screens or later years.
 - Writing is read from letters, news and history in eight careers, not from every page or the guide.
 - Newspaper section labels and the cream bill page are excused in `FITS`, because the real objects look that way.
+
+## Pictures (2027-01-02)
+The owner: "You realize by ai I meant the pictures too right?" Every picture gets the same review.
+
+| Pictures | Two fresh reviewers, 0 to 4 (3 passes) |
+|---|---|
+| Crowds | 1.5, 1.5 |
+| Portraits in the game | 1.5, 1.5; a second blind set of ten: 1.2, 1.2 |
+| Forty new people, step 1 | 2.4, 2.0 |
+| Start screens, wide places, newspaper art, election night | 2, 2 |
+| Small places | 2.5, 1.5 |
+| Icons | 2.5, 2 |
+| Blue prints | 3, 2.5 |
+| Closing page | 2, 2; redrawn: 2.5, 2.5 |
+
+- Portraits are judged and reported, never repainted by us.
+- Five free checker programs (Organika, umm-maybe, haywoodsloan, Ateeqq, Smaug) each blamed 23% or more of human art, 48 public-domain WPA posters among it. None is a gate.
+- What gives a set away is repetition across it, more than any fault in one picture: one gray patch at the temple, one set of forehead lines, one lapel, one neck shadow, one cloud. Judge sets side by side.
+- Redrawn work is scored by people who never saw it, mixed with other pictures.

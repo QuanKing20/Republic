@@ -73,3 +73,19 @@ test("the analysis says once when a provision ends, and never gives a range from
 test("a bill of real size is not called local", () => {
   const g = start("GA", 8); g.run(`TXT="Spend $140 million on housing.";an()`); const h = g.run("cpDraftH()").replace(/<[^>]+>/g, ""); assert.doesNotMatch(h, /effect is local/);
 });
+test("closed cases are each told in their own words, whoever else was waiting", () => {
+  const g = start("GA", 8), L = json(g, `(()=>{G.inbox=[];const o=[];for(let i=0;i<8;i++){const c={id:i,nm:"Ann Poe",job:"roofer",town:"Oakton"};for(const k of i%2?["stall","ok"]:["ok"]){const s=caseSay(k,c,"a lost claim");if(k=="ok")o.push(s.body+" "+s.why);G.inbox.push({k:"con",sub:"res",rk:k})}}return o})()`);
+  assert.equal(new Set(L).size, 8, L.join(" | ")); for (const t of L) { assert.match(t, /Ann Poe/); assert.match(t, /^[A-Z]/); assert.doesNotMatch(t, /\b[WNJT]\b/); }
+});
+test("two people who left do not write about one law, and a bill signed after they left belongs to their last year", () => {
+  const g = start("GA", 8), r = json(g, `(()=>{const [a,b]=members("SH").filter(m=>!m.P);G.n.q=44;for(const m of[a,b]){m.out={q:39,how:"retired"};m.chr="fighter";m.mem=[{q:40,k:"help",w:3,t:"stood with you to pass the Keystone Bridges Act",b:1}]}G.me.acc=[{q:40,t:"Keystone Bridges Act"}];G.bye=[{id:a.id,q:39,oq:39,T:"fighter",n:0},{id:b.id,q:39,oq:39,T:"fighter",n:1}];G.inbox=[];const A=gbNews(a,G.bye[0]);G.inbox.push({k:"bye",sub:"letter",body:A.t});const B=gbNews(b,G.bye[1]);return{A:A.t,B:B&&B.t,y:gbLines(a,0),want:gbYr(39)}})()`);
+  assert.match(r.A, /Keystone Bridges Act/); assert.ok(!r.B || !/Keystone/.test(r.B), r.B); assert.ok(r.y.startsWith("In " + r.want + ","), r.y);
+});
+test("somebody who came back for a box introduces the player by telephone, not down the hall", () => {
+  const g = start("GA", 8), r = json(g, `[0,1,2].map(n=>[gbVouch({nm:"A B"},{n,q:5,oq:5},"C D"),gbVouch({nm:"A B"},{n,q:9,oq:5},"C D")])`);
+  assert.equal(new Set(r.flat()).size, 6); for (const [, late] of r) assert.doesNotMatch(late, /down the hall|cloakroom|come by/);
+});
+test("nobody writes about a law seven years later as if it had just passed", () => {
+  const g = start("GA", 8), n = json(g, `(()=>{conLaw=()=>({s:{t:"Old Act",id:9,q:0},st:{v:{k:"flat"},g:[],b:[]},mine:0});let n=0,all=0;for(let q=28;q<60;q++){G.n.q=q;G.inbox=G.inbox.filter(i=>i.st!="open");genCon();for(const i of G.inbox)if(i.k=="con"&&i.q===q){all++;if(/Old Act/.test(i.body))n++}}return[n,all]})()`);
+  assert.equal(n[0], 0); assert.ok(n[1] > 4, n[1] + " letters");
+});
