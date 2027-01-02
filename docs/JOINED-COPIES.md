@@ -8,7 +8,7 @@ Joined on 2 January 2027. Owner's instruction that day: finish the game; box 1 o
 | ChatGPT's line (brought in) | `development/federalis` | `20cc8e82065e28393792ca033aa0b068558fa580` |
 | Where they split, 31 December | | `0821b353728fd90650c080ff0d257aad5b50f617` |
 
-It is a true merge commit, so Git knows both histories and a later merge only shows what is new. Not in it: ChatGPT's open pull request 1216, and our open pull requests 1209 and 1217.
+It is a true merge commit, so Git knows both histories and a later merge only shows what is new. Not in it: ChatGPT's open pull request 1216. Our redrawn screens (1217) and real-world rules (1219) were merged into our line first and brought in later the same day (`97fb6d7a`); our pull request 1209 is separate.
 
 ## Kept from ChatGPT's copy
 
@@ -39,6 +39,7 @@ Every redrawn page, the background pictures, the new portraits, the F logo, the 
 | The second vote count on vote cards | Our count stays and is now always today's count, as ChatGPT's was. |
 | `tools/new-portraits/build.js` and the separate portrait build | The new portraits are part of the game now, so nothing is assembled first. `npm run dev` starts the same game. |
 | The three tools that render ChatGPT's score | Their source is gone with the score. |
+| Our `START-REPUBLIC.cmd` and `STOP-REPUBLIC.cmd` | ChatGPT's copy renamed them `START-FEDERALIS.cmd` and `STOP-FEDERALIS.cmd`, and its name test refuses the old ones. `PLAY-FEDERALIS.cmd`, the file the owner starts, is unchanged. |
 
 ## Tests that had to say something new
 
@@ -51,6 +52,7 @@ Each keeps its purpose; none was removed.
 | `choices-outlook.test.js` | The vote card's count is checked in our wording. It must still be today's count, and now must be there once. | ChatGPT's second count panel is not kept. |
 | `sector-renewal`, `aid-refund`, `michigan-retention` | The test's governor now really leaves the State House seat. | ChatGPT's save check refuses a governor who also sits in the House, which no played game makes. |
 | `federalis-brand.test.js` | The save mark `republic` is one more allowed use. | Older copies open nothing else. |
+| `nightview.test.js` | The chart's axis labels are read with their percent sign. | The redrawn election night (PR 1217) writes it. The scale checked is the same. |
 
 ## Names kept on purpose
 

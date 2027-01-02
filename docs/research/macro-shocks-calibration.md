@@ -1,6 +1,6 @@
 # National model: demand shocks, supply shocks and recessions (calibration note)
 
-**Status:** parameters read against the published figures below; the figures marked "to verify" were not read from a primary table.
+**Status:** parameters read against the published figures below; the recession share was read at NBER on 2027-01-02; the share of falling quarters comes from a secondary source.
 
 ## Questions
 1. Does an energy or supply-chain shock produce stagflation (higher inflation with lower output and higher unemployment) of believable size?
@@ -9,7 +9,7 @@
 ## Sources
 - Federal Reserve Board, FEDS Notes, [oil price shocks and core inflation in advanced economies](https://www.federalreserve.gov/econres/notes/feds-notes/oil-price-pass-through-into-core-inflation-20171019.htm) and the 2023 note on second-round effects: a 10% rise in the oil price raises headline CPI by about 0.4 percentage points in total; core pass-through is smaller and builds over about eight quarters.
 - IMF working paper WP/17/196 (oil price pass-through to inflation, 1970–2015): about 0.4 point per 10% in the year of the shock, more than three times larger in 1970–1992 than in 1993–2015.
-- NBER business-cycle dating (recessions about one year in seven since 1945; real GDP fell in roughly 13% of quarters since 1948 — to verify against BEA table 1.1.1).
+- NBER business-cycle dating (recessions about one year in seven since 1945; read 2027-01-02 at https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions: about 130 months of contraction since 1945, 13 to 14%; real GDP fell in roughly 13% of quarters since 1948, a secondary figure).
 
 ## Findings before the change (`DEMAND_SD` 0.75, `SUPPLY_PT` 0.55; 16 careers x 120 quarters)
 | Measure | Game | History |

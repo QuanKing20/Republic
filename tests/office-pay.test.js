@@ -30,6 +30,7 @@ test("the Office screen states the pay for offices that have a sourced figure an
 test("wording: New Hampshire says its $100 once, and New Mexico does not show a $0 salary", () => {
   assert.equal(game("NH", 0)("payTxt(0)"), "Pay of the office: $100 a year (New Hampshire legislators).");
   const nm = game("NM", 0)("payTxt(0)");
-  assert.match(nm, /^Pay of the office: no annual salary \(New Mexico legislators; New Mexico paid no salary in 2024, only a daily allowance/);
+  assert.match(nm, /^Pay of the office: no annual salary \(New Mexico legislators; New Mexico pays a daily allowance; voters approved a salary on November 3, 2026, and it starts with the legislature seated in 2029\)\.$/);
+  const later = game("NM", 0); later("G.n.q=8"); assert.match(later("payTxt(0)"), /\$68,000 a year \(New Mexico legislators, equal to the median household income of the state\)/);
   assert.doesNotMatch(nm, /\$0/);
 });

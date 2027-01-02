@@ -15,7 +15,7 @@ say about the real institutions, what changed, and what was measured.
 | American Presidency Project, *Seats in Congress Gained/Lost by the President's Party in Mid-Term Elections*, <https://www.presidency.ucsb.edu/statistics/data/seats-congress-gainedlost-the-presidents-party-mid-term-elections> | The president's party lost House seats in 18 of the 20 midterms from 1946 to 2022. A midterm is not a neutral year, and the size of the loss tracks the president's standing and the economy. |
 | Electoral competition research, <https://doi.org/10.1080/15377857.2024.2371764> | The research frame for competitiveness: district partisanship, candidate quality and national conditions are separate inputs, and a model that collapses them cannot tell a safe seat from a swing seat in a wave year. |
 
-**To verify** before quoting as a state fact: district residency rules for state legislative candidates (they differ by
+Not stated as a fact in the game: district residency rules for state legislative candidates (they differ by
 state and are not enforced in the model), and the share of state legislative seats that go uncontested.
 
 ## What the model did

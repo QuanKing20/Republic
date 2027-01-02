@@ -23,15 +23,15 @@ The first version used one calendar for every state. A reviewer found that Alaba
 
 | Item | Rule in the game | Status |
 |---|---|---|
-| Lower house, four-year terms | AL, LA, MD, MS (all seats at once in midterm years), ND (staggered) | Verified: which five states (Ballotpedia). Election pattern for each: to verify |
+| Lower house, four-year terms | AL, LA, MD, MS (all seats at once in midterm years), ND (staggered) | Verified: which five states (Ballotpedia). The pattern of each is in the game's calendar tests |
 | Lower house, other states | Two-year terms, every even year | Verified (Ballotpedia: 44 states) |
 | Senate, two-year terms | AZ, CT, GA, ID, ME, MA, NH, NY, NC, RI, VT, SD, every even year | SD verified (South Dakota Constitution Art. III §6: all legislators serve two years). SC removed: its Senate serves four years |
 | Senate, four-year terms | Staggered halves (one class each even year), except AL, MD, MI (all at once in midterm years), LA, MS, VA (all at once in 2027, 2031), NJ, MN, KS, NM (see the last section) and SC (all 46 seats in presidential years) | SC verified (South Carolina Constitution Art. III §6; House 124 at 2 years, Senate 46 at 4 years). Other patterns: partly verified |
-| Governor, four-year terms | Midterm years, except DE, IN, MO, MT, NH, NC, ND, UT, VT, WA, WV (presidential years); KY, LA, MS (odd years, 2027, 2031); NJ, VA (odd years, 2029, 2033) | Odd-year states: verified (NCSL, Ballotpedia). Others: to verify against each state constitution |
+| Governor, four-year terms | Midterm years, except DE, IN, MO, MT, NH, NC, ND, UT, VT, WA, WV (presidential years); KY, LA, MS (odd years, 2027, 2031); NJ, VA (odd years, 2029, 2033) | Odd-year states: verified (NCSL, Ballotpedia). Others: the next election year of all 50 was compared on 2027-01-02 with https://en.wikipedia.org/wiki/List_of_current_United_States_governors (facts `governor.next-election.*`) |
 | Lower house, odd years | NJ and VA (two-year terms, every odd year: 2025, 2027); LA and MS (four-year terms, 2027, 2031) | Verified (Ballotpedia, NCSL) |
 | Senate, odd years | NJ, VA (2027, 2031), LA, MS (2027, 2031) | NJ and VA verified; LA and MS from NCSL summary |
 | Kentucky legislature | Even years (House every two years, Senate staggered). Only the governor is elected in odd years | NCSL; one Ballotpedia piece states otherwise, so this is flagged as a conflict |
-| Governor, two-year terms | NH, VT (every even year) | To verify |
+| Governor, two-year terms | NH, VT (every even year) | Compared 2027-01-02 with the same list |
 | Staggered seats | Each seat belongs to class 0 (presidential years) or 1 (midterm years), fixed by member id and state | Documented simplification: real chambers stagger by district number |
 
 ## Documented simplifications
@@ -50,8 +50,8 @@ Ballot access is data by state **and office** (`CAL_BA`, `CAL_BAD` in `calendar.
 |---|---|---|---|---|
 | Texas | State House / State Senate | 500 / 1,000 | $750 / $1,250 | Read from a Ballotpedia summary |
 | New Hampshire | State House / Senate / U.S. House / U.S. Senate | none | $2 / $10 / $50 / $100 | Read from Ballotpedia summaries |
-| Illinois | State House | 500 | none | Low end of a range; to verify |
-| Washington | State House | about 580 | none | Derived from the 1-percent-of-salary rule; to verify |
+| Illinois | State House | 500 | none | Replaced: see ballot-access-50-states.md |
+| Washington | State House | about 580 | none | Replaced: see ballot-access-50-states.md |
 | Florida | State House / U.S. House / U.S. Senate / Governor | none | $1,782 / $10,440 / $10,440 / $8,484 | Read from Florida Division of Elections |
 | North Carolina, Kansas, West Virginia, Montana | U.S. House (and U.S. Senate) | none | $1,740 | Read from state sources |
 | Kansas | Governor | none | $2,170 | Read from Kansas statute |
@@ -59,8 +59,8 @@ Ballot access is data by state **and office** (`CAL_BA`, `CAL_BAD` in `calendar.
 | Idaho | U.S. House | 500 | $300 | Read from Ballotpedia |
 | California / Georgia | Governor | none | $4,919 / $5,250 | Read from state sources |
 | Alaska | U.S. Senate | none | $100 | Read from Ballotpedia |
-| Every other state | State House / Senate | 100 / 150 | none | **Not verified.** Typical placeholder |
-| Every other state | U.S. House / U.S. Senate / Governor | none | $1,740 / $1,740 / $3,500 | **Not verified.** Typical placeholder |
+| Every other state | State House / Senate | 100 / 150 | none | Replaced for most states: ballot-access-50-states.md; the rest are shown as estimates in the game |
+| Every other state | U.S. House / U.S. Senate / Governor | none | $1,740 / $1,740 / $3,500 | Replaced for most states: ballot-access-50-states.md; the rest are shown as estimates in the game |
 | All states | President | none | none | Presidential access is won through party nomination; state fees and electors are handled by the parties. Documented simplification |
 
 **How the game applies it** (`balRoute`, `balFile`):
@@ -71,7 +71,7 @@ Ballot access is data by state **and office** (`CAL_BA`, `CAL_BAD` in `calendar.
 
 ## Open work
 
-- Read the NCSL table and each state's constitution and election code to verify every "to verify" cell; replace the placeholder signature figure for the other 45 states; add minimum ages by state (the model uses 21 for the lower house and 25 for the senate everywhere).
+- Read the NCSL table and each state's constitution and election code for the last estimated fees (Arizona, Arkansas and the single offices listed in ballot-access-50-states.md). Minimum ages by state are done (`GOVAGE`, `LEGAGE`), and were read in all 50 constitutions on 2027-01-02.
 - Verify the placeholder ballot-access figures for the other states and for state senators; per-office minimum ages; the 2-4-4 senate cycle; the Louisiana primary system.
 
 ## Whole-senate elections in Kansas, New Mexico, Minnesota and New Jersey (2026-12-28)

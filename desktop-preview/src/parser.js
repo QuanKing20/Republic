@@ -6,9 +6,12 @@ const LIM={tax:STATE_TAX_POLICY_RANGE,taxStep:10,mw:MW_POLICY_RANGE,mwStep:15,re
 // States whose constitution bars a tax on personal income. Only states whose text was read are listed (docs/research/income-tax-bans.md, 2026-12-28); a state that merely has no income tax can still pass one.
 const NOINC={FL:["Article VII, Section 5(a)","a state tax on the income of residents"],NV:["Article 10, Section 1(9)","an income tax on wages or personal income"],
  TX:["Article VIII, Section 24-a","a tax on the net incomes of individuals"],TN:["Article II, Section 28","a tax on payroll or earned personal income"]};
+// North Carolina caps the rate of tax on incomes, personal and corporate, at 3.5 percent (Article V, Section 2(6), lowered from 7 percent by the vote of November 3, 2026; Session Law 2026-4, opened 2027-01-02, docs/research/income-tax-bans.md).
+const INCCAP={NC:[3.5,"Article V, Section 2(6)"]};
 const incBarred=s=>!!s&&!s.$fed&&!!NOINC[s.id];
 // the reason a provision cannot be enacted under the state's constitution, or null
-const banWhy=(s,p)=>incBarred(s)&&(p.t=="tax"||p.t=="bracket")&&(p.k||"inc")=="inc"&&p.d>0?`the ${sn(s.id)} Constitution bars ${NOINC[s.id][1]} (${NOINC[s.id][0]}), and an ordinary law cannot override it`:null;
+const banWhy=(s,p)=>incBarred(s)&&(p.t=="tax"||p.t=="bracket")&&(p.k||"inc")=="inc"&&p.d>0?`the ${sn(s.id)} Constitution bars ${NOINC[s.id][1]} (${NOINC[s.id][0]}), and an ordinary law cannot override it`
+ :s&&!s.$fed&&INCCAP[s.id]&&p.d>0&&(p.t=="tax"||p.t=="bracket")&&["inc","corp"].includes(p.k||"inc")&&s.tx&&s.tx[p.k||"inc"]+p.d>INCCAP[s.id][0]+1e-9?`the ${sn(s.id)} Constitution caps the rate of tax on incomes at ${INCCAP[s.id][0]}% (${INCCAP[s.id][1]}), the ${p.k=="corp"?"corporate rate":"rate"} is now ${+s.tx[p.k||"inc"].toFixed(2)}%, and an ordinary law cannot override it`:null;
 // the same act as a legislature there could write it: the money comes from the sales tax instead
 // swapTax: the same money from another tax, to the nearest 0.05 point (RF is what one point of each tax raises: 0.4 on income is about 0.2 on property)
 const swapTax=(p,k)=>({...p,t:"tax",k,d:Math.sign(p.d)*Math.max(.05,Math.round(Math.abs(p.d)*RF[p.k||"inc"]/RF[k]*20)/20)});

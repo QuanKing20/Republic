@@ -1,6 +1,6 @@
 # Candidacy and running for office (M16)
 
-Status: constitutional age and residency rules read from the Constitution; state filing and resign-to-run details are search-result level and marked **to verify**.
+Status: constitutional age and residency rules read from the Constitution; state filing and resign-to-run details are covered by later notes: [ballot-access-50-states.md](ballot-access-50-states.md), [filing-calendar.md](filing-calendar.md).
 
 ## Findings
 - **Constitutional qualifications.** U.S. House: 25 years old, citizen for seven years, inhabitant of the state (Art. I, §2). U.S. Senate: 30, citizen for nine years, inhabitant (Art. I, §3). President: natural-born citizen, 35, resident for 14 years (Art. II, §1); no more than two elected terms (22nd Amendment). Source: https://constitution.congress.gov
@@ -10,11 +10,11 @@ Status: constitutional age and residency rules read from the Constitution; state
 - **Filing and primaries.** Filing deadlines and primary dates are set by each state and change by year (Ballotpedia and secretary of state candidate guides). **Simplification:** filing closes at the end of the first quarter (March) of the election year, primaries fall in the second quarter, debates in the third, and the general election is the Tuesday after the first Monday in November (federal law, 2 U.S.C. §7 and 3 U.S.C. §1).
 
 ## Verification status
-Constitutional qualifications: verified from the Constitution text. State filing rules, resign-to-run specifics: **to verify** per state.
+Constitutional qualifications: verified from the Constitution text. State minimum ages read in all 50 constitutions (2027-01-02). State filing rules: [ballot-access-50-states.md](ballot-access-50-states.md). Resign-to-run laws are not modeled (simplification).
 
 ## Governors' term limits (2026-12-05)
 **All 37 states were checked in their constitution or statute on 2026-12-28, and Louisiana now has a lifetime limit: see [term-limits.md](term-limits.md), which replaces the notes below where they differ.**
-Source: Ballotpedia, [States with gubernatorial term limits](https://ballotpedia.org/States_with_gubernatorial_term_limits) (37 states limit governors; nine of them by lifetime limit), cross-read with World Population Review's lifetime list and the NGA roster. The sitting-governor constitutional clauses were not read one by one: *to verify* per state.
+Source: Ballotpedia, [States with gubernatorial term limits](https://ballotpedia.org/States_with_gubernatorial_term_limits) (37 states limit governors; nine of them by lifetime limit), cross-read with World Population Review's lifetime list and the NGA roster. The sitting-governor constitutional clauses were read later: [term-limits.md](term-limits.md).
 | Rule | States |
 |---|---|
 | No limit (13) | CT, IA, ID, IL, MA, MN, NH, NY, TX, UT, VT, WA, WI |

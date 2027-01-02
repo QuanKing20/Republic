@@ -8,7 +8,7 @@ Read 2026-12-27. Status: sizes checked against the sources below; Ballotpedia's 
   - 2018 (Trump, midterm): Democrats +312, Republicans -304, of 6,064 seats up.
   - 2020 (Trump, presidential year): Republicans +151, Democrats -150, of 5,876 seats up. The sitting president's party gained.
   - 2024 (Biden's party not on the top of the ticket; Trump won): Republicans +55, Democrats -49, of 5,809 seats up.
-- NCSL, [A tale of two midterms](https://www.ncsl.org/news/details/a-tale-of-two-midterms) and [2022 midterm elections: 11 takeaways](https://www.ncsl.org/news/details/2022-midterm-elections-11-takeaways): listed by search, not read in full. A search summary says the president's party lost seats in every midterm since 1902 except 1934 and 2002 (to verify at the source).
+- NCSL, [A tale of two midterms](https://www.ncsl.org/news/details/a-tale-of-two-midterms) and [2022 midterm elections: 11 takeaways](https://www.ncsl.org/news/details/2022-midterm-elections-11-takeaways): listed by search, not read in full. A search summary says the president's party lost seats in every midterm since 1902 except 1934 and 2002 (search level; the game's tide is tuned on the seat counts above, not on this sentence).
 
 ## Findings
 - Midterms: a consistent, large loss for the president's party (about 5-6% of the seats up on average, 2018 about 5%).

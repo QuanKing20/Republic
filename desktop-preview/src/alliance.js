@@ -29,7 +29,7 @@ function cosCands(b){const ch=b.ch,A=G.me.al||{},have=b.cos||[],sp=b.sp&&b.sp.id
  // a chair who has declined an other-party bill answers to their own side: put the chair's party first, since their signatures are what move the chair (coRelief)
  const C2=b.cm&&G.cm[ch]?cmte(ch,b.cm):null,chair=C2&&who(C2.chair),deadlock=!!(b.hs&&chair&&!chair.P&&chair.p!=G.me.p);
  const same=L.filter(x=>!x.x).slice(0,deadlock?1:3),cross=L.filter(x=>x.x).slice(0,deadlock?4:2);return[...same,...cross].sort((p,q)=>deadlock?((q.x&&q.m.p==chair.p)-(p.x&&p.m.p==chair.p))||(q.ok-p.ok)||q.v-p.v:(q.ok-p.ok)||q.v-p.v)}
-// ---- Splitting a bill the chair will not hear (state legislatures: many state constitutions limit a bill to one subject, a figure still to verify; a sponsor carries the part a committee will take).
+// ---- Splitting a bill the chair will not hear (state legislatures: most state constitutions limit a bill to one subject; all 50 were read on 2027-01-02, docs/research/state-votes.md; a sponsor carries the part a committee will take).
 // The plan tests every provision on its own with the chair's own test. Only provisions the chair would hear leave; a spending item split from the tax that paid for it can fail the chair's fiscal test, so a split can come up empty.
 // What stays behind with the original: the rest of the text, its co-sponsors and committed votes. The carried part starts a fresh bill with a fresh clock and no commitments.
 function splitPlan(b){if(!b||b.sp.id!=0||b.req||b.st!="committee"||b.hn||!b.hs||G.off<0||pch()!=b.ch)return null;const P=b.ver[b.ch]||b.p,C=b.cm&&G.cm[b.ch]?cmte(b.ch,b.cm):null,chair=C&&who(C.chair);if(!chair||chair.P)return null;

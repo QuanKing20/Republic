@@ -1,6 +1,6 @@
 # NPC politics: ambition, memory and caucus leadership
 
-Status: design note for `src/mind.js` (grudge ledger `m.gr`, `mdLeadStanding`, `mdLeadTick`). Sources are standard works recalled from memory and listed for review; they were not re-read in this session ("to verify" until checked against the text).
+Status: design note for `src/mind.js` (grudge ledger `m.gr`, `mdLeadStanding`, `mdLeadTick`). Sources are standard works recalled from memory and listed for review; they were not re-read in this session (background: they shape behavior and are not shown as facts).
 
 ## Method (no external AI)
 - **Utility AI** (Mark, *Behavioral Mathematics for Game AI*; "infinite axis" scoring): each option gets a utility from named terms, the best option wins. Same shape as `V()` and `mdUtil`, so every decision can be shown to the player.

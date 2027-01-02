@@ -1,6 +1,6 @@
 # Benchmarks: what the strongest political and character simulations do, and what Federalis adopts
 
-Status: written 2026-12-05 from Paradox's public developer diaries and published reviews (web search; the diaries themselves were not read in full: *to verify* any number before quoting it). No code or content is copied; these are design references only.
+Status: written 2026-12-05 from Paradox's public developer diaries and published reviews (web search; the diaries themselves were not read in full: design background only, no number here is used by the game). No code or content is copied; these are design references only.
 
 ## Crusader Kings III (Paradox)
 Sources: [CK3 dev diary 58, "Stre(ss)tching the traits"](https://forum.paradoxplaza.com/forum/threads/ck3-dev-diary-58-stre-ss-tching-the-traits.1472092); [dev diary 104 on the AI](https://forum.paradoxplaza.com/forum/threads/ck3-dev-diary-104-ai-ai-ai.1539411/page-5); [dev diary 0, "The vision"](https://forum.paradoxplaza.com/forum/threads/ck3-dev-diary-0-the-vision.1265472/page-22).

@@ -61,7 +61,7 @@ function moneyK(){if(G.camp)return contestOffice(G.camp);return MNYG[G.run]!=nul
 // One money format for the whole game: usdM (util.js, takes millions) when it exists; the older local spelling is only the fallback for a build without it.
 function mnyF(d){if(typeof usdM==="function"&&Math.abs(d)>=1e6)return usdM(d/1e6);const a=Math.abs(d),t=(v,n)=>String(+v.toFixed(n));return a>=1e9?"$"+t(d/1e9,2)+" billion":a>=1e6?"$"+t(d/1e6,a>=1e7?1:2)+" million":a>=1e3?"$"+Math.round(d/1e3)+"k":"$"+Math.round(d)}
 // Office funds, salaries and the staff budget are shown in dollars too. The game's quarterly figures are "funds you direct", the part of a real office allowance a member
-// controls beyond the standing staff, so they sit at the scale of a congressional staff salary: one staffer-quarter (SAL = 5 game thousands) is about $19k, a staffer paid about $75k a year (ESTIMATE; a congressional staff pay source is still to verify).
+// controls beyond the standing staff, so they sit at the scale of a congressional staff salary: one staffer-quarter (SAL = 5 game thousands) is about $19k, a staffer paid about $75k a year (an ESTIMATE for the scale only; no rule or shown figure rests on it).
 const OFS=3.8;
 function omny(x){return mnyF(x*1000*OFS)}
 function mny(x,k,st){const h=typeof G!=="undefined"&&G&&G.S&&G.S[st||G.home];return h?mnyF(x*1000*mfac(k||moneyK(),st)):"$"+Math.round(x)+"k"}
@@ -332,7 +332,7 @@ function primLoss(C,p,w){const me=G.me;if(!w||w===me)return"";let a,b;try{a=pTer
 // Share of the vote a primary winner needs to avoid a runoff, by state (Alabama, Arkansas, Georgia, Mississippi, Oklahoma, South Carolina and Texas: a majority; North Carolina 30%; South Dakota 35% for its federal and governor primaries). Source: The Downballot's 2026 election calendar; docs/research/primary-rules.md
 // Primary and general-election systems (docs/research/primary-rules.md). In a top-two or top-four primary every voter chooses from one ballot of all candidates, so a candidate close to the whole
 // electorate does better than the party's pure base choice; the game still ends with one nominee per party (the real November pair can be two of one party, a documented simplification).
-// Alaska counts ranked choices in November, and Maine in November federal races. Louisiana's governor and legislature are marked "to verify" in the research note.
+// Alaska counts ranked choices in November, and Maine in November federal races. Louisiana's governor and legislature are explained in docs/research/primary-rules.md.
 const PSYS={CA:{k:"t2",no:["pres"]},WA:{k:"t2",no:["pres"]},AK:{k:"t4",no:["pres"]},LA:{k:"t2",only:["gov","seat","ss"]},NE:{k:"t2",only:["seat","ss"]}};
 const RCVG={AK:["seat","ss","ush","uss","gov","pres"],ME:["ush","uss","pres"]};
 function psys(C){const e=PSYS[C&&C.st];if(!e||!C)return null;const k=contestOffice(C);if(e.no&&e.no.includes(k))return null;if(e.only&&!e.only.includes(k))return null;return e.k}

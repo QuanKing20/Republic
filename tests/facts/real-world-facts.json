@@ -3743,13 +3743,13 @@
   },
   {
    "id": "emergency.limit.MI",
-   "what": "MI governor's emergency lasts 28 days without the legislature; the game rounds to quarters (1 = up to one quarter)",
+   "what": "Michigan: a governor's emergency ends within one quarter unless extended (28 days)",
    "check": "emDur('MI')",
    "value": 1,
    "tol": 0,
-   "source": "https://wyoleg.gov/InterimCommittee/2024/07-2024042215-03LimitsonExecutiveAuthorityinOtherStatesFactSheet.pdf",
-   "asOf": "2026-12-25",
-   "reviewBy": "2027-12-25"
+   "source": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-30-403",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
   },
   {
    "id": "emergency.limit.WI",
@@ -3763,23 +3763,23 @@
   },
   {
    "id": "emergency.limit.KS",
-   "what": "KS governor's emergency lasts 15 days (extendable by the Legislative Coordinating Council) without the legislature; the game rounds to quarters (1 = up to one quarter)",
+   "what": "Kansas: a governor's emergency ends within one quarter unless extended (15 days)",
    "check": "emDur('KS')",
    "value": 1,
    "tol": 0,
-   "source": "https://wyoleg.gov/InterimCommittee/2024/07-2024042215-03LimitsonExecutiveAuthorityinOtherStatesFactSheet.pdf",
-   "asOf": "2026-12-25",
-   "reviewBy": "2027-12-25"
+   "source": "https://www.ksrevisor.org/statutes/chapters/ch48/048_009_0024.html",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
   },
   {
    "id": "emergency.limit.SC",
-   "what": "SC governor's emergency lasts 15 days without the legislature; the game rounds to quarters (1 = up to one quarter)",
+   "what": "South Carolina: a governor's emergency ends within one quarter unless extended (15 days)",
    "check": "emDur('SC')",
    "value": 1,
    "tol": 0,
-   "source": "https://wyoleg.gov/InterimCommittee/2024/07-2024042215-03LimitsonExecutiveAuthorityinOtherStatesFactSheet.pdf",
-   "asOf": "2026-12-25",
-   "reviewBy": "2027-12-25"
+   "source": "https://www.scstatehouse.gov/code/t25c001.php",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
   },
   {
    "id": "emergency.limit.UT",
@@ -4233,13 +4233,13 @@
   },
   {
    "id": "override.ME.present",
-   "what": "ME: override counted on members present and voting (1) rather than members elected (0)",
+   "what": "ME: override counted on members present and voting (1) rather than members elected (0): two-thirds of the members present and voting",
    "check": "(OVR.ME||[2,3,'e'])[2]=='p'?1:0",
-   "value": 0,
+   "value": 1,
    "tol": 0,
-   "source": "https://en.wikipedia.org/wiki/Veto_power_in_the_United_States",
-   "asOf": "2026-12-25",
-   "reviewBy": "2028-06-01"
+   "source": "https://www.legislature.maine.gov/uploads/visual_edit/117-07-09-2018r2.pdf",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
   },
   {
    "id": "override.MA.share",
@@ -4253,13 +4253,13 @@
   },
   {
    "id": "override.MA.present",
-   "what": "MA: override counted on members present and voting (1) rather than members elected (0)",
+   "what": "MA: override counted on members present and voting (1) rather than members elected (0): two thirds of the members present (Part the Second, ch. 1, s. 1, art. 2)",
    "check": "(OVR.MA||[2,3,'e'])[2]=='p'?1:0",
-   "value": 0,
+   "value": 1,
    "tol": 0,
-   "source": "https://en.wikipedia.org/wiki/Veto_power_in_the_United_States",
-   "asOf": "2026-12-25",
-   "reviewBy": "2028-06-01"
+   "source": "https://50constitutions.org/ma/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
   },
   {
    "id": "override.MI.share",
@@ -4313,13 +4313,13 @@
   },
   {
    "id": "override.MS.present",
-   "what": "MS: override counted on members present and voting (1) rather than members elected (0)",
+   "what": "MS: override counted on members present and voting (1) rather than members elected (0): House Rule 103(3): two-thirds of those present and voting",
    "check": "(OVR.MS||[2,3,'e'])[2]=='p'?1:0",
-   "value": 0,
+   "value": 1,
    "tol": 0,
-   "source": "https://en.wikipedia.org/wiki/Veto_power_in_the_United_States",
-   "asOf": "2026-12-25",
-   "reviewBy": "2028-06-01"
+   "source": "https://billstatus.ls.state.ms.us/htms/h_rules.pdf",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
   },
   {
    "id": "override.MO.share",
@@ -4453,13 +4453,13 @@
   },
   {
    "id": "override.SC.present",
-   "what": "SC: override counted on members present and voting (1) rather than members elected (0)",
+   "what": "SC: override counted on members present and voting (1) rather than members elected (0): two-thirds of those voting, a quorum being present",
    "check": "(OVR.SC||[2,3,'e'])[2]=='p'?1:0",
-   "value": 0,
+   "value": 1,
    "tol": 0,
-   "source": "https://en.wikipedia.org/wiki/Veto_power_in_the_United_States",
-   "asOf": "2026-12-25",
-   "reviewBy": "2028-06-01"
+   "source": "https://www.scstatehouse.gov/housepage/HouseRules2025.pdf",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
   },
   {
    "id": "override.SD.share",
@@ -13280,6 +13280,3136 @@
    "source": "https://dhrd.hawaii.gov/wp-content/uploads/2024/11/2024-1108-Email_NCSL-Salary-Addtl-Comp_Beth-Amaro_11-8-24.pdf",
    "asOf": "2024-10-14",
    "reviewBy": "2027-06-01"
+  },
+  {
+   "id": "passage.AL",
+   "what": "Alabama: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.AL||{b:'e'}).b]",
+   "value": 1,
+   "tol": 0,
+   "source": "https://learninglink.oup.com/protected/files/content/file/1622805757989-birmingham-jefferson_civil_center_v_birmingham_1.pdf",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.AK",
+   "what": "Alaska: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.AK||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/ak/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.AZ",
+   "what": "Arizona: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.AZ||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/az/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.AR",
+   "what": "Arkansas: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.AR||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/ar/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.CA",
+   "what": "California: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.CA||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/ca/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.CO",
+   "what": "Colorado: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.CO||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/co/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.CT",
+   "what": "Connecticut: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.CT||{b:'e'}).b]",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.cga.ct.gov/2024/VOTE/H/PDF/2024HV-00230-R00SB00014-HV.PDF",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.DE",
+   "what": "Delaware: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.DE||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/de/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.FL",
+   "what": "Florida: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.FL||{b:'e'}).b]",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/fl/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.GA",
+   "what": "Georgia: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.GA||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/ga/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.HI",
+   "what": "Hawaii: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.HI||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/hi/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.ID",
+   "what": "Idaho: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.ID||{b:'e'}).b]",
+   "value": 2,
+   "tol": 0,
+   "source": "https://50constitutions.org/id/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.IL",
+   "what": "Illinois: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.IL||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/il/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.IN",
+   "what": "Indiana: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.IN||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/in/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.IA",
+   "what": "Iowa: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.IA||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/ia/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.KS",
+   "what": "Kansas: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.KS||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/ks/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.KY",
+   "what": "Kentucky: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.KY||{b:'e'}).b]",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/ky/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.LA",
+   "what": "Louisiana: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.LA||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/la/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.ME",
+   "what": "Maine: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.ME||{b:'e'}).b]",
+   "value": 1,
+   "tol": 0,
+   "source": "https://mainelegislature.org/house/HouseActivities/FAQs",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.MD",
+   "what": "Maryland: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.MD||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/md/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.MA",
+   "what": "Massachusetts: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.MA||{b:'e'}).b]",
+   "value": 1,
+   "tol": 0,
+   "source": "https://malegislature.gov/Download/Joint/Legislative%20Drafting%20Manual",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.MI",
+   "what": "Michigan: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.MI||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/mi/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.MN",
+   "what": "Minnesota: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.MN||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/mn/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.MS",
+   "what": "Mississippi: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.MS||{b:'e'}).b]",
+   "value": 1,
+   "tol": 0,
+   "source": "https://billstatus.ls.state.ms.us/htms/h_rules.pdf",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.MO",
+   "what": "Missouri: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.MO||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/mo/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.MT",
+   "what": "Montana: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.MT||{b:'e'}).b]",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/mt/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.NE",
+   "what": "Nebraska: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.NE||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/ne/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.NV",
+   "what": "Nevada: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.NV||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/nv/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.NH",
+   "what": "New Hampshire: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.NH||{b:'e'}).b]",
+   "value": 1,
+   "tol": 0,
+   "source": "https://hallapproved.com/nh/cases/supreme/1992/8091040",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.NJ",
+   "what": "New Jersey: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.NJ||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/nj/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.NM",
+   "what": "New Mexico: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.NM||{b:'e'}).b]",
+   "value": 2,
+   "tol": 0,
+   "source": "https://50constitutions.org/nm/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.NY",
+   "what": "New York: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.NY||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/ny/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.NC",
+   "what": "North Carolina: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.NC||{b:'e'}).b]",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H1v1.pdf",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.ND",
+   "what": "North Dakota: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.ND||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/nd/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.OH",
+   "what": "Ohio: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.OH||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/oh/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.OK",
+   "what": "Oklahoma: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.OK||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/ok/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.OR",
+   "what": "Oregon: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.OR||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/or/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.PA",
+   "what": "Pennsylvania: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.PA||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/pa/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.RI",
+   "what": "Rhode Island: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.RI||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://www.sos.ri.gov/divisions/open-government-center/glossary",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.SC",
+   "what": "South Carolina: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.SC||{b:'e'}).b]",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.scstatehouse.gov/housepage/HouseRules2025.pdf",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.SD",
+   "what": "South Dakota: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.SD||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/sd/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.TN",
+   "what": "Tennessee: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.TN||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/tn/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.TX",
+   "what": "Texas: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.TX||{b:'e'}).b]",
+   "value": 1,
+   "tol": 0,
+   "source": "https://tlc.texas.gov/docs/legref/legislativeprocess.pdf",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.UT",
+   "what": "Utah: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.UT||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/ut/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.VT",
+   "what": "Vermont: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.VT||{b:'e'}).b]",
+   "value": 1,
+   "tol": 0,
+   "source": "https://legislature.vermont.gov/assets/Clerk-of-the-House-Documents/Overview-and-Training-Docs/2025_Vermont_Legislative_Process_htm.pdf",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.VA",
+   "what": "Virginia: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.VA||{b:'e'}).b]",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/va/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.WA",
+   "what": "Washington: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.WA||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/wa/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.WV",
+   "what": "West Virginia: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.WV||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/wv/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.WI",
+   "what": "Wisconsin: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.WI||{b:'e'}).b]",
+   "value": 2,
+   "tol": 0,
+   "source": "https://50constitutions.org/wi/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.WY",
+   "what": "Wyoming: how a chamber passes a bill (0 = a majority of members elected, 1 = of those voting, 2 = of those present)",
+   "check": "({e:0,v:1,p:2})[(PASSP.WY||{b:'e'}).b]",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/wy/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.KY.min",
+   "what": "Kentucky: smallest share of the members elected that must vote Yea",
+   "check": "PASSP.KY.min",
+   "value": 0.4,
+   "tol": 0,
+   "source": "https://50constitutions.org/ky/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.KY.money",
+   "what": "Kentucky: a spending bill needs a majority of all members elected",
+   "check": "PASSP.KY.full.includes('sp')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/ky/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.VA.min",
+   "what": "Virginia: smallest share of the members elected that must vote Yea",
+   "check": "PASSP.VA.min",
+   "value": 0.4,
+   "tol": 0,
+   "source": "https://50constitutions.org/va/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.VA.money",
+   "what": "Virginia: a spending bill needs a majority of all members elected",
+   "check": "PASSP.VA.full.includes('sp')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/va/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "passage.VA.tax",
+   "what": "Virginia: a bill that imposes or revives a tax needs a majority of all members elected",
+   "check": "PASSP.VA.full.includes('tax')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/va/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.AL",
+   "what": "Alabama: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.AL[0]*1000+SIZES.AL[1]",
+   "value": 105035,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.AL",
+   "what": "Alabama: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('AL',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.AL",
+   "what": "Alabama: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.AL",
+   "value": 11.9,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.AL",
+   "what": "Alabama: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.AL",
+   "value": 59.0,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.AL",
+   "what": "Alabama: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('AL')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/al/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.AK",
+   "what": "Alaska: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.AK[0]*1000+SIZES.AK[1]",
+   "value": 40020,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.AK",
+   "what": "Alaska: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('AK',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.AK",
+   "what": "Alaska: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.AK",
+   "value": 22.17,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.AK",
+   "what": "Alaska: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.AK",
+   "value": 66.0,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.AK",
+   "what": "Alaska: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('AK')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/ak/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.AZ",
+   "what": "Arizona: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.AZ[0]*1000+SIZES.AZ[1]",
+   "value": 60030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.AZ",
+   "what": "Arizona: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('AZ',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.AZ",
+   "what": "Arizona: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.AZ",
+   "value": 12.74,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.AZ",
+   "what": "Arizona: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.AZ",
+   "value": 89.8,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.AZ",
+   "what": "Arizona: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('AZ')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/az/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.AR",
+   "what": "Arkansas: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.AR[0]*1000+SIZES.AR[1]",
+   "value": 100035,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.AR",
+   "what": "Arkansas: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('AR',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.AR",
+   "what": "Arkansas: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.AR",
+   "value": 9.59,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.AR",
+   "what": "Arkansas: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.AR",
+   "value": 56.2,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.AR",
+   "what": "Arkansas: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('AR')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/ar/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.CA",
+   "what": "California: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.CA[0]*1000+SIZES.CA[1]",
+   "value": 80040,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.CA",
+   "what": "California: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('CA',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.CA",
+   "what": "California: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.CA",
+   "value": 27.04,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.CA",
+   "what": "California: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.CA",
+   "value": 95.0,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.CA",
+   "what": "California: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('CA')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/ca/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.CO",
+   "what": "Colorado: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.CO[0]*1000+SIZES.CO[1]",
+   "value": 65035,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.CO",
+   "what": "Colorado: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('CO',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.CO",
+   "what": "Colorado: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.CO",
+   "value": 12.07,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.CO",
+   "what": "Colorado: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.CO",
+   "value": 86.2,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.CO",
+   "what": "Colorado: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('CO')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/co/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.CT",
+   "what": "Connecticut: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.CT[0]*1000+SIZES.CT[1]",
+   "value": 151036,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.CT",
+   "what": "Connecticut: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('CT',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.CT",
+   "what": "Connecticut: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.CT",
+   "value": 24.37,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.CT",
+   "what": "Connecticut: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.CT",
+   "value": 88.0,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.CT",
+   "what": "Connecticut: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('CT')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/ct/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.DE",
+   "what": "Delaware: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.DE[0]*1000+SIZES.DE[1]",
+   "value": 41021,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.DE",
+   "what": "Delaware: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('DE',y))return y})()",
+   "value": 2028,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.DE",
+   "what": "Delaware: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.DE",
+   "value": 13.56,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.DE",
+   "what": "Delaware: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.DE",
+   "value": 83.3,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.DE",
+   "what": "Delaware: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('DE')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/de/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.FL",
+   "what": "Florida: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.FL[0]*1000+SIZES.FL[1]",
+   "value": 120040,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.FL",
+   "what": "Florida: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('FL',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.FL",
+   "what": "Florida: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.FL",
+   "value": 12.53,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.FL",
+   "what": "Florida: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.FL",
+   "value": 91.2,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.FL",
+   "what": "Florida: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('FL')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/fl/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.GA",
+   "what": "Georgia: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.GA[0]*1000+SIZES.GA[1]",
+   "value": 180056,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.GA",
+   "what": "Georgia: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('GA',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.GA",
+   "what": "Georgia: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.GA",
+   "value": 11.4,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.GA",
+   "what": "Georgia: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.GA",
+   "value": 75.1,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.GA",
+   "what": "Georgia: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('GA')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/ga/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.HI",
+   "what": "Hawaii: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.HI[0]*1000+SIZES.HI[1]",
+   "value": 51025,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.HI",
+   "what": "Hawaii: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('HI',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.HI",
+   "what": "Hawaii: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.HI",
+   "value": 38.0,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.HI",
+   "what": "Hawaii: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.HI",
+   "value": 91.9,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.HI",
+   "what": "Hawaii: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('HI')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/hi/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.ID",
+   "what": "Idaho: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.ID[0]*1000+SIZES.ID[1]",
+   "value": 70035,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.ID",
+   "what": "Idaho: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('ID',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.ID",
+   "what": "Idaho: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.ID",
+   "value": 9.51,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.ID",
+   "what": "Idaho: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.ID",
+   "value": 70.6,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.ID",
+   "what": "Idaho: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('ID')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/id/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.IL",
+   "what": "Illinois: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.IL[0]*1000+SIZES.IL[1]",
+   "value": 118059,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.IL",
+   "what": "Illinois: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('IL',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.IL",
+   "what": "Illinois: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.IL",
+   "value": 12.21,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.IL",
+   "what": "Illinois: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.IL",
+   "value": 88.5,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.IL",
+   "what": "Illinois: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('IL')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/il/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.IN",
+   "what": "Indiana: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.IN[0]*1000+SIZES.IN[1]",
+   "value": 100050,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.IN",
+   "what": "Indiana: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('IN',y))return y})()",
+   "value": 2028,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.IN",
+   "what": "Indiana: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.IN",
+   "value": 11.38,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.IN",
+   "what": "Indiana: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.IN",
+   "value": 72.4,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.IN",
+   "what": "Indiana: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('IN')?1:0",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/in/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.IA",
+   "what": "Iowa: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.IA[0]*1000+SIZES.IA[1]",
+   "value": 100050,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.IA",
+   "what": "Iowa: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('IA',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.IA",
+   "what": "Iowa: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.IA",
+   "value": 9.34,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.IA",
+   "what": "Iowa: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.IA",
+   "value": 64.0,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.IA",
+   "what": "Iowa: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('IA')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/ia/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.KS",
+   "what": "Kansas: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.KS[0]*1000+SIZES.KS[1]",
+   "value": 125040,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.KS",
+   "what": "Kansas: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('KS',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.KS",
+   "what": "Kansas: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.KS",
+   "value": 11.21,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.KS",
+   "what": "Kansas: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.KS",
+   "value": 74.2,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.KS",
+   "what": "Kansas: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('KS')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/ks/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.KY",
+   "what": "Kentucky: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.KY[0]*1000+SIZES.KY[1]",
+   "value": 100038,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.KY",
+   "what": "Kentucky: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('KY',y))return y})()",
+   "value": 2027,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.KY",
+   "what": "Kentucky: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.KY",
+   "value": 10.07,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.KY",
+   "what": "Kentucky: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.KY",
+   "value": 58.4,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.KY",
+   "what": "Kentucky: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('KY')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/ky/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.LA",
+   "what": "Louisiana: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.LA[0]*1000+SIZES.LA[1]",
+   "value": 105039,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.LA",
+   "what": "Louisiana: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('LA',y))return y})()",
+   "value": 2027,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.LA",
+   "what": "Louisiana: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.LA",
+   "value": 8.8,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.LA",
+   "what": "Louisiana: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.LA",
+   "value": 73.2,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.LA",
+   "what": "Louisiana: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('LA')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/la/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.ME",
+   "what": "Maine: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.ME[0]*1000+SIZES.ME[1]",
+   "value": 151035,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.ME",
+   "what": "Maine: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('ME',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.ME",
+   "what": "Maine: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.ME",
+   "value": 19.66,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.ME",
+   "what": "Maine: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.ME",
+   "value": 38.7,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.ME",
+   "what": "Maine: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('ME')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/me/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.MD",
+   "what": "Maryland: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.MD[0]*1000+SIZES.MD[1]",
+   "value": 141047,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.MD",
+   "what": "Maryland: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('MD',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.MD",
+   "what": "Maryland: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.MD",
+   "value": 15.04,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.MD",
+   "what": "Maryland: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.MD",
+   "value": 87.2,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.MD",
+   "what": "Maryland: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('MD')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/md/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.MA",
+   "what": "Massachusetts: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.MA[0]*1000+SIZES.MA[1]",
+   "value": 160040,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.MA",
+   "what": "Massachusetts: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('MA',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.MA",
+   "what": "Massachusetts: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.MA",
+   "value": 23.94,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.MA",
+   "what": "Massachusetts: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.MA",
+   "value": 92.0,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.MA",
+   "what": "Massachusetts: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('MA')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/ma/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.MI",
+   "what": "Michigan: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.MI[0]*1000+SIZES.MI[1]",
+   "value": 110038,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.MI",
+   "what": "Michigan: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('MI',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.MI",
+   "what": "Michigan: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.MI",
+   "value": 14.16,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.MI",
+   "what": "Michigan: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.MI",
+   "value": 74.6,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.MI",
+   "what": "Michigan: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('MI')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/mi/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.MN",
+   "what": "Minnesota: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.MN[0]*1000+SIZES.MN[1]",
+   "value": 134067,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.MN",
+   "what": "Minnesota: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('MN',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.MN",
+   "what": "Minnesota: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.MN",
+   "value": 12.35,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.MN",
+   "what": "Minnesota: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.MN",
+   "value": 73.3,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.MN",
+   "what": "Minnesota: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('MN')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/mn/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.MS",
+   "what": "Mississippi: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.MS[0]*1000+SIZES.MS[1]",
+   "value": 122052,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.MS",
+   "what": "Mississippi: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('MS',y))return y})()",
+   "value": 2027,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.MS",
+   "what": "Mississippi: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.MS",
+   "value": 10.93,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.MS",
+   "what": "Mississippi: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.MS",
+   "value": 49.4,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.MS",
+   "what": "Mississippi: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('MS')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/ms/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.MO",
+   "what": "Missouri: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.MO[0]*1000+SIZES.MO[1]",
+   "value": 163034,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.MO",
+   "what": "Missouri: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('MO',y))return y})()",
+   "value": 2028,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.MO",
+   "what": "Missouri: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.MO",
+   "value": 11.06,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.MO",
+   "what": "Missouri: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.MO",
+   "value": 70.4,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.MO",
+   "what": "Missouri: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('MO')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/mo/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.MT",
+   "what": "Montana: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.MT[0]*1000+SIZES.MT[1]",
+   "value": 100050,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.MT",
+   "what": "Montana: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('MT',y))return y})()",
+   "value": 2028,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.MT",
+   "what": "Montana: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.MT",
+   "value": 10.83,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.MT",
+   "what": "Montana: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.MT",
+   "value": 55.9,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.MT",
+   "what": "Montana: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('MT')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/mt/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.NE",
+   "what": "Nebraska: seats in the lower house (thousands) and the senate (one chamber of 49)",
+   "check": "SIZES.NE[0]*1000+SIZES.NE[1]",
+   "value": 49000,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.NE",
+   "what": "Nebraska: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('NE',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.NE",
+   "what": "Nebraska: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.NE",
+   "value": 9.07,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.NE",
+   "what": "Nebraska: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.NE",
+   "value": 73.1,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.NE",
+   "what": "Nebraska: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('NE')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/ne/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.NV",
+   "what": "Nevada: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.NV[0]*1000+SIZES.NV[1]",
+   "value": 42021,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.NV",
+   "what": "Nevada: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('NV',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.NV",
+   "what": "Nevada: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.NV",
+   "value": 11.47,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.NV",
+   "what": "Nevada: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.NV",
+   "value": 94.2,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.NV",
+   "what": "Nevada: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('NV')?1:0",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/nv/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.NH",
+   "what": "New Hampshire: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.NH[0]*1000+SIZES.NH[1]",
+   "value": 400024,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.NH",
+   "what": "New Hampshire: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('NH',y))return y})()",
+   "value": 2028,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.NH",
+   "what": "New Hampshire: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.NH",
+   "value": 20.61,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.NH",
+   "what": "New Hampshire: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.NH",
+   "value": 60.3,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.NH",
+   "what": "New Hampshire: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('NH')?1:0",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/nh/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.NJ",
+   "what": "New Jersey: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.NJ[0]*1000+SIZES.NJ[1]",
+   "value": 80040,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.NJ",
+   "what": "New Jersey: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('NJ',y))return y})()",
+   "value": 2029,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.NJ",
+   "what": "New Jersey: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.NJ",
+   "value": 16.29,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.NJ",
+   "what": "New Jersey: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.NJ",
+   "value": 94.7,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.NJ",
+   "what": "New Jersey: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('NJ')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/nj/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.NM",
+   "what": "New Mexico: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.NM[0]*1000+SIZES.NM[1]",
+   "value": 70042,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.NM",
+   "what": "New Mexico: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('NM',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.NM",
+   "what": "New Mexico: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.NM",
+   "value": 9.18,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.NM",
+   "what": "New Mexico: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.NM",
+   "value": 77.4,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.NM",
+   "what": "New Mexico: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('NM')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/nm/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.NY",
+   "what": "New York: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.NY[0]*1000+SIZES.NY[1]",
+   "value": 150063,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.NY",
+   "what": "New York: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('NY',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.NY",
+   "what": "New York: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.NY",
+   "value": 19.66,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.NY",
+   "what": "New York: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.NY",
+   "value": 87.9,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.NY",
+   "what": "New York: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('NY')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/ny/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.NC",
+   "what": "North Carolina: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.NC[0]*1000+SIZES.NC[1]",
+   "value": 120050,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.NC",
+   "what": "North Carolina: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('NC',y))return y})()",
+   "value": 2028,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.NC",
+   "what": "North Carolina: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.NC",
+   "value": 11.65,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.NC",
+   "what": "North Carolina: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.NC",
+   "value": 66.1,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.NC",
+   "what": "North Carolina: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('NC')?1:0",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/nc/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.ND",
+   "what": "North Dakota: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.ND[0]*1000+SIZES.ND[1]",
+   "value": 94047,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.ND",
+   "what": "North Dakota: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('ND',y))return y})()",
+   "value": 2028,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.ND",
+   "what": "North Dakota: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.ND",
+   "value": 7.93,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.ND",
+   "what": "North Dakota: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.ND",
+   "value": 59.9,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.ND",
+   "what": "North Dakota: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('ND')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/nd/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.OH",
+   "what": "Ohio: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.OH[0]*1000+SIZES.OH[1]",
+   "value": 99033,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.OH",
+   "what": "Ohio: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('OH',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.OH",
+   "what": "Ohio: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.OH",
+   "value": 11.29,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.OH",
+   "what": "Ohio: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.OH",
+   "value": 77.9,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.OH",
+   "what": "Ohio: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('OH')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/oh/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.OK",
+   "what": "Oklahoma: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.OK[0]*1000+SIZES.OK[1]",
+   "value": 101048,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.OK",
+   "what": "Oklahoma: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('OK',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.OK",
+   "what": "Oklahoma: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.OK",
+   "value": 9.09,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.OK",
+   "what": "Oklahoma: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.OK",
+   "value": 66.2,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.OK",
+   "what": "Oklahoma: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('OK')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/ok/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.OR",
+   "what": "Oregon: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.OR[0]*1000+SIZES.OR[1]",
+   "value": 60030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.OR",
+   "what": "Oregon: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('OR',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.OR",
+   "what": "Oregon: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.OR",
+   "value": 11.11,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.OR",
+   "what": "Oregon: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.OR",
+   "value": 81.0,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.OR",
+   "what": "Oregon: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('OR')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/or/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.PA",
+   "what": "Pennsylvania: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.PA[0]*1000+SIZES.PA[1]",
+   "value": 203050,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.PA",
+   "what": "Pennsylvania: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('PA',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.PA",
+   "what": "Pennsylvania: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.PA",
+   "value": 12.51,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.PA",
+   "what": "Pennsylvania: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.PA",
+   "value": 78.7,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.PA",
+   "what": "Pennsylvania: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('PA')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/pa/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.RI",
+   "what": "Rhode Island: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.RI[0]*1000+SIZES.RI[1]",
+   "value": 75038,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.RI",
+   "what": "Rhode Island: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('RI',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.RI",
+   "what": "Rhode Island: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.RI",
+   "value": 24.15,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.RI",
+   "what": "Rhode Island: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.RI",
+   "value": 90.7,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.RI",
+   "what": "Rhode Island: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('RI')?1:0",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/ri/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.SC",
+   "what": "South Carolina: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.SC[0]*1000+SIZES.SC[1]",
+   "value": 124046,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.SC",
+   "what": "South Carolina: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('SC',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.SC",
+   "what": "South Carolina: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.SC",
+   "value": 10.9,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.SC",
+   "what": "South Carolina: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.SC",
+   "value": 66.3,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.SC",
+   "what": "South Carolina: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('SC')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/sc/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.SD",
+   "what": "South Dakota: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.SD[0]*1000+SIZES.SD[1]",
+   "value": 70035,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.SD",
+   "what": "South Dakota: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('SD',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.SD",
+   "what": "South Dakota: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.SD",
+   "value": 10.87,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.SD",
+   "what": "South Dakota: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.SD",
+   "value": 56.6,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.SD",
+   "what": "South Dakota: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('SD')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/sd/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.TN",
+   "what": "Tennessee: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.TN[0]*1000+SIZES.TN[1]",
+   "value": 99033,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.TN",
+   "what": "Tennessee: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('TN',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.TN",
+   "what": "Tennessee: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.TN",
+   "value": 10.9,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.TN",
+   "what": "Tennessee: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.TN",
+   "value": 66.4,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.TN",
+   "what": "Tennessee: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('TN')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/tn/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.TX",
+   "what": "Texas: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.TX[0]*1000+SIZES.TX[1]",
+   "value": 150031,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.TX",
+   "what": "Texas: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('TX',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.TX",
+   "what": "Texas: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.TX",
+   "value": 9.79,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.TX",
+   "what": "Texas: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.TX",
+   "value": 84.7,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.TX",
+   "what": "Texas: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('TX')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/tx/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.UT",
+   "what": "Utah: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.UT[0]*1000+SIZES.UT[1]",
+   "value": 75029,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.UT",
+   "what": "Utah: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('UT',y))return y})()",
+   "value": 2028,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.UT",
+   "what": "Utah: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.UT",
+   "value": 9.97,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.UT",
+   "what": "Utah: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.UT",
+   "value": 90.6,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.UT",
+   "what": "Utah: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('UT')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/ut/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.VT",
+   "what": "Vermont: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.VT[0]*1000+SIZES.VT[1]",
+   "value": 150030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.VT",
+   "what": "Vermont: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('VT',y))return y})()",
+   "value": 2028,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.VT",
+   "what": "Vermont: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.VT",
+   "value": 18.41,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.VT",
+   "what": "Vermont: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.VT",
+   "value": 38.9,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.VT",
+   "what": "Vermont: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('VT')?1:0",
+   "value": 0,
+   "tol": 0,
+   "source": "https://50constitutions.org/vt/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.VA",
+   "what": "Virginia: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.VA[0]*1000+SIZES.VA[1]",
+   "value": 100040,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.VA",
+   "what": "Virginia: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('VA',y))return y})()",
+   "value": 2029,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.VA",
+   "what": "Virginia: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.VA",
+   "value": 10.62,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.VA",
+   "what": "Virginia: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.VA",
+   "value": 75.5,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.VA",
+   "what": "Virginia: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('VA')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/va/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.WA",
+   "what": "Washington: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.WA[0]*1000+SIZES.WA[1]",
+   "value": 98049,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.WA",
+   "what": "Washington: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('WA',y))return y})()",
+   "value": 2028,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.WA",
+   "what": "Washington: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.WA",
+   "value": 10.13,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.WA",
+   "what": "Washington: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.WA",
+   "value": 84.0,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.WA",
+   "what": "Washington: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('WA')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/wa/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.WV",
+   "what": "West Virginia: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.WV[0]*1000+SIZES.WV[1]",
+   "value": 100034,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.WV",
+   "what": "West Virginia: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('WV',y))return y})()",
+   "value": 2028,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.WV",
+   "what": "West Virginia: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.WV",
+   "value": 11.05,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.WV",
+   "what": "West Virginia: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.WV",
+   "value": 48.7,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.WV",
+   "what": "West Virginia: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('WV')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/wv/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.WI",
+   "what": "Wisconsin: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.WI[0]*1000+SIZES.WI[1]",
+   "value": 99033,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.WI",
+   "what": "Wisconsin: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('WI',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.WI",
+   "what": "Wisconsin: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.WI",
+   "value": 12.72,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.WI",
+   "what": "Wisconsin: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.WI",
+   "value": 70.2,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.WI",
+   "what": "Wisconsin: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('WI')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/wi/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "chamber.size.WY",
+   "what": "Wyoming: seats in the lower house (thousands) and the senate",
+   "check": "SIZES.WY[0]*1000+SIZES.WY[1]",
+   "value": 62031,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_United_States_state_legislatures",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "governor.next-election.WY",
+   "what": "Wyoming: first regular election for governor after January 2027",
+   "check": "(()=>{for(let y=2027;y<2040;y++)if(govRegC('WY',y))return y})()",
+   "value": 2030,
+   "tol": 0,
+   "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "energy.price.WY",
+   "what": "Wyoming: average price of electricity to all customers in 2024, cents per kilowatthour",
+   "check": "EPR.WY",
+   "value": 9.14,
+   "tol": 0,
+   "source": "https://www.eia.gov/electricity/state/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-06-30"
+  },
+  {
+   "id": "urban.WY",
+   "what": "Wyoming: percent of people living in urban areas, 2010 Census (the game keeps whole percents, within one point)",
+   "check": "URB.WY",
+   "value": 64.8,
+   "tol": 1,
+   "source": "https://www2.census.gov/geo/docs/reference/ua/PctUrbanRural_State.txt",
+   "asOf": "2027-01-02",
+   "reviewBy": "2030-12-31"
+  },
+  {
+   "id": "item-veto.WY",
+   "what": "Wyoming: the governor may strike single items (1) or not (0)",
+   "check": "hasILV('WY')?1:0",
+   "value": 1,
+   "tol": 0,
+   "source": "https://50constitutions.org/wy/constitution",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "tax.income-cap.NC",
+   "what": "North Carolina: highest rate of tax on incomes the constitution allows, percent",
+   "check": "INCCAP.NC[0]",
+   "value": 3.5,
+   "tol": 0,
+   "source": "https://ncleg.gov/EnactedLegislation/SessionLaws/HTML/2025-2026/SL2026-4.html",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "pay.NM.2029",
+   "what": "New Mexico legislators: salary from 2029, the median household income, dollars (about 68,000 in 2026)",
+   "check": "(()=>{const q=G.n.q;G.n.q=8;const v=offPay(0,'NM').amt;G.n.q=q;return v})()",
+   "value": 68000,
+   "tol": 0,
+   "source": "https://www.nmlegis.gov/Publications/New_Mexico_State_Government/Constitutional_Amendment/Constitutional_Amendments_2026.pdf",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "emergency.limit.NC",
+   "what": "North Carolina: a governor's emergency ends within one quarter unless extended (30 days, 60 with the Council of State)",
+   "check": "emDur('NC')",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_166A/GS_166A-19.20.pdf",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "emergency.limit.VA",
+   "what": "Virginia: a governor's emergency ends within one quarter unless extended (45 days for orders)",
+   "check": "emDur('VA')",
+   "value": 1,
+   "tol": 0,
+   "source": "https://law.lis.virginia.gov/vacode/title44/chapter3.2/section44-146.17/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "emergency.limit.WV",
+   "what": "West Virginia: a governor's emergency ends within one quarter unless extended (60 days)",
+   "check": "emDur('WV')",
+   "value": 1,
+   "tol": 0,
+   "source": "https://code.wvlegislature.gov/15-5-6/",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "emergency.limit.MT",
+   "what": "Montana: a governor's emergency ends within one quarter unless extended (45 days)",
+   "check": "emDur('MT')",
+   "value": 1,
+   "tol": 0,
+   "source": "https://archive.legmt.gov/bills/mca/title_0100/chapter_0030/part_0030/section_0030/0100-0030-0030-0030.html",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "emergency.limit.MN",
+   "what": "Minnesota: a governor's emergency ends within one quarter unless extended (5 days, 30 with the Executive Council)",
+   "check": "emDur('MN')",
+   "value": 1,
+   "tol": 0,
+   "source": "https://www.revisor.mn.gov/statutes/cite/12.31",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
+  },
+  {
+   "id": "emergency.limit.WA",
+   "what": "Washington: a governor's emergency ends within one quarter unless extended (30 days for waivers of law)",
+   "check": "emDur('WA')",
+   "value": 1,
+   "tol": 0,
+   "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=43.06.220",
+   "asOf": "2027-01-02",
+   "reviewBy": "2028-12-31"
   }
  ],
  "simplifications": [
@@ -13384,11 +16514,6 @@
    "reason": "These are 2026 one-offs after redistricting or office-specific dates. They are not turned into permanent rules."
   },
   {
-   "id": "carryover.DE-PA",
-   "what": "Delaware and Pennsylvania are treated as bill carry-over states",
-   "reason": "The Book of the States 2023 table marks them as not carrying over (Pennsylvania's row is flagged as carried forward from an earlier survey), but both run two-year General Assemblies and a 2025 FiscalNote list names them as carry-over; kept as carry-over until read from the state rules."
-  },
-  {
    "id": "congress.apportion2030",
    "what": "The 2030 reapportionment applies a published projection (Texas +4, Florida +2, Arizona, Georgia, Idaho, North Carolina and Utah +1; California -4, New York, Illinois, Minnesota, Pennsylvania, Wisconsin, Oregon and Rhode Island -1), taking the lower end of the Florida, New York and Illinois ranges so the House stays at 435",
    "reason": "No official count exists before the census of 1 April 2030; the game does not run its own count because its state populations are not the Census Bureau's. Slots of eliminated districts are reassigned to the gaining states before the 2032 elections."
@@ -13412,6 +16537,41 @@
    "id": "office.pay-legislators-by-day",
    "what": "No pay line for legislators of Kentucky, Montana, Nevada, North Dakota, Utah, Vermont, Wyoming (paid by the day or session) and Maine (a different amount in each year of the term)",
    "reason": "They have no single annual salary; the NCSL table (October 2024) lists them differently. Virginia and Washington use each chamber's own figure."
+  },
+  {
+   "id": "passage.tax-supermajority",
+   "what": "A tax increase passes like any other bill in every state",
+   "reason": "Arizona, Arkansas, California, Delaware, Florida, Iowa (income tax, since November 2026), Louisiana, Nevada, Oregon, South Dakota and, in odd years, Kentucky ask for three fifths to three quarters of each chamber (constitutions read 2027-01-02, docs/research/state-votes.md). Adding it would make tax laws much harder in those states, a balance decision for the owner."
+  },
+  {
+   "id": "passage.quorum",
+   "what": "The quorum is a majority of the members in every state chamber",
+   "reason": "Indiana, Oregon, Tennessee and Texas ask for two thirds present, which lets a minority stop business by walking out; the game has no walkouts."
+  },
+  {
+   "id": "passage.inferred",
+   "what": "Arkansas, Massachusetts, New Hampshire, Texas and West Virginia passage rules are read from rules, guides and related clauses",
+   "reason": "Their constitutions do not state the count for first passage in so many words, or the clause was not seen; the reading and link for each is in docs/research/state-votes.md."
+  },
+  {
+   "id": "passage.RI-sources",
+   "what": "Rhode Island passes bills by a majority of members elected",
+   "reason": "The Secretary of State's glossary says so; an ACLU pamphlet says members present. The state's own page is used."
+  },
+  {
+   "id": "override.joint-session",
+   "what": "Each chamber votes on a veto override by itself in every state",
+   "reason": "Alaska's legislature sits as one body for the vote (Const. art. II s. 16); the game counts the same two-thirds share in each chamber."
+  },
+  {
+   "id": "governor.pardon-blackout",
+   "what": "A governor may pardon at any time",
+   "reason": "Since November 2026 Kentucky's governor may not pardon from 60 days before to about a month after the election for governor; the game is quarterly and does not model it."
+  },
+  {
+   "id": "foreign.baselines",
+   "what": "Net migration from abroad starts at about 0.24% of the population a year and defense at about 3% of GDP",
+   "reason": "A steady middle value for a 40-year game: the Census Bureau counted 1.3 million net arrivals (about 0.4%) in the year to July 2025 after 2.7 million the year before, and expects the number to keep falling (release CB26-20)."
   }
  ],
  "knownGaps": [

@@ -28,7 +28,7 @@ function cxaOf(s,oid){const A=CXA[s.k];if(!A||s.sc!=G.home)return null;let q=nul
  return{q:typeof q=="string"?q:"",s:A.s||"",read,num:!!A.num,say:A.num?n=>A.say(n,s):null}}
 // A vote: does the chamber pass it?
 function cxaVote(b){const ch=b.ch,o=oth(ch),lead=b.lvl=="F"?"President":"governor";return{q:`The ${CHN[ch]} passes it`,s:"It passes",num:false,next:b.pass&&o&&b.pass[o]||!o?`the ${lead}`:`the ${CHN[o]}, then the ${lead}`}}
-function cxaPassed(b,ch,path,r){if(path=="susp")return suspOK(r)?1:0;if(ch=="USS"&&r.y<60&&!b.clo)return r.y>r.n&&(b.ver[ch]||b.p).some(p=>FISC.includes(p.t))?null:0;return carried(ch,r)||vpTie(ch,r,b)&&vpYea(b,bv(b,b.ver[ch]||b.p))?1:0}
+function cxaPassed(b,ch,path,r){if(path=="susp")return suspOK(r)?1:0;if(ch=="USS"&&r.y<60&&!b.clo)return r.y>r.n&&(b.ver[ch]||b.p).some(p=>FISC.includes(p.t))?null:0;return carried(ch,r,b.ver[ch]||b.p)||vpTie(ch,r,b)&&vpYea(b,bv(b,b.ver[ch]||b.p))?1:0}
 // Casework taken from a letter is answered at the next quarter's tick.
 function cxaCase(cid){const c=(G.con||[]).find(x=>x.id==cid);return c?{q:`${c.nm}’s case is closed next quarter`,num:false,cid,read:()=>{const z=G.con.find(x=>x.id==cid);if(!z||!z.cs)return null;delete z.ck;G.n.q++;caseTick();return z.ck?1:0}}:null}
 
@@ -60,8 +60,8 @@ function chxCame(s0){const out=[],put=(w,x)=>out.push({w,...x}),q0=s0.q,me=G.me,
  // the votes the player decided at the desk, and later what became of those bills
  const dec=id=>G.inbox.find(i=>i.k=="vote"&&i.bill==id&&/^You decided to vote/.test(i.res||"")),V=me.vr||[],cw=["Nay","Yea","Present"];
  for(const[q,id,c]of V){if(c>2)continue;const b=billBy(id);if(!b)continue;
-  if(q>q0&&dec(id)&&!said.has(id)){const L=(b.rc||[]).filter(r=>r.kind=="passage"||r.kind=="suspension"),r=L.find(x=>x.ch==pch())||L[L.length-1];if(!r)continue;said.add(id);const ok=!!(b.pass&&b.pass[r.ch])||b.st=="law"||b.st=="exec",need=isFedCh(r.ch)||PASSP[G.home]?null:Math.floor(members(r.ch).length/2)+1;
-   put(5,{ask:`You voted ${cw[c]}`,on:b.t,id:b.sp&&b.sp.id?b.sp.id:null,now:`${ok?"It passed":"It failed"} the ${CHN[r.ch]}, ${r.y} to ${r.n}${need&&!ok&&r.y>r.n?`; it needed ${need} Yeas`:""}.${need&&ok&&c===1&&r.y===need?" Without your vote it would have failed.":need&&!ok&&c!==1&&r.y===need-1?" One more Yea would have passed it.":""}`.replace("It failed the","It failed in the")})}
+  if(q>q0&&dec(id)&&!said.has(id)){const L=(b.rc||[]).filter(r=>r.kind=="passage"||r.kind=="suspension"),r=L.find(x=>x.ch==pch())||L[L.length-1];if(!r)continue;said.add(id);const ok=!!(b.pass&&b.pass[r.ch])||b.st=="law"||b.st=="exec",need=rcPr(r.ch,r).b=="e"?Math.floor(members(r.ch).length/2)+1:null,min=rcNeed(r.ch,r);
+   put(5,{ask:`You voted ${cw[c]}`,on:b.t,id:b.sp&&b.sp.id?b.sp.id:null,now:`${ok?"It passed":"It failed"} the ${CHN[r.ch]}, ${r.y} to ${r.n}${!isFedCh(r.ch)&&!ok&&r.y>r.n&&r.y<min?`; it needed ${min} Yeas`:""}.${need&&ok&&c===1&&r.y===need?" Without your vote it would have failed.":need&&!ok&&c!==1&&r.y===need-1?" One more Yea would have passed it.":""}`.replace("It failed the","It failed in the")})}
   else if(q<=q0&&!said.has(id)&&(b.st=="law"||b.st=="dead")&&c<2&&dec(id)&&qn.has(((b.hist||[]).slice(-1)[0]||{}).q)){said.add(id);
    put(3,{ask:`${qlab(q)}, you voted ${cw[c]}`,on:b.t,id:b.sp&&b.sp.id?b.sp.id:null,now:b.st=="law"?cxmEnd(`It is now law. ${chxCut(provSent(b.fin||b.p,b.lvl=="F"),150)}`):cxmEnd(`It did not become law. ${chxCut(vetoSay(b.why),190)}`)})}}
  // letters whose case the office took

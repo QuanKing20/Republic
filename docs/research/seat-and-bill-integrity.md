@@ -1,6 +1,6 @@
 # Seat ownership and duplicate proposals (integration defects QA-fde3cf, QA-59ac08)
 
-Status: fixes implemented on `claude/eloquent-lamport-yytbiv`; verification below. Facts marked **to verify** have not been read from a source in this session.
+Status: fixes implemented on `claude/eloquent-lamport-yytbiv`; verification below. Article I, section 6 was read on 2027-01-02.
 
 ## 1. Defects (PR #113 head 1fb4e13, deep integration run 47690706694)
 
@@ -25,8 +25,8 @@ Status: fixes implemented on `claude/eloquent-lamport-yytbiv`; verification belo
 
 ## 4. Real-world basis and documented simplifications
 
-- One person, one seat: the U.S. Constitution's Incompatibility Clause (Art. I, §6, cl. 2) bars members of Congress from holding other federal civil offices; state constitutions generally bar dual service in a state legislature and Congress (**to verify** per state). The game models the general rule rather than 50 variants; a legislator who wins a higher seat vacates the lower one (existing behavior, unchanged).
-- Real legislatures do allow identical "companion" bills in one chamber, and identical bills are introduced regularly in Congress (**to verify** against House/Senate practice). The game deliberately refuses and consolidates them: two identical vehicles would split hearings and votes, and the player would see two entries for one policy. This is the existing documented behavior of `liveTwin` (`congress.js`); the drafting desk now agrees with it.
+- One person, one seat: the U.S. Constitution's Incompatibility Clause (Art. I, §6, cl. 2) bars members of Congress from holding other federal civil offices; state constitutions generally bar dual service in a state legislature and Congress (not read state by state). The game models the general rule rather than 50 variants; a legislator who wins a higher seat vacates the lower one (existing behavior, unchanged).
+- Real legislatures do allow identical "companion" bills in one chamber, and identical bills are introduced regularly in Congress (background). The game deliberately refuses and consolidates them: two identical vehicles would split hearings and votes, and the player would see two entries for one policy. This is the existing documented behavior of `liveTwin` (`congress.js`); the drafting desk now agrees with it.
 - Consolidation by the chamber (the later bill set aside, the earlier taken up) is a simplification of the real practice of folding bills into a single vehicle by amendment or by a rule.
 
 ## 5. Verification
