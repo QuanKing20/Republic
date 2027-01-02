@@ -135,7 +135,11 @@ function nemSeat(k,L,yr){const n=G.me&&G.me.nem;if(!n||n.k!==k)return null;const
 // A State Senate race goes to an open seat in a district like the player's own when there is one. Pure, so the office page shows the race that will really be run. Sources: docs/research/moving-up.md.
 const OPENNEAR=20,AWAYNID=.5,AWAYPTS=2.5,AWAYPRIM=.35;
 const seatsNear=L=>{const dl=G.me.dl==null?0:G.me.dl;return L.filter(m=>!m.P).sort((a,b)=>Math.abs(a.dl-dl)-Math.abs(b.dl-dl)||a.id-b.id)};
-const homeHD=()=>seatsNear(G.USH.filter(m=>m.st==G.home))[0]||null;
+// The House district the player lives in: the one most like their own neighborhood when the career began, and the same one after that. Leanings drift every election, and a person does not move with them.
+// It is written down by the quarter (homeHDset, world.js), never while a page is drawn; a new map after the census sets it again.
+const homeHDnear=()=>seatsNear(G.USH.filter(m=>m.st==G.home))[0]||null;
+const homeHD=()=>{const h=G.me.hdh;return h&&h.st===G.home&&h.n===(G.ap&&G.ap[G.home])&&G.USH.find(m=>!m.P&&m.st===G.home&&m.dist===h.d)||homeHDnear()};
+function homeHDset(){const h=G.me&&G.me.hdh;if(!G.USH||h&&h.st===G.home&&h.n===(G.ap&&G.ap[G.home]))return;const m=homeHDnear();if(m)G.me.hdh={st:G.home,d:m.dist,n:G.ap&&G.ap[G.home]}}
 // The open House seat to offer first: the one where they live, or else the one whose voters are most like their own, never one that leans clearly to the other party. Pure.
 const OPENSIDE=-5;
 function bestOpen(M,yr){const sg=G.me.p==="D"?1:-1,O=M.filter(m=>!willRun(m,"ush",yr,G.home));return O.find(m=>m===homeHD())||O.find(m=>(m.dl||0)*sg>=OPENSIDE)||null}
@@ -164,7 +168,7 @@ function buildContest(k,yr,o={}){const me=G.me,h=h0(),C={id:G.cid=(G.cid||0)+1,k
   if(!o.npc&&hd&&hd.P&&me.p==p&&me.aff!="I")L.push(me);
   if(!o.npc&&me.p==p&&me.aff!="I"&&!L.includes(me))L.push(me);
   const need=(k=="gov"||k=="pres")?(L.length?0:2):(L.length?0:1);
-  if(k=="gov"||k=="pres"){const most=k=="pres"&&!o.npc&&p===me.p&&L.includes(me)?5:3;for(const x of hopefuls(k,p,most+(!runs&&hd&&hd.p===p?1:0))){if(L.length>=most)break;if(!L.includes(x)&&!(hd&&hd.P&&x===hd)&&!(!runs&&hd&&x.id===hd.id))L.push(x)}hoField(C,p,L,hd)}
+  if(k=="gov"||k=="pres"){const most=k=="pres"&&!o.npc&&p===me.p&&L.includes(me)?5:3;/* new games only (G.lsn): two people with one surname do not meet in a race while somebody else would stand, which reads as a bug */const kin=x=>G.lsn&&L.length&&[...C.hop.D,...C.hop.R].some(y=>y!==x&&surOf(y)===surOf(x));for(const x of hopefuls(k,p,most+1+(!runs&&hd&&hd.p===p?1:0))){if(L.length>=most)break;if(!L.includes(x)&&!kin(x)&&!(hd&&hd.P&&x===hd)&&!(!runs&&hd&&x.id===hd.id))L.push(x)}hoField(C,p,L,hd)}
   else{for(let i=0;i<need;i++){const ex=p!=(hd&&hd.p)||!hd?mdChallenger(C.ch,p,hd&&hd.P?me:hd):null;if(ex){ex.w.cq=Y0();L.push(ex.w);continue}const cb=comebacks(p,C.ch,C.st);const c=cb.length&&rnd()<.3?(cb[0].q=.45+cb[0].amb*.4,cb[0]):freshFor(C.ch,C.dl,p,C.st);L.push(c)}
    if(L.length==1&&hd&&L[0]===hd&&hn(hd.id,yr+9)<(.1+(hd.sc?.3:0)+Math.abs(hd.ideo)*.1))L.push(freshFor(C.ch,C.dl,p,C.st))}
   // An open seat draws a field: a first-time candidate is not simply handed the party's nomination because the seat is
@@ -440,7 +444,7 @@ function rivalAnswer(C,c,poll){const me=G.me;if(C.depth!==1||!C.player||!inRace(
  else{const L=C.hop[me.p]||[];if(!L.includes(me)||L.length<2||!L.includes(c)||L.some(x=>!C.cs[x.id]))return;const sh=primShares(C,L,me.p),top=L.filter(x=>x!==me).sort((a,b)=>sh[b.id]-sh[a.id]||a.id-b.id)[0];hot=c===top&&sh[me.id]>sh[c.id]}
  if(!hot)return;const nm=c.nm;let k,t;
  if(m.gnd-s.gnd>10){k="gnd";s.gnd=cl(s.gnd+8,0,100);t=`${nm} answered your organization with a volunteer drive`}
- else if(m.nid-s.nid>8){k="nid";s.nid=cl(s.nid+4,0,100);t=`${nm} answered your publicity with a press tour`}
+ else if(m.nid-s.nid>8){k="nid";s.nid=cl(s.nid+4,0,100);t=`${nm} went on a press tour to match how well voters know you`}
  else{const z=hit(C,c,me,.6);k="con";t=z.back?`${nm} attacked you, and it looked petty`:`${nm} attacked you on ${z.w[1]||"your record"}`}
  C.ans={q:G.n.q,k,nm};C.log.unshift({q:G.n.q,t})}
 // Compare the two rivals using only the estimate made before this spending round.

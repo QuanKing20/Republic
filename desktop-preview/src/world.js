@@ -12,7 +12,10 @@ function traits(m){return chKnown(m)?[heT(m,BIOK[chType(m)])]:[]}
 // Full years somebody has served, for the page only. The stored count (m.yrs) starts in the year of the first win and turns over at the November election, but the game swears winners in the January after,
 // so printed as it stands it read a year or two high for everybody in office when the career began. Whatever ranks people (leaders, committees, polls, term limits) keeps the stored count, so older careers play on the same.
 // leaving: the count when the term being served runs out in January. Somebody already gone is counted to the year they left.
-function servedYrs(m,leaving){const y=Math.floor(m&&m.yrs||0);return m&&m.fw!=null&&!m.jlv&&!m.ent?Math.max(0,Math.min(y,(m.out?2027+Math.floor(m.out.q/4):careerYear())-m.fw-(leaving||m.out?0:1))):y}
+// A governor and a President serve by the term, which the stored count never followed: their years come from the day they took the office, or from the last election before the career began.
+function execYrs(m){const k=m===G.gov?"gov":m===G.prs?"pres":"";if(!k||m.out)return null;const e=(m.car||[]).filter(x=>new RegExp("^Became "+(k=="gov"?"governor":"president")).test(x.t||"")).slice(-1)[0];if(e)return Math.max(0,Math.floor((G.n.q-e.q-(e.q%4==3?1:0))/4));
+ let y=2026;while(y>2018&&!(k=="pres"?y%4==0:govUpC(G.home,y)))y--;return Math.max(0,careerYear()-y-1)}
+function servedYrs(m,leaving){const x=m&&!m.P&&typeof G!=="undefined"&&G&&execYrs(m);if(Number.isFinite(x))return x+(leaving?1:0);const y=Math.floor(m&&m.yrs||0);return m&&m.fw!=null&&!m.jlv&&!m.ent?Math.max(0,Math.min(y,(m.out?2027+Math.floor(m.out.q/4):careerYear())-m.fw-(leaving||m.out?0:1))):y}
 const servedSay=(m,leaving)=>{const n=servedYrs(m,leaving);return n?`${n} year${n==1?"":"s"}`:"first year"};
 // The newspapers read this sentence back (pressfacts.js, pressdesk.js), so it keeps its shape: "a 6-year member", "an 8-year member".
 // Years in the seat they hold: somebody who came up from local office served fewer years here than in public life.
@@ -149,6 +152,8 @@ function platformActions(){
 // A pledge to a group names its own date. Until that date nobody can say the promise on that issue was broken.
 const platDue=c=>(G.dl||[]).some(d=>d.k==="pledge"&&d.by==="me"&&d.st==="open"&&d.iss===c&&d.due>=G.n.q);
 // Has a bill of the player's own on the issue become law? Then the yearly card may not call the promise unanswered: it says how long ago the player last acted.
+// A law on this issue that the player wrote or, from an executive office, asked for.
+const ownLawOn=c=>[...G.bills,...G.done,...(G.arch||[])].some(b=>b&&b.sp&&(b.sp.id===0||b.req)&&b.p&&(b.hist||[]).some(h=>h.ev==="law")&&bx({p:b.fin||b.p}).iss.has(c));
 const platLaw=c=>G.off!==1&&G.off!==2&&[...G.bills,...G.done,...(G.arch||[])].some(b=>b&&b.sp&&b.sp.id===0&&!b.req&&b.p&&(b.hist||[]).some(h=>h.ev==="law")&&bx({p:b.fin||b.p}).iss.has(c));
 function platTick(){if(G.off<0||!G.plat||!G.plat.length||G.n.q%4!=3)return;const {acted,mine,xl}=platformActions(),did=mine.length;
  const miss=[];
@@ -160,7 +165,7 @@ function platTick(){if(G.off<0||!G.plat||!G.plat.length||G.n.q%4!=3)return;const
  // A first missed year with other bills filed is only a press line; the desk card is for a year with nothing filed, or for a promise left unanswered a second year.
  if(run<2&&mine.length)return;const yrs=run>10?String(run):["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"][run]||run,kind=xl?"proposal":"bill",other=did?`You did file ${did===1?"one "+kind:did+" "+kind+"s"} this year, but none on ${one?"it":"those issues"}.`:`You filed no ${kind}s of any kind this year.`;
  post("sto",{key:"pl"+miss.join("")+G.n.q,off:G.off,tab:"Draft",t:run<2?(one?`Your platform on ${list} is slipping`:`Your platform is slipping on ${list}`):run==2?`A second year without action on ${list}`:`Opponents are running against your record on ${list}`,body:run<2?(one?`Voters expected action on ${list} this year, and you filed no ${kind}s at all. Opponents say your platform was only words.`:`Voters expected action on ${list} this year, and none of those promises produced ${xl?"a proposal":"a bill"}. Opponents say the platform was only words.`):`${run==2?"Another year has passed":yrs+" years have passed"} ${miss.some(c=>(G.pls[c]||1)==run&&platLaw(c))?`since you last acted on your ${one?"promise":"promises"} on ${list}`:`with ${one?"your promise on "+list:"your promises on "+list} unanswered`}. ${other} ${run==2?"Local columnists have started to notice.":run==3?"Challengers now quote the platform back to you.":"The promise has become a line in your opponents’ speeches."}`,why:`Platform promises are checked each year. ${xl?"Sending the legislature a proposal on":"Filing a bill on"} ${one?"the issue":"any of them"} answers the criticism.`,dl:3,opts:[{id:"go",l:xl?"Send a proposal":"Draft a bill"},{id:"ok",l:"Noted"}],pri:2})}
-function worldTick(){try{vpEnsure();presExit()}catch(e){}try{ltEnsure();govExit()}catch(e){}try{econAppr()}catch(e){}if(G.me&&G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{grSworn()}catch(e){}}platTick();try{pwRecord()}catch(e){}cauTick();mdLeadTick();G.fav=G.fav||[];favPrune();obTick();G.apH=G.apH||[];G.apH.push(appr());if(G.apH.length>160)G.apH.shift();
+function worldTick(){try{vpEnsure();presExit()}catch(e){}try{ltEnsure();govExit()}catch(e){}try{econAppr()}catch(e){}if(G.me&&G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{grSworn()}catch(e){}}platTick();try{pwRecord()}catch(e){}cauTick();mdLeadTick();G.fav=G.fav||[];favPrune();obTick();homeHDset();G.apH=G.apH||[];G.apH.push(appr());if(!pwJob()){(G.apO=G.apO||[]).push(G.n.q);/* optional: quarters without an office, which nobody rates (cpRecordH) */if(G.apO.length>160)G.apO.shift()}if(G.apH.length>160)G.apH.shift();
  // 1) NPC bills: sponsors line up undecided colleagues; favors are promised and later repaid
  const act=G.bills.filter(b=>b.sp.id!=0&&!b.req&&(b.st=="committee"||b.st=="calendar")&&members(b.ch).length);let n=0;
  for(const b of act){if(n>=3)break;if(hn(b.id,G.n.q+11)>.38)continue;const sp=who(b.sp.id),M=members(b.ch),P=b.ver[b.ch]||b.p,bb=bv(b,P);if(!sp||sp.P)continue;
@@ -192,7 +197,7 @@ function worldTick(){try{vpEnsure();presExit()}catch(e){}try{ltEnsure();govExit(
   if(!opp||opp.v>-.2||hs(b.id,G.n.q+31)>.34)continue;const tgt=M.filter(m=>!m.P&&!(b.cmt&&b.cmt[m.id])&&m.p!=G.me.p&&m.loy<.7).map(m=>({m,v:V(m,bb)})).filter(x=>x.v>-.5&&x.v<.5).sort((a,c)=>Math.abs(a.v)-Math.abs(c.v))[0];
   if(!tgt)continue;b.wq=G.n.q;b.cmt=b.cmt||{};b.cmt[tgt.m.id]=-1;buzz("whip",`${nm2(opp.m)} is working against “${b.t}” and has pressed ${nm2(tgt.m)} to vote against it.`,[opp.m.id,tgt.m.id]);
   // the count is repeated in every version of the item, so pressure on a bill always says where the bill stands
-  const needY=Math.floor(M.length/2)+1,yea=M.filter(m=>!m.P&&V(m,bb)>0).length,stand=`“${b.t}” now has ${yea} Yea${yea==1?"":"s"} in a chamber where ${needY} are needed.`;
+  const needY=Math.floor(M.length/2)+1,w=whipN(b,b.ch)/* the same count every other card about the bill shows */,yea=w.yf,stand=`“${b.t}” now has ${yea} Yea${yea==1?"":"s"}${w.u?` and ${w.u} undecided`:""} in a chamber where ${needY} are needed.`;
   // the same message every time taught the player nothing; three accounts of the same whip round, chosen by the bill's own draw
   // and rotated as the pressure continues, so an updated item is not a copy of its first version either
   const VAR=[

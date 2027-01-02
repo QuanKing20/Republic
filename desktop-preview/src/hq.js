@@ -37,7 +37,7 @@ function campNews(C,s,primary,left,gp){const q=G.n.q,b=(C.yr-2027)*4,L=(C.log||[
  const at=C.hitBy;
  if(at&&at.q===q&&!primary)t.push(at.back?`${ln(at.nm)} ran attack ads against you last quarter, and they looked petty.`:`${ln(at.nm)} ran attack ads on ${at.on} last quarter. Meeting voters wins back some of what they cost you.`);
  const an=C.ans;
- if(an&&an.q===q)t.push({gnd:`${ln(an.nm)} answered your organization with a volunteer drive of their own.`,nid:`${ln(an.nm)} answered your publicity with a press tour.`,con:`${ln(an.nm)} is losing ground and attacked your record.`}[an.k]);
+ if(an&&an.q===q)t.push({gnd:`${ln(an.nm)} answered your organization with a volunteer drive of their own.`,nid:`${ln(an.nm)} went on a press tour to match how well voters know you.`,con:`${ln(an.nm)} is losing ground and attacked your record.`}[an.k]);
  const db=L.map(e=>/^debate: (.+?) is judged the winner/.exec(e.t)).find(Boolean);
  if(db)t.unshift(db[1]===G.me.nm?"You were judged the winner of the debate.":`${db[1]} was judged the winner of the debate.`);
  if(!primary&&left===1)t.push("This is the last quarter before the election, so ads count most now.");
